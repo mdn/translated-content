@@ -1,34 +1,44 @@
 ---
 title: "console : méthode statique dir()"
+short-title: dir()
 slug: Web/API/console/dir_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.dir()`** affiche une liste interactive des propriétés de l'objet JavaScript passé en argument. L'affichage est une hiérarchie avec des flèches/triangles qui permettent de déplier/replier le contenu des propriétés et objets enfants.
+La méthode statique **`console.dir()`** affiche une liste des propriétés de l'objet JavaScript défini. Dans les consoles de navigateur, la sortie est présentée sous forme de liste hiérarchique avec des triangles de divulgation qui permettent de voir le contenu des objets enfants.
 
-Autrement dit, `console.dir()` permet de voir l'ensemble des propriétés d'un objet JavaScript dans la console et de manipuler les niveaux hiérarchiques.
+Contrairement aux autres méthodes de journalisation, `console.dir()` n'essaie pas de formater joliment l'objet. Par exemple, si vous passez un élément DOM à `console.dir()`, il n'est pas affiché comme dans l'inspecteur d'éléments, mais affiche plutôt une liste de propriétés.
 
-{{AvailableInWorkers}}
+![Une capture d'écran de la console Firefox où console.dir(document.location) est exécuté. Nous pouvons voir l'URL de la page, suivie d'un bloc de propriétés. Si la propriété est une fonction ou un objet, un triangle de divulgation est ajouté.](console-dir.png)
 
-![console-dir.png](console-dir.png)
+Dans les environnements d'exécution comme {{Glossary("Node.js", "Node")}} et {{Glossary("Deno")}}, où la sortie de la console est envoyée au terminal et n'est donc pas interactive, le paramètre `options` fournit un moyen de personnaliser la manière dont l'objet est présenté.
 
 ## Syntaxe
 
 ```js-nolint
-dir(objet)
+console.dir(object)
+console.dir(object, options)
 ```
 
 ### Paramètres
 
-- `objet`
+- `object`
   - : Un objet JavaScript dont on souhaite afficher les propriétés.
+- `options` {{Optional_Inline}}
+  - : Un objet avec les propriétés suivantes, toutes optionnelles&nbsp;:
+    - `colors` {{Non-standard_Inline}} {{Optional_Inline}}
+      - : Une valeur booléenne&nbsp;: si `true`, met en forme les propriétés de l'objet en fonction de leur type. Par défaut, `true`.
+    - `depth` {{Non-standard_Inline}} {{Optional_Inline}}
+      - : Un nombre représentant le nombre de niveaux d'imbrication à afficher lorsqu'un objet contient d'autres objets ou tableaux. La valeur `null` signifie&nbsp;: afficher tous les niveaux. Par défaut, 2.
+    - `showHidden` {{Non-standard_Inline}} {{Optional_Inline}}
+      - : Une valeur booléenne&nbsp;: si `true`, affiche les propriétés non énumérables et symboliques de l'objet. Par défaut, `false`.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
 
 ## Spécifications
 
@@ -40,5 +50,6 @@ Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined
 
 ## Voir aussi
 
-- [La documentation Edge sur `console.dir()`](https://learn.microsoft.com/fr-fr/microsoft-edge/devtools-guide-chromium/console/utilities#dir)
-- [La documentation Chrome sur `console.dir()`](https://developer.chrome.com/docs/devtools/console/api/#dir)
+- [La documentation de Microsoft Edge pour `console.dir()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#dir)
+- [La documentation de Node.js pour `console.dir()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consoledirobj-options)
+- [La documentation de Google Chrome pour `console.dir()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#dir)
