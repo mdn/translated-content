@@ -24,7 +24,7 @@ console.warn(msg, subst1, /* …, */ substN)
 - `val1` … `valN`
   - : Une liste de valeurs JavaScript à afficher. Une représentation de chacune de ces valeurs est affichée dans la console dans l'ordre donné avec un certain type de séparation entre chacune d'elles. Il y a un cas particulier si `val1` est une chaîne de caractères, qui est décrit ci-après.
 - `msg`
-  - : Une chaîne de caractères JavaScript contenant zéro ou plusieurs chaînes de caractères de substitution, qui sont remplacées successivement par `subst1` à `substN`, dans la limite du nombre de chaînes de caractères de substitution. Voir [Utiliser les chaînes de caractères de substitution](/fr/docs/Web/API/console#utiliser_les_chaînes_de_caractères_de_substitution) pour une description du fonctionnement des substitutions.
+  - : Une chaîne de caractères JavaScript contenant zéro ou plusieurs chaînes de caractères de substitution, qui sont remplacées successivement par `subst1` à `substN`, dans la limite du nombre de chaînes de caractères de substitution. Voir [Utiliser les substitutions de chaînes de caractères](/fr/docs/Web/API/console#utiliser_les_substitutions_de_chaînes_de_caractères) pour une description du fonctionnement des substitutions.
 - `subst1` … `substN`
   - : Les valeurs JavaScript qui remplacent les chaînes de caractères de substitution dans `msg`. S'il y a plus de valeurs de substitution que de chaînes de caractères de substitution, les valeurs supplémentaires sont écrites dans la console après le message d'assertion détaillé, de la même manière qu'en l'absence de chaîne de caractères de format.
 
