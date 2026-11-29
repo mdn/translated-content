@@ -23,7 +23,7 @@ slug: Web/API/Element/compositionupdate_event
     </tr>
     <tr>
       <td>Interface</td>
-      <td>{{domxref("TouchEvent")}}</td>
+      <td>{{domxref("CompositionEvent")}}</td>
     </tr>
   </tbody>
 </table>
