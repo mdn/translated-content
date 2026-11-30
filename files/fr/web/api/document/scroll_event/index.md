@@ -3,7 +3,7 @@ title: "Document : évènement scroll"
 short-title: scroll
 slug: Web/API/Document/scroll_event
 l10n:
-  sourceCommit: a7265fc3effa7c25b9997135104370c057a65293
+  sourceCommit: 9a0e5c1cfa8d5079e22c410de757707706f1cc75
 ---
 
 {{APIRef("CSSOM view API")}}
@@ -14,11 +14,15 @@ Pour le défilement des éléments, voir l'évènement {{DOMxRef("Element/scroll
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènements.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("scroll", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onscroll = (event) => { }
 ```
 
@@ -30,9 +34,9 @@ Un objet {{DOMxRef("Event")}} générique.
 
 ### Limiter la fréquence de l'évènement de défilement
 
-Comme les évènements `scroll` peuvent se déclencher à un rythme élevé, le gestionnaire d'évènements ne doit pas exécuter des opérations coûteuses en calcul, telles que des modifications du DOM. Si vous remarquez un {{Glossary("jank", "ralentissement")}} lors d'un défilement rapide, vous devriez envisager de {{Glossary("throttle", "limiter la fréquence")}} l'évènement.
+Comme les évènements `scroll` peuvent se déclencher à un rythme élevé, le gestionnaire d'évènements ne doit pas exécuter des opérations coûteuses en calcul, telles que des modifications du DOM. Si vous remarquez un {{Glossary("jank", "ralentissement")}} lors d'un défilement rapide, vous devez envisager de {{Glossary("throttle", "limiter la fréquence")}} l'évènement.
 
-Notez que vous pouvez rencontrer du code qui limite la fréquence du gestionnaire d'évènements `scroll` en utilisant {{DOMxRef("Window.requestAnimationFrame()", "requestAnimationFrame()")}}. Cela est _inutile_ car les rappels d'image d'animation sont déclenchés à la même fréquence que les gestionnaires d'évènements `scroll`. À la place, vous devez mesurer le délai vous-même, par exemple en utilisant {{DOMxRef("Window.setTimeout", "setTimeout()")}}.
+Notez que vous pouvez rencontrer du code qui limite la fréquence du gestionnaire d'évènements `scroll` en utilisant {{DOMxRef("Window.requestAnimationFrame()", "requestAnimationFrame()")}}. C'est _inutile_, car les rappels d'image d'animation sont déclenchés à la même fréquence que les gestionnaires d'évènements `scroll`. À la place, vous devez mesurer le délai vous-même, par exemple en utilisant {{DOMxRef("Window.setTimeout", "setTimeout()")}}.
 
 ```js
 let lastKnownScrollPosition = 0;
