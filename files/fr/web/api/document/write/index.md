@@ -3,7 +3,7 @@ title: "Document : méthode write()"
 short-title: write()
 slug: Web/API/Document/write
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{APIRef("DOM")}}
@@ -16,14 +16,14 @@ l10n:
 >
 > > Cette méthode a un comportement très particulier.
 > > Dans certains cas, cette méthode peut affecter l'état de [l'analyseur HTML <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/parsing.html#html-parser) pendant que l'analyseur fonctionne, ce qui entraîne un DOM qui ne correspond pas à la source du document (par exemple, si la chaîne de caractères écrite est la chaîne de caractères «&nbsp;`<plaintext>`&nbsp;» ou «&nbsp;`<!--`&nbsp;»).
-> > Dans d'autres cas, l'appel peut d'abord effacer la page actuelle, comme si {{DOMxRef("document.open()")}} avait été appelé.
+> > Dans d'autres cas, l'appel peut d'abord effacer la page actuelle, comme si {{DOMxRef("document.open()")}} est appelé.
 > > Dans d'autres cas encore, la méthode est simplement ignorée ou génère une exception. Les agents utilisateurs sont [expressément autorisés à éviter l'exécution des éléments `script` insérés avec cette méthode <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/parsing.html#document-written-scripts-intervention).
 > > Et pour aggraver les choses, le comportement exact de cette méthode peut dans certains cas dépendre de la latence du réseau, ce qui peut entraîner des échecs très difficiles à déboguer.
 > > Pour toutes ces raisons, l'utilisation de cette méthode est fortement déconseillée.
 
 > [!WARNING]
 > Cette méthode analyse les entrées comme du HTML, écrivant le résultat dans le DOM.
-> Les API de ce type sont connues sous le nom de [points d'injection](/fr/docs/Web/API/Trusted_Types_API#concepts_et_utilisation), et sont potentiellement un vecteur pour des attaques de [script inter-site (XSS)](/fr/docs/Web/Security/Attacks/XSS), si l'entrée provient initialement d'un attaquant.
+> Les API de ce type sont connues sous le nom de [points d'injection](/fr/docs/Web/API/Trusted_Types_API#concepts_et_utilisation), et sont potentiellement un vecteur pour des attaques de [script inter-site (XSS)](/fr/docs/Web/Security/Attacks/XSS), si l'entrée provient initialement d'un·e attaquant·e.
 >
 > Vous pouvez atténuer ce risque en passant toujours des objets `TrustedHTML` au lieu de chaînes de caractères et en [appliquant des types de confiance](/fr/docs/Web/API/Trusted_Types_API#utiliser_une_csp_pour_appliquer_les_types_de_confiance).
 > Voir [Considérations de sécurité](#considérations_de_sécurité) pour plus d'informations.
@@ -51,16 +51,16 @@ Aucune ({{JSxRef("undefined")}}).
 
 - `InvalidStateError` {{DOMxRef("DOMException")}}
   - : La méthode a été appelée sur un document XML, ou appelée lorsque l'analyseur exécute actuellement un constructeur d'élément personnalisé.
-- `TypeError`
+- {{JSxRef("TypeError")}}
   - : Une chaîne de caractères est passée comme l'un des paramètres lorsque les [types de confiances sont appliqués](/fr/docs/Web/API/Trusted_Types_API#utiliser_une_csp_pour_appliquer_les_types_de_confiance) et [qu'aucune politique par défaut n'a été définie](/fr/docs/Web/API/TrustedTypePolicyFactory/createPolicy#créer_une_politique_par_défaut) pour créer des objets {{DOMxRef("TrustedHTML")}}.
 
 ## Description
 
 `document.write()` analyse le texte de balisage contenu dans les objets passés en paramètres et l'insère dans le modèle d'objet du document (DOM) ouvert, dans l'ordre des paramètres fournis.
 
-Parce que `document.write()` écrit dans le flux du document, appeler `document.write()` sur un document fermé (chargé) (sans appeler préalablement {{DOMxRef("document.open()")}}) provoque automatiquement un appel à {{DOMxRef("document.open()")}}, ce qui effacera le document.
+Parce que `document.write()` écrit dans le flux du document, appeler `document.write()` sur un document fermé (chargé) (sans appeler préalablement {{DOMxRef("document.open()")}}) provoque automatiquement un appel à {{DOMxRef("document.open()")}}, ce qui efface le document.
 
-L'exception est que si l'appel `document.write()` est intégré dans une balise HTML `<script>` en ligne, alors il ne déclenchera pas automatiquement l'appel à `document.open()`&nbsp;:
+L'exception est que si l'appel `document.write()` est intégré dans une balise HTML `<script>` en incise, alors il ne déclenche pas automatiquement l'appel à `document.open()`&nbsp;:
 
 ```html
 <script>
@@ -68,13 +68,13 @@ L'exception est que si l'appel `document.write()` est intégré dans une balise 
 </script>
 ```
 
-`document.write()` (et {{DOMxRef("document.writeln")}}) ne peut pas être utilisé avec XML ou XHTML, et toute tentative de le faire lèvera une exception `InvalidStateError`.
+`document.write()` (et {{DOMxRef("document.writeln")}}) ne peut pas être utilisé avec XML ou XHTML, et toute tentative de le faire lève une exception `InvalidStateError`.
 C'est le cas si l'on ouvre un fichier local avec l'extension «&nbsp;.xhtml&nbsp;» ou pour tout document servi avec le type MIME `application/xhtml+xml`.
 Plus d'informations sont disponibles dans la [FAQ XHTML du W3C <sup>(angl.)</sup>](https://www.w3.org/MarkUp/2004/xhtml-faq#docwrite).
 
-L'utilisation de `document.write()` dans les scripts [différés](/fr/docs/Web/HTML/Reference/Elements/script#defer) ou [asynchrones](/fr/docs/Web/HTML/Reference/Elements/script#async) est ignorée et vous obtiendrez dans la console d'erreurs un message du type «&nbsp;Un appel à `document.write()` depuis un script externe chargé de manière asynchrone a été ignoré&nbsp;».
+L'utilisation de `document.write()` dans les scripts [différés](/fr/docs/Web/HTML/Reference/Elements/script#defer) ou [asynchrones](/fr/docs/Web/HTML/Reference/Elements/script#async) est ignorée et vous obtenez dans la console d'erreurs un message du type «&nbsp;Un appel à `document.write()` depuis un script externe chargé de manière asynchrone a été ignoré&nbsp;».
 
-Dans Edge uniquement, appeler `document.write()` plus d'une fois dans un {{HTMLElement("iframe")}} provoque l'erreur «&nbsp;SCRIPT70: Permission denied&nbsp; ».
+Dans Edge uniquement, appeler `document.write()` plus d'une fois dans un {{HTMLElement("iframe")}} provoque l'erreur «&nbsp;SCRIPT70: Permission denied&nbsp;».
 
 ### Considérations de sécurité
 
@@ -82,7 +82,7 @@ La méthode peut être un vecteur pour des attaques de [script inter-site (XSS)]
 Même si la méthode peut empêcher l'exécution des éléments HTML {{HTMLElement("script")}} lorsqu'ils sont injectés dans certains navigateurs (voir [Intervenir contre document.write() <sup>(angl.)</sup>](https://developer.chrome.com/blog/removing-document-write/) pour Chrome), elle reste vulnérable à de nombreuses autres manières dont des attaquant·e·s peuvent composer du HTML pour exécuter du JavaScript malveillant.
 
 Vous pouvez atténuer ces problèmes en passant toujours des objets {{DOMxRef("TrustedHTML")}} au lieu de chaînes de caractères, et en [appliquant des types de confiance](/fr/docs/Web/API/Trusted_Types_API#utiliser_une_csp_pour_appliquer_les_types_de_confiance) en utilisant la directive CSP [`require-trusted-types-for`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for).
-Cela garantit que l'entrée est passée par une fonction de transformation, qui a la possibilité de [nettoyer](/fr/docs/Web/Security/Attacks/XSS#assainissement) l'entrée pour supprimer les balises potentiellement dangereuses (comme les éléments {{HTMLElement("script")}} et les attributs de gestionnaire d'événements), avant qu'elle ne soit injectée.
+Cela garantit que l'entrée est passée par une fonction de transformation, qui a la possibilité de [nettoyer](/fr/docs/Web/Security/Attacks/XSS#assainissement) l'entrée pour supprimer les balises potentiellement dangereuses (comme les éléments {{HTMLElement("script")}} et les attributs de gestionnaire d'évènements), avant qu'elle ne soit injectée.
 
 ## Exemples
 
@@ -105,7 +105,7 @@ Cela remplace le document dans la zone d'exemple, y compris le HTML original du 
 
 Nous utilisons d'abord la propriété {{DOMxRef("Window.trustedTypes")}} pour accéder à la {{DOMxRef("TrustedTypePolicyFactory")}} globale, et appelons sa méthode {{DOMxRef("TrustedTypePolicyFactory/createPolicy","createPolicy()")}} pour définir une politique nommée `"docPolicy"`.
 
-La nouvelle politique définit une fonction de transformation `createHTML()` pour créer les objets {{DOMxRef("TrustedHTML")}} que nous passerons à la méthode `write()`.
+La nouvelle politique définit une fonction de transformation `createHTML()` pour créer les objets {{DOMxRef("TrustedHTML")}} que nous passons à la méthode `write()`.
 Cette méthode peut traiter la chaîne de caractères d'entrée comme elle le souhaite&nbsp;: l'API Trusted Types exige seulement que l'entrée passe par une fonction de transformation de politique, sans imposer de traitement particulier.
 
 On utilisera cette méthode pour [assainir](/fr/docs/Web/Security/Attacks/XSS#assainissement) l'entrée en supprimant des éléments potentiellement dangereux tels que les balises {{HTMLElement("script")}} ou les attributs gestionnaires d'évènements.
@@ -184,7 +184,7 @@ remplacer.addEventListener("click", () => {
 #### Résultats
 
 Appuyez sur le bouton et constatez que tous les éléments HTML sont injectés.
-Cela inclut l'élément HTML {{HTMLElement("script")}}, qui dans une application réelle aurait pu exécuter un code nuisible.
+Cela inclut l'élément HTML {{HTMLElement("script")}}, qui dans une application réelle peut exécuter un code nuisible.
 
 {{EmbedLiveSample("Écrire des chaînes de caractères")}}
 

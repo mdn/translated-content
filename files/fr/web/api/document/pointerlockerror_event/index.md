@@ -3,7 +3,7 @@ title: "Document : évènement pointerlockerror"
 short-title: pointerlockerror
 slug: Web/API/Document/pointerlockerror_event
 l10n:
-  sourceCommit: f5e710f5c620c8d3c8b179f3b062d6bbdc8389ec
+  sourceCommit: 1c322acc575d927494ecff49c04159ba34aec781
 ---
 
 {{APIRef("Pointer Lock API")}}
@@ -14,11 +14,15 @@ Cet évènement n'est pas annulable et ne se propage pas.
 
 ## Syntaxe
 
-Utiliser le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définir une propriété de gestionnaire d'évènement.
+Utiliser le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("pointerlockerror", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènement](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onpointerlockerror = (event) => { }
 ```
 
@@ -38,7 +42,7 @@ document.addEventListener("pointerlockerror", (event) => {
 });
 ```
 
-Utilisation de la propriété de gestionnaire d'évènement `onpointerlockerror`&nbsp;:
+Utilisation de la propriété de gestionnaire d'évènement `onpointerlockerror` (mais notez que cela remplace les autres écouteurs d'évènements ajoutés en utilisant `onpointerlockerror`, le cas échéant)&nbsp;:
 
 ```js
 document.onpointerlockerror = (event) => {
