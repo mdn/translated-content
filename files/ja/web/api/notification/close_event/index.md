@@ -1,27 +1,36 @@
 ---
 title: "Notification: close イベント"
+short-title: close
 slug: Web/API/Notification/close_event
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{securecontext_header}}
+{{APIRef("Web Notifications")}}{{securecontext_header}} {{AvailableInWorkers}}
 
-**`close`** は {{domxref("Notification")}} インターフェイスのイベントで、 {{domxref("Notification")}} が閉じるときに発生します。
+**`close`** は {{domxref("Notification")}} インターフェイスのイベントで、{{domxref("Notification")}} が閉じられたときに発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} のようなメソッドで使うか、イベントハンドラープロパティを設定するかしてください。
+{{domxref("EventTarget/addEventListener", "addEventListener()")}} でこのイベント名を使用してください。
 
-```js
-addEventListener("close", (event) => {});
+```js-nolint
+addEventListener("close", (event) => { })
+```
 
-onclose = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入してください。
+
+```js-nolint
+onclose = (event) => { }
 ```
 
 ## イベント型
 
 一般的な {{domxref("Event")}} です。
+
+## 仕様書
+
+{{Specifications}}
 
 ## ブラウザーの互換性
 
@@ -29,5 +38,4 @@ onclose = (event) => {};
 
 ## 関連情報
 
-- {{domxref("Notification")}}
 - [通知 API の使用](/ja/docs/Web/API/Notifications_API/Using_the_Notifications_API)
