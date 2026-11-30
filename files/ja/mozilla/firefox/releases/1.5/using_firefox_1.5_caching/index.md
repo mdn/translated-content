@@ -1,96 +1,97 @@
 ---
-title: Using Firefox 1.5 caching
+title: "Firefox 1.5 のキャッシュの使用"
 slug: Mozilla/Firefox/Releases/1.5/Using_Firefox_1.5_caching
+l10n:
+  sourceCommit: c61fd478259d34aa4fd6ac4cbf9b7d64a78aff43
 ---
 
-## はじめに
+Firefox 1.5 は、ブラウザーセッション中、JavaScript の状態も含めてウェブページ全体をメモリー内にキャッシュします。訪問済みのページ間を戻ったり進んだりするときにページを読み込む必要はなく、JavaScript の状態も保持されます。この機能は **bfcache**（バック/フォワードキャッシュ）とも呼ばれ、ページ移動をとても速くします。このキャッシュはユーザーがブラウザーを閉じるまで保持されます。
 
-[Firefox 1.5](/ja/Firefox_1.5_for_developers) ではウェブページ全体をその JavaScript の状態も含めてメモリー内にキャッシュし、1 つのブラウザーセッションとして使用します。訪問したページ間の戻る、進むという動作にページのロードが不要になり、JavaScript の状態も保存されます。この機能によってページナビゲーションが非常に高速化します。この機能は **bfcache**（"Back-Forward Cache" のこと）と呼ばれることもあります。このキャッシュ状態はユーザーがブラウザーを閉じるまで保存されます。
+Firefox がページをキャッシュしない場合があります。ページがキャッシュされない一般的なプログラム上の理由を以下に示します。
 
-Firefox がページをキャッシュしない場合があります。ページがキャッシュされないプログラム的な理由でよくあるものをいくつか以下に示します。
+- ページに `unload` または `beforeunload` ハンドラーがある
+- ページに "Cache-Control: no-store" が設定されている
+- サイトが HTTPS で、ページに次のいずれかが設定されている
+  - "Cache-Control: no-cache"
+  - "Pragma: no-cache"
+  - "Expires: 0"、または "Date" ヘッダーの値より過去の日付を指定する "Expires"（ただし、"Cache-Control: max-age=" も指定されている場合を除く）
 
-- ページが `unload` ハンドラーを使用している
-- ページが "cache-control: no-store" をセットしている
-- ページが "cache-control: no-cache" をセットしていて、サイトが HTTPS である
-- ページが完全にはロードされないまま、ユーザーがそのページから去るナビゲートをする
-- トップレベルのページにキャッシュ不可能なフレームがある
-- ページがフレーム内にあり、ユーザーがそのフレーム内に新しいページをロードする（この場合、ユーザーがそのページから去るナビゲートをするとそのフレームに最後にロードされたコンテンツがキャッシュされる）
+- ユーザーがページを離れるときにページの読み込みが完了していない、または他の理由でネットワークリクエスト（例: `XMLHttpRequest`）が保留中である
+- ページで IndexedDB トランザクションが実行中である
+- トップレベルのページに、ここに挙げた理由でキャッシュできないフレーム（例: {{HTMLElement("iframe")}}）が含まれている
+- ページがフレーム内にあり、ユーザーがそのフレーム内に新しいページを読み込む（この場合、ユーザーがそのページから離れると、フレームに最後に読み込まれたコンテンツがキャッシュされる）
 
-この新しいキャッシュ機能により、ページロードの挙動が変わります。ウェブ作者は次のことをしたいと思うことがあるでしょう。
+この新しいキャッシュ機能によりページ読み込み時の挙動が変わるため、ウェブ開発者は次のようなことをしたい場合があります。
 
-- ナビゲートされたことがあるページであることを知ること（そのページがユーザーのキャッシュからロードされるとき）
-- ユーザーがそのページを去るときのページの挙動を定義すること（ページがキャッシュされるようになっている間）
+- ページに移動してきたことを知ること（ユーザーのキャッシュから読み込まれた場合）
+- ユーザーがページを離れるときの挙動を定義すること（ページをキャッシュ可能な状態に保ちながら）
 
-ブラウザーの 2 つの新しいイベントによってウェブ作者はそのどちらもできるようになります。
+ブラウザーの 2 つの新しいイベントによって、これらの両方を実現できます。
 
 ## ブラウザーの新しいイベント
 
-これらの新しいイベントを使用すると、そのページは他のブラウザーでは今までどおりにきちんと表示され（過去の Firefox、Internet Explorer、Opera、Safari でテスト済み）、Firefox 1.5 でロードしたときにこの新しいキャッシュ機能が使用されるようになります。
+これらの新しいイベントを使用すると、ページは他のブラウザー（以前のバージョンの Firefox、Internet Explorer、Opera、Safari でテスト済み）でもこれまでどおり正しく表示され、Firefox 1.5 で読み込まれたときには新しいキャッシュ機能を利用できます。
+
+注: 2009 年 10 月時点で、Safari の開発版もこれらの新しいイベントに対応しました（[WebKit のバグ](https://webkit.org/b/28758)を参照）。
 
 ウェブページの標準的な挙動は次のとおりです。
 
-1. ユーザーがページにナビゲートする。
-2. ページロード時にインラインスクリプトが実行される。
-3. ページがロードされると `onload` ハンドラーが実行される。
+1. ユーザーがページに移動する。
+2. ページの読み込み中にインラインスクリプトが実行される。
+3. ページが読み込まれると `onload` ハンドラーが実行される。
 
-4 ステップ目があるページもあります。ページが `unload` ハンドラーを使用していると、ユーザーがそのページから去るナビゲートをするときにそれが実行されます。`unload` ハンドラーが存在しているとそのページはキャッシュされません。
+4 ステップ目があるページもあります。ページに `unload` または `beforeunload` ハンドラーがある場合、ユーザーがそのページから離れるときにそのハンドラーが実行されます。`unload` ハンドラーがあるページはキャッシュされません。
 
-ユーザーがキャッシュされたページにナビゲートしたとき、インラインスクリプトと `onload` ハンドラーは実行されません（ステップ 2 および 3）。ほとんどの場合、これらのスクリプトの効果が保存されているためです。
+ユーザーがキャッシュされたページに移動すると、インラインスクリプトと `onload` ハンドラーは実行されません（ステップ 2 および 3）。ほとんどの場合、これらのスクリプトの効果が保存されているためです。
 
-そのページにユーザーがナビゲートするたびにロード中に実行されるようにしたいスクリプトや他の動作がそのページに含まれている場合、あるいはいつユーザーがキャッシュされたページにナビゲートしたかを知りたい場合は、新しい `pageshow` イベントを使用します。
+ユーザーがページに移動するたびに実行したいスクリプトや動作がページに含まれている場合、またはユーザーがキャッシュされたページに移動したことを知りたい場合は、新しい `pageshow` イベントを使用します。
 
-ユーザーがそのページから去るナビゲートをするときに実行されるようにしたい動作があるものの、この新しいキャッシュ機能を生かしたく、さらにそれゆえに unload ハンドラーを使用したくないという場合は、新しい `pagehide` イベントを使用します。
+ユーザーがそのページから離れるときに実行したい動作があるものの、この新しいキャッシュ機能を利用するために `unload` ハンドラーを使いたくない場合は、新しい `pagehide` イベントを使用します。
 
 ### pageshow イベント
 
-このイベントは `load` イベントと同じように動作しますが、ページがロードされるたびに実行される点で異なります（一方、Firefox 1.5 ではページがキャッシュからロードされたときには `load` イベントは発動しません）。初めてページがロードされるとき、`load` イベントの発動直後に `pageshow` イベントが発動します。`pageshow` イベントは 初回ロード時には `false` がセットされる `persisted` という真偽値プロパティを使用します。初回ロードでなければ `true` がセットされます（つまり、そのページがキャッシュされているときに true がセットされます）。
+このイベントは `load` イベントと同じように動作しますが、ページが読み込まれるたびに発生する点が異なります（Firefox 1.5 では、ページがキャッシュから読み込まれたときに `load` イベントは発生しません）。ページが初めて読み込まれるとき、`load` イベントの直後に `pageshow` イベントが発生します。`pageshow` イベントには `persisted` という論理値のプロパティがあり、初回読み込み時には `false`、それ以外の場合は `true` が設定されます（つまり、ページがキャッシュされているときは `true` です）。
 
-ページロードのたびに実行したい JavaScript は `pageshow` イベントの発動時に実行されるようにセットします。
+ページが読み込まれるたびに実行したい JavaScript は、`pageshow` イベントが発生したときに実行されるように設定します。
 
-この記事で後に示すサンプルのように、JavaScript の関数を `pageshow` イベントの一部として呼び出す場合、`pageshow` イベントを `load` イベントの一部として呼び出すことで、ページが Firefox 1.5 以外のブラウザーでロードされたときにもその関数を呼び出せるようになります。
+この記事の後半に示すサンプルのように、`pageshow` イベント内で JavaScript 関数を呼び出す場合は、`load` イベント内でも `pageshow` イベントを呼び出すことで、Firefox 1.5 以外のブラウザーでページが読み込まれたときにもその関数を呼び出せます。
 
 ### pagehide イベント
 
-ユーザーがそのページから去るナビゲートをするときに実行する動作を定義したいものの、`unload` イベント（そのページがキャッシュされなくなる）を使用したくないという場合は、新しい `pagehide` イベントを使用することができます。`pageshow` のように、`pagehide` イベントは `persisted` という真偽値プロパティを使用します。このプロパティは、ブラウザーがそのページをキャッシュしていなければ `false` がセットされ、ブラウザーがそのページをキャッシュしていれば `true` がセットされます。このプロパティに `false` がセットされているとき、`unload` があれば `pagehide` イベントの直後にそれが発動します。
+ユーザーがそのページから離れるときに実行する動作を定義したいものの、ページがキャッシュされなくなる `unload` イベントを使いたくない場合は、新しい `pagehide` イベントを使用できます。`pageshow` と同様に、`pagehide` イベントには `persisted` という論理値のプロパティがあります。ブラウザーがページをキャッシュしない場合は `false`、キャッシュする場合は `true` が設定されます。このプロパティが `false` のとき、`unload` ハンドラーがあれば `pagehide` イベントの直後に実行されます。
 
-Firefox 1.5 は、そのページの初回ロード時と同じ順番でロードに関するイベントをシミュレートします。フレームはトップレベルの文書と同じように扱われます。そのページにフレームがあると、キャッシュされたページがロードされるときに次のことが起こります。
+Firefox 1.5 は、ページの初回読み込み時と同じ順序で読み込みイベントをシミュレートします。フレームはトップレベルの文書と同じように扱われます。ページにフレームがある場合、キャッシュされたページが読み込まれるときに次のことが起こります。
 
-- メイン文書で `pageshow` イベントが発動する前に、各フレームから `pageshow` イベントが発動する。
-- ユーザーがキャッシュされたページから去るナビゲートをすると、メイン文書で `pagehide` イベントが発動する前に、各フレームから `pagehide` イベントが発動する。
-- 単一のフレーム内でのナビゲーションについては、影響を受けるフレームでのみイベントが発動する。
+- メイン文書で `pageshow` イベントが発生する前に、各フレームで `pageshow` イベントが発生する。
+- ユーザーがキャッシュされたページから離れるとき、メイン文書で `pagehide` イベントが発生する前に、各フレームで `pagehide` イベントが発生する。
+- 単一のフレーム内でナビゲーションが発生した場合、影響を受けるフレームでのみイベントが発生する。
 
 ## サンプルコード
 
-下のサンプルは `load` イベントと `pageshow` イベントの両方を使用したページです。このサンプルページは次のような挙動をとります。
+次のサンプルは `load` イベントと `pageshow` イベントの両方を使用するページです。このページは次のように動作します。
 
-- Firefox 1.5 以外のブラウザーでは、次のことがページロードのたびに起こる：`load` イベントが `onLoad` 関数をトリガする。`onLoad` 関数は `onPageShow` 関数を呼び出す（付随する関数はもちろんのこと）。
-
-<!---->
-
-- Firefox 1.5 では、初めてそのページがロードされるときに他のブラウザーと同じように `load` イベントが発動する。さらに `pageshow` イベントが発動し、`persisted` に `false` がセットされるために他のアクションは生じない。
-
-<!---->
-
-- Firefox 1.5 では、キャッシュからページがロードされるときは `pageshow` イベントだけが発動する。`persisted` には `true` がセットされるため、`onPageShow` 関数内の JavaScript アクションだけがトリガされる。
+- Firefox 1.5 以外のブラウザーでは、ページが読み込まれるたびに `load` イベントが `onLoad` 関数を呼び出します。この関数は `onPageShow` 関数と、ほかの関数も呼び出します。
+- Firefox 1.5 では、ページの初回読み込み時に他のブラウザーと同様に `load` イベントが発生します。さらに `pageshow` イベントも発生しますが、`persisted` は `false` なので、追加の動作はありません。
+- Firefox 1.5 では、ページがキャッシュから読み込まれると `pageshow` イベントだけが発生します。`persisted` は `true` なので、`onPageShow` 関数内の JavaScript の処理だけが実行されます。
 
 この例では次のことが起こります。
 
-- ページはロードされるたびに現在日時を算出し、表示する。この計算には秒とミリ秒が含まれるため、機能のテストが簡単になる。
-- ページの初回ロード時にカーソルがフォームの Name フィールドに移動する。Firefox 1.5 では、ユーザーがそのページに戻るナビゲートをすると、カーソルはユーザーがそのページから去るナビゲートをしたときにあったフィールドに残る。他のブラウザーではカーソルは Name フィールドに戻る。
+- ページが読み込まれるたびに現在の日付と時刻を計算して表示します。秒とミリ秒も含めるため、この機能を簡単にテストできます。
+- ページを初めて読み込むと、フォームの `Name` フィールドにカーソルが移動します。Firefox 1.5 では、ユーザーがページに戻ると、ページを離れたときにカーソルがあったフィールドに残ります。他のブラウザーでは、カーソルは `Name` フィールドに戻ります。
 
 ```html
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<!doctype html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
   <head>
-    <title>Order query : Firefox 1.5 Example</title>
+    <title>Order query Firefox 1.5 Example</title>
     <style type="text/css">
       body,
       p {
-        font-family: Verdana, sans-serif;
+        font-family: "Verdana", sans-serif;
         font-size: 12px;
       }
     </style>
-    <script type="text/javascript">
+    <script>
       function onLoad() {
         loadOnlyFirst();
         onPageShow();
@@ -98,7 +99,6 @@ Firefox 1.5 は、そのページの初回ロード時と同じ順番でロー�
 
       function onPageShow() {
         // 現在時刻の算出
-
         var currentTime = new Date();
         var year = currentTime.getFullYear();
         var month = currentTime.getMonth() + 1;
@@ -121,7 +121,7 @@ Firefox 1.5 は、そのページの初回ロード時と同じ順番でロー�
           sec +
           ":" +
           mil;
-        document.getElementById("timefield").value = displayTime;
+        document.getElementById("time-field").value = displayTime;
       }
 
       function loadOnlyFirst() {
@@ -136,8 +136,8 @@ Firefox 1.5 は、そのページの初回ロード時と同じ順番でロー�
       name="zipForm"
       action="http://www.example.com/formresult.html"
       method="get">
-      <label for="timefield">Date and time:</label>
-      <input type="text" id="timefield" /><br />
+      <label for="time-field">Date and time:</label>
+      <input type="text" id="time-field" /><br />
       <label for="name">Name:</label>
       <input type="text" id="name" /><br />
       <label for="address">Email address:</label>
@@ -150,38 +150,51 @@ Firefox 1.5 は、そのページの初回ロード時と同じ順番でロー�
 </html>
 ```
 
-一方、上記のページが `pageshow` イベントをリスンせず、すべての計算を `load` イベントの一部として扱う（そして代わりに下のサンプルコード片で置き換える）ものだとすると、ユーザーがそのページから去るナビゲーションをするとカーソル位置も日時も Firefox 1.5 にキャッシュされます。ユーザーがそのページに戻ると、キャッシュされた日時が表示されます。
+対照的に、上記のページで `pageshow` イベントを待ち受けせず、すべての計算を `load` イベント内で行う（下のコード片のように実装する）場合、ユーザーがページを離れると、Firefox 1.5 はカーソル位置と日時の両方をキャッシュします。ユーザーがページに戻ると、キャッシュされた日時が表示されます。
 
 ```html
-<script>
-function onLoad() {
-  loadOnlyFirst();
+<head>
+  <script>
+    function onLoad() {
+      loadOnlyFirst();
 
-// 現在時刻の算出
-  var currentTime= new Date();
-  var year = currentTime.getFullYear();
-  var month = currentTime.getMonth()+1;
-  var day = currentTime.getDate();
-  var hour=currentTime.getHours();
-  var min=currentTime.getMinutes();
-  var sec=currentTime.getSeconds();
-  var mil=currentTime.getMilliseconds();
-  var displayTime = (month + "/" + day + "/" + year + " " +
-    hour + ":" + min + ":" + sec + ":" + mil);
-  document.getElementById("timefield").value=displayTime;
-}
+      // 現在時刻を計算
+      var currentTime = new Date();
+      var year = currentTime.getFullYear();
+      var month = currentTime.getMonth() + 1;
+      var day = currentTime.getDate();
+      var hour = currentTime.getHours();
+      var min = currentTime.getMinutes();
+      var sec = currentTime.getSeconds();
+      var mil = currentTime.getMilliseconds();
+      var displayTime =
+        month +
+        "/" +
+        day +
+        "/" +
+        year +
+        " " +
+        hour +
+        ":" +
+        min +
+        ":" +
+        sec +
+        ":" +
+        mil;
+      document.getElementById("time-field").value = displayTime;
+    }
 
-function loadOnlyFirst() {
-  document.zipForm.name.focus();
-}
-</script>
+    function loadOnlyFirst() {
+      document.zipForm.name.focus();
+    }
+  </script>
 </head>
 
-<body onload="onLoad();">
+<body onload="onLoad();"></body>
 ```
 
 ## Firefox 用拡張機能の開発
 
-Firefox 1.5 の [拡張機能](/ja/Building_an_Extension) はこのキャッシュ機能を許容するものである必要があります。1.5 とそれより前のバージョンの両方と互換性を持つ Firefox の拡張機能を開発したいのであれば、キャッシュされるようにするトリガについては `load` イベントをリスンし、キャッシュされないようにするトリガについては `pageshow` イベントをリスンしてください。
+Firefox 1.5 の[拡張機能](/ja/docs/Mozilla/Add-ons)は、このキャッシュ機能に対応する必要があります。Firefox 1.5 以前のバージョンと互換性のある拡張機能を開発する場合、キャッシュ可能な動作については `load` イベントを、キャッシュすべきでない動作については `pageshow` イベントを待ち受けしてください。
 
-例えば Firefox 用 Google ツールバーは、1.5 とそれより前のバージョンの両方と互換性を持たせるためには、autolink 関数については `load` イベントをリスンすべきであり、PageRank 関数については `pageshow` イベントをリスンすべきです。
+たとえば、Firefox 用 Google ツールバーを Firefox 1.5 以前のバージョンとも互換にするには、autolink 関数では `load` イベントを、PageRank 関数では `pageshow` イベントを待ち受けする必要があります。
