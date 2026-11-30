@@ -1,19 +1,21 @@
 ---
-title: Notification.timestamp
+title: "Notification: timestamp プロパティ"
+short-title: timestamp
 slug: Web/API/Notification/timestamp
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: e4c0939929e1b3e1fa3fd3da82b827fca3ed4c79
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{SecureContext_Header}}{{SeeCompatTable}}
+{{APIRef("Web Notifications")}}{{SecureContext_Header}}{{SeeCompatTable}} {{AvailableInWorkers}}
 
-**`timestamp`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、 {{domxref("Notification.Notification","Notification()")}} コンストラクターの `timestamp` オプションで指定された数値を返します。
+**`timestamp`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、{{domxref("Notification.Notification","Notification()")}} コンストラクターの `timestamp` オプションで指定された数値を返します。
 
-通知のタイムスタンプは、 UTC の 1970 年 1 月 1 日 0 時 0 分 0 秒からの経過ミリ秒数で、通知が作成された時刻、または通知に関連づけたい任意のタイムスタンプを表します。例えば、予定されている会議のタイムスタンプは未来に設定することができ、一方、見逃したメッセージのタイムスタンプは過去に設定することができます。
+通知のタイムスタンプは、 UTC の 1970 年 1 月 1 日 0 時 0 分 0 秒からの経過ミリ秒数で、通知が作成された時刻、または通知に関連づけたい任意のタイムスタンプを表します。
+例えば、予定されている会議のタイムスタンプは未来に設定されることがあり、一方、見逃したメッセージのタイムスタンプは過去に設定されることがあります。
 
 ## 値
 
-数値で、[Unix 時刻](/ja/docs/Glossary/Unix_time)として指定されたタイムスタンプを（ミリ秒単位で）表します。
+ミリ秒単位の {{glossary("Unix time", "Unix 時刻")}}で表したタイムスタンプの数値です。
 
 ## 例
 
@@ -23,13 +25,13 @@ l10n:
 const dts = Math.floor(Date.now());
 
 const options = {
-  body: "Do you like my body?",
+  body: "コードの提出に対して、新しいレビューコメントが 3 件追加されました。",
   timestamp: dts,
 };
 
-const n = new Notification("Test notification", options);
+const n = new Notification("レビューに関する新しいアクティビティ", options);
 
-console.log(n.timestamp); // should log original timestamp
+console.log(n.timestamp); // タイムスタンプをログ出力
 ```
 
 ## 仕様書
