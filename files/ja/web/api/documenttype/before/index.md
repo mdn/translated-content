@@ -35,7 +35,7 @@ before(param1, param2, /* … ,*/ paramN)
 
 ### 条件付きコメントの追加
 
-コメントノードは doctype 宣言の前でも有効ですが、 IE で互換モードになることを考えるとお勧めできません。[条件付きコメント](https://www.sitepoint.com/internet-explorer-conditional-comments/)は IE で有効です。
+コメントノードは doctype 宣言の前でも有効ですが、IE で互換モードになることを考えるとお勧めできません。ただし、[条件付きコメント](https://www.sitepoint.com/internet-explorer-conditional-comments/)であれば IE でも動作します。
 
 ```js
 let docType = document.implementation.createDocumentType("html", "", "");
