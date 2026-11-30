@@ -1,48 +1,49 @@
 ---
 title: "console : méthode statique timeLog()"
+short-title: timeLog()
 slug: Web/API/console/timeLog_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: d0e6d8d712a33b9d3c7a9fb9a8ba85d4dd1b7002
 ---
 
 {{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.timeLog()`** affiche la valeur courante du chronomètre précédemment démarré par un appel à [`console.time()`](/fr/docs/Web/API/console/time_static).
+La méthode statique **`console.timeLog()`** affiche la valeur courante du chronomètre précédemment démarré par un appel à {{DOMxRef("console/time_static", "console.time()")}}.
 
 ## Syntaxe
 
 ```js-nolint
-timeLog()
-timeLog(libelle)
-timeLog(libelle, val1)
-timeLog(libelle, val1, /* …, */ valN)
+console.timeLog()
+console.timeLog(label)
+console.timeLog(label, val1)
+console.timeLog(label, val1, /* …, */ valN)
 ```
 
 ### Paramètres
 
-- `libelle` {{optional_inline}}
-  - : Le nom du chronomètre dont on souhaite afficher la mesure dans la console. Si cet argument est absent, c'est le libellé `"default"` qui est utilisé.
-- `valN` {{optional_inline}}
+- `label` {{Optional_Inline}}
+  - : Le nom du chronomètre dont on souhaite afficher la mesure dans la console. Si cet argument est absent, c'est le libellé «&nbsp;default&nbsp;» qui est utilisé.
+- `valN` {{Optional_Inline}}
   - : Des valeurs additionnelles à afficher dans la console après la mesure temporelle.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
 
 ## Description
 
-La méthode `console.timeLog()` affiche la durée mesurée jusqu'à présent pour un chronomètre.
+La méthode `console.timeLog()` journalise la valeur courante d'un chronomètre.
 
-On peut passer un nom comme argument à cette méthode, ce sera alors la durée du chronomètre (précédemment créé avec un appel à [`console.time()`](/fr/docs/Web/API/console/time_static)) avec ce nom qui sera affichée&nbsp;:
+La méthode peut recevoir le nom d'un chronomètre. Cela essaie de journaliser la valeur d'un chronomètre créé avec ce nom lors d'un appel précédent à {{DOMxRef("console/time_static", "console.time()")}}&nbsp;:
 
 ```js
-console.time("réticulateur de spleens");
+console.time("réticulation des spleens");
 reticulerLesSpleens();
-console.timeLog("réticulateur de spleens");
-// réticulateur de spleens : 650ms
+console.timeLog("réticulation des spleens");
+// réticulation des spleens : 650ms
 ```
 
-Si le nom n'est pas fourni, ce sera la durée du chronomètre par défaut qui sera affiché&nbsp;:
+Si le nom du chronomètre est omis, alors le chronomètre est nommé `"default"`&nbsp;:
 
 ```js
 console.time();
@@ -58,41 +59,41 @@ console.timeLog();
 // default : 780ms
 ```
 
-S'il n'y a pas de chronomètre associé existant, `timeLog()` affichera un avertissement&nbsp;:
+Si aucun chronomètre correspondant n'existe, `console.timeLog()` affiche un avertissement comme suit&nbsp;:
 
 ```plain
 Le minuteur « nom du chronomètre » n'existe pas.
 ```
 
-On peut aussi fournir des valeurs supplémentaires, à afficher après la durée&nbsp;:
+Vous pouvez également fournir des valeurs supplémentaires, à afficher après la durée&nbsp;:
 
 ```js
 console.time();
 reticulerLesSpleens();
-console.timeLog("default", "Coucou", "monde");
-// default : 780ms Coucou monde
+console.timeLog("default", "Bonjour", "le monde");
+// default : 780ms Bonjour le monde
 ```
 
-Voir [la section sur les chronomètres de la documentation de `console`](/fr/docs/Web/API/console#chronomètres) pour plus de détails et d'exemples.
+Voir [Chronomètres](/fr/docs/Web/API/console#chronomètres) dans la documentation pour plus de détails et d'exemples.
 
 ## Exemples
 
 ```js
-console.time("ma mesure de temps");
+console.time("temps de réponse");
 alert("Cliquez pour continuer");
-console.timeLog("ma mesure de temps");
-alert("Faire d'autres trucs…");
-console.timeEnd("ma mesure de temps");
+console.timeLog("temps de réponse");
+alert("Faire un tas d'autres choses…");
+console.timeEnd("temps de réponse");
 ```
 
-Avec le fragment de code ci-avant, on affichera le temps écoulé après que la personne a fermé la première fenêtre modale, puis le temps total pris pour fermer les deux fenêtres&nbsp;:
+Le résultat de l'exemple ci-dessus montre le temps mis par l'utilisateur·ice pour fermer la première boîte d'alerte, suivi du temps cumulé mis par l'utilisateur·ice pour fermer les deux alertes&nbsp;:
 
 ```plain
-ma mesure de temps : 1287 ms
-ma mesure de temps : 2808 ms - chronomètre arrêté
+temps de réponse : 1287 ms
+temps de réponse : 2808 ms - chronomètre arrêté
 ```
 
-On notera que le nom du chronomètre est affiché avec la durée lors de l'appel à `timeLog()`, puis lors de l'arrêt. Quand on appelle `timeEnd()`, on a en plus le message «&nbsp;chronomètre arrêté&nbsp;» qui précise que le chronomètre est terminé.
+Notez que le nom du chronomètre s'affiche lorsque la valeur du chronomètre est journalisée avec `console.timeLog()` et de nouveau lorsqu'il est arrêté. De plus, l'appel à `console.timeEnd()` contient l'information supplémentaire, «&nbsp;chronomètre arrêté&nbsp;» pour qu'il soit évident que le chronomètre ne mesure plus le temps.
 
 ## Spécifications
 
@@ -104,5 +105,6 @@ On notera que le nom du chronomètre est affiché avec la durée lors de l'appel
 
 ## Voir aussi
 
-- [`console.time()`](/fr/docs/Web/API/console/time_static)
-- [`console.timeEnd()`](/fr/docs/Web/API/console/timeEnd_static)
+- La méthode statique {{DOMxRef("console/time_static", "console.time()")}}
+- Voir {{DOMxRef("console/timeEnd_static", "console.timeEnd()")}} pour des exemples supplémentaires
+- [La documentation de Node.js pour `console.timeLog()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consoletimeloglabel-data)
