@@ -1,5 +1,5 @@
 ---
-title: "HTTP リクエストの優先度の変更（標準外）"
+title: HTTP リクエストの優先度の変更（標準外）
 slug: Mozilla/Firefox/Releases/1.5/Changing_the_priority_of_HTTP_requests
 l10n:
   sourceCommit: 594ae0d4ffb6326a9529fe366d30ca633309ee30
