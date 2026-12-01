@@ -1,5 +1,5 @@
 ---
-title: "Firefox 1.5 のキャッシュの使用"
+title: Firefox 1.5 のキャッシュの使用
 slug: Mozilla/Firefox/Releases/1.5/Using_Firefox_1.5_caching
 l10n:
   sourceCommit: c61fd478259d34aa4fd6ac4cbf9b7d64a78aff43
