@@ -58,7 +58,7 @@ l10n:
 - {{domxref("File System API", "ファイルシステム API", "", "nocode")}}
 - {{domxref("Idle Detection API", "", "", "nocode")}}
 - {{domxref("IndexedDB API", "", "", "nocode")}}
-- {{domxref("Media Capabilities API", "", "", "nocode")}}
+- {{domxref("Media Capabilities API", "メディア能力 API", "", "nocode")}}
 - {{domxref("Media Source Extensions API", "", "", "nocode")}} （専用ワーカーのみ）
 - {{domxref("Network Information API", "", "", "nocode")}}
 - {{domxref("Notifications API", "", "", "nocode")}}

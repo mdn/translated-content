@@ -53,4 +53,4 @@ console.log(el.type); // 出力結果: "video/webp"
 - {{htmlelement("video")}}
 - [ウェブ上のメディア形式](/ja/docs/Web/Media/Guides/Formats)
 - [ウェブ開発者向けの重要な MIME タイプ](/ja/docs/Web/HTTP/Guides/MIME_types#ウェブ開発者向けの重要な_mime_タイプ)
-- [Media Capabilities API](/ja/docs/Web/API/Media_Capabilities_API)
+- [メディア能力 API](/ja/docs/Web/API/Media_Capabilities_API)
