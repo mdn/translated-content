@@ -1,5 +1,5 @@
 ---
-title: "Deer Park Alpha の新機能"
+title: Deer Park Alpha の新機能
 slug: Mozilla/Firefox/Releases/1.5/What_s_new_in_1.5_alpha
 l10n:
   sourceCommit: f5ea8950d5cc7bc42691e0bb8a3e634160814bac
