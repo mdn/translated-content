@@ -101,7 +101,7 @@ El segundo tipo de hojas de transformación que soporta Gecko son las hojas de e
 - [round()](/es/XPath/Funciones/round) _(soportado)_
 - [starts-with()](/es/XPath/Funciones/starts-with) _(soportado)_
 - [string()](/es/XPath/Funciones/string) _(soportado)_
-- [string-lenght()](/es/XPath/Funciones/string-length) _(soportado)_
+- [string-lenght()](/en-US/docs/Web/XML/XPath/Reference/Functions/string-length) _(soportado)_
 - [substring()](/es/XPath/Funciones/substring) _(soportado)_
 - [substring-after()](/es/XPath/Funciones/substring-after) _(soportado)_
 - [substring-before()](/es/XPath/Funciones/substring-before) _(soportado)_
