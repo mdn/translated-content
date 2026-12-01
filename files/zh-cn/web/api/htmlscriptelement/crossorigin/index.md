@@ -15,7 +15,7 @@ l10n:
 一个指定在获取资源时要使用的 CORS 模式的关键词字符串。可能的值包括：
 
 - `anonymous` 或空字符串（`""`）
-  - : 由 {{domxref("HTMLScriptElement")}} 发出的请求将使用 `cors` 的 {{domxref("Request.mode", "mode", "", "nocode")}} 模式，以及 `same-origin` 的 {{domxref("Request.credentials", "credentials", "", "nocode")}} 模式。这意味着 CORS 已启用，并且当资源是从加载该文档的同源地址获取时，会发送凭据（credentials）。
+  - : 由 {{domxref("HTMLScriptElement")}} 发出的请求将使用 `cors`  {{domxref("Request.mode", "mode", "", "nocode")}} 模式和 `same-origin`  {{domxref("Request.credentials", "credentials", "", "nocode")}} 模式。这意味着 CORS 已启用，并且当资源是从加载该文档的同源地址获取时，会发送凭据（credentials）。
 - `use-credentials`
   - : 由 {{domxref("HTMLScriptElement")}} 发送的请求将使用 `cors` {{domxref("Request.mode", "mode", "", "nocode")}} 模式和 `include` {{domxref("Request.credentials", "credentials", "", "nocode")}} 模式。该元素请求的所有资源都将使用 CORS，无论获取来自哪个域。
 
