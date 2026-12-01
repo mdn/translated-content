@@ -74,11 +74,11 @@ let result = uneInterface.uneMéthode?.();
 ```
 
 > [!NOTE]
-> S'il est une propriété qui porte ce nom et qui n'est pas une fonction, utiliser `?.` jètera aussi une exception {{jsxref("TypeError")}} (`x.y is not a function`).
+> S'il est une propriété qui porte ce nom et qui n'est pas une fonction, utiliser `?.` jettera aussi une exception {{jsxref("TypeError")}} (`x.y is not a function`).
 
 #### Réaliser des fonctions de rappel optionnelles ou des écouteurs d'évènements
 
-Si vous utilisez des fonctions ou des méthodes de recherche depuis un objet avec [une affectation par décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring#object_destructuring), vous pourriez avoir des valeurs inexistantes que vous ne pouvez appeler comme fonction à moins que vous ayez vérifié leur existance. En utilisant `?.`, vous pourriez vous passer de cette vérification supplémentaire :
+Si vous utilisez des fonctions ou des méthodes de recherche depuis un objet avec [une affectation par décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring#object_destructuring), vous pourriez avoir des valeurs inexistantes que vous ne pouvez appeler comme fonction à moins que vous ayez vérifié leur existence. En utilisant `?.`, vous pourriez vous passer de cette vérification supplémentaire :
 
 ```js
 // ES2019
