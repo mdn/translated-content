@@ -893,7 +893,7 @@ export default mongoose.model("BookInstance", BookInstanceSchema);
 
 ## 関連情報
 
-- [データベース統合](https://expressjs.com/ja/guide/database-integration/)（Express ドキュメント）
+- [データベースの統合](https://expressjs.com/ja/guide/database-integration/)（Express ドキュメント）
 - [Mongoose website](https://mongoosejs.com/)（Mongoose ドキュメント）
 - [Mongoose Guide](https://mongoosejs.com/docs/guide.html)（Mongoose ドキュメント）
 - [Validation](https://mongoosejs.com/docs/validation.html)（Mongoose ドキュメント）
