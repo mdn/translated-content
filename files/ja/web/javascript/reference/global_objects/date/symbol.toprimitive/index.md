@@ -47,9 +47,9 @@ date[Symbol.toPrimitive](hint)
 
 ## 解説
 
-`[Symbol.toPrimitive]()` メソッドは、[強制型変換プロトコル](/ja/docs/Web/JavaScript/Guide/Data_structures#型変換)の一部です。JavaScript は、オブジェクトをプリミティブ値に強制変換する際に、常に `[Symbol.toPrimitive]()` メソッドを優先的に呼び出します。`[Symbol.toPrimitive]()` メソッドを自分で呼び出す必要があることはほとんどありません。JavaScript は、プリミティブ値が期待されるオブジェクトに遭遇した際に、自動的にこのメソッドを呼び出します。
+`[Symbol.toPrimitive]()` メソッドは、[強制型変換プロトコル](/ja/docs/Web/JavaScript/Guide/Data_structures#型の強制変換)の一部です。JavaScript は、オブジェクトをプリミティブ値に強制変換する際に、常に `[Symbol.toPrimitive]()` メソッドを優先的に呼び出します。`[Symbol.toPrimitive]()` メソッドを自分で呼び出す必要があることはほとんどありません。JavaScript は、プリミティブ値が期待されるオブジェクトに遭遇した際に、自動的にこのメソッドを呼び出します。
 
-{{jsxref("Date")}} オブジェクトの `[Symbol.toPrimitive]()` メソッドは、{{jsxref("Date/valueOf", "this.valueOf()")}} を呼び出して数値を返すか、または {{jsxref("Date/toString", "this.toString()")}} を呼び出して文字列を返すことで、プリミティブ値を返します。これは、デフォルトの[プリミティブへの強制変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)処理を上書きして、数値ではなく文字列を返すために存在します。デフォルトでは、プリミティブへの強制変換は {{jsxref("Date/valueOf", "valueOf()")}} を {{jsxref("Date/toString", "toString()")}} の前に呼び出します。独自の `[Symbol.toPrimitive]()` により、`new Date(0) + 1` は `1`（数値）ではなく `"Thu Jan 01 1970 09:00:00 GMT+0900 (日本標準時)1"`（文字列）を返します。
+{{jsxref("Date")}} オブジェクトの `[Symbol.toPrimitive]()` メソッドは、{{jsxref("Date/valueOf", "this.valueOf()")}} を呼び出して数値を返すか、または {{jsxref("Date/toString", "this.toString()")}} を呼び出して文字列を返すことで、プリミティブ値を返します。これは、デフォルトの[プリミティブへの強制変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)処理を上書きして、数値ではなく文字列を返すために存在します。プリミティブへの強制変換は、デフォルトでは {{jsxref("Date/valueOf", "valueOf()")}} を {{jsxref("Date/toString", "toString()")}} より先に呼び出すからです。独自の `[Symbol.toPrimitive]()` により、`new Date(0) + 1` は `1`（数値）ではなく `"Thu Jan 01 1970 09:00:00 GMT+0900 (日本標準時)1"`（文字列）を返します。
 
 ## 例
 

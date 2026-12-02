@@ -40,7 +40,7 @@ toJSON()
 
 `toJSON()` メソッドは、 `Date` オブジェクトが文字列化されると、{{jsxref("JSON.stringify()")}} によって自動的に呼び出されます。このメソッドは、通常、 [JSON](/ja/docs/Glossary/JSON) シリアライズ中に {{jsxref("Date")}} オブジェクトをシリアライズするために使用することを意図しており、 {{jsxref("Date/Date", "Date()")}} コンストラクターを使用して {{jsxref("JSON.parse()")}} の復元関数の中でシリアライズ解除することができます。
 
-このメソッドは、[プリミティブ値に変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)するために、まず、その `this` 値を [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive) (ヒントとして `"number"` を使用)、{{jsxref("Object/valueOf", "valueOf()")}}、{{jsxref("Object/toString", "toString()")}} の各メソッドをこの順で呼び出します。結果が[有限数](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite)でない場合は、 `null` が返されます（これは通常、{{jsxref("Date/valueOf", "valueOf()")}} が {{jsxref("NaN")}} を返す無効な日付に対応します）。それ以外の場合、変換されたプリミティブが数値でないか、有限の数値である場合は、 {{jsxref("Date/toISOString", "this.toISOString()")}} の返値が返されます。
+このメソッドはまず、`this` 値の [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive) (ヒントとして `"number"` を使用)、{{jsxref("Object/valueOf", "valueOf()")}}、{{jsxref("Object/toString", "toString()")}} の各メソッドをこの順で呼び出して、[プリミティブ値に変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)しようとします。結果が[有限数](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite)でない場合は、`null` が返されます（これは通常、{{jsxref("Date/valueOf", "valueOf()")}} が {{jsxref("NaN")}} を返す無効な日付に対応します）。それ以外の場合、変換されたプリミティブが数値でないか、有限の数値である場合は、{{jsxref("Date/toISOString", "this.toISOString()")}} の返値が返されます。
 
 このメソッドは、 `this` の値が有効な {{jsxref("Date")}} オブジェクトであるかどうかを検証しないことに注意してください。ただし、 `Date` 以外のオブジェクトに対して `Date.prototype.toJSON()` を呼び出すと、そのオブジェクトのプリミティブ数値表現が `NaN` であるか、そのオブジェクトが `toISOString()` メソッドを併せて持っている場合を除き、失敗します。
 
