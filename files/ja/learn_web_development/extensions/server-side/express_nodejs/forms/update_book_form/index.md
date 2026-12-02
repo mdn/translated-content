@@ -137,7 +137,7 @@ export const bookUpdatePost = [
 これは、`Book` を作成するときに使用した POST ルートとよく似ています。
 まず、フォームから送信された書籍データを検証・無害化し、それを使って新しい `Book` オブジェクトを作成します（`_id` の値には更新対象のオブジェクトの ID を設定します）。データの検証時にエラーがあった場合は、ユーザーが入力したデータ、エラー、ジャンルと著者の一覧を追加で表示してフォームを再描画します。エラーがない場合は、`Book.findByIdAndUpdate()` を呼び出して `Book` ドキュメントを更新し、その詳細ページにリダイレクトします。
 
-## View
+## ビュー
 
 There is no need to change the view for the form (**views/book_form.pug**) as the same template works for both creating and updating the book.
 
