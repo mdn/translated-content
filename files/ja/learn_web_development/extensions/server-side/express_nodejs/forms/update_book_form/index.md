@@ -1,8 +1,8 @@
 ---
 title: Update Book form
 slug: Learn_web_development/Extensions/Server-side/Express_Nodejs/forms/Update_Book_form
-page-type: learn-module-chapter
-sidebar: learnsidebar
+l10n:
+  sourceCommit: d775e1249487f1a7ab9a8a031c70ca71bc892d63
 ---
 
 {{PreviousMenu("Learn_web_development/Extensions/Server-side/Express_Nodejs/forms/Delete_author_form", "Learn_web_development/Extensions/Server-side/Express_Nodejs/forms")}}
