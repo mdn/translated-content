@@ -2,10 +2,12 @@
 title: <svg>
 slug: Web/SVG/Reference/Element/svg
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<svg>`** は [SVG](/ja/docs/Web/SVG) の要素で、新しい座標系と[ビューポート](/ja/docs/Web/SVG/Reference/Attribute/viewBox)を定義するコンテナーです。これは SVG 文書の最も外側の要素として使用されますが、SVG または HTML 文書の中に SVG の断片を埋め込むためにも使用できます。
+
+この要素は、新しい SVG 文書を作成するためのものです。既存の SVG 文書を URL 経由で別の文書に埋め込む場合は、{{HTMLElement("img")}}、{{HTMLElement("object")}}、または {{SVGElement("image")}} を使用してください。
 
 > [!NOTE]
 > `xmlns` 属性は SVG 文書の最も外側の `svg` 要素、または XML シリアライズによる HTML 文書内にのみ必要です。内部の `svg` 要素や HTML シリアライズによる HTML 文書の内部には不要です。
@@ -15,6 +17,17 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("baseProfile")}} {{deprecated_inline}}
   - : この文書が要求する最小の SVG 言語プロファイルです。
@@ -77,7 +90,7 @@ svg {
 </svg>
 ```
 
-{{EmbedLiveSample('nested_svg-elements', 300, 100)}}
+{{EmbedLiveSample('nested_svg_element', 300, 100)}}
 
 ### 動的なビューポートの単位の使用
 
@@ -139,7 +152,7 @@ svg {
 }
 ```
 
-{{EmbedLiveSample('using_dynamic_viewport_lengths', '100%', 500)}}
+{{EmbedLiveSample('using_dynamic_viewport_units', '100%', 500)}}
 
 iframe の寸法を変更するには、右下の赤い点線の枠のサイズを変更してみてください。
 

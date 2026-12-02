@@ -2,7 +2,7 @@
 title: <textPath>
 slug: Web/SVG/Reference/Element/textPath
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<textPath>`** は [SVG](/ja/docs/Web/SVG) の要素で、{{SVGElement("path")}} 要素の形に沿ってテキストを表示します。
@@ -14,6 +14,17 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
+
 - {{SVGAttr("href")}}
   - : テキストを表示するパスまたは基本図形への URL です。 `path` 属性を設定した場合、 `href` は効果がありません。
     _値の型_: [**\<URL>**](/ja/docs/Web/SVG/Guides/Content_type#url); _デフォルト値_: なし; _アニメーション_: **可**
@@ -23,7 +34,7 @@ l10n:
 - {{SVGAttr("method")}}
   - : パスに沿って個々の文字描画する方法です。
     _値の型_: `align` | `stretch`; _デフォルト値_: `align`; _アニメーション_: **可**
-- {{SVGAttr("path")}} {{Experimental_Inline}}
+- {{SVGAttr("path")}}
   - : テキストが描画されるパスです。
     _値の型_: [**\<path_data>**](/ja/docs/Web/SVG/Reference/Attribute/path#path-data); _デフォルト値_: なし; _アニメーション_: **可**
 - {{SVGAttr("side")}} {{Experimental_Inline}}
@@ -55,7 +66,7 @@ svg {
 
 ```html live-sample___example
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <!-- to hide the path, it is usually wrapped in a <defs> element -->
+  <!-- パスを非表示にするには、通常は <defs> 要素で囲みます -->
   <!-- <defs> -->
   <path
     id="MyPath"

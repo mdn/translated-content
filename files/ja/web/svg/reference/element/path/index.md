@@ -2,16 +2,27 @@
 title: <path>
 slug: Web/SVG/Reference/Element/path
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<path>`** は [SVG](/ja/docs/Web/SVG) の要素で、図形を定義する汎用的な要素です。全ての基本図形は path 要素によって定義することができます。
+**`<path>`** は [SVG](/ja/docs/Web/SVG) の要素で、図形を定義する汎用的な要素です。すべての基本図形は、path 要素によって定義することができます。
 
 ## 使用コンテキスト
 
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("d")}}
   - : この属性は、図形のパスを定義します。

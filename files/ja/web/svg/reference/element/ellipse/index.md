@@ -2,19 +2,30 @@
 title: <ellipse>
 slug: Web/SVG/Reference/Element/ellipse
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<ellipse>`** は [SVG](/ja/docs/Web/SVG) の要素で、 SVG の基本的な図形であり、中心となる座標と x 方向と y 方向の半径両方を指定し、楕円を生成するために使用されます。
+**`<ellipse>`** は [SVG](/ja/docs/Web/SVG) の要素で、SVG の基本図形の一つです。中心の座標と x 軸、y 軸それぞれの半径を指定して楕円を作成します。
 
 > [!NOTE]
-> 楕円要素では楕円の傾きを指定することはできません（例えば、45 度の角度で傾斜した楕円を描画したい場合）が、 {{SVGAttr("transform")}} 属性を使用することで回転させることは可能です。
+> 楕円要素では楕円の傾きを指定することはできません（例えば、45 度の角度で傾斜した楕円を描画したい場合）が、{{SVGAttr("transform")}} 属性を使用することで回転させることは可能です。
 
 ## 使用コンテキスト
 
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_属性)
+
+### 特有の属性
 
 - {{SVGAttr("cx")}}
   - : 楕円の中心の x 座標。

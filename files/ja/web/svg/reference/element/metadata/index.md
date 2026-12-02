@@ -2,7 +2,7 @@
 title: <metadata>
 slug: Web/SVG/Reference/Element/metadata
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<metadata>`** は [SVG](/ja/docs/Web/SVG) の要素で、この要素は SVG コンテンツにメタデータを追加します。メタデータはデータに関する構造化された情報です。`<metadata>` のコンテンツは他の {{Glossary("XML")}} {{Glossary("namespace", "名前空間")}}の要素、例えば {{Glossary("RDF")}}、[FOAF](https://ja.wikipedia.org/wiki/Friend_of_a_Friend) などでなければなりません。
@@ -13,7 +13,10 @@ l10n:
 
 ## 属性
 
-この要素には、グローバル属性のみがあります。
+この要素には、次のグローバル属性のみがあります。
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
 
 ## DOM インターフェイス
 

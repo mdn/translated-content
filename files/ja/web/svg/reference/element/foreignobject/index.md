@@ -2,7 +2,7 @@
 title: <foreignObject>
 slug: Web/SVG/Reference/Element/foreignObject
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<foreignObject>`** は [SVG](/ja/docs/Web/SVG) 要素で、異なる XML 名前空間の要素を含みます。ブラウザーのコンテキストでは、ほとんどの場合 (X)HTML です。
@@ -13,21 +13,32 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
+
 - {{SVGAttr("height")}}
-  - : The height of the foreignObject.
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length)|[**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) ; _デフォルト値_: `auto`; _アニメーション_: **可**
+  - : `foreignObject` の高さです。
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `auto`; _アニメーション_: **可**
 - {{SVGAttr("width")}}
-  - : The width of the foreignObject.
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length)|[**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) ; _デフォルト値_: `auto`; _アニメーション_: **可**
+  - : `foreignObject` の幅です。
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `auto`; _アニメーション_: **可**
 - {{SVGAttr("x")}}
-  - : The x coordinate of the foreignObject.
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length)|[**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) ; _デフォルト値_: `0`; _アニメーション_: **可**
+  - : `foreignObject` の x 座標です。
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr("y")}}
-  - : The y coordinate of the foreignObject.
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length)|[**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) ; _デフォルト値_: `0`; _アニメーション_: **可**
+  - : `foreignObject` の y 座標です。
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `0`; _アニメーション_: **可**
 
 > [!NOTE]
-> SVG2 以降、`x`, `y`, `width`, `height` は幾何属性であり、これらの属性は要素の CSS プロパティとして使用することもできます。
+> SVG2 以降、`x`, `y`, `width`, `height` は幾何プロパティであり、これらの属性は要素の CSS プロパティとして使用することもできます。
 
 ## DOM インターフェイス
 
