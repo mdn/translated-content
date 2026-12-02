@@ -155,15 +155,15 @@ export const bookUpdatePost = [
 
 これで、_Book detail_ ページから書籍を更新できるようになったはずです。
 
-## What does it look like?
+## どのような見た目になるか？
 
-Run the application, open your browser to `http://localhost:3000/`, select the _All books_ link, then select a particular book. Finally select the _Update Book_ link.
+アプリケーションを実行し、ブラウザーで `http://localhost:3000/` を開いて、_All books_ リンクを選択し、特定の書籍を選択します。最後に _Update Book_ リンクを選択します。
 
-The form should look just like the _Create book_ page, only with a title of 'Update book', and pre-populated with record values.
+フォームは _Create book_ ページとまったく同じ見た目になりますが、タイトルが 'Update book' になり、レコードの値があらかじめ入力されています。
 
-![The update book section of the Local library application. The left column has a vertical navigation bar. The right column has a form to update the book with a heading that reads 'Update book'. There are five input fields labeled Title, Author, Summary, ISBN, Genre. Genre is a checkbox option field. There is a button labeled 'Submit' at the end.](locallibary_express_book_update_noerrors.png)
+![地域図書館アプリケーションの書籍更新セクション。左列には縦方向のナビゲーションバーがあります。右列には 'Update book' という見出しの書籍更新フォームがあります。Title、Author、Summary、ISBN、Genre というラベルが付いた 5 つの入力フィールドがあります。Genre はチェックボックスの選択フィールドです。最後に 'Submit' というラベルのボタンがあります。](locallibary_express_book_update_noerrors.png)
 
 > [!NOTE]
-> The other pages for updating objects can be implemented in much the same way. We've left that as a challenge.
+> オブジェクトを更新するその他のページもほぼ同じ方法で実装できます。これは課題として残してあります。
 
 {{PreviousMenu("Learn_web_development/Extensions/Server-side/Express_Nodejs/forms/Delete_author_form", "Learn_web_development/Extensions/Server-side/Express_Nodejs/forms")}}
