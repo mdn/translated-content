@@ -3,10 +3,10 @@ title: De object a iframe — tecnologías de incrustación en general
 short-title: Tecnologías de incrustación
 slug: Learn_web_development/Core/Structuring_content/General_embedding_technologies
 l10n:
-  sourceCommit: f08b3d623c43e0256072013372ba393b5bd1a5a0
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
-Los desarrolladores suelen pensar en incrustar medios como imágenes, video y audio en las páginas web. En este artículo damos un paso al costado, para ver algunos elementos que te permiten incrustar una amplia variedad de tipos de contenido en tus páginas web: los elementos {{htmlelement("iframe")}}, {{htmlelement("embed")}} y {{htmlelement("object")}}. Los `<iframe>` sirven para incrustar otras páginas web, mientras que los otros dos te permiten incrustar recursos externos como archivos PDF.
+Los desarrolladores suelen pensar en incrustar medios como imágenes, video y audio en las páginas web. En este artículo damos un paso al costado, para ver algunos elementos que te permiten incrustar una amplia variedad de tipos de contenido en tus páginas web: los elementos {{htmlelement("iframe")}}, {{htmlelement("embed")}} y {{htmlelement("object")}}. Estos elementos te permiten incrustar recursos externos, como otras páginas web y archivos PDF.
 
 <table>
   <tbody>
@@ -64,7 +64,7 @@ En este artículo vamos a pasar directamente a un ejercicio, para darte de inmed
 
 Si cometes un error, siempre puedes restablecerlo usando el botón _Reset_ del Playground.
 
-## Los iframes en detalle
+## Usar iframes para incrustar páginas web
 
 Bueno, eso fue fácil y divertido, ¿verdad? Los elementos {{htmlelement("iframe")}} están diseñados para permitirte incrustar otros documentos web dentro del documento actual. Esto es excelente para incorporar en tu sitio web contenido de terceros sobre el que quizás no tengas control directo y que no quieras tener que implementar tú mismo — como videos de proveedores de video en línea, sistemas de comentarios como [Disqus](https://disqus.com/), mapas de proveedores de mapas en línea, banners publicitarios, etc. Incluso los ejemplos editables en vivo que has estado usando a lo largo de este curso están implementados usando `<iframe>`s.
 
@@ -127,20 +127,15 @@ A veces tiene sentido incrustar contenido de terceros — como videos de YouTube
 
 Además de la seguridad, también debes ser consciente de los problemas de propiedad intelectual. La mayoría del contenido tiene derechos de autor, tanto fuera de línea como en línea, incluso contenido que quizás no esperarías (por ejemplo, la mayoría de las imágenes en [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)). Nunca muestres contenido en tu página web a menos que te pertenezca o que sus dueños te hayan dado un permiso escrito e inequívoco. Las penalizaciones por infracción de derechos de autor son severas. De nuevo, nunca puedes ser demasiado cauteloso.
 
-Si el contenido tiene licencia, debes obedecer los términos de esa licencia. Por ejemplo, el contenido de MDN está [licenciado bajo CC-BY-SA](/es/docs/MDN/Writing_guidelines/Attrib_copyright_license#documentación). Eso significa que debes [darnos crédito de forma adecuada](https://wiki.creativecommons.org/wiki/Best_practices_for_attribution) cuando cites nuestro contenido, incluso si haces cambios sustanciales.
+Si el contenido tiene licencia, debes obedecer los términos de esa licencia. Por ejemplo, el contenido de MDN está [licenciado bajo CC-BY-SA](/es/docs/MDN/Writing_guidelines/Attrib_copyright_license#documentación). Eso significa que debes [darnos crédito de forma adecuada](https://wiki.creativecommons.org/Best_practices_for_attribution) cuando cites nuestro contenido, incluso si haces cambios sustanciales.
 
 #### Usa HTTPS
 
-{{Glossary("HTTPS")}} es la versión encriptada de {{Glossary("HTTP")}}. Deberías servir tus sitios web usando HTTPS siempre que sea posible:
+{{Glossary("HTTPS")}} es la versión encriptada de {{Glossary("HTTP")}}, lo que reduce la posibilidad de que el contenido haya sido leído o manipulado en tránsito.
 
-1. HTTPS reduce la posibilidad de que el contenido remoto haya sido manipulado en tránsito.
-2. HTTPS evita que el contenido incrustado acceda al contenido de tu documento padre, y viceversa.
+Hoy en día, todo el contenido debe servirse mediante HTTPS: los navegadores muestran cada vez más advertencias cuando el contenido se sirve mediante HTTP, los subrecursos HTTP no se cargan en páginas HTTPS y muchas funciones web requieren HTTPS para funcionar. Habilitar HTTPS en tu sitio requiere instalar un certificado de seguridad. La mayoría de los proveedores de hosting ofrecen HTTPS por defecto, así que no necesitas configurar un certificado por tu cuenta.
 
-Habilitar HTTPS en tu sitio requiere instalar un certificado de seguridad especial. Muchos proveedores de hosting ofrecen alojamiento con HTTPS habilitado sin que necesites hacer ninguna configuración por tu cuenta para poner en marcha un certificado. Pero si _sí_ necesitas configurar el soporte de HTTPS para tu sitio por tu cuenta, [Let's Encrypt](https://letsencrypt.org/) proporciona herramientas e instrucciones que puedes usar para crear e instalar automáticamente el certificado necesario — con soporte incorporado para los servidores web más utilizados, incluyendo el servidor web Apache, Nginx y otros. Las herramientas de Let's Encrypt están diseñadas para hacer el proceso lo más sencillo posible, así que realmente no hay una buena razón para evitar usarlas, u otros medios disponibles, para habilitar HTTPS en tu sitio.
-
-> [!NOTE]
-> Las [páginas de GitHub](/es/docs/Learn_web_development/Howto/Tools_and_setup/Using_GitHub_pages) permiten que el contenido se sirva mediante HTTPS por defecto.
-> Si estás usando un proveedor de hosting diferente, deberías comprobar qué soporte ofrece para servir contenido con HTTPS.
+Si _sí_ necesitas configurar por tu cuenta el soporte de HTTPS para tu sitio, [Let's Encrypt](https://letsencrypt.org/) ofrece herramientas e instrucciones que puedes usar para crear e instalar automáticamente el certificado necesario, con soporte para muchos servidores web, como Apache, Nginx y otros. Las herramientas de Let's Encrypt están diseñadas para que el proceso sea lo más fácil posible.
 
 #### Usa siempre el atributo `sandbox`
 
@@ -148,7 +143,7 @@ Quieres darles a los atacantes el menor poder posible para hacer cosas malas en 
 
 El contenido que no está en un sandbox puede ejecutar JavaScript, enviar formularios, activar ventanas emergentes, etc. Por defecto, deberías imponer todas las restricciones disponibles usando el atributo `sandbox` sin parámetros, como se muestra en nuestro ejemplo anterior.
 
-Si es absolutamente necesario, puedes volver a agregar permisos uno por uno (dentro del valor del atributo `sandbox=""`) — mira la entrada de referencia de [`sandbox`](/es/docs/Web/HTML/Reference/Elements/iframe#sandbox) para ver todas las opciones disponibles. Un aspecto importante a tener en cuenta es que _nunca_ debes agregar tanto `allow-scripts` como `allow-same-origin` a tu atributo `sandbox` — en ese caso, el contenido incrustado podría eludir la [política del mismo origen](/es/docs/Glossary/Same-origin_policy) que impide que los sitios ejecuten scripts, y usar JavaScript para desactivar por completo el sandboxing.
+Si es absolutamente necesario, puedes volver a agregar permisos uno por uno (dentro del valor del atributo `sandbox=""`) — mira la entrada de referencia de [`sandbox`](/es/docs/Web/HTML/Reference/Elements/iframe#sandbox) para ver todas las opciones disponibles. Un aspecto importante a tener en cuenta es que _nunca_ debes agregar tanto `allow-scripts` como `allow-same-origin` a tu atributo `sandbox` cuando el contenido incrustado tiene el mismo origen que la página que lo incrusta: en ese caso, el contenido incrustado podría usar JavaScript para quitar el atributo y volver a cargarse para desactivar por completo el sandboxing.
 
 > [!NOTE]
 > El sandboxing no ofrece ninguna protección si los atacantes pueden engañar a las personas para que visiten contenido malicioso directamente (fuera de un `iframe`). Si existe alguna posibilidad de que cierto contenido sea malicioso (por ejemplo, contenido generado por el usuario), sírvelo desde un {{glossary("domain", "dominio")}} diferente al de tu sitio principal.
@@ -162,13 +157,11 @@ Si es absolutamente necesario, puedes volver a agregar permisos uno por uno (den
 
 ## Los elementos \<embed> y \<object>
 
-Los elementos {{htmlelement("embed")}} y {{htmlelement("object")}} cumplen una función diferente a la de {{htmlelement("iframe")}} — estos elementos son herramientas de incrustación de propósito general para incrustar contenido externo, como PDFs.
+Al igual que {{htmlelement("iframe")}}, los elementos {{htmlelement("embed")}} y {{htmlelement("object")}} también pueden incrustar contenido externo. Según el contenido que se incruste, pueden ser una opción más ligera, ya que el navegador no tiene que crear un contexto de navegación completo para el contenido incrustado.
 
-Sin embargo, es poco probable que uses mucho estos elementos. Si necesitas mostrar PDFs, generalmente es mejor enlazarlos, en lugar de incrustarlos en la página.
+Históricamente, estos elementos también se han usado para incrustar contenido manejado por {{Glossary("Plugin", "complementos")}} del navegador, como {{Glossary("Adobe Flash")}}, pero esta tecnología ahora es obsoleta y no es compatible con los navegadores modernos. Hoy en día, casi todos sus casos de uso se pueden cubrir con `<iframe>`, que ofrece más funciones de seguridad.
 
-Históricamente, estos elementos también se han usado para incrustar contenido manejado por {{Glossary("Plugin", "complementos")}} del navegador, como {{Glossary("Adobe Flash")}}, pero esta tecnología ahora es obsoleta y no es compatible con los navegadores modernos.
-
-Si te encuentras necesitando incrustar contenido de un complemento, este es el tipo de información que necesitarás, como mínimo:
+Si te encuentras necesitando incrustar contenido externo con estos elementos, este es el tipo de información que necesitarás, como mínimo:
 
 <table class="standard-table no-markdown">
   <thead>
@@ -194,7 +187,7 @@ Si te encuentras necesitando incrustar contenido de un complemento, este es el t
     </tr>
     <tr>
       <td>
-        Alto y ancho (en píxeles CSS) del cuadro controlado por el complemento
+        Alto y ancho (en píxeles CSS) del cuadro del contenido incrustado
       </td>
       <td>
          <a href="/es/docs/Web/HTML/Reference/Elements/embed#height"><code>height</code></a><br /><a href="/es/docs/Web/HTML/Reference/Elements/embed#width"><code>width</code></a>
@@ -214,13 +207,27 @@ Si te encuentras necesitando incrustar contenido de un complemento, este es el t
   </tbody>
 </table>
 
-Veamos un ejemplo de `<object>` que incrusta un PDF en una página (mira el [ejemplo en vivo](https://mdn.github.io/learning-area/html/multimedia-and-embedding/other-embedding-technologies/object-pdf.html) y el [código fuente](https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/other-embedding-technologies/object-pdf.html)):
+## Incrustar PDF
+
+En la web, la mayoría de los medios ya tienen elementos específicos: {{HTMLElement("audio")}}, {{HTMLElement("img")}}, {{HTMLElement("video")}}, {{SVGElement("svg")}}, etc. Además de las páginas web, el otro gran caso de uso de los elementos `<iframe>`, `<object>` y `<embed>` es incrustar documentos PDF.
+
+Hoy en día, todos los navegadores incluyen de forma nativa un visor de PDF. Estos visores ya aíslan (sandbox) cualquier contenido ejecutable, así que incrustar PDF suele ser seguro por defecto. Si usas `<iframe>`, no hace falta indicar el atributo `sandbox`; de hecho, añadir `sandbox` puede impedir que el visor de PDF funcione.
+
+Si tu página necesita una vista previa de un PDF, elige el elemento según las funciones que necesites:
+
+- El elemento {{htmlelement("iframe")}} debería ser la primera opción: ofrece controles como [`loading="lazy"`](/es/docs/Web/HTML/Reference/Elements/iframe#loading) y [`referrerpolicy`](/es/docs/Web/HTML/Reference/Elements/iframe#referrerpolicy).
+- Usa {{htmlelement("object")}} solo si el recurso podría no mostrarse y se necesita contenido alternativo.
+- El elemento {{htmlelement("embed")}} no ofrece ninguna ventaja para la vista previa de un PDF.
+
+Como el visor de PDF del navegador ya ofrece su propio aislamiento, no hace falta aplicar sandbox al elemento. De hecho, añadir `sandbox` puede impedir que el visor de PDF funcione. Si usas una [política de seguridad de contenido](/es/docs/Web/HTTP/Guides/CSP), los orígenes de `<iframe>` se controlan con {{CSP("frame-src")}}, y los de `<object>` y `<embed>` con {{CSP("object-src")}}. Como indica la página de referencia de `object-src`, en general deberías mantener `object-src 'none'`, en cuyo caso `<iframe>` es la única opción viable.
+
+Veamos un ejemplo de `<object>` que incrusta un PDF en una página:
 
 ```html
 <object data="my-pdf.pdf" type="application/pdf" width="800" height="1200">
   <p>
-    No tienes un complemento para PDF, pero puedes
-    <a href="my-pdf.pdf">descargar el archivo PDF. </a>
+    La vista previa del PDF no está disponible.
+    <a href="my-pdf.pdf">Abrir el archivo PDF.</a>
   </p>
 </object>
 ```
