@@ -9,14 +9,14 @@ l10n:
 
 この最後のサブ記事では、`Book` オブジェクトを更新するページを定義する方法を説明します。書籍を更新する際のフォーム処理は書籍を作成する場合とほとんど同じですが、`GET` ルートでデータベースの値を使ってフォームに初期値を入力する必要がある点が異なります。
 
-## Controller—get route
+## コントローラー — GET ルート
 
-Open **controllers/bookController.js**. Find the exported `bookUpdateGet()` controller method and replace it with the following code.
+**controllers/bookController.js** を開きます。エクスポートされている `bookUpdateGet()` コントローラーメソッドを探し、次のコードに置き換えます。
 
 ```js
-// Display book update form on GET.
+// GET で書籍更新フォームを表示
 export const bookUpdateGet = async (req, res, next) => {
-  // Get book, authors and genres for form.
+  // フォーム用に書籍、著者、ジャンルを取得
   const [book, allAuthors, allGenres] = await Promise.all([
     Book.findById(req.params.id).populate("author").exec(),
     Author.find().sort({ family_name: 1 }).exec(),
@@ -24,13 +24,13 @@ export const bookUpdateGet = async (req, res, next) => {
   ]);
 
   if (book === null) {
-    // No results.
+    // 結果なし
     const err = new Error("Book not found");
     err.status = 404;
     return next(err);
   }
 
-  // Mark our selected genres as checked.
+  // 選択済みのジャンルにチェックを入れる
   allGenres.forEach((genre) => {
     if (book.genre.includes(genre._id)) genre.checked = "true";
   });
@@ -44,15 +44,15 @@ export const bookUpdateGet = async (req, res, next) => {
 };
 ```
 
-The controller gets the id of the `Book` to be updated from the URL parameter (`req.params.id`).
-It `awaits` on the promise returned by `Promise.all()` to get the specified `Book` record (populating its genre and author fields) and all the `Author` and `Genre` records.
+コントローラーは、更新対象の `Book` の ID を URL パラメーター（`req.params.id`）から取得します。
+`Promise.all()` が返すプロミスを `await` して、指定された `Book` レコード（`genre` と `author` フィールドのデータを展開したもの）と、すべての `Author` および `Genre` レコードを取得します。
 
-When the operations complete the function checks whether any books were found, and if none were found sends an error "Book not found" to the error handling middleware.
+処理が完了すると、この関数は書籍が見つかったかどうかを確認し、見つからなかった場合はエラー "Book not found" をエラーハンドリングミドルウェアに送信します。
 
 > [!NOTE]
-> Not finding any book results is **not an error** for a search, but it is for this application because we know there must be a matching book record! The code above tests for (`book===null`) in the callback, but it could equally well have daisy-chained the method [`orFail()`](<https://mongoosejs.com/docs/api/query.html#Query.prototype.orFail()>) to the query.
+> 書籍が見つからないことは検索としては**エラーではありません**が、このアプリケーションでは一致する書籍レコードが必ず存在するはずなのでエラーになります。上記のコードではコールバック内で (`book === null`) を検査していますが、クエリーに [`orFail()`](<https://mongoosejs.com/docs/api/query.html#Query.prototype.orFail()>)<sup>(英語)</sup> メソッドをチェーンしてつなげることも同様に可能です。
 
-We then mark the currently selected genres as checked and then render the **book_form.pug** view, passing variables for `title`, book, all `authors`, and all `genres`.
+続いて、現在選択されているジャンルにチェックを入れ、`title`、`book`、すべての `authors`、すべての `genres` の変数を渡して **book_form.pug** ビューを描画します。
 
 ## Controller—post route
 
