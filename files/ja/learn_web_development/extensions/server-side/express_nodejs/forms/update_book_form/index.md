@@ -7,7 +7,7 @@ l10n:
 
 {{PreviousMenu("Learn_web_development/Extensions/Server-side/Express_Nodejs/forms/Delete_author_form", "Learn_web_development/Extensions/Server-side/Express_Nodejs/forms")}}
 
-This final subarticle shows how to define a page to update `Book` objects. Form handling when updating a book is much like that for creating a book, except that you must populate the form in the `GET` route with values from the database.
+この最後のサブ記事では、`Book` オブジェクトを更新するページを定義する方法を説明します。書籍を更新する際のフォーム処理は書籍を作成する場合とほとんど同じですが、`GET` ルートでデータベースの値を使ってフォームに初期値を入力する必要がある点が異なります。
 
 ## Controller—get route
 
