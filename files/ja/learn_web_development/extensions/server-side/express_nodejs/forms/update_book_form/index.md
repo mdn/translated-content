@@ -54,14 +54,14 @@ export const bookUpdateGet = async (req, res, next) => {
 
 続いて、現在選択されているジャンルにチェックを入れ、`title`、`book`、すべての `authors`、すべての `genres` の変数を渡して **book_form.pug** ビューを描画します。
 
-## Controller—post route
+## コントローラー — POST ルート
 
-Find the exported `bookUpdatePost()` controller method, and replace it with the following code.
+エクスポートされている `bookUpdatePost()` コントローラーメソッドを探し、次のコードに置き換えます。
 
 ```js
-// Handle book update on POST.
+// POST で書籍の更新を処理
 export const bookUpdatePost = [
-  // Convert the genre to an array.
+  // genre を配列に変換
   (req, res, next) => {
     if (!Array.isArray(req.body.genre)) {
       req.body.genre =
@@ -70,7 +70,7 @@ export const bookUpdatePost = [
     next();
   },
 
-  // Validate and sanitize fields.
+  // フィールドを検証して無害化
   body("title", "Title must not be empty.")
     .trim()
     .isLength({ min: 1 })
@@ -86,31 +86,31 @@ export const bookUpdatePost = [
   body("isbn", "ISBN must not be empty").trim().isLength({ min: 1 }).escape(),
   body("genre.*").escape(),
 
-  // Process request after validation and sanitization.
+  // 検証と無害化の後にリクエストを処理
   async (req, res, next) => {
-    // Extract the validation errors from a request.
+    // リクエストから検証エラーを抽出
     const errors = validationResult(req);
 
-    // Create a Book object with escaped/trimmed data and old id.
+    // エスケープ・トリム済みのデータと元の ID で Book オブジェクトを作成
     const book = new Book({
       title: req.body.title,
       author: req.body.author,
       summary: req.body.summary,
       isbn: req.body.isbn,
       genre: typeof req.body.genre === "undefined" ? [] : req.body.genre,
-      _id: req.params.id, // This is required, or a new ID will be assigned!
+      _id: req.params.id, // これは必須です。指定しないと新しい ID が割り当てられます
     });
 
     if (!errors.isEmpty()) {
-      // There are errors. Render form again with sanitized values/error messages.
+      // エラーあり。無害化された値とエラーメッセージでフォームを再描画
 
-      // Get all authors and genres for form
+      // フォーム用にすべての著者とジャンルを取得
       const [allAuthors, allGenres] = await Promise.all([
         Author.find().sort({ family_name: 1 }).exec(),
         Genre.find().sort({ name: 1 }).exec(),
       ]);
 
-      // Mark our selected genres as checked.
+      // 選択済みのジャンルにチェックを入れる
       for (const genre of allGenres) {
         if (book.genre.indexOf(genre._id) > -1) {
           genre.checked = "true";
@@ -126,16 +126,16 @@ export const bookUpdatePost = [
       return;
     }
 
-    // Data from form is valid. Update the record.
+    // フォームのデータは有効。レコードを更新
     await Book.findByIdAndUpdate(req.params.id, book, {});
-    // Redirect to book detail page.
+    // 書籍の詳細ページにリダイレクト
     res.redirect(book.url);
   },
 ];
 ```
 
-This is very similar to the post route used when creating a `Book`.
-First we validate and sanitize the book data from the form and use it to create a new `Book` object (setting its `_id` value to the id of the object to update). If there are errors when we validate the data then we re-render the form, additionally displaying the data entered by the user, the errors, and lists of genres and authors. If there are no errors then we call `Book.findByIdAndUpdate()` to update the `Book` document, and then redirect to its detail page.
+これは、`Book` を作成するときに使用した POST ルートとよく似ています。
+まず、フォームから送信された書籍データを検証・無害化し、それを使って新しい `Book` オブジェクトを作成します（`_id` の値には更新対象のオブジェクトの ID を設定します）。データの検証時にエラーがあった場合は、ユーザーが入力したデータ、エラー、ジャンルと著者の一覧を追加で表示してフォームを再描画します。エラーがない場合は、`Book.findByIdAndUpdate()` を呼び出して `Book` ドキュメントを更新し、その詳細ページにリダイレクトします。
 
 ## View
 
