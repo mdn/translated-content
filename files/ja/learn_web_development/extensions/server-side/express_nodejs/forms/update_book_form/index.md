@@ -1,5 +1,5 @@
 ---
-title: Update Book form
+title: 書籍更新フォーム
 slug: Learn_web_development/Extensions/Server-side/Express_Nodejs/forms/Update_Book_form
 l10n:
   sourceCommit: d775e1249487f1a7ab9a8a031c70ca71bc892d63
@@ -47,10 +47,10 @@ export const bookUpdateGet = async (req, res, next) => {
 コントローラーは、更新対象の `Book` の ID を URL パラメーター（`req.params.id`）から取得します。
 `Promise.all()` が返すプロミスを `await` して、指定された `Book` レコード（`genre` と `author` フィールドのデータを展開したもの）と、すべての `Author` および `Genre` レコードを取得します。
 
-処理が完了すると、この関数は書籍が見つかったかどうかを確認し、見つからなかった場合はエラー "Book not found" をエラーハンドリングミドルウェアに送信します。
+処理が完了すると、この関数は書籍が見つかったかどうかを確認し、見つからなかった場合はエラー「Book not found」をエラーハンドリングミドルウェアに送信します。
 
 > [!NOTE]
-> 書籍が見つからないことは検索としては**エラーではありません**が、このアプリケーションでは一致する書籍レコードが必ず存在するはずなのでエラーになります。上記のコードではコールバック内で (`book === null`) を検査していますが、クエリーに [`orFail()`](<https://mongoosejs.com/docs/api/query.html#Query.prototype.orFail()>)<sup>(英語)</sup> メソッドをチェーンしてつなげることも同様に可能です。
+> 書籍が見つからないことは検索としては**エラーではありません**が、このアプリケーションでは一致する書籍レコードが必ず存在するはずなのでエラーになります。上記のコードではコールバック内で（`book === null`）を検査していますが、クエリーに [`orFail()`](<https://mongoosejs.com/docs/api/query.html#Query.prototype.orFail()>)<sup>(英語)</sup> メソッドをチェーンすることも同様に可能です。
 
 続いて、現在選択されているジャンルにチェックを入れ、`title`、`book`、すべての `authors`、すべての `genres` の変数を渡して **book_form.pug** ビューを描画します。
 
@@ -135,7 +135,7 @@ export const bookUpdatePost = [
 ```
 
 これは、`Book` を作成するときに使用した POST ルートとよく似ています。
-まず、フォームから送信された書籍データを検証・無害化し、それを使って新しい `Book` オブジェクトを作成します（`_id` の値には更新対象のオブジェクトの ID を設定します）。データの検証時にエラーがあった場合は、ユーザーが入力したデータ、エラー、ジャンルと著者の一覧を追加で表示してフォームを再描画します。エラーがない場合は、`Book.findByIdAndUpdate()` を呼び出して `Book` ドキュメントを更新し、その詳細ページにリダイレクトします。
+まず、フォームから送信された書籍データを検証・無害化し、それを使って新しい `Book` オブジェクトを作成します（`_id` の値には更新対象のオブジェクトの ID を設定します）。データの検証時にエラーがあった場合は、ユーザーが入力したデータ、エラー、ジャンルと著者の一覧をあわせて表示してフォームを再描画します。エラーがない場合は、`Book.findByIdAndUpdate()` を呼び出して `Book` ドキュメントを更新し、その詳細ページにリダイレクトします。
 
 ## ビュー
 
@@ -159,9 +159,9 @@ export const bookUpdatePost = [
 
 アプリケーションを実行し、ブラウザーで `http://localhost:3000/` を開いて、_All books_ リンクを選択し、特定の書籍を選択します。最後に _Update Book_ リンクを選択します。
 
-フォームは _Create book_ ページとまったく同じ見た目になりますが、タイトルが 'Update book' になり、レコードの値があらかじめ入力されています。
+フォームは _Create book_ ページとまったく同じ見た目になりますが、タイトルが「Update book」になり、レコードの値があらかじめ入力されています。
 
-![地域図書館アプリケーションの書籍更新セクション。左列には縦方向のナビゲーションバーがあります。右列には 'Update book' という見出しの書籍更新フォームがあります。Title、Author、Summary、ISBN、Genre というラベルが付いた 5 つの入力フィールドがあります。Genre はチェックボックスの選択フィールドです。最後に 'Submit' というラベルのボタンがあります。](locallibary_express_book_update_noerrors.png)
+![地域図書館アプリケーションの書籍更新セクション。左列には縦方向のナビゲーションバーがあります。右列には「Update book」という見出しの書籍更新フォームがあります。Title、Author、Summary、ISBN、Genre というラベルが付いた 5 つの入力フィールドがあります。Genre はチェックボックスの選択フィールドです。最後に「Submit」というラベルのボタンがあります。](locallibary_express_book_update_noerrors.png)
 
 > [!NOTE]
 > オブジェクトを更新するその他のページもほぼ同じ方法で実装できます。これは課題として残してあります。
