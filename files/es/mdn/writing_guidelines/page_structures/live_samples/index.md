@@ -3,7 +3,7 @@ title: Ejemplos en vivo (EmbedLiveSample)
 short-title: Ejemplos en vivo
 slug: MDN/Writing_guidelines/Page_structures/Live_samples
 l10n:
-  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 MDN permite mostrar bloques de código dentro de los artículos como _ejemplos en vivo_, lo que permite a los lectores ver tanto el código fuente como su salida tal como se vería en una página web.
@@ -342,7 +342,7 @@ Obtenemos este resultado al ejecutar los bloques de código anteriores utilizand
 
 Usa el parámetro `height` para especificar el tamaño del elemento `<iframe>` que contiene el resultado del ejemplo en vivo.
 
-```html
+```html live-sample___iframe_size
 <p>Solo un texto simple aquí.</p>
 ```
 
@@ -403,6 +403,16 @@ Crea un elemento {{HTMLElement("pre")}} con un `id` de `"log"` para mostrar el r
 <pre id="log"></pre>
 ```
 
+#### CSS
+
+El CSS establece la altura del elemento de registro.
+
+```css
+#log {
+  height: 20px;
+}
+```
+
 #### JavaScript
 
 Define la función de registro `log()`.
@@ -416,16 +426,6 @@ function log(text) {
 ```
 
 Ten en cuenta que el contenido del elemento de registro se establece usando la propiedad `innerText`, la cual es más segura que usar `innerHTML`, ya que el texto registrado no se analiza como HTML (lo que podría inyectar código malicioso).
-
-#### CSS
-
-El CSS establece la altura del elemento de registro.
-
-```css
-#log {
-  height: 20px;
-}
-```
 
 #### Código de prueba de registro
 
