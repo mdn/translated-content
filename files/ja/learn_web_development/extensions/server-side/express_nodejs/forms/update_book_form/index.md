@@ -139,11 +139,11 @@ export const bookUpdatePost = [
 
 ## ビュー
 
-There is no need to change the view for the form (**views/book_form.pug**) as the same template works for both creating and updating the book.
+フォーム用のビュー（**views/book_form.pug**）は、書籍の作成と更新の両方で同じテンプレートが機能するため、変更する必要はありません。
 
-## Add an update button
+## 更新ボタンの追加
 
-Open the **book_detail.pug** view and make sure there are links for both deleting and updating books at the bottom of the page, as shown below.
+**book_detail.pug** ビューを開き、以下のようにページ下部に書籍の削除と更新の両方のリンクがあることを確認します。
 
 ```pug
   hr
@@ -153,7 +153,7 @@ Open the **book_detail.pug** view and make sure there are links for both deletin
     a(href=book.url+'/update') Update Book
 ```
 
-You should now be able to update books from the _Book detail_ page.
+これで、_Book detail_ ページから書籍を更新できるようになったはずです。
 
 ## What does it look like?
 
