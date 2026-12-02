@@ -90,7 +90,7 @@ Por ejemplo:
 Esta función se acepta en los valores de las siguientes propiedades CSS:
 
 - {{cssxref("filter")}}
-- {{cssxref("background-filter")}}
+- {{cssxref("backdrop-filter")}}
 ```
 
 ## Sintaxis

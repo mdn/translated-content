@@ -472,6 +472,20 @@ Crea un elemento {{HTMLElement("pre")}} con un `id` de `"log"` para mostrar el r
 <pre id="log"></pre>
 ```
 
+#### CSS
+
+El CSS añade barras de desplazamiento si el contenido del elemento excede su tamaño, establece la altura del elemento de registro y agrega un borde.
+Ten en cuenta que el código JavaScript siguiente asegura que, si el contenido excede su tamaño, la adición de nuevo texto de registro desplazará el texto hasta quedar visible.
+
+```css
+#log {
+  height: 100px;
+  overflow: scroll;
+  padding: 0.5rem;
+  border: 1px solid black;
+}
+```
+
 #### JavaScript
 
 A continuación, define la función de registro `log()`.
@@ -487,20 +501,6 @@ function log(text) {
 ```
 
 Al igual que en el ejemplo anterior, establecemos el contenido usando la propiedad `innerText`, ya que esto es menos susceptible a código malicioso que usar `innerHTML`.
-
-#### CSS
-
-El CSS añade barras de desplazamiento si el contenido del elemento excede su tamaño, establece la altura del elemento de registro y agrega un borde.
-Ten en cuenta que el código JavaScript anterior asegura que, si el contenido excede su tamaño, la adición de nuevo texto de registro desplazará el texto hasta quedar visible.
-
-```css
-#log {
-  height: 100px;
-  overflow: scroll;
-  padding: 0.5rem;
-  border: 1px solid black;
-}
-```
 
 #### Código de prueba del registro
 
