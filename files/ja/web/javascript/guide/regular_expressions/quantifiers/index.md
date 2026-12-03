@@ -2,7 +2,7 @@
 title: 数量子
 slug: Web/JavaScript/Guide/Regular_expressions/Quantifiers
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
 数量子は、一致させる文字や式の数を示します。
@@ -73,7 +73,7 @@ console.log(modifiedQuote.match(regexpTooGreedy));
           に一致します。
         </p>
         <p>
-          <code>*</code>、<code>+</code>、<code>?</code>、<code>{}</code> といった数量子の直後に使用した場合、既定とは逆に、その数量子を非貪欲（出現回数が最小のものに一致）とします。既定は貪欲（出現回数が最大のものに一致）です。
+          <code>*</code>、<code>+</code>、<code>?</code>、<code>{}</code> といった数量子の直後に使用した場合、デフォルトとは逆に、その数量子を非貪欲（出現回数が最小のものに一致）とします。デフォルトは貪欲（出現回数が最大のものに一致）です。
         </p>
       </td>
     </tr>
@@ -121,7 +121,7 @@ console.log(modifiedQuote.match(regexpTooGreedy));
       </td>
       <td>
         <p>
-          既定では <code>*</code> や <code>+</code> といった数量子は貪欲です。つまり、できる限り多くの文字列と一致しようとします。数量子の後に <code>?</code> の文字を指定すると、数量子が「非貪欲」になります。つまり、一致が見つかるとすぐに停止します。例えば、"some &#x3C;foo> &#x3C;bar> new &#x3C;/bar> &#x3C;/foo> thing" といった文字列が与えられた場合は、
+          デフォルトでは <code>*</code> や <code>+</code> といった数量子は「貪欲」です。つまり、できる限り多く繰り返し一致しようとします。数量子の後に <code>?</code> を付けると、その数量子は「非貪欲」になります。つまり、必要最小限の回数だけ一致すると停止します。例えば、"some &#x3C;foo> &#x3C;bar> new &#x3C;/bar> &#x3C;/foo> thing" といった文字列が与えられた場合は、
         </p>
         <ul>
           <li>
@@ -129,6 +129,11 @@ console.log(modifiedQuote.match(regexpTooGreedy));
           </li>
           <li><code>/&#x3C;.*?>/</code> は "&#x3C;foo>" に一致します。</li>
         </ul>
+        <div class="notecard note">
+          <p>
+            <strong>メモ:</strong> <code>{n}</code> の後に <code>?</code> を付けるのは構文上有効ですが、実用上は意味がありません。<code>{n}</code> は常にちょうど n 回一致するため、<code>x{n}?</code> は <code>x{n}</code> と同じ動作をします。
+          </p>
+        </div>
       </td>
     </tr>
   </tbody>
@@ -173,11 +178,13 @@ console.table(sentence.match(longWord)); // ["multiplication"]
 const britishText = "He asked his neighbour a favour.";
 const americanText = "He asked his neighbor a favor.";
 
-const regexpEnding = /\w+ou?r/g;
-// \w+ 1 つ以上の文字
+const regexpEnding = /\b\w*ou?r\b/g;
+// \b  単語境界から開始
+// \w* 0 個以上の単語構成文字に一致
 // o   "o" が続く
-// u?  省略可能で "u" が続く
+// u?  "u" が続く場合もある
 // r   "r" が続く
+// \b  単語末尾の境界
 
 console.table(britishText.match(regexpEnding));
 // ["neighbour", "favour"]
@@ -188,7 +195,7 @@ console.table(americanText.match(regexpEnding));
 
 ### 貪欲と非貪欲
 
-この例では、 1 つ以上の単語文字または空白文字を `[\w ]+` と `[\w ]+?` で検索します。 1 つ目は貪欲で、 2 つ目は貪欲ではありません。 2 つ目は最小要件を満たすとすぐに停止することに注意してください。
+この例では、1 つ以上の単語構成文字または空白文字に `[\w ]+` と `[\w ]+?` で照合します。前者は貪欲で、後者は非貪欲です。後者は最小要件を満たすとすぐに停止します。
 
 ```js
 const text = "I must be getting somewhere near the center of the earth.";
@@ -199,9 +206,9 @@ console.log(text.match(greedyRegexp)[0]);
 // テキストのすべてに一致（ピリオドを除く）
 
 const nonGreedyRegexp = /[\w ]+?/; // 疑問符に注目
-console.log(text.match(nonGreedyRegexp));
+console.log(text.match(nonGreedyRegexp)[0]);
 // "I"
-// 一致する箇所は取りうる最も短い 1 文字
+// 可能な最短の一致
 ```
 
 ## 関連情報
@@ -211,5 +218,5 @@ console.log(text.match(nonGreedyRegexp));
 - [アサーション](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)ガイド
 - [グループと後方参照](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
 - [`RegExp`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)リファレンス
+- [正規表現](/ja/docs/Web/JavaScript/Reference/Regular_expressions)リファレンス
 - [数量子: `*`, `+`, `?`, `{n}`, `{n,}`, `{n,m}`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier)
