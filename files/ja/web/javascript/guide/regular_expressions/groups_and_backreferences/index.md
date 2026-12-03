@@ -2,7 +2,7 @@
 title: グループと後方参照
 slug: Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences
 l10n:
-  sourceCommit: e166afc6dccac8ac4810a443c069cdb876cc4b5c
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
 グループは複数のパターンを全体としてグループ化し、グループをキャプチャすることで、正規表現パターンを使用して文字列と一致した場合に、追加で部分一致した情報を提供します。後方参照は、同じ正規表現で以前に捕捉したグループを参照します。
@@ -42,7 +42,7 @@ console.log(findDuplicates.match(regex));
           <code><em>x</em></code> と照合し、一致したものを記憶します。例えば <code>/(foo)/</code> は "foo bar" の "foo" に一致し、記憶します。
         </p>
         <p>
-          正規表現は複数のキャプチャグループを持つことができます。結果、一般的にキャプチャグループ内の左括弧と同じ順にある、配列の要素のキャプチャグループに一致しています。たいていの場合、これはキャプチャグループ自身の順番です。これはキャプチャグループがネストしている場合に重要です。一致は結果の要素の添字 (<code>[1], …, [n]</code>) や、あらかじめ定義されている <code>RegExp</code> オブジェクトのプロパティ (<code>$1, …, $9</code>) を使ってアクセスできます。
+          正規表現は複数のキャプチャグループを持つことができます。キャプチャグループに一致した内容は通常、配列として返されます。配列の要素は、キャプチャグループ内の左括弧と同じ順序で並びます。これはキャプチャグループがネストしている場合に重要です。一致した内容には、結果の要素の添字 (<code>[1], …, [n]</code>) や、あらかじめ定義されている <code>RegExp</code> オブジェクトのプロパティ (<code>$1, …, $9</code>) を使ってアクセスできます。
         </p>
         <p>
           キャプチャグループはパフォーマンス上の損失があります。一致した部分文字列を使わない場合はキャプチャなし括弧（後述）を使ったほうがいいでしょう。
@@ -68,7 +68,7 @@ console.log(findDuplicates.match(regex));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group"><strong>名前付きキャプチャグループ:</strong></a>
-          "x" と照合し、返却する一致結果の groups プロパティに、 <code>&#x3C;Name></code> で指定された名前に従い記憶します。グループ名には山括弧 ('<code>&#x3C;</code>' と '<code>></code>') が必須です。
+          "x" と照合し、返される一致結果の <code>groups</code> プロパティに、<code>&#x3C;Name></code> で指定された名前で記憶します。グループ名には山括弧 (<code>&#x3C;</code> と <code>></code>) が必要です。
         </p>
         <p>
           例えば、電話番号からアメリカのエリアコードを取り出す際、 <code>/\((?&#x3C;area>\d\d\d)\)/</code> を使うことができます。 結果の番号は <code>matches.groups.area</code> に現れます。
@@ -89,7 +89,7 @@ console.log(findDuplicates.match(regex));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Modifier"><strong>修飾子:</strong></a>
-          指定したフラグを、囲まれたパターンに対してのみ有効または無効にします。修飾子では、<code>i</code>、<code>m</code>、<code>s</code> フラグのみ使用できます。
+          囲まれたパターン内でのみ、指定したフラグを有効または無効にします。修飾子では、<code>i</code>、<code>m</code>、<code>s</code> フラグのみ使用できます。
         </p>
       </td>
     </tr>
@@ -100,7 +100,7 @@ console.log(findDuplicates.match(regex));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Backreference"><strong>後方参照:</strong></a>
-          "n" に正の整数が入ります。正規表現内において n 番目の括弧の部分に一致した最新の部分文字列への後方参照となります（括弧の数は左からカウントします）。例えば、
+          "n" に正の整数が入ります。正規表現内の n 番目のキャプチャグループ（左括弧を数えます）に一致したものと同じ部分文字列に一致します。例えば、
           <code>/apple(,)\sorange\1/</code> は "apple, orange, cherry, peach" の
           "apple, orange," に一致します。
         </p>
@@ -131,7 +131,7 @@ console.log(findDuplicates.match(regex));
 
 ### グループの使用
 
-この例では、キャプチャグループを使用して記憶することにより、構造化された形式で 2 つの単語を照合します。 `\w+` は 1 つ以上の単語文字と一致し、括弧 `()` はキャプチャグループを作成します。 `g` フラグはすべて一致させるために使用します。
+この例では、キャプチャグループを使用して単語を記憶し、構造化された形式で 2 つの単語に一致させます。`\w+` は 1 つ以上の単語構成文字に一致し、括弧 `()` はキャプチャグループを作成します。`g` フラグはすべての一致を取得するために使用します。
 
 ```js
 const personList = `First_Name: John, Last_Name: Doe
@@ -164,7 +164,7 @@ for (const match of personList.matchAll(regexpNames)) {
 
 ### グループと後方参照の使用
 
-この例では、最初に単一の引用符または二重引用符を `['"]` で照合し、それを記憶し、任意の数の文字を `.*?` (`*?` は[貪欲ではない数量子](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers))で任意の数の文字と照合し、 `\1` で再び記憶された引用符文字と一致します。 `\1` は最初のキャプチャグループへの後方参照で、同じ型の引用符に一致します。したがって、結果は `"'"` と `'"'` の 2 つの文字列になります。
+この例では、まず `['"]` で単一引用符または二重引用符に一致させて記憶し、次に `.*?` で任意の数の文字に一致させます（`*?` は[貪欲ではない数量子](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)です）。その後、`\1` で記憶した引用符に再び一致させます。`\1` は最初のキャプチャグループへの後方参照で、最初に一致したものと同じ種類の引用符に一致します。そのため、結果は `"'"` と `'"'` の 2 つの文字列になります。
 
 ```js
 const quote = `単一引用符 "'" と二重引用符 '"'`;
@@ -176,9 +176,9 @@ for (const match of quote.matchAll(regexpQuotes)) {
 
 それ以外の例は[後方参照](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Backreference)のリファレンスを参照してください。
 
-### グループと一致結果の添字の使用
+### グループと一致位置のインデックスの使用
 
-`d` フラグが指定された場合、各キャプチャグループの添字を返します。これは、それぞれの一致したグループと元のテキストを関連付ける場合、例えば、コンパイラーの診断を提供する場合に特に有益です。
+`d` フラグを指定すると、結果に各キャプチャグループのインデックスが含まれます。これは、一致した各グループを元のテキストと対応付ける場合、例えばコンパイラーの診断を提供する場合に特に役立ちます。
 
 ```js
 const code = `function add(x, y) {
@@ -208,7 +208,7 @@ console.log(lines.join("\n"));
 - [アサーション](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)ガイド
 - [数量子](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)ガイド
 - [`RegExp`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)リファレンス
+- [正規表現](/ja/docs/Web/JavaScript/Reference/Regular_expressions)リファレンス
 - [後方参照: `\1`, `\2`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Backreference)
 - [キャプチャグループ: `(...)`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group)
 - [名前付き後方参照: `\k<name>`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Named_backreference)
