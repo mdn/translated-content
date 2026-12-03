@@ -45,7 +45,7 @@ _Hereda los métodos de instancia de su padre {{jsxref("Error")}}_.
 
 ### Capturar un SuppressedError
 
-Se lanza un `SuppressedError` cuando ocurre un error durante la [liberación de recursos](/en-US/docs/Web/JavaScript/Guide/Resource_management). Lanzar un error provoca la limpieza del ámbito, y cada disposer durante la limpieza puede lanzar su propio error. Todos estos errores se recopilan en una cadena de instancias de `SuppressedError`, con el error original como propiedad `suppressed` y el nuevo error lanzado por el siguiente disposer como propiedad `error`.
+Se lanza un `SuppressedError` cuando ocurre un error durante la [liberación de recursos](/es/docs/Web/JavaScript/Guide/Resource_management). Lanzar un error provoca la limpieza del ámbito, y cada función de liberación (_disposer_) durante la limpieza puede lanzar su propio error. Todos estos errores se recopilan en una cadena de instancias de `SuppressedError`, con el error original como propiedad `suppressed` y el nuevo error lanzado por la siguiente función de liberación como propiedad `error`.
 
 ```js
 try {
@@ -74,13 +74,13 @@ try {
 La cadena se ve así:
 
 ```plain
-     SuppressedError --suppressed--> SuppressedError --suppressed--> TypeError
-            |                               |
-          error                           error
-            |                               |
-            v                               v
-falló la liberación de resource1   falló la liberación de resource2
- (La liberación ocurre después)    (La liberación ocurre antes)
+SuppressedError --suppressed--> SuppressedError --suppressed--> TypeError
+      |                              |
+    error                          error
+      |                              |
+      v                              v
+resource1: falló la liberación   resource2: falló la liberación
+(ocurre después)                 (ocurre antes)
 ```
 
 ### Crear un SuppressedError
