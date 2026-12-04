@@ -298,7 +298,7 @@ La notation utilisant un littéral objet n'est pas identique à celle utilisée 
 - En JSON les valeurs ne peuvent être uniquement que des chaînes de caractères, des nombres, des tableaux, `true`, `false`, `null`, ou tout autre objet (JSON).
 - Une valeur de fonction (voir le paragraphe "Méthodes" ci-avant) ne peut pas être affectée comme valeur en JSON.
 - Les objets {{jsxref("Date")}} seront convertis en chaînes de caractères avec {{jsxref("JSON.parse()")}}.
-- {{jsxref("JSON.parse()")}} rejètera les noms de propriétés calculés et renverra une erreur dans ce cas.
+- {{jsxref("JSON.parse()")}} rejettera les noms de propriétés calculés et renverra une erreur dans ce cas.
 
 ## Spécifications
 
