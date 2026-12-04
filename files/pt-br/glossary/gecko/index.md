@@ -19,4 +19,4 @@ Como todos os aplicativos do Firefox OS são Web apps, o Firefox OS usa o Gecko 
 
 ### Referência técnica
 
-- [A documentação do Gecko na MDN](/pt-BR/docs/Mozilla/Gecko)
+- [A documentação do Gecko](https://firefox-source-docs.mozilla.org/overview/gecko.html)
