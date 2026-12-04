@@ -35,9 +35,9 @@ l10n:
 
 メニューボタンは、メニューを制御するボタンであり、 [`aria-haspopup`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-haspopup) プロパティ属性に `menu` または `true` が設定されています。
 
-### すべての子孫が表示用途になる
+### すべての子孫は表示用になる
 
-プラットフォームのアクセシビリティ API で表わす際に、ユーザーインターフェイスのコンポーネントの種類によっては、テキストしか含むことができないことがあります。アクセシビリティ API には、 `button` に含まれる意味づけされた要素を表現する方法がありません。この制限に対応するため、ブラウザーでは、`button` 要素のすべての子孫要素に自動的に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを適用します。これは、意味的な子要素に対応していないロールであるためです。
+プラットフォームのアクセシビリティ API で表わす際に、ユーザーインターフェイスのコンポーネントの種類によっては、テキストしか含むことができないことがあります。アクセシビリティ API には、`button` に含まれる意味を持つ要素を表現する方法がありません。この制限に対応するため、ブラウザーは任意の `button` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む以下の `button` 要素を考えてみましょう。
 
