@@ -2,12 +2,12 @@
 title: <feMorphology>
 slug: Web/SVG/Reference/Element/feMorphology
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feMorphology>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、入力画像の拡大・縮小に用いられます。このプリミティブの有用性は、特に太らせたり痩せさせたりする効果にあります。
 
-他のフィルタープリミティブと同様に、既定では色成分を `linearRGB` {{glossary("color space", "色空間")}}で処理します。 {{svgattr("color-interpolation-filters")}} を使用すると、代わりに `sRGB` を使用することができます。
+他のフィルタープリミティブと同様に、デフォルトでは色成分を `linearRGB` {{glossary("color space", "色空間")}}で処理します。{{svgattr("color-interpolation-filters")}} を使用すると、代わりに `sRGB` を使用できます。
 
 ## 使用コンテキスト
 
@@ -15,9 +15,17 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("operator")}}
 - {{SVGAttr("radius")}}
+- [フィルタープリミティブ属性](/ja/docs/Web/SVG/Reference/Attribute#フィルタープリミティブ属性（プレゼンテーション属性）): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM インターフェイス
 
@@ -37,9 +45,9 @@ l10n:
   <filter id="dilate">
     <feMorphology operator="dilate" radius="2" />
   </filter>
-  <text y="1em">Normal text</text>
-  <text id="thin" y="2em">Thinned text</text>
-  <text id="thick" y="3em">Fattened text</text>
+  <text y="1em">通常テキスト</text>
+  <text id="thin" y="2em">細いテキスト</text>
+  <text id="thick" y="3em">太いテキスト</text>
 </svg>
 ```
 
@@ -47,16 +55,16 @@ l10n:
 
 ```css live-sample___filtering_svg_content
 text {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Helvetica", "Arial", sans-serif;
   font-size: 3em;
 }
 
 #thin {
-  filter: url(#erode);
+  filter: url("#erode");
 }
 
 #thick {
-  filter: url(#dilate);
+  filter: url("#dilate");
 }
 ```
 
@@ -76,9 +84,9 @@ text {
   </filter>
 </svg>
 
-<p>Normal text</p>
-<p id="thin">Thinned text</p>
-<p id="thick">Fattened text</p>
+<p>通常テキスト</p>
+<p id="thin">細いテキスト</p>
+<p id="thick">太いテキスト</p>
 ```
 
 #### CSS
@@ -86,16 +94,16 @@ text {
 ```css live-sample___filtering_html_content
 p {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Helvetica", "Arial", sans-serif;
   font-size: 3em;
 }
 
 #thin {
-  filter: url(#erode);
+  filter: url("#erode");
 }
 
 #thick {
-  filter: url(#dilate);
+  filter: url("#dilate");
 }
 ```
 
