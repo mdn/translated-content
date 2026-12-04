@@ -2,10 +2,10 @@
 title: アサーション
 slug: Web/JavaScript/Guide/Regular_expressions/Assertions
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
-アサーションには、 行や単語の先頭・末尾を示す境界や、（先読み、後読み、条件式を含む）何らかの方法で照合が可能なことを示す、その他のパターンが含まれます。
+アサーションには、入力・行・単語の始まりと終わりを示す境界や、周囲のテキストを調べる先読み・後読みアサーションがあります。
 
 {{InteractiveExample("JavaScript デモ: 正規表現のアサーション", "taller")}}
 
@@ -64,11 +64,41 @@ console.log(text.match(regexpFoxQuality));
       </td>
     </tr>
     <tr>
+      <td><code>\A</code></td>
+      <td>
+        <p>
+          <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>バッファー境界開始アサーション:</strong></a>
+          <code>m</code> フラグの有無にかかわらず、文字列全体の先頭に一致します。
+          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><code>\z</code></td>
+      <td>
+        <p>
+          <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>バッファー境界終了アサーション:</strong></a>
+          <code>m</code> フラグの有無にかかわらず、文字列全体の末尾に一致します。
+          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><code>\Z</code></td>
+      <td>
+        <p>
+          <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>末尾の改行を許容するバッファー境界終了アサーション:</strong></a>
+          文字列全体の末尾に一致します。また、末尾に<a href="/ja/docs/Web/JavaScript/Reference/Lexical_grammar#改行文字">改行文字</a>または <code>\r\n</code> の並びがある場合は、その直前にも一致します。
+          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
+        </p>
+      </td>
+    </tr>
+    <tr>
       <td><code>\b</code></td>
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>単語境界アサーション:</strong></a>
-          単語の境界に一致します。これは、単語構成文字と後に続く非単語構成文字の間、または非単語構成文字と後に続く単語構成文字の間、または文字列の先頭・末尾です。単語の区切りは一致する「文字」ではありません。アンカーのように、単語の区切りは一致した部分に含まれません。言い換えると、一致した単語の区切りの長さは 0 です。
+          単語境界に一致します。これは、単語構成文字と非単語構成文字の間や、入力の先頭にある単語構成文字の前など、単語構成文字の前後に別の単語構成文字がない位置です。
         </p>
         <p>例:</p>
         <ul>
@@ -131,7 +161,7 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion"><strong>否定先読みアサーション:</strong></a>
-          "x" の後に "y" が続いていない場合のみ "x" に一致します。例えば、 <code>/\d+(?!\.)/</code> は数字の後に小数点が続かない場合のみ一致します。<code>/\d+(?!\.)/.exec('3.141')</code>は "141" には一致しますが、 "3" には一致しません。
+          "x" の後に "y" が続いていない場合のみ "x" に一致します。例えば、<code>/\d+(?!\.)/</code> は、小数点が後に続かない一連の数字に一致します。<code>/\d+(?!\.)/.exec("3.141")</code> は "141" に一致しますが、"3" には一致しません。
         </p>
       </td>
     </tr>
@@ -149,7 +179,7 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion"><strong>否定後読みアサーション:</strong></a>
-          "x" の前に "y" がない場合のみ "x" に一致します。例えば、 <code>/(?&#x3C;!-)\d+/</code> は、数字の前にマイナス記号がない場合のみ、数字に一致します。 <code>/(?&#x3C;!-)\d+/.exec('3')</code> は "3" に一致します。 <code>/(?&#x3C;!-)\d+/.exec('-3')</code> では数字の前にマイナス記号があるため、一致するものは見つかりません。
+          "x" の前に "y" がない場合のみ "x" に一致します。例えば、<code>/(?&#x3C;!-)\d+/</code> は、マイナス記号が前にない一連の数字に一致します。<code>/(?&#x3C;!-)\d+/.exec("3")</code> は "3" に一致します。<code>/(?&#x3C;!-)\d+/.exec("-3")</code> は、唯一の数字の前にマイナス記号があるため、一致しません。
         </p>
       </td>
     </tr>
@@ -163,8 +193,8 @@ console.log(text.match(regexpFoxQuality));
 <!-- cSpell:ignore greon -->
 
 ```js
-// おかしい文字列を修正するために正規表現の境界を利用します。
-buggyMultiline = `tey, ihe light-greon apple
+// おかしい文字列を修正するために正規表現の境界を利用する
+let buggyMultiline = `tey, ihe light-greon apple
 tangs on ihe greon traa`;
 
 // 1) 文字列の最初と改行の直後の一致を修正するために ^ を利用します。
@@ -175,39 +205,38 @@ console.log(1, buggyMultiline); // 'tey' => 'hey' に、 'tangs' => 'hangs' に�
 buggyMultiline = buggyMultiline.replace(/aa$/gim, "ee.");
 console.log(2, buggyMultiline); // 'traa' => 'tree.' に修正します。
 
-// 3) 単語と空白の間の境界の右の文字に一致させるために \b を利用します。
+// 3) 単語の先頭にある "i" に一致させるために \b を利用する
 buggyMultiline = buggyMultiline.replace(/\bi/gim, "t");
 console.log(3, buggyMultiline); // 'ihe' => 'the' に修正しますが、'light'は対象外です。
 
-// 4) エンティティの境界内の文字に一致するために \B を利用します。
-fixedMultiline = buggyMultiline.replace(/\Bo/gim, "e");
+// 4) 単語の中にある "o" に一致させるために \B を利用する
+const fixedMultiline = buggyMultiline.replace(/\Bo/gim, "e");
 console.log(4, fixedMultiline); // 'greon' => 'green' に修正しますが、'on' は対象外です。
 ```
 
-### ^ 制御文字を利用した入力の先頭との照合
+### ^ による入力の先頭との照合
 
-`^` は、通常、入力の先頭に一致させるために利用します。この例では、`/^A/` という正規表現で 'A' で始まるフルーツを取得します。ここでの `^` は、入力の先頭を示すという、たった 1 つの役割を果たしています。適切なフルーツを選択するために [`filter`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) メソッドと[アロー](/ja/docs/Web/JavaScript/Reference/Functions/Arrow_functions)関数を用います。
+`^` は入力の先頭に一致させるために使います。この例では、`/^A/` という正規表現を使い、[`filter`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) メソッドと[アロー](/ja/docs/Web/JavaScript/Reference/Functions/Arrow_functions)関数で `A` から始まるフルーツを選択します。
 
 ```js
 const fruits = ["Apple", "Watermelon", "Orange", "Avocado", "Strawberry"];
 
-// /^A/ 正規表現で 'A' で始まるフルーツを選択します。
-// ここでの'^' 制御記号は「入力の先頭に一致する」という 1 つの役割だけで利用されています。
+// 'A' で始まるフルーツを選択。ここで ^ は入力の先頭に一致する。
 
 const fruitsStartsWithA = fruits.filter((fruit) => /^A/.test(fruit));
 console.log(fruitsStartsWithA); // [ 'Apple', 'Avocado' ]
 ```
 
-2 番目の例での `^` は、入力の先頭への一致と、[文字クラス](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes)で用いられた場合の文字集合の否定または補集合という、両方で利用されています。
+2 番目の例では、`^` は入力の先頭への一致と、[文字クラス](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes)内で否定文字クラスを作ることの両方に使われています。
 
 ```js
 const fruits = ["Apple", "Watermelon", "Orange", "Avocado", "Strawberry"];
 
-// /^[^A]/ という正規表現で 'A' で始まらないフルーツを選択します。
-// この例では、'^' 制御記号は 2 つの意味を表しています。
-// 1) 入力の先頭に一致
-// 2) [^A] という文字集合の否定または補集合
-// つまり、角括弧で囲まれた中にないあらゆるものに一致します。
+// /^[^A]/ を使って 'A' で始まらないフルーツを選択。
+// この例では、^ には 2 つの意味がある。
+// 1) 入力の先頭への一致
+// 2) 否定文字クラス [^A]
+// つまり、角括弧内に含まれない文字に一致する。
 
 const fruitsStartsWithNotA = fruits.filter((fruit) => /^[^A]/.test(fruit));
 
@@ -223,7 +252,7 @@ console.log(fruitsStartsWithNotA); // [ 'Watermelon', 'Orange', 'Strawberry' ]
 ```js
 const fruitsWithDescription = ["Red apple", "Orange orange", "Green Avocado"];
 
-// 単語の終わりに 'en' または 'ed' を含む記述を選択します。
+// 'en' または 'ed' で終わる単語を含む説明を選択
 const enEdSelection = fruitsWithDescription.filter((description) =>
   /(?:en|ed)\b/.test(description),
 );
@@ -250,7 +279,7 @@ console.log("This is a First peach in a month.".match(regex)); // null
 
 ### 基本的な否定先読みアサーション
 
-例えば、`/\d+(?!\.)/` は小数点が後に続かない数値にだけ一致します。`/\d+(?!\.)/.exec('3.141')` は "141" に一致しますが、 "3" には一致しません。
+例えば、`/\d+(?!\.)/` は、小数点が後に続かない一連の数字に一致します。`"3.141"` では `"141"` に一致します。`"12.34"` では、次の文字が `"2"` なので `"1"` に一致します。
 
 ```js
 console.log(/\d+(?!\.)/g.exec("3.141")); // [ '141', index: 2, input: '3.141' ]
@@ -296,7 +325,7 @@ console.log(newFruits); // ['ripe apple A', 'green orange B', 'ripe apple C']
 - [数量子](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)ガイド
 - [グループと後方参照](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
 - [`RegExp`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)リファレンス
+- [正規表現](/ja/docs/Web/JavaScript/Reference/Regular_expressions)リファレンス
 - [入力境界アサーション: `^`, `$`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion)
 - [先読みアサーション: `(?=...)`, `(?!...)`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion)
 - [後読みアサーション: `(?<=...)`, `(?<!...)`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion)
