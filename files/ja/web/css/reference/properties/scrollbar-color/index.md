@@ -1,8 +1,9 @@
 ---
-title: scrollbar-color
+title: "`scrollbar-color` プロパティ"
+short-title: scrollbar-color
 slug: Web/CSS/Reference/Properties/scrollbar-color
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`scrollbar-color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、スクロールバーのトラックとつまみの色を設定します。
@@ -11,7 +12,13 @@ l10n:
 
 **つまみ**はスクロールバーの動く部分で、ふつうはトラックの上を動きます。
 
-`scrollbar-color` の値がドキュメントのルート要素に設定されている場合、その値はビューポートのスクロールバーに適用されます。
+`scrollbar-color` の値が文書のルート要素に設定されている場合、その値はビューポートのスクロールバーに適用されます。
+
+> [!NOTE]
+> `scrollbar-color` の計算値が `auto` 以外の場合、その要素ではブラウザーは標準外の {{cssxref("::-webkit-scrollbar")}} 擬似要素群を無視します。
+> `scrollbar-color` は継承されるため、自身で値を設定していなくても、祖先要素から `auto` 以外の値を継承した要素も該当します。
+> このような要素に `scrollbar-color: auto` を設定すると、祖先要素の `scrollbar-color` 設定によって以前無効になった `::-webkit-scrollbar-*` のスタイルが復元されます。
+> 詳しくは[スクロールバースタイルに代替設定を追加](/ja/docs/Web/CSS/Reference/Selectors/::-webkit-scrollbar#スクロールバースタイルに代替設定を追加)を参照してください。
 
 ## 構文
 
@@ -41,7 +48,7 @@ scrollbar-color: unset;
         <tr>
           <td><code>auto</code></td>
           <td>
-            他にスクロールバーに関する色のプロパティがない場合、スクロールバーの位置を表す既定の表示になります。
+            他のスクロールバーの色に関するプロパティがない場合の、スクロールバーのトラック部分に対するプラットフォームのデフォルト表示です。
           </td>
         </tr>
         <tr>
@@ -58,7 +65,7 @@ scrollbar-color: unset;
 
 ## アクセシビリティ
 
-`scrollbar-color` プロパティで色の値を指定して使用する場合、指定した色の間に十分なコントラストがあることを確認してください。キーワード値の場合、ユーザーエージェントは使用する色の間に十分なコントラストがあることを保証してください。 [Techniques for WCAG 2.0: G183: Using a contrast ratio of 3:1](https://www.w3.org/TR/WCAG20-TECHS/G183.html) を参照してください。
+`scrollbar-color` プロパティで色の値を指定して使用する場合、指定した色の間に十分なコントラストがあることを確認してください。キーワード値の場合、ユーザーエージェントは使用する色の間に十分なコントラストがあることを保証する必要があります。[Techniques for WCAG 2.0: G183: Using a contrast ratio of 3:1](https://www.w3.org/TR/WCAG20-TECHS/G183.html)<sup>(英語)</sup> を参照してください。
 
 ## 公式定義
 
@@ -72,17 +79,6 @@ scrollbar-color: unset;
 
 ### あふれた場合のスクロールバーに着色する
 
-#### CSS
-
-```css
-.scroller {
-  width: 300px;
-  height: 100px;
-  overflow-y: scroll;
-  scrollbar-color: #000077 #bada55;
-}
-```
-
 #### HTML
 
 ```html
@@ -93,6 +89,17 @@ scrollbar-color: unset;
   fava bean collard greens dandelion okra wakame tomato. Dandelion cucumber
   earthnut pea peanut soko zucchini.
 </div>
+```
+
+#### CSS
+
+```css
+.scroller {
+  width: 300px;
+  height: 100px;
+  overflow-y: scroll;
+  scrollbar-color: #000077 #bada55;
+}
 ```
 
 #### 結果

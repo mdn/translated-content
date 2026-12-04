@@ -3,10 +3,10 @@ title: CSS セレクターと結合子
 short-title: セレクターと結合子
 slug: Web/CSS/Guides/Selectors/Selectors_and_combinators
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-CSS セレクターは、選択した要素に一連の CSS ルールを適用するために、選択する要素のパターンを定義するために使用します。結合子は、セレクター間の関係を定義します。様々なセレクターと結合子を使用することで、入力する要素の型、属性、状態、他の要素との関係に基づいて、必要な要素を正確に選択し、スタイル設定することができます。
+CSS セレクターは、一連の CSS ルールを適用する要素のパターンを定義します。結合子は、セレクター間の関係を定義します。様々なセレクターと結合子を使用すると、要素の型、属性、状態、他の要素との関係に基づいて、対象の要素を正確に選択し、スタイルを設定できます。
 
 ## セレクターの型
 
@@ -20,6 +20,13 @@ CSS セレクターは、選択した要素に一連の CSS ルールを適用�
 ある `id` を持つ要素は 1 つだけであるべきですが、もし複数の要素が存在した場合、 ID セレクターはその `id` を持つすべての要素に一致します。
 
 要素型セレクターまたは全称セレクターと、クラスセレクターまたは id セレクターを組み合わせて[複合セレクター](/ja/docs/Web/CSS/Guides/Selectors/Selector_structure#compound_selector)を作成する場合、要素型セレクターや全称セレクターはクラスまたは id の前になければなりません。
+
+#### HTML
+
+```html
+<p class="myClass" id="myId">これはすべてに一致します。</p>
+<p>これは全称セレクターと要素型セレクターにのみ一致します。</p>
+```
 
 #### CSS
 
@@ -43,13 +50,6 @@ p.myClass#myId {
 }
 ```
 
-#### HTML
-
-```html
-<p class="myClass" id="myId">これはすべてに一致します。</p>
-<p>これは全称セレクターと要素型セレクターにのみ一致します。</p>
-```
-
 #### 結果
 
 {{EmbedLiveSample("Basic selectors", "100%", 120)}}
@@ -64,7 +64,7 @@ CSS の結合子を用いることで、セレクターを組み合わせて、�
 
 ### 子結合子
 
-[子結合子](/ja/docs/Web/CSS/Reference/Selectors/Child_combinator)は、子孫結合子よりも厳密です。子結合子は大なり文字 (`>`) で示し、最初の要素の直接の子であるノードを選択します。前回の例と比較すると、 `div > span` は {{HTMLElement("div")}} 要素の直接の子である {{HTMLElement("span")}} 要素にのみに一致します。
+[子結合子](/ja/docs/Web/CSS/Reference/Selectors/Child_combinator)は、子孫結合子よりも厳密です。子結合子は大なり文字 (`>`) で示し、最初の要素の直接の子要素であるノードを選択します。前の例と比べると、`div > span` は {{HTMLElement("div")}} 要素の直接の子要素である {{HTMLElement("span")}} 要素にのみ一致します。
 
 ### 後続兄弟結合子
 
@@ -72,15 +72,35 @@ CSS の結合子を用いることで、セレクターを組み合わせて、�
 
 ### 次兄弟結合子
 
-[次兄弟結合子](/ja/docs/Web/CSS/Reference/Selectors/Next-sibling_combinator)はプラス記号 (`+`) で表され、後続兄弟結合子と似ています。ただし、 `A + B` が指定された場合、 `B` の直前に `A` があり、両者が同じ親を共有している場合にのみ `B` に一致します。前回の例を `h2 + p` に修正すると、 `<h2>` 要素の直後に続く単一の `<p>` 要素にのみ一致します。
+[次兄弟結合子](/ja/docs/Web/CSS/Reference/Selectors/Next-sibling_combinator)はプラス記号 (`+`) で表され、後続兄弟結合子と似ています。ただし、`A + B` が指定された場合、`B` の直前に `A` があり、両者が同じ親を共有している場合にのみ `B` に一致します。前の例のセレクターを `h2 + p` にすると、`<h2>` 要素の直後に続く 1 つの `<p>` 要素にのみ一致します。
 
 ### 列結合子
 
 [列結合子](/ja/docs/Web/CSS/Reference/Selectors/Column_combinator)もあります。これは 2 つのパイプ文字 (`||`) で表され、対応している場合、ある列に属するノードを選択します。例えば、 `col || td` は {{HTMLElement("col")}} のスコープに属するすべての {{HTMLElement("td")}} 要素に一致します。
 
-### 名前空間セパレーター
+### 名前空間区切り文字
 
-[名前空間セパレーター](/ja/docs/Web/CSS/Reference/Selectors/Namespace_separator)は、一般に {{CSSXref("@namespace")}} アットルールと組み合わせて使用する結合子の一つです。この結合子は単一のパイプ文字 (`|`) で示されます。これにより、[要素型セレクター](/ja/docs/Web/CSS/Reference/Selectors/Type_selectors)と[全称セレクター](/ja/docs/Web/CSS/Reference/Selectors/Universal_selectors)を特定の名前空間に限定することができます。例えば、`@namespace SVG url('http://www.w3.org/2000/svg');` のように名前空間を定義することで、 SVG 名前空間に入れ子になっている要素のみを対象とするセレクターを含めることができます。 `SVG|a` と宣言すれば、 SVG 内のリンクに一致し、文書内の他の要素には一致しません。名前空間は HTML 内の MathML や SVG、他にも XML ベースのコンテンツを対象とするのに有益です。
+[名前空間区切り文字](/ja/docs/Web/CSS/Reference/Selectors/Namespace_separator)は、一般に {{CSSXref("@namespace")}} アットルールと組み合わせて使用する結合子の一つです。この結合子は単一のパイプ文字 (`|`) で示されます。これにより、[要素型セレクター](/ja/docs/Web/CSS/Reference/Selectors/Type_selectors)と[全称セレクター](/ja/docs/Web/CSS/Reference/Selectors/Universal_selectors)を特定の名前空間に限定することができます。例えば、`@namespace SVG url('http://www.w3.org/2000/svg');` のように名前空間を定義することで、SVG 名前空間に属する要素のみを対象とするセレクターを含めることができます。`SVG|a` と宣言すれば、SVG 内のリンクに一致し、文書内の他の要素には一致しません。名前空間を使うと、HTML 内の MathML、SVG、その他の XML ベースのコンテンツを対象にできます。
+
+#### HTML
+
+```html
+<h2 class="myClass" id="myId">
+  どのセレクターにも一致しません。<span class="myClass"
+    >この span にはアウトラインが付きます</span
+  >。 この span は myClass クラスを持ち、#myId の子要素でもあるためです。
+</h2>
+<p>
+  最初の段落には下線が付きます。すべての段落のフォントサイズは 1.1rem です。
+</p>
+<p>2 つ目の段落は赤になります。この段落とそれ以降の段落は斜体です。</p>
+<p>3 つ目の段落は赤になりません。斜体で、フォントサイズは 1.1rem です。</p>
+<p class="myClass">
+  アウトラインは付きません。これは H2
+  の兄弟要素であり、子要素ではないためです。斜体で、フォントサイズは 1.1rem
+  です。
+</p>
+```
 
 #### CSS
 
@@ -104,31 +124,33 @@ h2 + p + p {
 }
 ```
 
-#### HTML
-
-```html
-<h2 class="myClass" id="myId">
-  No selectors match. <span class="myClass">This span has an outline</span> as
-  it is both myClass and a child of #myId.
-</h2>
-<p>The first paragraph is underlined. All the paragraphs are 1.1rem.</p>
-<p>
-  The second paragraph is red. This and the following paragraphs are italic.
-</p>
-<p>The third paragraph is NOT red. It is italic and 1.1rem.</p>
-<p class="myClass">
-  Does not have an outline; this is a sibling of H2, not a child. It is italic
-  and 1.1rem.
-</p>
-```
-
 #### 結果
 
 {{EmbedLiveSample("Combinators", "100%", 500)}}
 
 ### CSS 入れ子による複雑セレクターの作成
 
-上記の複雑セレクターは、単純セレクター、結合子、[CSS 入れ子](/ja/docs/Web/CSS/Guides/Nesting) を使用して定義することもできます。 [`&` 入れ子セレクター](/ja/docs/Web/CSS/Reference/Selectors/Nesting_selector)はあってもなくても構いません。
+上記の複雑セレクターは、単純セレクター、結合子、[CSS の入れ子](/ja/docs/Web/CSS/Guides/Nesting)を使用して定義することもできます。[`&` 入れ子セレクター](/ja/docs/Web/CSS/Reference/Selectors/Nesting_selector)を含めるかどうかは任意です。
+
+#### HTML
+
+```html
+<h2 class="myClass" id="myId">
+  どのセレクターにも一致しません。<span class="myClass"
+    >この span にはアウトラインが付きます</span
+  >。 この span は myClass クラスを持ち、#myId の子要素でもあるためです。
+</h2>
+<p>
+  最初の段落には下線が付きます。すべての段落のフォントサイズは 1.1rem です。
+</p>
+<p>2 つ目の段落は赤になります。この段落とそれ以降の段落は斜体です。</p>
+<p>3 つ目の段落は赤になりません。斜体で、フォントサイズは 1.1rem です。</p>
+<p class="myClass">
+  アウトラインは付きません。これは H2
+  の兄弟要素であり、子要素ではないためです。斜体で、フォントサイズは 1.1rem
+  です。
+</p>
+```
 
 #### CSS
 
@@ -160,24 +182,6 @@ h2 {
     font-size: 1.1rem;
   }
 }
-```
-
-#### HTML
-
-```html
-<h2 class="myClass" id="myId">
-  No selectors match. <span class="myClass">This span has an outline</span> as
-  it is both myClass and a child of #myId.
-</h2>
-<p>The first paragraph is underlined. All the paragraphs are 1.1rem.</p>
-<p>
-  The second paragraph is red. This and the following paragraphs are italic.
-</p>
-<p>The third paragraph is NOT red. It is italic and 1.1rem.</p>
-<p class="myClass">
-  Does not have an outline; this is a sibling of H2, not a child. It is italic
-  and 1.1rem.
-</p>
 ```
 
 #### 結果
