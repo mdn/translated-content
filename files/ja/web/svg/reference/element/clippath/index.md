@@ -2,18 +2,25 @@
 title: <clipPath>
 slug: Web/SVG/Reference/Element/clipPath
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<clipPath>`** は [SVG](/ja/docs/Web/SVG) の要素で、 {{SVGAttr("clip-path")}} プロパティで使用されるクリッピングパスを定義します。
+**`<clipPath>`** は [SVG](/ja/docs/Web/SVG) の要素で、{{SVGAttr("clip-path")}} プロパティで使用されるクリッピングパスを定義します。
 
-クリッピングパスは、描画が適用される領域を制限する。概念的には、クリッピングパスで囲まれた領域の外にある部分は描画されません。
+クリッピングパスは、描画が適用される領域を制限します。概念的には、クリッピングパスで囲まれた領域の外にある部分は描画されません。
 
 ## 使用コンテキスト
 
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("clipPathUnits")}}
   - : `<clipPath>` 要素のコンテンツの座標系を定義します。

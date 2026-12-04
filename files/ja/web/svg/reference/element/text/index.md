@@ -2,7 +2,7 @@
 title: <text>
 slug: Web/SVG/Reference/Element/text
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<text>`** は [SVG](/ja/docs/Web/SVG) の要素で、テキストからなるグラフィック要素を定義します。`<text>` には、他の SVG グラフィック要素と同じように、グラデーション、パターン、クリッピングパス、マスク、フィルターなどを適用することができます。
@@ -17,6 +17,17 @@ SVG 内でテキストが `<text>` 要素内以外で組み込まれた場合、
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("x")}}
   - : テキストのベースラインの始点の x 座標、 または値のリストが指定されている場合は個々のグリフの x 座標。
