@@ -3,7 +3,7 @@ title: "ARIA: meter ロール"
 short-title: meter
 slug: Web/Accessibility/ARIA/Reference/Roles/meter_role
 l10n:
-  sourceCommit: 635820782735cd00f71ce3929ff9377b091f8995
+  sourceCommit: 1474534461893381d54c502e655f334b5568e597
 ---
 
 `meter` ロールは、メーターとして使用されている要素を識別するために使用されます。
@@ -20,26 +20,26 @@ l10n:
 - [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) 属性。
 - メーターを説明するテキストを持つ要素を指す [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) 属性。
 
-### すべての子孫はプレゼンテーショナル
+### すべての子孫は表示用になる
 
-プラットフォームアクセシビリティ API で表現される際に、テキストのみを含むことができるユーザーインターフェイスコンポーネントの種類があります。アクセシビリティ API には、`meter` に含まれるセマンティック要素を表現する方法がありません。この制限に対処するため、ブラウザーは `meter` 要素のすべての子孫要素に自動的に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを適用します。これは、セマンティックな子要素をサポートしないロールだからです。
+プラットフォームアクセシビリティ API で表現される際に、テキストのみを含むことができるユーザーインターフェイスコンポーネントの種類があります。アクセシビリティ API には、`meter` に含まれる意味を持つ要素を表現する方法がありません。この制限に対応するため、ブラウザーは任意の `meter` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む以下の `meter` 要素を考えてみます。
 
 ```html
-<div role="meter"><h3>Title of my meter</h3></div>
+<div role="meter"><h3>メーターのタイトル</h3></div>
 ```
 
-`meter` の子孫はプレゼンテーショナルであるため、以下のコードは等価です。
+`meter` の子孫は表示用になるため、次のコードは同等です。
 
 ```html
-<div role="meter"><h3 role="presentation">Title of my meter</h3></div>
+<div role="meter"><h3 role="presentation">メーターのタイトル</h3></div>
 ```
 
 支援技術ユーザーから見ると、見出しは存在しません。前のコードスニペットは、[アクセシビリティツリー](/ja/docs/Glossary/Accessibility_tree) では以下と等価だからです：
 
 ```html
-<div role="meter">Title of my meter</div>
+<div role="meter">メーターのタイトル</div>
 ```
 
 ### 関連する ARIA のロール、ステート、プロパティ
