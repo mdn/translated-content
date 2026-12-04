@@ -3,7 +3,7 @@ title: "`row-rule-inset-junction` プロパティ"
 short-title: row-rule-inset-junction
 slug: Web/CSS/Reference/Properties/row-rule-inset-junction
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -66,6 +66,7 @@ row-rule-inset-junction: overlap-join 10px;
 }
 #example-element i {
   background-color: #efefef;
+  color: #333333;
   padding: 1em;
 }
 ```
@@ -137,7 +138,7 @@ row-rule-inset-junction: unset;
 
 ### 基本的な使い方
 
-この例では、`row-rule-inset-junction` を設定して、フレックスコンテナー内の接合区間の端点を内側にずらす方法を示します。
+この例では、`row-rule-inset-junction` を設定して、フレックスコンテナー内の行間罫の接合区間の端点を内側にずらす方法を示します。
 
 #### HTML
 
@@ -275,7 +276,7 @@ inset.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic usage", "", "330")}}
 
-インセットの大きさを変更してみてください。このプロパティは、複数の区間に分割された行間罫にのみ影響します。行間罫がコンテナー全体にまたがる単一の区間である場合、その区間には 2 つのキャップ端点があり、接合端点はありません。そのため、`row-rule-inset-junction` の値を変更しても影響を受けません。
+インセットの大きさを変更してみてください。このプロパティは、複数の区間に分割された行間罫にのみ影響します。行間罫がコンテナーの幅全体にまたがる単一の区間である場合、その区間には 2 つのキャップ端点があり、接合端点はありません。そのため、`row-rule-inset-junction` の値を変更しても影響を受けません。
 
 ### グリッドレイアウトの場合
 
@@ -450,4 +451,5 @@ endSize.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール
