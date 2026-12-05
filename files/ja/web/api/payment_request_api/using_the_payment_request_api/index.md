@@ -2,12 +2,12 @@
 title: 決済リクエスト API の使用
 slug: Web/API/Payment_Request_API/Using_the_Payment_Request_API
 l10n:
-  sourceCommit: c244d3b2cb6c17e6ba8692e3faec393afd9988ca
+  sourceCommit: 65692fd4d256d5647749b7c7005dcf53d425a533
 ---
 
-{{DefaultAPISidebar("Payment Request API")}}{{securecontext_header}}
+{{DefaultAPISidebar("Payment Request API")}}
 
-[決済リクエスト API](/ja/docs/Web/API/Payment_Request_API) は、ユーザーとユーザーが好む決済システムおよびプラットフォームを、商品やサービスの代金を支払いたい販売者に接続するためのブラウザーベースの仕組みを提供します。この記事は、[決済リクエスト API](/ja/docs/Web/API/Payment_Request_API) を使用するためのガイドであり、 例や提案されたベストプラクティスを示します。
+[決済リクエスト API](/ja/docs/Web/API/Payment_Request_API) は、ユーザーと、ユーザーが好む決済システムやプラットフォームを、商品やサービスの代金を支払う相手である販売者につなぐブラウザーベースの仕組みを提供します。この記事では、[決済リクエスト API](/ja/docs/Web/API/Payment_Request_API) の使用方法を、例や推奨されるベストプラクティスとともに説明します。
 
 ## 決済の基本的な考え方
 
@@ -24,7 +24,7 @@ l10n:
 - `details` — 支払総額、税金、送料など、特定の決済に関する情報を格納するオブジェクト。
 - `options` （オプション） — 決済に関連する追加オプションを格納したオブジェクト。
 
-例 えば、次のようにすれば、新しい `PaymentRequest` インスタンスを作成することができます。
+例えば、次のように新しい `PaymentRequest` インスタンスを作成できます。
 
 ```js
 const request = new PaymentRequest(
@@ -37,12 +37,12 @@ const request = new PaymentRequest(
 
 ```js
 function buildSupportedPaymentMethodData() {
-  // Example supported payment methods:
+  // 対応している決済手段の例:
   return [{ supportedMethods: "https://example.com/pay" }];
 }
 
 function buildShoppingCartDetails() {
-  // Hardcoded for demo purposes:
+  // デモ用に固定:
   return {
     id: "order-123",
     displayItems: [
@@ -65,9 +65,9 @@ function buildShoppingCartDetails() {
 
 ```js
 request.show().then((paymentResponse) => {
-  // Here we would process the payment. For this demo, simulate immediate success:
+  // ここで決済を処理。このデモでは、直ちに成功したと仮定:
   paymentResponse.complete("success").then(() => {
-    // For demo purposes:
+    // デモ用:
     introPanel.style.display = "none";
     successPanel.style.display = "block";
   });
@@ -80,7 +80,7 @@ request.show().then((paymentResponse) => {
 
 他にも知っておくと有益な決済リクエストメソッドがいくつかあります。
 
-{{domxref("PaymentRequest.canMakePayment()")}} は、決済処理を始める前に `PaymentRequest` オブジェクトが決済可能かどうか調べるために使用できます。これは、存在するかどうかを示す論理値を履行されたプロミスを返します。例えば次のようになります。
+{{domxref("PaymentRequest.canMakePayment()")}} は、決済処理を始める前に `PaymentRequest` オブジェクトが決済可能かどうか調べるために使用できます。これは、決済可能かどうかを示す論理値で履行されるプロミスを返します。例えば次のようになります。
 
 ```js
 // 決済が可能かどうかを調べるためのダミー決済リクエスト
@@ -90,15 +90,15 @@ new PaymentRequest(buildSupportedPaymentMethodData(), {
   .canMakePayment()
   .then((result) => {
     if (result) {
-      // Real payment request
+      // 実際の決済リクエスト
       const request = new PaymentRequest(
         buildSupportedPaymentMethodData(),
         checkoutObject,
       );
       request.show().then((paymentResponse) => {
-        // Here we would process the payment.
+        // ここで決済を処理。
         paymentResponse.complete("success").then(() => {
-          // Finish handling payment
+          // 決済処理を完了
         });
       });
     }
@@ -124,17 +124,16 @@ if (window.PaymentRequest) {
     request
       .show()
       .then((paymentResponse) => {
-        // Handle successful payment
+        // 決済成功時の処理
       })
       .catch((error) => {
-        // Handle cancelled or failed payment. For example, redirect to
-        // the legacy web form checkout:
+        // 決済がキャンセルまたは失敗した場合の処理。例えば、
+        // 古いウェブフォームでのチェックアウトにリダイレクト:
         window.location.href = "/legacy-web-form-checkout";
       });
 
-    // Every click on the checkout button should use a new instance of
-    // PaymentRequest object, because PaymentRequest.show() can be
-    // called only once per instance.
+    // PaymentRequest.show() はインスタンスごとに 1 回しか呼び出せないため、
+    // チェックアウトボタンをクリックするたびに新しい PaymentRequest を使用。
     request = new PaymentRequest(
       buildSupportedPaymentMethodNames(),
       buildShoppingCartDetails(),
@@ -172,9 +171,8 @@ if (window.PaymentRequest) {
         : "Setup W3C Checkout";
     })
     .catch((error) => {
-      // The user may have turned off the querying functionality in their
-      // privacy settings. The website does not know whether they can make
-      // a fast payment, so pick a generic title.
+      // ユーザーがプライバシー設定で照会機能を無効にしている可能性がある。
+      // 高速決済が可能か分からないため、一般的なタイトルを使用。
       checkoutButton.textContent = "Checkout with W3C";
     });
 }
@@ -188,9 +186,9 @@ if (window.PaymentRequest) {
 チェックアウトフローが、すべての行とその価格が判明する前に {{domxref("PaymentRequest.canMakePayment()")}} が `true` を返すかどうかを知る必要がある場合、ダミーデータで `PaymentRequest` をインスタンス化して `.canMakePayment()` に事前問い合わせをすることができます。`.canMakePayment()` を複数回呼び出す場合は、`PaymentRequest` コンストラクターの最初の引数に同じメソッド名とデータを格納する必要があることに留意してください。
 
 ```js
-// The page has loaded. Should the page use PaymentRequest?
-// If PaymentRequest fails, should the page fallback to manual
-// web form checkout?
+// ページ読み込み完了。PaymentRequest を使用するか?
+// PaymentRequest が失敗した場合、手動のウェブフォームによる
+// チェックアウトに切り替えるか?
 const supportedPaymentMethods = [/* supported methods */];
 
 let shouldCallPaymentRequest = true;
@@ -205,28 +203,28 @@ new PaymentRequest(supportedPaymentMethods, {
   .catch((error) => {
     console.error(error);
 
-    // The user may have turned off query ability in their privacy settings.
-    // Let's use PaymentRequest by default and fallback to legacy
-    // web form based checkout.
+    // ユーザーがプライバシー設定で照会機能を無効にしている可能性がある。
+    // デフォルトでは PaymentRequest を使用し、失敗した場合は
+    // 古いウェブフォームによるチェックアウトに切り替える。
     shouldCallPaymentRequest = true;
     fallbackToLegacyOnPaymentRequestFailure = true;
   });
 
-// User has clicked on the checkout button. We know
-// what's in the cart, but we don't have a `Checkout` object.
+// ユーザーがチェックアウトボタンをクリック。カートの内容は分かるが、
+// `Checkout` オブジェクトはまだない。
 function onCheckoutButtonClicked(lineItems) {
   callServerToRetrieveCheckoutDetails(lineItems);
 }
 
-// The server has constructed the `Checkout` object. Now we know
-// all of the prices and shipping options.
+// サーバーが `Checkout` オブジェクトを構築。これで全商品の価格と
+// 配送方法が分かる。
 function onServerCheckoutDetailsRetrieved(checkoutObject) {
   if (shouldCallPaymentRequest) {
     const request = new PaymentRequest(supportedPaymentMethods, checkoutObject);
     request
       .show()
       .then((paymentResponse) => {
-        // Post the results to the server and call `paymeResponse.complete()`.
+        // 結果をサーバーに送信し、`paymentResponse.complete()` を呼び出す。
       })
       .catch((error) => {
         console.error(error);
@@ -247,7 +245,7 @@ function onServerCheckoutDetailsRetrieved(checkoutObject) {
 
 ## ユーザーがアプリを持っていない場合に、決済アプリを推薦する
 
-この販売者ページでデモ決済プロバイダーの BobPay で支払うことを選択すると、`NOTSUPPORTEDERR` 例外で介入している間に、`PaymentRequest.show()` を呼び出そうとします。この決済手段に対応していない場合は、BobPay のサインアップページにリダイレクトされます。
+この販売者ページで BobBucks のデモ決済プロバイダーを選択すると、`PaymentRequest.show()` を呼び出します。このメソッドが `NotSupportedError` の {{domxref("DOMException")}} を発生させた場合、エラーを捕捉して BobBucks の登録ページにリダイレクトします。
 
 コードは以下のような感じです。
 
@@ -260,18 +258,18 @@ checkoutButton.addEventListener("click", () => {
   request
     .show()
     .then((paymentResponse) => {
-      // Here we would process the payment. For this demo, simulate immediate success:
+      // ここで決済を処理。このデモでは、直ちに成功したと仮定:
       paymentResponse.complete("success").then(() => {
-        // For demo purposes:
+        // デモ用:
         introPanel.style.display = "none";
         successPanel.style.display = "block";
       });
     })
     .catch((error) => {
-      if (error.code === DOMException.NOT_SUPPORTED_ERR) {
-        window.location.href = "https://bobpay.xyz/#download";
+      if (error.name === "NotSupportedError") {
+        window.location.href = "https://bobbucks.dev/#download";
       } else {
-        // Other kinds of errors; cancelled or failed payment. For demo purposes:
+        // その他のエラー（キャンセルまたは決済失敗）。デモでは:
         introPanel.style.display = "none";
         legacyPanel.style.display = "block";
       }
@@ -289,17 +287,19 @@ checkoutButton.addEventListener("click", () => {
 ```js
 request
   .show()
-  .then((paymentResponse) => {
-    // Process payment here.
-    // Close the UI:
-    paymentResponse.complete('success').then(() => {
-      // Request additional shipping address details.
-      const additionalDetailsContainer = document.getElementById('additional-details-container');
-      additionalDetailsContainer.style.display = 'block';
-      window.scrollTo(additionalDetailsContainer.getBoundingClientRect().x, 0);
+  .then((paymentResponse) => paymentResponse.complete("success"))
+  .then(() => {
+    // ここで決済を処理。
+    // UI を閉じる:
+    // 追加の配送先情報を要求。
+    const additionalDetailsContainer = document.getElementById(
+      "additional-details-container",
+    );
+    additionalDetailsContainer.style.display = "block";
+    window.scrollTo(additionalDetailsContainer.getBoundingClientRect().x, 0);
   })
   .catch((error) => {
-    // Handle error.
+    // エラーを処理。
   });
 ```
 
@@ -308,7 +308,7 @@ request
 
 ## トランザクションの事前承認
 
-用途によっては（給油所での燃料の決済など）、決済の事前承認が必要な場合があります。これを行うための方法の一つとして、決済ハンドラー（[決済ハンドラー API](https://w3c.github.io/payment-handler/)を参照）を通じて行うことです。執筆時点では、その仕様は、決済ハンドラーが承認ステータスを返すために使用することができる `CanMakePayment` イベントを含んでいます。
+用途によっては（給油所での燃料の決済など）、決済を事前承認する必要があります。その方法の 1 つは、ウェブベースの決済ハンドラー（{{domxref("Web-based Payment Handler API", "ウェブベースの決済ハンドラー API", "", "nocode")}} を参照）を使用することです。執筆時点では、この仕様書には `canmakepayment` イベントがあり、ウェブベースの決済ハンドラーはこれを利用して承認ステータスを返すことができます。
 
 販売者のコードは次のようになります。
 
@@ -318,19 +318,19 @@ const paymentRequest = new PaymentRequest(
   details,
 );
 
-// Send `CanMakePayment` event to the payment handler.
+// `CanMakePayment` イベントを決済ハンドラーに送信。
 paymentRequest
   .canMakePayment()
   .then((res) => {
     if (res) {
-      // The payment handler has pre-authorized a transaction
-      // with some static amount, e.g., USD $1.00.
+      // 決済ハンドラーが一定額（例: USD $1.00）で取引を
+      // 事前承認済み。
     } else {
-      // Pre-authorization failed or payment handler not installed.
+      // 事前承認失敗、または決済ハンドラーが未インストール。
     }
   })
   .catch((err) => {
-    // Unexpected error occurred.
+    // 予期しないエラーが発生。
   });
 ```
 
@@ -338,7 +338,7 @@ paymentRequest
 
 ```js
 self.addEventListener("canmakepayment", (evt) => {
-  // Pre-authorize here.
+  // ここで事前承認。
   const preAuthSuccess = true;
   evt.respondWith(preAuthSuccess);
 });
