@@ -1,7 +1,6 @@
 ---
 title: "ARIA: suggestion ロール"
 short-title: suggestion
-short-title: suggestion
 slug: Web/Accessibility/ARIA/Reference/Roles/suggestion_role
 l10n:
   sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
