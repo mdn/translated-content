@@ -1,375 +1,475 @@
 ---
-title: Fonctions fléchées
+title: Expressions de fonction fléchée
 slug: Web/JavaScript/Reference/Functions/Arrow_functions
+l10n:
+  sourceCommit: 5c8d0ac21db572edebbd4ad428efca0af3ec1734
 ---
 
-Une **expression de fonction fléchée** (_arrow function_ en anglais) permet d'avoir une syntaxe plus courte que [les expressions de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function) et ne possède pas ses propres valeurs pour [`this`](/fr/docs/Web/JavaScript/Reference/Operators/this), [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments), [`super`](/fr/docs/Web/JavaScript/Reference/Operators/super), ou [`new.target`](/fr/docs/Web/JavaScript/Reference/Operators/new.target). Les fonctions fléchées sont souvent [anonymes](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/name) et ne sont pas destinées à être utilisées pour déclarer des méthodes.
+Une **expression de fonction fléchée** est une alternative compacte à une [expression de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function) traditionnelle, avec quelques différences sémantiques et des limitations délibérées dans son utilisation&nbsp;:
 
-{{InteractiveExample("JavaScript Demo: Functions =>")}}
+- Les fonctions fléchées n'ont pas leur propre {{Glossary("binding", "liaison")}} à {{JSxRef("this")}}, [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments), ou {{JSxRef("super")}}, et ne doivent pas être utilisées comme [méthodes](/fr/docs/Glossary/Method).
+- Les fonctions fléchées ne peuvent pas être utilisées comme [constructeurs](/fr/docs/Glossary/Constructor). Les appeler avec {{JSxRef("new")}} déclenche une {{JSxRef("TypeError")}}. Elles n'ont également pas accès au mot-clé [`new.target`](/fr/docs/Web/JavaScript/Reference/Operators/new.target).
+- Les fonctions fléchées ne peuvent pas utiliser {{JSxRef("yield")}} dans leur corps et ne peuvent pas être créées comme fonctions génératrices.
+
+{{InteractiveExample("JDémonstration JavaScript&nbsp;: Expressions de fonction fléchée")}}
 
 ```js interactive-example
-const materials = ["Hydrogen", "Helium", "Lithium", "Beryllium"];
+const materials = ["Hydrogène", "Hélium", "Lithium", "Beryllium"];
 
 console.log(materials.map((material) => material.length));
-// Expected output: Array [8, 6, 7, 9]
+// Résultat attendu : Array [8, 6, 7, 9]
 ```
 
 ## Syntaxe
 
-```js
-([param] [, param]) => {
-   instructions
-}
+```js-nolint
+() => expression
 
-(param1, param2, …, param2) => expression
-// équivalent à
-(param1, param2, …, param2) => {
-  return expression;
-}
-
-// Parenthèses non nécessaires quand il n'y a qu'un seul argument
 param => expression
 
-// Une fonction sans paramètre peut s'écrire avec un couple
-// de parenthèses
+(param) => expression
+
+(param1, paramN) => expression
+
 () => {
-  instructions
+  statements
 }
 
-// Gestion des paramètres du reste et paramètres par défaut
-(param1, param2, ...reste) => {
-  instructions
-}
-(param1 = valeurDefaut1, param2, …, paramN = valeurDefautN) => {
-  instructions
+param => {
+  statements
 }
 
-// Gestion de la décomposition pour la liste des paramètres
-let f = ([a, b] = [1, 2], {x: c} = {x: a + b}) => a + b + c;
-f();
+(param1, paramN) => {
+  statements
+}
 ```
 
-- `param`
-  - : Le nom d'un argument. S'il n'y a aucun argument, cela doit être indiqué par une paire de parenthèses `()`. S'il n'y a qu'un argument, les parenthèses ne sont pas nécessaires (ex. : `toto => 1`).
-- `instructions` ou `expression`
-  - : Plusieurs instructions doivent être encadrées par des accolades, {}. Une expression simple ne nécessite pas d'accolades. L'expression est également la valeur de retour implicite pour cette fonction.
+Les [paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters), [paramètres par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters) et la [déstructuration](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) dans les paramètres sont pris en charge et nécessitent toujours des parenthèses&nbsp;:
+
+```js-nolint
+(a, b, ...r) => expression
+(a = 400, b = 20, c) => expression
+([a, b] = [10, 20]) => expression
+({ a, b } = { a: 10, b: 20 }) => expression
+```
+
+Les fonctions fléchées peuvent être [`async`](/fr/docs/Web/JavaScript/Reference/Statements/async_function) en préfixant l'expression avec le mot-clé `async`.
+
+```js-nolint
+async param => expression
+async (param1, param2, ...paramN) => {
+  statements
+}
+```
 
 ## Description
 
-Deux facteurs sont à l'origine de la conception des fonctions fléchées&nbsp;: une syntaxe plus courte et l'absence de `this` spécifique à la fonction. Sur ce dernier point, cela signifie qu'une fonction fléchée ne lie pas son propre {{jsxref("this")}} au sein de la fonction (il en va de même avec {{jsxref("Functions/arguments","arguments")}}, {{jsxref("Operators/super","super")}} ou {{jsxref("Operators/new.target","new.target")}}).
+Décomposons une fonction anonyme traditionnelle jusqu'à la fonction fléchée la plus simple étape par étape. Chaque étape est une fonction fléchée valide.
 
 > [!NOTE]
-> Voir aussi l'article sur les fonctions fléchées présent sur <https://tech.mozfr.org/post/2015/06/10/ES6-en-details-%3A-les-fonctions-flechees> (l'article original en anglais est disponible [ici](https://hacks.mozilla.org/2015/06/es6-in-depth-arrow-functions/)).
+> Les expressions de fonction traditionnelles et les fonctions fléchées ont plus de différences que leur syntaxe. Nous présentons leurs différences de comportement plus en détail dans les prochaines sous-sections.
 
-### Syntaxe plus courte
-
-Pour des aspects fonctionnels, la légèreté de la syntaxe est bienvenue. Par exemple&nbsp;:
-
-```js
-var a = [
-  "We're up all night 'til the sun",
-  "We're up all night to get some",
-  "We're up all night for good fun",
-  "We're up all night to get lucky",
-];
-
-// Sans la syntaxe des fonctions fléchées
-var a2 = a.map(function (s) {
-  return s.length;
+```js-nolint
+// Fonction anonyme traditionnelle
+(function (a) {
+  return a + 100;
 });
-// [31, 30, 31, 31]
 
-// Avec, on a quelque chose de plus concis
-var a3 = a.map((s) => s.length);
-// [31, 30, 31, 31]
-```
-
-### Pas de `this` lié à la fonction
-
-Jusqu'a l'apparition des fonctions fléchées, chaque nouvelle fonction définissait son propre {{jsxref("this")}} :
-
-- un nouvel objet dans le cas d'un constructeur
-- `undefined` dans les appels de fonctions en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode)
-- l'objet courant si la fonction est appelée comme une méthode, etc.
-
-Cela a pu entraîner des confusions lorsqu'on utilisait un style de programmation orientée objet.
-
-```js
-function Personne() {
-  // Le constructeur Personne() définit `this` comme lui-même.
-  this.age = 0;
-
-  setInterval(function grandir() {
-    // En mode non strict, la fonction grandir() définit `this`
-    // comme l'objet global et pas comme le `this` defini
-    // par le constructeur Personne().
-    this.age++;
-  }, 1000);
-}
-
-var p = new Personne();
-```
-
-Avec ECMAScript 3/5, ce problème a pu être résolu en affectant la valeur de `this` à une autre variable&nbsp;:
-
-```js
-function Personne() {
-  var that = this;
-  that.age = 0;
-
-  setInterval(function grandir() {
-    // La fonction callback se réfère à la variable `that`
-    // qui est le contexte souhaité
-    that.age++;
-  }, 1000);
-}
-```
-
-Autrement, on aurait pu utiliser une [fonction de liaison](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) afin que la bonne valeur `this` soit passée à la fonction `grandir`.
-
-Les fonctions fléchées ne créent pas de nouveau contexte, elles utilisent la valeur `this` de leur contexte. Aussi, si le mot-clé `this` est utilisé dans le corps de la fonction, le moteur recherchera la référence à cette valeur dans une portée parente. Le code qui suit fonctionne ainsi de la façon attendue car le `this` utilisé dans `setInterval` est le `this` de la portée de `Personne` :
-
-```js
-function Personne() {
-  this.age = 0;
-
-  setInterval(() => {
-    this.age++;
-    // |this| fait bien référence à l'objet personne
-  }, 1000);
-}
-
-var p = new Personne();
-```
-
-#### Liens avec le mode strict
-
-Ici `this` provient du contexte englobant, les règles du [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) sont donc ignorées pour ce qui concerne `this`.
-
-```js
-var f = () => {
-  "use strict";
-  return this;
-};
-f() === window; // ou l'objet global
-```
-
-Le reste des règles du mode strict sont appliquées normalement.
-
-#### Appel via {{jsxref("Function.prototype.call()")}} ou {{jsxref("Function.prototype.apply()")}}
-
-Étant donné que `this` provient du contexte englobant, si on invoque une fonction via la méthode `call` ou `apply`, cela ne passera que des arguments mais n'aura aucun effet sur `this` :
-
-```js
-var ajouter = {
-  base: 1,
-
-  add: function (a) {
-    var f = (v) => v + this.base;
-    return f(a);
-  },
-
-  addViaCall: function (a) {
-    var f = (v) => v + this.base;
-    var b = {
-      base: 2,
-    };
-    return f.call(b, a);
-  },
+// 1. Supprimez le mot « function » et placez la flèche entre l'argument et l'accolade ouvrante du corps
+(a) => {
+  return a + 100;
 };
 
-console.log(ajouter.add(1));
-// Cela affichera 2 dans la console
+// 2. Supprimez les accolades du corps et le mot « return » — le retour est implicite.
+(a) => a + 100;
 
-console.log(ajouter.addViaCall(1));
-// Cela affichera toujours 2
+// 3. Supprimez les parenthèses des paramètres
+a => a + 100;
 ```
 
-#### Pas de liaison pour `arguments`
+Dans l'exemple ci-dessus, les parenthèses autour du paramètre et les accolades autour du corps de la fonction peuvent être omises. Cependant, elles ne peuvent être omises que dans certains cas.
 
-Les fonctions fléchées n'exposent pas d'objet [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments) : `arguments.length`, `arguments[0]`, `arguments[1]`, et autres ne font donc pas référence aux arguments passés à la fonction fléchés. Dans ce cas `arguments` est simplement une référence à la variable de même nom si elle est présente dans la portée englobante&nbsp;:
+Les parenthèses ne peuvent être omises que si la fonction a un seul paramètre simple. Si elle a plusieurs paramètres, aucun paramètre, ou des paramètres par défaut, déstructurés ou de reste, les parenthèses autour de la liste des paramètres sont obligatoires.
 
 ```js
-var arguments = [1, 2, 3];
-var arr = () => arguments[0];
+// Fonction anonyme traditionnelle
+(function (a, b) {
+  return a + b + 100;
+});
 
-arr(); // 1
+// Fonction fléchée
+(a, b) => a + b + 100;
 
-function toto() {
-  var f = (i) => arguments[0] + i;
-  // lien implicite avec arguments de toto
-  return f(2);
-}
+const a = 4;
+const b = 2;
 
-toto(3); // 5
+// Fonction anonyme traditionnelle (sans paramètres)
+(function () {
+  return a + b + 100;
+});
+
+// Fonction fléchée (sans paramètres)
+() => a + b + 100;
 ```
 
-Les fonctions fléchées n'ont donc pas leur propre objet `arguments`, mais dans la plupart des cas, [les paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters) représentent une bonne alternative&nbsp;:
+Les accolades ne peuvent être omises que si la fonction retourne directement une expression. Si le corps contient des instructions, les accolades sont obligatoires. Dans ce cas, les valeurs de retour doivent être définies explicitement avec le mot-clé `return`. Les fonctions fléchées ne peuvent pas deviner ce que vous voulez retourner ni quand.
 
 ```js
-function toto() {
-  var f = (...args) => args[0];
-  return f(2);
-}
+// Fonction anonyme traditionnelle
+(function (a, b) {
+  const morceau = 42;
+  return a + b + morceau;
+});
 
-toto(1); // 2
+// Fonction fléchée
+(a, b) => {
+  const morceau = 42;
+  return a + b + morceau;
+};
 ```
 
-#### Les fonctions fléchées comme méthodes
+Les fonctions fléchées ne sont pas intrinsèquement associées à un nom. Si la fonction fléchée doit s'appeler elle-même, utilisez plutôt une expression de fonction nommée. Vous pouvez également affecter la fonction fléchée à une variable, ce qui vous permet de vous y référer par cette variable.
 
-Comme indiqué précédemment, les fonctions fléchées sont mieux indiquées pour les fonctions qui ne sont pas des méthodes. Prenons un exemple pour illustrer ce point
+```js
+// Fonction traditionnelle
+function bob(a) {
+  return a + 100;
+}
+
+// Fonction fléchée
+const bob2 = (a) => a + 100;
+```
+
+### Corps de la fonction
+
+Les fonctions fléchées peuvent avoir soit un _corps d'expression_, soit le _corps de bloc_ habituel.
+
+Dans un corps d'expression, une seule expression est définie, ce qui devient la valeur de retour implicite. Le corps de bloc est analogue aux corps de fonction traditionnels, où les valeurs de retour doivent être définies explicitement avec le mot-clé `return`. Les fonctions fléchées ne sont pas tenues de retourner une valeur. Si l'exécution du corps de bloc atteint la fin sans rencontrer d'instruction `return`, la fonction retourne `undefined` comme les autres fonctions.
+
+```js
+// Corps d'expression
+const addition = (a, b) => a + b; // Retourne implicitement a + b
+
+// Bloc du corps
+const addition2 = (a, b) => {
+  console.log(a, b);
+  return a + b; // Doit retourner explicitement une valeur
+};
+
+// Ne retourne pas de valeur
+const addition3 = (b) => {
+  a += b;
+  // Pas d'instruction return, donc retourne undefined
+};
+```
+
+Retourner des littéraux d'objet en utilisant la syntaxe du corps d'expression `(params) => { object: literal }` ne fonctionne pas comme prévu.
+
+```js-nolint example-bad
+const func = () => { toto: 1 };
+// L'appel de func() retourne undefined !
+
+const func2 = () => { toto: function () {} };
+// SyntaxError: function statement requires a name
+
+const func3 = () => { toto() {} };
+// SyntaxError: Unexpected token '{'
+```
+
+C'est parce que JavaScript ne considère une fonction fléchée comme ayant un corps d'expression que si le jeton suivant la flèche n'est pas une accolade ouvrante, donc le code à l'intérieur des accolades ({}) est analysé comme une séquence d'instructions, où `toto` est une [étiquette](/fr/docs/Web/JavaScript/Reference/Statements/label), et non une clé dans un littéral d'objet.
+
+Pour corriger cela, entourez le littéral d'objet de parenthèses&nbsp;:
+
+```js example-good
+const func = () => ({ toto: 1 });
+```
+
+### Ne pas utiliser comme méthodes
+
+Les expressions de fonction fléchée ne doivent s'utiliser que pour des fonctions qui ne sont pas des méthodes, car elles n'ont pas leur propre `this`. Voyons ce qui se produit lorsqu'on essaie de les utiliser comme méthodes&nbsp;:
 
 ```js
 "use strict";
-var objet = {
+
+const obj = {
   i: 10,
   b: () => console.log(this.i, this),
-  c: function () {
+  c() {
     console.log(this.i, this);
   },
 };
 
-objet.b();
-// affiche undefined, Window (ou l'objet global de l'environnement)
-
-objet.c();
-// affiche 10, Object {...}
+obj.b(); // affiche undefined, Window { /* … */ } (ou l'objet global)
+obj.c(); // affiche 10, Object { /* … */ }
 ```
 
-#### Utiliser `prototype`
-
-Les fonctions fléchées ne possèdent pas de prototype&nbsp;:
+Un autre exemple impliquant {{JSxRef("Object.defineProperty()")}}&nbsp;:
 
 ```js
-var Toto = () => {};
-console.log(Toto.prototype);
-```
+"use strict";
 
-#### Utiliser le mot-clé `yield`
-
-Le mot-clé [`yield`](/fr/docs/Web/JavaScript/Reference/Operators/yield) ne peut pas être utilisé dans le corps d'une fonction fléchée (sauf si cela intervient dans une autre fonction, imbriquée dans la fonction fléchée). De fait, les fonctions fléchéees ne peuvent donc pas être utilisées comme générateurs.
-
-#### Utiliser le mot-clé `new`
-
-Les fonctions fléchées ne peuvent pas être utilisées comme constructeurs et lèveront une exception si elles sont utilisées avec le mot-clé `new`.
-
-```js
-var Toto = () => {};
-var toto = new Toto();
-// TypeError: Toto is not a constructor
-```
-
-## Gestion du corps de la fonction
-
-Les fonctions fléchées peuvent avoir une syntaxe concise ou utiliser un bloc d'instructions classique. Cette dernière syntaxe n'a pas de valeur de retour implicite et il faut donc employer l'instruction `return`.
-
-```js
-// méthode concise, retour implicite
-var fonction = (x) => x * x;
-
-// bloc classique, retour explicite
-var fonction = (x, y) => {
-  return x + y;
+const obj = {
+  a: 10,
 };
+
+Object.defineProperty(obj, "b", {
+  get: () => {
+    console.log(this.a, typeof this.a, this); // undefined 'undefined' Window { /* … */ } (ou l'objet global)
+    return this.a + 10; // représente l'objet global 'Window', donc 'this.a' retourne 'undefined'
+  },
+});
 ```
 
-## Renvoyer des littéraux objets
-
-Attention à bien utiliser les parenthèses lorsqu'on souhaite renvoyer des objets avec des littéraux&nbsp;:
+Comme le corps d'une [classe](/fr/docs/Web/JavaScript/Reference/Classes) a un contexte `this`, les fonctions fléchées en tant que [champs de classe](/fr/docs/Web/JavaScript/Reference/Classes/Public_class_fields) capturent le contexte `this` de la classe, et le `this` à l'intérieur du corps de la fonction fléchée pointe correctement vers l'instance (ou la classe elle-même, pour les [champs statiques](/fr/docs/Web/JavaScript/Reference/Classes/static)). Cependant, comme il s'agit d'une [fermeture](/fr/docs/Web/JavaScript/Guide/Closures), et non de la liaison propre de la fonction, la valeur de `this` ne change pas en fonction du contexte d'exécution.
 
 ```js
-// fonction() renverra undefined !
-var fonction = () => { toto: 1 };
+class C {
+  a = 1;
+  methodeAutoAttachee = () => {
+    console.log(this.a);
+  };
+}
 
-// SyntaxError
-var fonction2 = () =>  { toto: function () {} };
+const c = new C();
+c.methodeAutoAttachee(); // 1
+const { methodeAutoAttachee } = c;
+methodeAutoAttachee(); // 1
+// Si c'est une méthode normale, elle doit être undefined dans ce cas
 ```
 
-En effet, ici, l'analyse de l'expression trouve des blocs d'instructions au lieu de littéraux objets. Pour éviter cet effet indésirable, on pourra encadrer le littéral objet&nbsp;:
+Les propriétés de fonction fléchée sont souvent appelées «&nbsp;méthodes liées automatiquement&nbsp;», car l'équivalent avec des méthodes normales est&nbsp;:
 
 ```js
-var fonction = () => ({ toto: 1 });
+class C {
+  a = 1;
+  constructor() {
+    this.methode = this.methode.bind(this);
+  }
+  methode() {
+    console.log(this.a);
+  }
+}
 ```
 
-## Sauts de ligne
+> [!NOTE]
+> Les champs de classe sont définis sur _l'instance_, et non sur le _prototype_, donc chaque création d'instance crée une nouvelle référence de fonction et alloue une nouvelle fermeture, ce qui peut entraîner une utilisation de mémoire plus importante qu'une méthode normale non liée.
 
-Il ne peut pas y avoir de saut de ligne entre les paramètres et la flèche d'une fonction fléchée.
+Pour des raisons similaires, les méthodes [`call()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/call), [`apply()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/apply) et [`bind()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) ne sont pas utiles lorsqu'elles sont appelées sur des fonctions fléchées, car celles-ci définissent `this` selon la portée où elles sont définies, et la valeur de `this` ne change pas selon la manière dont la fonction est appelée.
+
+### Absence de liaison d'arguments
+
+Les fonctions fléchées n'ont pas leur propre objet [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments). Ainsi, dans cet exemple, `arguments` fait référence aux arguments de la portée englobante&nbsp;:
 
 ```js
-var func = ()
-            => 1; // SyntaxError: expected expression,
-                  //              got '=>'
+function toto(n) {
+  const t = () => arguments[0] + n; // L'attribution implicite des arguments de toto. arguments[0] est n
+  return t();
+}
+
+toto(3); // 3 + 3 = 6
 ```
 
-## Ordre syntaxique
-
-La flèche utilisée pour une fonction fléchée n'est pas un opérateur. Les fonctions fléchées ont des règles spécifiques quant à leur place dans la syntaxe et interagissent différemment de la précédence des opérateurs par rapport à une fonction classique&nbsp;:
+Dans la plupart des cas, utiliser des [paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters) est une bonne alternative à l'utilisation d'un objet `arguments`.
 
 ```js
+function toto(n) {
+  const t = (...args) => args[0] + n;
+  return t(10);
+}
+
+toto(1); // 11
+```
+
+### Ne pas utiliser comme constructeurs
+
+Les fonctions fléchées ne peuvent pas être utilisées comme constructeurs et déclenchent une erreur lorsqu'elles sont appelées avec {{JSxRef("new")}}. Elles n'ont pas non plus de propriété {{JSxRef("Function/prototype", "prototype")}}.
+
+```js
+const Toto = () => {};
+const toto = new Toto(); // TypeError: Toto is not a constructor
+console.log("prototype" in Toto); // false
+```
+
+### Ne pas utiliser comme générateurs
+
+Le mot-clé {{JSxRef("yield")}} ne peut pas être utilisé dans le corps d'une fonction fléchée (sauf lorsqu'il est utilisé dans des fonctions génératrices imbriquées dans la fonction fléchée). Par conséquent, les fonctions fléchées ne peuvent pas être utilisées comme générateurs.
+
+### Saut de ligne avant la flèche
+
+Une fonction fléchée ne peut pas contenir de saut de ligne entre ses paramètres et sa flèche.
+
+```js-nolint example-bad
+const fonc = (a, b, c)
+  => 1;
+// SyntaxError: Unexpected token '=>'
+```
+
+Pour la mise en forme, vous pouvez placer le saut de ligne après la flèche ou utiliser des parenthèses/accolades autour du corps de la fonction, comme ci-dessous. Vous pouvez également placer des sauts de ligne entre les paramètres.
+
+```js-nolint
+const func = (a, b, c) =>
+  1;
+
+const func2 = (a, b, c) => (
+  1
+);
+
+const func3 = (a, b, c) => {
+  return 1;
+};
+
+const func4 = (
+  a,
+  b,
+  c,
+) => 1;
+```
+
+### Priorité de la flèche
+
+Bien que la flèche d'une fonction fléchée [ne soit pas un opérateur](/fr/docs/Web/JavaScript/Reference/Operators#what_are_operators), les fonctions fléchées suivent des règles d'analyse spécifiques qui interagissent différemment avec la [priorité des opérateurs](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence) qu'avec les fonctions ordinaires.
+
+```js-nolint example-bad
 let fonctionRappel;
-
-fonctionRappel = fonctionRappel || function () {};
-// OK
 
 fonctionRappel = fonctionRappel || () => {};
 // SyntaxError: invalid arrow-function arguments
+```
 
+Comme `=>` a une priorité inférieure à celle de la plupart des opérateurs, des parenthèses sont nécessaires pour éviter que `fonctionRappel || ()` soit analysé comme la liste des arguments de la fonction fléchée.
+
+```js example-good
 fonctionRappel = fonctionRappel || (() => {});
-// OK
 ```
 
 ## Exemples
 
+### Utiliser les fonctions fléchées
+
 ```js
-// Une fonction fléchée vide renvoie undefined
-let vide = () => {};
+// Une fonction fléchée vide retourne undefined
+const vide = () => {};
 
 (() => "tototruc")();
-// exemple d'une fonction immédiatement
-// invoquée (IIFE en anglais) qui renvoie
-// "tototruc"
+// Retourne "tototruc"
+// (c'est une expression de fonction immédiatement invoquée)
 
-var simple = (a) => (a > 15 ? 15 : a);
+const simple = (a) => (a > 15 ? 15 : a);
 simple(16); // 15
 simple(10); // 10
 
-var complexe = (a, b) => {
-  if (a > b) {
-    return a;
-  } else {
-    return b;
-  }
-};
+const max = (a, b) => (a > b ? a : b);
 
-var arr = [5, 6, 13, 0, 1, 18, 23];
+// Filtrer et associer facilement les tableaux, etc.
+const arr = [5, 6, 13, 0, 1, 18, 23];
 
-var sum = arr.reduce((a, b) => a + b);
+const som = arr.reduce((a, b) => a + b);
 // 66
 
-var even = arr.filter((v) => v % 2 == 0);
+const pairs = arr.filter((v) => v % 2 === 0);
 // [6, 0, 18]
 
-var double = arr.map((v) => v * 2);
+const double = arr.map((v) => v * 2);
 // [10, 12, 26, 0, 2, 36, 46]
 
-// On peut aussi construire des chaînes
-// de promesses plus concises
-promise
+// Chaînes de promesses plus concises
+promesse
   .then((a) => {
-    // ...
+    // …
   })
   .then((b) => {
-    // ...
+    // …
   });
 
-// Cela permet de visualiser les
-// fonctions sans paramètres
+// Fonctions fléchées sans paramètres
 setTimeout(() => {
-  console.log("Et voilà");
+  console.log("J'arrive plus tôt");
   setTimeout(() => {
-    console.log("ensuite…");
+    // code plus profond
+    console.log("J'arrive plus tard");
   }, 1);
 }, 1);
+```
+
+### Utiliser `call`, `bind` et `apply`
+
+Les méthodes {{JSxRef("Function/call", "call()")}}, {{JSxRef("Function/apply", "apply()")}} et {{JSxRef("Function/bind", "bind()")}} fonctionnent comme prévu avec les fonctions traditionnelles, car nous établissons le contexte pour chacune des méthodes&nbsp;:
+
+```js
+const obj = {
+  nomb: 100,
+};
+
+// Définit « nomb » sur globalThis pour montrer que cette valeur N'EST PAS utilisée.
+globalThis.nomb = 42;
+
+// Fonction traditionnelle qui agit sur « this »
+function ajouter(a, b, c) {
+  return this.nomb + a + b + c;
+}
+
+console.log(ajouter.call(obj, 1, 2, 3)); // 106
+console.log(ajouter.apply(obj, [1, 2, 3])); // 106
+const ajouterLie = ajouter.bind(obj);
+console.log(ajouterLie(1, 2, 3)); // 106
+```
+
+Avec les fonctions fléchées, comme la fonction `ajouter` est créée dans la portée globale `globalThis`, elle considère que `this` est `globalThis`.
+
+```js
+const obj = {
+  nomb: 100,
+};
+
+// Définit « nomb » sur globalThis pour montrer comment cette valeur est récupérée.
+globalThis.nomb = 42;
+
+// Fonction fléchée
+const ajouter = (a, b, c) => this.nomb + a + b + c;
+
+console.log(ajouter.call(obj, 1, 2, 3)); // 48
+console.log(ajouter.apply(obj, [1, 2, 3])); // 48
+const ajouterLie = ajouter.bind(obj);
+console.log(ajouterLie(1, 2, 3)); // 48
+```
+
+Le principal avantage des fonctions fléchées concerne peut-être les méthodes comme {{DOMxRef("Window.setTimeout", "setTimeout()")}} et {{DOMxRef("EventTarget.addEventListener()", "EventTarget.prototype.addEventListener()")}}, qui nécessitent généralement une fermeture, `call()`, `apply()` ou `bind()` pour garantir l'exécution de la fonction dans la portée appropriée.
+
+Avec les expressions de fonction traditionnelles, le code suivant ne fonctionne pas comme prévu&nbsp;:
+
+```js
+const obj = {
+  compte: 10,
+  faireQuelqueChosePlusTard() {
+    setTimeout(function () {
+      // la fonction s'exécute dans la portée de la fenêtre
+      this.compte++;
+      console.log(this.compte);
+    }, 300);
+  },
+};
+
+obj.faireQuelqueChosePlusTard(); // affiche « NaN », car la propriété « compte » n'est pas dans la portée de la fenêtre.
+```
+
+Avec les fonctions fléchées, la portée de `this` se conserve plus facilement&nbsp;:
+
+```js
+const obj = {
+  compte: 10,
+  faireQuelqueChosePlusTard() {
+    // La syntaxe de la méthode lie « this » au contexte de « obj ».
+    setTimeout(() => {
+      // Comme la fonction fléchée n'a pas sa propre liaison et
+      // setTimeout (en tant qu'appel de fonction) ne crée pas de liaison
+      // lui-même, le contexte « obj » de la méthode externe est utilisé.
+      this.compte++;
+      console.log(this.compte);
+    }, 300);
+  },
+};
+
+obj.faireQuelqueChosePlusTard(); // affiche 11
 ```
 
 ## Spécifications
@@ -382,4 +482,8 @@ setTimeout(() => {
 
 ## Voir aussi
 
-- L'article sur les fonctions fléchées présent sur [https&nbsp;://tech.mozfr.org](https://tech.mozfr.org) (l'article original en anglais est disponible [ici](https://hacks.mozilla.org/2015/06/es6-in-depth-arrow-functions/)).
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
+- L'instruction {{JSxRef("Statements/function", "function")}}
+- [L'expression `function`](/fr/docs/Web/JavaScript/Reference/Operators/function)
+- [ES6 en profondeur&nbsp;: fonctions fléchées <sup>(angl.)</sup>](https://hacks.mozilla.org/2015/06/es6-in-depth-arrow-functions/) sur hacks.mozilla.org (2015)
