@@ -3,21 +3,25 @@ title: "ServiceWorkerGlobalScope: canmakepayment イベント"
 short-title: canmakepayment
 slug: Web/API/ServiceWorkerGlobalScope/canmakepayment_event
 l10n:
-  sourceCommit: a4675b9077ae32f989c7ecac94f454db2653c4fc
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Payment Handler API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
+{{APIRef("Web-Based Payment Handler API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
 
 **`canmakepayment`** は {{domxref("ServiceWorkerGlobalScope")}} インターフェイスのイベントで、決済アプリのサービスワーカーで発生し、決済処理の準備ができているかどうかを確認します。具体的には、販売者ウェブサイトが {{domxref("PaymentRequest.PaymentRequest", "PaymentRequest()")}} コンストラクターを呼び出すと発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("canmakepayment", (event) => {});
+```js-nolint
+addEventListener("canmakepayment", (event) => { })
+```
 
-oncanmakepayment = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+oncanmakepayment = (event) => { }
 ```
 
 ## イベント型
@@ -58,7 +62,7 @@ self.addEventListener("canmakepayment", (e) => {
 
 ## 関連情報
 
-- {{domxref("Payment Handler API", "決済ハンドラー API", "", "nocode")}}
+- {{domxref("Web-based Payment Handler API", "ウェブベース決済ハンドラー API", "", "nocode")}}
 - [Web-based payment apps overview](https://web.dev/articles/web-based-payment-apps-overview)
 - [Setting up a payment method](https://web.dev/articles/setting-up-a-payment-method)
 - [Life of a payment transaction](https://web.dev/articles/life-of-a-payment-transaction)
