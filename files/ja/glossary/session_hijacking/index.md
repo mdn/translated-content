@@ -39,4 +39,4 @@ l10n:
 
 ## 関連情報
 
-- Wikipedia の[セッションハイジャック](https://ja.wikipedia.org/wiki/セッションハイジャック)
+- Wikipedia 上の [セッションハイジャック](https://ja.wikipedia.org/wiki/セッションハイジャック)
