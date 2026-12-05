@@ -1,35 +1,47 @@
 ---
 title: "SerialPort: connect イベント"
+short-title: connect
 slug: Web/API/SerialPort/connect_event
 l10n:
-  sourceCommit: ba5931fadbcc3b79ffacbb442b58380c827fc0ae
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Serial API")}}{{SecureContext_Header}}{{SeeCompatTable}}
+{{APIRef("Web Serial API")}}{{SecureContext_Header}}{{AvailableInWorkers("window_and_dedicated")}}
 
-{{domxref("SerialPort")}} インターフェイスの **`connect`** イベントは、ポートがデバイスに接続された時、発火します。このイベントは、USB で接続されたデバイスなどの取り外し可能なデバイスに関連付いたポートに関してのみ発火します。
-
-このイベントは、このインターフェイスを返した {{domxref("Serial")}} のインスタンスに伝搬します。
+**`connect`** は {{domxref("SerialPort")}} インターフェイスのイベントで、ポートが機器に接続したときに発生します。
 
 ## 構文
 
-{{domxref("EventTarget.addEventListener", "addEventListener()")}} のようなメソッドでイベント名を用いるか、イベントハンドラープロパティを設定します。
+{{domxref("EventTarget/addEventListener", "addEventListener()")}} でこのイベント名を使用します。
 
-```js
-addEventListener("connect", (event) => {});
+```js-nolint
+addEventListener("connect", (event) => { })
+```
 
-onconnect = (event) => {};
+または、このインターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onconnect = (event) => { }
 ```
 
 ## 型
 
 汎用の {{domxref("Event")}} です。
 
-## バブリング
+## 解説
 
-このイベントは {{domxref("Serial")}} に伝搬します。`event.target` プロパティはイベントを発生させた {{domxref('SerialPort')}} オブジェクトを指します。
+より具体的には、ポートが機器に**論理的に接続**されたときに、`connect` イベントが発生します。
+これは、{{domxref("Serial.requestPort()")}} を呼び出した後、ユーザーが機器に接続されたポートへのアクセスをサイトに許可したときに発生します。
 
-詳しくは、[イベントのバブリングとキャプチャリング](/ja/docs/Learn_web_development/Core/Scripting/Events#%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%81%AE%E3%83%90%E3%83%96%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%A8%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%83%AA%E3%83%B3%E3%82%B0)を参照してください。
+- 有線シリアルポートの場合、例えば USB 経由でポートが機器に物理的に接続されたときに発生します。
+- 無線シリアルポート（例: Bluetooth RFCOMM）の場合、例えば Bluetooth L2CAP チャネル経由で、ポートが機器への 1 つ以上のアクティブな接続を確立したときに発生します。
+
+### バブリング
+
+このイベントは、このインターフェイスを返した {{domxref("Serial")}} インスタンスまでバブリングします。
+`event.target` プロパティは、バブリングしている {{domxref("SerialPort")}} オブジェクトを指します。
+
+詳しくは、[イベントのバブリング](/ja/docs/Learn_web_development/Core/Scripting/Event_bubbling)を参照してください。
 
 ## 例
 
