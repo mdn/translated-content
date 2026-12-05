@@ -2,10 +2,8 @@
 title: this
 slug: Web/JavaScript/Reference/Operators/this
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 5d53607e3645a456fce6564424823169157b74b1
 ---
-
-{{jsSidebar("Operators")}}
 
 `this` 키워드는 코드 조각이 실행되는 컨텍스트를 가리킵니다(예: 함수 본문). 가장 일반적으로는 객체 메서드에서 사용되며, 이때 `this`는 그 메서드가 속한 객체를 가리킵니다. 이를 통해 동일한 메서드를 서로 다른 객체에서 재사용할 수 있습니다.
 
@@ -13,12 +11,12 @@ JavaScript에서 `this`의 값은 함수가 정의 시점이 아니라 함수가
 
 [화살표 함수](/ko/docs/Web/JavaScript/Reference/Functions/Arrow_functions)는 `this`를 처리하는 방식이 다릅니다. 화살표 함수는 정의될 때의 상위 스코프로부터 `this`를 상속받습니다. 이런 동작 때문에 화살표 함수는 콜백 함수나 컨텍스트를 유지해야 하는 상황에서 특히 유용합니다. 그러나 화살표 함수는 자체적인 `this` 바인딩을 갖지 않습니다. 따라서 `bind()`, `apply()`, `call()` 메서드로 `this` 값을 설정할 수 없으며, 객체 메서드 안에서 현재 객체를 가리키지도 않습니다.
 
-{{InteractiveExample("JavaScript Demo: Expressions - this")}}
+{{InteractiveExample("JavaScript Demo: this expression")}}
 
 ```js interactive-example
 const test = {
   prop: 42,
-  func: function () {
+  func() {
     return this.prop;
   },
 };
@@ -29,8 +27,8 @@ console.log(test.func());
 
 ## 구문
 
-```js
-this;
+```js-nolint
+this
 ```
 
 ### 값
@@ -225,7 +223,7 @@ console.log(c.instanceField === c); // true
 console.log(C.staticField === C); // true
 ```
 
-### 파생 클래스 생성자
+#### 파생 클래스 생성자
 
 부모 클래스 생성자와 달리, 파생 클래스(자식 클래스) 생성자에는 초기 `this` 바인딩이 없습니다. [`super()`](/ko/docs/Web/JavaScript/Reference/Operators/super)를 호출하면 생성자 안에서 `this` 바인딩이 생성되며, 사실상 아래 코드를 평가하는 것과 동일한 효과를 가집니다. (`Base`는 부모 클래스입니다.)
 
@@ -414,7 +412,7 @@ function sum() {
   return this.a + this.b + this.c;
 }
 
-var o = {
+const o = {
   a: 1,
   b: 2,
   c: 3,
@@ -447,12 +445,12 @@ function bluify(e) {
 }
 
 // 문서 내 모든 요소의 목록
-var elements = document.getElementsByTagName("*");
+const elements = document.getElementsByTagName("*");
 
 // 어떤 요소를 클릭하면 파랗게 변하도록
 // bluify를 클릭 리스너로 등록
-for (var i = 0; i < elements.length; i++) {
-  elements[i].addEventListener("click", bluify, false);
+for (const element of elements) {
+  element.addEventListener("click", bluify);
 }
 ```
 
@@ -525,7 +523,7 @@ bird.sayBye(); // Bye from Ferrari
 > carSayHi(); // TypeError가 발생합니다. 엄격모드에서 this는 undefined이고, sayHi 메서드가 this.name에 접근하려고 하기 때문입니다.
 > ```
 
-하지만 주의해야 할 점은, 자동으로 바인딩된 메서드는 클래스 속성으로 [화살표 함수를 사용할 때와 같은 문제가 있다는 것입니다](/ko/docs/Web/JavaScript/Reference/Functions/Arrow_functions#메서드로_사용할_수_없습니다). 즉, 클래스의 각 인스턴스가 메서드의 자기 복사본을 가지게 되므로 메모리 사용량이 증가합니다. 따라서 반드시 필요한 경우에만 사용해야 합니다. 또 하나의 방법으로는 [`Intl.NumberFormat.prototype.format()`](/ko/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/format#map과_함께_format_사용하기)의 구현 방식을 흉내 낼 수 있습니다. 즉, 프로퍼티를 getter로 정의하여 접근할 때 바인딩된 함수를 반환하고 저장하도록 하면, 그 함수는 단 한 번만 생성되고, 필요할 때만 생성되게 할 수 있습니다.
+하지만 주의해야 할 점은, 자동으로 바인딩된 메서드는 클래스 속성으로 [화살표 함수를 사용할 때와 같은 문제가 있다는 것입니다](/ko/docs/Web/JavaScript/Reference/Functions/Arrow_functions#메서드로_사용할_수_없습니다). 즉, 클래스의 각 인스턴스가 메서드의 자기 복사본을 가지게 되므로 메모리 사용량이 증가합니다. 따라서 반드시 필요한 경우에만 사용해야 합니다. 또 하나의 방법으로는 [`Intl.DateTimeFormat.prototype.format()`](/ko/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/format#map과_함께_format_사용하기)의 구현 방식을 흉내 낼 수 있습니다. 즉, 프로퍼티를 getter로 정의하여 접근할 때 바인딩된 함수를 반환하고 저장하도록 하면, 그 함수는 단 한 번만 생성되고, 필요할 때만 생성되게 할 수 있습니다.
 
 ### with 구문에서의 this
 
