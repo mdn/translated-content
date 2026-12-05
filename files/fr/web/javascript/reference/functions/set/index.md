@@ -121,8 +121,7 @@ delete language.current;
 
 ### Définir un mutateur sur des objets existants avec `defineProperty`
 
-Pour ajouter un mutateur à un objet _existant_, utilisez
-{{JSxRef("Object.defineProperty()")}}.
+Pour ajouter un mutateur à un objet _existant_, utilisez {{JSxRef("Object.defineProperty()")}}.
 
 ```js
 const o = { a: 0 };
