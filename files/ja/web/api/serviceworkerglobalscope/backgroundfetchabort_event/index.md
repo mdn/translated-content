@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: backgroundfetchabort イベント"
 short-title: backgroundfetchabort
 slug: Web/API/ServiceWorkerGlobalScope/backgroundfetchabort_event
 l10n:
-  sourceCommit: c77a11ee1509542c16b0348afc4fcb3ffe588e1c
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
 {{APIRef("Background Fetch API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("backgroundfetchabort", (event) => {});
+```js-nolint
+addEventListener("backgroundfetchabort", (event) => { })
+```
 
-onbackgroundfetchabort = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onbackgroundfetchabort = (event) => { }
 ```
 
 ## イベント型
@@ -27,13 +31,6 @@ onbackgroundfetchabort = (event) => {};
 {{domxref("BackgroundFetchEvent")}} です。
 
 {{InheritanceDiagram("BackgroundFetchEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("ExtendableEvent")}} から継承したプロパティがあります。_
-
-- {{domxref("BackgroundFetchEvent.registration")}}
-  - : 中止されたフェッチのための {{domxref("BackgroundFetchRegistration")}} を返します。
 
 ## 解説
 
