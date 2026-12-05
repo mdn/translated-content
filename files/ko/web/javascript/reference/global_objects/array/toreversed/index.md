@@ -3,10 +3,8 @@ title: Array.prototype.toReversed()
 short-title: toReversed()
 slug: Web/JavaScript/Reference/Global_Objects/Array/toReversed
 l10n:
-  sourceCommit: e01fd6206ce2fad2fe09a485bb2d3ceda53a62de
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
-
-{{JSRef}}
 
 {{jsxref("Array")}} 인스턴스의 **`toReversed()`** 메서드는 {{jsxref("Array/reverse", "reverse()")}}에 대응되는 [복사](/ko/docs/Web/JavaScript/Reference/Global_Objects/Array#copying_methods_and_mutating_methods) 메서드입니다. 이 메서드는 요소들을 반대로 뒤집은 새로운 배열을 반환합니다.
 
@@ -81,7 +79,8 @@ console.log(Array.prototype.toReversed.call(arrayLike));
 
 ## 같이 보기
 
-- [`core-js`에서의 `Array.prototype.toReversed` 폴리필](https://github.com/zloirock/core-js#change-array-by-copy)
+- [`core-js`에서의 `Array.prototype.toReversed` 폴리필](https://core-js.io/docs/features/ecmascript/array)
+- [`Array.prototype.toReversed` es-shims 폴리필](https://www.npmjs.com/package/array.prototype.toreversed)
 - [인덱스 기반 컬렉션](/ko/docs/Web/JavaScript/Guide/Indexed_collections) 가이드
 - {{jsxref("Array.prototype.reverse()")}}
 - {{jsxref("Array.prototype.toSorted()")}}
