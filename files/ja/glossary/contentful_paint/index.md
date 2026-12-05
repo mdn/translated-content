@@ -15,7 +15,7 @@ l10n:
 
 - FCP はページの読み込み開始を測定することを目的としています。そのため、{{htmlelement("canvas")}} や `<svg>` 要素を含め、[描画するほとんどの要素が含まれます](https://w3c.github.io/paint-timing/#contentful)。`<div>` 要素だけを使うスケルトンスクリーンはコンテンツフルとは数えられません。
 - LCP は、ページがほぼ読み込まれてユーザーが使える状態になった時点を測定することを目的としているため、トリガーする前に意味のあるコンテンツがあることを確認しようとします。FCP よりも厳しい基準があり、[タイミング対象](https://w3c.github.io/paint-timing/#timing-eligible)の要素だけをコンテンツフルとして数えます。そのため `<canvas>` や `<svg>` 要素は含まれません。これらは、ページに描画される最大のコンテンツを表すのがいつか（あるいはそもそも表すのか）を測定するのがより難しいためです。さらに、LCP はエントロピーの低い画像も除外します。
-- [Interaction Contentful Paint](/en-US/docs/Web/API/InteractionContentfulPaint)、[ソフトナビゲーション](/ja/docs/Web/API/PerformanceSoftNavigation)、[Element Timing](/ja/docs/Web/API/PerformanceElementTiming)、今後登場する [Container Timing](https://github.com/w3c/container-timing) などの他の指標は、エントロピーの低い画像を除外しないといった小さな違いはあるものの、LCP のモデルに近いものです。
+- [Interaction Contentful Paint](/ja/docs/Web/API/InteractionContentfulPaint)、[ソフトナビゲーション](/ja/docs/Web/API/PerformanceSoftNavigation)、[Element Timing](/ja/docs/Web/API/PerformanceElementTiming)、今後登場する [Container Timing](https://github.com/w3c/container-timing) などの他の指標は、エントロピーの低い画像を除外しないといった小さな違いはあるものの、LCP のモデルに近いものです。
 
 ## 関連情報
 
