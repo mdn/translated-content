@@ -91,7 +91,7 @@ Il y a quatre principales différences entre les paramètres du reste et l'objet
 
 ### Utiliser les paramètres du reste
 
-Dans cet exemple, le premier argument est mappé à `a` et le second à `b`, donc ces arguments nommés sont utilisés normalement.
+Dans cet exemple, le premier argument est associé à `a` et le second à `b`, donc ces arguments nommés sont utilisés normalement.
 
 Cependant, le troisième argument, `autresArguments`, est un tableau qui contient le troisième, quatrième, cinquième, sixième, …, Nième — autant d'arguments que l'utilisateur·ice défini.
 
