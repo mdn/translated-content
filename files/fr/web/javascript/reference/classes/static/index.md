@@ -153,7 +153,7 @@ console.log(tp.calculer()); // 'tp.calculer is not a function'
 
 ### Appeler les membres statiques depuis une autre méthode statique
 
-Pour appeler une méthode ou une propriété statique depuis une autre méthode statique de la même classe, vous pouvez utiliser le mot-clé [`this`](/fr/docs/Web/JavaScript/Reference/Operators/this).
+Pour appeler une méthode ou une propriété statique depuis une autre méthode statique de la même classe, vous pouvez utiliser le mot-clé {{JSxRef("this")}}.
 
 ```js
 class AppelMethodeStatique {
