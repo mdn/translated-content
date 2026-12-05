@@ -179,7 +179,7 @@ Bien sûr, la garantie de «&nbsp;jamais bloquant&nbsp;» suppose que l'API de l
 
 ## Groupes d'agents et partage de mémoire
 
-Plusieurs agents peuvent communiquer par le partage de mémoire, formant un **cluster d'agents**. Les agents sont dans le même cluster si et seulement s'ils peuvent partager la mémoire. Les agents qui ne sont pas dans le même cluster peuvent toujours échanger des informations par d'autres protocoles, tels que `postMessage()`.
+Plusieurs agents peuvent communiquer par le partage de mémoire, formant un **groupe d'agents**. Les agents sont dans le même groupe si et seulement s'ils peuvent partager la mémoire. Les agents qui ne sont pas dans le même groupe peuvent toujours échanger des informations par d'autres protocoles, tels que `postMessage()`.
 
 Lors de la création d'un agent (par exemple en lançant un worker), certains critères déterminent s'il appartient au même groupe que l'agent courant ou si un nouveau groupe est créé. Par exemple, les paires d'objets globaux suivantes sont chacune dans le même groupe d'agents et peuvent donc partager la mémoire&nbsp;:
 
@@ -194,7 +194,7 @@ Les paires d'objets globaux suivantes ne sont pas dans le même groupe d'agents 
 - Un objet `Window` et un worker partagé qu'il a créé.
 - Un worker (de n'importe quel type) et un worker partagé qu'il a créé.
 - Un objet `Window` et un service worker qu'il a créé.
-- Un objet `Window` A et l'objet `Window` d'un élément `iframe` créé par A et qui est inter-origine avec A lorsque le cluster d'agents de A est indexé par origine.
+- Un objet `Window` A et l'objet `Window` d'un élément `iframe` créé par A et qui est inter-origine avec A lorsque le groupe d'agents de A est indexé par origine.
 - Deux objets `Window` sans relation d'ouverture ou d'ascendance. Cela reste vrai même si les deux objets `Window` sont de même origine.
 
 Pour l'algorithme exact, voir la [spécification HTML <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/webappapis.html#integration-with-the-javascript-agent-cluster-formalism).
