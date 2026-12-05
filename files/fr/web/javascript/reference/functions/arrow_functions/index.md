@@ -166,13 +166,13 @@ const addition3 = (b) => {
 Retourner des littéraux d'objet en utilisant la syntaxe du corps d'expression `(params) => { object: literal }` ne fonctionne pas comme prévu.
 
 ```js-nolint example-bad
-const func = () => { toto: 1 };
-// L'appel de func() retourne undefined !
+const fonc = () => { toto: 1 };
+// L'appel de fonc() retourne undefined !
 
-const func2 = () => { toto: function () {} };
+const fonc2 = () => { toto: function () {} };
 // SyntaxError: function statement requires a name
 
-const func3 = () => { toto() {} };
+const f0nc3 = () => { toto() {} };
 // SyntaxError: Unexpected token '{'
 ```
 
@@ -181,7 +181,7 @@ C'est parce que JavaScript ne considère une fonction fléchée comme ayant un c
 Pour corriger cela, entourez le littéral d'objet de parenthèses&nbsp;:
 
 ```js example-good
-const func = () => ({ toto: 1 });
+const fonc = () => ({ toto: 1 });
 ```
 
 ### Ne pas utiliser comme méthodes
