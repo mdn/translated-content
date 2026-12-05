@@ -1,5 +1,5 @@
 ---
-title: TCP スロースタート
+title: TCP slow start (TCP スロースタート)
 slug: Glossary/TCP_slow_start
 l10n:
   sourceCommit: aa751052a9d07bdf29274fbb216f2d6d13993c11
