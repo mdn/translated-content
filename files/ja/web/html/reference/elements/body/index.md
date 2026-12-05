@@ -3,7 +3,7 @@ title: "`<body>` 文書本体要素"
 short-title: <body>
 slug: Web/HTML/Reference/Elements/body
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<body>`** は [HTML](/ja/docs/Web/HTML) の要素で、HTML 文書のコンテンツを表します。`<body>` 要素は文書中に一つだけ配置できます。
@@ -115,7 +115,7 @@ l10n:
 
 ### 結果
 
-{{EmbedLiveSample('Example')}}
+{{EmbedLiveSample('examples')}}
 
 ## 技術的概要
 
@@ -142,7 +142,8 @@ l10n:
     <tr>
       <th scope="row">タグの省略</th>
       <td>
-        開始タグは、内容の先頭が空白文字、コメント、 {{HTMLElement("script")}} 要素、 {{HTMLElement("style")}} 要素でない場合は省略可能です。終了タグは、 <code>&#x3C;body></code> 要素に内容または開始タグがあり、かつ、直後のノードがコメントでない場合は省略可能です。
+        開始タグは、要素が空の場合、または要素内の最初のものが ASCII ホワイトスペースでもコメントでもなく、かつ、{{HTMLElement("meta")}}、{{HTMLElement("noscript")}}、{{HTMLElement("link")}}、{{HTMLElement("script")}}、{{HTMLElement("style")}}、{{HTMLElement("template")}} のいずれの要素でもない場合に省略可能です。
+        終了タグは、 <code>&#x3C;body></code> 要素の直後にコメントがない場合に省略可能です。
       </td>
     </tr>
     <tr>

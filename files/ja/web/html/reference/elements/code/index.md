@@ -3,7 +3,7 @@ title: "`<code>` インラインコード要素"
 short-title: <code>
 slug: Web/HTML/Reference/Elements/code
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<code>`** は [HTML](/ja/docs/Web/HTML) の要素で、コンピューターコードの短い断片の文字列であると識別できるような外見のコンテンツを表示します。既定では、中の文字列が{{Glossary("user agent", "ユーザーエージェント")}}の既定の等幅フォントを使用して表示されます。
@@ -42,7 +42,7 @@ code {
 
 ### 結果
 
-{{EmbedLiveSample("Example", 640, 70)}}
+{{EmbedLiveSample("examples", 640, 70)}}
 
 ## 補足
 

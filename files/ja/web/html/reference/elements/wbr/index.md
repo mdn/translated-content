@@ -3,10 +3,10 @@ title: "`<wbr>` 改行機会要素"
 short-title: <wbr>
 slug: Web/HTML/Reference/Elements/wbr
 l10n:
-  sourceCommit: b7de5fa065848c0d703b6763df7a15d1eb908c91
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
-**`<wbr>`** は [HTML](/ja/docs/Web/HTML) の要素で、改行機会位置 — テキスト内でブラウザーが任意で改行してよい位置を表しますが、この改行規則は必要のない場合は改行を行いません。
+**`<wbr>`** は [HTML](/ja/docs/Web/HTML) の要素で、改行機会、つまりブラウザーが任意で改行することができるテキスト内の位置を表します。ただし、その位置では通常の改行規則による改行は発生しません。
 
 {{InteractiveExample("HTML デモ: &lt;wbr&gt;", "tabbed-shorter")}}
 
@@ -50,7 +50,7 @@ _[The Yahoo Style Guide](https://web.archive.org/web/20121014054923/http://style
 
 ### 結果
 
-{{EmbedLiveSample("Example")}}
+{{EmbedLiveSample("examples")}}
 
 ## 技術的概要
 
