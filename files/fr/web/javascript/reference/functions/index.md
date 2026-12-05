@@ -27,7 +27,7 @@ Par défaut, si l'exécution d'une fonction ne se termine pas par une instructio
 
 ### Passer des arguments
 
-Les [paramètres et arguments](<https://en.wikipedia.org/wiki/Parameter_(computer_programming)#Parameters_and_arguments>) ont des significations légèrement différentes, mais dans les pages du MDN Web Docs, nous les utilisons souvent de manière interchangeable. Pour une référence rapide&nbsp;:
+Les [paramètres et arguments <sup>(angl.)</sup>](<https://en.wikipedia.org/wiki/Parameter_(computer_programming)#Parameters_and_arguments>) ont des significations légèrement différentes, mais dans les pages du MDN Web Docs, nous les utilisons souvent de manière interchangeable. Pour une référence rapide&nbsp;:
 
 ```js
 function formatterNombre(nb) {
@@ -85,7 +85,7 @@ Pour chaque type de fonction, il existe plusieurs façons de la définir&nbsp;:
 - Constructeur
   - : {{JSxRef("Function/Function", "Function()")}}, {{JSxRef("GeneratorFunction/GeneratorFunction", "GeneratorFunction()")}}, {{JSxRef("AsyncFunction/AsyncFunction", "AsyncFunction()")}}, {{JSxRef("AsyncGeneratorFunction/AsyncGeneratorFunction", "AsyncGeneratorFunction()")}}
 
-De plus, il existe des syntaxes spéciales pour définir des [fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions) et des [méthodes](/fr/docs/Web/JavaScript/Reference/Functions/Method_definitions), qui fournissent une sémantique plus précise pour leur utilisation. Les [classes](/fr/docs/Web/JavaScript/Reference/Classes) ne sont conceptuellement pas des fonctions (car elles génèrent une erreur lorsqu'elles sont appelées sans `new`), mais elles héritent également de `Function.prototype` et ont `typeof MyClass === "function"`.
+De plus, il existe des syntaxes spéciales pour définir des [fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions) et des [méthodes](/fr/docs/Web/JavaScript/Reference/Functions/Method_definitions), qui fournissent une sémantique plus précise pour leur utilisation. Les [classes](/fr/docs/Web/JavaScript/Reference/Classes) ne sont conceptuellement pas des fonctions (car elles génèrent une erreur lorsqu'elles sont appelées sans `new`), mais elles héritent également de `Function.prototype` et ont `typeof MaClasse === "function"`.
 
 ```js
 // Constructeur
@@ -136,7 +136,7 @@ D'autre part, la variable à laquelle la fonction est assignée est limitée uni
 
 Une déclaration de fonction crée également une variable portant le même nom que le nom de la fonction. Ainsi, contrairement à celles définies par des expressions de fonction, les fonctions définies par des déclarations de fonction peuvent être accessibles par leur nom dans la portée dans laquelle elles ont été définies, ainsi que dans leur propre corps.
 
-Une fonction définie par `new Function` voit sa source assemblée dynamiquement, ce qui est observable lorsque vous la sérialisez. Par exemple, `console.log(new Function().toString())` donne:
+Une fonction définie par `new Function` voit sa source assemblée dynamiquement, ce qui est observable lorsque vous la sérialisez. Par exemple, `console.log(new Function().toString())` donne&nbsp;:
 
 ```js-nolint
 function anonyme(
