@@ -218,7 +218,7 @@ class Animal {
     this.nom = nom;
   }
 
-  speak() {
+  parler() {
     console.log(`${this.nom} fait du bruit.`);
   }
 }
