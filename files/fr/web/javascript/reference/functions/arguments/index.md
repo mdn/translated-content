@@ -1,233 +1,207 @@
 ---
-title: arguments
+title: L'objet arguments
 slug: Web/JavaScript/Reference/Functions/arguments
+l10n:
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
-L'objet **`arguments`** est un objet, **semblable** à un tableau, correspondant aux arguments passés à une fonction.
+**`arguments`** est un objet semblable à un tableau, accessible à l'intérieur des [fonctions](/fr/docs/Web/JavaScript/Guide/Functions), qui contient les valeurs des arguments passés à cette fonction.
 
-> [!NOTE]
-> Si vous pouvez utiliser les fonctionnalités ECMAScript 2015/ES6, il est préférable de manipuler les arguments avec [les paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters).
-
-> [!NOTE]
-> Par « objet semblable à un tableau », on indique que l'objet `arguments` possède une propriété {{jsxref("Functions/arguments/length", "length")}} et que ses propriétés sont indexées à partir de 0 mais qu'il ne possède aucune des méthodes natives de {{jsxref("Array")}} telles que {{jsxref("Array.forEach", "forEach()")}} et {{jsxref("Array.map", "map()")}}.
-
-{{InteractiveExample("JavaScript Demo: Functions Arguments")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: L'objet arguments")}}
 
 ```js interactive-example
 function func1(a, b, c) {
   console.log(arguments[0]);
-  // Expected output: 1
+  // Résultat attendu : 1
 
   console.log(arguments[1]);
-  // Expected output: 2
+  // Résultat attendu : 2
 
   console.log(arguments[2]);
-  // Expected output: 3
+  // Résultat attendu : 3
 }
 
 func1(1, 2, 3);
 ```
 
-> [!NOTE]
-> « Variable ayant la fonction pour portée » correspond à la traduction de « Variable of the function scope » qu'il serait incorrect de traduire par « Variable de la portée de la fonction » car la portée de la fonction est la portée dans laquelle on peut appeler la fonction. Une variable locale de la fonction pourrait quant à elle avoir une portée strictement incluse dans le corps de la fonction (variable définie dans un bloc de la fonction même si cette subtilité n'existe pas en Javascript). Toute suggestion pour éviter cette tournure un peu longue sans altérer le sens est la bienvenue. (variable intrinsèque)
-
-## Syntaxe
-
-```js
-arguments;
-```
-
 ## Description
 
-L'objet `arguments` est une variable locale (intrinsèque et inhérente aux fonctions) disponible dans toutes les fonctions (qui ne sont pas [des fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions)).
+> [!NOTE]
+> Dans le code moderne, il est recommandé de privilégier les [paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters).
 
-Vous pouvez accéder aux arguments d'une fonction à l'intérieur de celle-ci en utilisant l'objet `arguments`. Cet objet contient une entrée pour chaque argument passé à la fonction, l'indice de la première entrée commençant à 0. Par exemple, si une fonction est appelée avec trois arguments, on accède à ceux-ci comme suit&nbsp;:
+L'objet `arguments` est une variable locale disponible dans toutes les fonctions qui ne sont pas des [fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions). Vous pouvez accéder aux arguments d'une fonction à l'intérieur de celle-ci en utilisant son objet `arguments`. Il contient une entrée pour chaque argument passé à la fonction, l'indice de la première entrée commençant à `0`.
+
+Par exemple, si une fonction reçoit 3 arguments, vous pouvez y accéder comme suit&nbsp;:
 
 ```js
-arguments[0];
-arguments[1];
-arguments[2];
+arguments[0]; // premier argument
+arguments[1]; // deuxième argument
+arguments[2]; // troisième argument
 ```
 
-Les arguments peuvent aussi être modifiés&nbsp;:
+L'objet `arguments` est utile pour les fonctions appelées avec plus d'arguments qu'elles ne sont formellement déclarées pour en accepter, appelées [_fonctions variadiques_ <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Variadic_function), comme {{JSxRef("Math.min()")}}. Cet exemple de fonction accepte un nombre quelconque d'arguments de type chaîne de caractères et retourne le plus long&nbsp;:
+
+```js
+function chaineLaPlusLongue() {
+  let plusLongue = "";
+  if (arguments.length === 0) {
+    throw new TypeError("Au moins une chaîne de caractères est requise");
+  }
+  for (const arg of arguments) {
+    if (arg.length > plusLongue.length) {
+      plusLongue = arg;
+    }
+  }
+  return plusLongue;
+}
+```
+
+Vous pouvez utiliser {{JSxRef("Functions/arguments/length", "arguments.length")}} pour compter combien d'arguments ont été passés à la fonction. Si vous voulez plutôt compter combien de paramètres une fonction est déclarée pour accepter, inspectez la propriété {{JSxRef("Function/length", "length")}} de cette fonction.
+
+### Affecter aux indices
+
+Chaque indice d'argument peut également être défini ou réaffecté&nbsp;:
 
 ```js
 arguments[1] = "nouvelle valeur";
 ```
 
-### Type de l'objet `arguments` et liens avec `Array`
-
-L'objet `arguments` n'est pas un {{jsxref("Array")}}. Il est similaire à un `Array`, mais il n'a pas les propriétés d'un `Array,` exceptée la propriété {{jsxref("Array.length", "length")}}. Par exemple, il n'a pas la méthode {{jsxref("Array.pop", "pop()")}}. Néanmoins, il peut être converti en un vrai objet de type `Array`&nbsp;:
+Les fonctions qui ne sont pas en mode strict et qui n'ont que des paramètres simples (c'est-à-dire sans paramètres rest, par défaut ou déstructurés) synchronisent la nouvelle valeur des paramètres avec l'objet `arguments`, et vice versa&nbsp;:
 
 ```js
-console.log(typeof arguments); // 'object'
-var args = Array.prototype.slice.call(arguments);
+function fonc(a) {
+  arguments[0] = 99; // la mise à jour de arguments[0] met également à jour a
+  console.log(a);
+}
+fonc(10); // 99
 
-// Avec ECMAScript 2015 / ES6
-var args = Array.from(arguments);
+function fonc2(a) {
+  a = 99; // la mise à jour de a met également à jour arguments[0]
+  console.log(arguments[0]);
+}
+fonc2(10); // 99
 ```
 
-### Utilisation de la décomposition avec les arguments
-
-On peut utiliser la méthode {{jsxref("Array.from()")}} ou encore [l'opérateur de décomposition](/fr/docs/Web/JavaScript/Reference/Opérateurs/Opérateur_de_décomposition) afin de convertir cet objet en un _vrai_ `Array` :
+Les fonctions non strictes qui _reçoivent_ des paramètres [du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters), [par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters) ou [déstructurés](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) ne synchronisent pas les nouvelles valeurs affectées aux paramètres dans le corps de la fonction avec l'objet `arguments`. Au lieu de cela, l'objet `arguments` dans les fonctions non strictes avec des paramètres complexes reflète toujours les valeurs passées à la fonction lorsque celle-ci a été appelée.
 
 ```js
-var args = Array.from(arguments);
-var args = [...arguments];
+function foncParDefaut(a = 55) {
+  arguments[0] = 99; // la mise à jour de arguments[0] ne met pas non plus à jour a
+  console.log(a);
+}
+foncParDefaut(10); // 10
+
+function foncParDefaut2(a = 55) {
+  a = 99; // la mise à jour de a ne met pas non plus à jour arguments[0]
+  console.log(arguments[0]);
+}
+foncParDefaut2(10); // 10
+
+// Un paramètre par défaut qui n'est pas suivi
+function foncParDefaut3(a = 55) {
+  console.log(arguments[0]);
+  console.log(arguments.length);
+}
+foncParDefaut3(); // undefined; 0
 ```
 
-> [!WARNING]
-> Il est déconseillé d'utiliser `slice` sur les arguments car cela peut empêcher certaines optimisations des moteurs JavaScript. Pour ce scénario, on peut par exemple construire un nouveau tableau en parcourant l'objet arguments (à ce sujet, voir [cette page](https://github.com/petkaantonov/bluebird/wiki/Optimization-killers#3-managing-arguments) sur les contraintes d'optimisations liées à V8). Pour cet exemple, on pourra utiliser `Array.apply` :
->
-> ```js
-> var args =
->   arguments.length === 1 ? [arguments[0]] : Array.apply(null, arguments);
-> ```
+C'est le même comportement que toutes les [fonctions en mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode#making_eval_and_arguments_simpler) présentent, quel que soit le type de paramètres qui leur sont passés. Autrement dit, affecter de nouvelles valeurs aux paramètres dans le corps de la fonction n'affecte jamais l'objet `arguments`, et affecter de nouvelles valeurs aux indices de `arguments` n'affecte pas non plus la valeur des paramètres, même lorsque la fonction n'a que des paramètres simples.
 
-L'objet `arguments` est disponible uniquement dans le corps d'une fonction. Tenter d'accéder à l'objet `arguments` en dehors de la déclaration d'une fonction renvoie une erreur.
+> [!NOTE]
+> Vous ne pouvez pas écrire une directive `"use strict";` dans le corps d'une définition de fonction qui accepte des paramètres du reste, par défaut ou déstructurés. Le faire entraîne [une erreur de syntaxe](/fr/docs/Web/JavaScript/Reference/Errors/Strict_non_simple_params).
 
-Vous pouvez utiliser l'objet `arguments` si vous appelez une fonction avec plus de paramètres que ceux déclarés dans sa signature. Cette technique est utile pour les fonctions qui acceptent un nombre variable d'arguments. Vous pouvez utiliser {{jsxref("Functions/arguments/length", "arguments.length")}} pour déterminer le nombre de paramètres passés à la fonction, puis utiliser chaque argument en utilisant l'objet `arguments`. (Pour déterminer le nombre d'arguments déclarés à la définition de la fonction, il faut utiliser la propriété {{jsxref("Function.length", "length")}}.)
+### `arguments` est un objet de type tableau
 
-### Utiliser `typeof` sur `arguments`
-
-L'opérateur {{jsxref("Operators/typeof","typeof")}} renvoie `"object"` lorsqu'on l'utilise sur `arguments`
+`arguments` est un objet de type tableau, ce qui signifie que `arguments` a une propriété {{JSxRef("Functions/arguments/length", "length")}} et des propriétés indexées à partir de zéro, mais il ne possède pas les méthodes intégrées de {{JSxRef("Array")}} comme {{JSxRef("Array/forEach", "forEach()")}} ou {{JSxRef("Array/map", "map()")}}. Cependant, il peut être converti en un véritable `Array`, en utilisant l'une des méthodes {{JSxRef("Array/slice", "slice()")}}, {{JSxRef("Array.from()")}}, ou [la syntaxe de déstructuration](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax).
 
 ```js
-console.log(typeof arguments); // "object"
+const args = Array.prototype.slice.call(arguments);
+// ou
+const args = Array.from(arguments);
+// ou
+const args = [...arguments];
 ```
 
-On peut tout à fait utiliser `typeof` sur chacun des arguments afin de connaître leur type respectif
+Pour les cas d'utilisation courants, l'utiliser comme un objet de type tableau est suffisant, car il est à la fois [itérable](/fr/docs/Web/JavaScript/Reference/Functions/arguments/Symbol.iterator) et possède `length` et des indices numériques. Par exemple, {{JSxRef("Function.prototype.apply()")}} accepte des objets de type tableau.
 
 ```js
-console.log(typeof arguments[0]); // renvoie le type du premier argument
+function midpoint() {
+  return (
+    (Math.min.apply(null, arguments) + Math.max.apply(null, arguments)) / 2
+  );
+}
+
+console.log(midpoint(3, 1, 4, 1, 5)); // 3
 ```
 
 ## Propriétés
 
-- {{jsxref("Functions/arguments/callee", "arguments.callee")}} {{Deprecated_inline}}
-  - : Référence à la fonction en cours d'exécution.
-- {{jsxref("Function.caller", "arguments.caller")}} {{deprecated_inline}}
-  - : Référence à la fonction appelante.
-- {{jsxref("Functions/arguments/length", "arguments.length")}}
-  - : Référence au nombre d'arguments passés à la fonction.
-- {{jsxref("Functions/arguments/Symbol.iterator", "arguments[@@iterator]")}}
-  - : Renvoie un nouvel [itérateur](/fr/docs/Web/JavaScript/Guide/Iterators_and_generators#itérateurs) qui contient les valeurs pour chaque indice d'`arguments`.
+- {{JSxRef("Functions/arguments/callee", "arguments.callee")}} {{Deprecated_Inline}}
+  - : Référence à la fonction en cours d'exécution à laquelle appartiennent les arguments. Interdit en mode strict.
+- {{JSxRef("Functions/arguments/length", "arguments.length")}}
+  - : Le nombre d'arguments qui ont été passés à la fonction.
+- [`arguments[Symbol.iterator]()`](/fr/docs/Web/JavaScript/Reference/Functions/arguments/Symbol.iterator)
+  - : Retourne un nouvel [itérateur de tableau](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.iterator) qui contient les valeurs pour chaque indice de `arguments`.
 
 ## Exemples
 
-### Définir une fonction de concaténation d'un nombre variable de chaînes
+### Définir une fonction qui concatène plusieurs chaînes de caractères
 
-Cet exemple définit une fonction qui concatène un nombre variable de chaînes. Le seul argument formel de la fonction est une chaîne spécifiant un séparateur inséré entre les chaînes concaténées. La fonction est définie comme suit&nbsp;:
+Cet exemple définit une fonction qui concatène plusieurs chaînes de caractères. Le seul argument formel de la fonction est une chaîne de caractères qui contient les caractères séparant les éléments à concaténer.
 
 ```js
-function myConcat(separateur) {
-  var args = Array.prototype.slice.call(arguments, 1);
+function monConcateneur(separateur) {
+  const args = Array.prototype.slice.call(arguments, 1);
   return args.join(separateur);
 }
 ```
 
-Vous pouvez passer n'importe quel nombre d'arguments à cette fonction&nbsp;; elle créera une liste en utilisant chaque argument comme un élément de la liste.
+Vous pouvez passer autant d'arguments que vous le souhaitez à cette fonction. Elle retourne une liste de chaînes de caractères en utilisant chaque argument de la liste&nbsp;:
 
 ```js
-// renvoie "rouge, orange, bleu"
-myConcat(", ", "rouge", "orange", "bleu");
+monConcateneur(", ", "rouge", "orange", "bleu");
+// "rouge, orange, bleu"
 
-// renvoie "éléphant ; giraffe ; lion ; guépard"
-myConcat(" ; ", "elephant", "giraffe", "lion", "guépard");
+monConcateneur(" ; ", "éléphant", "girafe", "lion", "guépard");
+// "éléphant; girafe; lion; guépard"
+
+monConcateneur(". ", "sauge", "basilic", "origan", "poivre", "persil");
+// "sauge. basilic. origan. poivre. persil"
 ```
 
-### Définir une fonction de création de listes HTML
+### Définir une fonction qui crée des listes HTML
 
-Cet exemple définit une fonction qui crée des chaînes définissant des listes HTML. Le seul argument formel de la fonction est une chaîne pouvant valoir "`u`" (unordered), si la liste doit être sans numérotation (avec des puces), ou "`o`" (ordered), si la liste doit être numérotée. La fonction est définie comme suit&nbsp;:
+Cet exemple définit une fonction qui crée une chaîne de caractères contenant du code HTML pour une liste. Le seul argument formel de la fonction est une chaîne de caractères qui vaut `"u"` si la liste doit être [non ordonnée (à puces)](/fr/docs/Web/HTML/Reference/Elements/ul), ou `"o"` si la liste doit être [ordonnée (numérotée)](/fr/docs/Web/HTML/Reference/Elements/ol). La fonction est définie comme suit&nbsp;:
 
 ```js
-function liste(type) {
-  var resultat = "<" + type + "l><li>";
-  var args = Array.prototype.slice.call(arguments, 1);
-  resultat += args.join("</li><li>");
-  resultat += "</li></" + type + "l>"; // end list
-
-  return resultat;
+function liste(typeListe) {
+  let html = `<${typeListe}l><li>`;
+  const elements = Array.prototype.slice.call(arguments, 1);
+  html += elements.join("</li><li>");
+  html += `</li></${typeListe}l>`; // fin de la liste
+  return html;
 }
 ```
 
-Vous pouvez passer n'importe quel nombre d'arguments à cette fonction&nbsp;; elle créera une liste du type indiqué en ajoutant chaque argument comme élément dans la liste. Exemple&nbsp;:
+Vous pouvez passer un nombre quelconque d'arguments à cette fonction, et elle ajoute chaque argument comme élément d'une liste du type indiqué. Par exemple&nbsp;:
 
 ```js
-var listeHTML = liste("u", "Un", "Deux", "Trois");
-
-/* listeHTML vaut &nbsp;:
-
-"<ul><li>Un</li><li>Deux</li><li>Trois</li></ul>"
-
-*/
+liste("u", "Un", "Deux", "Trois");
+// "<ul><li>Un</li><li>Deux</li><li>Trois</li></ul>"
 ```
 
-### Paramètres du reste, paramètres par défaut et décomposition
+### Utiliser `typeof` avec `arguments`
 
-L'objet `arguments` peut être utilisé en combinaison avec [les paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters), [les paramètres par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters) ou [les paramètres décomposés](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring).
+L'opérateur {{JSxRef("typeof")}} retourne `'object'` lorsqu'il est utilisé avec `arguments`&nbsp;:
 
 ```js
-function toto(...args) {
-  return args;
-}
-toto(1, 2, 3); // [1, 2, 3]
+console.log(typeof arguments); // 'object'
 ```
 
-Toutefois, pour les fonctions utilisées en mode non-strict, un **objet `arguments`** n'est fourni à l'intérieur de la fonction uniquement si celle-ci n'utilise pas de [paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters), pas de [paramètres par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters) ou de [paramètre décomposé](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring). Par exemple, dans la fonction suivante, qui utilise un paramètre par défaut, ce sera 10 qui sera renvoyé (et non 100) :
+Le type des arguments individuels peut être déterminé en indexant `arguments`&nbsp;:
 
 ```js
-function truc(a = 1) {
-  arguments[0] = 100;
-  return a;
-}
-truc(10); // 10
-```
-
-Si l'objet `arguments` est modifié dans la fonction, cela modifiera la valeur du paramètre passé. Dans cet exemple où il n'y a ni [paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters), ni [paramètres par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters), ni [décomposition](/fr/docs/Web/JavaScript/Reference/Opérateurs/Opérateur_de_décomposition), le résultat sera 100 :
-
-```js
-fonction truc(a) {
-  arguments[0] = 100;
-  return a;
-}
-truc(10); // 100
-```
-
-En fait, lorsqu'il n'y a aucun paramètre du reste, paramètre par défaut ou aucune décomposition, les arguments formels feront références aux valeurs de l'objet `arguments`. Lorsqu'on aura besoin d'accéder à ces valeurs, on accèdera aux valeurs contenues dans `arguments` et à l'inverse, lorsqu'on modifiera ces valeurs, cela modifiera le contenu d'`arguments`. Par exemple
-
-```js
-function func(a, b) {
-  arguments[0] = 99;
-  arguments[1] = 99;
-  console.log(a + " " + b);
-}
-
-func(1, 2); // 99 99
-```
-
-ou encore :
-
-```js
-function func(a, b) {
-  a = 9;
-  b = 99;
-  console.log(arguments[0] + " " + arguments[1]);
-}
-
-func(3, 4); // 9 99
-```
-
-En revanche, dès qu'on utilise des paramètres du reste, des paramètres par défaut ou la décomposition, c'est le comportement normal qui sera appliqué :
-
-```js
-function func(a, b, c = 9) {
-  arguments[0] = 99;
-  arguments[1] = 98;
-  console.log(a + " " + b);
-}
-
-func(3, 4); // 3 4
+console.log(typeof arguments[0]); // retourne le type du premier argument
 ```
 
 ## Spécifications
@@ -240,6 +214,6 @@ func(3, 4); // 3 4
 
 ## Voir aussi
 
-- {{jsxref("Function")}}
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
 - [Les paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters)
-- [Contraintes d'optimisations sous V8 en relation avec `arguments`](https://github.com/petkaantonov/bluebird/wiki/Optimization-killers#3-managing-arguments)
