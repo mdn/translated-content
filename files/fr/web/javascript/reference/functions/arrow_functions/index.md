@@ -307,18 +307,18 @@ const fonc = (a, b, c)
 Pour la mise en forme, vous pouvez placer le saut de ligne après la flèche ou utiliser des parenthèses/accolades autour du corps de la fonction, comme ci-dessous. Vous pouvez également placer des sauts de ligne entre les paramètres.
 
 ```js-nolint
-const func = (a, b, c) =>
+const fonc = (a, b, c) =>
   1;
 
-const func2 = (a, b, c) => (
+const fonc2 = (a, b, c) => (
   1
 );
 
-const func3 = (a, b, c) => {
+const fonc3 = (a, b, c) => {
   return 1;
 };
 
-const func4 = (
+const fonc4 = (
   a,
   b,
   c,
