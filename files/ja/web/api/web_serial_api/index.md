@@ -1,50 +1,67 @@
 ---
-title: Web Serial API
+title: ウェブシリアル API
 slug: Web/API/Web_Serial_API
 l10n:
-  sourceCommit: f7dae62645a2c735ed6f6ed63f664bf279fdfc4b
+  sourceCommit: 4e4a3ff34969a282c700e7c2179eb04b41564d7a
 ---
 
-{{DefaultAPISidebar("Web Serial API")}}{{SecureContext_Header}}{{SeeCompatTable}}
+{{DefaultAPISidebar("Web Serial API")}}{{SecureContext_Header}}{{AvailableInWorkers("window_and_dedicated")}}
 
-**Web Serial API** は、ウェブサイトがシリアルデバイスからデータを受信したり、シリアルデバイスにデータを送信したりする方法を提供します。対象は、シリアルポートで接続されたデバイスのことも、シリアルポートとして振る舞う USB や Bluetooth のデバイスのこともあります。
+**ウェブシリアル API** (Web Serial API) は、ウェブサイトがシリアル機器からデータを受信したり、シリアル機器にデータを送信したりする方法を提供します。対象は、シリアルポート経由で接続された機器のほか、シリアルポートをエミュレートする USB や Bluetooth の機器です。
 
 ## 概念と使用方法
 
-Web Serial API は、ウェブサイトがユーザーのコンピューターに接続された周辺機器とやり取りをできるようにする API セットの一つです。{{domxref("WebUSB API")}} でアクセス可能な USB デバイスや、{{domxref("WebHID API")}} でアクセス可能な入力デバイスではなく、オペレーティングシステムによりシリアル通信の API でアクセスすることが要求されるデバイスへの接続を可能にします。
+ウェブシリアル API は、シリアルプロトコルで通信する機器への接続手段を提供します。
+これには、USB や Bluetooth 経由で接続し、仮想シリアルポートをオペレーティングシステムに公開する USB および Bluetooth 機器が含まれます（USB CDC-ACM または Bluetooth SPP を介します）。
 
-シリアルデバイスの例として、3D プリンターや、[BBC micro:bit board](https://microbit.org/) などのマイクロコントローラーがあります。
+これらは、[WebUSB API](/ja/docs/Web/API/WebUSB_API) でアクセスする機器とは異なります。WebUSB API は、OS ドライバーが制御していない USB 機器への直接アクセスを提供します。また、USB HID クラスを使用する入力機器には、[WebHID API](/ja/docs/Web/API/WebHID_API) でアクセスできます。
+
+シリアル機器の例には、三次元プリンターや ESP32 機器のほか、[BBC micro:bit ボード](https://microbit.org/) などのマイクロコントローラーがあります。
 
 ## インターフェイス
 
-- {{domxref("Serial")}}
-  - : ウェブページがシリアルポートを検出し、接続するためのプロパティやメソッドを提供します。
-- {{domxref("SerialPort")}}
-  - : ホストデバイスのシリアルポートへのアクセスを提供します。
+- {{domxref("Serial")}} {{Experimental_Inline}}
+  - : ウェブページからシリアルポートを検出して接続するための属性やメソッドを提供します。
+- {{domxref("SerialPort")}} {{Experimental_Inline}}
+  - : ホスト端末上のシリアルポートへのアクセスを提供します。
+
+## 他のインターフェイスの拡張
+
+- {{domxref("Navigator.serial")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+  - : メインスレッドからウェブシリアル API にアクセスするためのエントリーポイントを表す {{domxref("Serial")}} オブジェクトを返します。
+- {{domxref("WorkerNavigator.serial")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+  - : ワーカーからウェブシリアル API にアクセスするためのエントリーポイントを表す {{domxref("Serial")}} オブジェクトを返します。
+
+## HTTP ヘッダー
+
+- {{httpheader("Permissions-Policy")}} {{httpheader('Permissions-Policy/serial','serial')}} ディレクティブ
+  - : シリアルポートに直接接続された機器、またはシリアルポートをエミュレートする USB や Bluetooth 機器と通信するために、現在の文書がウェブシリアル API を使用できるかどうかを制御します。
 
 ## 例
 
-以下の例で、Web Serial API が提供する機能のうちいくつかを示します。
+以下の例で、ウェブシリアル API が提供する機能のうちいくつかを示します。
 
 ### 利用可能なポートを調べる
 
 この例では、利用可能なポートを調べ、ユーザーが他のポートへのアクセスを許可できるようにする方法を示します。
 
-`connect` および `disconnect` イベントは、デバイスが接続された時や切断された時にサイトが反応できるようにします。{{domxref("Serial.getPorts()","getPorts()")}} メソッドを呼ぶことで、接続されたポートが既にサイトからのアクセスが許可されたものかどうかを調べることができます。
+`connect` および `disconnect` イベントを使うと、機器がシステムに接続または切断されたときにサイトが反応できます。{{domxref("Serial.getPorts()","getPorts()")}} メソッドを呼び出すと、接続されているポートのうち、サイトがすでにアクセスできるものを確認できます。
 
-接続されたポートの中にサイトからアクセスできるものが無い場合、ユーザーが有効化するのを待つ必要があります。この例では、このためにボタンの {{domxref("Element.click_event", "click")}} イベントハンドラーを用います。{{domxref("Serial.requestPort()","requestPort()")}} に USB ベンダー ID を入れたフィルターを渡し、ユーザーに提示するデバイスのリストを特定の製造元によって作られた USB デバイスのみに絞り込んでいます。
+接続されたポートの中にサイトがアクセスできるものがない場合、ユーザーが操作するまで待つ必要があります。
+この例では、そのためにボタンの {{domxref("Element.click_event", "click")}} イベントハンドラーを使います。
+{{domxref("Serial.requestPort()","requestPort()")}} に USB ベンダー ID を含むフィルターを渡し、ユーザーに提示する機器を特定の製造元が製造した USB 機器に絞り込みます。
 
 ```js
 navigator.serial.addEventListener("connect", (e) => {
-  // `e.target` に接続する、すなわち利用可能なポートのリストに加えます。
+  // `e.target` に接続するか、利用可能なポートの一覧に追加
 });
 
 navigator.serial.addEventListener("disconnect", (e) => {
-  // `e.target` を利用可能なポートのリストから外します。
+  // `e.target` を利用可能なポートの一覧から削除
 });
 
 navigator.serial.getPorts().then((ports) => {
-  // ページの読み込み時、`ports` を用いて利用可能なポートのリストを初期化します。
+  // ページ読み込み時に、`ports` で利用可能なポートの一覧を初期化
 });
 
 button.addEventListener("click", () => {
@@ -52,17 +69,18 @@ button.addEventListener("click", () => {
   navigator.serial
     .requestPort({ filters: [{ usbVendorId }] })
     .then((port) => {
-      // `port` に接続する、すなわち利用可能なポートのリストに加えます。
+      // `port` に接続するか、利用可能なポートの一覧に追加
     })
     .catch((e) => {
-      // ユーザーがポートを選択しませんでした。
+      // ユーザーはポートを選択しなかった
     });
 });
 ```
 
 ### ポートからデータを受信する
 
-この例は、ポートからデータを受信する方法を示します。外側のループは致命的なエラーが発生して {{domxref("SerialPort.readable")}} が `null` になるまで新しい `reader` を生成し続けることで、致命的でないエラーを処理します。
+この例は、ポートからデータを受信する方法を示します。
+外側のループは、致命的なエラーが発生して {{domxref("SerialPort.readable")}} が `null` になるまで新しい `reader` を生成し続けることで、致命的でないエラーを処理します。
 
 ```js
 while (port.readable) {
@@ -71,13 +89,13 @@ while (port.readable) {
     while (true) {
       const { value, done } = await reader.read();
       if (done) {
-        // |reader| がキャンセルされました。
+        // |reader| がキャンセルされた
         break;
       }
-      // |value| について何かをする
+      // |value| を処理
     }
   } catch (error) {
-    // |error| を処理する
+    // |error| を処理
   } finally {
     reader.releaseLock();
   }
@@ -94,5 +112,5 @@ while (port.readable) {
 
 ## 関連情報
 
-- [シリアルポートとの読み書き](https://web.dev/serial/)
-- [Getting started with the Web Serial API](https://codelabs.developers.google.com/codelabs/web-serial#0)
+- [シリアルポートに対して読み取り / 書き込みを行う](https://developer.chrome.com/docs/capabilities/serial)
+- [Web Serial API のスタートガイド](https://codelabs.developers.google.com/codelabs/web-serial#0)
