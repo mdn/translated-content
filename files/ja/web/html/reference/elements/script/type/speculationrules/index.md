@@ -3,10 +3,8 @@ title: '`<script type="speculationrules">` 属性値'
 short-title: speculationrules
 slug: Web/HTML/Reference/Elements/script/type/speculationrules
 l10n:
-  sourceCommit: bf5017c389132af39b50106cf1763fa7106e87b4
+  sourceCommit: b75733c13882d6ec6df21bafd445551c9d77e470
 ---
-
-{{SeeCompatTable}}
 
 **`speculationrules`** の値を [`<script>` 要素](/ja/docs/Web/HTML/Reference/Elements/script/type)の [`type`](/ja/docs/Web/HTML/Reference/Elements/script) 属性に設定すると、要素の本体に投機ルールが入っていることを示します。
 
@@ -28,7 +26,7 @@ l10n:
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : 投機ルール定義が有効な JSON オブジェクトではない場合。
 
 ## 解説
@@ -66,7 +64,7 @@ l10n:
 
 JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し、それぞれが投機ルールを定義するアクションを表します。対応しているアクションは以下の通りです。
 
-- `"prefetch"` {{optional_inline}} {{experimental_inline}}
+- `"prefetch"` {{optional_inline}}
   - : 関連する文書レスポンス本体がダウンロードされ、それらの文書に移動したときのパフォーマンスが大幅に改善されるようにする、将来的なナビゲーションの可能性のあるルール。ページが参照するサブリソースはどれもダウンロードされないことに注意してください。
 - `"prerender"` {{optional_inline}} {{experimental_inline}}
   - : 関連文書が完全にダウンロードされ、レンダリングされ、不可視のタブに読み込まれるべき、将来起こりうるナビゲーションのルール。これには、すべてのサブリソースを読み込むこと、すべての JavaScript を実行すること、さらにはサブリソースを読み込んで JavaScript によって開始されるデータ フェッチを実行することが含まれます。これらの文書に移動すると、移動は即座に行われ、大幅なパフォーマンスの向上につながります。
@@ -78,7 +76,7 @@ JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し
 
 各オブジェクトは以下のプロパティを格納することができます。
 
-- `"source"` {{experimental_inline}}
+- `"source"`
   - : ルールが適用される URL のソースを示す文字列。 これ以外のプロパティからも常に値を推測できるため、これはオプションです。
 
     以下のいずれかを取ることができます。
@@ -87,11 +85,11 @@ JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し
     - `"list"`
       - : URL は `"urls"` キーで指定されているリストから決まります。 `"urls"` キーが存在するということは、 `"source": "list"` が存在することを意味します。そのため、これはオプションです。
 
-- `"urls"` {{experimental_inline}}
+- `"urls"`
   - : ルールを適用する URL のリストを表す文字列の配列です。これらは絶対 URL または相対 URL です。相対 URL は、文書のベース URL （文書内のインラインの場合）または外部リソース URL （外部から取得する場合）に対して相対的に構文解析されます。 `"urls"` と `"where"` を同じルールで設定することはできません。
 
-- `"where"` {{experimental_inline}}
-  - : 関連付けられた文書内の URL にルールが一致する条件を表すオブジェクト。実質的には、 `"where"` オブジェクトは、推測ルールが適用されるかどうかを確認するために、ページ上のすべてのリンクに対して実行されるテストを表します。 `"where"` と `"urls"` は、同じルールで設定することはできません。
+- `"where"`
+  - : 関連付けられた文書内の URL にルールが一致する条件を表すオブジェクト。実際には、`"where"` は投機ルールが適用されるかどうかを確認するため、ページ上のすべてのリンクに対して実行されるテストを表します。 `"where"` と `"urls"` は、同じルールで設定することはできません。
 
     このオブジェクトには、次のプロパティのうち 1 つだけが含まれている可能性があります。
     - `"href_matches"`
@@ -109,7 +107,7 @@ JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し
 
     `"where"` 条件は、複雑な条件を作成するために複数レベルの入れ子にすることができます。または、単純に保つために別個のルールに分割することも選べます。 [where の例](#where_構文の例) 詳しくは、例えばこの例や、使用例の複数例をご覧ください。
 
-- `"eagerness"` {{experimental_inline}}
+- `"eagerness"`
   - : パフォーマンス上の利点とリソースのオーバーヘッドのバランスを取るために、リンク対象をどの程度先読み/事前レンダリングすべきかについて、ブラウザーにヒントを提供する文字列。利用可能な値は次のとおりです。
     - `"immediate"`
       - : 作成者は、リンクがたどれられる可能性が非常に高いと考えており、また、文書内の画像を取得するのにかなりの時間がかかる可能性もあります。先読み/事前レンダリングは、ユーザーの好みやリソースの制限などの考慮事項を除いては、できればすぐに開始すべきです。
@@ -125,7 +123,24 @@ JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し
 - `"expects_no_vary_search"` {{experimental_inline}}
   - : ブラウザーにヒントを与える文字列で、先読み/事前レンダリングのリクエストを受け取っている、文書内のレスポンスにどのような {{httpheader("No-Vary-Search")}} ヘッダー値を設定するか示します。ブラウザーは、この値を使用して、既存の先読み/事前レンダリングの完了を待つ方が良いか、あるいは、予測ルールが一致した時点で新しいフェッチリクエストを開始する方が良いかを事前に判断することができます。この使用方法の詳細については、 [`"expects_no_vary_search"` の例](#expects_no_vary_search_example)を参照してください。
 
-- `"referrer_policy"` {{experimental_inline}}
+- `"form_submission"` {{experimental_inline}}
+  - : 論理値です。`true` の場合、一致する URL はフォーム送信によるナビゲーションに備えて事前レンダリングされます。デフォルトは `false` で、その場合、フォーム送信によって事前レンダリングをアクティブ化することはできません。同じ URL への通常のナビゲーション（リンクのクリックなど）では、事前レンダリングされたページは表示されません。
+
+    典型的な用途は、`GET` 検索フォームによる検索結果ページ（例: `/search.html?q=cats`）を事前レンダリングすることです。例は[検索フォーム送信の事前レンダリング](#検索フォーム送信の事前レンダリング)を参照してください。
+
+    フォーム送信として事前レンダリングを準備すると、ブラウザーのフォーム送信時の検査も適用されます。たとえば、ページの CSP の [`form-action`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/form-action) ディレクティブがフォームの送信先 URL をブロックする場合、ブラウザーはフォームで遷移できないページの事前レンダリングにリソースを浪費しません。
+
+    `"form_submission"` の使用には、次の制限があります。
+
+    - `form_submission` フィールドが関係するのは `"prerender"` アクションのみです。`"prefetch"` 配列内のルールに `"form_submission"` が含まれていても、ブラウザーはそのルールを無視します。
+    - 事前レンダリングは常に {{httpmethod("GET")}} で取得されるため、一致する URL への {{httpmethod("POST")}} フォーム送信は通常どおり読み込まれます。
+
+    [`"document"`](#document) ルールはリンクにのみ一致し、フォームの送信 URL はユーザーがフォームに入力するまで分かりません。そのため、フォーム送信の投機には通常、URL を明示する [`"list"`](#list) ルールを使用します。
+    人気の検索語句のように予測できる値には、ページの HTML にルールを含められます。
+    また、検索ボックスへの入力が一時停止されたときや、送信ボタンにポインターが重なったときなど、送信される可能性が高まった時点で JavaScript を使ってルールを追加することもできます。
+    フォームが送信されそうなタイミングを検知する組み込みの仕組みはブラウザーにないため、ルールを適用するタイミングはページ側で決めます。
+
+- `"referrer_policy"`
   - : ルールで指定された URL をリクエストする際に使用する、特定のリファラーポリシー文字列を表す文字列です。実現可能な値については、 [`Referrer-Policy`](/ja/docs/Web/HTTP/Reference/Headers/Referrer-Policy) を参照してください。この目的は、リファレンスページが、そのページが（既定、または `Referrer-Policy` を使用によって）すでに保有するポリシーよりも、推測的なリクエストに対して厳格なポリシーを設定できるようにすることです。
 
     > [!NOTE]
@@ -134,12 +149,12 @@ JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し
     > [!NOTE]
     > 文書内のルールの場合、一致するリンクで指定されたリファラポリシー（例えば、 [`referrerpolicy`](/ja/docs/Web/HTML/Reference/Elements/a#referrerpolicy) 属性を使用）が使用されますが、ルールでそれを上書きするポリシーが指定されている場合はこの限りではありません。
 
-- `"relative_to"` {{experimental_inline}}
+- `"relative_to"`
   - : URL で一致するリンクを相対的に照合する場所を指定する文字列。値は次のいずれかです。
     - `document`
-      - : URL は、投機ルールを設定する文書の相対位置と一致する必要があります。
+      - : URL は、投機ルールが設定されている文書を基準に照合されます。
     - `ruleset`
-      - : URLは、ルールが指定されているファイルと相対的に一致する必要があります。これが既定値です。
+      - : URL は、ルールが記述されているファイルを基準に照合されます。これがデフォルトです。
 
     このキー設定は、外部ファイルで定義されたルール（{{httpheader("Speculation-Rules")}} ヘッダーを使用して設定）のみに関連します。ルールが（インラインの `<script>` 要素など）設定されている文書内で指定されている場合、違いはありません。
 
@@ -157,7 +172,7 @@ JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し
         - 将来の Safari 実装では、 [iCloud プライベートリレー](https://support.apple.com/ja-jp/102602)のようなものを使用する可能性があります。
         - 将来の Firefox 実装では、[Mozilla VPN](https://www.mozilla.org/ja/products/vpn/) 製品をベースにしたものを使用するかもしれません。
 
-- `"tag"` {{experimental_inline}}
+- `"tag"`
   - : ルールまたはルールセットを識別するために使用される文字列です。この文字列は、そのルールの対象となるあらゆる推測について、{{HTTPHeader("Sec-Speculation-Tags")}} リクエストヘッダーに記載されます。
 
 - `"target_hint"` {{experimental_inline}}
@@ -249,7 +264,7 @@ JSON 構造は最上位のレベルに 1 つ以上のフィールドを格納し
 
 ### 動的なルール挿入
 
-下記は、投機ルールを検出し、対応している場合は、 JavaScript を介して動的に先行描画の投機ルールを追加する機能の例です。
+以下は、投機ルールへの対応を検出し、対応している場合に JavaScript で先行描画の投機ルールを動的に追加する例です。
 
 ```js
 if (
@@ -273,7 +288,7 @@ if (
 
 ### `where` 構文の例
 
-ドキュメントソースルールには `"where"` プロパティが含まれ、これは文書内のどのリンクが一致するかを定義する基準を含むオブジェクトです。実際には、 `"where"` オブジェクトは、推測ルールが適用されるかどうかを確認するためにページ上のすべてのリンクに対して実行されるテストを表します。
+ドキュメントソースルールには `"where"` プロパティが含まれます。これは、文書内のどのリンクが一致するかを定義する条件を含むオブジェクトです。実際には、`"where"` は投機ルールが適用されるかどうかを確認するため、ページ上のすべてのリンクに対して実行されるテストを表します。
 
 最も基本的なバージョンでは、単一の URL パターンまたは CSS セレクターと照合します。
 
@@ -317,7 +332,7 @@ URL パターンとセレクターにはワイルドカード (`*`) 文字を含
 
 複数の条件を `"and"` または `"or"` 条件の中に結合することができます。これらは、複数の条件を保有する配列の値を取り、そのすべてまたはいずれかが（それぞれ）一致しないと、投機的ルールがリンクに適用されません。 `"and"` または `"or"` を使用することで、条件を複数レベルのネストにすることができます。ネストのレベル数に制限はありません。
 
-`"where"` オブジェクトを `if` 文と同等であると考えることは有益です。 つまり、
+`"where"` オブジェクトは `if` 文に相当すると考えると分かりやすいでしょう。つまり、
 
 ```plain
 { and: [A, B, { or: [C, { not: D }] }] }
@@ -327,7 +342,7 @@ URL パターンとセレクターにはワイルドカード (`*`) 文字を含
 
 ```plain
 if (A && B && (C || !D)) {
-  apply speculation rule
+  投機ルールを適用
 }
 ```
 
@@ -443,7 +458,7 @@ if (A && B && (C || !D)) {
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\")"
       }
     ]
@@ -468,7 +483,7 @@ if (A && B && (C || !D)) {
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\" \"order\" \"lang\")"
       }
     ]
@@ -477,7 +492,7 @@ if (A && B && (C || !D)) {
 ```
 
 > [!NOTE]
-> [構造化フィールド](https://www.rfc-editor.org/rfc/rfc8941)では、引数は、上記で示したように、引用符で囲まれた文字列を空白で区切るべきであり、開発者がより慣れているカンマで区切るべきではありません。
+> [構造化フィールド](https://www.rfc-editor.org/info/rfc8941/)では、引数は上記のように引用符で囲んだ文字列を空白で区切る必要があり、開発者が使い慣れているカンマ区切りにはしません。
 
 ### `eagerness` の例
 
@@ -532,18 +547,94 @@ if (A && B && (C || !D)) {
 <script type="speculationrules">
   {
     "prefetch": [
-      "tag": "my-prefetch-rule",
-      "urls": ["next.html"]
+      {
+        "tag": "my-prefetch-rule",
+        "urls": ["next.html"]
+      }
     ],
     "prerender": [
-      "tag": "my-prerender-rule",
-      "urls": ["next2.html"]
-    ],
+      {
+        "tag": "my-prerender-rule",
+        "urls": ["next2.html"]
+      }
+    ]
   }
 </script>
 ```
 
 詳しくは {{HTTPHeader("Sec-Speculation-Tags")}} を参照してください。
+
+### 検索フォーム送信の事前レンダリング
+
+この例では、よく検索される語句の検索結果ページを事前レンダリングし、結果が表示されるまでの待ち時間を短縮する方法を示します。
+
+まず、一般的な検索フォームを用意します。
+
+```html
+<form action="/search.html" method="get">
+  <label for="site-search">サイト内を検索:</label>
+  <input type="search" id="site-search" name="q" />
+  <button>検索</button>
+</form>
+```
+
+よく検索される語句の検索結果ページを事前レンダリングするには、語句ごとに URL を指定し、`"form_submission"` を `true` にします。
+
+```html
+<script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "urls": [
+          "/search.html?q=cats",
+          "/search.html?q=dogs",
+          "/search.html?q=badgers"
+        ],
+        "form_submission": true
+      }
+    ]
+  }
+</script>
+```
+
+ユーザーが `"cats"` を検索すると、ブラウザーは事前レンダリング済みの `/search.html?q=cats` ページをアクティブ化し、ほぼ瞬時に表示します。
+
+#### 動的なフォーム送信ルール
+
+静的なリストで対応できるのは、事前に予測した語句だけです。代わりに、`input` イベントハンドラーを使って、ユーザーが入力中の語句に対するルールを追加できます。
+
+```js
+const input = document.getElementById("site-search");
+let timer;
+let rulesScript;
+
+input.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    // 入力が空になった場合も含め、前のルールを削除
+    rulesScript?.remove();
+    rulesScript = undefined;
+
+    // trim しない: 事前レンダリングする URL は送信された URL と完全に一致する必要がある
+    const term = input.value;
+    if (!term.trim()) return;
+
+    const rules = {
+      prerender: [
+        {
+          urls: [`/search.html?${new URLSearchParams({ q: term })}`],
+          form_submission: true,
+        },
+      ],
+    };
+
+    rulesScript = document.createElement("script");
+    rulesScript.type = "speculationrules";
+    rulesScript.textContent = JSON.stringify(rules);
+    document.head.append(rulesScript);
+  }, 500);
+});
+```
 
 ### `target_hint` の例
 
