@@ -2,10 +2,8 @@
 title: Grid Cell (グリッドセル)
 slug: Glossary/Grid_Cell
 l10n:
-  sourceCommit: d267a8cb862c20277f81bbc223221b36b0c613e6
+  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
-
-{{GlossarySidebar}}
 
 [CSS グリッドレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout)における CSS グリッドの最小単位が**グリッドセル**です。 4 つの交差する {{glossary("grid lines", "グリッド線")}} に囲まれた領域のことで、表におけるセルと考え方はほぼ同じです。
 
@@ -68,5 +66,5 @@ l10n:
 
 ### 参考資料
 
-- CSS グリッドレイアウトガイド: [グリッドレイアウトの基本概念](/ja/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
-- [CSS グリッドレイアウト仕様におけるグリッドセルの定義](https://drafts.csswg.org/css-grid/#grid-track-concept)
+- [グリッドレイアウトの基本概念](/ja/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
+- [CSS グリッドレイアウト仕様書におけるグリッドセルの定義](https://drafts.csswg.org/css-grid/#grid-track-concept)
