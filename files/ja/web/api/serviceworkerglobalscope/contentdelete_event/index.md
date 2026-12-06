@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: contentdelete イベント"
 short-title: contentdelete
 slug: Web/API/ServiceWorkerGlobalScope/contentdelete_event
 l10n:
-  sourceCommit: 6c3bed9bcd275fd4ad714c4df0ed874e9bf87681
+  sourceCommit: 5019c0ab87d0e75a5505c0d12aac1e135e1877d7
 ---
 
 {{APIRef("Content Index API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("contentdelete", (event) => {});
+```js-nolint
+addEventListener("contentdelete", (event) => { })
+```
 
-oncontentdelete = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+oncontentdelete = (event) => { }
 ```
 
 ## イベント型
@@ -27,13 +31,6 @@ oncontentdelete = (event) => {};
 {{domxref("ContentIndexEvent")}} です。 {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("ContentIndexEvent")}}
-
-## イベントプロパティ
-
-_以下に挙げたプロパティに加えて、このインターフェイスは親である {{domxref("Event")}} のプロパティを継承しています。_
-
-- {{domxref("ContentIndexEvent.id", "id")}} {{ReadOnlyInline}}
-  - : 削除されたコンテンツのインデックスを `id` で識別する文字列。
 
 ## 例
 
@@ -53,11 +50,11 @@ self.addEventListener("contentdelete", (event) => {
 });
 ```
 
-また、 `oncontentdelete` プロパティを使用して、イベントハンドラーを設定することもできます。
+また、`oncontentdelete` プロパティを使用してイベントハンドラーを設定することもできます。ただし、既存の `oncontentdelete` リスナーがある場合は置換されることに注意してください。
 
 ```js
 self.oncontentdelete = (event) => {
-  // ...
+  // …
 };
 ```
 
