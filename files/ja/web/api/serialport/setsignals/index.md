@@ -1,13 +1,14 @@
 ---
-title: SerialPort.setSignals()
+title: "SerialPort: setSignals() メソッド"
+short-title: setSignals()
 slug: Web/API/SerialPort/setSignals
 l10n:
-  sourceCommit: 16e398809d62247dbadc89ff4024a0ffa4781f0e
+  sourceCommit: 6fe7a18b80e55d9d25dcc16dfb010eec09460bb8
 ---
 
-{{SecureContext_Header}}{{APIRef("Serial API")}}{{SeeCompatTable}}
+{{APIRef("Web Serial API")}}{{SecureContext_Header}}{{AvailableInWorkers("window_and_dedicated")}}
 
-{{domxref("SerialPort")}} インターフェイスの **`setSignals()`** メソッドは、ポートの制御信号を設定し、完了したら解決する {{jsxref("Promise")}} を返します。
+**`setSignals()`** は {{domxref("SerialPort")}} インターフェイスのメソッドで、ポートの制御信号を設定し、それらの設定が完了すると解決する {{jsxref("Promise")}} を返します。
 
 ## 構文
 
@@ -21,11 +22,11 @@ setSignals(options)
 - `options` {{Optional_Inline}}
   - : 以下の値のうち任意のものが入ったオブジェクトです。
     - `dataTerminalReady`
-      - : オペレーティングシステムにシリアルポートの DTR (データ端末レディ) 信号のアサート (`true` の場合) またはデアサート (`false` の場合) を指示することを表す {{jsxref("Boolean")}} 値です。
+      - : シリアルポートの DTR 信号（データ端末レディ）を、`true` の場合はアサートし、`false` の場合はデアサートするようオペレーティングシステムに指示するための論理値です。
     - `requestToSend`
-      - : オペレーティングシステムにシリアルポートの RTS (送信要求) 信号のアサート (`true` の場合) またはデアサート (`false` の場合) を指示することを表す {{jsxref("Boolean")}} 値です。
+      - : シリアルポートの RTS 信号（送信要求）を、`true` の場合はアサートし、`false` の場合はデアサートするようオペレーティングシステムに指示するための論理値です。
     - `break`
-      - : オペレーティングシステムにシリアルポートのブレーク信号のアサート (`true` の場合) またはデアサート (`false` の場合) を指示することを表す {{jsxref("Boolean")}} 値です。
+      - : シリアルポートのブレーク信号を、`true` の場合はアサートし、`false` の場合はデアサートするようオペレーティングシステムに指示するための論理値です。
 
 ### 返値
 
@@ -33,10 +34,23 @@ setSignals(options)
 
 ### 例外
 
+返された `Promise` は、次の例外のいずれかで拒否されます。
+
 - `InvalidStateError` {{domxref("DOMException")}}
-  - : ポートが開かれていないとき返ります。このエラーが出ないようにするには、{{domxref("SerialPort.open()")}} を呼び出してください。
+  - : ポートが開いていないときに `setSignals()` が呼び出された場合に発生します。まず {{domxref("SerialPort.open()")}} を呼び出してポートを開いてください。
 - `NetworkError` {{domxref("DOMException")}}
-  - : デバイスで信号を設定できなかったとき返ります。
+  - : 機器に信号を設定できなかった場合に発生します。
+
+## 例
+
+### データ端末レディ信号をアサートする
+
+次の例は、接続が確立されたときに DTR 信号をアサートします。
+
+```js
+await port.open({ baudRate: 9600 });
+await port.setSignals({ dataTerminalReady: true });
+```
 
 ## 仕様書
 
