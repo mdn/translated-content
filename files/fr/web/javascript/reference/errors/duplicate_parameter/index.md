@@ -5,7 +5,7 @@ l10n:
   sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
 
-L'exception JavaScript «&nbsp;duplicate formal argument x&nbsp;» ou «&nbsp;duplicate argument names not allowed in this context&nbsp;» se produit lorsqu'une fonction crée deux paramètres ou plus {{Glossary("binding", "bindings")}} portant le même nom, et que la fonction n'est pas une fonction [qui n'est pas stricte](/fr/docs/Web/JavaScript/Reference/Strict_mode) avec uniquement des paramètres simples.
+L'exception JavaScript «&nbsp;duplicate formal argument x&nbsp;» ou «&nbsp;duplicate argument names not allowed in this context&nbsp;» se produit lorsqu'une fonction crée deux paramètres {{Glossary("binding", "liés")}} ou plus portant le même nom, et que la fonction n'est pas une fonction [qui n'est pas stricte](/fr/docs/Web/JavaScript/Reference/Strict_mode) avec uniquement des paramètres simples.
 
 ## Message
 
