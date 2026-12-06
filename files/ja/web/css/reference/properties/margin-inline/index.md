@@ -29,9 +29,9 @@ direction: rtl;
 ```html interactive-example
 <section id="default-example">
   <div id="container">
-    <div class="col">One</div>
-    <div class="col transition-all" id="example-element">Two</div>
-    <div class="col">Three</div>
+    <div class="col">一つ</div>
+    <div class="col transition-all" id="example-element">二つ</div>
+    <div class="col">三つ</div>
   </div>
 </section>
 ```
@@ -73,7 +73,7 @@ direction: rtl;
 /* <length> 値 */
 margin-inline: 10px 20px; /* 絶対的な長さ */
 margin-inline: 1em 2em; /* テキストの大きさに対する相対値 */
-margin-inline: 5% 2%; /* 直近のブロックコンテナーの大きさに対する相対値 */
+margin-inline: 5% 2%; /* 直近のブロックコンテナーの幅に対する相対値 */
 margin-inline: 10px; /* 先頭と末尾の両方を設定 */
 margin-inline: anchor-size(width);
 margin-inline: calc(anchor-size(self-block) / 5) auto;
