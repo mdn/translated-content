@@ -2,7 +2,7 @@
 title: スプレッド構文 (...)
 slug: Web/JavaScript/Reference/Operators/Spread_syntax
 l10n:
-  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
 
 **スプレッド構文 (`...`)** を使うと、配列や文字列などの反復可能な値を、関数呼び出しでは 0 個以上の引数に、配列リテラルでは 0 個以上の要素に展開できます。オブジェクトリテラルでは、オブジェクトのプロパティを列挙し、作成中のオブジェクトにキーと値の組を追加します。
@@ -54,7 +54,7 @@ myFunction(a, ...iterableObj, b)
 
 構文は同じように見えますが、意味づけが若干異なります。
 
-[反復可能](/ja/docs/Web/JavaScript/Reference/Iteration_protocols)な値、例えば {{jsxref("Array")}} や {{jsxref("String")}} のみが、[配列リテラル](/ja/docs/Web/JavaScript/Guide/Grammar_and_types#array_literals)と引数リストを展開できます。多くのオブジェクトは反復可能ではありません。例えば[プレーンオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object)に [`Symbol.iterator`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator) メソッドがない場合はそうなります。
+[反復可能](/ja/docs/Web/JavaScript/Reference/Iteration_protocols)な値、例えば {{jsxref("Array")}} や {{jsxref("String")}} のみが、[配列初期化子](/ja/docs/Web/JavaScript/Reference/Operators/Array_initializer)と引数リストを展開できます。多くのオブジェクトは反復可能ではありません。例えば[プレーンオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object)に [`Symbol.iterator`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator) メソッドがない場合はそうなります。
 
 ```js example-bad
 const obj = { key1: "value1" };
