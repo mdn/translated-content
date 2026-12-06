@@ -1,113 +1,177 @@
 ---
 title: Construye tu propia función
 slug: Learn_web_development/Core/Scripting/Build_your_own_function
-original_slug: Learn/JavaScript/Building_blocks/Build_your_own_function
+l10n:
+  sourceCommit: a4ff34eef85ccb654c5c3af7974caba396e8adcf
 ---
 
-{{LearnSidebar}}{{PreviousMenuNext("Learn_web_development/Core/Scripting/Functions","Learn_web_development/Core/Scripting/Return_values", "Learn_web_development/Core/Scripting")}}
+{{PreviousMenuNext("Learn_web_development/Core/Scripting/Functions","Learn_web_development/Core/Scripting/Return_values", "Learn_web_development/Core/Scripting")}}
 
-Con la mayor parte de la teoría esencial tratada en el artículo anterior, este artículo proporciona experiencia práctica. Aquí obtendrás práctica construyendo tu propia función personalizada. En el camino, también explicaremos algunos detalles útiles sobre cómo tratar las funciones.
+Con la mayor parte de la teoría esencial vista en el artículo anterior, este artículo ofrece experiencia práctica. Aquí practicarás la construcción de tu propia función personalizada. Por el camino, también explicaremos algunos detalles útiles sobre cómo trabajar con funciones.
 
-| Prerequisites: | Conocimientos básicos de computación, una comprensión básica de HTML y CSS, [JavaScript first steps](/es/docs/conflicting/Learn_web_development/Core/Scripting), [Functions — reusable blocks of code](/es/docs/Learn_web_development/Core/Scripting/Functions). |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Objective:     | Para proporcionar algo de práctica en la construcción de una función personalizada, y explicar algunos detalles asociados más útiles.                                                                                                                            |
+<table>
+  <tbody>
+    <tr>
+      <th scope="row">Prerrequisitos:</th>
+      <td>Comprensión de <a href="/es/docs/Learn_web_development/Core/Structuring_content">HTML</a> y de los <a href="/es/docs/Learn_web_development/Core/Styling_basics">fundamentos de CSS</a>, familiaridad con los conceptos básicos de las funciones de JavaScript vistos en la lección anterior.</td>
+    </tr>
+    <tr>
+      <th scope="row">Resultados de aprendizaje:</th>
+      <td>
+        <ul>
+          <li>Experiencia en la construcción de tus propias funciones personalizadas.</li>
+          <li>Añadir parámetros a tus funciones.</li>
+          <li>Llamar a tu función.</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-## Aprendizaje activo: construyamos una función
+## Construyamos una función
 
-La función personalizada que vamos a construir se llamará `displayMessage()`. Mostrará un cuadro de mensaje personalizado en una página web y actuará como un reemplazo personalizado para la función de [alert()](/es/docs/Web/API/Window/alert) incorporada de un navegador. Hemos visto esto antes, pero solo refresquemos nuestros recuerdos. Escriba lo siguiente en la consola de JavaScript de su navegador, en la página que desee:
+La función personalizada que vamos a construir se llamará `displayMessage()`. Mostrará un cuadro de mensaje personalizado en una página web y servirá como reemplazo personalizado de la función [`alert()`](/es/docs/Web/API/Window/alert) integrada en el navegador. Ya la hemos visto antes, pero refresquemos la memoria. Escribe lo siguiente en la consola de JavaScript de tu navegador, en la página que quieras:
 
 ```js
 alert("This is a message");
 ```
 
-La función `alert` tiene un argumento — el string que se muestra en la alerta. Prueba a variar el string para cambiar el mensaje.
+La función `alert()` recibe un único argumento: la cadena que se muestra en el cuadro de alerta. Prueba a cambiar la cadena para modificar el mensaje.
 
-La función `alert` es limitada: pueder cambiar el mensaje, pero no puedes cambiar de manera sencilla nada más, como el color, icono o cualquier otra cosa. Construiremos uno que resultará ser más divertido.
-
-> [!NOTE]
-> Este ejemplo debería funcionar bien en todos los navegadores modernos, pero el estilo puede parecer un poco divertido en los navegadores un poco más antiguos. Te recomendamos que hagas este ejercicio en un navegador moderno como Firefox, Opera o Chrome.
+La función `alert()` es limitada: puedes cambiar el mensaje, pero no puedes cambiar fácilmente nada más, como el color o el icono. Construiremos una que resultará más divertida.
 
 ## La función básica
 
-Para empezar, vamos a poner juntos una función básica.
+Para empezar, armemos una función básica.
 
 > [!NOTE]
-> Para las convenciones de nombres de las funciones, debes seguir las mismas reglas que [convecion de nombres de variables](/es/docs/Learn_web_development/Core/Scripting/Variables#an_aside_on_variable_naming_rules). Esto está bien, ya que puede distinguirlos: los nombres de las funciones aparecen entre paréntesis después de ellos y las variables no.
+> Para nombrar funciones, debes seguir las mismas reglas que las [convenciones de nombres de variables](/es/docs/Learn_web_development/Core/Scripting/Variables#un_consejo_sobre_las_reglas_de_nomenclatura_de_variables). No hay problema, porque puedes distinguirlas: los nombres de las funciones llevan paréntesis después y los de las variables no.
 
-1. Comience accediendo al archivo [function-start.html](https://github.com/mdn/learning-area/blob/master/javascript/building-blocks/functions/function-start.html) y haciendo una copia local. Verás que el HTML es simple — el body unicamente tiene un botón. También hemos propocionado algunos estilos básicos de CSS para customizar el mensaje y un elemento {{htmlelement("script")}} vacío para poner nuestro JavaScript dentro.
-2. Luego añade lo siguiente dentro del elemento `<script>`:
+1. Empieza creando un nuevo archivo HTML en tu sistema de archivos local y añádele el siguiente código:
 
-   ```js
-   function displayMessage() {}
+   ```html
+   <!doctype html>
+   <html lang="en-US">
+     <head>
+       <meta charset="utf-8" />
+       <meta name="viewport" content="width=device-width" />
+       <title>Function start</title>
+       <style>
+         .msgBox {
+           position: absolute;
+           top: 50%;
+           left: 50%;
+           transform: translate(-50%, -50%);
+           width: 200px;
+           border-radius: 10px;
+           background-color: #eeeeee;
+           background-image: linear-gradient(
+             to bottom,
+             rgb(0 0 0 / 0),
+             rgb(0 0 0 / 0.1)
+           );
+         }
+
+         .msgBox p {
+           line-height: 1.5;
+           padding: 10px 20px;
+           color: #333333;
+         }
+
+         .msgBox button {
+           background: none;
+           border: none;
+           position: absolute;
+           top: 0;
+           right: 0;
+           font-size: 1.1rem;
+           color: #aaaaaa;
+         }
+       </style>
+     </head>
+     <body>
+       <button>Display message box</button>
+
+       <script></script>
+     </body>
+   </html>
    ```
 
-   Comenzamos con la palabra clave función, lo que significa que estamos definiendo una función. A esto le sigue el nombre que queremos darle a nuestra función, un conjunto de paréntesis y un conjunto de llaves. Todos los parámetros que queremos darle a nuestra función van dentro de los paréntesis, y el código que se ejecuta cuando llamamos a la función va dentro de las llaves.
+   El HTML es sencillo: el `body` contiene un único `<button>`. También hemos incluido algo de CSS básico para dar estilo al cuadro de mensaje personalizado y un elemento {{htmlelement("script")}} vacío donde poner nuestro JavaScript.
 
-3. Finalmente, agregue el siguiente código dentro de las llaves:
+2. Luego, añade lo siguiente dentro del elemento `<script>`:
 
    ```js
-   let html = document.querySelector("html");
+   function displayMessage() {
+     // …
+   }
+   ```
 
-   let panel = document.createElement("div");
+   Empezamos con la palabra clave `function`, que indica que estamos definiendo una función. Le sigue el nombre que queremos darle a nuestra función, unos paréntesis y unas llaves. Los parámetros que queramos darle a la función van dentro de los paréntesis, y el código que se ejecuta cuando llamamos a la función va dentro de las llaves.
+
+3. Por último, añade el siguiente código dentro de las llaves:
+
+   ```js
+   const body = document.body;
+
+   const panel = document.createElement("div");
    panel.setAttribute("class", "msgBox");
-   html.appendChild(panel);
+   body.appendChild(panel);
 
-   let msg = document.createElement("p");
+   const msg = document.createElement("p");
    msg.textContent = "This is a message box";
    panel.appendChild(msg);
 
-   let closeBtn = document.createElement("button");
+   const closeBtn = document.createElement("button");
    closeBtn.textContent = "x";
    panel.appendChild(closeBtn);
 
-   closeBtn.onclick = function () {
-     panel.parentNode.removeChild(panel);
-   };
+   closeBtn.addEventListener("click", () => body.removeChild(panel));
    ```
 
-Esto es un montón de código por el que pasar, así que lo guiaremos paso a paso.
+### Explicación del código de la función
 
-La primera línea usa un función DOM API llamada {{domxref("document.querySelector()")}} para seleccionar el elemento {{htmlelement("html")}} y guardar una referencia a él en una variable llamada `html`, por lo que podemos hacer cosas para más adelante:
+Es bastante código para revisar, así que lo explicaremos parte por parte.
+
+La primera línea selecciona el elemento {{htmlelement("body")}} usando la [API del DOM](/es/docs/Web/API/Document_Object_Model) para obtener la propiedad [`body`](/es/docs/Web/API/Document/body) del objeto global [`document`](/es/docs/Web/API/Document), y la asigna a una constante llamada `body`, para poder hacer cosas con ella más adelante:
 
 ```js
-let html = document.querySelector("html");
+const body = document.body;
 ```
 
-La siguiente sección usa otra función del DOM API llamada {{domxref("Document.createElement()")}} para crear un elemento {{htmlelement("div")}} y guardar una referencia a él en una variable llamada `panel`. Este elemento será el contenedor exterior de nuestro cuadro de mensaje.
+La siguiente sección usa una función de la API del DOM llamada {{domxref("Document.createElement()")}} para crear un elemento {{htmlelement("div")}} y guardar una referencia a él en una constante llamada `panel`. Este elemento será el contenedor exterior de nuestro cuadro de mensaje.
 
-Entonces usamos otra función del API DOM llamada {{domxref("Element.setAttribute()")}} para configurar un atributo a `class` en nuestro panel con un valor de `msgBox`. Esto es para facilitar el estilo del elemento. — Si echas un vistazo al CSS en la página, verás que estamos utilizando un selector de clases`.msgBox` para dar estilo al al contenedor del mensaje.
+Luego usamos otra función de la API del DOM, {{domxref("Element.setAttribute()")}}, para establecer en nuestro panel un atributo `class` con el valor `msgBox`. Esto facilita dar estilo al elemento: si miras el CSS de la página, verás que usamos un selector de clase `.msgBox` para dar estilo al cuadro de mensaje y a su contenido.
 
-Finalmente, llamamos a una función del DOM llamada {{domxref("Node.appendChild()")}} en la variable `html` que hemos guardado anteriormente, que anida un elemento dentro del otro como hijo de él. Hemos especificado el panel `<div>` como el hijo que queremos añadir dentro del elemento `<html>`. Debemos hacer esto ya que el elemento que creamos no aparecerá en la página por sí solo — tenemos que especificar donde ponerlo.
+Por último, llamamos a una función del DOM llamada {{domxref("Node.appendChild()")}} sobre la constante `body` que guardamos antes, que anida un elemento dentro de otro como hijo suyo. Indicamos el `<div>` del panel como el hijo que queremos añadir dentro del elemento `<body>`. Tenemos que hacerlo porque el elemento que creamos no aparecerá en la página por sí solo: hay que indicar dónde ponerlo.
 
 ```js
-let panel = document.createElement("div");
+const panel = document.createElement("div");
 panel.setAttribute("class", "msgBox");
-html.appendChild(panel);
+body.appendChild(panel);
 ```
 
-Las siguientes dos secciones hacen uso de las mismas funciones `createElement()` y `appendChild()` que ya vimos para crear dos nuevos elementos — un {{htmlelement("p")}} y un {{htmlelement("button")}} — e insertarlo en la página como un hijo del panel `<div>`. Usamos su propiedad {{domxref("Node.textContent")}} — que representa el contenido de texto de un elemento: para insertar un mensaje dentro del párrafo y una 'x' dentro del botón. Este botón será lo que necesita hacer clic / activar cuando el usuario quiera cerrar el cuadro de mensaje.
+Las dos secciones siguientes usan las mismas funciones `createElement()` y `appendChild()` que ya vimos para crear dos elementos nuevos, un {{htmlelement("p")}} y un {{htmlelement("button")}}, e insertarlos en la página como hijos del `<div>` del panel. Usamos su propiedad {{domxref("Node.textContent")}}, que representa el contenido de texto de un elemento, para insertar un mensaje dentro del párrafo y una "x" dentro del botón. Este botón será el que haya que pulsar o activar cuando el usuario quiera cerrar el cuadro de mensaje.
 
 ```js
-let msg = document.createElement("p");
+const msg = document.createElement("p");
 msg.textContent = "This is a message box";
 panel.appendChild(msg);
 
-let closeBtn = document.createElement("button");
+const closeBtn = document.createElement("button");
 closeBtn.textContent = "x";
 panel.appendChild(closeBtn);
 ```
 
-Finalmente, usamos el manejador de evento {{domxref("GlobalEventHandlers.onclick")}} para hacerlo de modo que cuando se haga clic en el botón, se ejecute algún código para eliminar todo el panel de la página, para cerrar el cuadro de mensaje.
+Por último, llamamos a {{domxref("EventTarget/addEventListener", "addEventListener()")}} para añadir una función que se llamará cuando el usuario haga clic en el botón de "cerrar". El código eliminará todo el panel de la página, para cerrar el cuadro de mensaje.
 
-Brevemente, el handler `onclick` es una propiedad disponible en el botón (o, de hecho, en cualquier elemento de la página) que se puede configurar en una función para especificar qué código ejecutar cuando se hace clic en el botón. Aprenderás mucho más sobre esto en nuestro artículo de eventos posteriores. Estamos haciendo el handler `onclick` igual que una función anónima, que contiene el código para ejecutar cuando se ha hecho click en el botón. La línea dentro de la función usa la función del DOM API {{domxref("Node.removeChild()")}} para especificar que queremos eliminar un elemento secundario específico del elemento HTML— en este caso el panel `<div>`.
+En pocas palabras, el método `addEventListener()` se puede llamar sobre cualquier elemento de la página y normalmente recibe dos argumentos: el nombre de un evento y una función que se ejecutará cuando ocurra el evento. En este caso, el nombre del evento es `click`, lo que significa que la función se ejecutará cuando el usuario haga clic en el botón. Aprenderás mucho más sobre los eventos en nuestro [artículo sobre eventos](/es/docs/Learn_web_development/Core/Scripting/Events). El código dentro de la función usa el método {{domxref("Node.removeChild()", "removeChild()")}} para indicar que queremos eliminar un elemento hijo concreto del elemento `<body>`: en este caso, el `<div>` del panel.
 
 ```js
-closeBtn.onclick = function () {
-  panel.parentNode.removeChild(panel);
-};
+closeBtn.addEventListener("click", () => body.removeChild(panel));
 ```
 
-Básicamente, todo este bloque de código está generando un bloque de HTML que se ve así, y lo está insertando en la página:
+Básicamente, todo este bloque de código genera un bloque de HTML como el siguiente y lo inserta en la página:
 
 ```html
 <div class="msgBox">
@@ -116,163 +180,263 @@ Básicamente, todo este bloque de código está generando un bloque de HTML que 
 </div>
 ```
 
-Fue un montón de código con el que trabajar: ¡no te preocupes demasiado si no recuerdas exactamente cómo funciona todo ahora! La parte principal en la que queremos centrarnos aquí es la estructura y el uso de la función, pero queríamos mostrar algo interesante para este ejemplo.
+Fue mucho código para revisar: ¡no te preocupes demasiado si ahora no recuerdas exactamente cómo funciona cada parte! Lo principal en lo que queremos centrarnos aquí es la estructura y el uso de la función, pero queríamos mostrar algo interesante en este ejemplo.
 
-## Llamando a la función
+## Llamar a la función
 
-Ahora tienes la definición de tu función escrita en tu elemento \<script> bien, pero no hará nada tal como está.
+Ya tienes la definición de tu función escrita dentro del elemento `<script>`, pero tal como está no hará nada.
 
-1. Intente incluir la siguiente línea debajo de su función para llamarla:
+1. Prueba a incluir la siguiente línea debajo de tu función para llamarla:
 
    ```js
    displayMessage();
    ```
 
-   Esta línea invoca la función, haciéndola correr inmediatamente. Cuando guarde el código y lo vuelva a cargar en el navegador, verá que el pequeño cuadro de mensaje aparece inmediatamente, solo una vez. Después de todo, solo lo llamamos una vez.
+   Esta línea invoca la función y hace que se ejecute de inmediato. Cuando guardes el código y lo recargues en el navegador, verás que el pequeño cuadro de mensaje aparece de inmediato, una sola vez. Al fin y al cabo, solo la llamamos una vez.
 
-2. Ahora abra las herramientas de desarrollo de su navegador en la página de ejemplo, vaya a la consola de JavaScript y escriba la línea nuevamente allí, ¡verá que aparece nuevamente! Así que esto es divertido: ahora tenemos una función reutilizable que podemos llamar en cualquier momento que queramos.\
-   Pero probablemente queremos que aparezca en respuesta a las acciones del usuario y del sistema. En una aplicación real, tal cuadro de mensaje probablemente se llamará en respuesta a la disponibilidad de nuevos datos, a un error, al usuario que intenta eliminar su perfil ("¿está seguro de esto?"), O al usuario que agrega un nuevo contacto y la operación completando con éxito ... etc.\
-   En esta demostración, obtendremos el cuadro de mensaje que aparecerá cuando el usuario haga clic en el botón.
+2. Ahora abre las herramientas de desarrollo del navegador en la página de ejemplo, ve a la consola de JavaScript y escribe ahí la línea otra vez: ¡verás que vuelve a aparecer! Esto es divertido: ahora tenemos una función reutilizable que podemos llamar cuando queramos.
 
-3. Elimina la línea anterior que agregaste.
-4. A continuación, seleccionaremos el botón y guardaremos una referencia a él en una variable. Agregue la siguiente línea a su código, encima de la definición de la función:
+Sin embargo, probablemente queramos que el cuadro de mensaje aparezca en respuesta a acciones del usuario y del sistema. En una aplicación real, un cuadro de mensaje así probablemente se llamaría en respuesta a que hay datos nuevos disponibles, a que ocurrió un error, a que el usuario intenta eliminar su perfil ("¿estás seguro?"), o a que el usuario añade un contacto nuevo y la operación se completa con éxito, etc.
 
-   ```js
-   let btn = document.querySelector("button");
-   ```
+En esta demostración, haremos que el cuadro de mensaje aparezca cuando el usuario haga clic en el botón.
+Estos son los pasos que debes seguir para que funcione:
 
-5. Finalmente, agregue la siguiente línea debajo de la anterior:
+1. Borra la línea que añadiste antes (`displayMessage();`).
+2. Selecciona el elemento `<button>` y guarda una referencia a él en una constante. Añade la siguiente línea a tu código, encima de la definición de la función:
 
    ```js
-   btn.onclick = displayMessage;
+   const btn = document.querySelector("button");
    ```
 
-   De una forma similar que nuestra línea dentro de la función `closeBtn.onclick...`, aquí estamos llamando a algún código en respuesta a un botón al hacer clic. Pero en este caso, en lugar de llamar a una función anónima que contiene algún código, estamos llamando directamente a nuestro nombre de función.
+3. Crea un detector de eventos para los clics en el botón que llame a nuestra función. Añade la siguiente línea después de la línea `const btn =`:
 
-6. Intente guardar y actualizar la página: ahora debería ver aparecer el cuadro de mensaje cuando hace clic en el botón.
+   ```js
+   btn.addEventListener("click", displayMessage);
+   ```
 
-Quizás te estés preguntando por qué no hemos incluido los paréntesis después del nombre de la función. Esto se debe a que no queremos llamar a la función inmediatamente, solo después de hacer clic en el botón. Si intentas cambiar la línea a
+   De forma parecida al manejador del evento `click` de `closeBtn`, aquí llamamos a un código en respuesta a un clic en un botón. Pero en este caso, en lugar de llamar a una función anónima que contiene código, llamamos a nuestra función `displayMessage()` por su nombre.
 
-```js
-btn.onclick = displayMessage();
+4. Por último, prueba a guardar y recargar la página: ahora deberías ver aparecer el cuadro de mensaje al hacer clic en el botón.
+
+Quizás te preguntes por qué no incluimos los paréntesis después del nombre de la función. Es porque no queremos llamar a la función de inmediato, sino solo después de hacer clic en el botón. Si pruebas a cambiar la línea a
+
+```js example-bad
+btn.addEventListener("click", displayMessage());
 ```
 
-y al guardar y volver a cargar, verás que aparece el cuadro de mensaje sin hacer clic en el botón. Los paréntesis en este contexto a veces se denominan "operador de invocación de función". Solo los utiliza cuando desea ejecutar la función inmediatamente en el ámbito actual. Del mismo modo, el código dentro de la función anónima no se ejecuta inmediatamente, ya que está dentro del alcance de la función.
+y guardas y recargas, ¡verás que el cuadro de mensaje aparece sin hacer clic en el botón! A veces, a los paréntesis en este contexto se les llama "operador de invocación de función". Solo se usan cuando quieres ejecutar la función de inmediato en el ámbito actual.
 
-Si has intentado el último experimento, asegúrate de deshacer el último cambio antes de continuar.
+Si probaste el último experimento, asegúrate de deshacer el cambio antes de continuar.
 
-## Mejora de la función con parámetros
+> [!NOTE]
+> Para practicar más con funciones, prueba el desafío de Scrimba<sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup> [Write your first function](https://scrimba.com/fullstack-path-c0fullstack/~04h?via=mdn).
 
-Tal como está, la función aún no es muy útil, no queremos mostrar el mismo mensaje predeterminado cada vez. Mejoremos nuestra función agregando algunos parámetros, permitiéndonos llamarla con algunas opciones diferentes.
+## Mejorar la función con parámetros
 
-1. En primer lugar, actualice la primera línea de la función:
+Tal como está, la función todavía no es muy útil: no queremos mostrar siempre el mismo mensaje predeterminado. Mejoremos nuestra función añadiéndole algunos parámetros, para poder llamarla con distintas opciones.
+
+1. En primer lugar, cambia la primera línea de la función:
 
    ```js
    function displayMessage() {
    ```
 
-   to this:
+   por esta:
 
    ```js
    function displayMessage(msgText, msgType) {
    ```
 
-   Ahora, cuando llamamos a la función, podemos proporcionar dos valores variables dentro de los paréntesis para especificar el mensaje que se mostrará en el cuadro de mensaje y el tipo de mensaje que es.
+   Ahora, cuando llamemos a la función, podremos pasar dos valores dentro de los paréntesis para indicar el mensaje que se mostrará en el cuadro y el tipo de mensaje que es.
 
-2. Para utilizar el primer parámetro, actualiza la siguiente línea dentro de su función:
+2. Para usar el primer parámetro, cambia la siguiente línea dentro de tu función:
 
    ```js
    msg.textContent = "This is a message box";
    ```
 
-   to
+   por
 
    ```js
    msg.textContent = msgText;
    ```
 
-3. Por último, pero no menos importante, ahora necesita actualizar su llamada de función para incluir un texto de mensaje actualizado. Cambia la siguiente línea:
+3. Por último, pero no menos importante, tienes que actualizar la llamada a la función para incluir el texto del mensaje. Cambia la siguiente línea:
 
    ```js
-   btn.onclick = displayMessage;
+   btn.addEventListener("click", displayMessage);
    ```
 
-   to this block:
+   por este bloque:
 
    ```js
-   btn.onclick = function () {
-     displayMessage("Woo, this is a different message!");
-   };
+   btn.addEventListener("click", () =>
+     displayMessage("Woo, this is a different message!"),
+   );
    ```
 
-   Si queremos especificar parámetros dentro de paréntesis para la función a la que estamos llamando, no podemos llamarla directamente, necesitamos colocarla dentro de una función anónima para que no esté en el ámbito inmediato y, por lo tanto, no se llame de inmediato. Ahora no se llamará hasta que se haga clic en el botón.
+   Si queremos indicar parámetros entre paréntesis para la función que llamamos, no podemos llamarla directamente: tenemos que ponerla dentro de una función anónima para que no esté en el ámbito inmediato y, por lo tanto, no se llame de inmediato. Ahora no se llamará hasta que se haga clic en el botón.
 
-4. Vuelva a cargar e intenta el código nuevamente y verás que aún funciona bien, ¡excepto que ahora también puede variar el mensaje dentro del parámetro para obtener diferentes mensajes mostrados en el cuadro!
+4. Recarga y prueba el código otra vez: verás que sigue funcionando bien, ¡con la diferencia de que ahora también puedes cambiar el mensaje dentro del parámetro para mostrar distintos mensajes en el cuadro!
 
 ### Un parámetro más complejo
 
-En el siguiente parámetro. Este va a implicar un poco más de trabajo: lo configuraremos de modo que, dependiendo de la configuración del parámetro msgType, la función mostrará un icono diferente y un color de fondo diferente.
+Pasemos al siguiente parámetro. Este requiere un poco más de trabajo: haremos que, según el valor del parámetro `msgType`, la función muestre un icono diferente y un color de fondo diferente.
 
-1. En primer lugar, descargue los iconos necesarios para este ejercicio ([warning](https://raw.githubusercontent.com/mdn/learning-area/master/javascript/building-blocks/functions/icons/warning.png) y [chat](https://raw.githubusercontent.com/mdn/learning-area/master/javascript/building-blocks/functions/icons/chat.png)) de GitHub. Guárdalos en una nueva carpeta llamada `icons` en la misma localización que tu HTML.
+1. En primer lugar, descarga de GitHub los iconos necesarios para este ejercicio ([warning](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/functions/icons/warning.png) y [chat](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/functions/icons/chat.png)). En cada caso, haz clic en el botón de descarga y guárdalos en la misma ubicación que tu archivo HTML.
 
    > [!NOTE]
-   > Los iconos [warning](https://www.iconfinder.com/icons/1031466/alarm_alert_error_warning_icon) y [chat](https://www.iconfinder.com/icons/1031441/chat_message_text_icon) que se encuentran en iconfinder.com, han sido diseñados por [Nazarrudin Ansyari](https://www.iconfinder.com/nazarr). Gracias!
+   > Los iconos de advertencia y de chat se encontraban originalmente en iconfinder.com y fueron diseñados por Nazarrudin Ansyari. ¡Gracias! (Las páginas de los iconos se movieron o eliminaron desde entonces).
 
-2. A continuación, encuentra el CSS dentro de tu archivo HTML. Haremos algunos cambios para dar paso a los iconos. Primero, actualiza el ancho de .msgBox desde:
+2. Luego, busca el CSS dentro de tu archivo HTML. Haremos algunos cambios para dejar sitio a los iconos. Primero, cambia el ancho de `.msgBox` de:
 
    ```css
    width: 200px;
    ```
 
-   to
+   a
 
    ```css
    width: 242px;
    ```
 
-3. Luego, añade las siguientes líneas dentro de la regla`.msgBox p { ... }`:
+3. Después, dentro de la regla `.msgBox p { }`, cambia la siguiente línea:
 
    ```css
-   padding-left: 82px;
+   padding: 10px 20px;
+   ```
+
+   por
+
+   ```css
+   padding: 10px 20px 10px 82px;
    background-position: 25px center;
    background-repeat: no-repeat;
    ```
 
-4. Ahora necesitamos añadir código a la función `displayMessage()` para manejar la visualización de los iconos. Agrega el siguiente bloque justo encima de la llave de cierre (`}`) de tu función :
+4. Ahora tenemos que añadir código a nuestra función `displayMessage()` para mostrar los iconos. Añade el siguiente bloque justo encima de la llave de cierre (`}`) de tu función:
 
    ```js
    if (msgType === "warning") {
-     msg.style.backgroundImage = "url(icons/warning.png)";
+     msg.style.backgroundImage = 'url("warning.png")';
      panel.style.backgroundColor = "red";
    } else if (msgType === "chat") {
-     msg.style.backgroundImage = "url(icons/chat.png)";
+     msg.style.backgroundImage = 'url("chat.png")';
      panel.style.backgroundColor = "aqua";
    } else {
      msg.style.paddingLeft = "20px";
    }
    ```
 
-5. Aquí, si el parámetro `msgType` se establece como `'warning'`, se muestra el icono de advertencia y el color de fondo del panel se establece en rojo. Si se establece en `'chat'`, se muestra el icono de chat y el color de fondo del panel se establece en azul aguamarina. Si el parámetro `msgType` no está configurado en absoluto (o en algo diferente), entonces la parte `else { ... }` del código entra en juego, y al párrafo simplemente se le da un relleno predeterminado y ningún icono, sin el conjunto de colores del panel de fondo ya sea. Esto proporciona un estado predeterminado si no se proporciona ningún parámetro `msgType` , lo que significa que es un parámetro opcional.
-6. Vamos a probar nuestra función actualizada , prueba a actualizar la llamada a `displayMessage()` con esto:
+   Aquí, si el parámetro `msgType` tiene el valor `"warning"`, se muestra el icono de advertencia y el color de fondo del panel pasa a ser rojo. Si tiene el valor `"chat"`, se muestra el icono de chat y el color de fondo del panel pasa a ser azul aguamarina. Si el parámetro `msgType` no tiene ningún valor (o tiene otro distinto), entra en juego la parte `else { }` del código: el párrafo recibe el relleno predeterminado y ningún icono, y tampoco se establece un color de fondo para el panel. Esto ofrece un estado predeterminado si no se proporciona el parámetro `msgType`, lo que significa que es un parámetro opcional.
+
+5. Probemos nuestra función actualizada. Prueba a cambiar la llamada a `displayMessage()` de esto:
 
    ```js
-   displayMessage("Woo, this is a different message!");
+   btn.addEventListener("click", () =>
+     displayMessage("Woo, this is a different message!"),
+   );
    ```
 
-   to one of these:
+   a una de estas:
 
    ```js
-   displayMessage("Your inbox is almost full — delete some mails", "warning");
-   displayMessage("Brian: Hi there, how are you today?", "chat");
+   btn.addEventListener("click", () =>
+     displayMessage("Your inbox is almost full — delete some mails", "warning"),
+   );
+
+   btn.addEventListener("click", () =>
+     displayMessage("Brian: Hi there, how are you today?", "chat"),
+   );
    ```
 
-   Puedes ver cuán útil se está volviendo nuestra (ahora no tan) poca función.
+   Puedes ver lo útil que se está volviendo nuestra (ya no tan) pequeña función.
+
+## Resultado final
+
+Si seguiste todos los pasos anteriores, tu ejemplo debería verse así:
+
+```html hidden live-sample___final-result
+<button>Display message box</button>
+```
+
+```css hidden live-sample___final-result
+.msgBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 242px;
+  border-radius: 10px;
+  background-color: #eeeeee;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0),
+    rgb(0 0 0 / 0.1)
+  );
+}
+
+.msgBox p {
+  line-height: 1.5;
+  padding: 10px 20px 10px 82px;
+  background-position: 25px center;
+  background-repeat: no-repeat;
+  color: #333333;
+}
+
+.msgBox button {
+  background: none;
+  border: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 1.1rem;
+  color: #aaaaaa;
+}
+```
+
+```js hidden live-sample___final-result
+const btn = document.querySelector("button");
+btn.addEventListener("click", () =>
+  displayMessage("Brian: Hi there, how are you today?", "chat"),
+);
+
+function displayMessage(msgText, msgType) {
+  const body = document.body;
+
+  const panel = document.createElement("div");
+  panel.setAttribute("class", "msgBox");
+  body.appendChild(panel);
+
+  const msg = document.createElement("p");
+  msg.textContent = msgText;
+  panel.appendChild(msg);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.textContent = "x";
+  panel.appendChild(closeBtn);
+
+  closeBtn.addEventListener("click", () => body.removeChild(panel));
+
+  if (msgType === "warning") {
+    msg.style.backgroundImage = 'url("warning.png")';
+    panel.style.backgroundColor = "red";
+  } else if (msgType === "chat") {
+    msg.style.backgroundImage = 'url("chat.png")';
+    panel.style.backgroundColor = "aqua";
+  } else {
+    msg.style.paddingLeft = "20px";
+  }
+}
+```
+
+{{embedlivesample("final-result","100%", "300")}}
 
 > [!NOTE]
-> Si estas teniendo problemas con el ejemplo, sientente libre para coger el ejemplo para trabajar con él, [finished version on GitHub](https://github.com/mdn/learning-area/blob/master/javascript/building-blocks/functions/function-stage-4.html) ([see it running live](https://mdn.github.io/learning-area/javascript/building-blocks/functions/function-stage-4.html) también), o pídenos ayuda.
+> Si tienes problemas para que el ejemplo funcione, compara tu código con nuestra versión terminada: haz clic en el botón Play del ejemplo renderizado para ver el código fuente completo en MDN Playground.
 
-## Conclusión
+## Resumen
 
-¡Felicidades por llegar al final! Este artículo lo llevó a través de todo el proceso de creación de una función personalizada y práctica, que con un poco más de trabajo podría trasplantarse en un proyecto real. En el siguiente artículo resumiremos las funciones explicando otro concepto esencial relacionado: valores de retorno.
+¡Felicidades por llegar al final! Este artículo te guio por todo el proceso de construir una función personalizada práctica, que con un poco más de trabajo podría trasladarse a un proyecto real. En el siguiente artículo terminaremos con las funciones explicando otro concepto esencial relacionado: los valores de retorno.
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Functions","Learn_web_development/Core/Scripting/Return_values", "Learn_web_development/Core/Scripting")}}
