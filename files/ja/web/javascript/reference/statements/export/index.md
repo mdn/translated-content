@@ -2,10 +2,10 @@
 title: export
 slug: Web/JavaScript/Reference/Statements/export
 l10n:
-  sourceCommit: b6a36de3428f4b42c7707c8f190a349db13bf531
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
-**`export`** 宣言は、JavaScript モジュールから値をエクスポートするために使用されます。エクスポートされた値は {{jsxref("Statements/import", "import")}} 宣言や[ダイナミックインポート](/ja/docs/Web/JavaScript/Reference/Operators/import)によって、他のプログラムにインポートすることができます。インポートされたバインディングの値は、それをエクスポートするモジュールの変更の対象となります。モジュールがエクスポートするバインディングの値を更新すると、その更新はインポートされた値として見えます。
+**`export`** 宣言は、JavaScript モジュールから値をエクスポートするために使用されます。エクスポートされた値は {{jsxref("Statements/import", "import")}} 宣言や[ダイナミックインポート](/ja/docs/Web/JavaScript/Reference/Operators/import)によって、他のプログラムにインポートすることができます。インポートされたバインドの値は、それをエクスポートするモジュールの変更の対象となります。モジュールがエクスポートするバインドの値を更新すると、その更新はインポートされた値として見えます。
 
 ソースファイルで `export` 宣言を使用するためには、そのファイルはランタイムによって[モジュール](/ja/docs/Web/JavaScript/Guide/Modules)として解釈される必要があります。HTML では、{{HTMLElement("script")}} タグに `type="module"` を追加するか、他のモジュールにインポートされることで実現されます。モジュールは自動的に[厳格モード](/ja/docs/Web/JavaScript/Reference/Strict_mode)で解釈されます。
 
@@ -50,7 +50,7 @@ export { default as name1 } from "module-name";
 
 ## 解説
 
-各モジュールでは、2 つの異なる種類のエクスポート、**名前付きエクスポート**と**デフォルトエクスポート**を行うことができます。名前付きエクスポートはモジュールごとに複数持てますが、デフォルトエクスポートは 1 つのみです。それぞれのエクスポート方法は、上記の構文のひとつに対応します。
+各モジュールでは、2 つの異なる種類のエクスポート、**名前付きエクスポート**と**デフォルトエクスポート**を行うことができます。名前付きエクスポートはモジュールごとに複数持てますが、デフォルトエクスポートは 1 つのみです。それぞれの種類は、上記の構文のいずれかに対応します。
 
 名前付きエクスポート:
 
@@ -90,9 +90,9 @@ const x = 1;
 デフォルトエクスポート:
 
 ```js
-// デフォルトとして事前に定義された機能のエクスポート
+// 別の場所で宣言されたバインドをデフォルトとしてエクスポート
 export { myFunction as default };
-// これは次のものと同等です
+// myFunction の現在の値をデフォルトとしてエクスポート
 export default myFunction;
 
 // 個別の機能をデフォルトとしてエクスポート
@@ -100,8 +100,10 @@ export default function () { /* … */ }
 export default class { /* … */ }
 ```
 
+`export { myFunction as default }` は生バインドをエクスポートしますが、`export default myFunction` は `myFunction` を評価し、その時点の値をエクスポートします。後に `myFunction` を再代入しても、デフォルトエクスポートが更新されるのは最初の形式のみです。
+
 > [!NOTE]
-> エクスポート宣言の名前は、互いに異なるものでなければなりません。重複した名前でエクスポートを実施したり、`default` のエクスポートを複数使用すると {{jsxref("SyntaxError")}} が発生し、モジュールが評価されなくなります。
+> エクスポート宣言の名前は、互いに異なるものでなければなりません。重複した名前でエクスポートを実施したり、`default` のエクスポートを複数使用すると {{jsxref("SyntaxError")}} が発生し、モジュールが[評価](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#モジュールの評価)されなくなります。
 
 `export default` 構文ではあらゆる式が許可されます。
 
@@ -128,14 +130,14 @@ export default function () {
 名前付きエクスポートは、複数の値をエクスポートする必要がある場合に有益です。このモジュールをインポートするときは、名前付きエクスポートでは全く同じ名前で参照しなければなりませんが（任意で `as` で名前を変更できます）、デフォルトエクスポートは何か名前を付けてインポートすることができます。例を示します。
 
 ```js
-// ファイル test.js
+// -- test.js --
 const k = 12;
 export default k;
 ```
 
 ```js
 // 他のファイル
-import m from "./test"; // k がデフォルトエクスポートなので、インポートする k の代わりに m を使用することができる点に注意してください
+import m from "./test.js"; // k がデフォルトエクスポートなので、インポートする k の代わりに m を使用することができる点に注意してください
 
 console.log(m); // 12
 ```
@@ -178,7 +180,7 @@ export { x as v } from "mod";
 export * as ns from "mod";
 ```
 
-また、`import * from "mod"` はありませんが、`export * from "mod"` はあります。これで `mod` からのすべての **名前付き** エクスポートが現在のモジュールの名前付きエクスポートとして再エクスポートされますが、 `mod` のデフォルトエクスポートは再エクスポートされません。もし、暗黙のうちに同じ名前を再エクスポートする 2 つのワイルドカードの export 文があった場合、どちらも再エクスポートされません。
+また、`import * from "mod"` はありませんが、`export * from "mod"` はあります。これで `mod` からのすべての**名前付き**エクスポートが現在のモジュールの名前付きエクスポートとして再エクスポートされますが、`mod` のデフォルトエクスポートは再エクスポートされません。異なるバインドから同じ名前を暗黙的に再エクスポートする 2 つのワイルドカードの export 文がある場合、名前は曖昧になり、モジュール名前空間から除外されます。両方が同じバインドに解決される場合は曖昧ではありません。その名前の明示的なエクスポートは、ワイルドカードエクスポートより優先されます。
 
 ```js
 // -- mod1.js --
@@ -197,7 +199,7 @@ import * as ns from "./barrel.js";
 console.log(ns.a); // undefined
 ```
 
-重複した名前を直接インポートしようとすると、エラーが発生します。
+曖昧な名前を直接インポートしようとすると、評価開始前の[リンク](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#モジュールのリンク)時に構文エラーが発生します。
 
 ```js
 import { a } from "./barrel.js";
@@ -209,6 +211,9 @@ import { a } from "./barrel.js";
 ```js-nolint example-bad
 export DefaultExport from "bar.js"; // Invalid
 ```
+
+> [!NOTE]
+> この構文がないため、[`import source`](/ja/docs/Web/JavaScript/Reference/Operators/import/source)にも再エクスポートの対応する構文はありません。
 
 正しい方法は、エクスポートの名前を変更することです。
 
@@ -228,6 +233,9 @@ export { default, function2 } from "bar.js";
 export { default } from "./data.json" with { type: "json" };
 ```
 
+> [!NOTE]
+> [`import defer * as ns`](/ja/docs/Web/JavaScript/Reference/Statements/import/defer) 宣言には、`import * as ns` に再エクスポートの対応があるにもかかわらず、再エクスポートの対応がありません。遅延再エクスポートは[別の提案](https://github.com/tc39/proposal-deferred-reexports)で開発が進められており、未使用モジュールの[読み込み](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#グラフの読み込み)を回避できるほか、追加のツリーシェイク意味論が必要になるためです。代わりに[インポートとエクスポートを別々の文で行う](/ja/docs/Web/JavaScript/Reference/Statements/import/defer#遅延モジュール名前空間オブジェクトのエクスポート)こともできますが、この場合モジュールは直ちに読み込まれます。
+
 ## 例
 
 ### 名前付きエクスポートの使用
@@ -235,7 +243,7 @@ export { default } from "./data.json" with { type: "json" };
 `my-module.js` モジュールの中で、以下のコードを含めることができます。
 
 ```js
-// "my-module.js" モジュール
+// -- my-module.js --
 function cube(x) {
   return x * x * x;
 }
@@ -280,7 +288,7 @@ console.log(foo); // 4.555806215962888
 モジュール全体を表す単一の値をエクスポートしたい場合は、デフォルトエクスポートが使用できます。
 
 ```js
-// module "cube.js"
+// -- cube.js --
 
 export default function cube(x) {
   return x * x * x;
@@ -307,7 +315,7 @@ console.log(cube(3)); // 27
 コードスニペットを使うとこのような感じになります。
 
 ```js
-// childModule1.js 内
+// -- childModule1.js --
 function myFunction() {
   console.log("Hello!");
 }
@@ -316,7 +324,7 @@ export { myFunction, myVariable };
 ```
 
 ```js
-// childModule2.js 内
+// -- childModule2.js --
 class MyClass {
   constructor(x) {
     this.x = x;
@@ -327,18 +335,18 @@ export { MyClass };
 ```
 
 ```js
-// parentModule.js
+// -- parentModule.js --
 // childModule1 と childModule2 からのエクスポートを
 // 集約して再エクスポートする
-export { myFunction, myVariable } from "childModule1.js";
-export { MyClass } from "childModule2.js";
+export { myFunction, myVariable } from "./childModule1.js";
+export { MyClass } from "./childModule2.js";
 ```
 
 ```js
-// 最上位モジュール
+// -- 最上位モジュール --
 // parentModule にモジュールが集約しているので、
 // 単一のモジュールからエクスポートを利用できます。
-import { myFunction, myVariable, MyClass } from "parentModule.js";
+import { myFunction, myVariable, MyClass } from "./parentModule.js";
 ```
 
 ## 仕様書

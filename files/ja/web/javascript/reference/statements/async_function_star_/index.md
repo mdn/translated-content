@@ -2,7 +2,7 @@
 title: async function*
 slug: Web/JavaScript/Reference/Statements/async_function*
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`async function*`** 宣言は、新しい非同期ジェネレーター関数を指定された名前への{{Glossary("binding", "バインド")}}として作成します。
@@ -122,14 +122,18 @@ gen
 この例では、Node の [`fs/promises`](https://nodejs.org/dist/latest-v18.x/docs/api/fs.html) モジュールを使用して、一連のファイルを読み、リクエストされたときだけそのコンテンツにアクセスするようにしています。
 
 ```js
+import fs from "node:fs/promises";
+import path from "node:path";
+
 async function* readFiles(directory) {
   const files = await fs.readdir(directory);
   for (const file of files) {
-    const stats = await fs.stat(file);
+    const fullPath = path.join(directory, file);
+    const stats = await fs.stat(fullPath);
     if (stats.isFile()) {
       yield {
         name: file,
-        content: await fs.readFile(file, "utf8"),
+        content: await fs.readFile(fullPath, "utf8"),
       };
     }
   }
