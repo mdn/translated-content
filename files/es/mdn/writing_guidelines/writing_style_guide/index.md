@@ -3,7 +3,7 @@ title: Guía de estilo de redacción
 short-title: Guía de estilo
 slug: MDN/Writing_guidelines/Writing_style_guide
 l10n:
-  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 Esta guía de estilo de redacción describe cómo debe escribirse, organizarse, deletrearse y formatearse el contenido en MDN Web Docs.
