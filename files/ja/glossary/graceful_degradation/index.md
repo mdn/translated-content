@@ -1,20 +1,20 @@
 ---
 title: Graceful degradation (グレースフルデグラデーション)
 slug: Glossary/Graceful_degradation
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**グレースフルデグラデーション** (上品な劣化) とは、最新のブラウザーで動作する新しいウェブサイトやアプリケーションを構築しつつ、それほど良くはなくても古いブラウザーでも基本的なコンテンツや機能を提供できる代替環境を用意することを中心とした設計思想です。
 
-**グレースフルデグラデーション** (上品な劣化) とは設計哲学の一つで、最新のブラウザーで動作するように新しいウェブサイトやアプリケーションを構築するものの、古いブラウザーでも、良いものでなくても基本的なコンテンツや機能を引き続き提供する使用方法で代替できるようにしようとすることを目指したものです。
+{{Glossary("Polyfill","ポリフィル")}}を使用して JavaScript で不足している機能を構築することは可能ですが、 CSS のカスケードや HTML の代替の振る舞いなど、可能な限りスタイル設定やレイアウトなどの機能の代替案を用意する必要があります。
 
-{{Glossary("Polyfill","ポリフィル")}}を使用して JavaScript で[不足している機能](/ja/docs/Learn_web_development/Extensions/Testing/Feature_detection)を構築することは可能ですが、 CSS のカスケードや HTML の代替の振る舞いなど、可能な限りスタイル付けやレイアウトなどの機能の代替案を用意する必要があります。いくつかの良い事例は、[一般的な HTML と CSS の問題の扱い](/ja/docs/Learn_web_development/Extensions/Testing/HTML_and_CSS)で見ることができます。
+これは、複数の未知のユーザーエージェントからウェブサイトへアクセスされる状況下で、ウェブ開発者が最良のウェブサイトの開発に集中できるようにする有用なテクニックです。{{Glossary("Progressive enhancement","プログレッシブエンハンスメント")}}は関連するものの異なる考え方で、グレースフルデグラデーションとは反対方向のものだと見られることがよくあります。実際には、どちらのアプローチも有効であり、互いに補完し合うことがあります。
 
-これは、ウェブサイトが複数の未知のユーザーエージェントからアクセスされるという状況下で、ウェブ開発者が最良の可能性を持ったウェブサイトを開発することに集中できるようにするために有用なテクニックです。{{Glossary("Progressive enhancement","プログレッシブエンハンスメント")}}は関連していますが、異なります。これはよくグレースフルデグラデーションとは反対の方向に向いているとよく見られます。実際には、両方のアプローチが有効であり、互いに補完することができます。
+## 関連情報
 
-1. Wikipedia 上の [Graceful degradation](https://en.wikipedia.org/wiki/Graceful_degradation) (英語)
-2. [一般的な HTML と CSS の問題への対処](/ja/docs/Learn_web_development/Extensions/Testing/HTML_and_CSS)
-3. [機能検出の実装](/ja/docs/Learn_web_development/Extensions/Testing/Feature_detection)
-4. 関連用語:
-   1. {{Glossary("Graceful degradation", "グレースフルデグラデーション")}}
-   2. {{Glossary("Polyfill", "ポリフィル")}}
-   3. {{Glossary("Progressive enhancement", "プログレッシブエンハンスメント")}}
+- [Graceful degradation](https://en.wikipedia.org/wiki/Graceful_degradation) - Wikipedia<sup>(英語)</sup>
+- [機能検出の実装](/ja/docs/Learn_web_development/Extensions/Testing/Feature_detection)
+- 関連用語:
+  - {{Glossary("Polyfill", "ポリフィル")}}
+  - {{Glossary("Progressive enhancement", "プログレッシブエンハンスメント")}}
