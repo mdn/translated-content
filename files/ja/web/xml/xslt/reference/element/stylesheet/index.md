@@ -2,12 +2,12 @@
 title: <xsl:stylesheet>
 slug: Web/XML/XSLT/Reference/Element/stylesheet
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:stylesheet>` 要素（または同等の `<xsl:transform>` 要素）は、スタイルシートの最も外側の要素です。
 
-### 名前空間宣言
+## 名前空間宣言
 
 文書を XSLT スタイルシートとして識別するために必要な擬似属性。通常これは `xmlns:xsl="http://www.w3.org/1999/XSL/Transform"` です。
 
@@ -36,7 +36,7 @@ l10n:
 - `extension-element-prefixes`
   - : この文書における拡張要素の名前空間接頭辞をすべて、空白区切りのリストで指定します。
 - `default-collation`
-  - : この要素を祖先とする属性またはテキスト値のテンプレートに現れるすべての {{Glossary("XPath")}} 式で、内部の要素の別な `default-collation` 属性で上書きされた場合を除き、使用される既定の照合を指定します。これは特定の XSLT の構築 ([`<xsl:key>`](/ja/docs/Web/XML/XSLT/Reference/Element/key) および [`<xsl:for-each-group>`](/ja/docs/Web/XSLT/Element/for-each-group) などの) も指定します。
+  - : この要素を祖先とする属性またはテキスト値のテンプレートに現れるすべての {{Glossary("XPath")}} 式で、内部の要素の別な `default-collation` 属性で上書きされた場合を除き、使用される既定の照合を指定します。これは特定の XSLT の構築 ([`<xsl:key>`](/ja/docs/Web/XML/XSLT/Reference/Element/key) および `<xsl:for-each-group>` などの) で使用される照合も指定します。
 - `default-mode`
   - : `mode` 属性の既定値を、スコープ内におけるすべての [`<xsl:template>`](/ja/docs/Web/XML/XSLT/Reference/Element/template) および [`<xsl:apply-templates>`](/ja/docs/Web/XML/XSLT/Reference/Element/apply-templates) 要素について定義します。
 - `default-validation`
