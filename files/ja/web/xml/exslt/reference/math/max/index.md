@@ -2,7 +2,7 @@
 title: math:max()
 slug: Web/XML/EXSLT/Reference/math/max
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `math:max()` は、ノード集合の最大値を返します。

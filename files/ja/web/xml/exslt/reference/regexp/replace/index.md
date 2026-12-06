@@ -2,7 +2,7 @@
 title: regexp:replace()
 slug: Web/XML/EXSLT/Reference/regexp/replace
 l10n:
-  sourceCommit: 8b0250d2e2bd4676046dbb441da91f7cefc32507
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `regexp:replace()` は、指定された正規表現に一致する文字列の部分を、別の文字列の内容で置き換えます。
