@@ -2,10 +2,8 @@
 title: math:highest()
 slug: Web/XML/EXSLT/Reference/math/highest
 l10n:
-  sourceCommit: f731452fabde211bee55aedd39fc83d60c4e4918
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
-
-{{QuickLinksWithSubpages("/ja/docs/Web/XML/EXSLT")}}
 
 `math:highest()` は、指定されたノード集合の最大値（[`math:max()`](/ja/docs/Web/XML/EXSLT/Reference/math/max) を使用して計算した最大値）を持つノードを返します。
 
@@ -13,7 +11,7 @@ l10n:
 
 ## 構文
 
-```
+```plain
 math:highest(nodeSet)
 ```
 
