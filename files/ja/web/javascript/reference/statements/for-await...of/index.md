@@ -2,7 +2,7 @@
 title: for await...of
 slug: Web/JavaScript/Reference/Statements/for-await...of
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`for await...of`** 文は、[非同期反復可能オブジェクト](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#非同期イテレーターと非同期反復可能プロトコル)を、[同期反復可能オブジェクト](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#反復可能プロトコル)と同様に反復処理するループを作成します。この文は [`await`](/ja/docs/Web/JavaScript/Reference/Operators/await) が使用できるコンテキスト、例えば[非同期関数](/ja/docs/Web/JavaScript/Reference/Statements/async_function)の本体や[モジュール](/ja/docs/Web/JavaScript/Guide/Modules)内などでのみ使用できます。
@@ -54,7 +54,7 @@ for await (variable of iterable)
 
 - `for await...of` は同期または非同期の反復可能オブジェクトで動作しますが、 `for...of` は同期反復可能オブジェクトでのみ動作します。
 - `for await...of` は [`await`](/ja/docs/Web/JavaScript/Reference/Operators/await) が使えるコンテキストでのみ使用できます。これは[非同期関数](/ja/docs/Web/JavaScript/Reference/Statements/async_function)の本体や[モジュール](/ja/docs/Web/JavaScript/Guide/Modules)内などです。反復可能オブジェクトが同期の場合でも、ループは反復処理のたびに返値を待つことになり、プロミスのラップ解除を繰り返すため実行速度が遅くなります。
-- `iterable` がプロミスを生成する同期反復可能オブジェクトである場合、`for await...of` は解決された値のシーケンスを生成するのに対し `for...of` はプロミスのシーケンスを生成します。（ただし、エラー処理と後始末には注意が必要です。[同期の反復可能オブジェクトおよびジェネレーターの反復処理](#同期の反復可能オブジェクトおよびジェネレーターの反復処理)を参照してください。）
+- `iterable` がプロミスを生成する同期反復可能オブジェクトである場合、`for await...of` は解決された値のシーケンスを生成するのに対し `for...of` はプロミスのシーケンスを生成します。
 - `for await...of` では、`variable` に識別子 `async` を取ることができます（例えば `for await (async of foo)`）。`for...of` では禁止されています。
 
 `for...of` と同様、`using` 宣言を使用する場合、`of` という名前の変数を呼び出すことはできません。
@@ -160,7 +160,7 @@ getResponseSize("https://jsonplaceholder.typicode.com/photos");
 
 ### 同期の反復可能オブジェクトおよびジェネレーターの反復処理
 
-`for await...of` ループは同期の反復可能オブジェクトやジェネレーターで使用することもできます。この場合、内部的にはループの制御変数に代入する前に、値が出力されるのを待ちます。
+`for await...of` ループは同期の反復可能オブジェクトやジェネレーターで使用することもできます。この場合、内部的には生成された値をループ制御変数に代入する前に待ちます。
 
 ```js
 function* generator() {
@@ -194,8 +194,7 @@ for (const numOrPromise of generator()) {
 // 4
 ```
 
-> [!NOTE]
-> 同期ジェネレーターから拒否されたプロミスが生み出される場合があることに注意してください。このような場合、`for await...of` は拒否されたプロミスを消費するので、ジェネレーター内の `finally` ブロックが呼び出されません。これは、確保したリソースを `try/finally` で解放する必要がある場合は望ましくない動作になる可能性があります。
+同期ジェネレーターが拒否されたプロミスを生成すると、`for await...of` は拒否理由を発生させる前にジェネレーターの [`return()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/return) メソッドを呼び出し、ジェネレーター内の `finally` ブロックが実行されるようにします。
 
 ```js
 function* generatorWithRejectedPromises() {
@@ -223,43 +222,8 @@ function* generatorWithRejectedPromises() {
 // 0
 // 1
 // 2
-// caught Error: failed
-
-// compare with for-of loop:
-
-try {
-  for (const numOrPromise of generatorWithRejectedPromises()) {
-    console.log(numOrPromise);
-  }
-} catch (e) {
-  console.log("caught", e);
-}
-// 0
-// 1
-// Promise { 2 }
-// Promise { <rejected> Error: failed }
-// 4
-// caught Error: throws
 // called finally
-```
-
-同期ジェネレーター関数の `finally` ブロックが常に呼び出されるようにするには、非同期のジェネレーター関数の場合は `for await...of` を、同期ジェネレーター関数の場合は `for...of` を使用し、ループの中で生成されたプロミスを明示的に待つようにしてください。
-
-```js
-(async () => {
-  try {
-    for (const numOrPromise of generatorWithRejectedPromises()) {
-      console.log(await numOrPromise);
-    }
-  } catch (e) {
-    console.log("caught", e);
-  }
-})();
-// 0
-// 1
-// 2
 // caught Error: failed
-// called finally
 ```
 
 ## 仕様書
