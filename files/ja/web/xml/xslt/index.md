@@ -3,7 +3,7 @@ title: "XSLT: 拡張可能なスタイルシートの言語変換"
 short-title: XSLT
 slug: Web/XML/XSLT
 l10n:
-  sourceCommit: 2d19a88d0cc560f031a07585bf57f005fec02670
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 **Extensible Stylesheet Language Transformations (XSLT)** は [XML](/ja/docs/Web/XML/Guides/XML_introduction) ベースの言語で、XML 文書の変換をするために専門化された処理ソフトウェア（プロセッサー）とともに利用されます。
@@ -31,9 +31,9 @@ XSLT は異なる XML スキーマ間でのデータの変換や、XML データ
 - [一般的な XSLT エラー](/ja/docs/Web/XML/XSLT/Guides/Common_errors)
   - : この記事は Firefox で XSLT を使う際の問題点を挙げています。
 
-## 関連トピック
+## 関連情報
 
-- [XML](/ja/docs/Web/XML/Guides/XML_introduction)
+- [XML](/ja/docs/Web/XML)
 - [XPath](/ja/docs/Web/XML/XPath)
 - [XSLT Introduction](https://www.w3schools.com/xml/xsl_intro.asp) w3schools.comに掲載されている、XSLT を使用して XML 文書を XHTML などの他の形式に変換する方法
 - [What is XSLT?](https://www.xml.com/pub/a/2000/08/holman/) XSLT および XPath の入門編。これらの技術に関する予備知識がないことを想定しています。

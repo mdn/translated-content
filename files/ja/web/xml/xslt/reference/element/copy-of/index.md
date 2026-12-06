@@ -2,12 +2,12 @@
 title: <xsl:copy-of>
 slug: Web/XML/XSLT/Reference/Element/copy-of
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:copy-of>` 要素は、select 属性が出力文書に指定するものすべてのディープコピー (子孫ノードを含む) を作成します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:copy-of select=EXPRESSION />
