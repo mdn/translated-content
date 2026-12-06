@@ -2,7 +2,7 @@
 title: ServiceWorkerGlobalScope
 slug: Web/API/ServiceWorkerGlobalScope
 l10n:
-  sourceCommit: c29cee3dcb0d0e66093dd0c18aa82e0eab9d6d14
+  sourceCommit: 828ae6eee278f30c3fa3677a74915d28d9e338b2
 ---
 
 {{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -25,7 +25,7 @@ _このインターフェイスには {{domxref("WorkerGlobalScope")}} インタ
 
 - {{domxref("ServiceWorkerGlobalScope.clients")}} {{ReadOnlyInline}}
   - : サービスワーカーに関連付けられた {{domxref("Clients")}} オブジェクトを保持します。
-- {{domxref("ServiceWorkerGlobalScope.cookieStore")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("ServiceWorkerGlobalScope.cookieStore")}} {{ReadOnlyInline}}
   - : このサービスワーカーに関連付けられた {{domxref("CookieStore")}} オブジェクトを参照します。
 - {{domxref("ServiceWorkerGlobalScope.registration")}} {{ReadOnlyInline}}
   - : サービスワーカーの登録を表す {{domxref("ServiceWorkerRegistration")}} オブジェクトを保持します。
@@ -58,7 +58,7 @@ _このインターフェイスには {{domxref("WorkerGlobalScope")}} インタ
     特に、販売者のウェブサイトが {{domxref("PaymentRequest.PaymentRequest", "PaymentRequest()")}} コンストラクターを呼び出すと発生します。
 - {{domxref("ServiceWorkerGlobalScope/contentdelete_event", "contentdelete")}} {{Experimental_Inline}}
   - : {{domxref("ContentIndex")}} からアイテムが取り除かれたときに発生します。
-- {{domxref("ServiceWorkerGlobalScope/cookiechange_event", "cookiechange")}} {{Experimental_Inline}}
+- {{domxref("ServiceWorkerGlobalScope/cookiechange_event", "cookiechange")}}
   - : サービスワーカーの Cookie 変更購読リストと一致する Cookie 変更があった場合に発生します。
 - {{domxref("ServiceWorkerGlobalScope/fetch_event", "fetch")}}
   - : {{domxref("WorkerGlobalScope/fetch", "fetch()")}} が呼び出されたときに発生します。
@@ -91,25 +91,27 @@ _このインターフェイスには {{domxref("WorkerGlobalScope")}} インタ
 
 ```js
 self.addEventListener("fetch", (event) => {
-  console.log("Handling fetch event for", event.request.url);
+  console.log("fetch イベントを処理中:", event.request.url);
 
   event.respondWith(
     caches.match(event.request).then((response) => {
       if (response) {
-        console.log("Found response in cache:", response);
+        console.log("キャッシュ内でレスポンスが見つかりました:", response);
 
         return response;
       }
-      console.log("No response found in cache. About to fetch from network…");
+      console.log(
+        "キャッシュ内でレスポンスが見つかりませんでした。ネットワークから取得します…",
+      );
 
       return fetch(event.request).then(
         (response) => {
-          console.log("Response from network is:", response);
+          console.log("ネットワークからのレスポンス:", response);
 
           return response;
         },
         (error) => {
-          console.error("Fetching failed:", error);
+          console.error("取得に失敗しました:", error);
 
           throw error;
         },
