@@ -34,7 +34,7 @@ const referenceCirculaire = { autreDonnee: 123 };
 referenceCirculaire.moi = referenceCirculaire;
 ```
 
-{{JSxRef("JSON.stringify()")}} échoue
+{{JSxRef("JSON.stringify()")}} échoue&nbsp;:
 
 ```js example-bad
 JSON.stringify(referenceCirculaire);
@@ -43,7 +43,7 @@ JSON.stringify(referenceCirculaire);
 
 Pour sérialiser des références circulaires, vous pouvez utiliser une bibliothèque qui les prend en charge (par exemple, [cycle.js <sup>(angl.)</sup>](https://github.com/douglascrockford/JSON-js/blob/master/cycle.js)) ou implémenter une solution par vous-même, ce qui nécessite de trouver et de remplacer (ou de supprimer) les références circulaires par des valeurs converties.
 
-Le code ci-dessous illustre comment trouver et filtrer (ce qui entraîne une perte de données) une référence circulaire en utilisant le paramètre `replacer` de {{JSxRef("JSON.stringify()")}}:
+Le code ci-dessous illustre comment trouver et filtrer (ce qui entraîne une perte de données) une référence circulaire en utilisant le paramètre `replacer` de {{JSxRef("JSON.stringify()")}}&nbsp;:
 
 ```js
 function obtenirRemplaceurCirculaire() {
