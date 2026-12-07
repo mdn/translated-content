@@ -10,7 +10,7 @@ l10n:
 
 **`toJSON()`** は {{domxref("TrustedScriptURL")}} インターフェイスのメソッドで、`TrustedScriptURL` オブジェクトを表す文字列を返します。これは {{domxref("TrustedScriptURL.toString()")}} が返す文字列と同じです。
 
-このメソッドは、[JSON](/ja/docs/Glossary/JSON) のシリアライズ中に `TrustedScriptURL` オブジェクトに遭遇すると、{{jsxref("JSON.stringify()")}} によって自動的に呼び出されます。シリアライズされた値は、{{jsxref("JSON.parse()")}} の復元関数の中で {{domxref("TrustedTypePolicy.createScriptURL()")}} メソッドを使って元に戻すことができます。このとき、ポリシーの変換が再度実行されます。
+このメソッドは、[JSON](/ja/docs/Glossary/JSON) のシリアライズ中に `TrustedScriptURL` オブジェクトに遭遇すると、{{jsxref("JSON.stringify()")}} によって自動的に呼び出されます。シリアライズされた値は、{{jsxref("JSON.parse()")}} の復元関数の中で {{domxref("TrustedTypePolicy.createScriptURL()")}} メソッドを使用して元に戻せます。このとき、ポリシーの変換が再度実行されます。
 
 ## 構文
 
@@ -44,7 +44,7 @@ console.log(typeof json); // "string"
 
 ### JSON 文字列へのシリアライズ
 
-前の例の `TrustedScriptURL` オブジェクトは、{{jsxref("JSON.stringify()")}} を使用してシリアライズされます。このメソッドは `toJSON()` メソッドを自動的に呼び出します。
+前の例の `TrustedScriptURL` オブジェクトは、{{jsxref("JSON.stringify()")}} を使用してシリアライズされます。{{jsxref("JSON.stringify()")}} は `toJSON()` メソッドを自動的に呼び出します。
 
 ```js
 console.log(JSON.stringify(sanitized));
