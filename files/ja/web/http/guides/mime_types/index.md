@@ -3,13 +3,13 @@ title: MIME タイプ（IANA メディア種別）
 short-title: メディア種別
 slug: Web/HTTP/Guides/MIME_types
 l10n:
-  sourceCommit: 29ed753ae6cb88cf05a5f712605de06ec25c1f15
+  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
 ---
 
 **メディア種別**（以前は **Multipurpose Internet Mail Extensions または MIME タイプ**と呼ばれていました）は、文書、ファイル、またはバイト列の性質や形式を示します。
 MIME タイプは IETF の {{RFC(6838)}} で定義され、標準化されています。
 
-[Internet Assigned Numbers Authority (IANA)](https://www.iana.org/) はすべての公式の MIME タイプを管理しており、[Media Types](https://www.iana.org/assignments/media-types/media-types.xhtml) ページで最新の完全な一覧を見ることができます。
+[Internet Assigned Numbers Authority (IANA)](https://www.iana.org/) はすべての公式の MIME タイプを管理しており、[Media Types](https://www.iana.org/assignments/media-types) ページで最新の完全な一覧を見ることができます。
 
 > [!WARNING]
 > ブラウザーは URL を処理する方法を決定するために、_ファイル拡張子ではなく_ MIME タイプを使用しますので、ウェブサーバーは正しい MIME タイプをレスポンスの {{HTTPHeader("Content-Type")}} ヘッダーで送信することが重要です。
@@ -56,11 +56,11 @@ MIME タイプは大文字と小文字を区別しませんが、伝統的に小
 - `application`
   - : 他のタイプに明確に当てはまらない、あらゆる種類のバイナリーデータです。
     何らかの方法で実行されたり解釈されたりするデータ、または利用するのに特定のアプリケーションや特定の種類のアプリケーションを必要とするバイナリーデータのどちらかです。
-    汎用的なバイナリーデータ（または本当のタイプが不明なバイナリーデータ）は `application/octet-stream` です。他のよくある例として、 `application/pdf`, `application/pkcs8`, `application/zip` があります。
-    [（IANA での application 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#application)
+    汎用的なバイナリーデータ（または本当のタイプが不明なバイナリーデータ）は `application/octet-stream` です。他のよくある例として、`application/pdf`、`application/pkcs8`、`application/wasm`、`application/zip`があります。
+    [（IANA での application 型の登録を見る）](https://www.iana.org/assignments/media-types#application)
 - `audio`
   - : 音声または音楽データです。例えば、 `audio/mpeg`, `audio/vorbis` などがあります。
-    [（IANA での audio 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#audio)
+    [（IANA での audio 型の登録を見る）](https://www.iana.org/assignments/media-types#audio)
 - `example`
   - : MIME タイプの使用方法を例示する際のプレイスホルダーとして使用するために予約されています。
     これらはサンプルコードのリストや文書の外で使用してはいけません。
@@ -68,21 +68,21 @@ MIME タイプは大文字と小文字を区別しませんが、伝統的に小
     例えば、ウェブ上で音声として動作する例として、 MIME タイプの `audio/example` を使用してタイプがプレイスホルダーであり、実世界で使用されるコードでは適切なもので置き換えられることを表します。
 - `font`
   - : フォントやタイプフェイスのデータです。よく使われるものとしては `font/woff`, `font/ttf`, `font/otf` などがあります。
-    [（IANA での font 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#font)
+    [（IANA での font 型の登録を見る）](https://www.iana.org/assignments/media-types#font)
 - `image`
   - : 画像またはグラフィックデータで、ビットマップとベクター静止画像の両方を含み、さらに静止画像形式のアニメーション版であるアニメーション {{Glossary("GIF")}} や APNG なども含みます。
     よく使われるものとしては、 `image/jpeg`, `image/png`, `image/svg+xml` などがあります。
-    [（IANA での image 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#image)
+    [（IANA での image 型の登録を見る）](https://www.iana.org/assignments/media-types#image)
 - `model`
   - : 三次元のオブジェクトやシーンなどのモデルデータです。例えば、 `model/3mf` や `model/vrml` などがあります。
-    [（IANA での model 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#model)
+    [（IANA での model 型の登録を見る）](https://www.iana.org/assignments/media-types#model)
 - `text`
   - : テキストのみのデータで、人間が読むことができるあらゆるコンテンツ、ソースコード、カンマ区切り値 (CSV) 形式のデータのようなテキストデータを含みます。
     例えば、 `text/plain`, `text/csv`, `text/html` などがあります。
-    [（IANA での text 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#text)
+    [（IANA での text 型の登録を見る）](https://www.iana.org/assignments/media-types#text)
 - `video`
   - : 動画のデータまたはファイルで、 MP4 movies (`video/mp4`) などがあります。
-    [（IANA での video 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#video)
+    [（IANA での video 型の登録を見る）](https://www.iana.org/assignments/media-types#video)
 
 特定のサブタイプを持たないテキスト形式の文書には、 `text/plain` を使用してください。
 同様に、特定のサブタイプまたは既知のサブタイプを持たないバイナリー形式の文書には、 `application/octet-stream` を使用してください。
@@ -100,11 +100,11 @@ HTTP は `multipart/form-data` が [HTML フォーム](/ja/docs/Learn_web_develo
 - `message`
   - : 他のメッセージをカプセル化したメッセージ。例えば、転送されたメッセージをデータの一部として含む電子メールを表現したり、非常に大きなメッセージを複数のメッセージであるかのように塊で送信できるようにしたりするために使用されます。
     例としては `message/rfc822` （転送されたメッセージや返信されたメッセージの引用）や `message/partial` （大きなメッセージを自動的に小さなメッセージに分割し、受信者が再び組み立てることを可能にします）があります。
-    [（IANA での message 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#message)
+    [（IANA での message 型の登録を見る）](https://www.iana.org/assignments/media-types#message)
 - `multipart`
   - : 個別に異なる MIME タイプを持つ可能性のある複数のコンポーネントから構成されるデータ。
     例としては、 `multipart/form-data` （{{domxref("FormData")}} API を使用して生成されたデータ用）や `multipart/byteranges` （{{RFC(7233, "", "5.4.1")}} で定義されており、 {{Glossary("HTTP")}} の {{HTTPStatus(206)}} と共に使用される）が含まれます。"Partial Content" レスポンスは、{{HTTPHeader("Range")}} ヘッダーを使用して配信されるような、取得したデータがコンテンツの一部分のみである場合に返されます。
-    [（IANA での multipart 型の登録を見る）](https://www.iana.org/assignments/media-types/media-types.xhtml#multipart)
+    [（IANA での multipart 型の登録を見る）](https://www.iana.org/assignments/media-types#multipart)
 
 ## ウェブ開発者向けの重要な MIME タイプ
 
@@ -138,12 +138,12 @@ HTTP は `multipart/form-data` が [HTML フォーム](/ja/docs/Learn_web_develo
 JavaScript コンテンツは、常に MIME タイプ `text/javascript` で提供する必要があります。
 歴史的な理由により、ブラウザーは以下に掲載されている一部の[古い JavaScript のタイプ](#javascript_の歴史的な_mime_タイプ)に対応している場合がありますが、`text/javascript` 以外の MIME タイプで提供されたスクリプトは、常に読み込まれたり実行されたりすると見なすべきではありません。
 
-HTML では、{{htmlelement("script")}} 要素の [`type`](/ja/docs/Web/HTML/Reference/Elements/script/type) 属性には、**JavaScript MIME タイプの本質**である `text/javascript` しか含まれていないことに注意してください。
-`charset=utf-8` などの引数を記載しても、`type` を他の MIME タイプに設定した場合と同じになります。スクリプトのコンテンツはデータブロックとして扱われ、JavaScript として実行されません。
-（`type` を JavaScript の MIME タイプに設定することは、それ自体が非推奨の機能であることに注意してください。この場合は `type` を省略してください。）
-対照的に、HTTP の {{httpheader("Content-Type")}} ヘッダーを使用する場合は、必要に応じて、通常どおり `charset` 引数を指定することができます。
+HTML では、{{htmlelement("script")}} 要素の [`type`](/ja/docs/Web/HTML/Reference/Elements/script/type) 属性には、**JavaScript MIME タイプの本質**である `text/javascript` またはキーワード `module` (ES モジュール用)、`importmap` のいずれかしか指定できません。
+`charset=utf-8` などの引数を `type` 属性に含めることは、`type` を[その他の値](/ja/docs/Web/HTML/Reference/Elements/script/type#その他の値)に設定することと同じです。スクリプトの内容はデータブロックとして扱われ、JavaScript として実行されません。
+なお、`type="text/javascript"` の設定はもはや必要ありません。これは `<script>` 要素のデフォルトなので、この場合は `type` 属性を省略できます。
+対照的に、HTTP の {{httpheader("Content-Type")}} ヘッダーを使用する場合は、通常どおり必要に応じて `charset` 引数を指定できます。
 
-詳しい情報は、 [IANA メディア種別レジストリー](https://www.iana.org/assignments/media-types/media-types.xhtml#text)（英語）、[RFC 9239](https://www.rfc-editor.org/rfc/rfc9239.html)、 [HTML 仕様書](https://html.spec.whatwg.org/multipage/scripting.html#scriptingLanguages:text/javascript)（英語）を参照してください。
+詳しい情報は、[IANA メディア種別レジストリー](https://www.iana.org/assignments/media-types#text)<sup>(英語)</sup>、[RFC 9239](https://www.rfc-editor.org/info/rfc9239/)<sup>(英語)</sup>、[HTML 仕様書](https://html.spec.whatwg.org/multipage/scripting.html#scriptingLanguages:text/javascript)<sup>(英語)</sup>を参照してください。
 
 #### JavaScript の歴史的な MIME タイプ
 
@@ -213,21 +213,21 @@ MIME タイプが `image` であるファイルは、画像データを含んで
 それぞれの部分は固有のエンティティであり、固有の HTTP ヘッダーとして {{HTTPHeader("Content-Disposition")}} やファイルアップロードのフィールドには {{HTTPHeader("Content-Type")}} を持ちます。
 
 ```http
-Content-Type: multipart/form-data; boundary=aBoundaryString
+Content-Type: multipart/form-data; boundary=boundaryString
 （マルチパート文書全体に関連付けられる、他のヘッダー）
 
---aBoundaryString
+--boundaryString
 Content-Disposition: form-data; name="myFile"; filename="img.jpg"
 Content-Type: image/jpeg
 
 (データ)
---aBoundaryString
+--boundaryString
 Content-Disposition: form-data; name="myField"
 
 (データ)
---aBoundaryString
+--boundaryString
 (サブパート)
---aBoundaryString--
+--boundaryString--
 ```
 
 以下の `<form>` があったとします。
@@ -237,12 +237,10 @@ Content-Disposition: form-data; name="myField"
   action="http://localhost:8000/"
   method="post"
   enctype="multipart/form-data">
-  <label>Name: <input name="myTextField" value="Test" /></label>
-  <label><input type="checkbox" name="myCheckBox" /> Check</label>
-  <label>
-    Upload file: <input type="file" name="myFile" value="test.txt" />
-  </label>
-  <button>Send the file</button>
+  <label>名前: <input name="myTextField" value="Test" /></label>
+  <label><input type="checkbox" name="myCheckBox" /> チェック</label>
+  <label>ファイルのアップロード: <input type="file" name="myFile" /> </label>
+  <button>ファイルを送信</button>
 </form>
 ```
 
