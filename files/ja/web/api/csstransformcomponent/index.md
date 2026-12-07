@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 0c13af55e869cbc54830fd1a601fd05f60717375
 ---
 
-{{APIRef("CSS Typed OM")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`CSSTransformComponent`** は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Object_Model) のインターフェイスで、 {{domxref('CSSTransformValue')}} インターフェイスの一角です。
 

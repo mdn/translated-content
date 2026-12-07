@@ -3,7 +3,7 @@ title: CSSNumericValue.add()
 slug: Web/API/CSSNumericValue/add
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`add()`** は {{domxref("CSSNumericValue")}} インターフェイスのメソッドで、指定された値を `CSSNumericValue` に加算します。
 
