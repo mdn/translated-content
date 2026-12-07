@@ -66,7 +66,7 @@ Chaque indice d'argument peut également être défini ou réaffecté&nbsp;:
 arguments[1] = "nouvelle valeur";
 ```
 
-Les fonctions qui ne sont pas en mode strict et qui n'ont que des paramètres simples (c'est-à-dire sans paramètres rest, par défaut ou déstructurés) synchronisent la nouvelle valeur des paramètres avec l'objet `arguments`, et vice versa&nbsp;:
+Les fonctions qui ne sont pas en mode strict et qui n'ont que des paramètres simples (c'est-à-dire sans paramètres rest, par défaut ou déstructurés) synchronisent la nouvelle valeur des paramètres avec l'objet `arguments`, et inversement&nbsp;:
 
 ```js
 function fonc(a) {
