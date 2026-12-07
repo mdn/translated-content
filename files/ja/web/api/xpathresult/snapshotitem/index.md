@@ -29,7 +29,7 @@ snapshotItem(i)
 
 #### TYPE_ERR
 
-{{domxref("XPathResult.resultType")}} が `UNORDERED_NODE_SNAPSHOT_TYPE` または `ORDERED_NODE_SNAPSHOT_TYPE` でない場合、 {{domxref("XPathException")}} による例外が `TYPE_ERR` 型で発生します。
+{{domxref("XPathResult.resultType")}} が `UNORDERED_NODE_SNAPSHOT_TYPE` または `ORDERED_NODE_SNAPSHOT_TYPE` でない場合、 {{domxref("DOMException")}} による例外が `TYPE_ERR` 型で発生します。
 
 ## 例
 
