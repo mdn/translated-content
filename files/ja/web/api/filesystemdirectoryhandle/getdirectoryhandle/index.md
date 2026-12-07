@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 0444ab41bb372e63b3345f50e5b1e4e6a96c21d5
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
 {{domxref("FileSystemDirectoryHandle")}} インターフェイスの **`getDirectoryHandle()`** メソッドは、このメソッドが呼ばれたディレクトリーハンドル内の指定した名前のサブディレクトリーを表す {{domxref('FileSystemDirectoryHandle')}} を返します。
 
