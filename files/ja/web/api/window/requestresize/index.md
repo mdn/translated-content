@@ -132,5 +132,5 @@ function addParagraph() {
 ## 関連情報
 
 - CSS の {{cssxref("frame-sizing")}} プロパティ
-- [CSS ボックスサイズ設定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
+- [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
 - [`<meta name="responsive-embedded-sizing">`](/ja/docs/Web/HTML/Reference/Elements/meta/name/responsive-embedded-sizing)

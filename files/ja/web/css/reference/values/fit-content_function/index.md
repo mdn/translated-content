@@ -135,7 +135,7 @@ fit-content(40%)
 
 - {{cssxref("min-content")}} キーワード
 - {{cssxref("max-content")}} キーワード
-- [CSS ボックスサイズ設定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
+- [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
 - {{cssxref("grid-template")}}
 - {{cssxref("grid-template-rows")}}
 - {{cssxref("grid-template-columns")}}

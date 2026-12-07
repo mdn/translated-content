@@ -117,7 +117,7 @@ div.menu-bar li:hover > ul {
 - [一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)
 - [優先度](/ja/docs/Web/CSS/Guides/Cascade/Specificity)
 - [値定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
-- [CSS 単位と値の種類](/ja/docs/Web/CSS/Guides/Values_and_units)
+- [CSS 値と単位](/ja/docs/Web/CSS/Guides/Values_and_units)
 - [CSS 関数記法](/ja/docs/Web/CSS/Reference/Values/Functions)
 
 ### 値
