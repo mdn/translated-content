@@ -212,5 +212,5 @@ p {
 - {{cssxref("text-shadow")}}
 - {{cssxref("filter-function/drop-shadow", "drop-shadow()")}}
 - [テキストの影の紹介](/ja/docs/Web/CSS/Guides/Text_decoration/Text_shadows)
-- [CSS を用いた HTML 要素への色の適用](/ja/docs/Web/CSS/Guides/Colors/Applying_color)
+- [CSS を使った HTML の要素への色の適用](/ja/docs/Web/CSS/Guides/Colors/Applying_color)
 - [CSS 背景と境界](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders)モジュール
