@@ -104,7 +104,7 @@ Si l'interpréteur JavaScript ne peut pas garantir que tous les arguments fourni
 
 ### Utiliser `arguments.callee` dans une fonction récursive anonyme
 
-Une fonction récursive doit pouvoir se référer à elle-même. En général, une fonction se réfère à elle-même par son nom. Cependant, une fonction anonyme (qui peut être créée par une [expression de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function) ou le constructeur [`Function`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function)) n'a pas de nom. Par conséquent, s'il n'y a pas de variable accessible qui s'y réfère, le seul moyen pour la fonction de se référer à elle-même est `arguments.callee`.
+Une fonction récursive doit pouvoir se référer à elle-même. En général, une fonction se réfère à elle-même par son nom. Cependant, une fonction anonyme (qui peut être créée par une [expression de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function) ou le constructeur {{JSxRef("Function")}}) n'a pas de nom. Par conséquent, s'il n'y a pas de variable accessible qui s'y réfère, le seul moyen pour la fonction de se référer à elle-même est `arguments.callee`.
 
 L'exemple suivant définit une fonction, qui, à son tour, définit et retourne une fonction factorielle. Cet exemple n'est pas très pratique, et il existe presque toujours des cas où le même résultat ne peut pas être obtenu avec des [expressions de fonction nommées](/fr/docs/Web/JavaScript/Reference/Operators/function).
 
