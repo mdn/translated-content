@@ -3,7 +3,7 @@ title: Firefox 162 note de version pour les développeurs
 short-title: Firefox 162
 slug: Mozilla/Firefox/Releases/162
 l10n:
-  sourceCommit: 086dcd5dbb2fc733a1afc1f1b0f76d931a5f655f
+  sourceCommit: 162155a37a57fc2ac6fab1f70d51ecd2d7e0b53d
 ---
 
 Cet article présente les informations concernant les changements de Firefox 162 qui concernent les développeur·euse·s.
