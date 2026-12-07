@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 00dc3734dd99fc76ef964f8ac96e49b0c95d6f8e
 ---
 
-L'exception JavaScript «&nbsp;Iterator constructor can't be used directly&nbsp;» ou «&nbsp;AsyncIterator constructor can't be used directly&nbsp;» se produit lorsqu'on tente d'utiliser directement les constructeurs {{JSxRef("Iterator/Iterator", "Iterator()")}} ou {{JSxRef("AsyncIterator")}} pour créer des instances. Ces constructeurs sont des _classes abstraites_ et ne doivent être hérités que.
+L'exception JavaScript «&nbsp;Iterator constructor can't be used directly&nbsp;» ou «&nbsp;AsyncIterator constructor can't be used directly&nbsp;» se produit lorsqu'on tente d'utiliser directement les constructeurs {{JSxRef("Iterator/Iterator", "Iterator()")}} ou {{JSxRef("AsyncIterator")}} pour créer des instances. Ces constructeurs sont des _classes abstraites_ et ne doivent être hérités que de celles-ci.
 
 ## Message
 
