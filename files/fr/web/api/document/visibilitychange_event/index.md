@@ -3,7 +3,7 @@ title: "Document : évènement visibilitychange"
 short-title: visibilitychange
 slug: Web/API/Document/visibilitychange_event
 l10n:
-  sourceCommit: 923b4568e8df696bea2c42262619514de118cc6e
+  sourceCommit: 9a0e5c1cfa8d5079e22c410de757707706f1cc75
 ---
 
 {{APIRef("DOM")}}
@@ -14,11 +14,15 @@ L'évènement n'est pas annulable.
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènement.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("visibilitychange", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onvisibilitychange = (event) => { }
 ```
 
@@ -30,7 +34,7 @@ Un objet {{DOMxRef("Event")}} générique.
 
 L'évènement n'inclut pas l'état de visibilité mis à jour du document, mais vous pouvez obtenir cette information à partir de la propriété {{DOMxRef("Document.visibilityState", "visibilityState")}} du document.
 
-Cet évènement se déclenche avec un `visibilityState` qui vaut `hidden` lorsque l'utilisateur·ice navigue vers une nouvelle page, change d'onglet, ferme l'onglet, minimise ou ferme le navigateur, ou, sur mobile, passe du navigateur à une autre application. La transition vers `hidden` est le dernier évènement qui peut être observé de manière fiable par la page, donc les développeur·euse·s devraient le considérer comme la fin probable de la session de l'utilisateur·ice (par exemple, pour [envoyer des données analytiques](/fr/docs/Web/API/Navigator/sendBeacon)).
+Cet évènement se déclenche avec un `visibilityState` qui vaut `hidden` lorsque l'utilisateur·ice navigue vers une nouvelle page, change d'onglet, ferme l'onglet, minimise ou ferme le navigateur, ou, sur mobile, passe du navigateur à une autre application. La transition vers `hidden` est le dernier évènement qui peut être observé de manière fiable par la page, donc les développeur·euse·s doivent le considérer comme la fin probable de la session de l'utilisateur·ice (par exemple, pour [envoyer des données analytiques](/fr/docs/Web/API/Navigator/sendBeacon)).
 
 La transition vers `hidden` est également un bon moment pour que les pages arrêtent de mettre à jour l'interface utilisateur et interrompent toute tâche que l'utilisateur·ice ne souhaite pas voir s'exécuter en arrière-plan.
 
@@ -78,5 +82,5 @@ document.onvisibilitychange = () => {
 - [L'API Page Visibility](/fr/docs/Web/API/Page_Visibility_API)
 - La propriété {{DOMxRef("Document.visibilityState")}}
 - La propriété {{DOMxRef("Document.hidden")}}
-- [Ne perdez pas l'état de l'utilisateur·ice et de l'application, utilisez Page Visibility <sup>(angl.)</sup>](https://www.igvita.com/2015/11/20/dont-lose-user-and-app-state-use-page-visibility/) explique en détail pourquoi vous devriez utiliser `visibilitychange`, et non `beforeunload`/`unload`.
+- [Ne perdez pas l'état de l'utilisateur·ice et de l'application, utilisez Page Visibility <sup>(angl.)</sup>](https://www.igvita.com/2015/11/20/dont-lose-user-and-app-state-use-page-visibility/) explique en détail pourquoi vous devez utiliser `visibilitychange`, et non `beforeunload`/`unload`.
 - [L'API Page Lifecycle <sup>(angl.)</sup>](https://developer.chrome.com/docs/web-platform/page-lifecycle-api) fournit des conseils sur les meilleures pratiques pour gérer le comportement du cycle de vie des pages dans vos applications web.

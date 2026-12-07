@@ -70,7 +70,7 @@ YYYY-MM-DD [u-ca=calendar_id]
 - {{jsxref("Temporal/PlainMonthDay/toString", "Temporal.PlainMonthDay.prototype.toString()")}}
   - : 指定されたタイムゾーンを使用して、この月日を表す [RFC 9557 形式](#rfc_9557_形式)の文字列を返します。
 - {{jsxref("Temporal/PlainMonthDay/valueOf", "Temporal.PlainMonthDay.prototype.valueOf()")}}
-  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.PlainMonthDay` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)ことが防止されます。
+  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.PlainMonthDay` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)ことが防止されます。
 - {{jsxref("Temporal/PlainMonthDay/with", "Temporal.PlainMonthDay.prototype.with()")}}
   - : 新しい `Temporal.PlainMonthDay` オブジェクトを作成し、この月日の一部のフィールドは新しい値に置き換えたものを表したものを設定して返します。
 

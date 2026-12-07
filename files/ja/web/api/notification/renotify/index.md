@@ -1,31 +1,33 @@
 ---
-title: Notification.renotify
+title: "Notification: renotify プロパティ"
+short-title: renotify
 slug: Web/API/Notification/renotify
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: e4c0939929e1b3e1fa3fd3da82b827fca3ed4c79
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{SecureContext_Header}}{{SeeCompatTable}}
+{{APIRef("Web Notifications")}}{{SecureContext_Header}}{{SeeCompatTable}} {{AvailableInWorkers}}
 
-**`renotify`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、 {{domxref("Notification.Notification","Notification()")}} コンストラクターの `renotify` オプションで指定され、新しい通知が古い通知を置き換えたときにユーザーに通知されるかどうかを指定します。
+**`renotify`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、{{domxref("Notification.Notification","Notification()")}} コンストラクターの `renotify` オプションで指定され、新しい通知が古い通知を置き換えたときにユーザーに通知されるかどうかを指定します。
 
 ## 値
 
-論理値です。 `false` が既定値です。 `true` でこの通知がユーザーへ再通知されます。
+論理値です。`false` がデフォルト値です。`true` の場合、この通知によってユーザーに再通知します。
 
 ## 例
 
-次のスニペットは静かな通知を発行するためのものです。単純な `options` オブジェクトが生成され、通知が `Notification()` コンストラクターを使用して発行されます。
+次のスニペットは静かな通知を発行するためのものです。
+単純な `options` オブジェクトが生成され、通知が `Notification()` コンストラクターを使用して発行されます。
 
 ```js
 const options = {
-  body: "Do you like my Notification?",
+  body: "コードの提出に対して、新しいレビューコメントが 3 件追加されました。",
   renotify: true,
 };
 
-const n = new Notification("Test notification", options);
+const n = new Notification("レビューに関する新しいアクティビティ", options);
 
-console.log(n.renotify); // should log true
+console.log(n.renotify); // true
 ```
 
 ## 仕様書

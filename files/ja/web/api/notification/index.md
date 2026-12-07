@@ -2,14 +2,14 @@
 title: Notification
 slug: Web/API/Notification
 l10n:
-  sourceCommit: aa8fa82a902746b0bd97839180fc2b5397088140
+  sourceCommit: 076ee5b53d5e933e7fc2fd5eff68304f9691148e
 ---
 
 {{APIRef("Web Notifications")}}{{securecontext_header}} {{AvailableInWorkers}}
 
 `Notification` は{{domxref("Notifications API", "通知 API", "", "nocode")}} のインターフェイスで、ユーザーへのデスクトップ通知の設定と表示に使われます。
 
-これらの通知の表示方法や機能はプラットフォームによって異なりますが、一般にユーザーに対して非同期に情報を提供する方法を提供します。
+これらの通知の表示方法や機能はプラットフォームによって異なりますが、一般にユーザーに非同期で情報を提供する手段となります。
 
 {{InheritanceDiagram}}
 
@@ -25,20 +25,20 @@ _親インターフェイスである {{domxref("EventTarget")}} から継承し
 - {{domxref("Notification.permission_static", "Notification.permission")}} {{ReadOnlyInline}}
   - : 文字列で、通知の表示についての現在の権限を表します。取りうる値は次の通りです。
     - `denied` — ユーザーが通知の表示を拒否した。
-    - `granted` —通知が表示されることをユーザーが受け入れた。
-    - `default` — ユーザーの選択が不明であるため、ブラウザーは値が denied であるかのように動作します。
+    - `granted` — ユーザーが通知の表示を受け入れた。
+    - `default` — ユーザーの選択が不明であるため、ブラウザーは値が `denied` であるかのように動作します。
 
-- {{domxref("Notification.maxActions_static", "Notification.maxActions")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("Notification.maxActions_static", "Notification.maxActions")}} {{ReadOnlyInline}}
   - : 端末とユーザーエージェントが対応しているアクションの最大数。
 
 ## インスタンスプロパティ
 
 _親インターフェイスである {{domxref("EventTarget")}} から継承したプロパティもあります。_
 
-- {{domxref("Notification.actions")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("Notification.actions")}} {{ReadOnlyInline}}
   - : コンストラクターの `options` 引数で指定された、通知のアクションの配列です。
 - {{domxref("Notification.badge")}} {{ReadOnlyInline}}
-  - : Android の通知バーなど、通知そのものを表示する空間が十分でない場合に通知を表す画像の URL を含む文字列。Android 端末では、バッジは最大4xの解像度、約 96 × 96 ピクセルの端末に対応する必要があり、画像は自動的にマスクされます。
+  - : Android の通知バーなど、通知そのものを表示する空間が十分でない場合に通知を表す画像の URL を含む文字列です。Android 端末では、バッジの画像は最大 4 倍のディスプレイ解像度（約 96×96 ピクセル）に対応する必要があり、自動的にマスクされます。
 - {{domxref("Notification.body")}} {{ReadOnlyInline}}
   - : コンストラクターの `options` 引数で指定された、通知の本文の文字列です。
 - {{domxref("Notification.data")}} {{ReadOnlyInline}}
@@ -51,19 +51,21 @@ _親インターフェイスである {{domxref("EventTarget")}} から継承し
   - : コンストラクターの `options` 引数で指定された、通知の一部として表示される画像の URL です。
 - {{domxref("Notification.lang")}} {{ReadOnlyInline}}
   - : コンストラクターの `options` 引数で指定された、通知の言語コードです。
+- {{domxref("Notification.navigate")}} {{ReadOnlyInline}}
+  - : 通知のナビゲーション URL です。設定された場合、通知を操作すると、この URL にナビゲーションし、{{domxref("Notification.click_event", "click")}} イベントまたは {{domxref("ServiceWorkerGlobalScope.notificationclick_event", "notificationclick")}} イベントは発生しません。
 - {{domxref("Notification.renotify")}} {{ReadOnlyInline}} {{Experimental_Inline}}
   - : 古い通知が新しい通知に置き換えられた後、ユーザーに通知するかどうかを指定します。
 - {{domxref("Notification.requireInteraction")}} {{ReadOnlyInline}}
   - : 論理値で、ユーザーがクリックするか閉じるかするまで、通知が自動的に閉じずに残るべきであることを示します。
 - {{domxref("Notification.silent")}} {{ReadOnlyInline}}
-  - : 静かに通知をするかどうかを明示します。つまり、端末の設定に関係なく、通知の際に無音やバイブレーションさせない状態を設定できます。
+  - : 通知を無音にするかどうかを指定します。つまり、端末の設定に関係なく、音や振動を発生させません。
 - {{domxref("Notification.tag")}} {{ReadOnlyInline}}
   - : コンストラクターの `options` 引数で指定された、通知の ID です。
 - {{domxref("Notification.timestamp")}} {{ReadOnlyInline}} {{Experimental_Inline}}
   - : 通知が生成されたとき、または適用されるとき (過去、現在、未来) の時刻を示します。
 - {{domxref("Notification.title")}} {{ReadOnlyInline}}
   - : コンストラクターの第 1 引数で指定された通知のタイトルです。
-- {{domxref("Notification.vibrate")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("Notification.vibrate")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : バイブレーションハードウェアを持つ端末のためのバイブレーションパターンを指定します。
 
 ## 静的メソッド
@@ -98,12 +100,14 @@ _親インターフェイスである {{domxref("EventTarget")}} から継承し
 以下の基本的な HTML を想定してください。
 
 ```html
-<button onclick="notifyMe()">Notify me!</button>
+<button>通知を表示</button>
 ```
 
 以下のように通知を送信することが可能で — ここでは、通知に対応しているかどうかを最初にチェックしたい場合に使用できる、かなり冗長で完全なコードのセットを提示します。次に、通知を送信する前に、現在のオリジンに通知を送信するための許可が付与されているかどうかをチェックし、必要に応じて許可を要求します。
 
 ```js
+document.querySelector("button").addEventListener("click", notifyMe);
+
 function notifyMe() {
   if (!("Notification" in window)) {
     // ブラウザーが通知に対応しているか調べる

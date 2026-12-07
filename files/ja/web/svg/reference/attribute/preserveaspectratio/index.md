@@ -2,7 +2,7 @@
 title: preserveAspectRatio
 slug: Web/SVG/Reference/Attribute/preserveAspectRatio
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 04a0e78cf3119afe2a99e6449f6b74976654d69d
 ---
 
 **`preserveAspectRatio`** 属性は、指定された{{glossary("aspect ratio", "アスペクト比")}}を提供するビューボックスを持つ要素が、異なるアスペクト比を持つビューポートにどのように収まるべきかを示します。
@@ -17,7 +17,7 @@ preserveAspectRatio="<align> [<meet or slice>]"
 
 `preserveAspectRatio` の値は、 1 つまたは 2 つのキーワードで構成されます。必須の配置値と、オプションの `meet` または `slice` キーワードです。
 
-配置値は均一な変倍を強制するかどうかを示し、もしそうなら {{ SVGAttr("viewBox") }} のアスペクト比がビューポートのアスペクト比と一致しない場合に使用する配置方法を示します。 `xMidYMid` が既定値です。配置値は以下のキーワード値のいずれかでなければなりません。
+配置値は均一な変倍を強制するかどうかを示し、もしそうなら {{ SVGAttr("viewBox") }} のアスペクト比がビューポートのアスペクト比と一致しない場合に使用する配置方法を示します。`xMidYMid` がデフォルト値です。配置値は以下のキーワード値のいずれかでなければなりません。
 
 - `none`
   - : 均等な変倍を強制しません。指定された要素のグラフィックコンテンツを、要素の外接ボックスがビューポートの長方形に正確に一致するように、必要に応じて不均一に変倍します。なお、 `<align>` が `none` の場合、オプションの `<meetOrSlice>` の値は無視されます。
@@ -45,7 +45,7 @@ preserveAspectRatio="<align> [<meet or slice>]"
 - `xMidYMid`
   - : 均等な変倍を強制します。
     要素の {{ SVGAttr("viewBox") }} の X の中央値をビューポートの X の中央値に配置します。
-    要素の {{ SVGAttr("viewBox") }} の Y の中央値をビューポートの Y の中央値に配置します。 This is the default value.
+    要素の {{ SVGAttr("viewBox") }} の Y の中央値をビューポートの Y の中央値に配置します。これがデフォルト値です。
 
 - `xMaxYMid`
   - : 均等な変倍を強制します。
@@ -67,7 +67,7 @@ preserveAspectRatio="<align> [<meet or slice>]"
     要素の {{ SVGAttr("viewBox") }} の `<min-x>+<width>` をビューポートの最大 X 値に配置します。
     要素の {{ SVGAttr("viewBox") }} の `<min-y>+<height>` をビューポートの最大 Y 値に配置します。
 
-以下の 2 つのキーワードは、コンテナー境界に対して SVG がどのように変倍すべきかを決定します。`meet` または `slice` 参照を指定することはオプションであり、指定する場合は 2 つのキーワードのうちいずれか 1 つだけでなければなりません。 `meet` が既定値です。
+以下の 2 つのキーワードは、コンテナー境界に対して SVG がどのように変倍すべきかを決定します。`meet` または `slice` 参照を指定することはオプションであり、指定する場合は 2 つのキーワードのうちいずれか 1 つだけでなければなりません。`meet` がデフォルト値です。
 
 - `meet`
   - : 次のようにグラフィックを変倍します。
@@ -84,6 +84,165 @@ preserveAspectRatio="<align> [<meet or slice>]"
     - {{ SVGAttr("viewBox") }} は、他にも条件を満たしつつ、可能な限り縮小します。
 
     この場合、 {{ SVGAttr("viewBox") }} のアスペクト比がビューポートと一致しないと、{{ SVGAttr("viewBox") }} の一部がビューポートの境界からはみ出してしまいます（つまり、{{ SVGAttr("viewBox") }} が描画する領域はビューポートよりも大きくなります）。
+
+## 要素
+
+この属性は、次の SVG 要素で使用できます。
+
+- {{SVGElement("svg")}}
+- {{SVGElement("symbol")}}
+- {{SVGElement("image")}}
+- {{SVGElement("feImage")}}
+- {{SVGElement("marker")}}
+- {{SVGElement("pattern")}}
+- {{SVGElement("view")}}
+
+### feImage
+
+{{SVGElement("feImage")}} において、`preserveAspectRatio` は参照画像を `<feImage>` 要素で定義された矩形に収める方法を定義します。
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">値</th>
+      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">デフォルト値</th>
+      <td><code>xMidYMid</code> <code>meet</code></td>
+    </tr>
+    <tr>
+      <th scope="row">アニメーション</th>
+      <td>可</td>
+    </tr>
+  </tbody>
+</table>
+
+### image
+
+{{SVGElement("image")}} において、`preserveAspectRatio` は参照画像を `<image>` 要素で定義された矩形に収める方法を定義します。
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">値</th>
+      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">デフォルト値</th>
+      <td><code>xMidYMid</code> <code>meet</code></td>
+    </tr>
+    <tr>
+      <th scope="row">アニメーション</th>
+      <td>可</td>
+    </tr>
+  </tbody>
+</table>
+
+### marker
+
+{{SVGElement("marker")}} において、`preserveAspectRatio` は要素のビューポートに収めるために均一変倍を行うかどうかを示します。
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">値</th>
+      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">デフォルト値</th>
+      <td><code>xMidYMid</code> <code>meet</code></td>
+    </tr>
+    <tr>
+      <th scope="row">アニメーション</th>
+      <td>可</td>
+    </tr>
+  </tbody>
+</table>
+
+### pattern
+
+{{SVGElement("pattern")}} において、`preserveAspectRatio` は要素のビューポートに収めるために均一変倍を行うかどうかを示します。
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">値</th>
+      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">デフォルト値</th>
+      <td><code>xMidYMid</code> <code>meet</code></td>
+    </tr>
+    <tr>
+      <th scope="row">アニメーション</th>
+      <td>可</td>
+    </tr>
+  </tbody>
+</table>
+
+### svg
+
+{{SVGElement("svg")}} において、`preserveAspectRatio` は要素のビューポートに収めるために均一変倍を行うかどうかを示します。
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">値</th>
+      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">デフォルト値</th>
+      <td><code>xMidYMid</code> <code>meet</code></td>
+    </tr>
+    <tr>
+      <th scope="row">アニメーション</th>
+      <td>可</td>
+    </tr>
+  </tbody>
+</table>
+
+### symbol
+
+{{SVGElement("symbol")}} において、`preserveAspectRatio` は要素のビューポートに収めるために均一変倍を行うかどうかを示します。
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">値</th>
+      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">デフォルト値</th>
+      <td><code>xMidYMid</code> <code>meet</code></td>
+    </tr>
+    <tr>
+      <th scope="row">アニメーション</th>
+      <td>可</td>
+    </tr>
+  </tbody>
+</table>
+
+### view
+
+{{SVGElement("view")}} において、`preserveAspectRatio` は要素のビューポートに収めるために均一変倍を行うかどうかを示します。
+
+<table class="properties">
+  <tbody>
+    <tr>
+      <th scope="row">値</th>
+      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">デフォルト値</th>
+      <td><code>xMidYMid</code> <code>meet</code></td>
+    </tr>
+    <tr>
+      <th scope="row">アニメーション</th>
+      <td>可</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 例
 
@@ -457,7 +616,7 @@ rect:active {
 }
 ```
 
-{{EmbedLiveSample('Using slice height width', '100%', 200)}}
+{{EmbedLiveSample('using_slice_when_height_width', '100%', 200)}}
 
 ### `none` の配置値を使用
 
@@ -522,165 +681,6 @@ rect:active {
 ```
 
 {{EmbedLiveSample('Using the none alignment value', '100%', 200)}}
-
-## 要素
-
-この属性は以下の SVG 要素で使用することができます。
-
-- {{SVGElement("svg")}}
-- {{SVGElement("symbol")}}
-- {{SVGElement("image")}}
-- {{SVGElement("feImage")}}
-- {{SVGElement("marker")}}
-- {{SVGElement("pattern")}}
-- {{SVGElement("view")}}
-
-### feImage
-
-{{SVGElement('feImage')}} の場合、 `preserveAspectRatio` は参照している画像が `<feImage>` 要素で定義した矩形に収まるように定義します。
-
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">値</th>
-      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
-    </tr>
-    <tr>
-      <th scope="row">既定値</th>
-      <td><code>xMidYMid</code> <code>meet</code></td>
-    </tr>
-    <tr>
-      <th scope="row">アニメーション</th>
-      <td>可</td>
-    </tr>
-  </tbody>
-</table>
-
-### image
-
-{{SVGElement('image')}} の場合、 `preserveAspectRatio` は参照している画像が `<feImage>` 要素で定義した矩形に収まるように定義します。
-
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">値</th>
-      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
-    </tr>
-    <tr>
-      <th scope="row">既定値</th>
-      <td><code>xMidYMid</code> <code>meet</code></td>
-    </tr>
-    <tr>
-      <th scope="row">アニメーション</th>
-      <td>可</td>
-    </tr>
-  </tbody>
-</table>
-
-### marker
-
-{{SVGElement('marker')}} の場合、 `preserveAspectRatio` は、要素のビューポートに合わせて一様に変倍する必要があるかどうかを示します。
-
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">値</th>
-      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
-    </tr>
-    <tr>
-      <th scope="row">既定値</th>
-      <td><code>xMidYMid</code> <code>meet</code></td>
-    </tr>
-    <tr>
-      <th scope="row">アニメーション</th>
-      <td>可</td>
-    </tr>
-  </tbody>
-</table>
-
-### pattern
-
-{{SVGElement('pattern')}} の場合、 `preserveAspectRatio` は、要素のビューポートに合わせて一様に変倍する必要があるかどうかを示します。
-
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">値</th>
-      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
-    </tr>
-    <tr>
-      <th scope="row">既定値</th>
-      <td><code>xMidYMid</code> <code>meet</code></td>
-    </tr>
-    <tr>
-      <th scope="row">アニメーション</th>
-      <td>可</td>
-    </tr>
-  </tbody>
-</table>
-
-### svg
-
-{{SVGElement('svg')}} の場合、 `preserveAspectRatio` は、要素のビューポートに合わせて一様に変倍する必要があるかどうかを示します。
-
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">値</th>
-      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
-    </tr>
-    <tr>
-      <th scope="row">既定値</th>
-      <td><code>xMidYMid</code> <code>meet</code></td>
-    </tr>
-    <tr>
-      <th scope="row">アニメーション</th>
-      <td>可</td>
-    </tr>
-  </tbody>
-</table>
-
-### symbol
-
-{{SVGElement('symbol')}} の場合、 `preserveAspectRatio` は、要素のビューポートに合わせて一様に変倍する必要があるかどうかを示します。
-
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">値</th>
-      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
-    </tr>
-    <tr>
-      <th scope="row">既定値</th>
-      <td><code>xMidYMid</code> <code>meet</code></td>
-    </tr>
-    <tr>
-      <th scope="row">アニメーション</th>
-      <td>可</td>
-    </tr>
-  </tbody>
-</table>
-
-### view
-
-{{SVGElement('view')}} の場合、 `preserveAspectRatio` は、要素のビューポートに合わせて一様に変倍する必要があるかどうかを示します。
-
-<table class="properties">
-  <tbody>
-    <tr>
-      <th scope="row">値</th>
-      <td><strong>&#x3C;align> &#x3C;meetOrSlice>?</strong></td>
-    </tr>
-    <tr>
-      <th scope="row">既定値</th>
-      <td><code>xMidYMid</code> <code>meet</code></td>
-    </tr>
-    <tr>
-      <th scope="row">アニメーション</th>
-      <td>可</td>
-    </tr>
-  </tbody>
-</table>
 
 ## 仕様書
 
