@@ -3,7 +3,7 @@ title: CSSNumericValue.parse()
 slug: Web/API/CSSNumericValue/parse_static
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}}
 
 **`parse()`** は {{domxref("CSSNumericValue")}} インターフェイスのメソッドで、値の文字列をメンバーが値と単位となっているオブジェクトに変換します。
 

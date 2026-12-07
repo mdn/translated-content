@@ -5,7 +5,7 @@ l10n:
   sourceCommit: f2efc69d9d59a3306b3947963e17ba064a0c74df
 ---
 
-{{APIRef("CSS Typed OM")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`CSSUnparsedValue.forEach()`** メソッドは、指定された関数を、{{domxref('CSSUnparsedValue')}} オブジェクトのそれぞれの要素に対して実行します。
 
