@@ -1,16 +1,17 @@
 ---
-title: Notification.requireInteraction
+title: "Notification: requireInteraction プロパティ"
+short-title: requireInteraction
 slug: Web/API/Notification/requireInteraction
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: aa8fa82a902746b0bd97839180fc2b5397088140
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{SecureContext_Header}}{{SeeCompatTable}}
+{{APIRef("Web Notifications")}}{{SecureContext_Header}} {{AvailableInWorkers}}
 
 **`requireInteraction`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、ユーザーがクリックするか閉じるかするまで、通知が自動的に閉じずに残るべきであることを示す論理値を返します。
 
 > [!NOTE]
-> これは最初に、 {{domxref("Notification.Notification()")}} コンストラクターの option オブジェクトの `requireInteraction` が `true` の状態で生成されたときに設定されることがあります。
+> このプロパティの値は、{{domxref("Notification.Notification", "Notification()")}} コンストラクターのオプションオブジェクトで `requireInteraction` を `true` に設定して通知を作成するときに設定できます。
 
 ## 値
 

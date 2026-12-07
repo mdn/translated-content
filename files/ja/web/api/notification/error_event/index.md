@@ -1,22 +1,27 @@
 ---
 title: "Notification: error イベント"
+short-title: error
 slug: Web/API/Notification/error_event
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{securecontext_header}}
+{{APIRef("Web Notifications")}}{{securecontext_header}} {{AvailableInWorkers}}
 
-**`error`** イベントは {{domxref("Notification")}} インターフェイスのイベントで、 {{domxref("Notification")}} が失敗したとき (多くの場合は通知の表示が阻止されたというエラーの場合) に発生します。
+**`error`** は {{domxref("Notification")}} インターフェイスのイベントで、{{domxref("Notification")}} に問題が起きたときに発生します（多くの場合、通知の表示を妨げるエラーです）。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} のようなメソッドで使うか、イベントハンドラープロパティを設定するかしてください。
+{{domxref("EventTarget/addEventListener", "addEventListener()")}} でこのイベント名を使用してください。
 
-```js
-addEventListener("error", (event) => {});
+```js-nolint
+addEventListener("error", (event) => { })
+```
 
-onerror = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入してください。
+
+```js-nolint
+onerror = (event) => { }
 ```
 
 ## イベント型
@@ -33,5 +38,4 @@ onerror = (event) => {};
 
 ## 関連情報
 
-- {{domxref("Notification")}}
 - [通知 API の使用](/ja/docs/Web/API/Notifications_API/Using_the_Notifications_API)

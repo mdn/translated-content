@@ -32,7 +32,7 @@ expression;
 - [`import()`](/ja/docs/Web/JavaScript/Reference/Operators/import)
 - [`yield`](/ja/docs/Web/JavaScript/Reference/Operators/yield) および [`yield*`](/ja/docs/Web/JavaScript/Reference/Operators/yield*)
 
-他にも副次的な効果がある場合があるものとして、[ゲッター](/ja/docs/Web/JavaScript/Reference/Functions/get)の呼び出しや[型変換](/ja/docs/Web/JavaScript/Guide/Data_structures#型変換)の実行があります。
+他にも副次的な効果がある場合があるものとして、[ゲッター](/ja/docs/Web/JavaScript/Reference/Functions/get)の呼び出しや[型変換](/ja/docs/Web/JavaScript/Guide/Data_structures#型の強制変換)の実行があります。
 
 ### 禁止されている式
 

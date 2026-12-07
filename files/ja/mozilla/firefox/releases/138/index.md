@@ -106,7 +106,7 @@ Firefox 138 は、米国時間 [2025 年 4 月 29 日](https://whattrainisitnow.
   {{cssxref("::details-content")}} や {{cssxref("::file-selector-button")}} などの [要素に裏づけられた擬似要素](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-elements#element-backed_pseudo-elements) に、{{cssxref("::first-letter")}} や {{cssxref("::before")}} などの [擬似要素](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-elements) を追加可能にする作業を始めました ([Firefox bug 1953557](https://bugzil.la/1953557))。
 
   > [!NOTE]
-  > この機能の設定項目は、対象の要素に裏づけられた擬似要素に依存します。例: [`::details-content`](/ja/docs/Mozilla/Firefox/Experimental_features#details-content_pseudo-element)。
+  > この機能は、対象の要素に裏づけられた擬似要素に対応していることが前提です。例えば {{cssxref("::details-content")}} は、`layout.css.details-content.enabled` の設定項目で有効になります。
 
 - **削除予定の `MutationEvent`**: `dom.mutation_events.enabled`
 

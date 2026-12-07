@@ -108,7 +108,7 @@ XSLT スタイルシートは、最終的な出力を生成するためのすべ
 例を試してみましょう。
 
 1. ファイルシステム上にディレクトリーを作成し、その中に上記の `example.xml` と `example.xsl` を作成します。
-2. ファイルのあるディレクトリーで[ローカルサーバーを起動](/ja/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server#running_a_simple_local_http_server)します。
+2. ファイルのあるディレクトリーで[ローカルサーバーを起動](/ja/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server#ローカル_http_サーバーの実行)します。
    これにより、あたかもインターネット上でホスティングされているかのように、ディレクトリー内のファイルを閲覧することができます。
 
    > [!WARNING]

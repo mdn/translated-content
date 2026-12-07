@@ -49,7 +49,7 @@ slug: Mozilla/Firefox/Releases/101
 
 ### WebDriver conformance (WebDriver BiDi, Marionette)
 
-このリリースの Firefox から、[WebDriver BiDi](https://wiki.mozilla.org/WebDriver/RemoteProtocol/WebDriver_BiDi) プロトコルがデフォルトで有効になりました。WebDriver BiDi セッションは WebDriver クラシック (geckodriver、Marionette) を使用して、新しい WebDriver セッションを生成するときに [`webSocketURL` capability](/ja/docs/Web/WebDriver/Capabilities/webSocketUrl) を `true` に設定することで要求できます。同じ機能に、BiDi クライアントが接続するための WebSocket エンドポイントも含まれています。
+このリリースの Firefox から、[WebDriver BiDi](https://wiki.mozilla.org/WebDriver/RemoteProtocol/WebDriver_BiDi) プロトコルがデフォルトで有効になりました。WebDriver BiDi セッションは WebDriver クラシック (geckodriver、Marionette) を使用して、新しい WebDriver セッションを生成するときに [`webSocketURL` capability](/ja/docs/Web/WebDriver/Reference/Capabilities/webSocketUrl) を `true` に設定することで要求できます。同じ機能に、BiDi クライアントが接続するための WebSocket エンドポイントも含まれています。
 
 以下のコマンドやイベントを使用できます:
 
