@@ -21,7 +21,7 @@ l10n:
 
 ### 主要概念
 
-- {{cssxref("at-rule", "アットルール")}}
+- [アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)
 - [文字エスケープ](/ja/docs/Web/CSS/Reference/Values/custom-ident#エスケープ文字)
 - [CSS コメント](/ja/docs/Web/CSS/Guides/Syntax/Comments)
 - [CSS 宣言](/ja/docs/Web/API/CSS_Object_Model/CSS_Declaration)
@@ -34,7 +34,7 @@ l10n:
 
 - {{glossary("CSS descriptor", "CSS 記述子")}}
 - {{glossary("Parse", "構文解析")}}
-- {{glossary("Stylesheet", "スタイルシート")}}
+- {{glossary("Style_sheet", "スタイルシート")}}
 - {{glossary("Whitespace", "ホワイトスペース")}}
 
 ## ガイド
