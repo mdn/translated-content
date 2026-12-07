@@ -23,14 +23,22 @@ slug: Web/SVG/Reference/Attribute/shape-rendering
 
 ## 示例
 
-```xml
-<svg xmlns="http://www.w3.org/2000/svg"
-  version="1.1" width="100" height="100"
-  shape-rendering="optimizeSpeed"><!-- 这个示例在 Firefox 下看区别更明显 -->
+```css hidden
+html,
+body,
+svg {
+  height: 100%;
+}
 ```
 
-| shape-rendering: geometricPrecision:![shape-rendering:geometricPrecision](http://download.g63.ru/svg/shape-rendering-geometricPrecision.svg) | shape-rendering: optimizeSpeed![shape-rendering:optimizeSpeed](http://download.g63.ru/svg/shape-rendering-optimizeSpeed.svg) |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+```html
+<svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="100" shape-rendering="geometricPrecision" />
+  <circle cx="320" cy="100" r="100" shape-rendering="crispEdges" />
+</svg>
+```
+
+{{EmbedLiveSample('示例', 420, 220)}}
 
 同样，你也可以在 CSS 样式中使用 shape-rendering:
 
@@ -44,7 +52,7 @@ slug: Web/SVG/Reference/Attribute/shape-rendering
 
 下面的元素可以使用这个属性
 
-- [Shape elements](/zh-CN/docs/Web/SVG/Reference/Element#shape) »
+- [Shape elements](/zh-CN/docs/Web/SVG/Reference/Element#形状元素) »
 
 ## 规范
 
