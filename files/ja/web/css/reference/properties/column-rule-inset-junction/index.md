@@ -3,7 +3,7 @@ title: "`column-rule-inset-junction` プロパティ"
 short-title: column-rule-inset-junction
 slug: Web/CSS/Reference/Properties/column-rule-inset-junction
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -66,6 +66,7 @@ column-rule-inset-junction: overlap-join 10px;
 }
 #example-element i {
   background-color: #efefef;
+  color: #333333;
   padding: 1em;
 }
 ```
@@ -137,7 +138,7 @@ column-rule-inset-junction: unset;
 
 ### 基本的な使い方
 
-この例では、`column-rule-inset-junction` を設定して、フレックスコンテナー内の接合区間の先頭側と末尾側の端点を内側にずらす方法を示します。
+この例では、`column-rule-inset-junction` を設定して、フレックスコンテナー内の列間罫の接合区間の端を内側にずらす方法を示します。
 
 #### HTML
 
@@ -275,7 +276,7 @@ inset.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic usage", "", "330")}}
 
-インセットの大きさを変更してみてください。右側の例では、列間罫が縦に続く 1 つの区間になっており、キャップ端点は 2 つありますが、接合端点はありません。そのため、`column-rule-inset-junction` の値を変更しても、この例には影響しません。
+インセットの大きさを変更してみてください。このプロパティは、複数の区間に分割された列間罫にのみ影響します。列間罫がコンテナーの高さ全体にわたる単一の区間である場合、その区間には 2 つのキャップ端点があり、接合端点はないため、`column-rule-inset-junction` の値を変更しても影響しません。
 
 ### グリッドレイアウトの場合
 
@@ -445,4 +446,5 @@ endSize.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets) ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

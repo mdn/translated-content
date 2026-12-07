@@ -1,49 +1,49 @@
 ---
-title: Firefox 3 のためのウェブアプリケーションの更新
+title: Firefox 3 向けウェブアプリケーションの更新
 slug: Mozilla/Firefox/Releases/3/Updating_web_applications
 l10n:
-  sourceCommit: a35e5b74ecbe13a768edf765a4666fb81a5153a1
+  sourceCommit: ca26363fcc6fc861103d40ac0205e5c5b79eb2fa
 ---
 
-来たる Firefox 3 では、あなたが利用したいであろう新機能と同様に、ウェブサイトやウェブアプリケーションに影響するであろう多くの変更が施されています。この記事は Firefox 3 を最大限活用するためにあなたのコンテンツを更新する作業の出発点となるでしょう。
+次期 Firefox 3 には、ウェブサイトやウェブアプリケーションに影響する可能性のある変更がいくつかあるほか、活用できる新機能も追加されます。この記事は、Firefox 3 を最大限に活用できるようコンテンツを更新する際の出発点になります。
 
 ## DOM の変更
 
-外部の文書から移入したノードは、現在の文書に挿入する前に [`document.importNode()`](/ja/docs/Web/API/Document/importNode) を使ってクローンを作る (あるいは [`document.adoptNode()`](/ja/docs/Web/API/Document/adoptNode) を使って取り込む) べきです。[`Node.ownerDocument`](/ja/docs/Web/API/Node/ownerDocument) 問題の詳細については [W3C DOM FAQ](https://www.w3.org/DOM/faq.html#ownerdoc) を参照してください。
+外部文書のノードを現在の文書に挿入する前に、[`document.importNode()`](/ja/docs/Web/API/Document/importNode) を使って複製するか、[`document.adoptNode()`](/ja/docs/Web/API/Document/adoptNode) を使って取り込んでください。[`Node.ownerDocument`](/ja/docs/Web/API/Node/ownerDocument) に関する問題について詳しくは、[W3C DOM FAQ](https://www.w3.org/DOM/faq.html#ownerdoc)<sup>(英語)</sup>を参照してください。
 
-Firefox では現在このルールを強制していません。Firefox 3 の開発中には強制していた時期もありましたが、このルールを強制すると多くのサイトが機能しなくなってしまうため取りやめになりました。将来的な互換性を高めるため、ウェブ開発者にはこのルールに従ってコードを修正することを推奨します。
+Firefox は現在このルールを強制していません（Firefox 3 の開発中には一時期強制していましたが、このルールを強制すると多くのサイトで問題が起きるためです）。将来の互換性を高めるため、ウェブ開発者にはコードを修正してこのルールに従うことを推奨します。
 
 ## HTML の変更
 
 ### 文字セット継承に対する変更
 
-Firefox 3 では、frame や iframe が親の文字セットを継承できてしまうセキュリティ上のバグが修正されています。これにより、場合によっては問題が起こる可能性があります。フレームが親の文字セットを継承できるのは、フレームと親がともに同じサーバーから読み込まれている場合に限られます。もしあなたのページが、他のサーバーから読み込まれたフレームが同じ文字セットを継承することを前提に作られているなら、フレームの HTML を更新して文字セットを明確に指定するべきです。
+Firefox 3 では、フレームや `<iframe>` 要素が親の文字セットを継承できてしまうセキュリティ上のバグが修正されました。これにより、場合によっては問題が起こる可能性があります。フレームが親の文字セットを継承できるのは、フレームと親がともに同じサーバーから読み込まれた場合に限られます。他のサーバーから読み込まれたフレームが親と同じ文字セットを継承することを前提としている場合は、フレームの HTML を更新して文字セットを明示してください。
 
 ### SCRIPT 要素に対する変更
 
-`text/html` 文書における `<script>` 要素は、たとえ 間に内容を含めなくても、HTML 4 文書における閉じタグである `</script>` を必要とするようになりました。以前のバージョンの Firefox では、以下のようにすることが可能でした。
+HTML 4 文書の `text/html` 内では、`<script>` 要素の間に内容がない場合でも、終了タグ `</script>` が必要になりました。以前のバージョンの Firefox では、次のように記述できました。
 
 ```html
 <script … />
 ```
 
-マークアップは HTML の仕様に従わなければならず (それが実際に HTML である場合)、以下のように実際に閉じなければならなくなりました。
+実際に HTML である場合、マークアップは HTML 仕様に従い、次のように終了タグで閉じる必要があります。
 
 ```html
 <script …></script>
 ```
 
-これは互換性とセキュリティの両方を改善します。
+これにより、互換性とセキュリティの両方が向上します。
 
 ## CSS の変更
 
-### em、ex 単位に基づいた font-size に対する変更
+### `em`、`ex` 単位に基づく `font-size` の変更
 
-em、ex 単位での font-size の値はユーザーの最小フォントサイズ設定の影響を受けていました。例えば、フォントが最小フォントサイズより大きく表示されるなら、em と ex 単位で font-size を指定されたフォントは最小フォントサイズ設定に従って拡大されるでしょう。これは割合に基づいたフォントサイズの振る舞いと矛盾していました。
+以前は、`em` 単位または `ex` 単位で指定した `font-size` の値が、ユーザーの最小フォントサイズ設定の影響を受けていました。例えば、最小フォントサイズ設定によってフォントが大きく表示されると、そのフォントサイズを基準とする `em` 単位や `ex` 単位もそれに応じて大きくなっていました。これは、パーセントで指定したフォントサイズの動作と一貫しませんでした。
 
-em 及び ex 単位での font-size の値は、ユーザーの最小フォントサイズの影響を受けることなく、"意図されたフォントサイズ" に基づくようになりました。言い換えれば、フォントサイズは常にデザイナーの意図に従って計算され、その後に最小フォントサイズのための調整が行われるようになったということです。
+`em` 単位または `ex` 単位で指定した `font-size` の値は、ユーザーの最小フォントサイズの影響を受けない「意図されたフォントサイズ」に基づくようになりました。つまり、フォントサイズは常にデザイナーの意図に従って計算され、その後で最小フォントサイズに合わせて調整されます。
 
-[Firefox バグ 434718](https://bugzil.la/434718)、特にその [添付ファイル 322943](https://bug434718.bmoattachments.org/attachment.cgi?id=322943) をデモとしてを参照してください (違いを見るためには、最小フォントサイズ >= 6 で見る必要があります)。 (これはバグテンプレートについて言っているのではありません。このリンクは Bugzilla のバグではなく、Bugzilla の添付ファイルを指しています。添付ファイルの番号をバグ番号として使用すると、意味を成しません。) Firefox 2 では、em ベースのフォントサイズが最小フォントサイズに「跳ね返る」ため、2 つのボックスカスケードの動作が異なります)。
+[Firefox バグ 434718](https://bugzil.la/434718) を参照してください。特に、デモ用の [添付ファイル 322943](https://bug434718.bmoattachments.org/attachment.cgi?id=322943) はバグテンプレートの対象ではありません。このリンクは Bugzilla のバグではなく添付ファイルを指しているため、添付ファイル番号をバグ番号として使うと誤りになります。違いを見るには、最小フォントサイズを 6 以上に設定してください。Firefox 2 では、`em` 単位の `font-size` が最小フォントサイズの影響を受けて「跳ね返る」ため、2 つのボックスのカスケードの動作が異なります。
 
 ## セキュリティに関する変更
 
@@ -51,22 +51,22 @@ em 及び ex 単位での font-size の値は、ユーザーの最小フォン�
 
 Firefox のこれまでのバージョンでは、ウェブページは `chrome://` プロトコルを使ってクロームからスクリプトや画像を読み込むことが可能でした。特に、このような仕様によって、アドオンがインストールされているかどうかをサイトが判別することが可能でした。これは、ブラウザーにセキュリティ機能を追加するアドオンを回避して、ユーザーのセキュリティを侵害するのに利用される恐れがありました。
 
-Firefox 3 では、ウェブコンテンツは `chrome://browser/` および `chrome://toolkit/` 以下にあるコンテンツに限ってアクセスできます。これらのファイルはウェブコンテンツからアクセスされることを意図したものです。他のクロームコンテンツはすべて、ウェブからのアクセスが禁止されます。
+Firefox 3 では、ウェブコンテンツは `chrome://browser/` および `chrome://toolkit/` 以下の項目にのみアクセスできます。これらのファイルはウェブコンテンツからアクセスできるよう意図されたものです。それ以外の chrome コンテンツには、ウェブからアクセスできなくなりました。
 
-ただし、拡張機能が、内部のコンテンツをウェブからアクセス可能にする方法があります。その方法とは、以下のように、`chrome.manifest` ファイルに特別なフラグを指定することです。
+ただし、拡張機能のコンテンツをウェブからアクセス可能にする方法があります。例えば、`chrome.manifest` ファイルに次のような特別なフラグを指定します。
 
+```plain
+content my-package location/ contentaccessible=yes
 ```
-content mypackage location/ contentaccessible=yes
-```
 
-これは頻繁に必要となるものではありませんが、ウェブからのアクセスが必要な、まれなケースのために用意されています。Firefox はユーザーに拡張が `contentaccessible` フラグをこのような方法で用いることで潜在的セキュリティリスクになることを警告するかもしれないことに注意してください。
+このフラグが必要になることはまれですが、必要な場合に利用できます。このように拡張機能で `contentaccessible` フラグを使うと潜在的なセキュリティリスクとなるため、Firefox がユーザーに警告することがあります。
 
 > [!NOTE]
-> Firefox 2 では `contentaccessible` フラグが認識されない (フラグを含む行全体が無視されてしまう) ことから、アドオンを Firefox 2 と Firefox 3 の両方に対応させたい場合は、以下のように指定します。```
-> content mypackage location/
-> content mypackage location/ contentaccessible=yes
+> Firefox 2 では `contentaccessible` フラグが認識されず、フラグを含む行全体が無視されます。そのため、Firefox 2 と Firefox 3 の両方に対応するアドオンを作る場合は、次のように記述してください。
 >
-> ```
+> ```bash
+> content my-package location/
+> content my-package location/ contentaccessible=yes
 >
 > ```
 
@@ -76,7 +76,7 @@ Firefox のこれまでのバージョンでは、ユーザーがファイルを
 
 ### フレーム内でのリモート JAR の使用
 
-他のドメインから読み込んだ JAR ファイル内のコードの使用は、フレーム内では許可されなくなりました。これによって[潜在的な攻撃ベクトル](https://www.mozilla.org/en-US/security/advisories/mfsa2008-23/)を軽減することができます。
+他のドメインから読み込んだ JAR ファイル内のコードは、フレーム内で使用できなくなりました。これにより、[潜在的な攻撃経路](https://www.mozilla.org/en-US/security/advisories/mfsa2008-23/)<sup>(英語)</sup>を軽減できます。
 
 ### file: URI の同一オリジンポリシーの変更
 
@@ -84,10 +84,10 @@ file: URI の同一オリジンポリシーが Firefox 3 で変更されまし�
 
 ## JavaScript の変更
 
-Firefox 3 は [JavaScript 1.8](/ja/docs/New_in_JavaScript_1.8) をサポートします。ウェブサイトやウェブアプリケーションの更新が必要となりうる重要な変更点としては、時代遅れであり非標準の `Script` オブジェクトがサポートされなくなることが挙げられます。これは `<script>` タグではなく、標準化されることのなかった JavaScript オブジェクトのことです。どちらにしても使用していた可能性は低いでしょうから、これが問題になることは恐らくないでしょう。
+Firefox 3 は [JavaScript 1.8](https://web.archive.org/web/20210224081539/https://developer.mozilla.org/en-US/docs/Archive/Web/JavaScript/New_in_JavaScript/1.8)<sup>(英語)</sup> に対応しています。ウェブサイトやウェブアプリケーションの更新が必要になる可能性がある重要な変更点として、廃止された標準外の `Script` オブジェクトに対応しなくなりました。これは `<script>` 要素ではなく、標準化されたことのない JavaScript オブジェクトです。おそらく使用したことはないでしょうから、通常は対応する必要はありません。
 
 ## 関連情報
 
-- [開発者向け Firefox 3](/ja/docs/Mozilla/Firefox/Releases/3)
-- [JavaScript 1.8 の新機能](/ja/docs/New_in_JavaScript_1.8)
-- [Firefox 3 のための拡張機能の更新](/ja/docs/Mozilla/Firefox/Releases/3/Updating_extensions)
+- [Firefox 3 開発者向けリリースノート](/ja/docs/Mozilla/Firefox/Releases/3)
+- [JavaScript 1.8 の新機能](https://web.archive.org/web/20210224081539/https://developer.mozilla.org/en-US/docs/Archive/Web/JavaScript/New_in_JavaScript/1.8)<sup>(英語)</sup>
+- [Firefox 3 向け拡張機能の更新](/ja/docs/Mozilla/Firefox/Releases/3/Updating_extensions)

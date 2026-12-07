@@ -3,14 +3,14 @@ title: "`row-rule-break` プロパティ (CSS)"
 short-title: row-rule-break
 slug: Web/CSS/Reference/Properties/row-rule-break
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-**`row-rule-break`** は [CSS](/ja/docs/Web/CSS) のプロパティで、行間罫が列のギャップ（隙間）と交差する箇所で、その行間罫を区間に分割する動作を設定します。
+**`row-rule-break`** は [CSS](/ja/docs/Web/CSS) のプロパティで、行間罫が列の隙間と交差する箇所で、その行間罫を区間に分割する動作を設定します。
 
-{{InteractiveExample("CSS Demo: rule")}}
+{{InteractiveExample("CSS Demo: row-rule-break")}}
 
 ```css interactive-example-choice
 row-rule-break: none;
@@ -73,7 +73,7 @@ row-rule-break: intersection;
 ## 構文
 
 ```css
-/* キーワード */
+/* キーワード値 */
 row-rule-break: none;
 row-rule-break: normal;
 row-rule-break: intersection;
@@ -91,29 +91,29 @@ row-rule-break: unset;
 このプロパティは、以下のリストにある単一のキーワードで指定します。
 
 - `none`
-  - : 行間罫が列のギャップと交差する場合でも、行間罫が途切れることはありません。つまり、連続した行間罫が、コンテナーの高さ全体にわたって、端から端まで描画されます。
+  - : 行間罫が列の隙間と交差する場合でも、行間罫が途切れることはありません。つまり、連続した行間罫が、コンテナーの高さ全体にわたって、端から端まで描画されます。
 - `normal`
-  - : グリッドコンテナーおよびフレックスコンテナーでは、`none` と同様に動作します。段組みでは、`none` と同様に動作します。これがデフォルト値です。
+  - : グリッドコンテナー、フレックスコンテナー、段組みレイアウトでは、`none` と同じように動作します。これがデフォルト値です。
 - `intersection`
-  - : 行間罫は、列のギャップと交差するたびに途切れます。行間罫の区間は、コンテナーとギャップの端で始まったり終わったりします。
+  - : 行間罫は、列の隙間と交差するたびに途切れます。行間罫の区間は、コンテナーと隙間の端で始まったり終わったりします。
 
 ## 解説
 
-`row-rule-break` プロパティは、行間罫が列のギャップを横切る際に、その線を複数の区間に分割するかどうかを指定します。
+`row-rule-break` プロパティは、行間罫が列の隙間を横切る際に、その線を複数の区間に分割するかどうかを指定します。
 
-行間罫は、行のギャップに 1 つ以上の区間として描画されます。この区間は、別個の行にある隣接するグリッドアイテムの間、フレックスレイアウトにおいて {{cssxref("flex-direction")}} に応じてフレックスアイテムまたはフレックス行の間、段組みレイアウトにおいて {{cssxref("column-height")}} で複数の段の行が生成している場合の段の行の間に現れます。
+行間罫は、行の隙間に 1 つ以上の区間として描画されます。区間が現れる場所はレイアウトによって異なります。グリッドでは別々の行にある隣接するグリッドアイテムの間、フレックスレイアウトでは {{cssxref("flex-direction")}} に応じてフレックスアイテムまたはフレックス行の間です。段組みレイアウトでは、{{cssxref("column-height")}} によって段の複数の行が生成される場合に、隣接する段の行の間に現れます。
 
-`row-rule-break` プロパティは、区切りが発生するかどうかのみを決定します。デフォルトでは、それぞれの区間がギャップの端（またはコンテナーの端）で始まったり終わったりするため、行間罫の区間の切れ目（または空間）は、列のギャップの幅と同じになります。ギャップが `0` の場合、この区切りは表示されないことがあります。両端の位置は、{{cssxref("row-rule-inset")}} プロパティで制御できます。
+`row-rule-break` プロパティは、区切りが発生するかどうかのみを決定します。デフォルトでは、行間罫の区間は隙間の端（またはコンテナーの端）で始まり、終わります。そのため、区間の切れ目（空間）の幅は列の隙間と同じです。列の隙間が `0` の場合、この区切りは表示されないことがあります。両端の位置は、{{cssxref("row-rule-inset")}} プロパティで制御できます。
 
 `row-rule-break` が `none` に設定されている場合、切れ目は発生せずに行間罫は連続し、`row-rule-inset` の値は、コンテナーの端にある行間罫の左右の端にのみ影響します。切れ目がある場合、`row-rule-inset` プロパティは、各行間罫の区間の開始点と終了点に影響します。
 
 `row-rule-break` プロパティは、{{cssxref("column-rule-break")}} プロパティと同様に、{{cssxref("rule-break")}} 一括指定を使用して設定できます。
 
-行間罫がデフォルトで単一の連続した区間で構成されるか、列のギャップと交差する際に区切られる複数の区間で構成されるかは、コンテナーの種類によって異なります。
+行間罫がデフォルトで単一の連続した区間で構成されるか、列の隙間と交差する際に区切られる複数の区間で構成されるかは、コンテナーの種類によって異なります。
 
 ### グリッドコンテナー
 
-グリッドコンテナーでは、デフォルトで、行間罫の区間は、目に見える「十字」の交差部分を通って連続します。`row-rule-break: intersection` を設定すると、本来なら交差するはずの区間が、列のギャップごとに強制的に区切られるようになります。
+グリッドコンテナーでは、デフォルトで、行間罫の区間は、目に見える「十字」の交差部分を通って連続します。`row-rule-break: intersection` を設定すると、本来なら交差するはずの区間が、列の隙間ごとに強制的に区切られるようになります。
 
 ```html-nolint hidden
 <h1>グリッドでのデフォルトの罫線分割</h1>
@@ -163,15 +163,27 @@ h2 {
   background-color: lime;
   height: 30px;
 }
+
+@layer no-support {
+  @supports not (row-rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは row-rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
+}
 ```
 
 {{EmbedLiveSample("grid containers", "", "240")}}
 
-デフォルトで、行間罫は途切れません。チェックボックスをオンにすると、`row-rule-break` が `intersection` に設定され、本来は連続するる線がすべての「交差」箇所で途切れるようになります。デフォルトでは、区間の間隔は {{cssxref("column-gap")}} の幅に設定されており、この場合では `20px` に設定されています。
+デフォルトで、行間罫は途切れません。チェックボックスをオンにすると、`row-rule-break` が `intersection` に設定され、本来は連続する線がすべての「交差」箇所で途切れるようになります。デフォルトでは、区間の間隔は {{cssxref("column-gap")}} の幅に設定されており、この場合は `20px` です。
 
 ### フレックスコンテナー
 
-フレックスボックスでは、横書きにおいて `flex-direction` が `row` または `row-reverse` の場合、行間罫が連続し、列の区間は行のギャップの端で始まったり終わったりします。`flex-direction` が `column` または `column-reverse` の場合、列間罫が連続し、行の区間は列のギャップの端で始まったり終わったりします。
+フレックスボックスでは、横書きにおいて `flex-direction` が `row` または `row-reverse` の場合、行間罫が連続し、列の区間は行の隙間の端で始まったり終わったりします。`flex-direction` が `column` または `column-reverse` の場合、列間罫が連続し、行の区間は列の隙間の端で始まったり終わったりします。
 
 ```html-nolint hidden
 <h1>フレックスボックスでのデフォルトの罫線分割</h1>
@@ -252,6 +264,18 @@ section {
   background-color: lime;
   flex: 1 1 auto;
   height: 30px;
+}
+
+@layer no-support {
+  @supports not (row-rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは row-rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
 }
 ```
 
@@ -341,11 +365,23 @@ li {
 label {
   margin-right: 20px;
 }
+
+@layer no-support {
+  @supports not (row-rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは row-rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
+}
 ```
 
 {{EmbedLiveSample("multi-col containers", "", "540")}}
 
-`intersection` を選択すると、行間罫は列のギャップに到達するたびに区間に分割され、それぞれの区間はギャップの端で始まったり終わったりします。開始位置と終了位置は、`row-rule-inset` プロパティで変更可能です。
+`intersection` を選択すると、行間罫は列の隙間に到達するたびに区間に分割され、それぞれの区間は隙間の端で始まったり終わったりします。開始位置と終了位置は、`row-rule-inset` プロパティで変更可能です。
 
 ## 公式定義
 
@@ -359,11 +395,11 @@ label {
 
 ### 基本的な使い方
 
-この例では、`row-rule-break` プロパティを使用して、グリッドコンテナー内で罫線をそれぞれの区間に分割するので、行間罫は列のギャップの間に作成されます。`column-gap` プロパティを変更すると、区間のサイズが変わります。
+この例では、`row-rule-break` プロパティを使用して、グリッドコンテナー内で罫線をそれぞれの区間に分割するので、行間罫は列の隙間の間に作成されます。`column-gap` プロパティを変更すると、区間のサイズが変わります。
 
 #### HTML
 
-50 件のアイテムからなるリストと、列のギャップの幅を変更するためのスライダーを作成します。簡潔にするため、HTML の大部分は省略しています。
+50 件のアイテムからなるリストと、列の隙間の幅を変更するためのスライダーを作成します。簡潔にするため、HTML の大部分は省略しています。
 
 ```html
 <ul>
@@ -438,7 +474,7 @@ label {
 
 #### CSS
 
-順序なしリストを 8 列のコンテナーとして定義し、{{cssxref("grid-template-columns")}} プロパティで列と行を作成し、{{cssxref("list-style-type")}} を `none` に設定して箇条書き記号を除去します。{{cssxref("gap")}} を `20px` に指定して、列間と行間に `20px` の実線の行間罫と列間罫を引く余地を確保します。最後に、行間罫がすべての交点で区間に区切られるように設定します。
+順序なしリストを 8 列のコンテナーとして定義し、{{cssxref("grid-template-columns")}} プロパティで列と行を作成し、{{cssxref("list-style-type")}} を `none` に設定して箇条書き記号を除去します。{{cssxref("gap")}} を `20px` に指定して、列と行の隙間に `20px` の実線の行間罫と列間罫を引く余地を確保します。最後に、行間罫がすべての交点で区間に区切られるように設定します。
 
 ```css live-sample___basic
 ul {
@@ -466,6 +502,17 @@ li {
   font-family: sans-serif;
   line-height: 50px;
 }
+@layer no-support {
+  @supports not (row-rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは row-rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
+}
 ```
 
 ```js hidden live-sample___basic
@@ -482,7 +529,7 @@ gap.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic", "", "600")}}
 
-列のギャップを広くすると、行の区間のギャップが広がる様子に注目してください。列のギャップを `0px` にすると、行の装飾が連続しているように表示されますが、実際はそうではありません。区間のギャップが `0px` になると目に見えないかもしれませんが、区間はその間隔の位置で始まり、終わっているため、`row-rule-inset` プロパティで設定されたオフセットは引き続き適用されます。
+列の隙間を広くすると、行の区間の隙間が広がる様子に注目してください。列の隙間を `0px` にすると、行の装飾が連続しているように表示されますが、実際はそうではありません。区間の隙間が `0px` になると目に見えないかもしれませんが、区間はその隙間の位置で始まり、終わっているため、`row-rule-inset` プロパティで設定されたオフセットは引き続き適用されます。
 
 ## 仕様書
 
@@ -500,4 +547,5 @@ gap.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

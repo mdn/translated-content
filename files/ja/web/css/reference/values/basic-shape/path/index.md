@@ -1,14 +1,14 @@
 ---
-title: CSS `path()` 関数
+title: "`path()` 関数"
 short-title: path()
 slug: Web/CSS/Reference/Values/basic-shape/path
 l10n:
-  sourceCommit: ddf85bfec1b6e43cdacb404de0c38a801c561640
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-**`path()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、[SVG パス](/ja/docs/Web/SVG/Reference/Element/path)文字列を受け取り、 [CSS シェイプ](/ja/docs/Web/CSS/Guides/Shapes)や CSS モーションパスで描かれるを図形を有効にするために使用します。`path()` 関数は、{{cssxref("basic-shape")}} データ型の値です。これは、CSS の {{cssxref("offset-path")}} および {{cssxref("clip-path")}} プロパティ、それに SVG の [`d`](/ja/docs/Web/SVG/Reference/Attribute/d) 属性で使用できます。
+**`path()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、[SVG パス](/ja/docs/Web/SVG/Reference/Element/path)文字列を受け取り、[CSS シェイプ](/ja/docs/Web/CSS/Guides/Shapes)や [CSS モーションパス](/ja/docs/Web/CSS/Guides/Motion_path)モジュールで図形を描画するために使用します。`path()` 関数は、{{cssxref("basic-shape")}} データ型の値です。これは、CSS の {{cssxref("offset-path")}} および {{cssxref("clip-path")}} プロパティ、それに SVG の [`d`](/ja/docs/Web/SVG/Reference/Attribute/d) 属性で使用できます。
 
-`path()` 関数を使用する際にはいくつかの制限があります。パスは単一の文字列として定義する必要があるため、変数（`var()` 関数）を使用して独自のパスを作成することはできません。同時に、パス内のすべての長さは暗黙的に[ピクセル](/ja/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#絶対的な長さの単位) (`px`) 単位で定義され、それ以外の単位は使用できません。[`shape()`](/ja/docs/Web/CSS/Reference/Values/basic-shape/shape) 関数は `path()` 関数よりも柔軟性があります。
+`path()` 関数を使用する際にはいくつかの制限があります。パスは単一の文字列として定義する必要があるため、変数（[`var()`](/ja/docs/Web/CSS/Reference/Values/var) 関数）を使用して独自のパスを作成することはできません。また、パス内のすべての長さには暗黙的に[ピクセル](/ja/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#絶対的な長さの単位) (`px`) 単位が使用され、それ以外の単位は使用できません。[`shape()`](/ja/docs/Web/CSS/Reference/Values/basic-shape/shape) 関数は `path()` 関数よりも柔軟性があります。
 
 {{InteractiveExample("CSS デモ: path()")}}
 
@@ -62,10 +62,10 @@ path(evenodd,"M 10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80")
   - : パス内の塗りつぶしルールです。指定可能な値は次の通りです。
     - `nonzero`: ある点が図形の内側にあるとみなされるのは、点から描画された光線がパス区間を左から右へ通過する数が右から左へ通過する数よりも多く、その結果がゼロ以外の値となる場合です。これが、`<fill-rule>` が省略された場合のデフォルト値です。
 
-    - `evenodd`: ある点が図形の内側にあるとみなされるのは、その点から引かれた光線が横切るパス区間の数が奇数の場合です。これは、光線が図形に入るたびに、同数の回数だけ出ていないことを意味し、対応する出口のない奇数の進入回数を示します。
+    - `evenodd`: ある点が図形の内側にあるとみなされるのは、その点から引かれた光線が横切るパス区間の数が奇数の場合です。つまり、光線が図形に入る回数と出る回数が一致せず、対応する出口のない進入が奇数回あることを示します。
 
     > [!WARNING]
-    > `<fill-rule>` は {{cssxref("offset-path")}} では対応しておらず、使用するとプロパティが無効になります。
+    > `<fill-rule>` は {{cssxref("offset-path")}} で対応していないため、使用するとプロパティが無効になります。
 
 - {{cssxref("string")}}
   - : 引用符に囲まれた[データ文字列](/ja/docs/Web/SVG/Reference/Attribute/d)で、[SVG パス](/ja/docs/Web/SVG/Reference/Element/path)を定義します。SVG パスデータ文字列には、[パスコマンド](/ja/docs/Web/SVG/Reference/Attribute/d#パスコマンド)が含まれており、暗黙的にピクセル単位を使用します。空のパスは無効と見なされます。
@@ -133,13 +133,21 @@ btn.addEventListener("click", () => {
 });
 ```
 
-{{EmbedLiveSample("Use as the value of offset-path", "100%", 350)}}
+{{EmbedLiveSample("using_a_path_function_as_an_offset-path_value", "100%", 350)}}
 
 ### SVG パスで d 属性の値を変更する
 
-`path()` は SVG の [`d` 属性](/ja/docs/Web/SVG/Reference/Attribute/d) の値を変更するために使用することができます。 CSS で `none` に設定することも可能です。
+`path()` は SVG の [`d` 属性](/ja/docs/Web/SVG/Reference/Attribute/d) の値を変更するために使用できます。CSS で `d` に `none` を設定することもできます。
 
-"V" マークは、 CSS のプロパティとして `d` が対応していれば、カーソルを置いたときに縦に反転します。
+ブラウザーが CSS プロパティとしての `d` に対応していれば、"V" の記号はポインターを合わせたときに垂直方向に反転します。
+
+#### HTML
+
+```html
+<svg id="svg_css_ex1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path fill="none" stroke="red" d="M20,20 L50,80 L80,20" />
+</svg>
+```
 
 #### CSS
 
@@ -156,14 +164,6 @@ svg {
 }
 ```
 
-#### HTML
-
-```html
-<svg id="svg_css_ex1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <path fill="none" stroke="red" d="M20,20 L50,80 L80,20" />
-</svg>
-```
-
 #### 結果
 
 {{EmbedLiveSample('Modify the value of the SVG path d attribute', '100%', 200)}}
@@ -178,7 +178,7 @@ svg {
 
 ## 関連情報
 
-- {{cssxref("shape-outside")}}
+- {{cssxref("border-shape")}}, {{cssxref("shape-outside")}}
 - [CSS シェイプ](/ja/docs/Web/CSS/Guides/Shapes)モジュール
 - [CSS シェイプの概要](/ja/docs/Web/CSS/Guides/Shapes/Overview)
-- [The SVG `path` syntax: an illustrated guide](https://css-tricks.com/svg-path-syntax-illustrated-guide/) - CSS-tricks (2021)
+- [The SVG `path` syntax: an illustrated guide](https://css-tricks.com/svg-path-syntax-illustrated-guide/)<sup>(英語)</sup> - CSS-tricks (2021)

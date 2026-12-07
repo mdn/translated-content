@@ -5,7 +5,7 @@ l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
-{{APIRef("Web Locks")}}
+{{APIRef("Web Locks API")}}
 
 [Web Locks API](/ja/docs/Web/API/Web_Locks_API) の **`Lock`** インターフェイスは、ロックの名前とモードを提供します。これは {{domxref('LockManager.request','LockManager.request()')}} のコールバックが受け取る新しく要求されたロックのことも、{{domxref('LockManager.query()')}} が返した動作中もしくは待機中のロックの記録のこともあります。
 

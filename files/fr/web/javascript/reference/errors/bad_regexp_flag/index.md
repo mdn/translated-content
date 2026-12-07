@@ -1,47 +1,59 @@
 ---
 title: 'SyntaxError: invalid regular expression flag "x"'
 slug: Web/JavaScript/Reference/Errors/Bad_regexp_flag
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;invalid regular expression flag&nbsp;» se produit lorsque les indicateurs d'une expression rationnelle contiennent un indicateur qui n'est pas l'un des suivants&nbsp;: `d`, `g`, `i`, `m`, `s`, `u`, `v` ou `y`. Elle peut également se produire si l'expression contient plus d'une instance d'un indicateur valide, ou lorsque les indicateurs [`u`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) et [`v`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets) sont utilisés ensemble.
 
 ## Message
 
-```
-SyntaxError: Syntax error in regular expression (Edge)
-SyntaxError: invalid regular expression flag "x" (Firefox)
-SyntaxError: Invalid regular expression flags (Chrome)
+```plain
+SyntaxError: Invalid flags supplied to RegExp constructor 'x' (basé sur le moteur V8)
+SyntaxError: Invalid regular expression flags (basé sur le moteur V8)
+SyntaxError: invalid regular expression flag x (Firefox)
+SyntaxError: Invalid flags supplied to RegExp constructor. (Safari)
+SyntaxError: Invalid regular expression: invalid flags (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-Un marqueur (_flag_) invalide est utilisé dans une expression rationnelle. Un littéral d'expression rationnelle se compose d'un motif entouré de deux barres obliques, les marqueurs sont ajoutés après la seconde barre oblique. On peut également les indiquer dans le deuxième paramètre du constructeur {{jsxref("RegExp")}}. Les marqueurs d'une expression rationnelle peuvent être utilisés séparément ou combinés, dans n'importe quel ordre. Il existe uniquement cinq marqueurs autorisés en ECMAScript.
+L'expression rationnelle contient des indicateurs invalides, ou des indicateurs valides ont été utilisés plus d'une fois dans l'expression.
 
-Pour ajouter un marqueur sur une expression rationnelle, on utilisera cette syntaxe :
+Les indicateurs valides (autorisés) sont `d`, `g`, `i`, `m`, `s`, `u`, `v` et `y`. Ils sont présentés plus en détail dans [Expressions rationnelles > Recherche avancée avec des indicateurs](/fr/docs/Web/JavaScript/Guide/Regular_expressions#recherche_avancée_avec_indicateurs).
 
-```js
-var re = /motif/marqueurs;
-```
-
-ou encore :
-
-```js
-var re = new RegExp("motif", "marqueurs");
-```
-
-| Marqueur | Description                                                                                                                                                       |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `g`      | Recherche globale.                                                                                                                                                |
-| i        | Recherche non-sensible à la casse.                                                                                                                                |
-| m        | Recherche sur plusieurs lignes.                                                                                                                                   |
-| u        | Unicode : le motif est interprété comme une suite de codets Unicode.                                                                                              |
-| y        | La recherche effectuée est « adhérente » et recherche une correspondance à la position indiquée dans la chaîne cible (cf. {{jsxref("RegExp.sticky", "sticky")}}). |
+Les indicateurs [`u`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) et [`v`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets) sont mutuellement exclusifs, ils ne peuvent donc pas être utilisés ensemble. Vous pouvez consulter les références pour comprendre quelles sont leurs différences de comportement.
 
 ## Exemples
 
-Seuls cinq marqueurs d'expression rationnelle sont valides :
+Dans un littéral d'expression rationnelle, qui consiste en un motif entouré de barres obliques, les indicateurs sont définis après la deuxième barre oblique.
+Les indicateurs d'expression rationnelle peuvent être utilisés séparément ou ensemble dans n'importe quel ordre.
+Cette syntaxe montre comment déclarer les indicateurs en utilisant le littéral d'expression rationnelle&nbsp;:
+
+```js
+const re = /motif/indicateurs;
+```
+
+Ils peuvent également être définis dans la fonction constructeur de l'objet {{JSxRef("RegExp")}} (deuxième paramètre)&nbsp;:
+
+```js
+const re = new RegExp("motif", "indicateurs");
+```
+
+Voici un exemple montrant l'utilisation uniquement des indicateurs corrects.
+
+```js example-good
+/toto/g;
+/toto/gims;
+/toto/uy;
+```
+
+Ci-dessous un exemple montrant l'utilisation de certains indicateurs invalides `t`, `r` et `c`&nbsp;:
 
 ```js example-bad
 /toto/truc;
@@ -49,35 +61,25 @@ Seuls cinq marqueurs d'expression rationnelle sont valides :
 // SyntaxError: invalid regular expression flag "t"
 ```
 
-Peut-être souhaitiez-vous créer une expression rationnelle ? Une expression qui contient deux barres obliques est interprétée comme un littéral d'expression rationnelle :
+Le code ci-dessous est incorrect, car `W`, `e` et `b` ne sont pas des indicateurs valides.
 
 ```js example-bad
-let obj = {
-  url: /docs/Web
+const obj = {
+  url: /docs/Web,
 };
 
 // SyntaxError: invalid regular expression flag "W"
 ```
 
-Peut-être souhaitiez-vous créer une chaîne de caractères ? Dans ce cas, il faut ajouter des quotes (simples ou doubles) afin de former un littéral de chaîne de caractères :
+Une expression contenant deux barres obliques est interprétée comme un littéral d'expression rationnelle.
+Il est fort probable que l'intention est de créer un littéral de chaîne de caractères, en utilisant des guillemets simples ou doubles comme indiqué ci-dessous&nbsp;:
 
 ```js example-good
-let obj = {
+const obj = {
   url: "/docs/Web",
 };
 ```
 
-### Marqueurs valides
-
-Voir le tableau ci-avant pour la liste des marqueurs autorisés pour manipuler les expressions rationnelles en JavaScript.
-
-```js example-good
-/toto/g;
-/toto/gim;
-/toto/uy;
-```
-
 ## Voir aussi
 
-- [Les expressions rationnelles](/fr/docs/Web/JavaScript/Guide/Regular_expressions)
-- [XRegEx](https://xregexp.com/flags/) – une bibliothèque relative aux expressions rationnelles qui fournit quatre nouveaux marqueurs (_flags_) (`n`, `s`, `x`, `A`)
+- Le guide [des expressions rationnelles](/fr/docs/Web/JavaScript/Guide/Regular_expressions)
