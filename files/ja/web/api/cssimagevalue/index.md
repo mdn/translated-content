@@ -22,7 +22,7 @@ _{{domxref('CSSStyleValue')}} からメソッドを継承しています。_
 `CSSImageValue` は、{{cssxref("image")}} データ型が受け付けるあらゆる種類の値を保持できます。{{cssxref("url_function", "url()")}} で指定する URL を使った画像のほか、{{cssxref("gradient/linear-gradient", "linear-gradient()")}} などの{{cssxref("gradient", "グラデーション")}}、{{cssxref("image/image", "image()")}}、{{cssxref("image/image-set", "image-set()")}}、{{cssxref("cross-fade", "cross-fade()")}}、{{cssxref("element()")}} も含みます。
 
 > [!NOTE]
-> 訳注: これは仕様の定めです。この記事の執筆時点では、どのブラウザーも `url()` を使った画像のみを `CSSImageValue` として返し、グラデーションなどは単なる {{domxref("CSSStyleValue")}} として返します（[web-platform-tests の結果](https://wpt.fyi/results/css/css-typed-om/stylevalue-normalization/normalize-image.html)）。
+> 訳注: 仕様ではこのように定められていますが、この記事の執筆時点では、どのブラウザーも `url()` を使った画像のみを `CSSImageValue` として返し、グラデーションなどは単なる {{domxref("CSSStyleValue")}} として返します（[web-platform-tests の結果](https://wpt.fyi/results/css/css-typed-om/stylevalue-normalization/normalize-image.html)）。
 
 ## 例
 
