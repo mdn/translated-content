@@ -5,7 +5,7 @@ l10n:
   sourceCommit: eab4066e72d5478de920e4020e5db71214dcffa6
 ---
 
-{{APIRef("Media Capture")}}
+{{APIRef("Media Capture and Streams")}}
 
 **`deviceId`** は {{domxref("MediaDeviceInfo")}} インターフェイスの読み取り専用プロパティで、対応する機器の識別子を表す文字列を返します。この識別子はセッション間で不変です。
 

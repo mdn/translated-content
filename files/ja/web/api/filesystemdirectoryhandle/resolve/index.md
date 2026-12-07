@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 8d965687d4c38365ac355d693e0692b9d628cc05
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
 {{domxref("FileSystemDirectoryHandle")}} インターフェイスの **`resolve()`** メソッドは、親ハンドルから指定の子エントリーへのディレクトリー名の {{jsxref('Array')}} を返します。指定された子エントリーが配列の最後の要素になります。
 

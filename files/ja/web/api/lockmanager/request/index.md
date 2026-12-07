@@ -5,7 +5,7 @@ l10n:
   sourceCommit: bcf59ab11a8c254ab4c2616943b1bd48f9f35784
 ---
 
-{{APIRef("Web Locks")}}
+{{APIRef("Web Locks API")}}
 
 {{domxref("LockManager")}} インターフェイスの **`request()`** メソッドは、名前と性質を指定する引数をとり、{{domxref('Lock')}} オブジェクトを要求します。要求された `Lock` はコールバックに渡されます。この関数自体は、ロックの解放後にコールバックの結果で解決 (または拒否) され、リクエストが中止された場合は拒否される {{jsxref('Promise')}} を返します。
 

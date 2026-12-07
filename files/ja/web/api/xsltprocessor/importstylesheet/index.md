@@ -6,7 +6,7 @@ l10n:
   sourceCommit: f8e4bb60080838e2283604c6f5ace423c7dc861e
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 `importStylesheet()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、プロセッサーに XSLT スタイルシートをインポートします。
 

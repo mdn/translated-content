@@ -6,7 +6,7 @@ l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
-{{APIRef("DOM XPath")}}
+{{APIRef("DOM")}}
 
 **`booleanValue`** は {{domxref("XPathResult")}} インターフェイスのプロパティで、 {{domxref("XPathResult.resultType")}} が `BOOLEAN_TYPE` である結果の論理値を返します。
 
