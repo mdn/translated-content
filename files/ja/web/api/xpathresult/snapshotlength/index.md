@@ -20,7 +20,7 @@ l10n:
 
 #### TYPE_ERR
 
-{{domxref("XPathResult.resultType")}} が `UNORDERED_NODE_SNAPSHOT_TYPE` または `ORDERED_NODE_SNAPSHOT_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("XPathException")}} が発生します。
+{{domxref("XPathResult.resultType")}} が `UNORDERED_NODE_SNAPSHOT_TYPE` または `ORDERED_NODE_SNAPSHOT_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("DOMException")}} が発生します。
 
 ## 例
 

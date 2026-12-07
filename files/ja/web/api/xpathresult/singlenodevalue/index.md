@@ -18,7 +18,7 @@ l10n:
 
 #### TYPE_ERR
 
-{{domxref("XPathResult.resultType")}} が `ANY_UNORDERED_NODE_TYPE` または `FIRST_ORDERED_NODE_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("XPathException")}} が発生します。
+{{domxref("XPathResult.resultType")}} が `ANY_UNORDERED_NODE_TYPE` または `FIRST_ORDERED_NODE_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("DOMException")}} が発生します。
 
 ## 例
 
