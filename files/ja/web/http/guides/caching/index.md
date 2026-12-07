@@ -2,7 +2,7 @@
 title: HTTP キャッシュ
 slug: Web/HTTP/Guides/Caching
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: b13e73fdf1fedcb837aebdd842f1a9a6adc76e10
 ---
 
 HTTP キャッシュは、リクエストに関連付けられたレスポンスを格納し、格納されたレスポンスを後続のリクエストのために再利用します。
@@ -53,7 +53,7 @@ Cache-Control: no-store, no-cache, max-age=0, must-revalidate, proxy-revalidate
 
 マネージドキャッシュは、サービス開発者が元サーバーの負荷を分散し、コンテンツを効率的に開発するために明示的に展開するものです。例えば、リバースプロキシー、CDN、キャッシュ API と組み合わせたサービスワーカーなどがあります。
 
-マネージドキャッシュの特性は、展開する製品によって異なります。ほとんどの場合、`Cache-Control` ヘッダーと自分自身で設定ファイルやダッシュボードを通してキャッシュの動作を制御することができます。
+マネージドキャッシュの特性は、展開する製品によって異なります。ほとんどの場合、[`Cache-Control`](/ja/docs/Web/HTTP/Reference/Headers/Cache-Control) ヘッダーと自分自身で設定ファイルやダッシュボードを通してキャッシュの動作を制御することができます。
 
 例えば、HTTP キャッシュ仕様書では、基本的にキャッシュを明示的に削除する方法は定義されていません。しかし、マネージドキャッシュでは、ダッシュボード操作や API 呼び出し、再起動などによって、格納されたレスポンスをいつでも削除することができます。これにより、より積極的なキャッシュ戦略が可能になります。
 
@@ -65,7 +65,7 @@ Cache-Control: no-store
 
 例えば、Varnish Cache は VCL （Varnish Configuration Language、{{Glossary("DSL/Domain_specific_language", "DSL")}} の一種）ロジックを使用してキャッシュストレージを処理しますが、サービスワーカーとキャッシュ API との組み合わせにより、JavaScript でそのロジックを作成することができます。
 
-つまり、マネージドキャッシュが意図的に `no-store` ディレクティブを無視したとしても、それを「標準に準拠していない」とみなす必要はないということです。キッチンシンクヘッダーの使用を避け、使用している管理キャッシュ機構のドキュメントを注意深く読み、使用する機構で指定された方法で適切にキャッシュを制御していることを確実に保持することです。
+つまり、マネージドキャッシュが意図的に [`no-store`](/ja/docs/Web/HTTP/Reference/Headers/Cache-Control#no-store) ディレクティブを無視したとしても、それを「標準に準拠していない」とみなす必要はないということです。キッチンシンクヘッダーの使用を避け、使用している管理キャッシュ機構のドキュメントを注意深く読み、使用する機構で指定された方法で適切にキャッシュを制御していることを確実に保持することです。
 
 なお、CDNによっては、そのCDNに対してのみ有効なヘッダーを自分自身で提供しているものもあります（`Surrogate-Control` など）。現在、これらを標準化するために [`CDN-Cache-Control`](https://httpwg.org/specs/rfc9213.html) ヘッダーを定義する作業が進められています。
 
@@ -148,7 +148,7 @@ Expires: Tue, 28 Feb 2022 22:22:22 GMT
 
 しかし、この時刻形式は解釈が難しく、多くの実装バグが見つかり、システムクロックを意図的にずらすことで問題を誘発する可能性がありました。そのため、HTTP/1.1 では `Cache-Control` に経過時間を指定する `max-age` が採用されました。
 
-`Expires` と `Cache-Control: max-age` の両方が利用できる場合は、 `max-age` を優先するように定義されています。そのため、HTTP/1.1 が広く使用されるようになった現在では `Expires` を提供する必要はありません。
+[`Expires`](/ja/docs/Web/HTTP/Reference/Headers/Expires) と [`Cache-Control: max-age`](/ja/docs/Web/HTTP/Reference/Headers/Cache-Control#max-age) の両方が利用できる場合は、 `max-age` を優先するように定義されています。そのため、HTTP/1.1 が広く使用されるようになった現在では `Expires` を提供する必要はありません。
 
 ## Vary
 
@@ -162,7 +162,7 @@ Expires: Tue, 28 Feb 2022 22:22:22 GMT
 
 しかし、同じ URL を持っていてもレスポンスのコンテンツが常に同じとは限りません。特にコンテンツネゴシエーションが行われた場合、サーバーからのレスポンスは `Accept`、`Accept-Language`、`Accept-Encoding` リクエストヘッダーの値によって変わる可能性があります。
 
-例えば、`Accept-Language: en` ヘッダーで返されてキャッシュされた英語のコンテンツに対して、`Accept-Language: ja` リクエストヘッダーがあるリクエストに対してキャッシュされたレスポンスを再利用することは望ましくありません。この場合、`Accept-Language` を `Vary` ヘッダーの値に追加することで、レスポンスが言語に基づいて別個にキャッシュされるようにすることができます。
+例えば、[`Accept-Language: en`](/ja/docs/Web/HTTP/Reference/Headers/Accept-Language) ヘッダーで返されてキャッシュされた英語のコンテンツに対して、`Accept-Language: ja` リクエストヘッダーがあるリクエストに対してキャッシュされたレスポンスを再利用することは望ましくありません。この場合、`Accept-Language` を [`Vary`](/ja/docs/Web/HTTP/Reference/Headers/Vary) ヘッダーの値に追加することで、レスポンスが言語に基づいて別個にキャッシュされるようにすることができます。
 
 ```http
 Vary: Accept-Language
@@ -179,13 +179,13 @@ Vary: Accept-Language
 
 また、（例えばレスポンシブデザインのために）ユーザーエージェントに基づいてコンテンツの最適化を提供している場合、 `Vary` ヘッダーの値に `User-Agent` を含めることができます。しかし、一般的に `User-Agent` リクエストヘッダーには非常に多くのバリエーションがあり、キャッシュが再利用される可能性を大幅に縮小します。そのため、可能であれば `User-Agent` リクエストヘッダーに基づくのではなく、機能検出に基づいて動作を変化させる方法を検討してください。
 
-キャッシュされたパーソナライズされたコンテンツが他に再利用されるのを防ぐために、クッキーを使用するアプリケーションでは、`Vary`にクッキーを指定する代わりに `Cache-Control: private` を指定する必要があります。
+キャッシュされたパーソナライズされたコンテンツが他に再利用されるのを防ぐために、クッキーを使用するアプリケーションでは、`Vary` にクッキーを指定する代わりに [`Cache-Control: private`](/ja/docs/Web/HTTP/Reference/Headers/Cache-Control#private) を指定する必要があります。
 
 ## 検証
 
 古くなったレスポンスはすぐには破棄されません。HTTPには、元のサーバーに問い合わせることで、古いレスポンスを新しいものに変換する仕組みがあります。これは**検証**、または**再認証**と呼ばれます。
 
-検証は `If-Modified-Since` または `If-None-Match` リクエストヘッダーを含む**条件付きリクエスト**を使用することで行われます。
+検証は [`If-Modified-Since`](/ja/docs/Web/HTTP/Reference/Headers/If-Modified-Since) または [`If-None-Match`](/ja/docs/Web/HTTP/Reference/Headers/If-None-Match) リクエストヘッダーを含む**条件付きリクエスト**を使用することで行われます。
 
 ### If-Modified-Since
 
@@ -228,7 +228,7 @@ Cache-Control: max-age=3600
 
 サーバーはオペレーティングシステムのファイルシステムから更新時刻を取得することができ、静的ファイルを提供する場合には相対的に容易です。しかし、いくつかの問題があります。例えば、時刻形式が複雑で解釈しにくい、分散サーバーではファイル更新時刻の同期が取りにくいなどです。
 
-このような問題を解決するために、 `ETag` レスポンスヘッダーが標準化されました。
+このような問題を解決するために、 [`ETag`](/ja/docs/Web/HTTP/Reference/Headers/ETag) レスポンスヘッダーが標準化されました。
 
 ### ETag/If-None-Match
 
@@ -272,7 +272,7 @@ If-None-Match: "33a64df5"
 
 レスポンスを再利用せず、常に最新のコンテンツをサーバーから取得したい場合は、 `no-cache` ディレクティブを使用して強制的に検証することができます。
 
-レスポンスに `Cache-Control: no-cache` を `Last-Modified` と `ETag` とともに追加することで、下記で示すように、リクエストされたリソースが更新されていればクライアントは `200 OK` レスポンスを受け取り、更新されていなければ `304 Not Modified` レスポンスを受け取ります。
+レスポンスに [`Cache-Control: no-cache`](/ja/docs/Web/HTTP/Reference/Headers/Cache-Control#no-cache) を [`Last-Modified`](/ja/docs/Web/HTTP/Reference/Headers/Last-Modified) と `ETag` とともに追加することで、下記で示すように、リクエストされたリソースが更新されていればクライアントは `200 OK` レスポンスを受け取り、更新されていなければ `304 Not Modified` レスポンスを受け取ります。
 
 ```http
 HTTP/1.1 200 OK
@@ -286,6 +286,12 @@ Cache-Control: no-cache
 <!doctype html>
 …
 ```
+
+> [!NOTE]
+> `no-cache` ディレクティブ（または `max-age=0, must-revalidate` などの同等のもの）は、<kbd>戻る</kbd>ボタンなどで行われる履歴ナビゲーションに対して再検証を保証しません。
+> バック/フォワードキャッシュ ({{Glossary("bfcache")}}) が使用されている場合、ブラウザーは再検証せずにページのスナップショットを復元します。
+> bfcache が使用されていない場合でも、ブラウザーは再検証せずにキャッシュされたレスポンスを提供することがあります。
+> これは、履歴ナビゲーションは通常、新しく以前訪問したページをリクエストするのではなく、過去のセッションのスナップショットを復元するものとして扱われるため、[仕様で許可されています](https://httpwg.org/specs/rfc7234.html#history.lists)<sup>(英語)</sup>。
 
 `max-age=0`と `must-revalidate` の組み合わせは `no-cache` と同じ意味を持つとよく言われています。
 
@@ -328,8 +334,6 @@ Cache-Control: no-store
 ```http
 Cache-Control: private
 ```
-
-このような場合、 `no-store` を指定したとしても、 `private` も指定しなければなりません。
 
 ### 常に最新のコンテンツを提供する
 
@@ -684,5 +688,6 @@ Set-Cookie: __Host-SID=AHNtAyt3fvJrUL5g5tnGwER; Secure; Path=/; HttpOnly
 
 ## 関連情報
 
+- HTTP [`Cache-Control` ヘッダー](/ja/docs/Web/HTTP/Reference/Headers/Cache-Control)
 - [RFC 9111: Hypertext Transfer Protocol (HTTP/1.1): Caching](https://datatracker.ietf.org/doc/html/RFC9111)
-- [Caching Tutorial - Mark Nottingham](https://www.mnot.net/cache_docs/)
+- [Caching Tutorial - Mark Nottingham](https://mnot.net/cache_docs/)<sup>(英語)</sup>
