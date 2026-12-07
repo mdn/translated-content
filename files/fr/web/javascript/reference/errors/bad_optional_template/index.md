@@ -5,7 +5,7 @@ l10n:
   sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
 
-L'exception JavaScript «&nbsp;tagged template cannot be used with optional chain&nbsp;» se produit lorsque l'expression du tag d'un [littéral de gabarit étiqueté](/fr/docs/Web/JavaScript/Reference/Template_literals#gabarits_étiquetés) est un [chaînage optionnel](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining), ou s'il y a un chaînage optionnel entre le tag et le gabarit.
+L'exception JavaScript «&nbsp;tagged template cannot be used with optional chain&nbsp;» se produit lorsque l'expression de l'étiquette d'un [littéral de gabarit étiqueté](/fr/docs/Web/JavaScript/Reference/Template_literals#gabarits_étiquetés) est un [chaînage optionnel](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining), ou s'il y a un chaînage optionnel entre l'étiquette et le gabarit.
 
 ## Message
 
@@ -29,7 +29,7 @@ console.log?.()`Bonjour, le monde !`;
 Number?.[parseMethod]`Bonjour, le monde !`;
 ```
 
-La deuxième est si `?.` se produit entre le tag et le gabarit, comme ceci&nbsp;:
+La deuxième est si `?.` se produit entre l'étiquette et le gabarit, comme ceci&nbsp;:
 
 ```js-nolint example-bad
 String.raw?.`Bonjour, le monde !`;
@@ -44,7 +44,7 @@ const resultat =
     : String.raw`Bonjour, le monde !`;
 ```
 
-Rappelez-vous que le chaînage optionnel ne court-circuite que dans une unité entre parenthèses. Si vous mettez votre expression de tag entre parenthèses, le chaînage optionnel ne provoque pas d'erreur, car maintenant l'étiquette ne court-circuite pas et le résultat est clair (le tag produit `undefined` puis provoque une erreur lors de l'utilisation du gabarit étiqueté).
+Rappelez-vous que le chaînage optionnel ne court-circuite que dans une unité entre parenthèses. Si vous mettez votre expression de l'étiquette entre parenthèses, le chaînage optionnel ne provoque pas d'erreur, car maintenant l'étiquette ne court-circuite pas et le résultat est clair (l'étiquette produit `undefined` puis provoque une erreur lors de l'utilisation du gabarit étiqueté).
 
 ```js-nolint
 (console?.log)`Bonjour, le monde !`; // Levée si console?.log n'est pas défini
