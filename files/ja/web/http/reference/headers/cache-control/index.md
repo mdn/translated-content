@@ -335,7 +335,7 @@ Cache-Control: max-stale=3600
 
 #### `min-fresh`
 
-`min-fresh=N` リクエストディレクティブは、この先少なくとも _N_ 秒間は[新鮮](/ja/docs/Web/HTTP/Guides/Caching#age_に基づく新鮮さと古さ)なままである保存されたレスポンスであれば、クライアントが受け入れることを示します。
+`min-fresh=N` リクエストディレクティブは、今後少なくとも _N_ 秒間は[新鮮](/ja/docs/Web/HTTP/Guides/Caching#age_に基づく新鮮さと古さ)なままである保存されたレスポンスであれば、クライアントが受け入れることを示します。
 
 ```http
 Cache-Control: min-fresh=600
