@@ -52,7 +52,7 @@ function checkSupport(type) {
 }
 
 if (typeof HTMLScriptElement.supports === "undefined") {
-  log.textContent = "HTMLScriptElement.supports() method is not supported";
+  log.textContent = "HTMLScriptElement.supports() 方法不受支持";
 } else {
   // 检查是否支持各种脚本类型
   checkSupport("module");
