@@ -3,7 +3,7 @@ title: "`column-rule-inset-junction-start` プロパティ"
 short-title: column-rule-inset-junction-start
 slug: Web/CSS/Reference/Properties/column-rule-inset-junction-start
 l10n:
-  sourceCommit: 068c46001316cf268128ab7a26b33fd5705cde1b
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -108,7 +108,7 @@ column-rule-inset-junction-start: unset;
 
 - CSS グリッドレイアウトの隣接する列。
 - `flex-direction` に応じて、フレックスレイアウトの隣接するフレックスアイテムまたはフレックス行。
-- 段組みレイアウトの隣接する列。
+- 段組みレイアウトの隣接する段の間（段間罫）。
 
 列間罫が複数の行にまたがるか、複数の区間に分割されるかは {{cssxref("column-rule-break")}} プロパティで定義されます。列間罫の区間の間にある内部の区切りの大きさは {{cssxref("row-gap")}} の値になります。列間罫の各区間の上端が、ほかの列間罫または罫線区間がある隙間の接合部に達する箇所に、接合端点が生じます。
 
@@ -550,4 +550,5 @@ inset.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets) ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

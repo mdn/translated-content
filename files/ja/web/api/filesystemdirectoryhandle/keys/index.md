@@ -5,7 +5,7 @@ l10n:
   sourceCommit: c88a329069328522a5c20c054f9dbced9967dbd4
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
 {{domxref("FileSystemDirectoryHandle")}} インターフェイスの **`keys()`** メソッドは、`FileSystemDirectoryHandle` 内の各アイテムのキーを含む新しい _配列イテレーター_ を返します。
 

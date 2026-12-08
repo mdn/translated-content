@@ -1,15 +1,16 @@
 ---
 title: "ARIA: scrollbar ロール"
+short-title: scrollbar
 slug: Web/Accessibility/ARIA/Reference/Roles/scrollbar_role
 l10n:
-  sourceCommit: 50f209459d9e1db35bf0d973d7878ea4600acb8c
+  sourceCommit: 1474534461893381d54c502e655f334b5568e597
 ---
 
 `scrollbar` は、表示領域内のコンテンツのスクロールを制御するグラフィカルオブジェクトです。
 
 ## 説明
 
-`scrollbar` は、ビューポートのコンテンツのどの部分が現在ビューポートのフレーム内で見えるかを制御する領域です。ビューポートがブラウザーの完全なサイズ、iframe、または任意の要素の [ブロック整形コンテキスト](/ja/docs/Web/CSS/Guides/Display/Block_formatting_context) であるかに関係ありません。
+`scrollbar` は、ビューポートのコンテンツのどの部分が現在ビューポートのフレーム内で見えるかを制御する領域です。ビューポートがブラウザーの完全なサイズ、iframe、または任意の要素の[ブロック整形コンテキスト](/ja/docs/Web/CSS/Guides/Display/Block_formatting_context)であるかに関係ありません。
 
 ### スクロールバーとは
 
@@ -23,11 +24,11 @@ l10n:
 
 ### ARIA `scrollbar`
 
-ネイティブスクロールバーを使用するのが常に最適です。CSS {{CSSXref('overflow')}} プロパティを使用してネイティブスクロールバーの外観を保証できます。[CSS scrollbar 仕様](https://drafts.csswg.org/css-scrollbars/) が開発中です。一部のブラウザーでは、[接頭辞付き擬似要素によるスクロールバーのスタイリング](/ja/docs/Web/CSS/Reference/Selectors/::-webkit-scrollbar) が可能です。
+ネイティブスクロールバーを使用するのが常に最適です。CSS の {{CSSXref("overflow")}} プロパティを使用してネイティブスクロールバーが表示されるようにできます。[CSS スクロールバー仕様書](https://drafts.csswg.org/css-scrollbars/)が策定中です。一部のブラウザーでは、[接頭辞付き擬似要素によるスクロールバーのスタイリング](/ja/docs/Web/CSS/Reference/Selectors/::-webkit-scrollbar)が可能です。
 
-ネイティブスクロールバーのスタイリングが歴史的に制限されてきたため、JavaScript で実装されたスクロールバーに遭遇することがあります。これをサポートし、完全にアクセシブルにする必要があります。これのために、`scrollbar` ロールを使用して、UI コントロールが対話型スクロールバーであることを支援技術に知らせることができます。
+ネイティブスクロールバーのスタイリングには歴史的に制限があるため、JavaScriptで実装されたスクロールバーに対応し、完全にアクセシブルにする必要がある場合があります。この場合、`scrollbar` ロールを使用して、UI コントロールが対話的なスクロールバーであることを支援技術に知らせることができます。
 
-`scrollbar` ロールを持つ要素は、表示領域内のコンテンツのスクロールを制御するグラフィカルオブジェクトです。これは、要素がスクロールバーであることを示す ARIA ロールです。最も類似する HTML 要素は、`range` {{HTMLElement('input')}} タイプ、 [`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range) です。
+`scrollbar` ロールを持つ要素は、表示領域内のコンテンツのスクロールを制御するグラフィカルオブジェクトです。これは、要素がスクロールバーであることを示す ARIA ロールです。最も類似する HTML 要素は、`range` の {{HTMLElement('input')}} 型、 [`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range) です。
 
 `scrollbar` 要素には 2 つの必須属性があります： [`aria-controls`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-controls) と [`aria-valuenow`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuenow) です。`aria-controls` 属性は、それが制御するスクロール可能領域の [`id`](/ja/docs/Web/HTML/Reference/Global_attributes/id) を参照します。`aria-valuenow` プロパティは、スクロールバーの現在の値を定義します。
 
@@ -40,7 +41,7 @@ l10n:
 
 ネイティブスクロールバーのように、ユーザーはマウス、タッチパッド、キーボード、音声入力を使用して `scrollbar` 要素と直接的または間接的に対話します。`scrollbar` ロール実装では、これらすべての対話方法にも対応する必要があります。
 
-マウスを使用する場合、ユーザーは、存在する場合はスクロールバーの両端にあるスクロール矢印をクリックしたり、スクロールトラックの空の部分をクリックしたり、スクロールつまみをクリックしてドラッグしたりして、`scrollbar` をアクティベートできる必要があります。
+マウスを使用する場合、ユーザーは、存在する場合はスクロールバーの両端にあるスクロール矢印をクリックしたり、スクロールトラックの空の部分をクリックしたり、スクロールつまみをクリックしてドラッグしたりして、`scrollbar` をアクティブにできる必要があります。
 
 キーボードスクロールもサポートする必要があります。フォーカスが `scrollbar` によって制御されるビューポート内にある場合、<kbd>↑</kbd> と <kbd>↓</kbd>（または水平スクロールバーの場合は <kbd>←</kbd> と <kbd>→</kbd>）はスクロールバーのつまみを比例的に移動する必要があります。さらに、<kbd>Page Up</kbd>、<kbd>Page Down</kbd>、<kbd>Space</kbd>、<kbd>Shift + Space</kbd> キーは、コンテンツの下部または上部（または左側または右側）が表示されるまで、各キー押下でコンテンツとスクロールつまみをビューポートの高さ（または幅）だけ移動する必要があります。
 
@@ -55,26 +56,28 @@ JavaScript を使用して `scrollbar` アクションをスクロールコマ�
 > [!NOTE]
 > アクセシブル名は**必須**です。`scrollbar` ロールが HTML {{HTMLElement('input')}} 要素（または `<meter>` または `<progress>` 要素）に適用される場合、アクセシブル名は紐づけられる {{HTMLElement('label')}} から得ることができます。そうでなければ、可視ラベルが存在する場合は [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用し、可視ラベルが存在しない場合は [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使用してください。
 
-### すべての子孫は表示用
+### すべての子孫は表示用になる
 
-プラットフォームアクセシビリティ API で表現される場合に、テキストのみを含むことができるユーザーインターフェイスコンポーネントの種類があります。アクセシビリティ API には、`scrollbar` に含まれるセマンティック要素を表現する方法がありません。この制限に対処するために、ブラウザーは、セマンティックな子を対応していないロールである任意の `scrollbar` 要素のすべての子要素にロール [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) を自動的に適用します。
+プラットフォームアクセシビリティ API で表現される場合に、テキストのみを含むことができるユーザーインターフェイスコンポーネントの種類があります。アクセシビリティ API には、`scrollbar` に含まれる意味を持つ要素を表現する方法がありません。この制限に対応するため、ブラウザーは任意の `scrollbar` 要素のすべての子要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む以下の `scrollbar` 要素を考えてみてください。
 
 ```html
-<div role="scrollbar"><h3>Title of my scrollbar</h3></div>
+<div role="scrollbar"><h3>スクロールバーのタイトル</h3></div>
 ```
 
 `scrollbar` の子孫は表示用であるため、以下のコードは同等です：
 
 ```html
-<div role="scrollbar"><h3 role="presentation">Title of my scrollbar</h3></div>
+<div role="scrollbar">
+  <h3 role="presentation">スクロールバーのタイトル</h3>
+</div>
 ```
 
 支援技術ユーザーの観点から、以下のコードスニペットは [アクセシビリティツリー](/ja/docs/Glossary/Accessibility_tree) で以下と同等であるため、見出しは存在しません：
 
 ```html
-<div role="scrollbar">Title of my scrollbar</div>
+<div role="scrollbar">スクロールバーのタイトル</div>
 ```
 
 ### 関連する WAI-ARIA のロール、ステート、プロパティ
@@ -113,10 +116,10 @@ JavaScript を使用して `scrollbar` アクションをスクロールコマ�
 
 ## 例
 
-以下は、親コンテナーに対して単語が長すぎる可能性がある例です。
+以下は、親コンテナーに対して文字列が長すぎる可能性がある例です。
 
 ```html
-<div id="pi-label">Pi</div>
+<div id="pi-label">円周率</div>
 <div id="pi">
   3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679
 </div>
@@ -137,7 +140,7 @@ ARIA ロールをネイティブ UI 機能の代わりに使用する場合、CS
 CSS を使用して、オーバーフローする PI の値がネイティブスクロールバーを持つようにすることができました：
 
 ```html
-<h3 id="PI">Pi</h3>
+<h3 id="PI">円周率</h3>
 <p class="pi" tabindex="0" aria-labelledby="PI">
   3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679
 </p>

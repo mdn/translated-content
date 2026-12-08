@@ -3177,6 +3177,7 @@
 /ja/docs/Web/API/HTMLHyperlinkElementUtils/username	/ja/docs/Web/API/HTMLAnchorElement/username
 /ja/docs/Web/API/HTMLInputElement/mozGetFileNameArray	/ja/docs/Web/API/HTMLInputElement
 /ja/docs/Web/API/HTMLMediaElement/onerror	/ja/docs/Web/API/HTMLMediaElement/error_event
+/ja/docs/Web/API/HTMLMediaElement/seekToNextFrame	/ja/docs/Web/API/HTMLMediaElement
 /ja/docs/Web/API/HTMLOrForeignElement	/ja/docs/Web/API/HTMLElement
 /ja/docs/Web/API/HTMLScriptElement/supports	/ja/docs/Web/API/HTMLScriptElement/supports_static
 /ja/docs/Web/API/HTMLSelectElement/autofocus	/ja/docs/Web/API/HTMLElement/autofocus
@@ -3353,6 +3354,10 @@
 /ja/docs/Web/API/PositionOptions	/ja/docs/Web/API/Geolocation/getCurrentPosition
 /ja/docs/Web/API/ProgressEvent/initProgressEvent	/ja/docs/Web/API/ProgressEvent
 /ja/docs/Web/API/PublicKeyCredential/isUserVerifyingPlatformAuthenticatorAvailable	/ja/docs/Web/API/PublicKeyCredential/isUserVerifyingPlatformAuthenticatorAvailable_static
+/ja/docs/Web/API/PushManager/hasPermission	/ja/docs/Web/API/PushManager
+/ja/docs/Web/API/PushManager/register	/ja/docs/Web/API/PushManager
+/ja/docs/Web/API/PushManager/registrations	/ja/docs/Web/API/PushManager
+/ja/docs/Web/API/PushManager/unregister	/ja/docs/Web/API/PushManager
 /ja/docs/Web/API/PushSubscription/subscriptionId	/ja/docs/conflicting/Web/API/PushSubscription
 /ja/docs/Web/API/Push_API/Using_the_Push_API	/ja/docs/Web/API/Push_API
 /ja/docs/Web/API/RTCConfiguration	/ja/docs/Web/API/RTCPeerConnection/RTCPeerConnection
@@ -4627,6 +4632,8 @@
 /ja/docs/Web/CSS/Reference/@viewport/orientation	/ja/docs/Web/CSS
 /ja/docs/Web/CSS/Reference/@viewport/user-zoom	/ja/docs/Web/CSS
 /ja/docs/Web/CSS/Reference/@viewport/zoom	/ja/docs/Web/CSS
+/ja/docs/Web/CSS/Reference/Properties/background-repeat-x	/ja/docs/Web/CSS/Reference/Properties/background-repeat
+/ja/docs/Web/CSS/Reference/Properties/background-repeat-y	/ja/docs/Web/CSS/Reference/Properties/background-repeat
 /ja/docs/Web/CSS/Replaced_element	/ja/docs/Web/CSS/Guides/Images/Replaced_element_properties
 /ja/docs/Web/CSS/Scaling_background_images	/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Resizing_background_images
 /ja/docs/Web/CSS/Scaling_of_SVG_backgrounds	/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Scaling_SVG_backgrounds

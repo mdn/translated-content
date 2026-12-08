@@ -6,7 +6,7 @@ l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
-{{APIRef("DOM XPath")}}
+{{APIRef("DOM")}}
 
 **`singleNodeValue`** は {{domxref("XPathResult")}} インターフェイスの読み取り専用プロパティで、 {{domxref("Node")}} 値を返すか、{{domxref("XPathResult.resultType")}} が `ANY_UNORDERED_NODE_TYPE` または `FIRST_ORDERED_NODE_TYPE` である結果のノードが一致しなかった場合は `null` を返します。
 
@@ -18,7 +18,7 @@ l10n:
 
 #### TYPE_ERR
 
-{{domxref("XPathResult.resultType")}} が `ANY_UNORDERED_NODE_TYPE` または `FIRST_ORDERED_NODE_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("XPathException")}} が発生します。
+{{domxref("XPathResult.resultType")}} が `ANY_UNORDERED_NODE_TYPE` または `FIRST_ORDERED_NODE_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("DOMException")}} が発生します。
 
 ## 例
 

@@ -3,7 +3,7 @@ title: "ARIA: region ロール"
 short-title: region
 slug: Web/Accessibility/ARIA/Reference/Roles/region_role
 l10n:
-  sourceCommit: 5e815d522e796fb2209fa8470616b37e31c572b4
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 **`region`** ロールは、著者が重要だと判断した文書内の領域を識別するために使います。これは汎用的なランドマークであり、他のランドマークロールが適切でない場合にナビゲーションを補助するために利用できます。
@@ -14,7 +14,7 @@ l10n:
 </div>
 ```
 
-## 説明
+## 解説
 
 `region` ロールは [ARIA ランドマーク](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)ロールの 1 つです。
 `region` ロールは、ユーザーがそのセクションへ簡単に移動したい可能性が高く、ページの要約にも列挙されるべき重要なコンテンツ領域に限定して使用してください。region ロールはより汎用的な名称であり、識別したいセクションを [`banner`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role)、[`main`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/main_role)、[`contentinfo`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role)、[`complementary`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/complementary_role)、[`navigation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/navigation_role) などの他のランドマークロールで正確に表現できない場合にのみ使用するべきです。
@@ -30,18 +30,7 @@ l10n:
 - [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) または [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
   - : この属性を使って領域にラベルを付けます。多くの場合 `aria-labelledby` 属性の値には、セクションのタイトルに使う要素の id を指定します。適切な目に見える見出しが存在しない場合は、`aria-label` を使用するべきです。
 
-## 例
-
-```html
-<div role="region" aria-labelledby="region-heading">
-  <h2 id="region-heading">
-    この見出しの `id` 属性により、この領域にアクセシブル名を付けられます
-  </h2>
-  <!-- 領域のコンテンツ -->
-</div>
-```
-
-## アクセシビリティに関する懸念
+## アクセシビリティの注意事項
 
 控えめに使用してください。[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール) は、文書内の大きなセクションを識別するために、控えめに使うことが意図されています。ランドマークロールを多用しすぎると、スクリーンリーダーでは「ノイズ」が増え、ページ全体のレイアウトを把握しにくくなります。
 
@@ -49,7 +38,7 @@ l10n:
 
 ## ベストプラクティス
 
-### 好ましい HTML
+### HTML を推奨
 
 {{HTMLElement('section')}} 要素を使うと、その要素が `region` ロールであることが自動的に伝わります。可能であれば、`region` ロールの代わりにセマンティックな `<section>` 要素を優先するべきです。
 
@@ -75,11 +64,23 @@ l10n:
 
 ### オーバーフローテキストを含むコンテンツ領域のスクロール
 
-`tabindex="0"` を持つコンテンツ領域がある場合、`role="region"` を追加すると、それが汎用の領域であることをスクリーンリーダーユーザーに伝えられます。これは、キーボードのみを使うユーザーがオーバーフローテキストを含む領域をスクロールできるようにするためです。
+スクロール可能な領域は、キーボードのみを使うユーザーがフォーカスしてスクロールできるようにするため、`tabindex="0"` が必要になる場合があります。これは、それだけでは領域をランドマークにはしません。ランドマークナビゲーションを通じてユーザーが見つけられるべき、十分に重要なページのセクションにだけ `role="region"` を予約し、その各領域に（例えば `aria-labelledby` で）説明的かつ固有のアクセス可能な名前を付けてください。ランドマークに値しない通常のスクロール可能なコンテンツについては、[`group` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/group_role)を参照してください。
 
 ### SVG
 
-SVG の個々のセクションを説明できるように、{{SVGElement('svg')}} の領域に `role="region"` を `aria-label` と一緒に宣言できます。
+個々の SVG セクションを説明できるように、{{SVGElement("svg")}} の領域に `role="region"` を `aria-label` と一緒に宣言できます。
+
+## 例
+
+```html
+<div role="region" aria-labelledby="region-heading">
+  <h2 id="region-heading">
+    この見出しの
+    <code>id</code> 属性により、この領域にアクセス可能な名前を付けられます
+  </h2>
+  <!-- 領域のコンテンツ -->
+</div>
+```
 
 ## 仕様書
 

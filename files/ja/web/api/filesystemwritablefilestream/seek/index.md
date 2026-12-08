@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 5a6f98403115fb88a4a123caf35e85e06ac0e3ee
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
 {{domxref("FileSystemWritableFileStream")}} インターフェイスの **`seek()`** メソッドを呼ぶと、現在のファイルカーソルオフセットを (バイト単位の) 指定の位置に移動します。
 

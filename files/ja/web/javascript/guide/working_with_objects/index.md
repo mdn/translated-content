@@ -2,7 +2,7 @@
 title: オブジェクトの操作
 slug: Web/JavaScript/Guide/Working_with_objects
 l10n:
-  sourceCommit: 59433be3814da9b599782af543eabccab071c81e
+  sourceCommit: 57262e34f8971b652761b54eea4f4a94887ac87a
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Keyed_collections", "Web/JavaScript/Guide/Using_classes")}}
@@ -56,7 +56,7 @@ const myHonda = {
 };
 ```
 
-初期化子で作成されたオブジェクトは、 {{jsxref("Object")}} のインスタンスではあるものの、他のオブジェクト型ではないため、プレーンオブジェクトと呼ばれます。 オブジェクト型の中には、特別な初期化子構文を保有するものもあります。例えば、[配列初期化子](/ja/docs/Web/JavaScript/Guide/Grammar_and_types#配列リテラル)や[正規表現リテラル](/ja/docs/Web/JavaScript/Guide/Regular_expressions#正規表現の作成)などです。
+初期化子で作成されたオブジェクトは、 {{jsxref("Object")}} のインスタンスではあるものの、他のオブジェクト型ではないため、プレーンオブジェクトと呼ばれます。 オブジェクト型の中には、特別な初期化子構文を保有するものもあります。例えば、[配列初期化子](/ja/docs/Web/JavaScript/Reference/Operators/Array_initializer)や[正規表現リテラル](/ja/docs/Web/JavaScript/Guide/Regular_expressions#正規表現の作成)などです。
 
 ### コンストラクター関数の使用
 

@@ -65,7 +65,7 @@ console.log(dataview.getFloat16(1)); // 0.00001537799835205078
 ## 関連情報
 
 - [`DataView.prototype.getFloat16` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#float16-methods)
-- [JavaScript 型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
+- [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("DataView")}}
 - {{jsxref("ArrayBuffer")}}
 - {{jsxref("Float16Array")}}

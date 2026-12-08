@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 523438dbaa2f80c46f89cd2e98782c9b86a6caa7
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 `transformToFragment()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、 `XSLTProcessor` に関連付けられた XSLT スタイルシートを使用して、指定された {{DOMxRef("Node")}} のソースを {{domxref("DocumentFragment")}} に変換します。
 
