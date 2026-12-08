@@ -85,7 +85,7 @@ HH:mm:ss.sssssssss
   - : 新しい {{jsxref("Temporal.Duration")}} オブジェクトを作成し、この時刻からある時刻（{{jsxref("Temporal/PlainTime/from", "Temporal.PlainTime.from()")}} によって変換可能な形式のもの）までの期間を表す値を設定して返します。この期間は、ある時刻がこの時刻の後にある場合には正の値となり、前にある場合は負の値となります。
 
 - {{jsxref("Temporal/PlainTime/valueOf", "Temporal.PlainTime.prototype.valueOf()")}}
-  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.PlainTime` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)ことが防止されます。
+  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.PlainTime` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)ことが防止されます。
 - {{jsxref("Temporal/PlainTime/with", "Temporal.PlainTime.prototype.with()")}}
   - : 新しい `Temporal.PlaiTime` オブジェクトを作成し、この時刻の一部のフィールドを新しい値に置き換えたものを表したものを設定して返します。
 

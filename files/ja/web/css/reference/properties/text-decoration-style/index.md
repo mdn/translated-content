@@ -1,8 +1,9 @@
 ---
-title: text-decoration-style
+title: "`text-decoration-style` プロパティ"
+short-title: text-decoration-style
 slug: Web/CSS/Reference/Properties/text-decoration-style
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`text-decoration-style`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 {{ cssxref("text-decoration-line") }} で指定された線の種類を設定します。線の種類はすべての線に適用され `text-decoration-line` で定義された線ごとに異なる種類を定義する方法はありません。
@@ -32,9 +33,8 @@ text-decoration-style: wavy;
 ```html interactive-example
 <section id="default-example">
   <p>
-    I'd far rather be
-    <span class="transition-all" id="example-element">happy than right</span>
-    any day.
+    いつでも正しいことより
+    <span class="transition-all" id="example-element">幸せでいたい</span>。
   </p>
 </section>
 ```
@@ -49,7 +49,7 @@ p {
 }
 ```
 
-文字列を貫く線で文字列が削除されたことを示すように、指定された装飾が特定の意味を持つ場合は、 {{ HTMLElement("del") }} や {{ HTMLElement("s") }} といった HTML タグでその意味を示すことが推奨されます。ブラウザーはスタイルを無効にする場合がありますが、そのようなときでも意味論上の意味が失われません。
+指定された装飾が特定の意味を持つ場合（例えば、取り消し線がテキストの削除を示す場合）、 {{ HTMLElement("del") }} や {{ HTMLElement("s") }} などの HTML タグを使用してその意味を示すことが推奨されます。ブラウザーがスタイルを無効にする場合でも、意味は失われません。
 
 線の装飾に関する複数のプロパティを一度に設定するときは、代わりに一括指定の {{cssxref("text-decoration")}} プロパティを使用したほうが便利かもしれません。
 
@@ -74,7 +74,7 @@ text-decoration-style: unset;
 ### 値
 
 - solid
-  - : 単独線を描画します。
+  - : 単線を描画します。
 - double
   - : 二重線を描画します。
 - dotted
@@ -100,6 +100,12 @@ text-decoration-style: unset;
 
 次の例は、赤い波線の下線を生成します。
 
+#### HTML
+
+```html
+<p class="wavy">このテキストの下に赤い波線があります。</p>
+```
+
 #### CSS
 
 ```css
@@ -108,12 +114,6 @@ text-decoration-style: unset;
   text-decoration-style: wavy;
   text-decoration-color: red;
 }
-```
-
-#### HTML
-
-```html-nolint
-<p class="wavy">このテキストには付近に赤い波線があります。</p>
 ```
 
 #### 結果

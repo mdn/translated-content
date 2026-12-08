@@ -2,10 +2,10 @@
 title: <feBlend>
 slug: Web/SVG/Reference/Element/feBlend
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<feBlend>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、特定の混合モードに従って 2 つのオブジェクトを合成します。これは、画像編集ソフトで 2つ のレイヤーを合成する機能と似ています。モードは {{SVGAttr("mode")}} 属性によって定義されます。
+**`<feBlend>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、特定の混合モードに従って 2 つのオブジェクトを合成します。これは、画像編集ソフトで 2 つのレイヤーを合成する機能と似ています。モードは {{SVGAttr("mode")}} 属性によって定義されます。
 
 他のフィルタープリミティブと同様に、デフォルトで `linearRGB` {{glossary("color space", "色空間")}}の色成分を処理します。{{svgattr("color-interpolation-filters")}} を使用することで、代わりに `sRGB` を使用することもできます。
 
@@ -14,6 +14,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - {{SVGAttr("in2")}}

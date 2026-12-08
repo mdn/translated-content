@@ -17,7 +17,7 @@ JavaScript のほぼすべての[オブジェクト](/ja/docs/Web/JavaScript/Gui
 
 インスタンスから `Object.prototype` のメソッドを直接呼び出すことは避けるべきです。特に、多態性が意図されていないメソッド（つまり、初期の動作だけが意味を持ち、子孫オブジェクトが意味のある方法でそれを上書きすることはできないメソッド）は避けるべきです。 `Object.prototype` から子孫するすべてのオブジェクトは、同じ名前を持つが、期待するものとはまったく異なる意味づけを持つ、カスタムの自分自身でプロパティを定義することができます。さらに、これらのプロパティは [`null` プロトタイプオブジェクト](#null_プロトタイプオブジェクト)には継承されません。オブジェクトを作業するための現行の JavaScript ユーティリティはすべて[静的](#静的メソッド)です。もっと具体的には、次の通りです。
 
-- [`valueOf()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf)、[`toString()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/toString)、[`toLocaleString()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/toLocaleString) は多態的な実装として存在し、オブジェクトが賢明な振る舞いを持つ自分自身の実装を定義していることを期待する必要があるので、インスタンスメソッドとして呼び出すことができます。しかし、`valueOf()` と `toString()` は通常、[型変換](/ja/docs/Web/JavaScript/Guide/Data_structures#型変換)によって暗黙のうちに呼び出されるので、コードの中で自分で呼び出す必要はありません。
+- [`valueOf()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf)、[`toString()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/toString)、[`toLocaleString()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/toLocaleString) は多態的な実装として存在し、オブジェクトが賢明な振る舞いを持つ自分自身の実装を定義していることを期待する必要があるので、インスタンスメソッドとして呼び出すことができます。しかし、`valueOf()` と `toString()` は通常、[型変換](/ja/docs/Web/JavaScript/Guide/Data_structures#型の強制変換)によって暗黙のうちに呼び出されるので、コードの中で自分で呼び出す必要はありません。
 - [`__defineGetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineGetter__)、[`__defineSetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineSetter__)、[`__lookupGetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__lookupGetter__)、[`__lookupSetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__lookupSetter__) は非推奨であり、使用すべきではありません。代わりに静的な代替である {{jsxref("Object.defineProperty()")}} や {{jsxref("Object.getOwnPropertyDescriptor()")}} を使用してください。
 - [`__proto__`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/proto) プロパティは非推奨であり、使用すべきではありません。代替である {{jsxref("Object.getPrototypeOf()")}} および {{jsxref("Object.setPrototypeOf()")}} は静的メソッドです。
 - [`propertyIsEnumerable()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/propertyIsEnumerable) および [`hasOwnProperty()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwnProperty) メソッドは、それぞれ {{jsxref("Object.getOwnPropertyDescriptor()")}} および {{jsxref("Object.hasOwn()")}} 静的メソッドに置き換えることができます。
@@ -170,7 +170,7 @@ JavaScript でほぼ同じ効果を得るには 2 つの方法があります。
 - プリミティブ値はプロパティを持たないため、プリミティブ値に対してプロパティがアクセスされると自動的にボックス化されます。
 - 厳格モードでない関数を呼び出したときの [`this`](/ja/docs/Web/JavaScript/Reference/Operators/this) 値。プリミティブはボックス化され、 `null` と `undefined` は[グローバルオブジェクト](/ja/docs/Glossary/Global_object)に置き換わります。
 
-[プリミティブ変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)とは異なり、オブジェクト変換処理は `toString` メソッドや `valueOf` メソッドのようなカスタムコードを呼び出さないので、それ自体は何か方法で監視することはできません。
+[プリミティブ変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)とは異なり、オブジェクト変換処理は `toString` メソッドや `valueOf` メソッドのようなカスタムコードを呼び出さないので、それ自体は何か方法で監視することはできません。
 
 ## コンストラクター
 

@@ -121,7 +121,7 @@ YYYY-MM-DD [u-ca=calendar_id]
 - {{jsxref("Temporal/PlainDate/until", "Temporal.PlainDate.prototype.until()")}}
   - : 新しい {{jsxref("Temporal.Duration")}} オブジェクトを作成し、この日付からある日付（{{jsxref("Temporal/PlainDate/from", "Temporal.PlainDate.from()")}} によって変換可能な形式のもの）までの期間を表す値を設定して返します。この期間は、ある日付がこの日付の後にある場合には正の値となり、前にある場合は負の値となります。
 - {{jsxref("Temporal/PlainDate/valueOf", "Temporal.PlainDate.prototype.valueOf()")}}
-  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.PlainDate` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)ことが防止されます。
+  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.PlainDate` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)ことが防止されます。
 - {{jsxref("Temporal/PlainDate/with", "Temporal.PlainDate.prototype.with()")}}
   - : 新しい `Temporal.PlainDate` オブジェクトを作成し、この日付の一部のフィールドを新しい値に置き換えたものを表したものを設定して返します。
 - {{jsxref("Temporal/PlainDate/withCalendar", "Temporal.PlainDate.prototype.withCalendar()")}}

@@ -2,7 +2,7 @@
 title: 文法とデータ型
 slug: Web/JavaScript/Guide/Grammar_and_types
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 5c2f37be306da020cd8b3a08f23a28a2bf6111a9
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Introduction", "Web/JavaScript/Guide/Control_flow_and_error_handling")}}
@@ -65,14 +65,20 @@ JavaScript のソーステキストは左から右にスキャンされ、_ト�
 
 ## 宣言
 
-JavaScript には変数を宣言する方法が 3 種類あります。
+JavaScript には変数を宣言する方法が 5 種類あります。
 
 - {{jsxref("Statements/var", "var")}}
   - : 変数を宣言し、ある値に初期化することもできる。
 - {{jsxref("Statements/let", "let")}}
-  - : ブロックスコープのローカル変数を宣言し、ある値に初期化することもできる。
+  - : ブロックスコープの変数を宣言し、ある値に初期化することもできる。
 - {{jsxref("Statements/const", "const")}}
-  - : ブロックスコープで読み取り専用の名前付き定数を宣言する。
+  - : 再代入できないブロックスコープの変数を宣言する。宣言時に初期化が必要。
+- {{jsxref("Statements/using", "using")}}
+  - : `const` のように、同期的に廃棄される変数を宣言する。
+- {{jsxref("Statements/await_using", "await using")}}
+  - : `const` のように、非同期的に廃棄される変数を宣言する。
+
+この記事では、最初の 3 種類である `var`、`let`、`const`についてのみ説明します。`using` と `await using` 宣言については、[JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)で紹介します。
 
 ### 変数
 
@@ -256,7 +262,7 @@ console.log(MY_ARRAY); // ['HTML', 'CSS', 'JAVASCRIPT'];
 
 ### データ型の変換
 
-JavaScript は _動的型付け_ 言語です。そのため変数宣言時にデータ型を指定する必要がなく、またスクリプト実行時に必要に応じてデータ型が自動的に変換されます。
+JavaScript は _動的型付け_ 言語です。そのため変数宣言時にデータ型を指定する必要がなく、またスクリプト実行時に必要に応じてデータ型が自動的に強制変換されます。
 
 例えば以下のように変数を定義したとします。
 
@@ -274,7 +280,7 @@ JavaScript は動的型付け方式であるため、この代入を行っても
 
 ### 数値と '+' 演算子
 
-数値と文字列を `+` 演算子で結合する式では、JavaScript は数値を文字列に変換します。以下の文を見てみましょう。
+数値と文字列を `+` 演算子で結合する式では、JavaScript は数値を文字列に強制変換します。以下の文を見てみましょう。
 
 ```js
 x = "答えは " + 42; // "答えは 42"
@@ -282,7 +288,7 @@ y = 42 + " が答え"; // "42 が答え"
 z = "37" + 7; // "377"
 ```
 
-それ以外の演算子がある式では、JavaScript は数値を文字列に変換*しません*。例えば以下のようになります。
+それ以外の演算子がある式では、JavaScript は数値を文字列に強制変換*しません*。例えば以下のようになります。
 
 ```js
 "37" - 7; // 30
@@ -306,7 +312,7 @@ z = "37" + 7; // "377"
 parseInt("101", 2); // 5
 ```
 
-文字列から数値を取り出す代替手段は、`+` (単項プラス) 演算子を使う方法です。これは暗黙に[数値への変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number#数値への変換)を行います。これは {{jsxref("Number()")}} 関数と同じ処理です。
+文字列から数値を取り出す代替手段は、`+` (単項プラス) 演算子を使う方法です。これは暗黙に[数値への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number#数値への強制変換)を行います。これは {{jsxref("Number()")}} 関数と同じ処理です。
 
 ```js-nolint
 "1.1" + "1.1"; // '1.11.1'
@@ -516,6 +522,8 @@ console.log(unusualPropertyNames["!"]); // バン!
 同時に、オブジェクトリテラルとクラス定義が近くなり、オブジェクトベースの設計でも同じ利便性の一部から利益を得ることができます。
 
 ```js
+const theProtoObj = {};
+const handler = {};
 const obj = {
   // __proto__
   __proto__: theProtoObj,
@@ -555,7 +563,7 @@ const re = /ab+c/;
 
 特に `String` オブジェクトを使用する必要がない限り、文字列リテラルを使用してください。 `String` オブジェクトの詳細については、{{jsxref("String")}} を参照してください。
 
-文字列リテラルを持つ値は、{{jsxref("String")}} オブジェクトのあらゆるメソッドを呼び出すことができます。JavaScript は自動的に文字列リテラルを一時的な String オブジェクトに変換し、メソッドを呼び出して、その後一時的に作られた String オブジェクトを破棄します。`length` プロパティを文字列リテラルで用いることもできます。
+文字列リテラルを持つ値は、{{jsxref("String")}} オブジェクトのあらゆるメソッドを呼び出すことができます。JavaScript は自動的に文字列リテラルを一時的な String オブジェクトに強制変換し、メソッドを呼び出して、その後一時的に作られた String オブジェクトを破棄します。`length` プロパティを文字列リテラルで用いることもできます。
 
 ```js
 // ホワイトスペースを含む文字列の文字の数を出力する。

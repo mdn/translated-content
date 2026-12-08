@@ -2,7 +2,7 @@
 title: 属性セレクター
 slug: Web/CSS/Reference/Selectors/Attribute_selectors
 l10n:
-  sourceCommit: ff4dc3d43e814614df60ecdb7376b59698660ac2
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 CSS の**属性セレクター** (attribute selector) は、指定された属性が明示的に設定された要素に基づいて要素を照合します。オプションで、属性値または部分文字列の値が一致するように定義します。
@@ -61,8 +61,8 @@ a[class~="logo"] {
   - : {{cssxref("ident")}}、つまり属性の引用符なしの名前です。これは、有効な言語固有の属性（SVG、HTML、XML など）、[`data-*` 属性](/ja/docs/Web/HTML/Reference/Global_attributes/data-*)、または作成者が作成した属性のいずれかです。
 - `<value>`
   - : 属性値を表す {{cssxref("ident")}} または {{cssxref("string")}} です。値に空白文字や特殊文字が含まれている場合は、引用符で囲む必要があります。
-- `s` or `i`
-  - : 大文字と小文字を区別するか区別しないかのフラグ。 閉じられた括弧 (`]`) の前に含まると、マークアップ言語に関係なく、値の大文字と小文字を区別したり、区別しなかったりするようになります。
+- `s` または `i`
+  - : 大文字と小文字を区別するかどうかを指定するフラグです。閉じ角括弧 (`]`) の前に追加すると、マークアップ言語に関係なく、値の大文字と小文字を区別するかどうかを指定できます。
 
 ## 解説
 
@@ -73,6 +73,20 @@ a[class~="logo"] {
 ## 例
 
 ### リンク
+
+#### HTML
+
+```html live-sample___links
+<ul>
+  <li><a href="#internal">内部リンク</a></li>
+  <li><a href="http://example.com">例示リンク</a></li>
+  <li><a href="#InSensitive">大文字小文字を区別しない内部リンク</a></li>
+  <li><a href="http://example.org">example.org へのリンク</a></li>
+  <li>
+    <a href="https://example.org">HTTPS を使用する example.org へのリンク</a>
+  </li>
+</ul>
+```
 
 #### CSS
 
@@ -114,23 +128,21 @@ a[href^="https://"][href$=".org"] {
 }
 ```
 
-#### HTML
-
-```html live-sample___links
-<ul>
-  <li><a href="#internal">Internal link</a></li>
-  <li><a href="http://example.com">Example link</a></li>
-  <li><a href="#InSensitive">Insensitive internal link</a></li>
-  <li><a href="http://example.org">Example org link</a></li>
-  <li><a href="https://example.org">Example https org link</a></li>
-</ul>
-```
-
 #### 結果
 
 {{EmbedLiveSample("Links")}}
 
 ### 言語
+
+#### HTML
+
+```html live-sample___languages
+<div lang="en-us en-gb en-au en-nz">Hello World!</div>
+<div lang="pt">Olá Mundo!</div>
+<div lang="zh-Hans-CN">世界您好！</div>
+<div lang="zh-Hant-TW">世界您好！</div>
+<div data-lang="zh-Hant-TW">世界您好！</div>
+```
 
 #### CSS
 
@@ -168,16 +180,6 @@ div[data-lang="zh-Hant-TW"] {
 }
 ```
 
-#### HTML
-
-```html live-sample___languages
-<div lang="en-us en-gb en-au en-nz">Hello World!</div>
-<div lang="pt">Olá Mundo!</div>
-<div lang="zh-Hans-CN">世界您好！</div>
-<div lang="zh-Hant-TW">世界您好！</div>
-<div data-lang="zh-Hant-TW">世界您好！</div>
-```
-
 #### 結果
 
 {{EmbedLiveSample("Languages")}}
@@ -186,6 +188,35 @@ div[data-lang="zh-Hant-TW"] {
 
 HTML 仕様書では、 [`type`](/ja/docs/Web/HTML/Reference/Elements/input#type) 属性は主に {{HTMLElement("input")}} 要素で使用されるため、大文字小文字の区別なく照合することを要求しています。
 ユーザーエージェントが修飾子に対応していない場合、セレクターは一致しないので注意してください。
+
+#### HTML
+
+```html live-sample___html_ordered_lists
+<ol type="A">
+  <li>
+    大文字小文字を区別しない照合（type
+    セレクターのデフォルト）では、背景色が赤になります。
+  </li>
+</ol>
+<ol type="i">
+  <li>
+    `s`
+    修飾子に対応している場合、大文字小文字を区別して照合し、背景色が黄緑色になります。
+  </li>
+</ol>
+<ol type="I">
+  <li>
+    `s`
+    修飾子に対応している場合、大文字小文字を区別して照合し、背景色が灰色になります。
+  </li>
+</ol>
+<ol type="A">
+  <li>
+    `i`
+    修飾子に対応している場合、大文字小文字を区別せずに照合し、背景色が緑色になります。
+  </li>
+</ol>
+```
 
 #### CSS
 
@@ -212,27 +243,6 @@ ol[type="a" i] {
 }
 ```
 
-#### HTML
-
-```html live-sample___html_ordered_lists
-<ol type="A">
-  <li>
-    Red background for case-insensitive matching (default for the type selector)
-  </li>
-</ol>
-<ol type="i">
-  <li>Lime background if `s` modifier is supported (case-sensitive match)</li>
-</ol>
-<ol type="I">
-  <li>Grey background if `s` modifier is supported (case-sensitive match)</li>
-</ol>
-<ol type="A">
-  <li>
-    Green background if `i` modifier is supported (case-insensitive match)
-  </li>
-</ol>
-```
-
 #### 結果
 
 {{EmbedLiveSample("HTML_ordered_lists")}}
@@ -250,4 +260,4 @@ ol[type="a" i] {
 - {{CSSxRef("attr")}}
 - 単一要素の選択: {{DOMxRef("Document.querySelector()")}}, {{DOMxRef("DocumentFragment.querySelector()")}}, {{DOMxRef("Element.querySelector()")}}
 - 一致するすべての要素の選択: {{DOMxRef("Document.querySelectorAll()")}}, {{DOMxRef("DocumentFragment.querySelectorAll()")}}, {{DOMxRef("Element.querySelectorAll()")}}
-- [Case-insensitive attribute selector values](https://html.spec.whatwg.org/multipage/semantics-other.html#case-sensitivity-of-selectors) - WHATWG
+- [Case-insensitive attribute selector values](https://html.spec.whatwg.org/multipage/semantics-other.html#case-sensitivity-of-selectors)<sup>(英語)</sup> - WHATWG

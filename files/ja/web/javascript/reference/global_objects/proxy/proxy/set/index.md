@@ -60,7 +60,7 @@ new Proxy(target, {
 
 ### 返値
 
-`set()` メソッドは、代入が成功したかどうかを示す論理値 ({{jsxref("Boolean")}}) を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)。
+`set()` メソッドは、代入が成功したかどうかを示す論理値 ({{jsxref("Boolean")}}) を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)。
 
 多くの操作（[厳格モード](/ja/docs/Web/JavaScript/Reference/Strict_mode) でのプロパティアクセサーの使用が含まれます）は、 `[[Set]]` 内部メソッドが `false` を返した場合、{{jsxref("TypeError")}} が発生します。
 

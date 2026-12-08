@@ -1,9 +1,9 @@
 ---
-title: CSS `:open` 擬似クラス
+title: "`:open` 擬似クラス"
 short-title: :open
 slug: Web/CSS/Reference/Selectors/:open
 l10n:
-  sourceCommit: a8b7faffbd3fdeae5c0be97793d963d8a31cd1cf
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`:open`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、開閉の状態を持つ要素のうち、現在開いている状態にある要素を表します。
@@ -34,30 +34,6 @@ l10n:
 
 この例では、開いている状態を持つ HTML 要素のいくつかを示しています。
 
-#### CSS
-
-```css
-details:open > summary {
-  background-color: pink;
-}
-
-:is(select, input):open {
-  background-color: pink;
-}
-```
-
-```css hidden
-@supports not selector(:open) {
-  body::before {
-    content: "このブラウザーは :open セレクターに対応していません。";
-    background-color: wheat;
-    display: block;
-    text-align: center;
-    padding: 1rem 0;
-  }
-}
-```
-
 #### HTML
 
 ```html
@@ -80,6 +56,30 @@ details:open > summary {
 
 <label for="start">開始日:</label>
 <input type="date" id="start" />
+```
+
+#### CSS
+
+```css
+details:open > summary {
+  background-color: pink;
+}
+
+:is(select, input):open {
+  background-color: pink;
+}
+```
+
+```css hidden
+@supports not selector(:open) {
+  body::before {
+    content: "このブラウザーは :open セレクターに対応していません。";
+    background-color: wheat;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+  }
+}
 ```
 
 #### 結果

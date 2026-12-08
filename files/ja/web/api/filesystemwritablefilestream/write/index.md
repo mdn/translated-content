@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 5a6f98403115fb88a4a123caf35e85e06ac0e3ee
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
 {{domxref("FileSystemWritableFileStream")}} インターフェイスの **`write()`** メソッドは、このメソッドが呼ばれたファイルの現在のファイルカーソルオフセットにデータを書き込みます。
 

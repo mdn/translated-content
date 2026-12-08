@@ -3,12 +3,12 @@ title: "Document : propriété preferredStyleSheetSet"
 short-title: preferredStyleSheetSet
 slug: Web/API/Document/preferredStyleSheetSet
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}{{Non-standard_Header}}
 
-La propriété **`preferredStyleSheetSet`** de l'interface {{DOMxRef("Document")}} retourne l'ensemble de feuilles de style préféré tel que défini par l'auteur·ice de la page.
+La propriété en lecture seule **`preferredStyleSheetSet`** de l'interface {{DOMxRef("Document")}} retourne l'ensemble de feuilles de style préféré tel que défini par l'auteur·ice de la page.
 
 ## Valeur
 

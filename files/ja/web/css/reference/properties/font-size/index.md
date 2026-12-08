@@ -1,9 +1,9 @@
 ---
-title: "`font-size` プロパティ (CSS)"
+title: "`font-size` プロパティ"
 short-title: font-size
 slug: Web/CSS/Reference/Properties/font-size
 l10n:
-  sourceCommit: a5531a7b1fa30ab1de952ffff619a9830eb1c1a9
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`font-size`** は [CSS](/ja/docs/Web/CSS) のプロパティで、フォントの大きさを定義します。フォントの大きさを変更すると、フォントの大きさに相対的な {{cssxref("&lt;length&gt;")}} の単位例えば `em`, `ex`, なども更新されます。
@@ -33,11 +33,10 @@ font-size: 80%;
 ```html interactive-example
 <section id="default-example">
   <p id="example-element">
-    London. Michaelmas term lately over, and the Lord Chancellor sitting in
-    Lincoln's Inn Hall. Implacable November weather. As much mud in the streets
-    as if the waters had but newly retired from the face of the earth, and it
-    would not be wonderful to meet a Megalosaurus, forty feet long or so,
-    waddling like an elephantine lizard up Holborn Hill.
+    ロンドン。ミカエル祭期は終わったばかりで、大法官はリンカンズ・イン・ホールに座している。
+    容赦のない十一月の天候。街路には、まるで地表から水が引いたばかりのように泥があふれている。
+    全長 40
+    フィートほどのメガロサウルスが、象のようなトカゲさながらにホルボーン・ヒルをのしのし歩いていても、不思議ではない。
   </p>
 </section>
 ```
@@ -155,7 +154,7 @@ span {
 
 ```html live-sample___ems
 <div>
-  <span>Outer <span>inner</span> outer</span>
+  <span>外側 <span>内側</span> 外側</span>
 </div>
 ```
 
@@ -183,7 +182,7 @@ span {
 この CSS を同じ HTML に適用すると、以下のようになります。
 
 ```html live-sample___rems
-<span>Outer <span>inner</span> outer</span>
+<span>外側 <span>内側</span> 外側</span>
 ```
 
 {{EmbedLiveSample("Rems", 400, 100)}}
@@ -208,6 +207,15 @@ span {
 
 ### フォントサイズの設定
 
+#### HTML
+
+```html
+<h1 class="small">小さな H1</h1>
+<h1 class="larger">大きな H1</h1>
+<h1 class="point">24 ポイントの H1</h1>
+<h1 class="percent">200% の H1</h1>
+```
+
 #### CSS
 
 ```css
@@ -223,15 +231,6 @@ span {
 .percent {
   font-size: 200%;
 }
-```
-
-#### HTML
-
-```html
-<h1 class="small">Small H1</h1>
-<h1 class="larger">Larger H1</h1>
-<h1 class="point">24 point H1</h1>
-<h1 class="percent">200% H1</h1>
 ```
 
 #### 結果
