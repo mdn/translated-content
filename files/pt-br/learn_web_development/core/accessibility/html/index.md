@@ -1,4 +1,4 @@
-yh, ŋk,h---
+---
 title: "HTML: Boas práticas em acessibilidade"
 slug: Learn_web_development/Core/Accessibility/HTML
 original_slug: Learn/Accessibility/HTML
