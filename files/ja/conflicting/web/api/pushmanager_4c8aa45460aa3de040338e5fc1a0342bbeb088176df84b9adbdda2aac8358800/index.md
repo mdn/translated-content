@@ -1,7 +1,8 @@
 ---
 title: "PushManager: hasPermission() メソッド"
 short-title: hasPermission()
-slug: Web/API/PushManager/hasPermission
+slug: conflicting/Web/API/PushManager_4c8aa45460aa3de040338e5fc1a0342bbeb088176df84b9adbdda2aac8358800
+original_slug: Web/API/PushManager/hasPermission
 l10n:
   sourceCommit: c58e8c1dd6ecbcb63894c7dd17fb9495b9511b4e
 ---

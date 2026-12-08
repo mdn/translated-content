@@ -1,7 +1,8 @@
 ---
 title: "PushManager: unregister() メソッド"
 short-title: unregister()
-slug: Web/API/PushManager/unregister
+slug: conflicting/Web/API/PushManager
+original_slug: Web/API/PushManager/unregister
 l10n:
   sourceCommit: 3a91caa0ebbc5131ed75afe0e5168cd5bffc0976
 ---

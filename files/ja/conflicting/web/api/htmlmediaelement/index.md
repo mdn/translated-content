@@ -1,7 +1,8 @@
 ---
 title: "HTMLMediaElement: seekToNextFrame() メソッド"
 short-title: seekToNextFrame()
-slug: Web/API/HTMLMediaElement/seekToNextFrame
+slug: conflicting/Web/API/HTMLMediaElement
+original_slug: Web/API/HTMLMediaElement/seekToNextFrame
 l10n:
   sourceCommit: d16706e4e930c57161d473287374a9286c663147
 ---

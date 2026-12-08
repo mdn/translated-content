@@ -1,7 +1,8 @@
 ---
 title: "PushManager: registrations() メソッド"
 short-title: registrations()
-slug: Web/API/PushManager/registrations
+slug: conflicting/Web/API/PushManager_a7297de388cb72879c56e5711ffc0d96a6af2b1a7e0676819dde2ae3c11a127b
+original_slug: Web/API/PushManager/registrations
 l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---

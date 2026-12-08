@@ -1,7 +1,8 @@
 ---
 title: "PushManager: register() メソッド"
 short-title: register()
-slug: Web/API/PushManager/register
+slug: conflicting/Web/API/PushManager_d11f1aa4818e13e38b287575049204fbda8e8e5cf55060ebc63023e2015d93a0
+original_slug: Web/API/PushManager/register
 l10n:
   sourceCommit: c58e8c1dd6ecbcb63894c7dd17fb9495b9511b4e
 ---

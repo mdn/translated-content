@@ -1,7 +1,8 @@
 ---
 title: "`background-repeat-x` プロパティ"
 short-title: background-repeat-x
-slug: Web/CSS/Reference/Properties/background-repeat-x
+slug: conflicting/Web/CSS/Reference/Properties/background-repeat_37b85522dcafcd9d03189b7c541d9e4d5f0a1784be1b49670dab5525e0145471
+original_slug: Web/CSS/Reference/Properties/background-repeat-x
 l10n:
   sourceCommit: a8b7faffbd3fdeae5c0be97793d963d8a31cd1cf
 ---
