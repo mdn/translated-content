@@ -3,12 +3,12 @@ title: 基本的なテキストとフォントのスタイル設定
 short-title: テキストとフォントの基本
 slug: Learn_web_development/Core/Text_styling/Fundamentals
 l10n:
-  sourceCommit: 87adaa5384b1015690f3435ce0ba64ac097764eb
+  sourceCommit: b485ca57cda5f1f9cf52c28fafc9ee5c075c27d2
 ---
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
 
-この記事では、 {{glossary("CSS")}} によるテキストの装飾の習得に向けて旅を始めましょう。 ここでは、フォントの太さ、ファミリーそしてスタイルの設定、フォントの一括指定、テキストの配置とその他のエフェクト、ラインと文字の間隔などを含んだ、テキストやフォントの装飾の基本について詳しく説明します。
+この記事では、{{glossary("CSS")}} によるテキストの装飾を習得するための旅を始めます。フォントの太さ、ファミリー、スタイルの設定、フォントの一括指定、テキストの配置とその他の効果、行と文字の間隔など、テキストやフォントの装飾の基礎を詳しく説明します。
 
 <table>
   <tbody>
@@ -52,7 +52,7 @@ HTML と CSS を使った作業ですでに経験したように、要素内の�
 
 ## フォント
 
-フォントを装飾するためのプロパティを見るためにまっすぐに進みましょう。 この例では、次のような同じ HTML サンプルにいくつかの異なる CSS プロパティを適用します。
+フォントの装飾プロパティを見てみましょう。この例では、次の HTML サンプルにいくつかの CSS プロパティを適用します。
 
 ```html live-sample___0unstyled live-sample___1color live-sample___2fonts live-sample___3font-style live-sample___4shadows live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 <h1>Tommy the cat</h1>
@@ -156,9 +156,6 @@ p {
     </tr>
   </tbody>
 </table>
-
-> [!NOTE]
-> さまざまなリソースの中で、[cssfontstack.com](https://www.cssfontstack.com/) ウェブサイトには、Windows および macOS オペレーティングシステムで利用可能なウェブセーフフォントのリストがあり、使用しても安全と見なせるものについて判断を下すことができます。
 
 > [!NOTE]
 > ウェブページとともにカスタムフォントをダウンロードして、フォントの使用方法を自由にカスタマイズできる方法があります。 それは、**ウェブフォント**（web fonts）です。 これはもう少し複雑で、このモジュールの後の[別な記事](/ja/docs/Learn_web_development/Core/Text_styling/Web_fonts)で説明します。
@@ -533,6 +530,6 @@ p {
 ## 関連情報
 
 - [All about the CSS font-family property](https://explainers.dev/font-family/), explainers.dev
-- [Web-safe fonts](https://scrimba.com/the-frontend-developer-career-path-c0j/~02b?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
+- [Web-safe fonts](https://scrimba.com/frontend-path-c0j/~02b?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
