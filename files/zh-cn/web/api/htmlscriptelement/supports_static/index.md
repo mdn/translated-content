@@ -48,7 +48,7 @@ const log = document.getElementById("log");
 
 function checkSupport(type) {
   const result = HTMLScriptElement.supports(type) ? "true" : "false";
-  log.textContent += `HTMLScriptElement.supports('${type}') is ${result}\n`;
+  log.textContent += `HTMLScriptElement.supports('${type}') 为 ${result}\n`;
 }
 
 if (typeof HTMLScriptElement.supports === "undefined") {
