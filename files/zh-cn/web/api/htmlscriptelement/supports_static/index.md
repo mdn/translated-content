@@ -68,7 +68,7 @@ if (typeof HTMLScriptElement.supports === "undefined") {
 <textarea id="log" rows="6" cols="80"></textarea>
 ```
 
-{{ EmbedLiveSample('Examples') }}
+{{ EmbedLiveSample('示例') }}
 
 ## 规范
 
