@@ -2,7 +2,7 @@
 title: ウェブフォント
 slug: Learn_web_development/Core/Text_styling/Web_fonts
 l10n:
-  sourceCommit: 5290150ba98af55634d85f974a14df5a15b36356
+  sourceCommit: b485ca57cda5f1f9cf52c28fafc9ee5c075c27d2
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Styling_links", "Learn_web_development/Core/Text_styling/Typesetting_a_homepage", "Learn_web_development/Core/Text_styling")}}
@@ -60,7 +60,7 @@ p {
 }
 ```
 
-これより下では、 {{cssxref("@font-face")}} の中で指定されているフォントファミリー名を使ってカスタムフォントを通常通り好きなものに適用できます。
+これより下では、{{cssxref("@font-face")}} の中で指定したフォントファミリー名を使って、通常通り任意の要素にカスタムフォントを適用できます。
 
 ```css
 html {
@@ -73,8 +73,8 @@ html {
 ウェブフォントに関して留意すべき重要な点が 2 つあります。
 
 1. フォントは一般的に無料で使用できるものではありません。フォントの代金を支払ったり、コード内（またはサイト内）でフォント作成者のクレジット表記をするなどのライセンス条件に従ったりする必要があります。フォントを盗んで、適切なクレジットを与えずに使用すべきではありません。
-2. 主要なブラウザーのすべてが WOFF2 (Web Open Font Format version 2) に対応していまので、この記事ではこの形式を使用します。
-3. WOFF2 は、可変フォント、クロマティックフォント、フォントコレクションを含む TrueType および OpenType の仕様のすべてに対応しています。
+2. 主要なブラウザーのすべてが WOFF2 (Web Open Font Format version 2) に対応しているので、この記事ではこの形式を使用します。
+3. WOFF2 は、可変フォント、色フォント、フォントコレクションを含む TrueType および OpenType の仕様のすべてに対応しています。
 4. ウェブフォントファイルをできるだけ少なくすることがよい考えです。必要な書式のみを使用することで、サイトが配信しなければならないファイル数を縮小し、フォントのダウンロードサイズを小さくすることができます。
 5. 現実のプロジェクトで古いブラウザーへの対応が必要な場合は、WOFF も提供する必要があるかもしれません。WOFF および WOFF2 の対応状況については、{{cssxref("@font-face")}}の[ブラウザー互換性表](/ja/docs/Web/CSS/Reference/At-rules/@font-face#ブラウザーの互換性)を調べてください。
 
@@ -138,9 +138,9 @@ ZIP ファイルのダウンロードが完了したら、展開して、HTML �
    font-family: "zantrokeregular", serif;
    ```
 
-   ウェブフォントが読み込めない場合、汎用フォントファミリー `serif` がシステムフォントの代替として機能します。また、ウェブフォントのファイル数や書式化された形式を最小に抑えることで、ブラウザーが取得する必要があるリソースを縮小し、パフォーマンスの向上にも役立ちます。
+   ウェブフォントが読み込めない場合、汎用フォントファミリー `serif` がシステムフォントの代替として機能します。また、ウェブフォントのファイル数や形式を最小限に抑えることで、ブラウザーが取得するリソースを減らし、パフォーマンスの向上にも役立ちます。
 
-いくつかの素敵なフォントがあるデモページができあがるはずです。異なるフォントは異なるサイズで作成されるため、サイズや間隔などを調整して、ルックアンドフィールを改善する必要があります。
+いくつかの素敵なフォントがあるデモページができあがるはずです。異なるフォントは異なるサイズで作成されるため、見た目を整えるために、サイズや間隔などを調整する必要があります。
 
 ![ウェブフォントによる演習の完成デザイン。このページには 2 つの見出しと 3 つの段落があります。ページには、異なるフォントと異なるサイズのテキストが含まれています。](web-font-example.png)
 
@@ -190,7 +190,7 @@ Transfonter によって生成された `@font-face` 構文を調べてみまし
 
 ## まとめ
 
-テキストのスタイル設定の基礎に関する記事をすべて読み終えている時点で、このモジュールの評価課題[コミュニティスクールのホームページの組版](/ja/docs/Learn_web_development/Core/Text_styling/Typesetting_a_homepage)に挑戦して、理解度を確認してみましょう。
+テキストスタイル設定の基礎についての記事を最後まで学習したところで、このモジュールの評価課題である[コミュニティスクールのホームページの組版](/ja/docs/Learn_web_development/Core/Text_styling/Typesetting_a_homepage)に挑戦して、理解度を確認しましょう。
 
 課題を完了したら、次は [CSS レイアウト](/ja/docs/Learn_web_development/Core/CSS_layout)について学びましょう。
 
@@ -198,5 +198,6 @@ Transfonter によって生成された `@font-face` 構文を調べてみまし
 
 - [可変フォントガイド](/ja/docs/Web/CSS/Guides/Fonts/Variable_fonts)
 - [Fonts knowledge](https://fonts.google.com/knowledge), Google Fonts
+- [フォントスタックと代替フォントチェッカー](https://susnet.co.uk/resources/font-stacks/), Susnet<sup>(英語)</sup>
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Styling_links", "Learn_web_development/Core/Text_styling/Typesetting_a_homepage", "Learn_web_development/Core/Text_styling")}}
