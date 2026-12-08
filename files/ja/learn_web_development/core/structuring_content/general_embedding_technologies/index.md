@@ -3,10 +3,10 @@ title: object から iframe まで — 一般的な埋め込み技術
 short-title: 埋め込み技術
 slug: Learn_web_development/Core/Structuring_content/General_embedding_technologies
 l10n:
-  sourceCommit: f08b3d623c43e0256072013372ba393b5bd1a5a0
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
-そろそろ、画像、動画、音声を含め、ウェブページに何かを埋め込むコツを実際に使用されていることでしょう。この点では、少し横道にそれて、様々な種類のコンテンツをウェブページに埋め込むことができる要素、{{htmlelement("iframe")}}、{{htmlelement("embed")}}、{{htmlelement("object")}} を見てみたいと思います。 `<iframe>` は他のウェブページを埋め込むためのもので、他の 2 つの要素は PDF ファイルのような外部リソースを埋め込むことができます。
+そろそろ、画像、動画、音声を含め、ウェブページに何かを埋め込むコツを実際に使用されていることでしょう。この点では、少し横道にそれて、様々な種類のコンテンツをウェブページに埋め込むことができる要素、{{htmlelement("iframe")}}、{{htmlelement("embed")}}、{{htmlelement("object")}} を見てみたいと思います。これらの要素を使用すると、他のウェブページや PDF ファイルなどの外部リソースを埋め込むことができます。
 
 <table>
   <tbody>
@@ -63,7 +63,7 @@ l10n:
 
 間違えた場合は、Playground の _Reset_ ボタンを使用していつでもリセットできます。
 
-## iframe の詳細
+## iframe を使用したウェブページの埋め込み
 
 簡単で楽しかったでしょう？ {{htmlelement("iframe")}} 要素は、他のウェブ文書を現在の文書に埋め込むことができるように設計されています。これは、直接制御できない可能性のある第三者のコンテンツをウェブサイトに組み込むのに適していて、独自のバージョンを実装する必要はありません — オンライン動画プロバイダーの動画、 [Disqus](https://disqus.com/) のようなコメントシステム、オンライン地図プロバイダーの地図、広告バナーなど。このコースで使用しているライブ編集可能な例も、`<iframe>` を使用して実装されています。
 
@@ -128,20 +128,15 @@ Refused to display 'https://developer.mozilla.org/' in a frame because it set 'X
 
 セキュリティのほかに、知的財産の問題にも注意する必要があります。ほとんどのコンテンツは著作権で保護されており、オフラインでもオンラインでも、予期していないコンテンツ(例えば、[ウィキメディアコモンズ](https://commons.wikimedia.org/wiki/%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%9A%E3%83%BC%E3%82%B8?uselang=ja)のほとんどの画像)でさえもあります。あなたが所有しているか、または所有者があなたに書面による明白な許可を与えていない限り、ウェブページにコンテンツを表示しないでください。著作権侵害に対する罰則は厳しいものです。繰り返しますが、決して慎重すぎることはありません。
 
-コンテンツにライセンスが付与されている場合は、ライセンス条項に従わなければなりません。たとえば、MDN のコンテンツは [CC-BY-SA でライセンス](/ja/docs/MDN/Writing_guidelines/Attrib_copyright_license)されています。つまり、コンテンツを大幅に変更した場合でも、コンテンツを引用する際には、[適切にクレジットを表示する](https://wiki.creativecommons.org/wiki/Best_practices_for_attribution)(英語)必要があります。
+コンテンツにライセンスが付与されている場合は、ライセンス条項に従わなければなりません。たとえば、MDN のコンテンツは [CC-BY-SA でライセンス](/ja/docs/MDN/Writing_guidelines/Attrib_copyright_license)されています。つまり、コンテンツを大幅に変更した場合でも、コンテンツを引用する際には、[適切にクレジットを表示する](https://wiki.creativecommons.org/Best_practices_for_attribution)<sup>(英語)</sup>必要があります。
 
 #### HTTPS を使用する
 
-{{Glossary("HTTPS")}} は {{Glossary("HTTP")}} の暗号化されたバージョンです。可能であれば、HTTPS を使用してウェブサイトを提供する必要があります。
+{{Glossary("HTTPS")}} は {{Glossary("HTTP")}} の暗号化されたバージョンで、転送中にコンテンツが読まれたり改ざんされたりする可能性を減らします。
 
-1. HTTPS を使用すると、転送中にリモートコンテンツが改ざんされる可能性が減ります。
-2. HTTPS は、埋め込みコンテンツが親文書内のコンテンツにアクセスすることを防止し、逆も同様です。
+最近では、すべてのコンテンツを HTTPS 経由で配信する必要があります。ブラウザーでは HTTP で配信されるコンテンツに警告を表示することが増えています。HTTPS ページでは HTTP のサブリソースを読み込むことができず、多くのウェブ機能を動作させるには HTTPS が必要です。サイトで HTTPS を有効にするには、セキュリティ証明書をインストールする必要があります。ほとんどのホスティングプロバイダーは既定で HTTPS を提供しているため、自分で証明書を設定する必要はありません。
 
-サイトで HTTPS を有効にするには、特別なセキュリティ証明書をインストールする必要があります。多くのホスティングプロバイダーは、自分自身で資格情報を所有するための設定をすることなく、 HTTPS 対応のホスティングを提供しています。しかし、自分自身でサイトの HTTPS 対応を設定する必要がある場合、 [Let's Encrypt](https://letsencrypt.org/) は、必要な証明書を自動的に作成してインストールするためのツールや手順を、Apache web server、Nginx など、最も広く使用されているウェブサーバーの組み込み対応で使用する方法を提供しています。 Let's Encrypt のツールは、可能な限りプロセスを簡単にするように設計されているので、サイトを HTTPS 化するために、このツールまたは他に使用できる手段を避ける理由は、実に何もないのです。
-
-> [!NOTE]
-> [GitHub ページ](/ja/docs/Learn_web_development/Core/Version_control)では、既定で HTTPS 経由でコンテンツを提供できます。
-> 別のホスティングプロバイダーを使用している場合は、 HTTPS でコンテンツを提供するためにどのような対応をしているかを調べる必要があります。
+サイトの HTTPS 対応を自分で設定する必要がある場合、[Let's Encrypt](https://letsencrypt.org/) は、必要な証明書を自動的に作成してインストールするためのツールや手順を提供しています。Apache、Nginx など、多くのウェブサーバーに対応しています。Let's Encrypt のツールは、可能な限りこのプロセスを簡単にするように設計されています。
 
 #### 常に `sandbox` 属性を使用する
 
@@ -149,7 +144,7 @@ Refused to display 'https://developer.mozilla.org/' in a frame because it set 'X
 
 サンドボックス化されていないコンテンツは、JavaScript の実行、フォームの送信、ポップアップウィンドウの起動などを行うことができます。既定では、前の例で示したように、引数なしの `sandbox` 属性を使用して、利用可能なすべての制限を課す必要があります。
 
-絶対に必要な場合は、権限を（`sandbox=""` 属性値内に） 1 つずつ追加することができます。使用可能なすべてのオプションについては、 [`sandbox`](/ja/docs/Web/HTML/Reference/Elements/iframe#sandbox) のリファレンスの記事を参照してください。重要な注意点の 1 つは、 `sandbox` 属性に `allow-scripts` と `allow-same-origin` の両方を追加しないことです。この場合、埋め込みコンテンツは、サイトのスクリプトの実行を停止する同一オリジンセキュリティポリシーをバイパスし、 JavaScript を使用してサンドボックスを完全に無効にすることができます。
+絶対に必要な場合は、権限を（`sandbox=""` 属性値内に） 1 つずつ追加することができます。使用可能なすべてのオプションについては、 [`sandbox`](/ja/docs/Web/HTML/Reference/Elements/iframe#sandbox) のリファレンスの記事を参照してください。重要な注意点の 1 つは、埋め込みコンテンツが埋め込み側のページと同じオリジンである場合、 `sandbox` 属性に `allow-scripts` と `allow-same-origin` の両方を追加しないことです。この場合、埋め込みコンテンツは JavaScript を使用して属性を削除し、再読み込みすることで、サンドボックスを完全に無効にすることができます。
 
 > [!NOTE]
 > 攻撃者が欺いて悪意のあるコンテンツ（iframe 外にある）を直接訪問させることができれば、サンドボックスは保護を提供しません。特定のコンテンツが悪意のあるコンテンツ（ユーザー生成コンテンツなど）である可能性がある場合は、別の{{glossary("domain","ドメイン")}}からメインサイトへ配信してください。
@@ -163,13 +158,11 @@ Refused to display 'https://developer.mozilla.org/' in a frame because it set 'X
 
 ## \<embed> 要素と \<object> 要素
 
-{{htmlelement("embed")}} と {{htmlelement("object")}} 要素は {{htmlelement("iframe")}} とは異なる機能を果たします。これらの要素は、 PDF などの外部コンテンツを埋め込むための汎用的な埋め込みツールです。
+{{htmlelement("iframe")}} と同様に、{{htmlelement("embed")}} 要素や {{htmlelement("object")}} 要素も外部コンテンツを埋め込むことができます。埋め込むコンテンツによっては、ブラウザーが埋め込みコンテンツ用の完全な閲覧コンテキストを作成する必要がないため、より軽量な選択肢になります。
 
-しかし、これらの要素を使用することはとても少ないでしょう。 PDF を表示する必要がある場合、通常はページに埋め込むのではなく、リンクする方がよいでしょう。
+過去には、これらの要素は {{Glossary("Adobe Flash")}} のようなブラウザーのプラグインによって処理されるコンテンツを埋め込むためにも使用されましたが、この技術は現在では時代遅れであり、現代のブラウザーは対応していません。現在では、ほとんどの使用例を、より多くのセキュリティ機能を提供する `<iframe>` で代替できます。
 
-過去には、これらの要素は {{Glossary("Adobe Flash")}} のようなブラウザーのプラグインによって処理される内容を埋め込むためにも使用されましたが、この技術は現在では時代遅れであり、現代のブラウザーはこの技術に対応していません。
-
-プラグインの内容を埋め込む必要が出てきた場合、最低限このような情報が必要になります。
+これらの要素で外部コンテンツを埋め込む必要がある場合は、最低限次のような情報が必要になります。
 
 <table class="standard-table no-markdown">
   <thead>
@@ -194,7 +187,7 @@ Refused to display 'https://developer.mozilla.org/' in a frame because it set 'X
     </tr>
     <tr>
       <td>
-        プラグインで制御されるボックスの幅と高さ（CSS ピクセル単位）
+        埋め込みコンテンツのボックスの幅と高さ（CSS ピクセル単位）
       </td>
       <td>
         <a href="/ja/docs/Web/HTML/Reference/Elements/embed#height"><code>height</code></a><br /><a href="/ja/docs/Web/HTML/Reference/Elements/embed#width"><code>width</code></a>
@@ -213,13 +206,27 @@ Refused to display 'https://developer.mozilla.org/' in a frame because it set 'X
   </tbody>
 </table>
 
-次に、PDF をページに埋め込む `<object>` の例を見てみましょう（[ライブ例](https://mdn.github.io/learning-area/html/multimedia-and-embedding/other-embedding-technologies/object-pdf.html)と[ソースコード](https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/other-embedding-technologies/object-pdf.html)を参照）。
+## PDF の埋め込み
+
+ウェブでは、ほとんどのメディアに専用の要素がすでにあります。{{HTMLElement("audio")}}、{{HTMLElement("img")}}、{{HTMLElement("video")}}、{{SVGElement("svg")}}などです。ウェブページ以外で、`<iframe>`、`<object>`、`<embed>` 要素の主な用途は、PDF 文書を埋め込むことです。
+
+現在のブラウザーはすべてネイティブの PDF レンダラーを備えています。これらのレンダラーは実行可能なコンテンツをすでにサンドボックス化しているため、PDF の埋め込みは既定で一般的に安全です。`<iframe>` を使用する場合は、`sandbox` 属性を指定する必要はありません。むしろ、`sandbox` を追加すると PDF ビューアーが動作しなくなる可能性があります。
+
+ページに PDF プレビューが必要な場合は、必要な機能に応じて要素を選択してください。
+
+- {{htmlelement("iframe")}} 要素を最初に選択すべきです。[`loading="lazy"`](/ja/docs/Web/HTML/Reference/Elements/iframe#loading) や [`referrerpolicy`](/ja/docs/Web/HTML/Reference/Elements/iframe#referrerpolicy) などの制御機能を提供します。
+- リソースがレンダリングされない場合に代替コンテンツが必要な場合にのみ、{{htmlelement("object")}} を使用してください。
+- {{htmlelement("embed")}} 要素には、PDF プレビューに利点はありません。
+
+ブラウザーの PDF ビューアーは独自のサンドボックスをすでに提供しているため、要素にサンドボックス化は必要ありません。むしろ、`sandbox` を追加すると PDF ビューアーが動作しなくなる可能性があります。[コンテンツセキュリティポリシー](/ja/docs/Web/HTTP/Guides/CSP)を使用する場合、`<iframe>` のソースは {{CSP("frame-src")}}、`<object>` と `<embed>` のソースは {{CSP("object-src")}}によって制御されます。`object-src` のリファレンスページにあるように、一般に `object-src 'none'` を指定すべきです。その場合、実行可能な選択肢は `<iframe>` だけになります。
+
+次に、PDF をページに埋め込む `<object>` の例を見てみましょう。
 
 ```html
 <object data="my-pdf.pdf" type="application/pdf" width="800" height="1200">
   <p>
-    PDF プラグインはありませんが、
-    <a href="my-pdf.pdf">PDF ファイルをダウンロードできます。</a>
+    PDF プレビューを利用できません。
+    <a href="my-pdf.pdf">PDF ファイルを開いてください。</a>
   </p>
 </object>
 ```
