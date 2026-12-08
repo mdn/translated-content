@@ -2,7 +2,7 @@
 title: 共同作業とチームワーク
 slug: Learn_web_development/Getting_started/Soft_skills/Collaboration_and_teamwork
 l10n:
-  sourceCommit: da7287ff61b6ea4db7f9a5e07be11263b525b7d0
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Soft_skills/Research_and_learning", "Learn_web_development/Getting_started/Soft_skills/Workflows_and_processes", "Learn_web_development/Getting_started/Soft_skills")}}
@@ -64,7 +64,7 @@ l10n:
 - [フロントエンド開発者](https://discord.me/frontenddevelopers)の Discord サーバーをぜひ調べてみてください。
 - [MDN の Discord サーバー](/discord)で一緒に過ごしましょう。
 - [Libera.Chat](https://web.libera.chat/) のような、開発者向けの親しみやすい {{glossary("IRC")}} チャンネルに参加しましょう。
-- 当社の学習パートナーである Scrimba は、Discord サーバーを通じて[充実したコミュニティとコラボレーション体験](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xyi?via=MDN)を提供しており、生徒たちが他者と協力して作業する経験を積めるよう役立つことを意図しています。
+- 当社の学習パートナーである Scrimba は、Discord サーバーを通じて[充実したコミュニティとコラボレーション体験](https://scrimba.com/frontend-path-c0j/~0xyi?via=mdn)を提供しており、生徒たちが他者と協力して作業する経験を積めるよう役立つことを意図しています。
 - ソーシャルネットワークでウェブ開発者を探し、彼らが何を言っているかを確認し、その会話に参加しましょう。
 
 参加の仕方がよくわからない場合は、まずは既存のスレッドを読んで、経験豊富な人たちがどのようにディスカッションに参加しているかを観察することから始めてみてはいかがでしょうか。
