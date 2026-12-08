@@ -33,7 +33,7 @@ HTMLScriptElement.supports(type)
     - `"speculationrules"`
       - : 测试是否支持并启用了[推测规则](/zh-CN/docs/Web/API/Speculation_Rules_API)。
 
-    其他任何值都会使该方法返回 `false`。
+    任何其他值都会使该方法返回 `false`。
 
 ### 返回值
 
