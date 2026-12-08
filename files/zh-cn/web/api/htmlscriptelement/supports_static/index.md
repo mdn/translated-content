@@ -23,8 +23,7 @@ HTMLScriptElement.supports(type)
 - `type`
   - : 一个字符串字面量，用以指明需检测支持的脚本类型。支持的取值区分大小写，包括：
     - `"classic"`
-      - : 测试是否支持*经典脚本*。
-        “经典”脚本是早于模块脚本的普通/传统 JavaScript 文件。
+      - : 测试是否支持*经典脚本*。“经典”脚本是早于模块脚本的普通/传统 JavaScript 文件。
     - `"module"`
       - : 测试是否支持[模块脚本](/zh-CN/docs/Web/JavaScript/Guide/Modules)。
     - `"importmap"`
