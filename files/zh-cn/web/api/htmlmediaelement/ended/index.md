@@ -12,11 +12,9 @@ l10n:
 
 ## 值
 
-一个布尔值，如果元素中包含的媒体
-已播放完毕，则为 `true`。
+一个布尔值，如果元素中包含的媒体已播放完毕，则为 `true`。
 
-如果媒体源是 {{domxref("MediaStream")}}，那么当该流的
-{{domxref("MediaStream.active", "active")}} 属性值为 `false` 时，此值为 `true`。
+如果媒体源是 {{domxref("MediaStream")}}，那么当该流的 {{domxref("MediaStream.active", "active")}} 属性值为 `false` 时，此值为 `true`。
 
 ## 示例
 
