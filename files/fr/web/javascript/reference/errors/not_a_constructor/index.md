@@ -19,9 +19,9 @@ TypeError: x is not a constructor (basé sur le moteur V8 & Firefox & Safari)
 
 ## Quel est le problème ?
 
-Il y a une tentative d'utiliser un objet ou une variable comme constructeur, mais cet objet ou cette variable n'est pas un constructeur. Consultez le [constructeur](/fr/docs/Glossary/Constructor) ou [l'opérateur `new`](/fr/docs/Web/JavaScript/Reference/Operators/new) pour obtenir plus d'informations sur ce qu'est un constructeur.
+Il y a une tentative d'utiliser un objet ou une variable comme constructeur, mais cet objet ou cette variable n'est pas un constructeur. Consultez le {{Glossary("Constructor", "constructeur")}} ou [l'opérateur `new`](/fr/docs/Web/JavaScript/Reference/Operators/new) pour obtenir plus d'informations sur ce qu'est un constructeur.
 
-Il existe de nombreux objets natifs, comme {{JSxRef("String")}} ou {{JSxRef("Array")}}, qui peuvent être construits en utilisant `new`. Cependant, certains objets natifs ne le peuvent pas et leurs propriétés et méthodes sont statiques. Les objets intégrés standard de JavaScript suivants ne sont pas des constructeurs&nbsp;: {{JSxRef("Math")}}, {{JSxRef("JSON")}}, {{JSxRef("Symbol")}}, {{JSxRef("Reflect")}}, {{JSxRef("Intl")}}, {{JSxRef("Atomics")}}.
+Il existe de nombreux objets natifs, comme {{JSxRef("String")}} ou {{JSxRef("Array")}}, qui peuvent être construits en utilisant `new`. Cependant, certains objets natifs ne le peuvent pas et leurs propriétés et méthodes sont statiques. Les objets natifs standard de JavaScript suivants ne sont pas des constructeurs&nbsp;: {{JSxRef("Math")}}, {{JSxRef("JSON")}}, {{JSxRef("Symbol")}}, {{JSxRef("Reflect")}}, {{JSxRef("Intl")}}, {{JSxRef("Atomics")}}.
 
 Les [fonctions génératrices](/fr/docs/Web/JavaScript/Reference/Statements/function*) ne peuvent pas non plus être utilisées comme constructeurs.
 
