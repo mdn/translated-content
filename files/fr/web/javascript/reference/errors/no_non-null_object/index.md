@@ -21,7 +21,7 @@ TypeError: Property description must be an object. (Safari)
 
 ## Quel est le problème ?
 
-Un objet est attendu quelque part et n'a pas été fourni. {{JSxRef("null")}} n'est pas un objet et ne fonctionne pas. Vous devez fournir un objet approprié dans la situation donnée.
+Un objet est attendu quelque part et n'est pas fourni. {{JSxRef("null")}} n'est pas un objet et ne fonctionne pas. Vous devez fournir un objet approprié dans la situation donnée.
 
 ## Exemples
 
