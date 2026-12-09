@@ -52,7 +52,13 @@ svg {
 
 下面的元素可以使用这个属性
 
-- [Shape elements](/zh-CN/docs/Web/SVG/Reference/Element#形状元素) »
+- {{SVGElement("circle")}}
+- {{SVGElement("ellipse")}}
+- {{SVGElement("line")}}
+- {{SVGElement("path")}}
+- {{SVGElement("polygon")}}
+- {{SVGElement("polyline")}}
+- {{SVGElement("rect")}}
 
 ## 规范
 
