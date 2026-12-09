@@ -1,71 +1,99 @@
 ---
 title: "RangeError: invalid array length"
 slug: Web/JavaScript/Reference/Errors/Invalid_array_length
+l10n:
+  sourceCommit: 1474534461893381d54c502e655f334b5568e597
 ---
+
+L'exception JavaScript «&nbsp;Invalid array length&nbsp;» se produit lorsque la longueur d'un tableau est définie comme étant négative, un nombre à virgule flottante ou dépasse le maximum pris en charge par la plateforme (c'est-à-dire lors de la création d'un {{JSxRef("Array")}} ou d'un {{JSxRef("ArrayBuffer")}}, ou lors de la définition de la propriété {{JSxRef("Array/length", "length")}}).
+
+La longueur maximale autorisée pour un tableau dépend de la plateforme, du navigateur et de la version du navigateur.
+Pour {{JSxRef("Array")}} la longueur maximale est 2<sup>32</sup>-1.
+Pour {{JSxRef("ArrayBuffer")}} la longueur maximale est 2<sup>31</sup>-1 (2GiB-1) sur les systèmes 32 bits.
+À partir de la version 89 de Firefox, la valeur maximale de {{JSxRef("ArrayBuffer")}} est 2<sup>33</sup> (8GiB) sur les systèmes 64 bits.
+
+> [!NOTE]
+> `Array` et `ArrayBuffer` sont des structures de données indépendantes (l'implémentation de l'une n'affecte pas l'autre).
 
 ## Message
 
-```
-RangeError: Array length must be a finite positive integer (Edge)
-RangeError: invalid array length (Firefox)
-RangeError: Invalid array length (Chrome)
-RangeError: Invalid array buffer length (Chrome)
+```plain
+RangeError: invalid array length (basé sur le moteur V8 & Firefox)
+RangeError: Array size is not a small enough positive integer. (Safari)
+
+RangeError: Invalid array buffer length (basé sur le moteur V8)
+RangeError: length too large (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("RangeError")}}
+{{JSxRef("RangeError")}}.
 
 ## Quel est le problème ?
 
-Deux cas de figures peuvent causer cette erreur :
+L'erreur peut apparaître lorsqu'on tente de produire un {{JSxRef("Array")}} ou un {{JSxRef("ArrayBuffer")}} avec une longueur invalide, ce qui inclut&nbsp;:
 
-- La création d'un tableau {{jsxref("Array")}} ou {{jsxref("ArrayBuffer")}} dont la longueur est négative ou supérieure ou égale à 2^32
-- La modification de la propriété {{jsxref("Array.length")}} pour que celle-ci ait une valeur négative ou supérieure ou égale à 2^32.
+- Une longueur négative, par le biais du constructeur ou de la définition de la propriété {{JSxRef("Array/length", "length")}}.
+- Une longueur non entière, par le biais du constructeur ou de la définition de la propriété {{JSxRef("Array/length", "length")}}. (Le constructeur `ArrayBuffer` convertit la longueur en entier, mais le constructeur `Array` ne le fait pas.)
+- Un dépassement de la longueur maximale prise en charge par la plateforme. Pour les tableaux, la longueur maximale est 2<sup>32</sup>-1. Pour `ArrayBuffer`, la longueur maximale est 2<sup>31</sup>-1 (2GiB-1) sur les systèmes 32 bits, ou 2<sup>33</sup> (8GiB) sur les systèmes 64 bits. Cela peut se produire par le biais du constructeur, de la définition de la propriété `length`, ou des méthodes de tableau qui définissent implicitement la propriété `length` (comme {{JSxRef("Array/push", "push")}} et {{JSxRef("Array/concat", "concat")}}).
 
-Les tailles des objets `Array` et `ArrayBuffer` sont limitées car leurs longueurs (`length`) sont représentées par des entiers non-signés sur 32 bits. Ces valeurs sont donc nécessairement comprises dans l'intervalle allant de 0 à 2^32-1.
-
-Si vous utilisez le constructeur pour `Array`, il est probable que vous souhaitiez utiliser la notation littérale plutôt que le constructeur. En effet, le premier argument de ce constructeur correspond à la longueur du tableau.
-
-Sinon, vous pouvez réduire la longueur utilisée afin que celle-ci soit dans l'intervalle valide avant de l'utiliser pour une telle création ou modification.
+Si vous créez un `Array` en utilisant le constructeur, vous voulez probablement utiliser la notation littérale à la place, car le premier argument est interprété comme la longueur du `Array`. Sinon, vous voulez peut-être limiter la longueur avant de définir la propriété `length`, ou de l'utiliser comme argument du constructeur.
 
 ## Exemples
 
-### Exemples invalides
+### Cas invalides
 
 ```js example-bad
-new Array(Math.pow(2, 40));
+new Array(2 ** 40);
 new Array(-1);
-new ArrayBuffer(Math.pow(2, 32));
+new ArrayBuffer(2 ** 32); // Système 32 bits
 new ArrayBuffer(-1);
 
-let a = [];
-a.length = a.length - 1; // set -1 to the length property
+const a = [];
+a.length -= 1; // définit la propriété length à -1
 
-let b = new Array(Math.pow(2, 32) - 1);
-b.length = b.length + 1; // set 2^32 to the length property
+const b = new Array(2 ** 32 - 1);
+b.length += 1; // définit la propriété length à 2^32
+b.length = 2.5; // définit la propriété length à un nombre à virgule flottante
+
+const c = new Array(2.5); // passe un nombre à virgule flottante
+
+// Modification concurrente qui fait accidentellement croître le tableau à l'infini
+const arr = [1, 2, 3];
+for (const e of arr) {
+  arr.push(e * 10);
+}
 ```
 
-### Exemples valides
+### Cas valides
 
 ```js example-good
-[Math.pow(2, 40)][-1]; // [ 1099511627776 ] // [ -1 ]
-new ArrayBuffer(Math.pow(2, 32) - 1);
+[2 ** 40]; // [ 1099511627776 ]
+[-1]; // [ -1 ]
+new ArrayBuffer(2 ** 31 - 1);
+new ArrayBuffer(2 ** 33); // Système 64 bits après Firefox 89
 new ArrayBuffer(0);
 
-let a = [];
+const a = [];
 a.length = Math.max(0, a.length - 1);
 
-let b = new Array(Math.pow(2, 32) - 1);
+const b = new Array(2 ** 32 - 1);
 b.length = Math.min(0xffffffff, b.length + 1);
+// 0xffffffff est la notation hexadécimale pour 2^32 - 1
+// ce qui peut également s'écrire (-1 >>> 0)
 
-// 0xffffffff est la notation hexadécimale
-// pour 2^32 - 1
-// ce qu'on peut également écrire (-1 >>> 0)
+b.length = 3;
+
+const c = new Array(3);
+
+// Puisque les méthodes de tableau enregistrent la longueur avant
+// d'itérer, il est sûr de faire croître le tableau pendant l'itération
+const arr = [1, 2, 3];
+arr.forEach((e) => arr.push(e * 10));
 ```
 
 ## Voir aussi
 
-- {{jsxref("Array")}}
-- {{jsxref("Array.length")}}
-- {{jsxref("ArrayBuffer")}}
+- L'objet natif {{JSxRef("Array")}}
+- La propriété {{JSxRef("Array/length", "length")}}
+- L'objet natif {{JSxRef("ArrayBuffer")}}
