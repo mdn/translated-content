@@ -27,13 +27,13 @@ Cette interface est accessible via la propriété [`ServiceWorkerRegistration.pu
 
 ### Méthodes obsolètes
 
-- [`PushManager.hasPermission()`](/fr/docs/Web/API/PushManager/hasPermission) {{deprecated_inline}}
+- [`PushManager.hasPermission()`](/fr/docs/Web/API/PushManager) {{deprecated_inline}}
   - : Retourne une [promesse (`Promise`)](/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise) qui résout le statut `PushPermissionStatus` de l'application web requérante, qui sera l'un des éléments suivants&nbsp;: `granted`, `denied`, ou `default`. Remplacée par [`PushManager.permissionState()`](/fr/docs/Web/API/PushManager/permissionState).
-- [`PushManager.register()`](/fr/docs/Web/API/PushManager/register) {{deprecated_inline}}
+- [`PushManager.register()`](/fr/docs/Web/API/PushManager) {{deprecated_inline}}
   - : Permet de s'abonner à un abonnement push. Remplacée par [`PushManager.subscribe()`](/fr/docs/Web/API/PushManager/subscribe).
-- [`PushManager.registrations()`](/fr/docs/Web/API/PushManager/registrations) {{deprecated_inline}}
+- [`PushManager.registrations()`](/fr/docs/Web/API/PushManager) {{deprecated_inline}}
   - : Récupère les abonnements push existants. Remplacée par [`PushManager.getSubscription()`](/fr/docs/Web/API/PushManager/getSubscription).
-- [`PushManager.unregister()`](/fr/docs/Web/API/PushManager/unregister) {{deprecated_inline}}
+- [`PushManager.unregister()`](/fr/docs/Web/API/PushManager) {{deprecated_inline}}
   - : Désinscrit et supprime un point d'extrémité d'abonnement spécifié. Dans l'API actuelle, un abonnement est désinscrit en appelant la méthode [`PushSubscription.unsubscribe()`](/fr/docs/Web/API/PushSubscription/unsubscribe).
 
 ## Exemple
