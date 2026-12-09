@@ -1,41 +1,36 @@
 ---
 title: 'TypeError: "x" is not a constructor'
 slug: Web/JavaScript/Reference/Errors/Not_a_constructor
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;is not a constructor&nbsp;» se produit lorsqu'il y a eu une tentative d'utiliser un objet ou une variable comme constructeur, mais que cet objet ou cette variable n'est pas un constructeur.
 
 ## Message
 
-```
-TypeError: Object doesn't support this action (Edge)
-TypeError: "x" is not a constructor
-
-TypeError: Math is not a constructor
-TypeError: JSON is not a constructor
-TypeError: Symbol is not a constructor
-TypeError: Reflect is not a constructor
-TypeError: Intl is not a constructor
-TypeError: SIMD is not a constructor
-TypeError: Atomics is not a constructor
+```plain
+TypeError: x is not a constructor (basé sur le moteur V8 & Firefox & Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-Une variable ou un objet a été utilisé comme un constructeur alors que cet objet ou cette variable n'est pas un constructeur. Pour plus d'informations sur les constructeurs, voir la page sur [l'opérateur `new`](/fr/docs/Web/JavaScript/Reference/Operators/new).
+Il y a une tentative d'utiliser un objet ou une variable comme constructeur, mais cet objet ou cette variable n'est pas un constructeur. Consultez le [constructeur](/fr/docs/Glossary/Constructor) ou [l'opérateur `new`](/fr/docs/Web/JavaScript/Reference/Operators/new) pour obtenir plus d'informations sur ce qu'est un constructeur.
 
-De nombreux objets globaux tels que {{jsxref("String")}} ou {{jsxref("Array")}}, sont constructibles avec `new`. Cependant, d'autres objets globaux ne le sont pas (leurs propriétés et méthodes sont statiques). Les objets standards natifs suivants ne sont pas des constructeur : {{jsxref("Math")}}, {{jsxref("JSON")}}, {{jsxref("Symbol")}}, {{jsxref("Reflect")}}, {{jsxref("Intl")}}, `SIMD`, {{jsxref("Atomics")}}.
+Il existe de nombreux objets natifs, comme {{JSxRef("String")}} ou {{JSxRef("Array")}}, qui peuvent être construits en utilisant `new`. Cependant, certains objets natifs ne le peuvent pas et leurs propriétés et méthodes sont statiques. Les objets intégrés standard de JavaScript suivants ne sont pas des constructeurs&nbsp;: {{JSxRef("Math")}}, {{JSxRef("JSON")}}, {{JSxRef("Symbol")}}, {{JSxRef("Reflect")}}, {{JSxRef("Intl")}}, {{JSxRef("Atomics")}}.
 
-[Les fonctions génératrices](/fr/docs/Web/JavaScript/Reference/Statements/function*) ne peuvent pas non plus être utilisées comme des constructeurs.
+Les [fonctions génératrices](/fr/docs/Web/JavaScript/Reference/Statements/function*) ne peuvent pas non plus être utilisées comme constructeurs.
 
 ## Exemples
 
-### Exemples invalides
+### Cas invalides
 
 ```js example-bad
-var Voiture = 1;
+const Voiture = 1;
 new Voiture();
 // TypeError: Voiture is not a constructor
 
@@ -46,52 +41,64 @@ new Symbol();
 // TypeError: Symbol is not a constructor
 
 function* f() {}
-var obj = new f();
+const obj = new f();
 // TypeError: f is not a constructor
 ```
 
-### Créer un constructeur `voiture`
+### Constructeur de voiture
 
-Imaginons qu'on veuille représenter des voitures sous forme d'objets. On appellera ce type `voiture` et on lui ajoutera des propriétés pour le fabricant, le modèle et l'année. Pour cela, on pourra écrire la fonction suivante :
+Supposons que vous voulez créer un type d'objet pour les voitures. Vous voulez que ce type d'objet soit appelé `Voiture`, et vous voulez qu'il ait des propriétés pour la marque, le modèle et l'année.
+Pour ce faire, vous écrivez la fonction suivante&nbsp;:
 
 ```js
-function Voiture(fabriquant, modèle, année) {
-  this.fabriquant = fabriquant;
-  this.modèle = modèle;
-  this.année = année;
+function Voiture(marque, modele, annee) {
+  this.marque = marque;
+  this.modele = modele;
+  this.annee = annee;
 }
 ```
 
-On peut désormais créer un objet `maVoiture` comme ceci :
+Maintenant, vous pouvez créer un objet appelé `maVoiture` comme suit&nbsp;:
 
 ```js
-var maVoiture = new Voiture("Renault", "Twingo", 2006);
+const maVoiture = new Voiture("Eagle", "Talon TSi", 1993);
 ```
 
-### Avec les promesses
+### Dans les promesses
 
-Lorsqu'on renvoie une promesse immédiatement tenue ou rompue, il n'est pas nécessaire d'utiliser `new Promise()` pour la manipuler. Il faut plutôt utiliser les méthodes statiques {{jsxref("Promise.resolve()")}} ou {{jsxref("Promise.reject()")}} :
+Lors du retour d'une promesse immédiatement résolue ou immédiatement rompue, vous n'avez pas besoin de créer un `new Promise(...)` et d'agir dessus. Utilisez plutôt les [méthodes statiques <sup>(angl.)</sup>](<https://en.wikipedia.org/wiki/Method_(computer_programming)#Static_methods>) {{JSxRef("Promise.resolve()")}} ou {{JSxRef("Promise.reject()")}}.
+
+Ce n'est pas autorisé (le constructeur {{JSxRef("Promise/Promise", "Promise()")}} n'est pas appelé correctement) et cela lève une exception `TypeError: this is not a constructor`&nbsp;:
 
 ```js example-bad
-// Dans ce cas on aura une exception
-// "this is not a constructor"
-return new Promise.resolve(true);
+function fn() {
+  return new Promise.resolve(true);
+}
 ```
 
-```js
-// Cette formulation fonctionne mais
-// est inutilement longue
-return new Promise((resolve, reject) => {
-  resolve(true);
-});
+Ceci est autorisé, mais inutilement long&nbsp;:
 
-// On pourra autrement utiliser les
-// méthodes statiques
-return Promise.resolve(true);
-return Promise.reject(false);
+```js
+function fn() {
+  return new Promise((resolve, reject) => {
+    resolve(true);
+  });
+}
+```
+
+Au lieu de cela, retournez la méthode statique&nbsp;:
+
+```js example-good
+function resolveAlways() {
+  return Promise.resolve(true);
+}
+
+function rejectAlways() {
+  return Promise.reject(new Error());
+}
 ```
 
 ## Voir aussi
 
-- {{Glossary("constructor")}}
-- [L'opérateur `new`](/fr/docs/Web/JavaScript/Reference/Operators/new)
+- L'entrée de glossaire {{Glossary("constructor")}}
+- L'opérateur {{JSxRef("new")}}
