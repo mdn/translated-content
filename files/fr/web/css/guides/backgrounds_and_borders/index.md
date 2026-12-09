@@ -3,7 +3,7 @@ title: Arrière-plans et bordures CSS
 short-title: Arrière-plans et bordures
 slug: Web/CSS/Guides/Backgrounds_and_borders
 l10n:
-  sourceCommit: f9761309e0fe3f22822e63903439d8d6130b535f
+  sourceCommit: c9bd79b922249ab12372c2aaba4effbe7caf12ad
 ---
 
 Le module de spécification **Arrière-plans et bordures CSS** (<i lang="en">CSS backgrounds and borders</i> en anglais) fournit des propriétés permettant d'ajouter des bordures, des coins arrondis et des ombres aux éléments.
@@ -87,9 +87,7 @@ Cliquez sur «&nbsp;Play&nbsp;» dans l'exemple ci-dessus pour voir ou modifier 
 - {{CSSxRef("background-image")}}
 - {{CSSxRef("background-origin")}}
 - {{CSSxRef("background-position")}}
-- {{CSSxRef("background-repeat-x")}}
-- {{CSSxRef("background-repeat-y")}}
-- {{CSSxRef("background-repeat")}} (raccourcie)
+- {{CSSxRef("background-repeat")}}
 - {{CSSxRef("background-size")}}
 - {{CSSxRef("background")}} (raccourcie)
 - {{CSSxRef("background-position-x")}}
@@ -127,7 +125,7 @@ Cliquez sur «&nbsp;Play&nbsp;» dans l'exemple ci-dessus pour voir ou modifier 
 - {{CSSxRef("border-image")}} (raccourcie)
 - {{CSSxRef("box-shadow")}}
 
-Le module d'arrière-plan CSS niveau 4 introduit également les propriétés `background-position-block`, `background-position-inline`, `background-repeat-block`, `background-repeat-inline` et `background-tbd`. Actuellement, aucun navigateur ne prend en charge ces fonctionnalités.
+Le module d'arrière-plan CSS niveau 4 introduit également les propriétés `background-position-block`, `background-position-inline`, `background-repeat-x`, `background-repeat-y`, `background-repeat-block`, `background-repeat-inline` et `background-tbd`. Actuellement, aucun navigateur ne prend en charge ces fonctionnalités.
 
 ### Types de données
 
