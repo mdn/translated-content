@@ -82,5 +82,5 @@ if (done) {
 ## Voir aussi
 
 - L'instruction {{JSxRef("Statements/if...else", "if...else")}}
-- [Les opérateurs relationnels](/fr/docs/Web/JavaScript/Reference/Operators#relational_operators)
+- [Les opérateurs relationnels](/fr/docs/Web/JavaScript/Reference/Operators#opérateurs_relationnels)
 - [Apprendre&nbsp;: Prendre des décisions dans votre code — les structures conditionnelles](/fr/docs/Learn_web_development/Core/Scripting/Conditionals)
