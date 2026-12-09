@@ -1,9 +1,9 @@
 ---
-title: CSS `@media` アットルール
+title: "`@media` アットルール"
 short-title: "@media"
 slug: Web/CSS/Reference/At-rules/@media
 l10n:
-  sourceCommit: 3869bc5647462538141417d68fc14362c7929ce9
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 **`@media`** は [CSS](/ja/docs/Web/CSS) の[アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)で、1 つまたは複数の[メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries/Using)の結果に基づいて、スタイルシートの一部を適用するために使用することができます。これによってメディアクエリーを指定し、そのメディアクエリーがコンテンツの使用される端末に一致する場合にのみ、文書に CSS のブロックを適用することができます。

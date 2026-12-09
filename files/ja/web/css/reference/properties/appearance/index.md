@@ -1,8 +1,9 @@
 ---
-title: appearance
+title: "`appearance` プロパティ"
+short-title: appearance
 slug: Web/CSS/Reference/Properties/appearance
 l10n:
-  sourceCommit: a1c041f5d15330c7bcd85e9bf93d88f759174cf5
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 **`appearance`** は [CSS](/ja/docs/Web/CSS) のプロパティで、フォームコントロールなどの置換された UI ウィジェット要素のレンダリングされた外観を指定します。最も一般的な場合、これらの要素にはオペレーティングシステムのテーマに基づくネイティブでプラットフォーム特定のスタイルが適用されるか、 CSS を使用して上書き可能なスタイルによる基本的な外観が指定されます。
@@ -72,7 +73,7 @@ appearance: checkbox;
   - : 対話型ウィジェットを OS ネイティブの外観でレンダリングするように設定します。 OS ネイティブのスタイル設定が適用されていない要素では `none` と同様に動作します。
 
 - `base-select`
-  - : {{htmlelement("select")}} 要素および {{cssxref("::picker()", "::picker(select)")}} 擬似要素にのみ関連し、それらのスタイル設定ができるようにします。
+  - : {{htmlelement("select")}} 要素および {{cssxref("::picker()", "::picker(select)")}} 擬似要素にのみ関連し、それらを完全にスタイル設定できるようにします。
 
 - `<compat-special>`
   - : 特定の要素に対して `auto` と同様の効果を持ちます。
@@ -110,7 +111,11 @@ appearance: checkbox;
 
 `none` はウィジェットを非表示にする可能性があるため、ウィジェットに基本外観を指定された `base` 値が追加されました。対応している場合、 `base` 値はウィジェットがネイティブ外観を維持しつつ、既定では変更できないウィジェットのスタイルを CSS で変更できるように確実にします。 `none` がラジオボタンやチェックボックスを消失させる可能性があるのに対し、 `base` はウィジェットに基本的な外観を与え、使用可能かつ相互運用性のある既定のネイティブスタイルを提供すると同時に、 CSS による良くカスタマイズを可能にします。この `base` 値はまだ対応していないものの、多くの `<compat-auto>` 値が同様の機能を果たします。ただしこれらは特定の型に属し、グローバルではありません。
 
+### カスタマイズ可能な select 要素
+
 `base-select` 値は、 {{htmlelement("select")}} 要素および {{cssxref("::picker()", "::picker(select)")}} 擬似要素にのみ関連し、（`<option>` 要素を含む）[`<select>` 要素と選択ピッカーのスタイル設定](#select_の外見を設定)をすることができます。ピッカーはポップオーバーと同様に最前面レイヤーに描画されます。 `base-select` が設定されている場合、 [CSS アンカー位置指定](/ja/docs/Web/CSS/Guides/Anchor_positioning)機能を使用して、ピッカーを選択要素（または他の要素）に対して相対的に配置できます。さらに、 `base-select` 値を設定すると、 `<select>` がブラウザーペイン外にレンダリングされたり、組み込みのモバイル OS 要素が起動したりすることを防ぎます。また、最も幅の広い `<option>` の幅に基づいてサイズが調整されることもなくなります。
+
+詳しくは、[カスタマイズ可能な select 要素](/ja/docs/Learn_web_development/Extensions/Forms/Customizable_select)を参照してください。
 
 ### 接頭辞付きの標準外の値
 
@@ -381,7 +386,7 @@ select {
 
 {{EmbedLiveSample("Setting the appearance of a select", 1050, 80)}}
 
-{{cssxref("background-color")}} および {{cssxref("border")}} のスタイルはすべての `<select>` 要素とそのピッカーに定義されていますが、`::picker(select)` のスタイルは、select と picker の両方に `appearance` プロパティが `base-select` に設定されている場合にのみ、そのピッカーに影響を与え、効果を及ぼします。1 つ目と 3 つ目の select ボックスが同じ見た目になるのは、 `menulist-button` が互換キーワードであるためです。
+{{cssxref("background-color")}} および {{cssxref("border")}} のスタイルはすべての `<select>` 要素とそのピッカーに定義されていますが、`::picker(select)` のスタイルは、select と picker の両方に `appearance` プロパティが `base-select` に設定されている場合にのみ、そのピッカーに影響を与えます。1 つ目と 3 つ目の select ボックスが同じ見た目になるのは、 `menulist-button` が互換キーワードであるためです。
 
 既定では、 `<select>` のインラインサイズは通常、最もテキスト量の多い `<option>` のインラインサイズに準じます。また、ドロップダウンピッカーは開くための操作でレンダリング済みページの上部に現れるため、周囲のページに制約されず完全に可視化されます。 `base-select` が設定されている場合、これらの文は真でなくなります。
 

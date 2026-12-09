@@ -3,7 +3,7 @@ title: 複数のマスクの宣言
 short-title: 複数のマスク
 slug: Web/CSS/Guides/Masking/Multiple_masks
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 CSS マスクは、画像を使用して、要素のどの領域を表示するか、または半透明にするかを定義する手法です。CSS マスクは、アルファチャンネル、および場合によっては適用されたマスク画像の色の明るさに基づいて、要素の一部を選択的に表示または非表示にします。
