@@ -44,7 +44,7 @@ TypeError: instanceof called on an object with an invalid prototype property. (S
 42 instanceof 0; // TypeError: invalid 'instanceof' operand 0
 
 function Toto() {}
-const f = Toto(); // Toto() is called and returns undefined
+const f = Toto(); // Toto() est appelée et retourne undefined
 const x = new Toto();
 
 x instanceof f; // TypeError: invalid 'instanceof' operand f
@@ -58,7 +58,7 @@ typeof "test" === "string"; // true
 typeof 42 === "number"; // true
 
 function Toto() {}
-const f = Toto; // Do not call Toto.
+const f = Toto; // N'est pas appelée Toto.
 const x = new Toto();
 
 x instanceof f; // true
