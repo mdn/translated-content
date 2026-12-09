@@ -1,11 +1,10 @@
 ---
-title: corner-start-start-shape
+title: "`corner-start-start-shape` プロパティ"
+short-title: corner-start-start-shape
 slug: Web/CSS/Reference/Properties/corner-start-start-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`corner-start-start-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのブロック先頭、インライン先頭の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
