@@ -19,11 +19,11 @@ Cette interface est accessible par la propriété {{DOMxRef("ServiceWorkerRegist
 ## Méthodes d'instance
 
 - {{DOMxRef("PushManager.getSubscription()")}}
-  - : Récupère un abonnement poussé existant. Elle retourne une {{JSxRef("Promise")}} qui se résout en un objet {{DOMxRef("PushSubscription")}} contenant les détails d'un abonnement existant. Si aucun abonnement existant n'existe, cela se résout en une valeur `null`.
+  - : Récupère un abonnement poussé existant. Elle retourne une promesse ({{JSxRef("Promise")}}) qui se résout en un objet {{DOMxRef("PushSubscription")}} contenant les détails d'un abonnement existant. Si aucun abonnement existant n'existe, cela se résout en une valeur `null`.
 - {{DOMxRef("PushManager.permissionState()")}}
-  - : Retourne une {{JSxRef("Promise")}} qui se résout en l'état de la permission du `PushManager` courant, qui est l'un des éléments suivants&nbsp;: `'granted'`, `'denied'`, ou `'prompt'`.
+  - : Retourne une promesse ({{JSxRef("Promise")}}) qui se résout en l'état de la permission du `PushManager` courant, qui est l'un des éléments suivants&nbsp;: `'granted'`, `'denied'`, ou `'prompt'`.
 - {{DOMxRef("PushManager.subscribe()")}}
-  - : S'abonne à un service poussé. Elle retourne une {{JSxRef("Promise")}} qui se résout en un objet {{DOMxRef("PushSubscription")}} contenant les détails d'un abonnement push. Un nouvel abonnement de contenu poussé est créé si le service worker actuel n'a pas d'abonnement existant.
+  - : S'abonne à un service poussé. Elle retourne une promesse ({{JSxRef("Promise")}}) qui se résout en un objet {{DOMxRef("PushSubscription")}} contenant les détails d'un abonnement de contenu poussé. Un nouvel abonnement de contenu poussé est créé si le service worker actuel n'a pas d'abonnement existant.
 
 ## Exemples
 
