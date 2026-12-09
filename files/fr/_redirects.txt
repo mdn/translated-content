@@ -2614,6 +2614,7 @@
 /fr/docs/Web/API/HTMLElement/input_event	/fr/docs/Web/API/Element/input_event
 /fr/docs/Web/API/HTMLElement/transitionend_event	/fr/docs/Web/API/Element/transitionend_event
 /fr/docs/Web/API/HTMLFormElement/submit_event_	/fr/docs/Web/API/HTMLFormElement/submit_event
+/fr/docs/Web/API/HTMLMediaElement/seekToNextFrame	/fr/docs/conflicting/Web/API/HTMLMediaElement
 /fr/docs/Web/API/HTMLOrForeignElement/blur	/fr/docs/Web/API/HTMLElement/blur
 /fr/docs/Web/API/HTMLOrForeignElement/dataset	/fr/docs/Web/API/HTMLElement/dataset
 /fr/docs/Web/API/HTMLOrForeignElement/focus	/fr/docs/Web/API/HTMLElement/focus
@@ -3318,6 +3319,8 @@
 /fr/docs/Web/CSS/CSS_colors/Color_mixer	/fr/docs/Web/CSS/Guides/Colors/Color_mixer
 /fr/docs/Web/CSS/CSS_shapes/Shape_generator	/fr/docs/Web/CSS/Guides/Shapes/Shape_generator
 /fr/docs/Web/CSS/Guides/Grid_layout/Masonry_layout	/fr/docs/Web/CSS/Guides/Grid_layout/Grid_lanes
+/fr/docs/Web/CSS/Reference/Properties/background-repeat-x	/fr/docs/conflicting/Web/CSS/Reference/Properties/background-repeat_37b85522dcafcd9d03189b7c541d9e4d5f0a1784be1b49670dab5525e0145471
+/fr/docs/Web/CSS/Reference/Properties/background-repeat-y	/fr/docs/conflicting/Web/CSS/Reference/Properties/background-repeat
 /fr/docs/Web/CSS/Reference/background-blend-mode	/fr/docs/Web/CSS/Reference/Properties/background-blend-mode
 /fr/docs/Web/CSS/Reference/line-break	/fr/docs/Web/CSS/Reference/Properties/line-break
 /fr/docs/Web/CSS/Reference/mix-blend-mode	/fr/docs/Web/CSS/Reference/Properties/mix-blend-mode
