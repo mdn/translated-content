@@ -1,5 +1,5 @@
 ---
-title: "Element: tagName 属性"
+title: Element：tagName 属性
 short-title: tagName
 slug: Web/API/Element/tagName
 l10n:
@@ -26,7 +26,7 @@ l10n:
 ### HTML 示例
 
 ```html
-<span id="born">When I was born…</span>
+<span id="born">我出生时……</span>
 ```
 
 ### JavaScript 示例
