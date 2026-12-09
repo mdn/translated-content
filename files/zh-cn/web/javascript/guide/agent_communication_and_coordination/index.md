@@ -14,7 +14,7 @@ l10n:
 > [!NOTE]
 > 在本文中，我们会交替使用“线程”和“代理”这两个术语。代理是 JavaScript 引擎层面的抽象，而线程是实现细节；一个代理可能运行在独立的操作系统线程中，也可能不是。从技术上讲，我们本应处处使用“代理”，因为在 JavaScript 中你只能与代理交互，但在讨论锁等一般计算机科学概念时，使用“线程”要自然得多。
 >
-> 另外，本指南与 [AI 智能体](https://en.wikipedia.org/wiki/AI_agent)无关。
+> 另外，本指南与[人工智能代理](https://zh.wikipedia.org/wiki/人工智能代理)无关。
 
 ## 两个代理之间的通信
 
@@ -59,7 +59,7 @@ port1.start();
 ```js
 // -- worker.js --
 // 使用顶层 await（仅在模块中可用），这样其后的代码
-// 只会在收到端口后才求值
+// 只会在收到端口后才执行
 const port = await new Promise((resolve, reject) => {
   self.addEventListener(
     "message",
@@ -214,7 +214,7 @@ console.log(buffer2.byteLength); // 1024
 
 ### 启用共享内存
 
-内存共享本身并不危险；然而，它可以用来实现高精度时钟（这里不展开细节），而后者被发现可用于 [Spectre](<https://en.wikipedia.org/wiki/Spectre_(security_vulnerability)>) 攻击。为此，浏览器将共享内存的访问限制为仅[跨源隔离](/zh-CN/docs/Web/API/Window/crossOriginIsolated)的网站。
+内存共享本身并不危险；然而，它可以用来实现高精度时钟（这里不展开细节），而后者被发现可用于[幽灵漏洞](htps://zh.wikipedia.org/wiki/幽灵漏洞)攻击。为此，浏览器将共享内存的访问限制为仅[跨源隔离](/zh-CN/docs/Web/API/Window/crossOriginIsolated)的网站。
 
 > [!NOTE]
 > 如果你使用的是 Node.js 来完成本教程（这意味着你一直将前面的示例适配为 Node 特有的 API），可以忽略本节，因为共享内存在 Node.js 中默认可用。
@@ -597,7 +597,7 @@ const ticksSinceLastCheck = Atomics.exchange(a, 0, 0);
 
 ## 等待和通知
 
-在上面的示例中，凡是代理等待另一个代理完成操作的地方，我们都使用了无限循环，例如 `while (Atomics.load(a, 1) !== 1);`。这称为[忙等待](https://en.wikipedia.org/wiki/Busy_waiting)。本质上，它会阻塞整个线程执行其他作业，直到其他某个线程写入它期望的值。你可以在 `while` 循环中调用 {{jsxref("Atomics.pause()")}} 来稍微提高效率。该方法可能会告诉 CPU 分配更少的资源，因为它只是在等待而并没有真正进行计算，同时又不要求立即把 CPU 让给其他线程。
+在上面的示例中，凡是代理等待另一个代理完成操作的地方，我们都使用了无限循环，例如 `while (Atomics.load(a, 1) !== 1);`。这称为[忙碌等待](https://zh.wikipedia.org/wiki/忙碌等待)。本质上，它会阻塞整个线程执行其他作业，直到其他某个线程写入它期望的值。你可以在 `while` 循环中调用 {{jsxref("Atomics.pause()")}} 来稍微提高效率。该方法可能会告诉 CPU 分配更少的资源，因为它只是在等待而并没有真正进行计算，同时又不要求立即把 CPU 让给其他线程。
 
 ```js
 // -- worker.js --
@@ -643,8 +643,8 @@ if (result === "timed-out") {
   // 在这里决定要做什么：再次等待？抛出错误？
   // 还是改为异步等待？
 } else {
-  // result 可以是 "not-equal"——即 a[1] 已经是“就绪”状态
-  // 无需等待；或者是 "ok"——即其他线程通知了它
+  // result 可以是“not-equal”——即 a[1] 已经是“就绪”状态
+  // 无需等待；或者是“ok”——即其他线程通知了它
   console.log(a[0]);
 }
 ```
@@ -670,7 +670,7 @@ if (!result.async) {
 
 你必须仔细权衡这三种等待机制的影响：
 
-- 忙等待会在不让出 CPU 的情况下阻塞线程。当它结束时，CPU 无需[上下文切换](https://en.wikipedia.org/wiki/Context_switch)即可立即恢复，但在它自旋期间，这个核心被占用，无法处理其他作业（尽管如果当前线程占用 CPU 时间过长，操作系统可能会决定调度其他线程）。当你预计等待时间非常短、甚至短于两次上下文切换的时间时，这是最快的机制。
+- 忙等待会在不让出 CPU 的情况下阻塞线程。当它结束时，CPU 无需[上下文切换](https://zh.wikipedia.org/wiki/上下文交換)即可立即恢复，但在它自旋期间，这个核心被占用，无法处理其他作业（尽管如果当前线程占用 CPU 时间过长，操作系统可能会决定调度其他线程）。当你预计等待时间非常短、甚至短于两次上下文切换的时间时，这是最快的机制。
 - 同步的 `Atomics.wait()` 阻塞线程但会让出 CPU。CPU 核心可以处理其他线程，当该线程继续时可能需要上下文切换。当你预计等待时间长于两次上下文切换、最好让其他线程在此期间使用 CPU，但又希望保持代码同步时，这是最高效的机制。
 - 异步的 `Atomics.waitAsync()` 使用普通的 promise 语义：等待其完成的代码会作为代理中的另一个作业返回，但同一线程中的其他代码会继续执行。当当前线程还有其他同等重要、必须同时推进的作业时（例如需要渲染页面并响应用户交互的主线程），这很有用。
 
@@ -687,10 +687,10 @@ if (!result.async) {
 
 ### 锁和互斥量
 
-[_锁_](<https://en.wikipedia.org/wiki/Lock_(computer_science)>)，也称为*互斥量*（mutex，即“互斥”），是一种机制，确保当某个线程访问特定资源时，其他线程无法访问同一资源。每个线程在访问受保护数据之前获取锁，之后释放锁。获取与释放之间的代码称为*临界区*。
+[_锁_](<https://zh.wikipedia.org/wiki/锁_(计算机科学)>)，也称为*互斥量*（mutex，即“互斥”），是一种机制，确保当某个线程访问特定资源时，其他线程无法访问同一资源。每个线程在访问受保护数据之前获取锁，之后释放锁。获取与释放之间的代码称为*临界区*。
 
 > [!NOTE]
-> [_futex_](https://en.wikipedia.org/wiki/Futex) 是“快速用户空间互斥量”（fast user-space mutex）的缩写，但有点令人困惑的是，它并不是互斥量——它是一种可用于实现互斥量的等待机制。在 JavaScript 中，futex 是唯一的内置等待机制，由 `Atomics.wait()`/`Atomics.waitAsync()` 和 `Atomics.notify()` 提供；我们的互斥量示例正是建立在这一机制之上。
+> [_futex_](https://zh.wikipedia.org/wiki/Futex) 是“快速用户空间互斥量”（fast user-space mutex）的缩写，但有点令人困惑的是，它并不是互斥量——它是一种可用于实现互斥量的等待机制。在 JavaScript 中，futex 是唯一的内置等待机制，由 `Atomics.wait()`/`Atomics.waitAsync()` 和 `Atomics.notify()` 提供；我们的互斥量示例正是建立在这一机制之上。
 
 互斥量只是一种协议，并不会从物理上阻止其他线程访问内存。只要遵守该协议，不同线程的临界区就永远不会重叠，从而在不使每个单独读写原子化的情况下保护整个操作序列。
 
@@ -781,7 +781,7 @@ function unlock() {
 
 ### 信号量
 
-互斥量一次只允许一个代理访问资源；而[_信号量_](<https://en.wikipedia.org/wiki/Semaphore_(programming)>)则对此进行推广，允许最多指定数量的代理同时访问。
+互斥量一次只允许一个代理访问资源；而[_信号量_](https://zh.wikipedia.org/wiki/信号量)则对此进行推广，允许最多指定数量的代理同时访问。
 
 为此，共享内存维护一个可用*许可*的计数：获取许可使计数递减，释放许可使计数递增，如果没有可用许可，代理就会等待。
 
