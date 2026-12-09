@@ -1,36 +1,34 @@
 ---
 title: "ARIA: rowheader ロール"
+short-title: rowheader
 slug: Web/Accessibility/ARIA/Reference/Roles/rowheader_role
 l10n:
-  sourceCommit: 50f209459d9e1db35bf0d973d7878ea4600acb8c
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-`role="rowheader"` を持つ要素は、[`grid`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role)、[`table`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/table_role)、または [`treegrid`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/treegrid_role) の表形式構造内で、[row](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) の見出し情報を含む [cell](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/cell_role) です。
+`role="rowheader"` を持つ要素は、[`grid`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role)、[`table`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/table_role)、[`treegrid`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/treegrid_role) の表形式構造内で、[row](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) の見出し情報を含む [cell](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/cell_role) です。
 
-## 説明
+## 解説
 
 `rowheader` は行の見出し [`cell`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/cell_role) で、同じ [`row`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) 内の他のセルとの関係を確立します。
 
 ```html
-<div
-  role="table"
-  aria-label="Populations"
-  aria-describedby="country_population_desc">
-  <div id="country_population_desc">World Populations by Country</div>
+<div role="table" aria-label="人口" aria-describedby="country_population_desc">
+  <div id="country_population_desc">国別世界人口</div>
   <div role="rowgroup">
     <div role="row">
-      <span role="columnheader" aria-sort="descending">Country</span>
-      <span role="columnheader" aria-sort="none">Population</span>
+      <span role="columnheader" aria-sort="descending">国</span>
+      <span role="columnheader" aria-sort="none">人口</span>
     </div>
   </div>
   <div role="rowgroup">
     <div role="row">
-      <span role="rowheader">Finland</span>
-      <span role="cell">5.5 million</span>
+      <span role="rowheader">フィンランド</span>
+      <span role="cell">550万</span>
     </div>
     <div role="row">
-      <span role="rowheader">France</span>
-      <span role="cell">67 million</span>
+      <span role="rowheader">フランス</span>
+      <span role="cell">6700万</span>
     </div>
   </div>
 </div>
@@ -38,10 +36,10 @@ l10n:
 
 これは、`row` のスコープを持つ {{HTMLElement('th')}} 要素である `<th scope="row">` と構造的に同等です。ネイティブの {{HTMLElement('th')}} HTML 要素の使用を強く推奨します。
 
-ARIA 行見出しを作成するには、要素に `role="rowheader"` を追加します。その行見出しは `row` 内にネストされ、さらに `rowgroup` 内にネストされるか、`grid`、`table`、または `treegrid` 内に直接ネストされる必要があります。
+ARIA 行見出しを作成するには、要素に `role="rowheader"` を追加します。その行見出しは `row` 内にネストされ、さらに `rowgroup` 内にネストされるか、`grid`、`table`、`treegrid` 内に直接ネストされる必要があります。
 
 > [!NOTE]
-> 可能な限り、ネイティブの [表要素](/ja/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics) を使用することを強く推奨します。
+> 可能な限り、ネイティブの[表要素](/ja/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics)を使用することを強く推奨します。
 
 ### 関連する WAI-ARIA のロール、ステート、プロパティ
 
@@ -61,30 +59,68 @@ ARIA 行見出しを作成するには、要素に `role="rowheader"` を追加�
 > [!NOTE]
 > ARIA 使用の最初のルールは、必要なセマンティクスと動作が既に組み込まれているネイティブ機能を使用できる場合、要素を再利用して ARIA ロール、ステート、プロパティを**追加**してアクセシブルにするのではなく、そのネイティブ機能を使用することです。可能な限り、ARIA 表ロールの代わりに HTML の `<table>`、`<tr>`、`<th>`、`<td>`、およびその他の [表要素](/ja/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics) を使用してください。
 
+## ベストプラクティス
+
+データ表の構造には、{{HTMLElement("table")}}、{{HTMLElement("tbody")}}、{{HTMLElement("thead")}}、{{HTMLElement("tr")}}、{{HTMLElement("th")}}、{{HTMLElement("td")}} などのみを使用してください。CSS などにより表のネイティブな意味が失われた場合でも、これらに ARIA ロールを追加してアクセシビリティを確保できます。すべての ARIA 表ロールに関係するユースケースは、CSS の `display` プロパティ（例: `display: grid`）によって表のネイティブな意味が上書きされる場合です。この場合、ARIA の表ロールを使用して意味を再追加できます。
+
+```html
+<table
+  role="table"
+  aria-label="意味的な要素"
+  aria-describedby="semantic_elements_table_desc"
+  aria-rowcount="81">
+  <caption id="semantic_elements_table_desc">
+    ARIA ロールの代わりに使用する意味的な要素
+  </caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" aria-sort="none">ARIA ロール</th>
+      <th role="columnheader" aria-sort="none">意味的な要素</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row" aria-rowindex="11">
+      <th role="rowheader">ヘッダー</th>
+      <td role="cell">h1</td>
+    </tr>
+    <tr role="row" aria-rowindex="16">
+      <th role="rowheader">ヘッダー</th>
+      <td role="cell">h6</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+上記は表を意味的に記述する方法です。表のネイティブな意味、したがって表の行ヘッダーが、[display プロパティを flex または grid に設定する](/ja/docs/Web/CSS/Reference/Properties/display#アクセシビリティ)などして破壊された場合にのみ、ARIA ロールが必要になります。
+
+### 追加された利点
+
+なし。
+
 ## 例
 
 ```html
 <div
   role="table"
-  aria-label="Semantic Elements"
+  aria-label="意味的な要素"
   aria-describedby="semantic_elements_table_desc"
   aria-rowcount="81">
   <div id="semantic_elements_table_desc">
-    Semantic Elements to use instead of ARIA's roles
+    ARIA ロールの代わりに使用する意味的な要素
   </div>
   <div role="rowgroup">
     <div role="row">
-      <span role="columnheader" aria-sort="none">ARIA Role</span>
-      <span role="columnheader" aria-sort="none">Semantic Element</span>
+      <span role="columnheader" aria-sort="none">ARIA ロール</span>
+      <span role="columnheader" aria-sort="none">意味的な要素</span>
     </div>
   </div>
   <div role="rowgroup">
     <div role="row" aria-rowindex="11">
-      <span role="rowheader">header</span>
+      <span role="rowheader">ヘッダー</span>
       <span role="cell">h1</span>
     </div>
     <div role="row" aria-rowindex="16">
-      <span role="rowheader">header</span>
+      <span role="rowheader">ヘッダー</span>
       <span role="cell">h6</span>
     </div>
     <div role="row" aria-rowindex="18">
@@ -99,45 +135,8 @@ ARIA 行見出しを作成するには、要素に `role="rowheader"` を追加�
 </div>
 ```
 
-この例では、表見出しと表ボディを持つ非セマンティック ARIA table で、DOM に存在する 81 行のうち 5 行があります：表見出し内に 1 行、表ボディ内に 4 行。見出し行は、見出し rowgroup 内に単独で存在し、2 つの列見出しを持ちます。[`aria-sort`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-sort) プロパティで示されているように、列はソート可能ですが、現在はソートされていません。表ボディは別の rowgroup で、現在 DOM に 4 行があります。各データ表行には行見出しがあります。すべての行が DOM にあるわけではないため、すべての行に [`aria-rowindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex) プロパティを含めています。
-
-## ベストプラクティス
-
-データ表の構造には、{{HTMLElement('table')}}、{{HTMLElement('tbody')}}、{{HTMLElement('thead')}}、{{HTMLElement('tr')}}、{{HTMLElement('th')}}、{{HTMLElement('td')}} などのみを使用してください。CSS で表のネイティブセマンティクスが削除される場合にアクセシビリティを確保するために、これらの ARIA ロールを追加できます。すべての ARIA table ロールの関連する使用例は、CSS の `display` プロパティが表のネイティブセマンティクスを上書きする場合です（例：`display: grid`）。この場合、ARIA table ロールを使用してセマンティクスを追加できます。
-
-```html
-<table
-  role="table"
-  aria-label="Semantic Elements"
-  aria-describedby="semantic_elements_table_desc"
-  aria-rowcount="81">
-  <caption id="semantic_elements_table_desc">
-    Semantic Elements to use instead of ARIA's roles
-  </caption>
-  <thead role="rowgroup">
-    <tr role="row">
-      <th role="columnheader" aria-sort="none">ARIA Role</th>
-      <th role="columnheader" aria-sort="none">Semantic Element</th>
-    </tr>
-  </thead>
-  <tbody role="rowgroup">
-    <tr role="row" aria-rowindex="11">
-      <th role="rowheader">header</th>
-      <td role="cell">h1</td>
-    </tr>
-    <tr role="row" aria-rowindex="16">
-      <th role="rowheader">header</th>
-      <td role="cell">h6</td>
-    </tr>
-  </tbody>
-</table>
-```
-
-上記は、表を書く際のセマンティックな方法です。ARIA ロールは、表のネイティブセマンティクス、したがって表行見出しが抹消される場合（[display プロパティを flex または grid に設定する](/ja/docs/Web/CSS/Reference/Properties/display#accessibility) など）にのみ必要です。
-
-### 追加の利点
-
-なし
+上記は、表ヘッダーと表本体を持つ、意味を持たない ARIA の表です。
+DOM に存在する 81 行のうち 5 行があり、表ヘッダー内に 1 行、表本体内に 4 行あります。ヘッダー行はヘッダーの行グループ内に単独で存在し、2 つの列ヘッダーを持ちます。[`aria-sort`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-sort) プロパティで示されているように、列はソート可能ですが、現在はソートされていません。表本体は別の行グループで、現在 DOM に 4 行あります。各データ表の行には行ヘッダーがあります。すべての行が DOM にあるわけではないため、すべての行に [`aria-rowindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex) プロパティを含めています。
 
 ## 仕様書
 

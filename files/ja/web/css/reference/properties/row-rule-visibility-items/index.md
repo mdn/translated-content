@@ -1,9 +1,9 @@
 ---
-title: "`row-rule-visibility-items` プロパティ (CSS)"
+title: "`row-rule-visibility-items` プロパティ"
 short-title: row-rule-visibility-items
 slug: Web/CSS/Reference/Properties/row-rule-visibility-items
 l10n:
-  sourceCommit: 071fd0613b1b5728d2d83845ea11512cb615067a
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -57,7 +57,7 @@ cite {
 ## 構文
 
 ```css
-/* キーワード */
+/* キーワード値 */
 row-rule-visibility-items: all;
 row-rule-visibility-items: around;
 row-rule-visibility-items: between;
@@ -163,7 +163,7 @@ li {
 
 #### 結果
 
-{{EmbedLiveSample("Basic", "", "230")}}
+{{EmbedLiveSample("basic_example", "", "230")}}
 
 ## 仕様書
 
@@ -179,4 +179,5 @@ li {
 - {{cssxref("column-rule-visibility-items")}}
 - {{cssxref("row-rule")}} 一括指定
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

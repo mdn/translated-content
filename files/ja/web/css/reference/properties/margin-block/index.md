@@ -1,11 +1,12 @@
 ---
-title: margin-block
+title: "`margin-block` プロパティ"
+short-title: margin-block
 slug: Web/CSS/Reference/Properties/margin-block
 l10n:
-  sourceCommit: c3c0f615b9b35e1ce3c799927eb21732b2f05926
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-**`margin-block`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、論理的なブロックの先頭と末尾のマージンを設定します。これは要素の書字方向やテキストの向きに応じて物理的なマージンに変換されます。
+**`margin-block`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素のブロック方向における論理的な先頭側と末尾側のマージンを定義します。これらのマージンは、要素の書字方向、文字の方向、テキストの向きに応じて物理的なマージンに変換されます。
 
 {{InteractiveExample("CSS デモ: margin-block")}}
 
@@ -32,9 +33,9 @@ writing-mode: vertical-lr;
 ```html interactive-example
 <section id="default-example">
   <div id="container">
-    <div class="row">One</div>
-    <div class="row transition-all" id="example-element">Two</div>
-    <div class="row">Three</div>
+    <div class="row">一つ</div>
+    <div class="row transition-all" id="example-element">二つ</div>
+    <div class="row">三つ</div>
   </div>
 </section>
 ```
@@ -77,7 +78,7 @@ writing-mode: vertical-lr;
 /* <length> 値 */
 margin-block: 10px 20px; /* 絶対的な長さ */
 margin-block: 1em 2em; /* テキストの大きさに対する相対値 */
-margin-block: 5% 2%; /* 直近のブロックコンテナーの大きさに対する相対値 */
+margin-block: 5% 2%; /* 直近のブロックコンテナーの幅に対する相対値 */
 margin-block: 10px; /* 先頭と末尾の両方を設定 */
 margin-block: anchor-size(inline);
 margin-block: calc(anchor-size(width) / 4) 1em;
@@ -116,6 +117,17 @@ margin-block: unset;
 
 ### ブロック方向の先頭と末尾のマージンを設定
 
+#### HTML
+
+```html
+<div>
+  <p>テキストの例</p>
+</div>
+<div class="verticalExample">
+  <p>テキストの例</p>
+</div>
+```
+
 #### CSS
 
 ```css
@@ -135,17 +147,6 @@ p {
 .verticalExample {
   writing-mode: vertical-rl;
 }
-```
-
-#### HTML
-
-```html
-<div>
-  <p>テキストの例</p>
-</div>
-<div class="verticalExample">
-  <p>テキストの例</p>
-</div>
 ```
 
 #### 結果

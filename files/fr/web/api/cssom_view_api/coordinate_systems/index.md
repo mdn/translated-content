@@ -3,7 +3,7 @@ title: Systèmes de coordonnées
 slug: Web/API/CSSOM_view_API/Coordinate_systems
 original_slug: Web/CSS/CSSOM_view/Coordinate_systems
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{DefaultAPISidebar("CSSOM view API")}}
@@ -27,7 +27,7 @@ Lorsqu'on dessine des graphiques en trois dimensions ou lorsqu'on utilise une tr
 
 Il existe quatre systèmes de coordonnées standard utilisé par le modèle objet de CSS.
 Pour aider à visualiser les principaux systèmes, le diagramme suivant montre un moniteur avec une fenêtre de navigateur contenant du contenu défilé en dehors de la {{Glossary("viewport")}}.
-Le contenu de la page qui est défilé en dehors de la zone d'affichage est montré comme semi-transparent au-dessus de la fenêtre du navigateur pour indiquer où se situerait l'origine des coordonnées «&nbsp;page&nbsp;».
+Le contenu de la page qui est défilé en dehors de la zone d'affichage est montré comme semi-transparent au-dessus de la fenêtre du navigateur pour indiquer où se situe l'origine des coordonnées «&nbsp;page&nbsp;».
 L'origine des systèmes de coordonnées «&nbsp;client&nbsp;», «&nbsp;page&nbsp;» et «&nbsp;viewport&nbsp;» est mise en évidence.
 
 ![Un grand écran avec une petite fenêtre de navigateur affichant la moitié inférieure d'une page Web ; la moitié supérieure est montrée comme défilée en dehors de la zone d'affichage du navigateur. Les coins supérieurs gauche de l'écran, de la page et de la zone d'affichage sont tous étiquetés avec des coordonnées de 0,0.](css-coords.svg)
@@ -40,7 +40,7 @@ Ainsi, lorsqu'un {{DOMxRef("MouseEvent", "évènement de souris", "", 1)}} se pr
 
 ### Client (_viewport_)
 
-Le système de coordonnées «&nbsp;client&nbsp;» (ou «&nbsp;<i lang="en">viewport</i>&nbsp;») utilise comme origine le coin supérieur gauche de la zone d'affichage (<i lang="en">viewport</i>) ou du contexte de navigation dans lequel l'évènement s'est produit. C'est la zone de visualisation entière dans laquelle le document est présenté.
+Le système de coordonnées «&nbsp;client&nbsp;» (ou «&nbsp;<i lang="en">viewport</i>&nbsp;») utilise comme origine le coin supérieur gauche de la zone d'affichage (<i lang="en">viewport</i> en anglais) ou du contexte de navigation dans lequel l'évènement s'est produit. C'est la zone de visualisation entière dans laquelle le document est présenté.
 
 Sur un ordinateur de bureau, par exemple, les propriétés {{DOMxRef("MouseEvent.clientX")}} et {{DOMxRef("MouseEvent.clientY")}} indiquent la position du curseur de la souris au moment où l'évènement s'est produit, relativement au coin supérieur gauche de la {{DOMxRef("window")}}.
 Lorsqu'on utilise un stylet ou un pointeur, les coordonnées {{DOMxRef("Touch.clientX")}} et {{DOMxRef("Touch.clientY")}} dans un [évènement tactile](/fr/docs/Web/API/TouchEvent) sont relatives à la même origine.
@@ -65,31 +65,9 @@ Les propriétés {{DOMxRef("MouseEvent.screenX")}} et {{DOMxRef("MouseEvent.scre
 
 Dans cet exemple simple, nous allons créé un ensemble de boîtes imbriquées. Lorsque la souris entre sur la surface de ces boîtes, se déplace ou quitte la surface correspondante, l'évènement déclenché est géré afin de mettre à jour les messages informatifs au sein de la boîte pour afficher les différentes coordonnées du pointeur selon les quatre systèmes de coordonnées.
 
-### JavaScript
-
-Pour le JavaScript, le code configure les gestionnaires d'événements sur la boîte intérieure en appelant {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}} pour chacun des types {{DOMxRef("Element/mouseenter_event", "mouseenter")}}, {{DOMxRef("Element/mousemove_event", "mousemove")}}, et {{DOMxRef("Element/mouseleave_event", "mouseleave")}}.
-Pour chacun des événements, nous appelons la fonction `setCoords()` qui définit le texte interne de l'élément `<p>` avec les coordonnées pour chaque système.
-
-```js
-const log = document.querySelector(".log");
-const inner = document.querySelector(".inner");
-
-function setCoords(e) {
-  log.innerText = `
-    Décalage X/Y : ${e.offsetX}, ${e.offsetY}
-    Zone d'affichage X/Y : ${e.clientX}, ${e.clientY}
-    Page X/Y : ${e.pageX}, ${e.pageY}
-    Écran X/Y : ${e.screenX}, ${e.screenY}`;
-}
-
-inner.addEventListener("mousemove", setCoords);
-inner.addEventListener("mouseenter", setCoords);
-inner.addEventListener("mouseleave", setCoords);
-```
-
 ### HTML
 
-Le HTML contient un `<p>` avec la classe `"log"`, qui affiche les données des événements de la souris.
+Le HTML contient un `<p>` avec la classe `"log"`, qui affiche les données des évènements de la souris.
 
 ```html
 <div class="outer">
@@ -104,7 +82,7 @@ Le HTML contient un `<p>` avec la classe `"log"`, qui affiche les données des �
 ### CSS
 
 La classe `"outer"` pour la boîte contenant est intentionnellement trop large pour voir les effets des coordonnées de la souris lorsque le contenu est défilé.
-Le paragraphe `"inner"` est l'endroit où les événements de la souris sont suivis et enregistrés.
+Le paragraphe `"inner"` est l'endroit où les évènements de la souris sont suivis et enregistrés.
 
 ```css
 .outer {
@@ -131,6 +109,28 @@ Le paragraphe `"inner"` est l'endroit où les événements de la souris sont sui
 }
 ```
 
+### JavaScript
+
+Pour le JavaScript, le code configure les gestionnaires d'évènements sur la boîte intérieure en appelant {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}} pour chacun des types {{DOMxRef("Element/mouseenter_event", "mouseenter")}}, {{DOMxRef("Element/mousemove_event", "mousemove")}}, et {{DOMxRef("Element/mouseleave_event", "mouseleave")}}.
+Pour chacun des évènements, nous appelons la fonction `setCoords()` qui définit le texte interne de l'élément `<p>` avec les coordonnées pour chaque système.
+
+```js
+const log = document.querySelector(".log");
+const inner = document.querySelector(".inner");
+
+function setCoords(e) {
+  log.innerText = `
+    Décalage X/Y : ${e.offsetX}, ${e.offsetY}
+    Zone d'affichage X/Y : ${e.clientX}, ${e.clientY}
+    Page X/Y : ${e.pageX}, ${e.pageY}
+    Écran X/Y : ${e.screenX}, ${e.screenY}`;
+}
+
+inner.addEventListener("mousemove", setCoords);
+inner.addEventListener("mouseenter", setCoords);
+inner.addEventListener("mouseleave", setCoords);
+```
+
 ### Résultat
 
 Ici, vous pouvez voir les résultats en action. Lorsque vous déplacez la souris dans et autour de la boîte bleue, regardez les valeurs des coordonnées X et Y de la souris changer dans les différents systèmes de coordonnées.
@@ -139,7 +139,7 @@ Ici, vous pouvez voir les résultats en action. Lorsque vous déplacez la souris
 
 ## Voir aussi
 
-- Le [concept de viewport](/fr/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts)
+- Le [concept de zone d'affichage](/fr/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts)
 - [Utiliser les transformations CSS](/fr/docs/Web/CSS/Guides/Transforms/Using)&nbsp;: comment modifier un système de coordonnées
 - Les coordonnées relatives à {{DOMxRef("MouseEvent")}}&nbsp;:
   - {{DOMxRef("MouseEvent.offsetX")}} et {{DOMxRef("MouseEvent.offsetY")}}

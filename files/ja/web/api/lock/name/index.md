@@ -5,7 +5,7 @@ l10n:
   sourceCommit: eab4066e72d5478de920e4020e5db71214dcffa6
 ---
 
-{{APIRef("Web Locks")}}
+{{APIRef("Web Locks API")}}
 
 {{domxref("Lock")}} インターフェイスの読み取り専用プロパティ **`name`** は、ロックの要求時に決め、{{domxref('LockManager.request')}} に渡された _名前_ を返します。
 

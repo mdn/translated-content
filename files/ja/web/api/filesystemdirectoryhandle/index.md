@@ -5,9 +5,9 @@ l10n:
   sourceCommit: 0d5a4b01d76343553b449161d9f641e367f470e6
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
-{{domxref('File System Access API')}} の **`FileSystemDirectoryHandle`** インターフェイスは、ファイルシステムのディレクトリーへのハンドルを提供します。
+{{domxref("File System API", "File System API", "", "nocode")}} の **`FileSystemDirectoryHandle`** インターフェイスは、ファイルシステムのディレクトリーへのハンドルを提供します。
 
 このインターフェイスは、メソッド {{domxref('window.showDirectoryPicker()')}}・{{domxref('StorageManager.getDirectory()')}}・{{domxref('DataTransferItem.getAsFileSystemHandle()')}}・{{domxref('FileSystemDirectoryHandle.getDirectoryHandle()')}} からアクセス可能です。
 

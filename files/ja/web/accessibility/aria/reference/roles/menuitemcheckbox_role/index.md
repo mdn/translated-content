@@ -1,8 +1,9 @@
 ---
 title: "ARIA: menuitemcheckbox ロール"
+short-title: menuitemcheckbox
 slug: Web/Accessibility/ARIA/Reference/Roles/menuitemcheckbox_role
 l10n:
-  sourceCommit: 22cf84fc5704222a2e2e5ac67b95b02dcfea08ff
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `menuitemcheckbox` は、可能な値が `true`、`false`、または `mixed` のチェック可能な状態を持つ `menuitem` です。
@@ -25,9 +26,9 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 
 `menuitemcheckbox` 要素は記述コンテンツを含むことができますが、子孫として対話型コンテンツを持つことはできず、`tabindex` 属性が指定された子孫も持てません。
 
-### すべての子孫はプレゼンテーショナル
+### すべての子孫は表示用になる
 
-プラットフォームアクセシビリティ API で表現される際に、テキストのみを含むことができるユーザーインターフェイスコンポーネントのタイプがいくつかあります。アクセシビリティ API には、`menuitemcheckbox` に含まれるセマンティック要素を表現する方法がありません。この制限に対処するために、ブラウザーは、セマンティックな子をサポートしないロールであるため、任意の `menuitemcheckbox` 要素のすべての子孫要素に自動的に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを適用します。
+プラットフォームアクセシビリティ API で表現される際に、テキストのみを含むことができるユーザーインターフェイスコンポーネントのタイプがいくつかあります。アクセシビリティ API には、`menuitemcheckbox` に含まれる意味を持つ要素を表現する方法がありません。この制限に対応するため、ブラウザーは任意の `menuitemcheckbox` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む次の `menuitemcheckbox` 要素を考えてみてください。
 
@@ -35,7 +36,7 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 <div role="menuitemcheckbox"><h6>Name of my checkbox</h6></div>
 ```
 
-`menuitemcheckbox` の子孫はプレゼンテーショナルであるため、次のコードは同等です：
+`menuitemcheckbox` の子孫は表示用であるため、次のコードは同等です。
 
 ```html
 <div role="menuitemcheckbox">
@@ -60,7 +61,7 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 - [`aria-checked`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-checked)（必須）
   - : `true`、`false`、または `mixed` に設定され、menuitemcheckbox の現在の「チェック済み」状態を示します
 
-### キーボードインタラクション
+### キーボード操作
 
 `menu` が開くか、`menubar` がフォーカスを受け取ると、キーボードフォーカスは最初のアイテムに置かれます。両方とも `menuitemcheckbox` 要素を含むすべてのアイテムがフォーカス可能です。
 
@@ -96,13 +97,19 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 - `onKeyDown`
   - : ユーザーが <kbd>Space</kbd> キーを押してチェックボックスの状態を変更する場合を処理し、`aria-checked` 属性の値とチェックボックスの外観を変更して、見えるユーザーにチェック済みまたは未チェックの状態が見えるようにします。また、上記のキーボードナビゲーションセクションでリストされたすべてのキーを処理します。
 
+## ベストプラクティス
+
+### HTML を推奨
+
+ARIA の第一のルールは、必要な意味と振る舞いを持つネイティブ HTML 要素または属性がある場合、要素を再利用して ARIA ロール、ステート、またはプロパティを追加してアクセシブルにするのではなく、そのネイティブ要素を使用することです。そのため、JavaScript と ARIA でチェックボックスの機能を再作成するのではなく、ネイティブの [HTML チェックボックス](/ja/docs/Web/HTML/Reference/Elements/input/checkbox)フォームコントロールを使用することを推奨します。
+
 ## 例
 
 ```html
-<li role="menuitemcheckbox" tabindex="-1" aria-checked="false">Purple</li>
+<li role="menuitemcheckbox" tabindex="-1" aria-checked="false">紫</li>
 ```
 
-[`tabindex="-1"`](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex) により、`menuitemcheckbox` がフォーカス可能になりますが、ページのタブシーケンスの一部にはなりません。`aria-checked="true"` を含めた場合、`menuitemcheckbox` がチェック済みであることを示し、属性セレクター `[role='menuitemcheckbox'][aria-checked='true']` を使用してチェック済み状態を視覚的にスタイリングします。`aria-checked="false"` が存在すると、`menuitemcheckbox` がチェック可能だが現在チェックされていないことが支援技術に示されます。アクセシブル名 "purple" はコンテンツから取得されます。
+[`tabindex="-1"`](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex) により、`menuitemcheckbox` がフォーカス可能になりますが、ページのタブシーケンスの一部にはなりません。`aria-checked="true"` を含めた場合、`menuitemcheckbox` がチェック済みであることを示し、属性セレクター `[role='menuitemcheckbox'][aria-checked='true']` を使用してチェック済み状態を視覚的にスタイリングします。`aria-checked="false"` が存在すると、`menuitemcheckbox` がチェック可能だが現在チェックされていないことが支援技術に示されます。アクセシブル名「紫」はコンテンツから取得されます。
 
 選択された状態の視覚的外観は、チェック済みチェックボックスです。これは [CSS 生成コンテンツ](/ja/docs/Web/CSS/Guides/Generated_content) を使用して作成でき、CSS の [属性セレクター](/ja/docs/Web/CSS/Reference/Selectors/Attribute_selectors) を使用して `aria-checked` 値と同期し、色を [継承](/ja/docs/Web/CSS/Reference/Values/inherit) することで、表示されてコンテンツと同じ色にできます。
 
@@ -122,10 +129,6 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
   content: "X";
 }
 ```
-
-### 好ましい HTML
-
-ARIA の第一のルールは、必要なセマンティクスと動作を持つネイティブ HTML 要素または属性がある場合、要素を再利用して ARIA ロール、ステート、またはプロパティを追加してアクセシブルにするのではなく、そのネイティブ要素を使用することです。そのため、JavaScript と ARIA でチェックボックスの機能を再作成するのではなく、ネイティブ [HTML チェックボックス](/ja/docs/Web/HTML/Reference/Elements/input/checkbox) フォームコントロールを使用することが推奨されます。
 
 ## 仕様書
 

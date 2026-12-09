@@ -5,7 +5,7 @@ l10n:
   sourceCommit: eab4066e72d5478de920e4020e5db71214dcffa6
 ---
 
-{{APIRef("Media Capture")}}
+{{APIRef("Media Capture and Streams")}}
 
 **`groupId`** は {{domxref("MediaDeviceInfo")}} インターフェイスの読み取り専用プロパティで、グループの識別子の文字列を返します。
 

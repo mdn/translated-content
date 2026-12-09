@@ -2,7 +2,7 @@
 title: 入門編
 slug: Web/JavaScript/Guide/Introduction
 l10n:
-  sourceCommit: 30c9f71e6a6cac4d894688cabf7e4b50af87cfe5
+  sourceCommit: afcdfa050626bb7eb05ee693df8997020db9ff2e
 ---
 
 {{PreviousNext("Web/JavaScript/Guide", "Web/JavaScript/Guide/Grammar_and_types")}}
@@ -72,7 +72,7 @@ JavaScript のドキュメントは、JavaScript プログラマーに適した�
 
 ## JavaScript を始めよう
 
-JavaScript を始めるのに必要なものは、最新のウェブブラウザーだけです。 [Firefox](https://www.firefox.com/ja/)、[Chrome](https://www.google.com/chrome/index.html)、[Microsoft Edge](https://www.microsoft.com/ja-jp/edge)、[Safari](https://www.apple.com/safari/) の最新バージョンは、このガイドで説明されているすべての機能に対応しています。
+JavaScript を始めるのに必要なものは、最新のウェブブラウザーだけです。 [Firefox](https://www.firefox.com/ja/)、[Chrome](https://www.google.com/chrome/index.html)、[Microsoft Edge](https://explore.microsoft.com/ja-jp/edge)、[Safari](https://www.apple.com/safari/) の最新バージョンは、このガイドで説明されているすべての機能に対応しています。
 
 JavaScript を試すのに非常に便利なツールが JavaScript コンソール（ウェブコンソール、または単にコンソールと呼ばれることもあります）です。これは、JavaScript を入力すると、現在のページで実行できるツールです。
 

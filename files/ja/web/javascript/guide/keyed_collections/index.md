@@ -2,7 +2,7 @@
 title: キー付きコレクション
 slug: Web/JavaScript/Guide/Keyed_collections
 l10n:
-  sourceCommit: 30c9f71e6a6cac4d894688cabf7e4b50af87cfe5
+  sourceCommit: 1aaf97a83f7db21f5067daa9dcb1f1faa3613aaa
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Indexed_collections", "Web/JavaScript/Guide/Working_with_objects")}}
@@ -50,9 +50,9 @@ sayings.size; // 0
 
 `Map` と `Object` のどちらを使用すべきかを決めるには、下記の 3 つのヒントが役立つでしょう。
 
-- 実行時までキーが不明なとき、またはすべてのキーが同じ型、すべての値が同じ型のときは Object よりも Map を使用しましょう。
-- プリミティブ値をキーとして保存する必要がある場合に Map を使用しましょう。 Object はキーが数値、真偽値、もしくはいずれのプリミティブ値であるかどうかに関わらず、それぞれのキーを文字列として扱います。
-- 個々の要素を操作するロジックがある場合は、Object を使用しましょう。
+- 実行時までキーが不明な場合、特にキーが外部入力に由来する場合は、`Object` より `Map` を使用しましょう。
+- `Map` はあらゆる型のキーと値に対応し、キーを文字列やシンボルにシリアライズする必要がありません。
+- オブジェクトの形状が事前にわかっており、すべてのキーを文字列で表せる場合は、`Object` を使用しましょう。
 
 ### WeakMap オブジェクト
 

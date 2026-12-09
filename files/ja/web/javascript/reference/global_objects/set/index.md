@@ -2,20 +2,20 @@
 title: Set
 slug: Web/JavaScript/Reference/Global_Objects/Set
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Set`** オブジェクトは、{{Glossary("Primitive", "プリミティブ値")}}やオブジェクト参照を問わず、あらゆる型で多数の一意の値を格納することができます。
 
 ## 解説
 
-`Set` オブジェクトは値の集合です。 `Set` に**重複する値は格納出来ません**。 `Set` 内の値は集合内で一意になります。 `Set` はその要素について挿入順で反復処理を行うことができます。挿入順は、各要素が [`add`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/add) メソッドによって正常に `Set` に挿入された順番に対応します。
+`Set` オブジェクトは値の集合です。 `Set` に**重複する値は格納できません**。 `Set` 内の値は集合内で一意になります。 `Set` はその要素について挿入順で反復処理を行うことができます。挿入順は、各要素が [`add()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/add) メソッドによって正常に `Set` に挿入された順番に対応します。
 
 仕様書では `Set` の実装について「平均アクセス時間が集合内の要素数に対して線形探索以下」であることが要求されています。したがって、計算量が O(N) よりも優れている限り、内部的にはハッシュ表（ルックアップは O(1)）、探索木（ルックアップは O(log(N))）、または他のデータ構造として表すことができます。
 
 ### 値の等価性
 
-値の等値性は、 [SameValueZero](/ja/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#同値ゼロ等価性) アルゴリズムに基づいています。（以前は [SameValue](/ja/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#object.is_を使用した同値等価性) を使用しており、0 と -0 は異なるものとして扱われていました。詳しくは[ブラウザーの互換性](#ブラウザーの互換性)の "Key equality for -0 and 0" を参照してください。）つまり、 {{jsxref("NaN")}} は `NaN` と同じとみなされ（例え `NaN !== NaN` であっても）、それ以外の値は `===` 演算子の挙動に従って等しいとみなされます。
+値の等値性は、 [SameValueZero](/ja/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#同値ゼロ等価性) アルゴリズムに基づいています。（以前は [SameValue](/ja/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#object.is_を使用した同値等価性) を使用しており、0 と -0 は異なるものとして扱われていました。詳しくは[ブラウザーの互換性](#ブラウザーの互換性)の "Key equality for -0 and 0" を参照してください。）つまり、 {{jsxref("NaN")}} は `NaN` と同じとみなされ（例え `NaN !== NaN` であっても）、それ以外の値は `===` 演算子の挙動に従って等しいとみなされます。また、オブジェクトキーの場合、等価性はオブジェクトの同一性に基づきます。これらは値ではなく、参照によって比較されます。例については、[Set オブジェクトの使用](#set_オブジェクトの使用)を参照してください。
 
 ### パフォーマンス
 
@@ -41,7 +41,7 @@ l10n:
       <td>
         <math><semantics><mrow><mi>A</mi><mo>∖</mo><mi>B</mi></mrow><annotation encoding="TeX">A\setminus B</annotation></semantics></math>
       </td>
-      <td style="margin:0;padding:0"><img src="difference/diagram.svg" alt="A Venn diagram where two circles overlap. The difference of A and B is the part of A that is not overlapping B." style="margin:0;border:0;border-radius:0" width="200" /></td>
+      <td style="margin:0;padding:0"><img src="difference/diagram.svg" alt="2つの円が重なっているベン図です。AとBの差集合は、AのうちBと重ならない部分です。" style="margin:0;border:0;border-radius:0" width="200" /></td>
     </tr>
     <tr>
       <td>{{jsxref("Set/intersection", "A.intersection(B)")}}</td>
@@ -49,7 +49,7 @@ l10n:
       <td>
         <math><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="TeX">A\cap B</annotation></semantics></math>
       </td>
-      <td style="margin:0;padding:0"><img src="intersection/diagram.svg" alt="A Venn diagram where two circles overlap. The intersection of A and B is the part where they overlap." style="margin:0;border:0;border-radius:0" width="200" /></td>
+      <td style="margin:0;padding:0"><img src="intersection/diagram.svg" alt="2つの円が重なっているベン図です。AとBの交差集合は、重なっている部分です。" style="margin:0;border:0;border-radius:0" width="200" /></td>
     </tr>
     <tr>
       <td>{{jsxref("Set/symmetricDifference", "A.symmetricDifference(B)")}}</td>
@@ -57,7 +57,7 @@ l10n:
       <td>
         <math><semantics><mrow><mo stretchy="false">(</mo><mi>A</mi><mo>∖</mo><mi>B</mi><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mi>B</mi><mo>∖</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="TeX">(A\setminus B)\cup(B\setminus A)</annotation></semantics></math>
       </td>
-      <td style="margin:0;padding:0"><img src="symmetricDifference/diagram.svg" alt="A Venn diagram where two circles overlap. The symmetric difference of A and B is the region contained by either circle but not both." style="margin:0;border:0;border-radius:0" width="200" /></td>
+      <td style="margin:0;padding:0"><img src="symmetricDifference/diagram.svg" alt="2つの円が重なっているベン図です。AとBの対称差は、2つの円のうち片方だけに含まれる部分です。" style="margin:0;border:0;border-radius:0" width="200" /></td>
     </tr>
     <tr>
       <td>{{jsxref("Set/union", "A.union(B)")}}</td>
@@ -65,7 +65,7 @@ l10n:
       <td>
         <math><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="TeX">A\cup B</annotation></semantics></math>
       </td>
-      <td style="margin:0;padding:0"><img src="union/diagram.svg" alt="A Venn diagram where two circles overlap. The union of A and B is the region contained by either or both circles." style="margin:0;border:0;border-radius:0" width="200" /></td>
+      <td style="margin:0;padding:0"><img src="union/diagram.svg" alt="2つの円が重なっているベン図です。AとBの和集合は、どちらか一方または両方の円に含まれる部分です。" style="margin:0;border:0;border-radius:0" width="200" /></td>
     </tr>
     <tr>
       <td>{{jsxref("Set/isDisjointFrom", "A.isDisjointFrom(B)")}}</td>
@@ -73,7 +73,7 @@ l10n:
       <td>
         <math><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mi>∅</mi></mrow><annotation encoding="TeX">A\cap B = \empty</annotation></semantics></math>
       </td>
-      <td style="margin:0;padding:0"><img src="isDisjointFrom/diagram.svg" alt="A Venn diagram with two circles. A and B are disjoint because the circles have no region of overlap." style="margin:0;border:0;border-radius:0" width="200" /></td>
+      <td style="margin:0;padding:0"><img src="isDisjointFrom/diagram.svg" alt="2つの円が重ならないベン図です。円に重なりがないため、AとBは互いに素です。" style="margin:0;border:0;border-radius:0" width="200" /></td>
     </tr>
     <tr>
       <td>{{jsxref("Set/isSubsetOf", "A.isSubsetOf(B)")}}</td>
@@ -81,7 +81,7 @@ l10n:
       <td>
         <math><semantics><mrow><mi>A</mi><mo>⊆</mo><mi>B</mi></mrow><annotation encoding="TeX">A\subseteq B</annotation></semantics></math>
       </td>
-      <td style="margin:0;padding:0"><img src="isSubsetOf/diagram.svg" alt="A Venn diagram with two circles. A is a subset of B because A is completely contained in B." style="margin:0;border:0;border-radius:0" width="200" /></td>
+      <td style="margin:0;padding:0"><img src="isSubsetOf/diagram.svg" alt="2つの円が重なっているベン図です。Aは完全にBの中に含まれるため、Bの部分集合です。" style="margin:0;border:0;border-radius:0" width="200" /></td>
     </tr>
     <tr>
       <td>{{jsxref("Set/isSupersetOf", "A.isSupersetOf(B)")}}</td>
@@ -89,7 +89,7 @@ l10n:
       <td>
         <math><semantics><mrow><mi>A</mi><mo>⊇</mo><mi>B</mi></mrow><annotation encoding="TeX">A\supseteq B</annotation></semantics></math>
       </td>
-      <td style="margin:0;padding:0"><img src="isSupersetOf/diagram.svg" alt="A Venn diagram with two circles. A is a superset of B because B is completely contained in A." style="margin:0;border:0;border-radius:0" width="200" /></td>
+      <td style="margin:0;padding:0"><img src="isSupersetOf/diagram.svg" alt="2つの円が重なっているベン図です。Bは完全にAの中に含まれるため、AはBの上位集合です。" style="margin:0;border:0;border-radius:0" width="200" /></td>
     </tr>
   </tbody>
 </table>
@@ -129,7 +129,7 @@ console.log(a.union(b)); // Set(4) {1, 2, 3, 4}
 `Set` 風オブジェクトと `Set` には、名前と動作が同じプロパティとメソッドもあります。
 しかし Set とは異なり、各アイテムには特定の定義済みの型しか使用できません。
 
-許可されている型には仕様書の IDL 定義に設定されています。
+許可されている型は、仕様書の IDL 定義で設定されています。
 例えば、 {{domxref("GPUSupportedFeatures")}} は `Set` 風オブジェクトですが、キーと値として文字列を使用する必要があります。
 これは下記の仕様 IDL で定義されています。
 
@@ -141,10 +141,10 @@ interface GPUSupportedFeatures {
 
 `Set` 風オブジェクトは、読み取り専用か読み書き可能かのどちらかです（上記の IDL で `readonly` キーワードを確認してください）。
 
-- 読み取り専用の `Set` 風オブジェクトには {{jsxref("Set/size", "size")}}, and the methods: {{jsxref("Set/entries", "entries()")}}, {{jsxref("Set/forEach", "forEach()")}}, {{jsxref("Set/has", "has()")}}, {{jsxref("Set/keys", "keys()")}}, {{jsxref("Set/values", "values()")}}, [`Symbol.iterator()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/Symbol.iterator) の各メソッドがあります。
+- 読み取り専用の `Set` 風オブジェクトには、{{jsxref("Set/size", "size")}} プロパティと、{{jsxref("Set/entries", "entries()")}}、{{jsxref("Set/forEach", "forEach()")}}、{{jsxref("Set/has", "has()")}}、{{jsxref("Set/keys", "keys()")}}、{{jsxref("Set/values", "values()")}}、[`[Symbol.iterator]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/Symbol.iterator) の各メソッドがあります。
 - 読み書き可能な `Set` 風オブジェクトには、それに加えて {{jsxref("Set/clear", "clear()")}}, {{jsxref("Set/delete", "delete()")}}, {{jsxref("Set/add", "add()")}} の各メソッドがあります。
 
-メソッドとプロパティは `Set` の等価なエンティティと同じ動作をしますが、項目のの型に制限があります。
+メソッドとプロパティは `Set` の等価なエンティティと同じ動作をしますが、項目の型に制限があります。
 
 以下のものが、読み取り専用の `Set` 風ブラウザーオブジェクトの例です。
 
@@ -156,6 +156,7 @@ interface GPUSupportedFeatures {
 - {{domxref("CustomStateSet")}}
 - {{domxref("FontFaceSet")}}
 - {{domxref("Highlight")}}
+- {{domxref("ViewTransitionTypeSet")}}
 
 ## コンストラクター
 
@@ -165,7 +166,7 @@ interface GPUSupportedFeatures {
 ## 静的プロパティ
 
 - [`Set[Symbol.species]`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/Symbol.species)
-  - : 派生オブジェクトを生成するために使用されるコンストラクター関数です。
+  - : 派生オブジェクトを生成するために使用するコンストラクター関数です。
 
 ## インスタンスプロパティ
 
@@ -181,19 +182,19 @@ interface GPUSupportedFeatures {
 ## インスタンスメソッド
 
 - {{jsxref("Set.prototype.add()")}}
-  - : この `Set` オブジェクト内に同じ値を持つ要素がまだ存在しなかった場合、指定した値を持つ新しい要素を `Set` オブジェクトに挿入します。
+  - : 指定された値がこの集合に存在しない場合、その値をこの集合に追加します。
 - {{jsxref("Set.prototype.clear()")}}
   - : この `Set` オブジェクトからすべての要素を取り除きます。
 - {{jsxref("Set.prototype.delete()")}}
-  - : `value` に関連した要素を取り除き、要素の削除に成功したかどうかを示す論理値を返します。 `Set.prototype.has(value)` はその後は `false` を返します。
+  - : 指定された値がこの集合に含まれている場合、その値をこの集合から除去します。
 - {{jsxref("Set.prototype.difference()")}}
-  - : 集合を取り、この `Set` の中にあって与えられた集合の中にない要素が入った新しい `Set` を返します。
+  - : 集合を取り、この集合の中にあって与えられた集合の中にない要素が入った新しい `Set` を返します。
 - {{jsxref("Set.prototype.entries()")}}
   - : `Set` オブジェクト内の各要素を **`[value, value]` の配列**の形で挿入順で返す、新しいイテレーターオブジェクトを返します。これは {{jsxref("Map")}} オブジェクトと似ていますが、それぞれの項目の _key_ が `Set` では _value_ と同じになります。
 - {{jsxref("Set.prototype.forEach()")}}
   - : この `Set` オブジェクト内に存在する各値に対して、挿入順に一度ずつ `callbackFn` を呼びます。`thisArg` 引数が指定された場合、それぞれの `callbackFn` の呼び出しにおいて `this` の値として使用されます。
 - {{jsxref("Set.prototype.has()")}}
-  - : この `Set` オブジェクト内に引数で与えられた値をもつ要素が存在するかどうかを示す論理値を返します。
+  - : 指定された値がこの `Set` に存在するかどうかを示す論理値を返します。
 - {{jsxref("Set.prototype.intersection()")}}
   - : 集合を取り、この `Set` の中と与えられた集合の中の両方にある要素が入った新しい `Set` を返します。
 - {{jsxref("Set.prototype.isDisjointFrom()")}}
@@ -357,11 +358,11 @@ const setA = new Set([1, 2, 3, 4]);
 const setB = new Set([2, 3]);
 const setC = new Set([3, 4, 5, 6]);
 
-isSuperset(setA, setB); // returns true
-union(setA, setC); // returns Set {1, 2, 3, 4, 5, 6}
-intersection(setA, setC); // returns Set {3, 4}
-symmetricDifference(setA, setC); // returns Set {1, 2, 5, 6}
-difference(setA, setC); // returns Set {1, 2}
+isSuperset(setA, setB); // true を返す
+union(setA, setC); // Set {1, 2, 3, 4, 5, 6} を返す
+intersection(setA, setC); // Set {3, 4} を返す
+symmetricDifference(setA, setC); // Set {1, 2, 5, 6} を返す
+difference(setA, setC); // Set {1, 2} を返す
 ```
 
 ### 配列との関係
@@ -372,7 +373,7 @@ const myArray = ["value1", "value2", "value3"];
 // 通常の Set コンストラクターを使用して、 Array を Set に変換
 const mySet = new Set(myArray);
 
-mySet.has("value1"); // returns true
+mySet.has("value1"); // true を返す
 
 // スプレッド演算子を使って、集合を配列に変換
 console.log([...mySet]); // myArray と全く同じ Array が表示されます。
@@ -416,7 +417,8 @@ console.assert(set.size === array.length);
 
 ## 関連情報
 
-- [`Set` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#set)
+- [`Set` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-set)
+- [es-shims による `Set` のポリフィル](https://www.npmjs.com/package/es-set)
 - {{jsxref("Map")}}
 - {{jsxref("WeakMap")}}
 - {{jsxref("WeakSet")}}
