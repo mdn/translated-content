@@ -1,14 +1,14 @@
 ---
-title: "`column-rule-visibility-items` プロパティ (CSS)"
+title: "`column-rule-visibility-items` プロパティ"
 short-title: column-rule-visibility-items
 slug: Web/CSS/Reference/Properties/column-rule-visibility-items
 l10n:
-  sourceCommit: 071fd0613b1b5728d2d83845ea11512cb615067a
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-**`column-rule-visibility-items`** は [CSS](/ja/docs/Web/CSS) のプロパティで、空の領域に隣接するギャップに、列間罫・段間罫の区間を描画するかどうかを定義します。
+**`column-rule-visibility-items`** は [CSS](/ja/docs/Web/CSS) のプロパティで、空の領域に隣接する隙間に列間罫（段組みレイアウトでは段間罫）の区間を描画するかどうかを定義します。
 
 {{InteractiveExample("CSS デモ: column-rule-visibility-items")}}
 
@@ -76,20 +76,20 @@ column-rule-visibility-items: unset;
 このプロパティは、以下のキーワード値のいずれかで指定します。
 
 - `all`
-  - : 隣接する領域にアイテムが含まれているかどうかに関わらず、すべてのギャップの区間に列間罫・段間罫を引きます。
+  - : 隣接する領域にアイテムが含まれているかどうかに関わらず、すべての隙間の区間に罫線を描画します。
 
 - `around`
-  - : 隣接する 2 つの領域のうち、少なくとも 1 つがアイテムで占められている場合、そのギャップの区間には列間罫・段間罫を引きます。
+  - : 隣接する 2 つの領域のうち、少なくとも 1 つがアイテムで占められている場合、その隙間の区間に罫線を描画します。
 
 - `between`
-  - : 隣接する 2 つの領域が両方ともアイテムで占められている場合のみ、その間の区間には列間罫・段間罫を引きます。
+  - : 隣接する 2 つの領域が両方ともアイテムで占められている場合のみ、その間の隙間の区間に罫線を描画します。
 
 - `normal`
   - : グリッドコンテナーの場合、`all` と同じ動作をします。段組みレイアウトの場合は、`between` と同じ動作をします。これがデフォルトの設定です。
 
 ## 解説
 
-`column-rule-visibility-items` プロパティは、[段組み](/ja/docs/Web/CSS/Guides/Multicol_layout)および[グリッド](/ja/docs/Web/CSS/Guides/Grid_layout)コンテナーに複数の列がある場合、空の領域に隣接する列のギャップに列・段間罫線の区間を描画するかどうかを定義します。
+`column-rule-visibility-items` プロパティは、[段組み](/ja/docs/Web/CSS/Guides/Multicol_layout)および[グリッド](/ja/docs/Web/CSS/Guides/Grid_layout)コンテナーに複数の列がある場合、空の領域に隣接する列の隙間に罫線の区間を描画するかどうかを定義します。
 
 `column-rule-visibility-items` と {{cssxref("row-rule-visibility-items")}} プロパティの両方を {{cssxref("rule-visibility-items")}} 一括指定を使用して設定することができます。
 
@@ -163,7 +163,7 @@ li {
 
 #### 結果
 
-{{EmbedLiveSample("Basic", "", "230")}}
+{{EmbedLiveSample("basic_example", "", "230")}}
 
 ## 仕様書
 
@@ -179,4 +179,5 @@ li {
 - {{cssxref("row-rule-visibility-items")}}
 - {{cssxref("column-rule")}} 一括指定
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets) ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

@@ -2,7 +2,7 @@
 title: let
 slug: Web/JavaScript/Reference/Statements/let
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`let`** 宣言は、再代入可能な、ブロックスコープのローカル変数を宣言します。任意で値を代入して初期化できます。
@@ -62,7 +62,7 @@ let name1 = value1, name2, /* …, */ nameN = valueN;
 - `let` 宣言は、宣言の場所に到達した後にのみアクセスできます（[一時的なデッドゾーン](#一時的なデッドゾーン_tdz)を参照）。このため、`let` 宣言は一般に[巻き上げされない](/ja/docs/Glossary/Hoisting)と考えられています。
 - `let` 宣言は、スクリプトの最上位で宣言された場合に {{jsxref("globalThis")}} のプロパティを作成しません。
 - `let` 宣言は、同じスコープ内では他のどの宣言においても[再宣言](#再宣言)できません。
-- `let` は[文ではなく宣言](/ja/docs/Web/JavaScript/Reference/Statements#difference_between_statements_and_declarations)を始めます。それは、ブロックの本体として単独の `let` 宣言を使用することはできないということです（変数にアクセスする方法がないため、当然です）。
+- `let` は[文ではなく宣言](/ja/docs/Web/JavaScript/Reference/Statements#文、宣言、式とは何か)を始めます。それは、ブロックなしで単独の `let` 宣言を `if` 文の本体として使用することはできないということです（変数にアクセスする方法がないため、当然です）。
 
   ```js-nolint example-bad
   if (true) let a = 1; // SyntaxError: Lexical declaration cannot appear in a single-statement context
@@ -70,7 +70,7 @@ let name1 = value1, name2, /* …, */ nameN = valueN;
 
 なお `let` は、[厳格モードでない](/ja/docs/Web/JavaScript/Reference/Strict_mode)場合、`var` または `function` で宣言する際に識別子名として使用することができますが、予期しない構文上の曖昧さを避けるため、`let` を識別子名として使うのは避けてください。
 
-多くのスタイルガイド（[MDN](/ja/docs/MDN/Writing_guidelines/Code_style_guide/JavaScript#variable_declarations) を含む）では、変数がそのスコープ内で再代入されない場合、`let` よりも {{jsxref("Statements/const", "const")}} を使用することを推奨しています。これにより、変数の型（場合によっては値）が不変であることが明確になります。変更可能な非プリミティブ型には `let` を推奨している場合もあります。
+多くのスタイルガイド（[MDN](/ja/docs/MDN/Writing_guidelines/Code_style_guide/JavaScript#変数の宣言) を含む）では、変数がそのスコープ内で再代入されない場合、`let` よりも {{jsxref("Statements/const", "const")}} を使用することを推奨しています。これにより、変数の型（場合によっては値）が不変であることが明確になります。変更可能な非プリミティブ型には `let` を推奨している場合もあります。
 
 `let` キーワードに続くリストは{{Glossary("binding", "バインド")}}リストと呼ばれ、カンマで区切られます。ここでカンマは[カンマ演算子](/ja/docs/Web/JavaScript/Reference/Operators/Comma_operator)ではなく、`=` 記号は[代入演算子](/ja/docs/Web/JavaScript/Reference/Operators/Assignment)ではありません。後続の変数の初期化子は、リスト内の先行する変数を参照できます。
 
@@ -80,7 +80,7 @@ let name1 = value1, name2, /* …, */ nameN = valueN;
 
 TDZ の中にいる間は、変数は値で初期化されておらず、アクセスしようとすると {{jsxref("ReferenceError")}} が発生します。変数は、宣言されたコードの行まで実行されると、値で初期化されます。変数宣言で初期値を指定しなかった場合は、`undefined` という値で初期化されます。
 
-これは {{jsxref("Statements/var", "var", "var_の巻き上げ")}} で宣言された変数が宣言前にアクセスされた場合に `undefined` の値を返すのとは異なります。以下のコードは、`let` と `var` が宣言された行より前のコードでアクセスされた場合に、異なる結果が得られることを示しています。
+これは {{jsxref("Statements/var", "var", "巻き上げ")}} で宣言された変数が宣言前にアクセスされた場合に `undefined` の値を返すのとは異なります。以下のコードは、`let` と `var` が宣言された行より前のコードでアクセスされた場合に、異なる結果が得られることを示しています。
 
 ```js example-bad
 {
@@ -147,7 +147,7 @@ try {
 }
 ```
 
-Firefox のウェブコンソール（**ツール** > **ウェブ開発者ツール** > **ウェブコンソール**）などの REPL で実験しているときに、同じ名前の `let` 宣言を 2 つの入力で実行すると、同じ再宣言エラーが得られる場合があります。この課題については、[Firefox bug 1580891](https://bugzil.la/1580891)でさらなる議論をご覧ください。Chrome コンソールでは、異なる REPL 入力間で `let` を再宣言することができます。
+Firefox のウェブコンソール（**ツール** > **ウェブ開発者ツール** > **ウェブコンソール**）などの REPL で実験しているときに、同じ名前の `let` 宣言を 2 つの入力で実行すると、同じ再宣言エラーが発生する場合があります。この課題については、[Firefox bug 1580891](https://bugzil.la/1580891)でさらなる議論をご覧ください。Chrome コンソールでは、異なる REPL 入力間で `let` を再宣言することができます。
 
 {{jsxref("Statements/switch", "switch")}} 文には 1 つのブロックしかないため、エラーが発生してしまうかもしれません。
 
@@ -207,7 +207,7 @@ function letTest() {
 }
 ```
 
-プログラムや関数の最上位においては、`let` は `var` とは異なり、グローバルオブジェクト上にプロパティを生成しません。例を示します。
+スクリプトの最上位においては、`let` は `var` とは異なり、グローバルオブジェクト上にプロパティを生成しません。例を示します。
 
 ```js
 var x = "global";
@@ -268,7 +268,7 @@ console.log(a); // 11
 console.log(b); // 2
 ```
 
-しかし、下記の `var` と `let` 宣言の組み合わせは、`var` がブロックの先頭に配置されているため、{{jsxref("SyntaxError")}} になります。これによって、変数が暗黙的に再宣言されるからです。
+しかし、下記の `var` と `let` 宣言の組み合わせは、`var` がブロックスコープでないため、同じスコープに属するため、{{jsxref("SyntaxError")}} になります。これによって、変数が暗黙的に再宣言されるからです。
 
 ```js-nolint example-bad
 let x = 1;

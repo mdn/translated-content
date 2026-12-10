@@ -1,13 +1,15 @@
 ---
-title: ServiceWorkerContainer.getRegistration()
+title: "ServiceWorkerContainer: getRegistration() メソッド"
+short-title: getRegistration()
 slug: Web/API/ServiceWorkerContainer/getRegistration
 l10n:
-  sourceCommit: 16e398809d62247dbadc89ff4024a0ffa4781f0e
+  sourceCommit: bc0237f139ee3a9db67a669ae1b6bf45ebba7f94
 ---
 
-{{APIRef("Service Workers API")}}
+{{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
-**`getRegistration()`** は {{domxref("ServiceWorkerContainer")}} インターフェイスのメソッドで、スコープ URL が指定された文書の URL と一致する {{domxref("ServiceWorkerRegistration")}} オブジェクトを取得します。 このメソッドは、{{domxref("ServiceWorkerRegistration")}} または `undefined` に解決される {{jsxref("Promise")}} を返します。
+**`getRegistration()`** は {{domxref("ServiceWorkerContainer")}} インターフェイスのメソッドで、スコープ URL が指定された文書の URL と一致する {{domxref("ServiceWorkerRegistration")}} オブジェクトを取得します。
+このメソッドは、{{domxref("ServiceWorkerRegistration")}} または `undefined` に解決される {{jsxref("Promise")}} を返します。
 
 ## 構文
 
@@ -31,7 +33,7 @@ getRegistration(clientURL)
 navigator.serviceWorker.getRegistration("/app").then((registration) => {
   if (registration) {
     document.querySelector("#status").textContent =
-      "ServiceWorkerRegistration が見つかりました。";
+      "ServiceWorkerRegistration が見つかりました";
   }
 });
 ```

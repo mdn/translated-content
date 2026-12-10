@@ -1,99 +1,83 @@
 ---
 title: "ARIA: feed ロール"
+short-title: feed
 slug: Web/Accessibility/ARIA/Reference/Roles/feed_role
-original_slug: Web/Accessibility/ARIA/Roles/feed_role
+l10n:
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-フィード (`feed`) は動的にスクロール可能な記事 (`article`) のリスト (`list`) で、ユーザーがスクロールすると記事がリストのどちらかの端から追加または削除されます。 フィード (`feed`) により、スクリーンリーダーは閲覧モードの読み取りカーソルを使用して、リッチコンテンツのストリームを読み込みながらスクロールすることを可能にし、ユーザーが読むにつれてコンテンツをさらにロードすることで無限にスクロールし続けることができます。
+`feed` は、動的にスクロールできる `article` の `list` で、ユーザーがスクロールするとリストの先頭または末尾に記事が追加または削除されます。`feed` を使うと、スクリーンリーダーは閲覧モードの読み取りカーソルを使って、リッチコンテンツのストリームを読みながらスクロールできます。ユーザーが読むにつれてコンテンツが追加で読み込まれるため、このストリームは無限にスクロールできる場合があります。
 
 ```html
 <section role="feed" aria-busy="false">
-  ...
-  <article aria-posinset="427" aria-setsize="-1">...</article>
-  <article aria-posinset="428" aria-setsize="-1">...</article>
-  <article aria-posinset="429" aria-setsize="-1">...</article>
-  ...
+  …
+  <article aria-posinset="427" aria-setsize="-1">…</article>
+  <article aria-posinset="428" aria-setsize="-1">…</article>
+  <article aria-posinset="429" aria-setsize="-1">…</article>
+  …
 </section>
 ```
 
-## 説明
+## 解説
 
-フィードは、スクロール可能な記事 ([`article`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/article_role)) のリスト ([list](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/list_role)) のためのページ構造であり、スクロールすることで、リストの先頭または末尾に記事が追加される場合があります。 このリストは、ウェブページと支援技術との間の相互運用契約を確立するもので、支援技術のユーザーが記事を読み、記事を前後にジャンプし、読み取りモードで新しい記事を確実にロードできるように、スクロールのインタラクションを管理します。 例としては、RSS フィード、ニュースフィード、Facebook (フェイスブック) 、Instagram (インスタグラム) 、Twitter (ツイッター) などのソーシャルメディアフィード、さらには電子商取引ページ上の関連商品のリストなどがあります。 これらのストリームは有限か無限であり、ユーザーがスクロールするにつれてコンテンツをさらにロードします。 フィードパターンを実装することで、スクリーンリーダーは読み取りモードでフィードコンテンツを確実に読み取り、ロードをトリガーすることができます。
+`feed` は [`list`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/list_role) の一種で、スクロール可能な [`article`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/article_role) を含むコンテナーロールです。スクロールすると、リストの先頭または末尾に記事が追加される場合があります。このロールを使うと、支援技術は閲覧モードの読み取りカーソルを使って、リッチコンテンツのストリームを読みながらスクロールできます。RSS フィード、ニュースフィード、Facebook、Instagram、Mastodon などのソーシャルメディアフィード、e コマースページ上の関連商品のリストなどが例です。これらのストリームは有限の場合も無限の場合もあり、ユーザーがスクロールするにつれてコンテンツが追加で読み込まれます。`feed` パターンを実装すると、スクリーンリーダーは読み取りモードでフィード内のコンテンツを確実に読み取り、その読み込みを開始できます。
 
-フィード (`feed`) は、コンテナー要素であり、その子は {{htmlelement("article")}} であるか、記事 (`article`) ロールを持ちます。 フィード内の各記事は、`tabindex` が 0 または -1 でフォーカス可能であるべきです。 記事またはその子孫要素にフォーカスが移ったときに、記事をスクロールして表示するべきです。 記事の追加がブラウザーのメインスレッドを占有する場合は、フィード自体に `aria-busy="true"` を設定し、処理が終了したら必ず `false` に戻すようにしてください。 そうしないと、ユーザーに更新が表示されない場合があります。
+静的な HTML 要素を表す文書構造要素とは異なり、`feed` ロールには特定の操作とキーボードナビゲーションの実装が必要です。`feed` は、子要素が {{HTMLElement('article')}} であるか、`article` ロールを持つコンテナー要素です。`feed` 内の各記事は、`tabindex` を `0` または `-1` にしてフォーカス可能にしてください。記事またはその子孫要素がフォーカスを受け取ったときは、記事が画面内に表示されるようスクロールしてください。記事の追加がブラウザーのメインスレッドを占有する場合は、`feed` 自体の `aria-busy` を `true` に設定し、処理が終わったら必ず `false` に戻してください。そうしないと、ユーザーに更新が表示されない場合があります。
 
-優れたユーザーエクスペリエンスを確保するため、フィード (`feed`) の途中で記事を挿入または削除しないようにし、ユーザーがフィードの末端に到達する前に新しい記事をロードし、キーボードユーザーがフィード内をナビゲートできるように記事間でフォーカスを移動するためのキーボードコマンドを提供します。 下記のキーボードインタラクションを参照してください。
+記事数がわかっている場合は、記事自体に [`aria-setsize`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-setsize) を設定してください。ただし、総数がとても大きい、不定、または頻繁に変化する場合は、フィードのサイズが不明であることを示すため、`aria-setsize="-1"` を設定してください。
 
-記事の数がわかっている場合は、記事自体に `aria-setsize` を設定してください。 ただし、総数が非常に大きい場合、不明確な場合、または頻繁に変わる場合は、`aria-setsize="-1"` を設定してフィードのサイズがわからないことを示します。
+フィードパターンのもう 1 つの特徴は、斜め読みです。フィード内の記事には、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) によるアクセシブルネームと `aria-describedby` による説明の両方を設定できます。これにより、記事ごとに移動するとき、ラベルの後にどの要素を読み上げるかをスクリーンリーダーに示せます。記事のタイトルと主要コンテンツを提供する要素を特定すると、支援技術はユーザーが記事から記事へ移動し、読みたい記事を効率よく見分ける機能を提供できます。
 
-フィードパターンのもう 1 つの特徴は、斜め読みです。 フィード内の記事には、`aria-label` によるアクセス可能な名前と `aria-describeby` による説明の両方を含めることで、記事をナビゲートするときに、ラベルの後にどの要素を話すべきかをスクリーンリーダーに提案することができます。 タイトルと主要コンテンツを提供する記事内の要素を特定することで、支援技術は、ユーザーが記事から記事へとジャンプし、読みたい記事を効率的に見分けることを可能にする機能を提供できます。
+`feed` パターンは、ウェブページと支援技術との間に次の相互運用性に関する合意を確立し、支援技術の読み取りモードで信頼性の高い操作を実現します。
 
-フィードパターンは、ウェブページと支援技術の間に次の相互運用性に関する合意を確立することによって、信頼できる支援技術の読み取りモードでのインタラクションを可能にします。
+`feed` 内では、ウェブページのコードが次を担います。
 
-1. フィードのコンテキストでは、ウェブページのコードは次の責任を負います。
-   - どの記事に DOM フォーカスが含まれているかに基づいて、コンテンツを適切に視覚的にスクロールします。
-   - どの記事に DOM フォーカスが含まれているかに基づいて、フィード記事をロードまたは削除します。
+- DOM フォーカスを持つ記事に応じて、コンテンツを適切に視覚的にスクロールする。
+- DOM フォーカスを持つ記事に応じて、フィード内の記事を読み込む、または削除する。
 
-2. フィードのコンテキストでは、読み取りモードを持つ支援技術は次の責任を負います。
-   - 記事要素またはその子孫の 1 つに DOM フォーカスがあることを保証することで、どの記事に読み取りカーソルがあるかを示します。
-   - DOM フォーカスを次の記事および前の記事に移動するための読み取りモードキーを提供します。
-   - 読み取りカーソルと DOM フォーカスをフィードの終わりより後ろとフィードの始まりより前に移動するための読み取りモードキーを提供します。
+### キーボード操作
 
-### キーボードインタラクション
+フォーカスが `feed` 内にある場合は、次のようなインターフェイス、または同様のインターフェイスをサポートすることをお勧めします。
 
-フォーカスがフィード内にある場合は、次のような、または同様のインターフェイスをサポートすることをお勧めします。
+- <kbd>Page Down</kbd>: 次の記事にフォーカスを移動します。
+- <kbd>Page Up</kbd>: 前の記事にフォーカスを移動します。
+- <kbd>Control + End</kbd>: `feed` の後にある最初のフォーカス可能な要素にフォーカスを移動します。
+- <kbd>Control + Home</kbd>: `feed` の前にある最初のフォーカス可能な要素にフォーカスを移動します。
 
-- <kbd>Page Down</kbd>
+ブログ投稿の `feed` 内にコメント用の `feed` がある場合のように、`feed` が別の `feed` 内に入れ子になっている場合、慣例として、<kbd>Tab</kbd> キーで内側の `feed` に移動し、「外側の」記事からその記事内の `feed` の最初の項目に移動するための <kbd>Alt + Page Down</kbd> のようなキーも用意します。内側の `feed` とメインの `feed` の間は、<kbd>Control + End</kbd> を使って移動し、内側の `feed` から外側の `feed` の次の記事にフォーカスを移動します。
 
-  : 次の記事にフォーカスを移動します。
+### <abbr title="Accessible Rich Internet Applications">WAI-ARIA</abbr> のロール、ステート、プロパティ
 
-- <kbd>Page Up</kbd>
-
-  : 前の記事にフォーカスを移動します。
-
-- <kbd>Control + End</kbd>
-
-  : フィードの後方で最初にフォーカス可能な要素にフォーカスを移動します。
-
-- <kbd>Control + Home</kbd>
-
-  : フィードの前方で最初にフォーカス可能な要素にフォーカスを移動します。
-
-ブログ投稿のフィード内のコメントフィードなど、フィードがフィード内にネストしている場合、慣例では、<kbd>Tab</kbd> キーでネストしているフィードにタブ移動で入り、「外側の」記事からその記事内にネストしているフィードの最初の項目にナビゲートするための <kbd>Alt + Page Down</kbd> などの別のキーを提供します。 ネストしているフィードとメインフィードの間をナビゲートするには、<kbd>Control + End</kbd> で内側のフィードから外側のフィードの次の記事にフォーカスを移動します。
-
-### 関連する WAI-ARIA のロール、ステート、プロパティ
-
-- aria-label
-  - : フィードに目に見えるタイトルがない場合、フィード (`feed`) 要素は [`aria-label`](https://w3c.github.io/aria/#aria-label) で指定されたラベルを持ちます。 もしそうしている場合は、`aria-labelledby` を参照してください。
-- aria-labelledby
-  - : フィードに目に見えるタイトルがある場合、フィード (`feed`) 要素はタイトルを含む要素を参照する [`aria-labelledby`](https://w3c.github.io/aria/#aria-labelledby) を持ちます。 そうでない場合は、`aria-label` を追加してください。
-- aria-busy
-  - : 記事をフィード (`feed`) に追加または削除しているときなど、忙しい場合は、更新操作中に `aria-busy="true"` を設定します。 操作が完了したら、必ず `false` にリセットしてください。 そうしないと、変更結果を見ることができないかもしれません。
-- article
-  - : フィード内のコンテンツの各セクションは、{{htmlelement("article")}} または記事 ([`article`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/article_role)) ロールを持つ要素に含まれているべきです。 各記事 (`article`) は、その記事のタイトルまたは識別ラベルとしての機能を果たすその他の子を参照する [`aria-labelledby`](https://w3c.github.io/aria/#aria-labelledby) を持つべきです。 各記事は、好ましくは、その記事の主要コンテンツとしての機能を果たす記事内の１つ以上の要素を参照する [`aria-describedby`](https://w3c.github.io/aria/#aria-describedby) を持つべきです。 各記事 (`article`) 要素は、フィード内の位置を表す値に設定された [`aria-posinset`](https://w3c.github.io/aria/#aria-posinset) と、ロード済みの記事の総数またはフィード内の総数を表す値のどちらかに設定された [`aria-setsize`](https://w3c.github.io/aria/#aria-setsize) を持ちます。 それは、どちらの値がユーザーにとってより役立つかによって異なります。 フィード内の総数がわからない場合は、`aria-setsize="-1"` を設定してください。
+- [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
+  - : `feed` に目に見えるタイトルがない場合、`aria-label` で `feed` 要素のラベルを指定します。ある場合は `aria-labelledby` を参照してください。
+- [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
+  - : `feed` に目に見えるタイトルがある場合、タイトルを含む要素を参照する `aria-labelledby` を `feed` 要素に設定します。ない場合は `aria-label` を追加してください。
+- [`aria-busy`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy)
+  - : 記事を `feed` に追加または削除しているときなど、処理中は更新操作の間 `aria-busy="true"` を設定します。操作が完了したら `false` に戻してください。そうしないと、変更が表示されない場合があります。
+- `article`
+  - : `feed` 内のコンテンツの各セクションは、`<article>` 要素または [`article`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/article_role) ロールを持つ要素に含めてください。各 `article` には、記事のタイトル、または識別ラベルとして機能するほかの子要素を参照する `aria-labelledby` を設定してください。各記事には、記事の主要コンテンツとして機能する記事内の 1 つ以上の要素を参照する `aria-describedby` を設定することが望ましいです。各 `article` 要素では、フィード内の位置を示す値を [`aria-posinset`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-posinset) に設定します。また、[`aria-setsize`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-setsize) には、読み込み済みの記事の総数またはフィード内の記事の総数のうち、ユーザーにとってより役立つ方を設定します。フィード内の総数がわからない場合は、`aria-setsize="-1"` を設定してください。
 
 ### 必要な JavaScript 機能
 
-なし (任意の属性が必要とする場合を除く。 例えば、必要に応じて更新操作中に `aria-busy` を `true` に設定し、完了したら `false` に設定します。)
+特定の機能はありません。ただし、属性が必要とする処理は実装してください。たとえば、必要に応じて更新操作中に [`aria-busy`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) を `true` に設定し、完了時に `false` に戻します。
+
+注: 上記のキーボード操作を実装する責任は作成者にあります。
+
+## ベストプラクティス
+
+優れたユーザーエクスペリエンスを確保するため、`feed` の途中で記事を挿入または削除することは避けてください。ユーザーが `feed` の末尾に到達する前に新しい記事を読み込み、キーボードを使うユーザーが `feed` 内を移動できるよう、記事間でフォーカスを移動するキーボード操作を用意してください。[キーボード操作](#キーボード操作)を参照してください。
 
 ## 例
 
-[フィードパターンの実装例](https://w3c.github.io/aria-practices/examples/feed/feed.html) (英語)
+[フィードパターンの実装例](https://www.w3.org/WAI/ARIA/apg/patterns/feed/examples/feed/)<sup>(英語)</sup>
 
 ## 仕様書
 
 {{Specifications}}
 
-## スクリーンリーダーのサポート
-
-Coming soon
-
 ## 関連情報
 
-- HTML {{htmlelement("article")}} 要素
-- [HTML のリスト](/ja/docs/Web/HTML/Reference/Elements/ul)
-- [ARIA: article ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/article_role)
-- [ARIA: list ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/list_role)
-- [WAI-ARIA Authoring Practices](https://www.w3.org/TR/wai-aria-practices-1.1/#feed) — フィードデザインパターンの実装に関する詳細。 (英語)
-
-1. [**WAI-ARIA ロール**](/ja/docs/Web/Accessibility/ARIA/Reference/Roles){{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/ARIA/Roles")}}
+- HTML の {{HTMLElement('article')}} 要素
+- HTML の {{HTMLElement('ul')}} 要素（順序なしリスト）
+- [`article`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/article_role)
+- [`list`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/list_role)

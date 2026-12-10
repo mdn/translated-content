@@ -2,7 +2,7 @@
 title: const
 slug: Web/JavaScript/Reference/Statements/const
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`const`** 宣言はブロックスコープのローカル変数（定数）を宣言します。定数の値は[代入演算子](/ja/docs/Web/JavaScript/Reference/Operators/Assignment)を使用して再代入することができませんが、定数が[オブジェクト](/ja/docs/Web/JavaScript/Guide/Data_structures#オブジェクト)であった場合、そこにプロパティを追加したり、更新したり、削除したりすることができます。
@@ -45,7 +45,7 @@ const name1 = value1, name2 = value2, /* …, */ nameN = valueN;
 - `const` 宣言は宣言した位置に到達してからでないとアクセスすることができません（[一時的デッドゾーン](/ja/docs/Web/JavaScript/Reference/Statements/let#一時的デッドゾーン)を参照してください）。このため、 `const` 宣言は一般的に[巻き上げされない](/ja/docs/Glossary/Hoisting)と見なされます。
 - スクリプトの最上位で宣言された場合、 `const` 宣言は {{jsxref("globalThis")}} にプロパティを作成しません。
 - `const` 宣言は、同じスコープ内の他の宣言によって[再宣言](/ja/docs/Web/JavaScript/Reference/Statements/let#再宣言)することはできません。
-- `const` は[文ではなく宣言](/ja/docs/Web/JavaScript/Reference/Statements#文と宣言の違いについて)を始めます。つまり、ブロックの本体として単独の `const` 宣言を使用することはできません（変数にアクセスする手段がないので、理にかなっています）。
+- `const` は[文ではなく宣言](/ja/docs/Web/JavaScript/Reference/Statements#文、宣言、式とは何か)を始めます。つまり、ブロックなしで単独の `const` 宣言を `if` 文の本体として使用することはできません（変数にアクセスする手段がないので、理にかなっています）。
 
   ```js-nolint example-bad
   if (true) const a = 1; // SyntaxError: Lexical declaration cannot appear in a single-statement context

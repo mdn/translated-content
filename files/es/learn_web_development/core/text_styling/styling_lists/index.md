@@ -2,7 +2,7 @@
 title: Aplicación de estilo a listas
 slug: Learn_web_development/Core/Text_styling/Styling_lists
 l10n:
-  sourceCommit: 1b7c3c1e03f14c3878e4d8518b0f1a89bedfdc9c
+  sourceCommit: 85ffac2213eec89f9f45c66a1669902465a25441
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Fundamentals", "Learn_web_development/Core/Text_styling/Styling_links", "Learn_web_development/Core/Text_styling")}}
@@ -114,8 +114,6 @@ Investiga estos elementos de lista utilizando las [herramientas de desarrollador
 Al aplicar estilo a las listas, necesitas ajustar sus estilos para que mantengan el mismo espaciado vertical que los elementos que las rodean (como párrafos e imágenes; a veces denominado ritmo vertical), y el mismo espaciado horizontal entre sí. Un CSS típico de estilo y espaciado de texto podría verse así:
 
 ```css live-sample___initial-style live-sample___list-style-type live-sample___list-style-position live-sample___custom-bullets live-sample___finished-style
-/* Estilos generales */
-
 html {
   font-family: "Helvetica", "Arial", sans-serif;
   font-size: 10px;
@@ -130,17 +128,6 @@ ol,
 dl,
 p {
   font-size: 1.5rem;
-}
-
-li,
-p {
-  line-height: 1.5;
-}
-
-/* Estilos para las listas de descripciones */
-
-dd,
-dt {
   line-height: 1.5;
 }
 
@@ -150,11 +137,12 @@ dt {
 ```
 
 - La primera regla establece un tipo de letra para todo el sitio y un tamaño de letra base de 10px. Estos valores se heredan para toda la página.
-- Las reglas 2 y 3 establecen tamaños de letra relativos para los títulos, los diferentes tipos de listas (que heredan los hijos de los elementos de listas), y los párrafos. Esto significa que todos los párrafos y todas las listas tendrán el mismo tamaño de letra y el mismo espaciado superior e inferior, lo que ayudará a mantener el ritmo vertical constante.
-- La regla 4 establece el mismo {{cssxref("line-height")}} en los párrafos y los elementos de las listas, de modo que todos los párrafos y todos los elementos individuales de las listas tendrán el mismo espaciado entre las líneas. Esto también ayudará a mantener el ritmo vertical consistente.
-- Las reglas 5 y 6 se aplican a la lista de descripciones. Establecemos el mismo `line-height` en los términos y las descripciones de la lista de descripciones, así como hicimos con los párrafos y los elementos de la lista. De nuevo, ¡la coherencia es buena! También hacemos que los términos de las descripciones tengan un estilo de negrita, para que destaquen visualmente.
+- Las reglas 2 y 3 establecen tamaños de letra relativos para los títulos, los diferentes tipos de listas y los párrafos, y establecen el mismo {{cssxref("line-height")}} en los tipos de listas y los párrafos. Esto significa que todos los párrafos y todos los elementos de las listas tendrán el mismo tamaño de letra y el mismo espaciado vertical entre líneas, lo que ayudará a mantener el ritmo vertical constante.
+  > [!NOTE]
+  > Como `font-size` y `line-height` se heredan, los elementos hijos de las listas (`<li>`, `<dt>` y `<dd>`) heredan estos valores de sus padres.
+- La regla 4 establece un {{cssxref("font-weight")}} en negrita para los términos de la lista de descripciones (`<dt>`), para que destaquen visualmente.
 
-Al aplicarlo al HTML que mostramos antes, nuestro código se representa así:
+Al aplicarlo al HTML que mostramos antes, el código se representa así:
 
 {{embedlivesample("initial-style", "100%", 400)}}
 
@@ -295,7 +283,7 @@ A veces puedes querer numerar las listas de manera diferente, por ejemplo, empez
 
 ### start
 
-El atributo [`start`](/es/docs/Web/HTML/Reference/Elements/ol) te permite empezar la numeración de la lista en un número diferente de 1. El siguiente ejemplo:
+El atributo [`start`](/es/docs/Web/HTML/Reference/Elements/ol#start) te permite empezar la numeración de la lista en un número diferente de 1. El siguiente ejemplo:
 
 ```html live-sample___counting-control
 <ol start="4">
@@ -315,7 +303,7 @@ Te da el siguiente resultado:
 
 ### reversed
 
-El atributo [`reversed`](/es/docs/Web/HTML/Reference/Elements/ol) hará que la numeración de la lista empiece a contar hacia abajo en lugar de hacia arriba. El siguiente ejemplo:
+El atributo [`reversed`](/es/docs/Web/HTML/Reference/Elements/ol#reversed) hará que la numeración de la lista empiece a contar hacia abajo en lugar de hacia arriba. El siguiente ejemplo:
 
 ```html live-sample___counting-control-reversed
 <ol start="4" reversed>
@@ -338,9 +326,9 @@ Te da el siguiente resultado:
 
 ### value
 
-El atributo [`value`](/es/docs/Web/HTML/Reference/Elements/li) te permite establecer valores numéricos específicos para tus elementos de lista. El siguiente ejemplo:
+El atributo [`value`](/es/docs/Web/HTML/Reference/Elements/li#value) te permite establecer valores numéricos específicos para tus elementos de lista. El siguiente ejemplo:
 
-```html counting-control-values
+```html live-sample___counting-control-values
 <ol>
   <li value="2">
     Tuesta la pita, déjala enfriar y luego córtala por el borde.
@@ -403,14 +391,23 @@ Tu CSS terminado debería verse algo así:
 ```css
 ul {
   list-style-type: square;
-}
-
-li {
   line-height: 1.5;
 }
 
 ol {
   list-style-type: lower-alpha;
+}
+```
+
+Aquí establecimos `line-height` en el `<ul>` exterior y, de nuevo, entra en juego la herencia: todos los elementos `<li>` heredan el `line-height`, tanto los que están dentro del `<ul>` como los que están anidados más adentro, dentro del `<ol>`. También podrías establecer el `line-height` directamente en los `<li>`:
+
+```css
+ul {
+  list-style-type: square;
+}
+
+li {
+  line-height: 1.5;
 }
 ```
 

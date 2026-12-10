@@ -80,9 +80,7 @@ Les propriétés standard définies par les spécifications CSS sont les suivant
 - {{CSSxRef("background-position-x")}}
 - {{CSSxRef("background-position-y")}}
 - {{CSSxRef("background-position")}}
-- {{CSSxRef("background-repeat")}} (version courte)
-- {{CSSxRef("background-repeat-x")}}
-- {{CSSxRef("background-repeat-y")}}
+- {{CSSxRef("background-repeat")}}
 - {{CSSxRef("background-size")}}
 - {{CSSxRef("background")}} (version courte)
 - {{CSSxRef("baseline-shift")}}

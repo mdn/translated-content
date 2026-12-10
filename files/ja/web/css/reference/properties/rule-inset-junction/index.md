@@ -3,7 +3,7 @@ title: "`rule-inset-junction` プロパティ"
 short-title: rule-inset-junction
 slug: Web/CSS/Reference/Properties/rule-inset-junction
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -66,6 +66,7 @@ rule-inset-junction: overlap-join 10px;
 }
 #example-element i {
   background-color: #efefef;
+  color: #333333;
   padding: 1em;
 }
 ```
@@ -267,7 +268,7 @@ inset.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic usage", "", "330")}}
 
-インセットの大きさを変更してみてください。罫線がコンテナーの一方の端から反対側の端まで続く単一の区間である場合、その区間には 2 つのキャップ端点があり、接合端点はありません。そのため、`rule-inset-junction` の値を変更しても、これらの区間には影響しません。
+インセットの大きさを変更してみてください。罫線がコンテナーの幅または高さ全体にまたがる単一の区間である場合、その区間には 2 つのキャップ端点があり、接合端点はありません。そのため、`rule-inset-junction` の値を変更しても影響しません。
 
 ### グリッドレイアウトの場合
 
@@ -433,4 +434,5 @@ endSize.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

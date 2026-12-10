@@ -3,7 +3,7 @@ title: "Document : évènement scrollsnapchange"
 short-title: scrollsnapchange
 slug: Web/API/Document/scrollsnapchange_event
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 9a0e5c1cfa8d5079e22c410de757707706f1cc75
 ---
 
 {{APIRef}}{{SeeCompatTable}}
@@ -14,11 +14,15 @@ Cet évènement fonctionne de la même manière que l'évènement [`scrollsnapch
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènements.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("scrollsnapchange", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onscrollsnapchange = (event) => { }
 ```
 

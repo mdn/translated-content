@@ -1,16 +1,19 @@
 ---
-title: Notification.close()
+title: "Notification: close() メソッド"
+short-title: close()
 slug: Web/API/Notification/close
 l10n:
-  sourceCommit: 2b8f5d9a29f00aea5d2edfa78d1fb90c51752858
+  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{securecontext_header}}
+{{APIRef("Web Notifications")}}{{securecontext_header}} {{AvailableInWorkers}}
 
-`close()` は {{domxref("Notification")}} インターフェイスのメソッドで、表示された通知を閉じたり削除したりするために使用されます。
+**`close()`** は {{domxref("Notification")}} インターフェイスのメソッドで、以前に表示された通知を閉じたり削除したりするために使用されます。
 
 > [!NOTE]
-> この API は、一定時間経過後に通知を画面から消去するだけのために使用すべきではありません。通知が最初に表示された後にユーザーがそれとやりとりすることを防ぐため、このメソッドは通知トレイからも通知を削除するためです。この API の正しい使用方法は、ユーザーに関係がなくなった通知を除去することです（例えば、メッセージアプリなどで、ユーザーが既にウェブページ上の通知を読んだ場合や、音楽アプリですでに次の曲が始まっているため、曲の変更を行うための通知を閉じるなど）。
+> この API は、一定時間後に通知を画面から消すだけの目的で使用すべきではありません。
+> このメソッドは通知トレイからも通知を削除するため、通知が最初に表示された後にユーザーがそれとやりとりできなくなります。
+> この API は、関連性がなくなった通知を削除するために使用します（例えば、メッセージアプリの場合はウェブページ上でユーザーが通知をすでに読んだとき、音楽アプリの場合は次の曲がすでに再生されているときです）。
 
 ## 構文
 
@@ -28,7 +31,8 @@ close()
 
 ## 例
 
-以下のスニペットは、呼び出されたときに `options` オブジェクトと、それから新しい通知を生成します。を生成し、関数の末尾で、 `close()` を {{domxref("EventTarget.addEventListener","addEventListener()")}} 関数の中で呼び出し、関連するコンテンツがウェブページで既読になったときに通知を除去します。
+次のスニペットでは、関数が呼び出されると `options` オブジェクトを作成し、それから新しい通知を作成します。
+関数の末尾では、{{domxref("EventTarget.addEventListener","addEventListener()")}} 関数内で `close()` も呼び出し、関連するコンテンツがウェブページで読まれたときに通知を削除します。
 
 ```js
 function spawnNotification(theBody, theIcon, theTitle) {
@@ -40,7 +44,7 @@ function spawnNotification(theBody, theIcon, theTitle) {
   const n = new Notification(theTitle, options);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
-      // The tab has become visible so clear the now-stale Notification.
+      // タブが表示状態になったら、古い通知を削除
       n.close();
     }
   });

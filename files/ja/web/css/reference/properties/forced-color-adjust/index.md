@@ -1,8 +1,9 @@
 ---
-title: forced-color-adjust
+title: "`forced-color-adjust` プロパティ"
+short-title: forced-color-adjust
 slug: Web/CSS/Reference/Properties/forced-color-adjust
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`forced-color-adjust`** は [CSS](/ja/docs/Web/CSS) のプロパティで、特定の要素を強制カラーモードから除外することができます。これにより、これらの値の制御が CSS に戻されます。
@@ -22,12 +23,12 @@ forced-color-adjust: revert-layer;
 forced-color-adjust: unset;
 ```
 
-`forced-color-adjust` プロパティの値は以下のキーワードのうちの一つでなければなりません。
-
 ### 値
 
+このプロパティには、次のキーワード値のうち 1 つを指定します。
+
 - `auto`
-  - : 強制カラーモードでは、要素の色が{{Glossary("user agent", "ユーザーエージェント")}}によって調整されます。これが既定値です。
+  - : 強制カラーモードでは、要素の色が{{Glossary("user agent", "ユーザーエージェント")}}によって調整されます。これがデフォルト値です。
 - `none`
   - : 強制カラーモードでも、要素の色は{{Glossary("user agent", "ユーザーエージェント")}}によって調整されません。
 - `preserve-parent-color`
@@ -35,7 +36,7 @@ forced-color-adjust: unset;
 
 ## 使用上のメモ
 
-このプロパティは、ユーザーの色とコントラストの要求に適応するための変更を行う場合にのみ使用してください。例えば、{{Glossary("user agent", "ユーザーエージェント")}}による色の最適化によって、ハイコントラストやダークモードでの使い勝手が悪くなることを認識した場合などです。このプロパティを使用すると、そのモードでの結果を微調整して、使い勝手を高めることができます。**ユーザーの選択を尊重しないために使用すべきではありません**。
+このプロパティは、ユーザーの色とコントラストの要求に適応するための変更を行う場合にのみ使用してください。例えば、{{Glossary("user agent", "ユーザーエージェント")}}による色の最適化によって、ハイコントラストやダークモードでの使い勝手が悪くなることを認識した場合などです。このプロパティを使用すると、そのモードでの結果を微調整して、使い勝手を高めることができます。**ユーザーの選択を無視するために使用すべきではありません**。
 
 ## 公式定義
 
@@ -53,6 +54,18 @@ forced-color-adjust: unset;
 
 {{cssxref("@media/forced-colors", "forced-colors")}} メディア特性を使用すると、強制カラーモードの最適化を `forced-color-adjust` プロパティと一緒に追加することができます。
 
+#### HTML
+
+```html
+<div class="box">
+  <p>これは、色の設定を反映すべきボックスです。</p>
+</div>
+
+<div class="box forced">
+  <p>これはサイトが設定した色を保持すべきボックスです。</p>
+</div>
+```
+
 #### CSS
 
 ```css
@@ -69,18 +82,6 @@ forced-color-adjust: unset;
     forced-color-adjust: none;
   }
 }
-```
-
-#### HTML
-
-```html
-<div class="box">
-  <p>これは、色の設定を反映すべきボックスです。</p>
-</div>
-
-<div class="box forced">
-  <p>これはサイトが設定した色を保持すべきボックスです。</p>
-</div>
 ```
 
 #### 結果

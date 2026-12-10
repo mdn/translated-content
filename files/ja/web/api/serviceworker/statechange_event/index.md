@@ -1,22 +1,27 @@
 ---
 title: "ServiceWorker: statechange イベント"
+short-title: statechange
 slug: Web/API/ServiceWorker/statechange_event
 l10n:
-  sourceCommit: 4ba12fec878a1f941492ada3edd467bfd76532cf
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Service Workers API")}}
+{{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
-`statechange` イベントは、{{domxref("ServiceWorker.state")}} が変化するたびに発行されます。
+`statechange` イベントは、{{domxref("ServiceWorker.state")}} が変化すると発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("statechange", (event) => {});
+```js-nolint
+addEventListener("statechange", (event) => { })
+```
 
-onstatechange = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#using_onevent_properties)に代入することもできます。
+
+```js-nolint
+onstatechange = (event) => { }
 ```
 
 ## イベント型

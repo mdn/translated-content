@@ -3,7 +3,7 @@ title: "Window: caches プロパティ"
 short-title: caches
 slug: Web/API/Window/caches
 l10n:
-  sourceCommit: 2e327846966abb10de0b1c9bedc584caab71ec97
+  sourceCommit: 4a0413ef319179b7d0d833c42a156629544c8248
 ---
 
 {{APIRef("Service Workers API")}}{{securecontext_header}}
@@ -20,9 +20,7 @@ l10n:
 次の例は、ウィンドウがキャッシュされたデータを取得する方法を示しています。
 
 ```js
-window.caches.open("v1").then((cache) => {
-  return cache.match("/list");
-});
+caches.open("v1").then((cache) => cache.match("/list"));
 ```
 
 ## 仕様書

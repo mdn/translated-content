@@ -2,25 +2,23 @@
 title: math:highest()
 slug: Web/XML/EXSLT/Reference/math/highest
 l10n:
-  sourceCommit: f731452fabde211bee55aedd39fc83d60c4e4918
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-{{QuickLinksWithSubpages("/ja/docs/Web/XML/EXSLT")}}
-
-`math:highest()` は、指定されたノードセットの最大値（[`math:max()`](/ja/docs/Web/XML/EXSLT/Reference/math/max) を使用して計算した最大値）を持つノードを返します。
+`math:highest()` は、指定されたノード集合の最大値（[`math:max()`](/ja/docs/Web/XML/EXSLT/Reference/math/max) を使用して計算した最大値）を持つノードを返します。
 
 ノードの文字列値を数値に変換した値が最大値と等しい場合、この最大値を持ちます。
 
 ## 構文
 
-```
+```plain
 math:highest(nodeSet)
 ```
 
 ### 引数
 
 - `nodeSet`
-  - : 最大値を持つノードが返されるノードセット
+  - : 最大値を持つノードが返されるノード集合
 
 ### 返値
 

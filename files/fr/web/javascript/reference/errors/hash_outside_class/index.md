@@ -1,64 +1,66 @@
 ---
 title: "SyntaxError: Unexpected '#' used outside of class body"
 slug: Web/JavaScript/Reference/Errors/Hash_outside_class
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
 
-L'expression JavaScript "Unexpected '#' used outside of class body" (qu'on peut traduire par «&nbsp;'#' inattendu en dehors d'un corps de classe&nbsp;») se produit lorsqu'un croisillon («&nbsp;#&nbsp;») est trouvé dans un contexte inattendu, notamment [en dehors d'une déclaration de classe](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements). Les croisillons sont valides au début d'un fichier [comme commentaire d'interpréteur](/fr/docs/Web/JavaScript/Reference/Lexical_grammar), ou à l'intérieur d'une classe pour indiquer un champ privé. Vous pouvez également rencontrer cette erreur si vous oubliez d'encadrer un identifiant DOM entre quotes (la chaîne de caractères n'étant alors pas délimitée).
+L'exception JavaScript «&nbsp;Unexpected '#' used outside of class body&nbsp;» se produit lorsqu'un croisillon («&nbsp;#&nbsp;») est rencontré dans un contexte inattendu, notamment [en dehors d'une déclaration de classe](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements). Les croisillons sont valides au début d'un fichier en tant que [commentaire d'environnement](/fr/docs/Web/JavaScript/Reference/Lexical_grammar), ou à l'intérieur d'une classe en tant que partie d'un champ privé. Vous pouvez également rencontrer cette erreur si vous oubliez les guillemets en essayant d'accéder à un identifiant du DOM.
 
 ## Message
 
-```js
+```plain
 SyntaxError: Unexpected '#' used outside of class body.
 ```
 
 ## Type d'erreur
 
-[`SyntaxError`](/fr/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError)
+{{JSxRef("SyntaxError")}}.
 
-## Quel est le problème&nbsp;?
+## Quel est le problème ?
 
-Un caractère `#` a été trouvé dans un contexte inattendu. Cela peut être à du code déplacé qui ne fait plus partie d'une classe, à un commentaire d'interpréteur (<i lang="en">hashbang</i>) situé sur une autre ligne que la première ou à l'oubli de quotes/guillemets autour d'un identifiant du DOM.
+Nous rencontrons un `#` quelque part d'inattendu. Cela peut être dû à du code déplacé et qui ne fait plus partie d'une classe, à un commentaire d'environnement trouvé sur une ligne autre que la première ligne d'un fichier, ou à l'oubli accidentel des guillemets autour d'un identifiant du DOM.
 
 ## Exemples
 
-### Délimiteurs de chaîne manquants
+### Guillemets manquants
 
-Pour chaque cas, on peut avoir une légère erreur qui produit cette exception. Par exemple&nbsp;:
+Pour chaque cas, il peut y avoir quelque chose d'un peu incorrect. Par exemple&nbsp;:
 
-```js example-bad
-document.querySelector(#un-élément)
+```js-nolint example-bad
+document.querySelector(#un-element)
 ```
 
-Pourra être corrigé avec&nbsp;:
+Corrigez ça avec&nbsp;:
 
 ```js example-good
-document.querySelector("#un-élément");
+document.querySelector("#un-element");
 ```
 
 ### En dehors d'une classe
 
-```js example-bad
-class ClasseAvecChampPrivé {
-  #champPrivé;
+```js-nolint example-bad
+class ClasseAvecChampPrive {
+  #champPrive;
 
   constructor() {}
 }
 
-this.#champPrivé = 42;
+this.#champPrive = 42;
 ```
 
-Cela pourra être corrigé en déplaçant le champ privé à l'intérieur de la classe&nbsp;:
+Corrigez ça en déplaçant le champ privé dans la classe&nbsp;:
 
 ```js example-good
-class ClasseAvecChampPrivé {
-  #champPrivé;
+class ClasseAvecChampPrive {
+  #champPrive;
 
   constructor() {
-    this.#champPrivé = 42;
+    this.#champPrive = 42;
   }
 }
 ```
 
 ## Voir aussi
 
-- [`SyntaxError`](/fr/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError)
+- L'objet natif {{JSxRef("SyntaxError")}}
