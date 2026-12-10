@@ -1,15 +1,15 @@
 ---
-title: HTML is グローバル属性
+title: "`is` グローバル属性"
 short-title: is
 slug: Web/HTML/Reference/Global_attributes/is
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 1bc1971a1265d1792c94b99b736c5accec1fec6d
 ---
 
 > [!NOTE]
-> [Safari はカスタム組み込み要素に対応する予定はなく](https://github.com/WebKit/standards-positions/issues/97)、[ブラウザーベンダーは組み込み要素のカスタマイズに関する代替ソリューションを検討しています](https://github.com/WICG/webcomponents/issues/1029)。対応情報については、[ブラウザーの互換性](#ブラウザーの互換性)の節で調べてください。
+> [Safari はカスタマイズされた組み込み要素に対応する予定はなく](https://github.com/WebKit/standards-positions/issues/97)、[ブラウザーベンダーは組み込み要素のカスタマイズに関する代替ソリューションを検討しています](https://github.com/WICG/webcomponents/issues/1029)。対応情報については、[ブラウザーの互換性](#ブラウザーの互換性)の節で調べてください。
 
-**`is`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、標準の HTML 要素が定義されたカスタム組み込み要素のように振る舞うよう指定することができます（詳しくは[カスタム要素の使用](/ja/docs/Web/API/Web_components/Using_custom_elements)を参照してください）。
+**`is`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、標準の HTML 要素が定義されたカスタマイズされた組み込み要素のように振る舞うよう指定することができます（詳しくは[カスタム要素の使用](/ja/docs/Web/API/Web_components/Using_custom_elements)を参照してください）。
 
 この属性は、指定されたカスタム要素名が現在の文書で正常に[定義され](/ja/docs/Web/API/CustomElementRegistry/define)、適用されている要素型が拡張されている場合にのみ使用します。
 
