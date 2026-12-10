@@ -2,7 +2,7 @@
 title: Firefox 3.6 で移動したインターフェイス
 slug: Mozilla/Firefox/Releases/3.6/Interfaces_moved
 l10n:
-sourceCommit: 1d3d0c10ebf5c8c55f75b9adce74d1e5001866c6
+  sourceCommit: 1d3d0c10ebf5c8c55f75b9adce74d1e5001866c6
 ---
 
 これらのインターフェイスは、Gecko 1.9.2 でツリー内の新しい場所に移動しました。
