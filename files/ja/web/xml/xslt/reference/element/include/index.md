@@ -2,12 +2,12 @@
 title: <xsl:include>
 slug: Web/XML/XSLT/Reference/Element/include
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:include>` 要素はあるスタイルシートの内容を別のスタイルシートにマージします。`<xsl:import>` の場合とは異なり、インクルードされたスタイルシートの内容はインクルードするスタイルシートの内容とまったく同じです。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:include href=URI />
@@ -24,7 +24,7 @@ l10n:
 
 ### 種類
 
-最上位で、`<xsl:stylesheet>` または `<xsl:transform>` の子である必要があります。
+最上位で、`<xsl:stylesheet>` または `<xsl:transform>` の子として任意の順序で現れることがあります。
 
 ## 仕様書
 

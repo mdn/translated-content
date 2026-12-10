@@ -6,7 +6,7 @@ l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
-{{APIRef("DOM XPath")}}
+{{APIRef("DOM")}}
 
 **`iterateNext()`** は {{domxref("XPathResult")}} インターフェイスのメソッドで、ノード集合の結果を反復処理し、そこから次のノードを返すか、まだノードがない場合は `null` を返します。
 
@@ -28,11 +28,11 @@ iterateNext()
 
 #### TYPE_ERR
 
-{{domxref("XPathResult.resultType")}} が `UNORDERED_NODE_ITERATOR_TYPE` または `ORDERED_NODE_ITERATOR_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("XPathException")}} が発生します。
+{{domxref("XPathResult.resultType")}} が `UNORDERED_NODE_ITERATOR_TYPE` または `ORDERED_NODE_ITERATOR_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("DOMException")}} が発生します。
 
 #### INVALID_STATE_ERR
 
-結果を返してから文書が変更された場合、 `INVALID_STATE_ERR` 型の {{domxref("XPathException")}} が発生します。
+結果を返してから文書が変更された場合、 `INVALID_STATE_ERR` 型の {{domxref("DOMException")}} が発生します。
 
 ## 例
 

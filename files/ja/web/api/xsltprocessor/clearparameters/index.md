@@ -6,7 +6,7 @@ l10n:
   sourceCommit: d8fd9326867083bc2ce88d1128aba888ad5312fd
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 `clearParameters()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、プロセッサーにインポートされたスタイルシートからすべての引数 (`<xsl:param>`) とその値を除去します。その後、 `XSLTProcessor` は、 XSLT スタイルシートで指定された既定値を使用します。
 

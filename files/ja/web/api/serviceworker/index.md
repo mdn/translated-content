@@ -2,16 +2,26 @@
 title: ServiceWorker
 slug: Web/API/ServiceWorker
 l10n:
-  sourceCommit: c05df137bd9ea1148b03f2f158b5e5fb77d08beb
+  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
 ---
 
-{{securecontext_header}}{{APIRef("Service Workers API")}}
+{{securecontext_header}}{{APIRef("Service Workers API")}}{{AvailableInWorkers}}
 
-**`ServiceWorker`** は[サービスワーカー API](/ja/docs/Web/API/Service_Worker_API) のインターフェイスで、サービスワーカーへの参照を提供します。複数の{{glossary("browsing context", "閲覧コンテキスト")}}（ページ、ワーカー、など）を、同じサービスワーカーに一意の `ServiceWorker` オブジェクトによって関連付けることができます。
+**`ServiceWorker`** は[サービスワーカー API](/ja/docs/Web/API/Service_Worker_API) のインターフェイスで、サービスワーカーへの参照を提供します。複数の{{glossary("browsing context", "閲覧コンテキスト")}}（ページ、ワーカーなど）を、それぞれ一意の `ServiceWorker` オブジェクトを介して同じサービスワーカーに関連付けることができます。
 
-`ServiceWorker` オブジェクトは {{domxref("ServiceWorkerRegistration.active")}} プロパティと、 {{domxref("ServiceWorkerContainer.controller")}} プロパティ — これはアクティブ化されたサービスワーカーであり、ページを制御するものです（サービスワーカーが正常に登録されたら、制御されたページは再読み込みされます） — のから利用可能です。
+`ServiceWorker` オブジェクトは、次のプロパティを通じて取得できます。
 
-`ServiceWorker` インターフェイスへは、 `install` や `activate` 、そして `fetch` を含む機能的なイベントといった一連のライフサイクルイベントが送られます。`ServiceWorker` オブジェクトは、ライフサイクルに関係する状態 ({{domxref("ServiceWorker.state")}}) を持っています。
+- {{domxref("ServiceWorkerRegistration.active")}}
+- {{domxref("ServiceWorkerGlobalScope.serviceWorker")}}
+- {{domxref("ServiceWorkerContainer.controller")}} — サービスワーカーが `activating` または `activated` 状態の場合
+- {{domxref("ServiceWorkerRegistration.installing")}} — サービスワーカーが `installing` 状態の場合
+- {{domxref("ServiceWorkerRegistration.waiting")}} — サービスワーカーが `installed` 状態の場合
+
+{{domxref("ServiceWorker.state")}} プロパティと [`statechange` イベント](/ja/docs/Web/API/ServiceWorker/statechange_event)を使って、関連付けられたサービスワーカーのライフサイクル状態を確認し、その変化を監視できます。関連するライフサイクルイベントである [`install`](/ja/docs/Web/API/ServiceWorkerGlobalScope/install_event) や [`activate`](/ja/docs/Web/API/ServiceWorkerGlobalScope/activate_event) は、サービスワーカー自体で発生します。
+
+サービスワーカーでは、対応している場合、[`import`](/ja/docs/Web/JavaScript/Reference/Statements/import) を使って[ECMAScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules)を静的にインポートできます。仕様では動的インポートが許可されていないため、[`import()`](/ja/docs/Web/JavaScript/Reference/Operators/import) を呼び出すと例外が発生します。
+
+ブラウザーによっては、サービスワーカーを `Window` スコープでのみ登録できます。これは、`ServiceWorker` オブジェクトが {{domxref("DedicatedWorkerGlobalScope")}} および {{domxref("SharedWorkerGlobalScope")}} に公開されないためです。詳細は[ブラウザーの互換性](#browser_compatibility)を確認してください。
 
 {{InheritanceDiagram}}
 
@@ -20,11 +30,11 @@ l10n:
 _`ServiceWorker` インターフェイスは、親となる {{domxref("EventTarget")}} からプロパティを継承しています。_
 
 - {{domxref("ServiceWorker.scriptURL")}} {{ReadOnlyInline}}
-  - : {{domxref("ServiceWorkerRegistration")}} の一部と定義されている、`ServiceWorker` のスクリプト URL がシリアライズされたもの返します。この URL はその `ServiceWorker` を登録している文書と同一オリジン上でなければなりません。
+  - : {{domxref("ServiceWorkerRegistration")}} の一部として定義された `ServiceWorker` のスクリプト URL をシリアライズしたものを返します。この URL は、その `ServiceWorker` を登録した文書と同一オリジン上になければなりません。
 - {{domxref("ServiceWorker.state")}} {{ReadOnlyInline}}
-  - : この サービスワーカーの状態を返します。`parsed`、`installing`、`installed`、`activating`、`activated`、`redundant` のいずれかの値を返します。
+  - : このサービスワーカーの状態を返します。`parsed`、`installing`、`installed`、`activating`、`activated`、`redundant` のいずれかの値です。
 
-## メソッド
+## インスタンスメソッド
 
 _`ServiceWorker` インターフェイスは、親となる {{domxref("EventTarget")}} からメソッドを継承しています。_
 
@@ -37,7 +47,7 @@ _`ServiceWorker` インターフェイスは、親となる {{domxref("EventTarg
   - : {{domxref("ServiceWorker.state")}} が変化したときに発生します。
 
 - {{domxref("ServiceWorker.error_event", "error")}}
-  - : `ServiceWorker` オブジェクトの内部でエラーが発生したときに発行されます。
+  - : `ServiceWorker` オブジェクト内でエラーが起きたときに発生します。
 
 ## 例
 
@@ -86,11 +96,9 @@ if ("serviceWorker" in navigator) {
 
 {{Compat}}
 
-## 関連
+## 関連情報
 
-- [The Offline Cookbook](https://web.dev/offline-cookbook/)(service workers)
+- [The Offline Cookbook](https://web.dev/articles/offline-cookbook)<sup>(英語)</sup>（サービスワーカー）
 - [サービスワーカーの使用](/ja/docs/Web/API/Service_Worker_API/Using_Service_Workers)
-- [Service worker basic code example](https://github.com/mdn/dom-examples/tree/main/service-worker/simple-service-worker)
-- [Is ServiceWorker ready?](https://jakearchibald.github.io/isserviceworkerready/)
-- {{jsxref("Promise")}}
+- [サービスワーカーの基本コード例](https://github.com/mdn/dom-examples/tree/main/service-worker/simple-service-worker)
 - [ウェブワーカーの使用](/ja/docs/Web/API/Web_Workers_API/Using_web_workers)

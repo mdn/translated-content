@@ -2,12 +2,12 @@
 title: <xsl:if>
 slug: Web/XML/XSLT/Reference/Element/if
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:if>` 要素にはテスト属性とテンプレートが含まれています。テストが真と評価された場合、テンプレートは処理されます。これは、他の言語の if 文に似ています。ただし、 if-then-else 文の機能を実現するには、`<xsl:when>` と `<xsl:otherwise>` の子要素を 1 つずつ持つ `<xsl:choose>` 要素を使用します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:if test=EXPRESSION>

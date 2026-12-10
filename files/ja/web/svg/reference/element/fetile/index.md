@@ -2,7 +2,7 @@
 title: <feTile>
 slug: Web/SVG/Reference/Element/feTile
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feTile>`** は [SVG](/ja/docs/Web/SVG) フィルタープリミティブで、使用すると、入力画像のパターンを繰り返しタイル状に配置して、対象の矩形を塗りつぶすことができます。この効果は、{{SVGElement("pattern")}} の効果と似ています。
@@ -12,6 +12,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - [フィルタープリミティブ属性](/ja/docs/Web/SVG/Reference/Attribute#フィルタープリミティブ属性（プレゼンテーション属性）): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}

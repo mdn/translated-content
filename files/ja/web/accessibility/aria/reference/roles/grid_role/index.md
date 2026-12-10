@@ -3,7 +3,7 @@ title: "ARIA: grid ロール"
 short-title: grid
 slug: Web/Accessibility/ARIA/Reference/Roles/grid_role
 l10n:
-  sourceCommit: 96758f3d8ce1e5fbd9d58053bdef103eec1de108
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `grid` ロールは、1 つ以上のセルの行を含むウィジェットのためのものです。 各セルの位置は重要であり、キーボード入力を使用してフォーカスすることができます。
@@ -51,7 +51,7 @@ l10n:
 
 セル要素には、行ヘッダーや列ヘッダーでない限り、グリッドセル ([`gridcell`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/gridcell_role)) ロールを持ちます。 ヘッダー要素には、それぞれ行ヘッダー ([`rowheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/rowheader_role)) ロールと列ヘッダー ([`columnheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/columnheader_role)) ロールを持ちます。セル要素は、行 ([`row`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/row_role)) ロールを持つ要素によって所有される必要があります。 行は行グループ ([`rowgroup`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role)) を使用してグループ化できます。
 
-グリッドを対話的なウィジェットとして使用する場合は、[キーボード操作](#keyboard_interactions)を実装する必要があります。
+グリッドを対話的なウィジェットとして使用する場合は、[キーボード操作](#キーボード操作)を実装する必要があります。
 
 ARIA では必須とされてはいませんが、`grid` ロールにはアクセシブル名を付けることを強く推奨します。表示されているラベルを参照するには [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用し、表示されているラベルがない場合は [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使用してください。
 
@@ -106,6 +106,10 @@ ARIA では必須とされてはいませんが、`grid` ロールにはアク�
 | <kbd>shift</kbd> + <kbd>←</kbd>     | 選択範囲を 1 セル左側に拡張します。                                                                                                                                                                                 |
 | <kbd>shift</kbd> + <kbd>↓</kbd>     | 選択範囲を 1 セル下側に拡張します。                                                                                                                                                                                 |
 | <kbd>shift</kbd> + <kbd>↑</kbd>     | 選択範囲を 1 セル上側に拡張します。                                                                                                                                                                                 |
+
+## アクセシビリティの注意事項
+
+キーボードの使用が適切に実装されていても、矢印キーを使用しなければならないことに気づかないユーザーもいます。`grid` ロールを使用して、必要な機能性と操作が最もよく達成できることを確認してください。
 
 ## 例
 
@@ -362,10 +366,6 @@ document.querySelector("table").addEventListener("keydown", (event) => {
 - [データグリッドの例](https://www.w3.org/WAI/ARIA/apg/example-index/grid/dataGrids.html) <sup>(英語)</sup>
 - [レイアウトグリッドの例](https://www.w3.org/WAI/ARIA/apg/example-index/grid/LayoutGrids.html) <sup>(英語)</sup>
 - [W3C/WAI チュートリアル: 表](https://www.w3.org/WAI/tutorials/tables/) <sup>(英語)</sup>
-
-## アクセシビリティの注意事項
-
-キーボードの使用が適切に実装されていても、矢印キーを使用しなければならないことに気づかないユーザーもいます。`grid` ロールを使用して、必要な機能性と操作が最もよく達成できることを確認してください。
 
 ## 仕様書
 

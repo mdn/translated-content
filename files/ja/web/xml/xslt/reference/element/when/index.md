@@ -2,12 +2,12 @@
 title: <xsl:when>
 slug: Web/XML/XSLT/Reference/Element/when
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:when>` 要素は `<xsl:choose>` 要素内に常に表示され、case 文のように動作します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:when test=EXPRESSION>

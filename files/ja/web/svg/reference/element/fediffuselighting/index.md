@@ -2,12 +2,12 @@
 title: <feDiffuseLighting>
 slug: Web/SVG/Reference/Element/feDiffuseLighting
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<feDiffuseLighting>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、アルファチャンネルをバンプマップとして使用して画像に照明効果を適用します。その結果得られる画像は RGBA の不透明画像となり、その仕上がりは、光の色、光の位置、および入力されたバンプマップの形状によって決まります。
+**`<feDiffuseLighting>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、アルファチャンネルをバンプマップとして使用して画像に照明効果を適用します。その結果得られる画像は RGBA の不透明画像となり、その仕上がりは、光の色、光の位置、および入力バンプマップの表面形状によって決まります。
 
-このフィルタープリミティブによって生成されたライトマップは、{{SVGElement("feComposite")}} フィルタープリミティブの `arithmetic` 演算子の乗算項を使用して、テクスチャ画像と合成することができます。これらのライトマップを複数個重ね合わせてからテクスチャ画像に適用することで、複数の光源をシミュレートすることができます。
+このフィルタープリミティブによって生成されたライトマップは、{{SVGElement("feComposite")}} フィルタープリミティブの `arithmetic` 演算子の乗算項を使用して、テクスチャ画像と合成できます。複数の光源をシミュレートするには、複数のライトマップを加算してからテクスチャ画像に適用します。
 
 他のフィルタープリミティブと同様に、デフォルトで `linearRGB` {{glossary("color space", "色空間")}}の色成分を処理します。{{svgattr("color-interpolation-filters")}} を使用することで、代わりに `sRGB` を使用することもできます。
 
@@ -16,6 +16,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - {{SVGAttr("surfaceScale")}}
@@ -29,15 +36,15 @@ l10n:
 
 ## 例
 
-次の例では、利用できるそれぞれの光源を設定した場合に、`<feDiffuseLighting>`要素が円に与える効果を示しています。いずれの場合も、光は左上隅から決まります。
+次の例では、利用可能なそれぞれの光源を使ったときに、`<feDiffuseLighting>` 要素が円に与える効果を示します。いずれの場合も、光は左上隅から当たります。
 
 ```html
 <svg width="440" height="140" xmlns="http://www.w3.org/2000/svg">
-  <!-- No light is applied -->
-  <text text-anchor="middle" x="60" y="22">No Light</text>
+  <!-- 照明を適用しない -->
+  <text text-anchor="middle" x="60" y="22">照明なし</text>
   <circle cx="60" cy="80" r="50" fill="green" />
 
-  <!-- the light source is a fePointLight element -->
+  <!-- 光源は fePointLight 要素 -->
   <text text-anchor="middle" x="170" y="22">fePointLight</text>
   <filter id="lightMe1">
     <feDiffuseLighting in="SourceGraphic" result="light" lighting-color="white">
@@ -56,7 +63,7 @@ l10n:
 
   <circle cx="170" cy="80" r="50" fill="green" filter="url(#lightMe1)" />
 
-  <!-- the light source is a feDistantLight element -->
+  <!-- 光源は feDistantLight 要素 -->
   <text text-anchor="middle" x="280" y="22">feDistantLight</text>
   <filter id="lightMe2">
     <feDiffuseLighting in="SourceGraphic" result="light" lighting-color="white">
@@ -75,7 +82,7 @@ l10n:
 
   <circle cx="280" cy="80" r="50" fill="green" filter="url(#lightMe2)" />
 
-  <!-- the light source is a feSpotLight source -->
+  <!-- 光源は feSpotLight 要素 -->
   <text text-anchor="middle" x="390" y="22">feSpotLight</text>
   <filter id="lightMe3">
     <feDiffuseLighting in="SourceGraphic" result="light" lighting-color="white">

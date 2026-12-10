@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 5a6f98403115fb88a4a123caf35e85e06ac0e3ee
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
 {{domxref("FileSystemWritableFileStream")}} インターフェイスの **`truncate()`** メソッドは、ストリームに対応するファイルのサイズを指定のバイト数にします。
 

@@ -3,7 +3,7 @@ title: PerformanceLongTaskTiming
 slug: Web/API/PerformanceLongTaskTiming
 ---
 
-{{SeeCompatTable}}{{APIRef("Long Tasks")}}
+{{SeeCompatTable}}{{APIRef("Performance API")}}
 
 [Long Tasks API](/ja/docs/Web/API/PerformanceLongTaskTiming) の **`PerformanceLongTaskTiming`** インターフェイスは、長いタスクのインスタンスを報告します。
 

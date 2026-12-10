@@ -2,7 +2,7 @@
 title: <feDropShadow>
 slug: Web/SVG/Reference/Element/feDropShadow
 l10n:
-  sourceCommit: f8939dd06d7b120f77c4b4c70cac591d0eb20beb
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feDropShadow>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、入力画像のドロップシャドウを作成します。これは、{{SVGElement('filter')}} 要素内でのみ使用できます。
@@ -17,6 +17,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("dx")}}: この属性はドロップシャドウの x オフセットを定義します。
   _値の型_: [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: `2`; _アニメーション_: **可**
@@ -79,4 +86,4 @@ svg {
 ## 関連情報
 
 - [SVG フィルタープリミティブ属性](/ja/docs/Web/SVG/Reference/Attribute#フィルター属性)、例えば {{SVGAttr('height')}}, {{SVGAttr('in')}}, {{SVGAttr('result')}}, {{SVGAttr('x')}}, {{SVGAttr('y')}}, {{SVGAttr('width')}}
-- [SVG プレゼンテーション属性](/ja/docs/Web/SVG/Reference/Attribute#プレゼンテーション属性)、例えば {{SVGAttr('flood-color')}}, {{SVGAttr('flood-opacity')}}.
+- [SVG プレゼンテーション属性](/ja/docs/Web/SVG/Reference/Attribute#プレゼンテーション属性)、例えば {{SVGAttr('flood-color')}} や {{SVGAttr('flood-opacity')}}。

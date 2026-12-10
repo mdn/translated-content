@@ -6,7 +6,7 @@ l10n:
   sourceCommit: a4c1cd245065418c721b27632867159da57c5ad5
 ---
 
-{{APIRef("CSSOM View")}}
+{{APIRef("CSSOM view API")}}
 
 **`Screen.availWidth`** プロパティは、ウィンドウで利用可能な水平方向の空間の大きさを CSS ピクセル数で返します。
 

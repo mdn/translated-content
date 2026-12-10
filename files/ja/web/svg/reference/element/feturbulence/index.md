@@ -2,7 +2,7 @@
 title: <feTurbulence>
 slug: Web/SVG/Reference/Element/feTurbulence
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feTurbulence>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、[パーリンタービュランス関数](https://ja.wikipedia.org/wiki/パーリンノイズ)を使用して画像を生成します。これにより、雲や大理石のような人工的なテクスチャを合成することができます。生成された画像は、フィルタープリミティブのサブ領域全体を埋め尽くします。
@@ -14,6 +14,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("baseFrequency")}}
 - {{SVGAttr("numOctaves")}}
