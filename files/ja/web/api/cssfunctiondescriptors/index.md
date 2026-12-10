@@ -2,10 +2,10 @@
 title: CSSFunctionDescriptors
 slug: Web/API/CSSFunctionDescriptors
 l10n:
-  sourceCommit: 6ad108adad746bd7ed79b5b32d8d3e05e5ec685a
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{ APIRef("CSSOM") }}{{SeeCompatTable}}
+{{ APIRef("CSSOM") }}
 
 **`CSSFunctionDescriptors`** は [CSS オブジェクトモデル](/ja/docs/Web/API/CSS_Object_Model)のインターフェイスで、{{domxref("CSSFunctionDeclarations")}} で表現された一連の CSS 宣言に含まれる記述子を表します。
 
@@ -17,7 +17,7 @@ l10n:
 
 _このインターフェイスには {{domxref("CSSStyleDeclaration")}} から継承したプロパティがあります。_
 
-- {{domxref("CSSFunctionDescriptors.result")}} {{ReadOnlyInline}} {{experimental_inline}}
+- {{domxref("CSSFunctionDescriptors.result")}} {{ReadOnlyInline}}
   - : `result` 記述子が関連する一連の宣言の中に存在する場合、それを表す文字列を返します。
 
 ## 例
