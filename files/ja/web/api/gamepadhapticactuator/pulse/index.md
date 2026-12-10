@@ -1,27 +1,30 @@
 ---
-title: GamepadHapticActuator.pulse()
+title: "GamepadHapticActuator: pulse() メソッド"
+short-title: pulse()
 slug: Web/API/GamepadHapticActuator/pulse
+l10n:
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("Gamepad API")}}{{SeeCompatTable}}
+{{APIRef("Gamepad API")}}{{non-standard_header}}
 
-{{domxref("GamepadHapticActuator")}} インターフェイスの **`pulse()`** メソッドは、指定された期間、特定の強度でハードウェアパルスを作成します。
+**`pulse()`** は {{domxref("GamepadHapticActuator")}} インターフェイスのメソッドで、指定された期間、特定の強度でハードウェアパルスを作成します。
 
 ## 構文
 
-```js
-gamepadHapticActuatorInstance.pulse(value, duration).then(function(result) { ... });
+```js-nolint
+pulse(value, duration)
 ```
 
 ### 引数
 
-- _value_
+- `value`
   - : パルスの強度を表す double 。これはハードウェアの型によって異なりますが、通常は 0.0 (強度なし) から 1.0 (完全な強度) の値を取ります。
-- _duration_
+- `duration`
   - : パルスの持続時間をミリ秒で表す double 。
 
 > [!NOTE]
-> `pulse()` への繰り返しの呼び出しは、それらがまた進行中である場合、以前の呼び出しをオーバーライドします。
+> `pulse()` を繰り返し呼び出すと、まだ処理中の以前の呼び出しを上書きします。
 
 ### 返り値
 
@@ -29,7 +32,11 @@ gamepadHapticActuatorInstance.pulse(value, duration).then(function(result) { ...
 
 ## 例
 
-TBC
+```js
+const gamepad = navigator.getGamepads()[0];
+
+gamepad.hapticActuators[0].pulse(1.0, 200);
+```
 
 ## 仕様書
 
@@ -41,4 +48,4 @@ TBC
 
 ## 関連情報
 
-- [Gamepad API](/ja/docs/Web/API/Gamepad_API)
+- [ゲームパッド API](/ja/docs/Web/API/Gamepad_API)
