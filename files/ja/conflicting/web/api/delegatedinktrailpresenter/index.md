@@ -1,7 +1,8 @@
 ---
 title: "DelegatedInkTrailPresenter: expectedImprovement プロパティ"
 short-title: expectedImprovement
-slug: Web/API/DelegatedInkTrailPresenter/expectedImprovement
+slug: conflicting/Web/API/DelegatedInkTrailPresenter
+original_slug: Web/API/DelegatedInkTrailPresenter/expectedImprovement
 l10n:
   sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
