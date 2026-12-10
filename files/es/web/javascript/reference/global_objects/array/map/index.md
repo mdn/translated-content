@@ -8,16 +8,16 @@ l10n:
 
 El método **`map()`** de las instancias de {{jsxref("Array")}} crea un nuevo array con los resultados de llamar a una función proporcionada para cada elemento del array sobre el que se invoca.
 
-{{InteractiveExample("Demostración de JavaScript: Array.prototype.map()")}}
+{{InteractiveExample("JavaScript Demo: Array.prototype.map()")}}
 
 ```js interactive-example
 const array = [1, 4, 9, 16];
 
-// Pasa una función a map
+// Pass a function to map
 const mapped = array.map((x) => x * 2);
 
 console.log(mapped);
-// Salida esperada: Array [2, 8, 18, 32]
+// Expected output: Array [2, 8, 18, 32]
 ```
 
 ## Sintaxis
