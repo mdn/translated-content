@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("Web Notifications")}}{{AvailableInWorkers("service")}}
 
-**`notification`** は {{domxref("NotificationEvent")}} インターフェイスの読み取り専用プロパティで、クリックされてイベントを発行した {{domxref("Notification")}} のインスタンスを返します。 {{domxref("Notification")}} は `tag` や `data` 属性など、 Notification のインスタンス化時に設定された多くのプロパティへの読み取り専用アクセスを提供しており、あとで `notificationclick` イベントで使用するための情報を保存することができます。
+**`notification`** は {{domxref("NotificationEvent")}} インターフェイスの読み取り専用プロパティで、クリックされてイベントを発生させた {{domxref("Notification")}} のインスタンスを返します。{{domxref("Notification")}} は `tag` や `data` 属性など、Notification のインスタンス化時に設定された多くのプロパティへの読み取り専用アクセスを提供し、あとで `notificationclick` イベントで使用するための情報を保存できます。
 
 ## 返値
 
@@ -18,16 +18,16 @@ l10n:
 
 ```js
 self.addEventListener("notificationclick", (event) => {
-  console.log("On notification click");
+  console.log("通知クリック時");
 
-  // 通知にデータを添付することで、notificationclick ハンドラーで
-  // 処理することができる
+  // 通知にデータを添付して、`notificationclick` ハンドラーで
+  // 処理できる
   console.log(`通知タグ: ${event.notification.tag}`);
   console.log(`通知データ: ${event.notification.data}`);
   event.notification.close();
 
-  // これは、すでに開いているかどうかを調べて、開いている場合は
-  // フォーカスする
+  // 現在のページが開いているか確認し、
+  // 開いていればフォーカス
   event.waitUntil(
     clients
       .matchAll({

@@ -3,7 +3,7 @@ title: XSLT ガイド
 short-title: ガイド
 slug: Web/XML/XSLT/Guides
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 このページでは、ウェブ上での XSLT の使い方のガイドを紹介します。

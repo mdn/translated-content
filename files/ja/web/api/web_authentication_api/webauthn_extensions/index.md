@@ -373,9 +373,9 @@ navigator.credentials
 
 - 使用場面: 登録 ({{domxref("CredentialsContainer.create()","create()")}})
 - 処理元: ユーザーエージェント
-- 仕様書: [Secure Payment Confirmation](https://w3c.github.io/secure-payment-confirmation/)
+- 仕様書: [セキュア決済確認](https://w3c.github.io/secure-payment-confirmation/)<sup>(英語)</sup>
 
-認証依頼者が、WebAuthn 資格情報の作成を要求することができるようにします。この資格情報は、認証依頼者およびその他の当事者 の両方によって、セキュアペイメント確認をつけて使用することができます。詳細は[セキュアペイメント確認の使用](/ja/docs/Web/API/Payment_Request_API/Using_secure_payment_confirmation)を参照してください。
+認証依頼者が、WebAuthn 資格情報の作成を要求することができるようにします。この資格情報は、認証依頼者およびその他の当事者の両方がセキュア決済確認で使用することができます。詳細は[セキュア決済確認の使用](/ja/docs/Web/API/Payment_Request_API/Using_secure_payment_confirmation)を参照してください。
 
 #### 入力
 

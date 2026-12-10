@@ -2,7 +2,7 @@
 title: regexp:match()
 slug: Web/XML/EXSLT/Reference/regexp/match
 l10n:
-  sourceCommit: 8b0250d2e2bd4676046dbb441da91f7cefc32507
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `regexp:match()` は文字列に対して正規表現による照合を行い、その結果見つかった部分一致を返します。

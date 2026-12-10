@@ -2,7 +2,7 @@
 title: set:distinct()
 slug: Web/XML/EXSLT/Reference/set/distinct
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `set:distinct()` は指定されたノード集合のうち、文字列値が一意であるノードだけを含む部分集合を返します。

@@ -3,21 +3,25 @@ title: "ServiceWorkerGlobalScope: paymentrequest イベント"
 short-title: paymentrequest
 slug: Web/API/ServiceWorkerGlobalScope/paymentrequest_event
 l10n:
-  sourceCommit: b71d118ffc6d72b77efad9661110fcc9ede464eb
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Payment Handler API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
+{{APIRef("Web-Based Payment Handler API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
 
 **`paymentrequest`** は {{domxref("ServiceWorkerGlobalScope")}} インターフェイスのイベントで、{{domxref("PaymentRequest.show()")}} メソッドを介して販売者ウェブサイト上で決済フローが開始された場合に決済アプリ上で発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("paymentrequest", (event) => {});
+```js-nolint
+addEventListener("paymentrequest", (event) => { })
+```
 
-onpaymentrequest = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onpaymentrequest = (event) => { }
 ```
 
 ## イベント型
@@ -31,20 +35,20 @@ onpaymentrequest = (event) => {};
 {{domxref("PaymentRequest.show()")}} メソッドが呼び出されると、決済アプリのサービスワーカーに決済リクエストイベントが発行されます。このイベントは、決済アプリのサービスワーカー内でリスニングされ、決済プロセスの次の段階に入ります。
 
 ```js
-let payment_request_event;
-let resolver;
+let paymentRequestEvent;
+const resolver = Promise.withResolvers();
 let client;
 
-// `self` is the global object in service worker
+// `self` はサービスワーカー内のグローバルオブジェクト
 self.addEventListener("paymentrequest", async (e) => {
-  if (payment_request_event) {
-    // If there's an ongoing payment transaction, reject it.
+  if (paymentRequestEvent) {
+    // 進行中の決済処理がある場合は拒否
     resolver.reject();
   }
-  // Preserve the event for future use
-  payment_request_event = e;
+  // 後で使用するためにイベントを保持
+  paymentRequestEvent = e;
 
-  // ...
+  // …
 });
 ```
 
@@ -64,7 +68,7 @@ self.addEventListener("paymentrequest", async (e) => {
 
 ## 関連情報
 
-- {{domxref("Payment Handler API", "決済ハンドラー API", "", "nocode")}}
+- {{domxref("Web-based Payment Handler API", "ウェブベース決済ハンドラー API", "", "nocode")}}
 - [Web-based payment apps overview](https://web.dev/articles/web-based-payment-apps-overview)
 - [Setting up a payment method](https://web.dev/articles/setting-up-a-payment-method)
 - [Life of a payment transaction](https://web.dev/articles/life-of-a-payment-transaction)

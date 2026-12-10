@@ -7,12 +7,12 @@ l10n:
 
 {{APIRef("Web Notifications")}}{{AvailableInWorkers("service")}}
 
-**`NotificationEvent`** は{{domxref("Notifications API", "通知 API", "", "nocode")}}のインターフェイスで、サービスワーカー ({{domxref("ServiceWorker")}}) の {{domxref("ServiceWorkerGlobalScope")}} で配信される通知イベントを表します。
+**`NotificationEvent`** は {{domxref("Notifications API", "通知 API", "", "nocode")}} のインターフェイスで、サービスワーカー ({{domxref("ServiceWorker")}}) の {{domxref("ServiceWorkerGlobalScope")}} で配信される通知イベントを表します。
 
 このインターフェイスは {{domxref("ExtendableEvent")}} インターフェイスを継承しています。
 
 > [!NOTE]
-> {{domxref("ServiceWorkerGlobalScope")}} オブジェクトで発行される持続的な通知イベントのみが、`NotificationEvent`インターフェイスを実装します。{{domxref("Notification")}} オブジェクトで発行される非持続的な通知イベントは、`Event`インターフェイスを実装します。
+> {{domxref("ServiceWorkerGlobalScope")}} オブジェクトで発行される持続的な通知イベントのみが、`NotificationEvent` インターフェイスを実装します。{{domxref("Notification")}} オブジェクトで発行される非持続的な通知イベントは、`Event` インターフェイスを実装します。
 
 {{InheritanceDiagram}}
 
@@ -23,26 +23,26 @@ l10n:
 
 ## インスタンスプロパティ
 
-_親インターフェイスである {{domxref("ExtendableEvent")}} から継承したプロパティもあります。_
+_親である {{domxref("ExtendableEvent")}} から継承したプロパティがあります。_
 
 - {{domxref("NotificationEvent.notification")}} {{ReadOnlyInline}}
   - : イベントを発生させるためにクリックされた通知を表す {{domxref("Notification")}} オブジェクトを返します。
 - {{domxref("NotificationEvent.action")}} {{ReadOnlyInline}}
-  - : ユーザーがクリックした通知ボタンの文字列 ID を返します。ユーザーがアクションボタン以外の場所で通知をクリックした場合、または通知にボタンがない場合、この値は空の文字列を返します。
+  - : ユーザーがクリックした通知ボタンの文字列 ID を返します。ユーザーがアクションボタン以外の場所で通知をクリックした場合、または通知にボタンがない場合、この値は空の文字列になります。
 
 ## インスタンスメソッド
 
-_親インターフェイスである {{domxref("ExtendableEvent")}} から継承したメソッドもあります。_
+_親である {{domxref("ExtendableEvent")}} から継承したメソッドがあります。_
 
 ## 例
 
 ```js
 self.addEventListener("notificationclick", (event) => {
-  console.log(`On notification click: ${event.notification.tag}`);
+  console.log(`通知クリック時: ${event.notification.tag}`);
   event.notification.close();
 
-  // これは、現在のページが既に開いているかどうかを確認し、
-  // そうならばフォーカスします
+  // 現在のページが開いているか確認し、
+  // 開いていればフォーカス
   event.waitUntil(
     clients
       .matchAll({

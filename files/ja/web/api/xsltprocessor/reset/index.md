@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 01bad23f0d2ef51538bdb071282c56faf79395c6
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 `reset()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、このプロセッサーからすべての引数 (`<xsl:param>`) および XSLT スタイルシートを除去します。これにより、`XSLTProcessor` は作成されたときの元の状態に戻ります。
 

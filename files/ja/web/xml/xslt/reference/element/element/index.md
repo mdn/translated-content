@@ -2,12 +2,12 @@
 title: <xsl:element>
 slug: Web/XML/XSLT/Reference/Element/element
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:element>` 要素は、出力文書に要素を作成します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:element name=NAME namespace=URI use-attribute-sets=LIST-OF-NAMES >

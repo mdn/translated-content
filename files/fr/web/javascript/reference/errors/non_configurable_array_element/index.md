@@ -1,79 +1,90 @@
 ---
 title: "TypeError: can't delete non-configurable array element"
 slug: Web/JavaScript/Reference/Errors/Non_configurable_array_element
+l10n:
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
+
+L'exception JavaScript «&nbsp;can't delete non-configurable array element&nbsp;» se produit lorsqu'on tente de [raccourcir la longueur](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/length#tronquer_un_tableau) d'un tableau, mais qu'un des éléments de ce tableau est [n'est pas configurable](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés).
 
 ## Message
 
-```
+```plain
+TypeError: Cannot delete property '1' of [object Array] (basé sur le moteur V8)
 TypeError: can't delete non-configurable array element (Firefox)
-TypeError: Cannot delete property '2' of [object Array] (Chrome)
+TypeError: Unable to delete property. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-On a voulu [raccourcir la longueur d'un tableau](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/length#tronquer_un_tableau) mais l'un des éléments de ce tableau est [non-configurable](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés). Lorsqu'on tronque un tableau, les éléments situés au-delà de la nouvelle longueur seront supprimés. Dans ce cas, c'est cette suppression qui n'a pas pu être effectuée.
+Il essaie de [raccourcir la longueur](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/length#tronquer_un_tableau) d'un tableau, mais l'un des éléments de ce tableau [n'est pas configurable](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés).
+Lorsqu'on tronque un tableau, les éléments situés au-delà de la nouvelle longueur sont supprimés. Dans ce cas, c'est cette suppression qui n'a pas pu être effectuée.
 
-L'attribut `configurable` permet de contrôler si la propriété peut être supprimée d'un objet et si ses attributs (en dehors de `writable`) peuvent être modifiés.
+L'attribut `configurable` contrôle si la propriété peut être supprimée de l'objet et si ses attributs (autres que `writable`) peuvent être modifiés.
 
-La plupart du temps, les propriétés d'un objet créé avec [un littéral de tableau](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array#syntaxe) sont configurables. Toutefois, si on utilise {{jsxref("Object.defineProperty()")}} par exemple, la propriété n'est pas configurable par défaut.
+En général, les propriétés d'un objet créé par une [initialisation de tableau](/fr/docs/Web/JavaScript/Reference/Operators/Array_initializer) sont configurables. Cependant, par exemple, lorsqu'on utilise {{JSxRef("Object.defineProperty()")}}, la propriété n'est pas configurable par défaut.
 
 ## Exemples
 
-### Propriétés non-configurables créées avec `Object.defineProperty`
+### Propriétés ne pouvant pas être configurées créées par `Object.defineProperty()`
 
-Par défaut, la méthode {{jsxref("Object.defineProperty()")}} crée des propriétés non-configurables si on n'indique pas expressément le contraire :
+La méthode {{JSxRef("Object.defineProperty()")}} crée par défaut des propriétés qui ne peuvent pas être configurées si vous ne les avez pas définies comme configurables.
 
 ```js example-bad
-var arr = [];
-Object.defineProperty(arr, 0, { value: 0 });
-Object.defineProperty(arr, 1, { value: "1" });
+"use strict";
+const tableau = [];
+Object.defineProperty(tableau, 0, { value: 0 });
+Object.defineProperty(tableau, 1, { value: "1" });
 
-arr.length = 1;
+tableau.length = 1;
 // TypeError: can't delete non-configurable array element
 ```
 
-Si on veut tronquer le tableau, il faut que les éléments excédants soient configurables :
+Vous devez définir les éléments comme configurables si vous avez l'intention de raccourcir le tableau.
 
 ```js example-good
-var arr = [];
-Object.defineProperty(arr, 0, { value: 0, configurable: true });
-Object.defineProperty(arr, 1, { value: "1", configurable: true });
+"use strict";
+const tableau = [];
+Object.defineProperty(tableau, 0, { value: 0, configurable: true });
+Object.defineProperty(tableau, 1, { value: "1", configurable: true });
 
-arr.length = 1;
+tableau.length = 1;
 ```
 
-### Tableaux scellés (`seal`)
+### Tableaux scellés
 
-La méthode {{jsxref("Object.seal()")}} permet de marquer l'ensemble des propriétés (ici les éléments du tableau) comme non-configurables :
+La fonction {{JSxRef("Object.seal()")}} marque tous les éléments existants comme ne pouvant pas être configurés.
 
 ```js example-bad
-var arr = [1, 2, 3];
-Object.seal(arr);
+"use strict";
+const tableau = [1, 2, 3];
+Object.seal(tableau);
 
-arr.length = 1;
+tableau.length = 1;
 // TypeError: can't delete non-configurable array element
 ```
 
-Pour corriger l'erreur, il faut retirer l'appel à {{jsxref("Object.seal()")}} ou réaliser une copie du tableau. Dans ce dernier cas, on notera que tronquer la copie du tableau ne modifie pas la longueur du tableau original.
+Vous devez soit supprimer l'appel à {{JSxRef("Object.seal()")}}, soit en faire une copie.
+Dans le cas d'une copie, raccourcir la copie du tableau ne modifie pas la longueur du tableau original.
 
 ```js example-good
-var arr = [1, 2, 3];
-Object.seal(arr);
+"use strict";
+const tableau = [1, 2, 3];
+Object.seal(tableau);
 
-// On copie le tableau initial pour tronquer cette copie
-var copie = Array.from(arr);
+// Copie le tableau initial pour raccourcir la copie
+const copie = Array.from(tableau);
 copie.length = 1;
-// arr.length == 3
+// tableau.length === 3
 ```
 
 ## Voir aussi
 
-- [La propriété interne `[[Configurable]]`](/fr/docs/Web/JavaScript/Guide/Data_structures#Propriétés)
-- {{jsxref("Array.length")}}
-- {{jsxref("Object.defineProperty()")}}
-- {{jsxref("Object.seal()")}}
+- La propriété [\[\[Configurable\]\]](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés)
+- La propriété {{JSxRef("Array/length", "length")}}
+- La méthode statique {{JSxRef("Object.defineProperty()")}}
+- La méthode statique {{JSxRef("Object.seal()")}}

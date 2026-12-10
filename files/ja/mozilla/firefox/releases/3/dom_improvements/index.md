@@ -2,23 +2,23 @@
 title: Firefox 3 での DOM の改良
 slug: Mozilla/Firefox/Releases/3/DOM_improvements
 l10n:
-  sourceCommit: a35e5b74ecbe13a768edf765a4666fb81a5153a1
+  sourceCommit: 0c81cbce5f95a0be935724bcd936f5592774eb3a
 ---
 
-Firefox 3 では、特に、他のブラウザーによる独自 DOM 拡張 のサポートに関するものを含む、多くの [Document Object Model](/ja/docs/Web/API/Document_Object_Model) (DOM) 実装が追加されました。この記事は、これらの実装の一覧と詳細なドキュメントへのリンクを提供します。
+Firefox 3 では、[ドキュメントオブジェクトモデル](/ja/docs/Web/API/Document_Object_Model) (DOM) に多くの改良が加えられました。特に、他のブラウザーが DOM に追加した拡張機能への対応が強化されています。この記事では、これらの改良を一覧にし、詳細なドキュメントへのリンクを紹介します。
 
-- Internet Explorer の [`clientTop`](/ja/docs/Web/API/Element/clientTop) と [`clientLeft`](/ja/docs/Web/API/Element/clientLeft) DOM 拡張がサポートされました。
-- [`window.fullScreen`](/ja/docs/Web/API/Window/fullScreen) プロパティは、たとえウェブコンテンツから読み出されても常に正確に計算されるようになりました。以前は不正確に `false` を返していたでしょう。([Firefox バグ 127013](https://bugzil.la/127013))
-- [`getClientRects`](/ja/docs/Web/API/Element/getClientRects) と [`getBoundingClientRect`](/ja/docs/Web/API/Element/getBoundingClientRect) DOM 拡張がサポートされました。([Firefox バグ 174397](https://bugzil.la/174397) を参照)
-- Internet Explorer の [`elementFromPoint`](/ja/docs/Web/API/Document/elementFromPoint) DOM 拡張がサポートされました。 ([Firefox バグ 199692](https://bugzil.la/199692))
-- Internet Explorer の [`oncut`](/ja/docs/Web/API/Element/cut_event)、[`oncopy`](/ja/docs/Web/API/Element/copy_event)、 [`onpaste`](/ja/docs/Web/API/Element/paste_event) DOM 拡張がサポートされました ([Firefox バグ 280959](https://bugzil.la/280959))。
-- 特権コード限定のゲッター `Node.nodePrincipal`、`Node.baseURIObject`、`document.documentURIObject` が追加されました。Chrome コードは、([`XPCNativeWrapper`](/ja/XPCNativeWrapper) の `wrappedJSObject` などの) ラップされていないコンテンツオブジェクトに対して、これらのプロパティに触れては (取得または設定をしては) いけません。詳細は [Firefox バグ 324464](https://bugzil.la/324464) を参照してください。
-- Web Applications 1.0 (HTML5) の [`getElementsByClassName()`](/ja/docs/Web/API/Document/getElementsByClassName) DOM メソッドがサポートされました。
-- Web Applications 1.0 (HTML5) の [`window.postMessage`](/ja/docs/Web/API/Window/postMessage) DOM メソッドがサポートされました。このメソッドは、制限された、同じドメインに限らないウィンドウ間でのクライアントサイド通信を行う選択フォームを可能にします。
-- アクセラレーションキーが押された場合、`keypress` イベントの `charCode` の値は ASCII 文字に変更されます。それ以外の場合、 `charCode` はそのままの文字です (<kbd>Shift</kbd> 状態を除く)。[Gecko Keypress Event](/ja/Gecko_Keypress_Event) を参照してください。
+- Internet Explorer の [`clientTop`](/ja/docs/Web/API/Element/clientTop) と [`clientLeft`](/ja/docs/Web/API/Element/clientLeft) DOM 拡張に対応しました。
+- [`window.fullScreen`](/ja/docs/Web/API/Window/fullScreen) プロパティは、ウェブコンテンツ内から読み取る場合も含め、どこから読み取っても常に正確な値を返すようになりました。以前は誤って `false` を返していました ([Firefox バグ 127013](https://bugzil.la/127013))。
+- [`getClientRects`](/ja/docs/Web/API/Element/getClientRects) と [`getBoundingClientRect`](/ja/docs/Web/API/Element/getBoundingClientRect) DOM 拡張に対応しました（[Firefox バグ 174397](https://bugzil.la/174397) を参照）。
+- Internet Explorer の [`elementFromPoint`](/ja/docs/Web/API/Document/elementFromPoint) DOM 拡張に対応しました（[Firefox バグ 199692](https://bugzil.la/199692)）。
+- Internet Explorer の [`oncut`](/ja/docs/Web/API/Element/cut_event)、[`oncopy`](/ja/docs/Web/API/Element/copy_event)、[`onpaste`](/ja/docs/Web/API/Element/paste_event) DOM 拡張に対応しました（[Firefox バグ 280959](https://bugzil.la/280959)）。
+- 特権コードからのみ使用できるゲッターとして、`Node.nodePrincipal`、`Node.baseURIObject`、`document.documentURIObject` が追加されました。Chrome コードは、ラップされていないコンテンツオブジェクト上でこれらのプロパティを取得または設定してはいけません（たとえば、[`XPCNativeWrapper`](https://web.archive.org/web/20140604075216/https://developer.mozilla.org/en-US/docs/XPCNativeWrapper)<sup>(英語)</sup> の `wrappedJSObject`）。詳細は [Firefox バグ 324464](https://bugzil.la/324464) を参照してください。
+- Web Applications 1.0 (HTML5) の [`getElementsByClassName()`](/ja/docs/Web/API/Document/getElementsByClassName) DOM メソッドに対応しました。
+- Web Applications 1.0 (HTML5) の [`window.postMessage`](/ja/docs/Web/API/Window/postMessage) DOM メソッドに対応しました。このメソッドを使うと、同じドメインに属するとは限らないウィンドウ間で、明示的な許可に基づく限定的なクライアント側通信を行えるようになります。
+- アクセラレーターキーが押されると、`keypress` イベントの `charCode` 値は ASCII 文字に変更されます。それ以外の場合、`charCode` は元の文字を示します（`Shift` の状態を除く）。
 
-### 関連情報
+## 関連情報
 
-- [Firefox 3 for developers](/ja/docs/Mozilla/Firefox/Releases/3)
-- [CSS improvements in Firefox 3](/ja/docs/CSS_improvements_in_Firefox_3)
+- [Firefox 3 開発者向けリリースノート](/ja/docs/Mozilla/Firefox/Releases/3)
+- [Firefox 3 での CSS の改良](https://web.archive.org/web/20210224062716/https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/releases/3/CSS_improvements)<sup>(英語)</sup>
 - [DOM](/ja/docs/Web/API/Document_Object_Model)

@@ -33,14 +33,14 @@ Una colección de ejemplos de prueba de la WebVR API, que incluye información b
 > [!NOTE]
 > Este retiro es anterior al proceso de [Retirar contenido](/es/docs/MDN/Writing_guidelines/Howto/Retiring_content). No queda ninguna discusión.
 
-### Tutoriales de los frameworks Angular, Ember, Svelte y Vue
+### Tutoriales de los frameworks JS: Angular, Ember, Svelte y Vue
 
 - **Retirada:** agosto de 2026
 - **Contenido archivado:** [museum/learn_web_development/frameworks_libraries](https://github.com/mdn/museum/tree/main/learn_web_development/frameworks_libraries)
 - **Discusión:** [Removing the old and out-of-date JavaScript framework articles from Learn web development](https://github.com/orgs/mdn/discussions/827)
 - **PR en GitHub:** [Archive JS framework content](https://github.com/mdn/content/pull/45105)
 
-Un conjunto de tutoriales para principiantes que muestran cómo crear una aplicación web básica con los frameworks Angular, Ember, Svelte y Vue.
+Un conjunto de tutoriales de iniciación que enseñan cómo construir una aplicación web básica usando los frameworks Angular, Ember, Svelte y Vue.
 
 <!--
 ### Nombre de la sección
