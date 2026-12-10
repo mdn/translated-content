@@ -2,7 +2,7 @@
 title: Firefox 3.6 用拡張機能の更新
 slug: Mozilla/Firefox/Releases/3.6/Updating_extensions
 l10n:
-sourceCommit: 2591a9b59de88401a2ef0fb7d0b8d0281e3f5376
+  sourceCommit: 2591a9b59de88401a2ef0fb7d0b8d0281e3f5376
 ---
 
 この記事では、拡張機能を Firefox 3.6 で正しく動作させるために更新する拡張機能開発者に役立つ情報を提供します。
