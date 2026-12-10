@@ -3,7 +3,7 @@ title: Date() 생성자
 short-title: Date()
 slug: Web/JavaScript/Reference/Global_Objects/Date/Date
 l10n:
-  sourceCommit: 91b5a448a517239876a4bc92640bbbf29e30b106
+  sourceCommit: 98972b1f827b7374e28aee591a73044ffd8fb758
 ---
 
 **`Date()`** 생성자는 {{jsxref("Date")}} 객체를 생성합니다. 함수로 호출하면 현재 시간을 나타내는 문자열을 반환합니다.
@@ -115,10 +115,10 @@ Date()
 ```js
 const today = new Date();
 const birthday = new Date("December 17, 1995 03:24:00"); // 비권장: 모든 런타임에서 동작하지 않을 수 있음
-const birthday = new Date("1995-12-17T03:24:00"); // 표준화된 방식이며 안정적으로 동작함
-const birthday = new Date(1995, 11, 17); // 월은 0부터 시작함
-const birthday = new Date(1995, 11, 17, 3, 24, 0);
-const birthday = new Date(628021800000); // 에포크 타임스탬프 전달
+const birthday2 = new Date("1995-12-17T03:24:00"); // 표준화된 방식이며 안정적으로 동작함
+const birthday3 = new Date(1995, 11, 17); // 월은 0부터 시작함
+const birthday4 = new Date(1995, 11, 17, 3, 24, 0);
+const birthday5 = new Date(628021800000); // 에포크 타임스탬프 전달
 ```
 
 ### Date, 문자열, 숫자가 아닌 값을 전달하는 경우
