@@ -3,7 +3,7 @@ title: "`rel` 属性"
 short-title: rel
 slug: Web/HTML/Reference/Attributes/rel
 l10n:
-  sourceCommit: a4c63d2855b2f557e7d1ee821dee65011d569a41
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
 **`rel`** 属性は、リンク先のリソースと現在の文書との関係を定義します。 {{htmlelement('link')}}、{{htmlelement('a')}}、{{htmlelement('area')}}、{{htmlelement('form')}} で有効で、対応する値は属性が見つかった要素に依存します。
@@ -111,13 +111,13 @@ l10n:
   - : {{htmlelement('a')}} および {{htmlelement('area')}} 属性の `rel` 属性の値として使用されます。最も近い祖先 {{htmlelement('article')}} 要素がある場合、そのパーマリンクを与えます。祖先となる `<article>` 要素がない場合、リンクしている要素が最も近いとされるセクションのパーマリンクを与えます。
 - `canonical`
   - : {{htmlelement('link')}} で有効であり、現在の文書で推奨される URL を示します。検索エンジンが重複するコンテンツをまとめるのに有用です。
-- `compression-dictionary` {{experimental_inline}}
+- `compression-dictionary`
   - : {{htmlelement('link')}} で有効で、このサイト上のリソースの今後のダウンロードを圧縮するために使用できる{{glossary("Compression dictionary transport", "圧縮辞書")}}を定義します。これにより、これらのリソースのダウンロードサイズは、標準の圧縮よりも小さくなります。
 - `dns-prefetch`
   - : {{htmlelement('link')}} 要素が {{htmlelement('body')}} と {{htmlelement('head')}} の両方の中にある場合に関連し、ターゲットとなるリソースのオリジンに対する DNS 解決を先取りして実行するようブラウザーに指示します。ユーザーが必要とする可能性の高いリソースに有効で、ユーザーがリソースにアクセスする際に、ブラウザーが指定されたリソースのオリジンに対する DNS 解決を先取りして実行するため、待ち時間を短縮してパフォーマンスを向上させることができます。[リソースヒント](https://w3c.github.io/resource-hints/)にある [dns-prefetch](/ja/docs/Web/Performance/Guides/dns-prefetch) を参照してください。
 - `external`
   - : {{htmlelement('form')}}、{{htmlelement('a')}}、{{htmlelement('area')}} に関連し、参照先の文書が現在のサイトの一部ではないことを示します。属性セレクターと一緒に使うことで、外部リンクを現在のサイトから離れることをユーザーに示すようなスタイルにすることができます。
-- `expect` {{experimental_inline}}
+- `expect`
   - : 文書の重要な部分が解釈できるまで、ページが[レンダリングブロック](/ja/docs/Glossary/Render_blocking)されるようにします。これにより、ページは一貫性を保ってレンダリングされます。レンダリングブロックは、 [`blocking="render"`](/ja/docs/Web/HTML/Reference/Elements/link#blocking) 属性が追加されている場合にのみ発生することに注意してください。
 
     > [!NOTE]
