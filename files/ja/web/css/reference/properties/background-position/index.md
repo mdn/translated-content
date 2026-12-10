@@ -1,11 +1,12 @@
 ---
-title: background-position
+title: "`background-position` プロパティ"
+short-title: background-position
 slug: Web/CSS/Reference/Properties/background-position
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c9bd79b922249ab12372c2aaba4effbe7caf12ad
 ---
 
-**`background-position`** は [CSS](/ja/docs/Web/CSS) のプロパティで、それぞれの背景画像の初期位置を設定します。位置は {{cssxref("background-origin")}} で設定された位置レイヤーからの相対です。
+**`background-position`** は [CSS](/ja/docs/Web/CSS) プロパティで、それぞれの背景画像の初期位置を設定します。
 
 {{InteractiveExample("CSS デモ: background-position")}}
 
@@ -85,31 +86,41 @@ background-position: revert-layer;
 background-position: unset;
 ```
 
-`background-position` プロパティは 1 つ以上の `<position>` 値をカンマで区切って指定します。
-
 ### 値
 
+このプロパティは、カンマ区切りの 1 つ以上の `<position>` 値で指定します。
+
 - `<position>`
-  - : {{cssxref("&lt;position&gt;")}} です。位置は要素のボックスの辺を基準にしてアイテムを配置するための X/Y 座標を定義します。 1 ～ 4 つの値を使用して定義できます。 2 つのキーワード値でない値を使用する場合は、最初の値が水平位置を表し、 2 つ目の値が垂直位置を表します。 1 つの値しか指定されない場合、 2 つ目の値は `center` とみなされます。 3 つまたは 4 つの値が使用された場合は、 length-percentage 値はその前のキーワード値に対するオフセットです。
+  - : {{cssxref("&lt;position&gt;")}} です。要素のボックスの辺を基準にして位置を設定するための、1 ～ 2 個のオフセットと、任意で 1 ～ 2 個のオフセット側から成る二次元座標です。
 
-    **値 1 つの構文:** 値は以下のようになります。
+## 解説
+
+`background-position` プロパティは、それぞれの背景画像の初期位置を設定します。位置は {{cssxref("background-origin")}} で設定された位置レイヤーを基準にします。
+
+この値は、カンマ区切りの画像位置のリストとして指定します。それぞれの画像位置は 1 ～ 4 個の値で定義します。キーワード以外の値が 2 つある場合、最初の値が水平位置を表し、2 番目の値が垂直位置を表します。値が 1 つしか指定されない場合、2 番目の値は `center` とみなされます。値が 3 つまたは 4 つある場合、長さまたはパーセント値の値は、その前のキーワード値に対するオフセットになります。
+
+- 1 値の構文
+  - : 値は以下のようになります。
     - キーワード値 `center` の場合は、画像を中央揃えにします。
-    - キーワード値 `top`、 `left`、 `bottom`、 `right` のうちの一つの場合。アイテムを配置する辺を指定します。もう一方の寸法が 50% に設定されていれば、指定された端までの間の中央に配置されます。
-    - {{cssxref("&lt;length&gt;")}} または {{cssxref("&lt;percentage&gt;")}} の場合。これは左からの相対位置の X 座標を指定し、 Y 座標は 50% に設定されます。
+    - キーワード値 `top`、`left`、`bottom`、`right` のうちのいずれかの場合。アイテムを配置する辺を指定します。もう一方の寸法は 50% に設定されるため、アイテムは指定された辺の中央に配置されます。
+    - {{cssxref("&lt;length&gt;")}} または {{cssxref("&lt;percentage&gt;")}} の場合。左端を基準とした X 座標を指定し、Y 座標は 50% に設定されます。
 
-    **値 2 つの構文:** 1 つ目の値が X を定義し、もう 1 つの値が Y を定義します。両方が以下の値を取ることができます。
+- 2 値の構文
+  - : 1 つ目の値が X を定義し、もう 1 つの値が Y を定義します。両方が以下の値を取ることができます。
     - キーワード値 `top`、 `left`、 `bottom`、 `right` のうちの一つの場合。ここで `left` または `right` が指定された場合は、これが X 座標を定義し、もう一方の値が Y 座標になります。 `top` または `bottom` が指定された場合は、これが Y 座標を定義し、もう一方の値が X 座標を定義します。
     - {{cssxref("&lt;length&gt;")}} または {{cssxref("&lt;percentage&gt;")}} の場合。もう一方の値が `left` または `right` の場合、この値は上辺からの相対的な Y 座標を定義します。もう一方の値が `top` または `bottom` の場合、この値は左辺からの相対的な X 座標を定義します。両方の値が `<length>` または `<percentage>` の値である場合は、最初の値が X 座標を定義し、2 つ目の値が Y 座標を定義します。
     - 注: 一方の値が `top` または `bottom` である場合、もう一方の値を `top` または `bottom` にすることはできません。一方の値が `left` または `right` である場合、もう一方の値を `left` または `right` にすることはできません。すなわち、例えば `top top` や `left right` は妥当ではありません。
     - 順序について、キーワードを組み合わせる際は、ブラウザーが並べ替えることができるので順序は重要ではありません。 `top left` でも `left top` でも同じ結果になります。 {{cssxref("&lt;length&gt;")}} や {{cssxref("&lt;percentage&gt;")}} をキーワードと組み合わせた場合、順序は重要です。 X を定義する値が先に、Y が後に来る必要があります。例えば、`right 20px` は有効ですが、`20px right` は無効です。`left 20%` と `20% bottom` は有効です。X と Y の値が明確に定義され、位置も正しいからです。
-    - 既定値は `left top` または `0% 0%` です。
+    - デフォルト値は `left top` または `0% 0%` です。
 
-    **値 3 つの構文:** 2 つの値はキーワード値で、3 つ目の値はその前の値のオフセットです。
+- 3 値の構文
+  - : 2 つの値はキーワード値で、3 つ目の値はその前の値のオフセットです。
     - 最初の値はキーワード値 `top`, `left`, `bottom`, `right`, `center` のうちの 1 つです。ここで `left` または `right` が指定された場合は、これは X 座標を定義します。 `top` または `bottom` が指定された場合は、これは Y 座標を定義し、もう一方のキーワード値が X 座標を定義します。
     - {{cssxref("&lt;length&gt;")}} または {{cssxref("&lt;percentage&gt;")}} 値が 2 つ目の値であった場合は、最初の値に対するオフセットです。3 つ目の値であった場合は、2 つ目の値に対するオフセットです。
     - 単一の長さまたはパーセント値は、その前のキーワード値に対するオフセットになります。1 つのキーワードに 2 つの {{cssxref("&lt;length&gt;")}} または {{cssxref("&lt;percentage&gt;")}} 値の組み合わせは無効です。
 
-    **値 4 つの構文:** 1 つ目と 3 つ目の値は、X と Y を定義するキーワード値です。 2 つ目と 4 つ目の値は、その前の X と Y のキーワード値からオフセットです。
+- 4 値の構文
+  - : 1 つ目と 3 つ目の値は、X と Y を定義するキーワード値です。2 つ目と 4 つ目の値は、その前の X と Y のキーワード値に対するオフセットです。
     - 1 つ目と 3 つ目の値は `top`, `left`, `bottom`, `right` のうちの 1 つと等しいものです。 1 つ目の値として `left` または `right` が指定された場合、これは X を定義し、もう一方の値が Y を表します。 1 つ目の値として `top` または `bottom` が指定された場合、これは Y を表し、もう一方のキーワード値が X を表します。
     - 2 つ目と 4 つ目の値は {{cssxref("&lt;length&gt;")}} または {{cssxref("&lt;percentage&gt;")}} の値です。2 つ目の値は 1 つ目のキーワードのオフセットです。4 つ目の値は 3 つ目の値のオフセットです。
 
@@ -216,7 +227,5 @@ div {
 
 ## 関連情報
 
-- {{cssxref("background-position-x")}}
-- {{cssxref("background-position-y")}}
 - [複数の背景の使用](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
 - {{cssxref("transform-origin")}}
