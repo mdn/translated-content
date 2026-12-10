@@ -2,10 +2,8 @@
 title: RangeError
 slug: Web/JavaScript/Reference/Global_Objects/RangeError
 l10n:
-  sourceCommit: d19dc31570f62196a5837be38bd0b11c45e67b05
+  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
 ---
-
-{{JSRef}}
 
 **`RangeError`** 객체는 어떤 값이 집합에 없거나 허용되는 범위가 아닐 때 오류를 나타냅니다.
 
@@ -19,7 +17,7 @@ l10n:
 - {{jsxref("Array")}} 생성자를 통해 잘못된 길이의 배열을 만드려고 시도하거나,
 - 숫자 메서드 {{jsxref("Number.prototype.toExponential()")}}, {{jsxref("Number.prototype.toFixed()")}} 혹은 {{jsxref("Number.prototype.toPrecision()")}}에 나쁜 값을 전달하는 경우.
 
-`RangeError`는 {{Glossary("serializable object", "직렬화 가능한 객체")}}이기 때문에, {{domxref("structuredClone()")}}로 복제하거나 {{domxref("Worker/postMessage()", "postMessage()")}}를 사용하여 [Worker](/ko/docs/Web/API/Worker) 간에 복사할 수 있습니다.
+`RangeError`는 {{Glossary("serializable object", "직렬화 가능한 객체")}}이기 때문에, {{DOMxRef("Window.structuredClone", "structuredClone()")}}로 복제하거나 {{domxref("Worker/postMessage()", "postMessage()")}}를 사용하여 [Worker](/ko/docs/Web/API/Worker) 간에 복사할 수 있습니다.
 
 `RangeError`는 {{jsxref("Error")}}의 하위 클래스입니다.
 
