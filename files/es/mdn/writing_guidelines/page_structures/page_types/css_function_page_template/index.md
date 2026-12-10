@@ -2,7 +2,7 @@
 title: Plantilla de página de función CSS
 slug: MDN/Writing_guidelines/Page_structures/Page_types/CSS_function_page_template
 l10n:
-  sourceCommit: 8e660776b8b6557d4166f97bc1a8f26e056e7362
+  sourceCommit: 6617bef91f128f6642ec754d25a82d9803f90abd
 ---
 
 > [!NOTE]
@@ -89,8 +89,8 @@ Por ejemplo:
 ```md
 Esta función se acepta en los valores de las siguientes propiedades CSS:
 
-- {{cssxref("filter")}}
-- {{cssxref("backdrop-filter")}}
+- \{{cssxref("filter")}}
+- \{{cssxref("backdrop-filter")}}
 ```
 
 ## Sintaxis
