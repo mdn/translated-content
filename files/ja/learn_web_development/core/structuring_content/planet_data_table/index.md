@@ -3,7 +3,7 @@ title: "課題: 惑星データの構造化"
 short-title: "課題: 惑星データ表"
 slug: Learn_web_development/Core/Structuring_content/Planet_data_table
 l10n:
-  sourceCommit: ee677b2c4d4a226fe4aedf05b2b156cae8a2bb95
+  sourceCommit: 928f6ca23b37b81925f1282b521bdf2be20e32c3
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Table_accessibility", "Learn_web_development/Core/Structuring_content/HTML_forms", "Learn_web_development/Core/Structuring_content")}}
@@ -101,7 +101,7 @@ l10n:
 
    Dwarf planets*
 
-   Pluto 0.0146 2,370 2095 0.7 153.3 5906.4 -225 5 Declassified as a planet in 2006, but this <a href="http://www.usatoday.com/story/tech/2014/10/02/pluto-planet-solar-system/16578959/">remains controversial</a>.
+   Pluto 0.0146 2,370 2095 0.7 153.3 5906.4 -225 5 Declassified as a planet in 2006, but this <a href="https://www.usatoday.com/story/tech/2014/10/02/pluto-planet-solar-system/16578959/">remains controversial</a>.
 
    Columns
 
@@ -118,7 +118,7 @@ l10n:
 
    Caption
 
-   Data about the planets of our solar system (Planetary facts taken from <a href="http://nssdc.gsfc.nasa.gov/planetary/factsheet/">Nasa's Planetary Fact Sheet - Metric</a>).
+   Data about the planets of our solar system (Planetary facts taken from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">Nasa's Planetary Fact Sheet - Metric</a>).
    ```
 
 ## プロジェクト概要
