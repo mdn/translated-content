@@ -1,72 +1,78 @@
 ---
-title: Pilares de los formularios web
+title: Formularios web
 slug: Learn_web_development/Extensions/Forms
-original_slug: Learn/Forms
 l10n:
-  sourceCommit: b76266228bd0900aa1256902c7858971156a58c9
+  sourceCommit: 76936e1d9ff271ac59307a0f858d0d7b57f3866a
 ---
 
-{{LearnSidebar}}
+{{NextMenu("Learn_web_development/Extensions/Forms/Your_first_form", "Learn_web_development/Extensions")}}
 
-Este módulo provee una serie de artículos que te ayudarán a dominar los conocimientos imprecendibles de los formularios web. Los formularios web son una poderosa herramienta para interactuar con usuarios — comunmente son usados para obtener información de los usuarios, o permitirles controlar la interfaz de usuario. Sin embargo, por razones históricas y técnicas, no siempre es obvio como usarlos a su máximo potencial. En los artículos listados a continuación, vamos a cubrir todos los aspectos imprecendibles de los formularios web incluyendo el marcado de su estructura HTML, esilizado de los controles, validación de los datos, y entrega de los datos al servidor.
+Este módulo ofrece una serie de artículos que te ayudarán a dominar los conocimientos esenciales de los formularios web. Los formularios web son una herramienta muy poderosa para interactuar con los usuarios: lo más común es usarlos para recopilar datos de los usuarios o para permitirles controlar una interfaz de usuario. Sin embargo, por razones históricas y técnicas, no siempre es obvio cómo aprovecharlos al máximo. En los artículos que se enumeran a continuación, cubriremos todos los aspectos esenciales de los formularios web, como el marcado de su estructura HTML, el estilo de los controles de formulario, la validación de los datos del formulario y el envío de los datos al servidor.
 
 ## Prerrequisitos
 
-Antes de comenzar este módulo, deberías al menos completar nuestra [Introducción a HTML](/es/docs/Learn_web_development/Core/Structuring_content). Hasta este punto, deberías ser capaz de comprender fácilmente las [Guías Introductorias](#guías_introductorias), y también ser capaz de usar nuestra guía de [Controles de formulario nativos básicos](/es/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls).
+Antes de empezar este módulo, deberías completar al menos nuestra [Introducción a HTML](/es/docs/Learn_web_development/Core/Structuring_content). En ese punto, los [Tutoriales introductorios](#tutoriales_introductorios) te resultarán fáciles de entender y también podrás aprovechar nuestro tutorial de [Controles de formulario nativos básicos](/es/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls).
 
-Sin embargo para dominar los formularios, se require mas que conocimiento en HTML — también necesitas aprender algunas técnicas específicas para estlizar los controles del formulario, y es necesario un poco de conocimiento de _scripting_ para manejar cosas como, validación y creación de controles personalizados. Por lo tanto, antes de que revises las secciones listadas a continuación, te recomendamos que primero vayas y aprendas un poco acerca de [CSS](/es/docs/conflicting/Learn_web_development/Core/Styling_basics_b957eec7deaf1ea2b20721d6838ea6e1) y [JavaScript](/es/docs/conflicting/Learn_web_development/Core/Scripting_41cf930b8cfd2b83c76f8086a5e24792).
+Sin embargo, dominar los formularios requiere algo más que conocimientos de HTML: también necesitas aprender algunas técnicas específicas para dar estilo a los controles de formulario, y hace falta algo de conocimiento de _scripting_ para manejar cosas como la validación y la creación de controles de formulario personalizados. Por eso, antes de revisar las demás secciones que se enumeran a continuación, te recomendamos que primero aprendas algo de [CSS](/es/docs/Learn_web_development/Core/Styling_basics) y de [JavaScript](/es/docs/Learn_web_development/Core/Scripting).
 
-Lo antes mencionado es un buen indicador de porque pusimos los formularios web en su propio módulo independiente, en lugar de intentar mezclar pedazos de información dentro de areas como HTML, CSS y JavaScript — los elementos de formulario son más complejos que la mayoría de los elemento de HTML, y también requieren de una cercana relación con técnicas de CSS y JavaScript para obtener lo mejor de ellos.
+Lo anterior es un buen indicio de por qué pusimos los formularios web en su propio módulo independiente, en lugar de intentar repartirlos entre las áreas de HTML, CSS y JavaScript: los elementos de formulario son más complejos que la mayoría de los demás elementos HTML y, además, requieren una estrecha combinación con técnicas de CSS y JavaScript para sacarles el máximo provecho.
 
 > [!NOTE]
-> Si estas trabajando en una computadora/tableta/otro dispósitivo, donde no tienes la habilidad de crear tus propios archivos, podrías probar (la mayoría) del código de ejemplo en un sitio de programación en línea como [JSBin](https://jsbin.com/) o [Glitch](https://glitch.com/).
+> Si estás trabajando en una computadora, una tableta u otro dispositivo en el que no puedes crear archivos, puedes probar el código en un editor en línea como [CodePen](https://codepen.io/) o [JSFiddle](https://jsfiddle.net/).
 
-## Guías Introductorias
+## Tutoriales introductorios
 
 - [Tu primer formulario](/es/docs/Learn_web_development/Extensions/Forms/Your_first_form)
-  - : El primer artículo de nuestra serie, te provee la experiencia de crear por primera vez un formulario web, incluyendo diseñar un formulario sencillo, hacer una implementación usando los elementos HTML adecuados, agregar un estilizado simple a través de CSS, y como se envian los datos al servidor.
-- [Como estructurar un formulario web](/es/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form)
-  - : Con los conceptos básicos fuera de nuestro camino, podemos ver más a detalle los elementos usados para proveer estructura y significado a diferentes partes del formulario.
+  - : El primer artículo de nuestra serie te ofrece tu primera experiencia creando un formulario web: diseñar un formulario sencillo, implementarlo con los elementos HTML adecuados, añadirle un estilo muy sencillo con CSS y ver cómo se envían los datos a un servidor.
+- [Cómo estructurar un formulario web](/es/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form)
+  - : Con lo básico ya cubierto, veremos con más detalle los elementos que se usan para dar estructura y significado a las distintas partes de un formulario.
 
-## Diferentes tipos de controles de formulario
+## Los distintos controles de formulario
 
 - [Controles de formulario nativos básicos](/es/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls)
-  - : Iniciamos esta sección, viendo a detalle los tipos {{htmlelement("input")}} originales de HTML, revisando que opciones hay disponibles para recabar los diferentes tipos de datos.
-- [Tipos de _input_ de HTML5](/es/docs/Learn_web_development/Extensions/Forms/HTML5_input_types)
-  - : Aquí continuamos adentrandonos en el elemento `<input>`, revisando los tipos adicionales de _input_ proporcionados cuando HTML5 fué publicado, junto a los múltiples controles de interfaz de usuario y mejoras en la colección de datos. Adicionalmente, revisaremos el elemento {{htmlelement('output')}}.
-- [Otros controles de formulario HTML](/es/docs/Learn/Forms/Other_form_controls)
-  - : En seguida revisamos todos los controles de formulario no-`<input>` y las herramientas asociadas a ellos, tales como {{htmlelement('select')}}, {{htmlelement('textarea')}}, {{htmlelement('meter')}}, y {{htmlelement('progress')}}.
+  - : Empezamos esta sección viendo en detalle la funcionalidad de los tipos originales de {{htmlelement("input")}} de HTML y las opciones disponibles para recopilar distintos tipos de datos.
+- [Tipos de input de HTML5](/es/docs/Learn_web_development/Extensions/Forms/HTML5_input_types)
+  - : Aquí seguimos profundizando en el elemento `<input>`, con los tipos de input adicionales que llegaron con HTML5 y los distintos controles de interfaz y mejoras en la recopilación de datos que ofrecen. Además, veremos el elemento {{htmlelement('output')}}.
+- [Otros controles de formulario](/es/docs/Learn_web_development/Extensions/Forms/Other_form_controls)
+  - : A continuación, revisamos todos los controles de formulario que no son `<input>` y las herramientas asociadas, como {{htmlelement('select')}}, {{htmlelement('textarea')}}, {{htmlelement('meter')}} y {{htmlelement('progress')}}.
 
-## Guías de estilizado de formularios
+## Tutoriales de estilo de formularios
 
-- [Estilizando formularios web](/es/docs/Learn_web_development/Extensions/Forms/Styling_web_forms)
-  - : Este artículo proporciona una introducción a como estilizar formularios con CSS, incluyendo todos los fundamentos que puede que necesites saber para tareas básicas de estilizado.
-- [Estilizado avanzado de formularios](/es/docs/Learn/Forms/Advanced_form_styling)
-  - : Aquí revisamos algunas técnicas más avanzadas que necesitan usarse cuando se trata de trabajar con algunos de los elementos de los formularios más difíciles de estilizar.
-- [UI pseudo-classes](/es/docs/Learn/Forms/UI_pseudo-classes)
-  - : Una introducción a las pseudo clases UI que habilitan los controles de formularios HTML para ser elegidos como objetivo basado en su estado actual.
+- [Dar estilo a formularios web](/es/docs/Learn_web_development/Extensions/Forms/Styling_web_forms)
+  - : Este artículo ofrece una introducción al estilo de formularios con CSS, con todos los fundamentos que podrías necesitar para tareas de estilo básicas.
+- [Estilo avanzado de formularios](/es/docs/Learn_web_development/Extensions/Forms/Advanced_form_styling)
+  - : Aquí vemos algunas técnicas de estilo de formularios más avanzadas, necesarias para trabajar con los elementos de formulario a los que es más difícil dar estilo.
+- [Elementos select personalizables](/es/docs/Learn_web_development/Extensions/Forms/Customizable_select)
+  - : Este artículo explica cómo combinar funciones modernas y específicas de HTML y CSS para crear elementos `<select>` totalmente personalizados. Esto incluye el control total del estilo del botón del select, la lista desplegable, el icono de flecha, la marca de la opción seleccionada y cada elemento `<option>` individual.
+- [Cuadros de lista select personalizables](/es/docs/Learn_web_development/Extensions/Forms/Customizable_select_listboxes)
+  - : Este artículo continúa el anterior y explica cómo dar estilo a los elementos `<select>` personalizables de tipo cuadro de lista.
+- [Pseudoclases de UI](/es/docs/Learn_web_development/Extensions/Forms/UI_pseudo-classes)
+  - : Una introducción a las pseudoclases de interfaz de usuario, que permiten seleccionar los controles de formulario HTML según su estado actual.
 
-## Validando y entregando los datos del formulario
+## Validar y enviar los datos del formulario
 
-- [Validación del lado del cliente](/es/docs/Learn_web_development/Extensions/Forms/Form_validation)
-  - : Enviar información no es suficiente — también necesitamos asegurarnos que la información que los usuarios registran en los formularios está en el formato correcto para ser procesada exitosamente, y que no romperá nuestras aplicaciones. También queremos ayudar a nuestros usuarios a llenar correctamente nuestos formularios y no frustrarse intentando usar nuestras aplicaciones. La validación de formularios nos ayuda a alcanzar estas metas — este artículo te muestra los que necesitas saber al respecto.
-- [Enviando los datos del formulario](/es/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data)
-  - : Este artículo revisa que es lo que sucede cuando un usuario envia un formulario — ¿a dónde va la información?, y ¿cómo la manejamos una vez que llega ahí? También revisamos algunas de las preocupaciones de seguridad asociadas a enviar información de formularios.
+- [Validación de formularios en el lado del cliente](/es/docs/Learn_web_development/Extensions/Forms/Form_validation)
+  - : Enviar datos no es suficiente: también tenemos que asegurarnos de que los datos que los usuarios introducen en los formularios tengan el formato correcto para procesarlos con éxito y de que no rompan nuestras aplicaciones. También queremos ayudar a nuestros usuarios a rellenar correctamente nuestros formularios y a no frustrarse al usar nuestras aplicaciones. La validación de formularios nos ayuda a alcanzar estos objetivos; este artículo te explica lo que necesitas saber.
+- [Enviar los datos de un formulario](/es/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data)
+  - : Este artículo explica qué ocurre cuando un usuario envía un formulario: ¿a dónde van los datos y cómo los manejamos cuando llegan? También vemos algunos de los problemas de seguridad asociados al envío de datos de formularios.
 
-## Artículos avanzados
+## Tutoriales adicionales
 
-Los siguientes artículos, no son escenciales para el aprendizaje, pero pueden resultar interesantes y útiles cuando has dominado las técnicas antes presentadas y deseas saber más.
+Los siguientes artículos no forman parte de la ruta de aprendizaje, pero te resultarán interesantes y útiles cuando domines las técnicas anteriores y quieras saber más.
 
-- [Como crear controles de formulario personalizados](/es/docs/Learn_web_development/Extensions/Forms/How_to_build_custom_form_controls)
-  - : Te encontras con algunos casos donde los _widgets_ nativos de los formularios, simplemente no proveen lo que necesitas p.ej debido a estilos o funcionalidad. En esos casos, quizás necesitarás construir tu propio _widget_ con HTML puro. Este artículo explica como podrías hacerlo, y las concideraciones de las que debes estar conciente al hacerlo, con un caso de estudio práctico.
-- [Enviando formularios a través de JavaScript](/es/docs/Learn/Forms/Sending_forms_through_JavaScript)
-  - : Este artículo revisa las maneras de usar un formulario para formar una solocitud HTTP y enviarla a través de JavaScript personalizado, en vez de hacerlo a través de envio de formulaio estándar. También revisa el porque querrías hacer esto, y las implacaciones de hacerlo. (Véase también [Usando objetos FormData](/es/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects).)
-- [Tabla de compatibilidad de propiedades de CSS para controles de formularios](/es/docs/Learn_web_development/Extensions/Forms)
-  - : Por último, este artículo provee una referencia práctica revisar que propiedades CSS son compatibles con que elements de formulario.
+- [Cómo crear controles de formulario personalizados](/es/docs/Learn_web_development/Extensions/Forms/How_to_build_custom_form_controls)
+  - : Te encontrarás con casos en los que los _widgets_ nativos de formulario simplemente no ofrecen lo que necesitas, por ejemplo, por su estilo o su funcionalidad. En esos casos, puede que tengas que construir tu propio _widget_ de formulario con HTML puro. Este artículo explica cómo hacerlo y qué aspectos debes tener en cuenta, con un caso práctico.
+- [Enviar formularios con JavaScript](/es/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript)
+  - : Este artículo explica cómo usar un formulario para armar una solicitud HTTP y enviarla con JavaScript personalizado, en lugar del envío estándar de formularios. También explica por qué querrías hacerlo y qué implica. (Véase también [Usar objetos FormData](/es/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects)).
+- [Formularios HTML en navegadores antiguos](/es/docs/Learn_web_development/Extensions/Forms/HTML_forms_in_legacy_browsers)
+  - : Este artículo ofrece consejos y trucos para hacer más llevadero el trabajo si alguna vez necesitas que tus formularios HTML funcionen en navegadores antiguos.
+- [Métodos y controles de entrada de usuario](/es/docs/Learn_web_development/Extensions/Forms/User_input_methods)
+  - : Este artículo muestra las distintas formas en que los usuarios interactúan con los formularios y otros contenidos web, y ofrece recomendaciones para gestionar la entrada de usuario, ejemplos reales y enlaces a más información.
 
 ## Véase también
 
-- [Referencia de elementos de formularios HTML](/es/docs/Web/HTML/Reference/Elements#formularios)
-- [Referencia de tipos \<input>](/es/docs/Web/HTML/Reference/Elements/input)
+- [Referencia de elementos de formulario HTML](/es/docs/Web/HTML/Reference/Elements#formularios)
+- [Referencia de tipos de \<input> de HTML](/es/docs/Web/HTML/Reference/Elements/input)
 - [Referencia de atributos HTML](/es/docs/Web/HTML/Reference/Attributes)
-- [Controles y métodos de entradas de usuario](/es/docs/Learn/Forms/User_input_methods)
+
+{{NextMenu("Learn_web_development/Extensions/Forms/Your_first_form", "Learn_web_development/Extensions")}}

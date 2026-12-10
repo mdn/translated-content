@@ -1,48 +1,53 @@
 ---
 title: "SyntaxError: missing ] after element list"
 slug: Web/JavaScript/Reference/Errors/Missing_bracket_after_list
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;missing ] after element list&nbsp;» se produit lorsqu'il y a une erreur dans la syntaxe de l'initialisation de tableau quelque part. Il manque probablement un crochet fermant (`]`) ou une virgule (`,`).
 
 ## Message
 
-```
-SyntaxError: missing ] after element list
+```plain
+SyntaxError: missing ] after element list (Firefox)
+SyntaxError: Unexpected token ';'. Expected either a closing ']' or a ',' following an array element. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}.
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-Il y a une erreur dans le littéral de tableau qui est uilisé. Il manque un crochet fermant ("`]`") ou une virgule qui sépare les éléments.
+Il y a une erreur dans la syntaxe de l'initialisation de tableau quelque part. Il manque probablement un crochet fermant (`]`) ou une virgule (`,`).
 
 ## Exemples
 
-### Littéraux de tableaux incomplets
+### Initialisation de tableau incomplète
 
-```js example-bad
-var liste = [1, 2,
+```js-nolint example-bad
+const liste = [1, 2,
 
-var instruments = [
-  "Ukulele",
+const instruments = [
+  "Ukulélé",
   "Guitare",
-  "Piano"
+  "Piano",
 };
 
-var data = [{toto: "truc"} {titi: "bidule"}];
+const donnees = [{ toto: "truc" } { truc: "toto" }];
 ```
 
-Les versions correctes seraient :
+La forme correcte est&nbsp;:
 
 ```js example-good
-var liste = [1, 2];
+const liste = [1, 2];
 
-var instruments = ["Ukulele", "Guitare", "Piano"];
+const instruments = ["Ukulélé", "Guitare", "Piano"];
 
-var data = [{ toto: "truc" }, { titi: "bidule" }];
+const donnees = [{ toto: "truc" }, { truc: "toto" }];
 ```
 
 ## Voir aussi
 
-- {{jsxref("Array")}}
+- L'objet natif {{JSxRef("Array")}}

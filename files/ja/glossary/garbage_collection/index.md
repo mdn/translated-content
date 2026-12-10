@@ -2,10 +2,8 @@
 title: Garbage collection (ガベージコレクション)
 slug: Glossary/Garbage_collection
 l10n:
-  sourceCommit: ada5fa5ef15eadd44b549ecf906423b4a2092f34
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
-
-{{GlossarySidebar}}
 
 [**ガベージコレクション**](/ja/docs/Web/JavaScript/Guide/Memory_management#ガベージコレクション)とは、{{Glossary("computer programming","コンピュータープログラミング")}}で用いられる用語で、{{Glossary("object", "オブジェクト")}}が、他のオブジェクトによって{{Glossary("object reference", "参照")}}されなくなったものを見つけて削除する処理を記述します。
 
@@ -14,6 +12,6 @@ l10n:
 ## 関連情報
 
 - [メモリ管理](https://ja.wikipedia.org/wiki/メモリ管理) (ウィキペディア)
-- [ガベージコレクション](https://ja.wikipedia.org/wiki/ガベージコレクション) (ウィキペディア)
+- [ガベージコレクション](https://ja.wikipedia.org/wiki/ガベージコレクション) - ウィキペディア
 - [ガベージコレクション](/ja/docs/Web/JavaScript/Guide/Memory_management#ガベージコレクション) (MDN の JavaScript ガイド)
 - [JavaScript でのメモリー管理](/ja/docs/Web/JavaScript/Guide/Memory_management)

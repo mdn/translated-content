@@ -1,13 +1,14 @@
 ---
 title: "WorkerNavigator: serviceWorker プロパティ"
+short-title: serviceWorker
 slug: Web/API/WorkerNavigator/serviceWorker
 l10n:
-  sourceCommit: 46699d51e4b74fcfbd2c4a8635ec8a23a9c7e9c1
+  sourceCommit: e8fe043f7d2ad7cd9804d1bf96e0310949f1dac7
 ---
 
-{{securecontext_header}}{{APIRef("Service Workers API")}}
+{{securecontext_header}}{{APIRef("Service Workers API")}}{{AvailableInWorkers("worker")}}
 
-{{domxref("WorkerNavigator")}} インターフェイスの読み取り専用プロパティ **`serviceWorker`** は、[関連付けられた文書](https://html.spec.whatwg.org/multipage/browsers.html#concept-document-window)の {{domxref("ServiceWorkerContainer")}} オブジェクトを返します。このオブジェクトは、{{domxref("ServiceWorker")}} の登録、除去、更新、通信を可能にします。
+**`serviceWorker`** は {{domxref("WorkerNavigator")}} インターフェイスの読み取り専用プロパティで、[関連付けられた文書](https://html.spec.whatwg.org/multipage/browsers.html#concept-document-window)に対応する {{domxref("ServiceWorkerContainer")}} オブジェクトを返します。このオブジェクトを通じて、サービスワーカーの登録、登録解除、更新、{{domxref("ServiceWorker")}} との通信ができます。
 
 この機能は、プライベートモードでは利用できない可能性があります。
 
@@ -17,11 +18,11 @@ l10n:
 
 ## 例
 
-このコードは、ワーカー内でブラウザーがサービスワーカーの使用に対応しているかをチェックします。
+このコードは、ブラウザーがワーカー内でサービスワーカーの使用に対応しているかどうかを確認します。
 
 ```js
 if ("serviceWorker" in navigator) {
-  // 対応しています！
+  // 対応
 }
 ```
 

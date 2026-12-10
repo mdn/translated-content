@@ -3,7 +3,7 @@ title: CSS 値関数
 short-title: 関数
 slug: Web/CSS/Reference/Values/Functions
 l10n:
-  sourceCommit: d35a7643766c8f8d1d92044ca771dbf8dc843906
+  sourceCommit: 8ccbb2a6a7f6df549f6e594c420051b3caa145e9
 ---
 
 **CSS 値関数**は、 [CSS](/ja/docs/Web/CSS) プロパティで使用される[値](/ja/docs/Web/CSS/Guides/Values_and_units)を返すために、特別なデータ処理や計算を呼び出す文です。 CSS の値関数はより複雑な[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)を表し、返値を計算するためにいくつかの入力引数を取ることがあります。
@@ -151,6 +151,13 @@ CSS における {{CSSxRef("&lt;transform-function&gt;")}} [データ型](/ja/do
 - {{cssxref("exp()")}}
   - : `e` のべき乗を計算します。
 
+### 乱数値関数
+
+- {{cssxref("random")}}
+  - : 最小値と最大値の間でランダムな値を生成します。
+- {{cssxref("random-item")}}
+  - : 値のリストからランダムな値を選択します。
+
 ### 符号関連関数
 
 - {{cssxref("abs()")}}
@@ -208,7 +215,7 @@ CSS の {{CSSxRef("color_value","&lt;color&gt;")}} [データ型](/ja/docs/Web/C
 - {{CSSxRef("color_value/contrast-color", "contrast-color()")}}
   - : 指定された色に対して、色のコントラストが最大の色を返します。
 - {{CSSxRef("color_value/device-cmyk", "device-cmyk()")}}
-  - : 機器に依存しない方法で CMYK の色を定義します。
+  - : 機器に依存する方法で CMYK の色を定義します。
 - {{CSSXref("color_value/alpha", "alpha()")}}
   - : アルファ（透過率）チャンネルが変更された色を返します。
 - {{CSSXref("color_value/light-dark", "light-dark()")}}
@@ -441,6 +448,7 @@ CSS フォント関数は {{CSSxRef("font-variant-alternates")}} プロパティ
 - {{cssxref("progress")}}
 - {{cssxref("gradient/radial-gradient", "radial-gradient()")}}
 - {{cssxref("random")}}
+- {{cssxref("random-item")}}
 - {{cssxref("ray")}}
 - {{cssxref("basic-shape/rect", "rect()")}}
 - {{cssxref("rem")}}

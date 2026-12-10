@@ -1,8 +1,9 @@
 ---
-title: grid-template
+title: "`grid-template` プロパティ"
+short-title: grid-template
 slug: Web/CSS/Reference/Properties/grid-template
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`grid-template`** は [CSS](/ja/docs/Web/CSS) のプロパティで、[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティとして {{glossary("grid column", "グリッド列")}}、{{glossary("grid_row", "グリッド行")}}、{{glossary("grid areas", "グリッド領域")}} を定義します。
@@ -136,6 +137,17 @@ grid-template: unset;
 
 ### グリッドテンプレートの定義
 
+#### HTML
+
+```html live-sample___defining_a_grid_template
+<div id="page">
+  <header>ヘッダー</header>
+  <nav>ナビゲーション</nav>
+  <main>メイン領域</main>
+  <footer>フッター</footer>
+</div>
+```
+
 #### CSS
 
 ```css live-sample___defining_a_grid_template
@@ -169,17 +181,6 @@ footer {
   background-color: red;
   grid-area: foot;
 }
-```
-
-#### HTML
-
-```html live-sample___defining_a_grid_template
-<div id="page">
-  <header>ヘッダー</header>
-  <nav>ナビゲーション</nav>
-  <main>メイン領域</main>
-  <footer>フッター</footer>
-</div>
 ```
 
 #### 結果

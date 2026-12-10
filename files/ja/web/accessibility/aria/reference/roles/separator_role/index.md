@@ -2,14 +2,14 @@
 title: "ARIA: separator ロール"
 slug: Web/Accessibility/ARIA/Reference/Roles/separator_role
 l10n:
-  sourceCommit: 50f209459d9e1db35bf0d973d7878ea4600acb8c
+  sourceCommit: 9a211854aefbe716aabfcebb0b2f0de2c1a52b23
 ---
 
 `separator` ロールは、要素がコンテンツのセクションやメニューアイテムのグループを分離し区別する区切りであることを示します。ネイティブな主題区切り {{HTMLElement('hr')}} 要素の暗黙の ARIA ロールは `separator` です。
 
 ## 説明
 
-separator は、コンテンツのセクションやメニューアイテムのグループを分離し区別する区切りです。separator には 2 つのタイプがあります：HTML の {{HTMLElement('hr')}} 要素と同様に可視境界を提供する静的構造と、フォーカス可能で移動可能なウィジェットです。
+separator は、コンテンツのセクションやメニューアイテムのグループを分離し区別する区切りです。separator には 2 種類があります。HTML の {{HTMLElement('hr')}} 要素と同様に可視境界を提供する静的構造と、フォーカス可能で移動可能なウィジェットです。
 
 `separator` ロールを持つ要素は、[`aria-orientation`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-orientation) の暗黙の値として `horizontal` を持ちます。
 
@@ -18,24 +18,24 @@ separator は、コンテンツのセクションやメニューアイテムの�
 フォーカス不可能な separator は、メニュー内の 2 つのメニューアイテムグループを視覚的に分割するのに役立つ、またはページの 2 つのセクション間に水平線を提供する静的構造要素です。フォーカス可能でない主題区切りでも、フォーカスに依存しない読み取りカーソルを使用している場合、スクリーンリーダーユーザーが知覚することができます。
 
 ```html
-<h2>My first blog post</h2>
+<h2>最初のブログ投稿</h2>
 …
 <img src="blueline.gif" role="separator" alt="" />
-<h2>Two years later, my second post</h2>
+<h2>2 年後の、2 回目の投稿</h2>
 …
 ```
 
-この例では、画像が 2 つのブログ投稿の間の視覚的な separator を作成しています。作成者は、セマンティックな主題区切り {{HTMLElement('hr')}} 要素を使用して CSS でスタイルを設定し青色にすることもできます（ブログの主題を変更する際に画像を変更する必要がなくなります）。または、作成者が各投稿をセマンティックな {{HTMLElement('article')}} 要素で囲むこともできます。または、その両方を行うこともできます。
+この例では、画像が 2 つのブログ投稿の間に視覚的な separator を作成しています。作成者は、意味を持つ主題区切り {{HTMLElement("hr")}} 要素を使用して CSS でスタイルを設定し青色にすることもできます（ブログの主題を変更する際に画像を変更する必要がなくなります）。または、作成者が各投稿を意味を持つ {{HTMLElement("article")}} 要素で囲むこともできます。または、その両方を行うこともできます。
 
 ```html
 <section role="feed">
   <article>
-    <h2>My first blog post</h2>
+    <h2>最初のブログ投稿</h2>
     …
   </article>
   <hr />
   <article>
-    <h2>Two years later, my second post</h2>
+    <h2>2 年後の、2 回目の投稿</h2>
     …
   </article>
 </section>
@@ -58,26 +58,26 @@ separator がフォーカス可能で、コンテンツの 2 つのセクショ�
 
 フォーカス可能な separator が複数ある場合は、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使用してアクセシブル名を含める必要があります。
 
-### すべての子孫はプレゼンテーショナル
+### すべての子孫は表示用になる
 
-プラットフォームアクセシビリティ API で表現される場合に、テキストのみを含むことができるユーザーインターフェイスコンポーネントのタイプがいくつかあります。アクセシビリティ API には、`separator` に含まれるセマンティック要素を表現する方法がありません。この制限に対処するために、ブラウザーは、セマンティックな子をサポートしないロールである `separator` 要素のすべての子孫要素に自動的にロール [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) を適用します。
+プラットフォームアクセシビリティ API で表現される場合に、テキストのみを含むことができるユーザーインターフェイスコンポーネントのタイプがいくつかあります。アクセシビリティ API には、`separator` に含まれる意味を持つ要素を表現する方法がありません。この制限に対応するため、ブラウザーは任意の `separator` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む次の `separator` 要素を考えてみましょう。
 
 ```html
-<div role="separator"><h3>Title of my separator</h3></div>
+<div role="separator"><h3>区切りのタイトル</h3></div>
 ```
 
-`separator` の子孫はプレゼンテーショナルであるため、次のコードは等価です：
+`separator` の子孫は表示用になるため、次のコードは同等です。
 
 ```html
-<div role="separator"><h3 role="presentation">Title of my separator</h3></div>
+<div role="separator"><h3 role="presentation">区切りのタイトル</h3></div>
 ```
 
 支援技術ユーザーの視点からは、見出しは存在しません。前のコードスニペットは、[アクセシビリティツリー](/ja/docs/Glossary/Accessibility_tree) において次のコードと等価であるためです：
 
 ```html
-<div role="separator">Title of my separator</div>
+<div role="separator">区切りのタイトル</div>
 ```
 
 ### 関連する WAI-ARIA のロール、ステート、プロパティ
@@ -96,6 +96,20 @@ separator がフォーカス可能で、コンテンツの 2 つのセクショ�
 
 - [`aria-valuetext`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuetext)
   - : separator がフォーカス可能で、`aria-valuenow` がユーザーに有用な情報を提供するのに最適でない場合、含まれる `aria-valuetext` コンテンツが `aria-valuenow` 値の代わりに読み上げられます。
+
+<!--
+### キーボード操作
+
+### 関連する JavaScript 機能
+
+## アクセシビリティの注意事項
+
+## ベストプラクティス
+
+### Prefer HTML
+
+## 例
+-->
 
 ## 仕様書
 

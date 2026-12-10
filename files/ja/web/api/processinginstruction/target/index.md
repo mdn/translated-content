@@ -1,13 +1,14 @@
 ---
 title: "ProcessingInstruction: target プロパティ"
+short-title: target
 slug: Web/API/ProcessingInstruction/target
 l10n:
-  sourceCommit: c58e8c1dd6ecbcb63894c7dd17fb9495b9511b4e
+  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
 {{ApiRef("DOM")}}
 
-**`target`** は {{domxref("ProcessingInstruction")}} インターフェイスの読み取り専用プロパティで、 `ProcessingInstruction` が対象とするアプリケーションを表します。
+**`target`** は {{domxref("ProcessingInstruction")}} インターフェイスの読み取り専用プロパティで、`ProcessingInstruction` が対象とするアプリケーションを表します。
 
 例えば次のようなものです。
 
@@ -42,7 +43,7 @@ const pi = doc.createProcessingInstruction(
 doc.insertBefore(pi, doc.firstChild);
 
 const output = document.querySelector("output");
-output.textContent = `この処理命令のターゲット: ${doc.firstChild.target}`;
+output.textContent = `この処理命令の対象: ${doc.firstChild.target}`;
 ```
 
 {{EmbedLiveSample("In an XML document", "100%", 50)}}

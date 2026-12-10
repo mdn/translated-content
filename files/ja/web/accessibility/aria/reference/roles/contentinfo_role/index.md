@@ -3,10 +3,10 @@ title: "ARIA: contentinfo ロール"
 short-title: contentinfo
 slug: Web/Accessibility/ARIA/Reference/Roles/contentinfo_role
 l10n:
-  sourceCommit: b126460df717d910e92f311f0603800987ecebee
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-`contentinfo` ロールは、サイト内のすべての文書に含まれる、著作権情報、ナビゲーションリンク、プライバシーポリシーなどの識別情報を含むフッターを定義します。このセクションは、一般に「フッター」と呼ばれます。
+`contentinfo` ロールは、サイト内のすべての文書にあるフッターを表します。フッターには、著作権情報、ナビゲーションリンク、プライバシーに関する説明など、識別情報が含まれます。このセクションは、一般に「フッター」と呼ばれます。
 
 ```html
 <div role="contentinfo">
@@ -15,7 +15,7 @@ l10n:
 </div>
 ```
 
-これはウェブサイトのフッターです。 代わりに {{HTMLElement('footer')}} 要素を使用することをお勧めします。
+これはウェブサイトのフッターです。代わりに {{HTMLElement('footer')}} 要素を使用することをお勧めします。
 
 ```html
 <footer>
@@ -26,55 +26,40 @@ l10n:
 
 ## 解説
 
-`contentinfo` ロールは、ページフッターを識別するための[ランドマーク](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)です。ランドマークは、支援技術によって使用され、文書の大きなセクションを迅速に識別してナビゲートすることができます。各ページには、最上位の `contentinfo` ランドマークロールは 1 つだけ設置するようしてください。
+`contentinfo` ロールは、ページのフッターを識別するための[ランドマーク](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)です。ランドマークは、支援技術を使って文書の大きな区分をすばやく識別し、そこに移動するために使用できます。各ページには、最上位の `contentinfo` ランドマークを 1 つだけ含めるようにしてください。
 
 それぞれのページには、`contentinfo` ランドマークを 1 つだけ置く必要があり、これは {{HTMLElement('footer')}} 要素を使用するか、`role="contentinfo"` を宣言することで作成されます。{{HTMLElement('iframe')}} を通じて埋め込まれたコンテンツ内に存在する `contentinfo` ランドマークは、この制限の対象には含まれません。
 
 > [!NOTE]
-> {{HTMLElement('footer')}} 要素を使用すると、自動的にセクションが `contentinfo` ロールを持つことを伝えます。 開発者は、ARIA を使用するよりも正しい意味論の HTML 要素を常に使用するべきで、念のため VoiceOver の{{HTMLElement('footer#アクセシビリティ', '既知の問題をテスト')}}してください。
-
-## 例
-
-```html-nolint
-<body>
-  <!-- 他のページのコンテンツ -->
-
-  <div role="contentinfo">
-    <h2>MDN Web Docs</h2>
-    <ul>
-      <li><a href="#">ウェブ技術</a></li>
-      <li><a href="#">ウェブ開発について学ぶ</a></li>
-      <li><a href="#">MDN について</a></li>
-      <li><a href="#">フィードバック</a></li>
-    </ul>
-    <p>
-      © 2005-2012 Mozilla および個人の貢献者 コンテンツは<a href="#">これらのライセンス</a>の下で公開されています。
-    </p>
-  </div>
-</body>
-```
+> {{HTMLElement('footer')}} 要素を使用すると、そのセクションが `contentinfo` ロールを持つことが自動的に示されます。開発者は、ARIA を使うよりも、適切な意味を持つ HTML 要素を常に優先し、VoiceOver における{{HTMLElement('footer#アクセシビリティ', '既知の問題')}}も確認してください。
 
 ## アクセシビリティの注意事項
 
 ### 控えめに使用する
 
-[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)は、文書のより大きな全体的なセクションを識別することを意図しています。 あまりにも多くのランドマークロールを使用すると、スクリーンリーダーで「ノイズ」が発生し、ページ全体のレイアウトを理解することが難しくなります。
+[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)は、文書内の大きな区分を識別するため、必要最小限に使用します。ランドマークロールを使いすぎると、スクリーンリーダーの読み上げで「ノイズ」が生じ、ページ全体のレイアウトを理解しにくくなることがあります。
 
 ### ページあたり 1 つの `contentinfo` ランドマーク
 
 #### `<body>` 要素
 
-{{htmlelement("body")}} 要素の直接の子孫として使用し、文書ごとに存在する `contentinfo` ランドマークは 1 つだけであるべきです。
+文書ごとに、{{HTMLElement('body')}} 要素の直接の子孫として使用する `contentinfo` ランドマークは 1 つだけにしてください。
 
-#### 巨大フッター
+#### 大規模なフッター
 
-文書のフッターの中に追加の {{HTMLElement('footer')}} 要素や `contentinfo` ランドマークをネストしないでください。代わりに、他の[コンテンツ区分要素](/ja/docs/Web/HTML/Reference/Elements#コンテンツ区分)を使用してください。
+文書のフッター内に、追加の {{HTMLElement('footer')}} 要素や `contentinfo` ランドマークを含めないでください。代わりに、他の[コンテンツ区分要素](/ja/docs/Web/HTML/Reference/Elements#コンテンツ区分)を使用してください。
+
+## ベストプラクティス
+
+### 好ましい HTML
+
+{{HTMLElement('footer')}} 要素が {{HTMLElement('body')}} 要素の直接の子孫である場合、セクションが `contentinfo` ロールを持つことが自動的に示されます（VoiceOver における{{HTMLElement('footer#アクセシビリティ', '既知の問題')}}を除きます）。可能であれば、代わりに `<footer>` を使用してください。`article`、`aside`、`main`、`nav`、`section` 内に入れ子になった `<footer>` 要素は、`contentinfo` とみなされないことに注意してください。
 
 ### ランドマークのラベル付け
 
 #### 複数のランドマーク
 
-文書に複数の　`contentinfo` ランドマークロールや {{HTMLElement('footer')}} 要素がある場合は、各ランドマークの [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) 属性でラベルを指定します。 このラベルで、支援技術のユーザーがそれぞれのランドマークの目的をすばやく理解することができます。
+文書に `contentinfo` ランドマークロールまたは {{HTMLElement('footer')}} 要素が複数ある場合は、それぞれのランドマークに [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) 属性でラベルを付けます。このラベルによって、支援技術のユーザーはそれぞれのランドマークの目的をすばやく理解できます。
 
 ```html
 <body>
@@ -101,19 +86,34 @@ l10n:
 
 #### 冗長な説明
 
-スクリーンリーダーは、ランドマークロールの種類をアナウンスします。 このため、ラベルでランドマークが何であるかを説明する必要はありません。 例えば、`aria-label="フッター"` の `role="contentinfo"` の宣言は、"contentinfo フッター" として重複してアナウンスされることがあります。
+スクリーンリーダーはランドマークのロールの種類を読み上げるため、ラベルでその種類を説明する必要はありません。たとえば、`role="contentinfo"` と `aria-label="フッター"` を指定すると、「contentinfo フッター」のように重複して読み上げられることがあります。
 
-## ベストプラクティス
+### 追加の利点
 
-### 好ましい HTML
+ブラウザー拡張機能などの技術を使うと、ページ上のすべてのランドマークロールの一覧を生成できます。これにより、スクリーンリーダーを使わないユーザーも、文書内の大きな区分をすばやく識別して移動できます。
 
-{{HTMLElement('body')}} 要素の直接の子孫である場合、{{HTMLElement('footer')}} 要素を使用すると、自動的にセクションが `contentinfo` ロールを持つことを伝えます（VoiceOver の{{HTMLElement('footer#accessibility', '既知の問題')}}は別として）。 可能であれば、代わりに `<footer>` を使用することをお勧めします。 `article`、`aside`、`main`、`nav`、`section` 内にネストされた `<footer>` 要素は、`contentinfo` とはみなされないことに注意してください。
+- [ランドマークブラウザー拡張機能](https://matatk.agrip.org.uk/landmarks/)<sup>(英語)</sup>
 
-### 追加された利点
+## 例
 
-ブラウザー拡張などの特定の技術は、ページ上に存在する全てのランドマークロールのリストを生成することができ、非スクリーンリーダーユーザーは文書の大きなセクションを素早く識別してナビゲートできます。
+```html-nolint
+<body>
+  <!-- 他のページのコンテンツ -->
 
-- [ランドマークブラウザー拡張](https://matatk.agrip.org.uk/landmarks/) <sup>(英語)</sup>
+  <div role="contentinfo">
+    <h2>MDN Web Docs</h2>
+    <ul>
+      <li><a href="#">ウェブ技術</a></li>
+      <li><a href="#">ウェブ開発を学ぶ</a></li>
+      <li><a href="#">MDN について</a></li>
+      <li><a href="#">フィードバック</a></li>
+    </ul>
+    <p>
+      © 2005-2012 Mozilla および個々の協力者。コンテンツは<a href="#">これらのライセンス</a>に基づいて利用できます。
+    </p>
+  </div>
+</body>
+```
 
 ## 仕様書
 
@@ -123,5 +123,5 @@ l10n:
 
 - {{HTMLElement('footer')}}: フッター要素
 - [HTML のセクションとアウトラインの使用](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements)
-- [Accessible Landmarks | scottohara.me](https://www.scottohara.me/blog/2018/03/03/landmarks.html)
-- [The Footer Element Update | HTML5 Doctor](https://html5doctor.com/the-footer-element-update/)
+- [Accessible Landmarks | scottohara.me](https://www.scottohara.me/blog/2018/03/03/landmarks.html)<sup>(英語)</sup>
+- [The Footer Element Update | HTML5 Doctor](https://html5doctor.com/the-footer-element-update/)<sup>(英語)</sup>

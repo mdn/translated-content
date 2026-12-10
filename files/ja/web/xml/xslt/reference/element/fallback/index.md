@@ -2,12 +2,12 @@
 title: <xsl:fallback>
 slug: Web/XML/XSLT/Reference/Element/fallback
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:fallback>` 要素は指定された拡張（または、最終的には新しいバージョンの）要素に対応していない場合に使用するテンプレートを指定します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:fallback>

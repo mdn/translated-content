@@ -2,12 +2,12 @@
 title: SerialPort
 slug: Web/API/SerialPort
 l10n:
-  sourceCommit: c29cee3dcb0d0e66093dd0c18aa82e0eab9d6d14
+  sourceCommit: 6fe7a18b80e55d9d25dcc16dfb010eec09460bb8
 ---
 
-{{securecontext_header}}{{APIRef("Web Serial API")}}{{SeeCompatTable}}{{AvailableInWorkers("window_and_dedicated")}}
+{{APIRef("Web Serial API")}}{{SecureContext_Header}}{{AvailableInWorkers("window_and_dedicated")}}
 
-`SerialPort` は [ウェブシリアル API](/ja/docs/Web/API/Web_Serial_API) のインターフェイスで、ホスト機器のシリアルポートへのアクセスを提供します。
+`SerialPort` は[ウェブシリアル API](/ja/docs/Web/API/Web_Serial_API) のインターフェイスで、ホスト端末のシリアルポートへのアクセスを提供します。
 
 {{InheritanceDiagram}}
 
@@ -17,44 +17,46 @@ l10n:
 
 ## インスタンスプロパティ
 
-- {{domxref("SerialPort.readable")}} {{ReadOnlyInline}} {{Experimental_Inline}}
-  - : ポートに接続されたデバイスからデータを受信する用の {{domxref("ReadableStream")}} を返します。
-- {{domxref("SerialPort.writable")}} {{ReadOnlyInline}} {{Experimental_Inline}}
-  - : ポートに接続されたデバイスにデータを送信する用の {{domxref("WritableStream")}} を返します。
+- {{domxref("SerialPort.connected")}} {{ReadOnlyInline}}
+  - : ポートが機器に論理的に接続されているかどうかを示す論理値を返します。
+- {{domxref("SerialPort.readable")}} {{ReadOnlyInline}}
+  - : ポートに接続された機器からデータを受信するための {{domxref("ReadableStream")}} を返します。
+- {{domxref("SerialPort.writable")}} {{ReadOnlyInline}}
+  - : ポートに接続された機器にデータを送信するための {{domxref("WritableStream")}} を返します。
 
 ## インスタンスメソッド
 
-- {{domxref("SerialPort.forget()")}} {{Experimental_Inline}}
-  - : ポートを閉じ、忘れる処理が完了したら解決する {{jsxref("Promise")}} を返します。
-- {{domxref("SerialPort.getInfo()")}} {{Experimental_Inline}}
-  - : ポートの情報が入ったオブジェクトを返します。
-- {{domxref("SerialPort.open()")}} {{Experimental_Inline}}
+- {{domxref("SerialPort.forget()")}}
+  - : シリアルポートへのアクセス権が取り消されたときに解決する {{jsxref("Promise")}} を返します。このメソッドを呼び出すと、機器を「忘れた」状態にし、以前に設定された権限をリセットします。そのため、呼び出し元のサイトはポートと通信できなくなります。
+- {{domxref("SerialPort.getInfo()")}}
+  - : ポート経由で利用できる機器の識別情報を含むオブジェクトを返します。
+- {{domxref("SerialPort.open()")}}
   - : ポートを開く処理が完了したら解決する {{jsxref("Promise")}} を返します。デフォルトでは、ポートは 8 ビットのデータ、1 ビットのストップビット、パリティチェックなしで開かれます。
-- {{domxref("SerialPort.setSignals()")}} {{Experimental_Inline}}
+- {{domxref("SerialPort.setSignals()")}}
   - : ポートの制御信号を設定し、完了したら解決する {{jsxref("Promise")}} を返します。
-- {{domxref("SerialPort.getSignals()")}} {{Experimental_Inline}}
+- {{domxref("SerialPort.getSignals()")}}
   - : ポートの制御信号の現在の状態が入ったオブジェクトで解決する {{jsxref("Promise")}} を返します。
-- {{domxref("SerialPort.close()")}} {{Experimental_Inline}}
+- {{domxref("SerialPort.close()")}}
   - : ポートを閉じる処理が完了したら解決する {{jsxref("Promise")}} を返します。
 
 ## イベント
 
-- {{domxref("SerialPort.connect_event", "connect")}} {{Experimental_Inline}}
-  - : ポートがデバイスに接続された時、発火するイベントです。
-- {{domxref("SerialPort.disconnect_event", "disconnect")}} {{Experimental_Inline}}
-  - : ポートがデバイスから切断された時、発火するイベントです。
+- {{domxref("SerialPort.connect_event", "connect")}}
+  - : ポートが機器に接続したときに発生します。
+- {{domxref("SerialPort.disconnect_event", "disconnect")}}
+  - : ポートが機器から切断されたときに発生します。
 
 ## 例
 
 ### ポートを開く
 
-シリアルポートで通信を行う前に、ポートを開く必要があります。ポートを開くことで、サイトはデータがどのように送受信されるかを決めるために必要なパラメーターを設定できます。開発者は、適切なパラメーターを決めるために接続するデバイスのドキュメントを参照するべきです。
+シリアルポートで通信を行う前に、ポートを開く必要があります。ポートを開くことで、サイトはデータがどのように送受信されるかを決めるために必要なパラメーターを設定できます。開発者は、適切なパラメーターを決めるために接続する機器のドキュメントを参照するべきです。
 
 ```js
 await port.open({ baudRate: 9600 /* ボーレートを決める */ });
 ```
 
-`open()` が返した `Promise` が解決したら、`readable` および `writable` プロパティにアクセスすることで、デバイスからデータを受信したり接続されたデバイスにデータを送信したりする用の {{domxref("ReadableStream")}} および {{domxref("WritableStream")}} を得ることができます。
+`open()` が返した `Promise` が解決したら、`readable` および `writable` プロパティにアクセスすることで、機器からデータを受信したり、ポートに接続された機器にデータを送信したりするための {{domxref("ReadableStream")}} および {{domxref("WritableStream")}} を得ることができます。
 
 ### ポートからデータを受信する
 

@@ -1,45 +1,52 @@
 ---
 title: "TypeError: More arguments needed"
 slug: Web/JavaScript/Reference/Errors/More_arguments_needed
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;more arguments needed&nbsp;» se produit lorsqu'il y a une erreur dans la manière dont une fonction est appelée. Il faut fournir plus d'arguments.
 
 ## Message
 
-```
-TypeError: argument is not an Object and is not null (Edge)
-TypeError: Object.create requires at least 1 argument, but only 0 were passed
-TypeError: Object.setPrototypeOf requires at least 2 arguments, but only 0 were passed
-TypeError: Object.defineProperties requires at least 1 argument, but only 0 were passed
+```plain
+TypeError: Object prototype may only be an Object or null: undefined (basé sur le moteur V8)
+TypeError: Object.create requires at least 1 argument, but only 0 were passed (Firefox)
+TypeError: Object.setPrototypeOf requires at least 2 arguments, but only 0 were passed (Firefox)
+TypeError: Object.defineProperties requires at least 1 argument, but only 0 were passed (Firefox)
+TypeError: Object prototype may only be an Object or null. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}.
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-Lors de l'appel de la fonction, il y a eu une erreur due au manque d'argument. La fonction doit recevoir plus de paramètres afin de pouvoir fonctionner.
+Il y a une erreur dans la manière dont une fonction est appelée. Il faut fournir plus d'arguments.
 
 ## Exemples
 
-La méthode {{jsxref("Object.create()")}} nécessite au moins un argument et {{jsxref("Object.setPrototypeOf()")}} requiert deux paramètres :
+### Arguments requis manquants
+
+La méthode {{JSxRef("Object.create()")}} nécessite au moins un argument et la méthode {{JSxRef("Object.setPrototypeOf()")}} nécessite au moins deux arguments&nbsp;:
 
 ```js example-bad
-var obj = Object.create();
-// TypeError: Object.create requires more than 0 arguments
+const obj = Object.create();
+// TypeError: Object.create requires at least 1 argument, but only 0 were passed
 
-var obj = Object.setPrototypeOf({});
-// TypeError: Object.setPrototypeOf requires more than 1 argument
+const obj2 = Object.setPrototypeOf({});
+// TypeError: Object.setPrototypeOf requires at least 2 arguments, but only 1 were passed
 ```
 
-On peut corriger cet exemple en utilisant {{jsxref("null")}} comme prototype :
+Vous pouvez corriger cela en définissant {{JSxRef("null")}} comme prototype, par exemple&nbsp;:
 
 ```js example-good
-var obj = Object.create(null);
+const obj = Object.create(null);
 
-var obj = Object.setPrototypeOf({}, null);
+const obj2 = Object.setPrototypeOf({}, null);
 ```
 
 ## Voir aussi
 
-- [Les fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)

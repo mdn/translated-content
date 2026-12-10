@@ -5,7 +5,7 @@ l10n:
   sourceCommit: f75fd658f627b5730a14ada901120cfa4ee01bda
 ---
 
-{{APIRef("CSS Counter Styles")}}
+{{APIRef("CSSOM")}}
 
 **`CSSCounterStyleRule`** インターフェイスは {{CSSxRef("@counter-style")}} [アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)を表します。
 

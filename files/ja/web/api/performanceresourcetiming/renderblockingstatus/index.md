@@ -5,7 +5,7 @@ l10n:
   sourceCommit: b3477f90eb235d08fe196373466a725050f43862
 ---
 
-{{APIRef("Resource Timing API")}}
+{{APIRef("Performance API")}}
 
 **`renderBlockingStatus`** は読み取り専用のプロパティで、リソースのレンダーブロッキング状態を返します。
 

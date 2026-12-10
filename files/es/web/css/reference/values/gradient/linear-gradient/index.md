@@ -98,7 +98,7 @@ linear-gradient(45deg, red 0 50%, blue 50% 100%)
 
 ## Descripción
 
-Como con cualquier gradiente, un gradiente lineal [no tiene dimensiones intrínsecas](/es/docs/Web/CSS/Reference/Values/image#description); es decir, no tiene un tamaño natural o preferido, ni una proporción preferida. Su tamaño concreto coincidirá con el tamaño del elemento al que se aplica.
+Como con cualquier gradiente, un gradiente lineal [no tiene dimensiones intrínsecas](/es/docs/Web/CSS/Reference/Values/image#descripci%C3%B3n); es decir, no tiene un tamaño natural o preferido, ni una proporción preferida. Su tamaño concreto coincidirá con el tamaño del elemento al que se aplica.
 
 Para crear un gradiente lineal que se repita para llenar su contenedor, use la función {{cssxref("gradient/repeating-linear-gradient", "repeating-linear-gradient()")}} en su lugar.
 
@@ -116,7 +116,7 @@ El _punto de inicio_ es la ubicación en la línea de gradiente donde comienza e
 
 ### Personalización de gradientes
 
-Agregando más puntos de detención de color en la línea del gradiente, puedes crear una transición altamente personalizada entre múltiples colores. La posición de un punto de detención de color se puede definir explícitamente usando una {{CSSxRef("&lt;longitud&gt;")}} o un {{CSSxRef("&lt;porcentaje&gt;")}}. Si no especificas la ubicación de un color, se coloca a mitad de camino entre el que lo precede y el que lo sigue. Los siguientes dos gradientes son equivalentes.
+Agregando más puntos de detención de color en la línea del gradiente, puedes crear una transición altamente personalizada entre múltiples colores. La posición de un punto de detención de color se puede definir explícitamente usando una {{CSSxRef("&lt;length&gt;")}} o un {{CSSxRef("&lt;percentage&gt;")}}. Si no especificas la ubicación de un color, se coloca a mitad de camino entre el que lo precede y el que lo sigue. Los siguientes dos gradientes son equivalentes.
 
 ```css
 linear-gradient(red, orange, yellow, green, blue);
