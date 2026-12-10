@@ -1,9 +1,9 @@
 ---
-title: HTML itemscope グローバル属性
+title: "`itemscope` グローバル属性"
 short-title: itemscope
 slug: Web/HTML/Reference/Global_attributes/itemscope
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`itemscope`** は論理[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、関連付けられたメタデータのスコープを定義します。 **`itemscope`** 属性を要素に指定すると、要素に関連付けられた数々の名前と値の組み合わせを持つ新しいアイテムを作成します。
@@ -14,6 +14,8 @@ l10n:
 
 > [!NOTE]
 > `itemtype` 属性についての詳細は、 <https://schema.org/Thing> をご覧ください
+
+## 使用上のメモ
 
 ### itemscope の id 属性
 

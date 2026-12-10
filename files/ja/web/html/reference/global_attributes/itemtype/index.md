@@ -1,9 +1,9 @@
 ---
-title: HTML itemtype グローバル属性
+title: "`itemtype` グローバル属性"
 short-title: itemtype
 slug: Web/HTML/Reference/Global_attributes/itemtype
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)の **`itemtype`** は、データ構造の中で `itemprop` （アイテムのプロパティ）を定義するのに使われる語彙の URL を指定します。
