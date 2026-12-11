@@ -83,7 +83,7 @@ slug: Mozilla/Add-ons/WebExtensions/user_interface/Page_actions
 
 ## アイコン
 
-ページアクションのアイコンの作成方法の詳細は、 [Iconography](https://acorn.firefox.com/latest/foundations/styles/iconography-QEDMXQqj) を [Acorn Design System](https://acorn.firefox.com/latest) のドキュメントで参照してください。
+ページアクションのアイコンの作成方法の詳細は、[Acorn Design System](https://acorn.firefox.com/latest) のドキュメントにある [Iconography](https://acorn.firefox.com/latest/foundations/styles/iconography-QEDMXQqj) を参照してください。
 
 ## 例
 

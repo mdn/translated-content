@@ -131,7 +131,7 @@ CSS backgrounds モジュールレベル 4 では、 `background-position-block`
 
 ## ガイド
 
-- [複数の背景の使用](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
+- [複数の背景画像の使用](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
   - : 要素に 1 つ以上の背景を設定します。
 - [背景画像の拡大縮小](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Resizing_background_images)
   - : 背景画像のサイズや繰り返しの動作を変更する方法を説明します。

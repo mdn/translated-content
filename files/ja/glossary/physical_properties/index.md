@@ -18,4 +18,4 @@ CSS の**物理的プロパティ**は、物理的な次元もしくは要素の
 
 - [CSS 位置指定レイアウト](/ja/docs/Web/CSS/Guides/Positioned_layout)モジュール
 - [CSS ボックスモデル](/ja/docs/Web/CSS/Guides/Box_model)モジュール
-- [CSS ボックスサイズ](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
+- [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール

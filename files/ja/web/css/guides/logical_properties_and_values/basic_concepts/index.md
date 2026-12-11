@@ -93,7 +93,7 @@ body {
 
 ## 関連情報
 
-- [グリッドレイアウトのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)
-- [フレックスレイアウトのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_flexbox)
+- [グリッドレイアウトでのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)
+- [フレックスレイアウトでのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_flexbox)
 - [フローレイアウトと書字方向](/ja/docs/Web/CSS/Guides/Display/Flow_layout_and_writing_modes)
 - [Understanding logical properties and values](https://www.smashingmagazine.com/2018/03/understanding-logical-properties-values/) (Smashing Magazine, 2018)

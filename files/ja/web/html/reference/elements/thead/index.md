@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 44a5fa2aace490e0114349d9d683675b2f5cacce
 ---
 
-**`<thead>`** は [HTML](/ja/docs/Web/HTML) の要素で、表の一連の行（{{HTMLElement("tr")}} 要素）をカプセル化し、それらが表の列に関する情報を含む表のフッターを構成していることを示します。これは通常、列見出し（{{HTMLElement("th")}} 要素）の形を採ります。
+**`<thead>`** は [HTML](/ja/docs/Web/HTML) の要素で、表の一連の行（{{HTMLElement("tr")}} 要素）をカプセル化し、それらが表の列に関する情報を含む表のヘッダーを構成していることを示します。これは通常、列見出し（{{HTMLElement("th")}} 要素）の形を採ります。
 
 {{InteractiveExample("HTML デモ: &lt;thead&gt;", "tabbed-taller")}}
 
@@ -194,7 +194,7 @@ tbody > tr > td:last-of-type {
 
 #### HTML
 
-この例では、[基本的な例](#基本的なヘッダー構造)の表のマークアップを拡張し、`<thead>` 要素の中に 2 つの表の行（{{HTMLElement("tr")}}）を含めて、複数行の表ヘッダーを作成しています。さらに列を 1 つ追加し、学生の名前を名前と苗字に分けています。
+[基本的な例](#基本的なヘッダー構造)の表のマークアップを拡張し、`<thead>` 要素の中に 2 つの表の行（{{HTMLElement("tr")}}）を含めて、複数行の表ヘッダーを作成しています。さらに列を 1 つ追加し、学生の名前を名と姓に分けています。
 
 ```html
 <table>
@@ -206,8 +206,8 @@ tbody > tr > td:last-of-type {
       <th rowspan="2">クレジット</th>
     </tr>
     <tr>
-      <th>名前</th>
-      <th>苗字</th>
+      <th>名</th>
+      <th>姓</th>
     </tr>
   </thead>
   <tbody>

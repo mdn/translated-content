@@ -3,12 +3,12 @@ title: "TrustedScriptURL: toString() メソッド"
 short-title: toString()
 slug: Web/API/TrustedScriptURL/toString
 l10n:
-  sourceCommit: 3ceedbd90089cfb6970c9bf63ff9e6f3801fcbc5
+  sourceCommit: f4c14731a1a157fc8d8f7357ac4d74d14a7d7fb5
 ---
 
 {{APIRef("Trusted Types API")}}{{AvailableInWorkers}}
 
-**`toString()`** は {{domxref("TrustedScriptURL")}} インターフェイスのメソッドで、[注入先](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)へ安全に挿入できる文字列を返します。
+**`toString()`** は {{domxref("TrustedScriptURL")}} インターフェイスのメソッドで、[インジェクションシンク](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)へ安全に挿入できる文字列を返します。
 
 ## 構文
 

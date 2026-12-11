@@ -3,7 +3,7 @@ title: CSSNumericValue.max()
 slug: Web/API/CSSNumericValue/max
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`max()`** は {{domxref("CSSNumericValue")}} インターフェイスのメソッドで、渡された値の中から最も大きい値を返します。渡された値は同じ型でなければなりません。
 
