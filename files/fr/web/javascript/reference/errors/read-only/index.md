@@ -1,77 +1,77 @@
 ---
 title: 'TypeError: "x" is read-only'
 slug: Web/JavaScript/Reference/Errors/Read-only
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript [en mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) seulement «&nbsp;is read-only&nbsp;» se produit lorsqu'une variable globale ou une propriété d'objet à laquelle une valeur est affectée est une propriété en lecture seule.
 
 ## Message
 
-```
-TypeError: Assignment to read-only properties is not allowed in strict mode (Edge)
+```plain
+TypeError: Cannot assign to read only property 'x' of #<Object> (basé sur le moteur V8)
 TypeError: "x" is read-only (Firefox)
-TypeError: 0 is read-only (Firefox)
-TypeError: Cannot assign to read only property 'x' of #<Object> (Chrome)
-TypeError: Cannot assign to read only property '0' of [object Array] (Chrome)
+TypeError: Attempted to assign to readonly property. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}} en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) seulement.
 
 ## Quel est le problème ?
 
-La variable globale ou la propriété ne peut pas recevoir de valeur ou être modifiée car elle est en lecture seule (d'un point de vue technique, il s'agit d'[une propriété de donnée en lecture seule](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty#attribut_writable)).
+La variable globale ou la propriété de l'objet à laquelle on a tenté d'affecter une valeur est en lecture seule.
+(Techniquement, il s'agit d'une [propriété de donnée en lecture seule](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty#attribut_writable).)
 
-Cette erreur ne se produit qu'avec [le mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode). En mode non-strict, l'affectation est ignorée silencieusement.
+Cette erreur ne se produit qu'avec [le mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode). En
+mode non strict, l'affectation est ignorée silencieusement.
 
 ## Exemples
 
-### Exemples invalides
+### Cas invalides
 
-Les propriétés en lecture seule ne sont pas fréquemment utilisées mais on peut en créer en utilisant les méthodes {{jsxref("Object.defineProperty()")}} ou {{jsxref("Object.freeze()")}}.
+Les propriétés en lecture seule ne sont pas très courantes, mais elles peuvent être créées en utilisant {{JSxRef("Object.defineProperty()")}} ou {{JSxRef("Object.freeze()")}}.
 
 ```js example-bad
 "use strict";
-var obj = Object.freeze({ name: "Elsa", score: 157 });
+const obj = Object.freeze({ name: "Elsa", score: 157 });
 obj.score = 0; // TypeError
 
 ("use strict");
-Object.defineProperty(this, "NB_POUMONS", { value: 2, writable: false });
-NB_POUMONS = 3; // TypeError
+Object.defineProperty(this, "LUNG_COUNT", { value: 2, writable: false });
+LUNG_COUNT = 3; // TypeError
 
 ("use strict");
-var frozenArray = Object.freeze([0, 1, 2]);
-frozenArray[0]++; // TypeError
+const tableauGele = Object.freeze([0, 1, 2]);
+tableauGele[0]++; // TypeError
 ```
 
-Quelques propriétés natives JavaScript sont également en lecture seule. Par exemple, on obtient cette erreur lorsqu'on souhaite redéfinir une constante mathématique.
+Il existe également quelques propriétés natives JavaScript en lecture seule. Peut-être avez-vous essayé de redéfinir une constante mathématique.
 
 ```js example-bad
 "use strict";
 Math.PI = 4; // TypeError
 ```
 
-La variable globale `undefined` est également en lecture seule. On ne peut donc pas faire disparaître la fameuse erreur "_undefined is not a function_" avec ce code :
+Désolé, vous ne pouvez pas faire ça.
+
+La variable globale `undefined` est également en lecture seule. On ne peut donc pas faire disparaître la fameuse erreur «&nbsp;<i lang="en">undefined is not a function</i>&nbsp;» avec ce code&nbsp;:
 
 ```js example-bad
 "use strict";
-undefined = function () {};
-// TypeError: "undefined" is read-only
+undefined = function () {}; // TypeError: "undefined" is read-only
 ```
 
-### Exemples valides
+### Cas valides
 
 ```js example-good
 "use strict";
-var obj = Object.freeze({ name: "Score", points: 157 });
-obj = { name: obj.name, points: 0 };
-// En changeant d'objet, ça fonctionne
-
-("use strict");
-var NB_POUMONS = 2; // `var` fonctionne
-NB_POUMONS = 3; // ok
+let obj = Object.freeze({ name: "Score", points: 157 });
+obj = { name: obj.name, points: 0 }; // remplace l'objet par un nouvel objet fonctionne
 ```
 
 ## Voir aussi
 
-- {{jsxref("Object.defineProperty()")}}
-- {{jsxref("Object.freeze()")}}
+- La méthode statique {{JSxRef("Object.defineProperty()")}}
+- La méthode statique {{JSxRef("Object.freeze()")}}
