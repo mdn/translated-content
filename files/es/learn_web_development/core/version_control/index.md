@@ -2,7 +2,7 @@
 title: Control de versiones
 slug: Learn_web_development/Core/Version_control
 l10n:
-  sourceCommit: d50a52075711e21da27bce5ee24f6334b56cf0f3
+  sourceCommit: 1dc2c39b38fcfe047ea29d33a3d97c01b2791539
 ---
 
 {{PreviousMenu("Learn_web_development/Core/Design_for_developers", "Learn_web_development/Core")}}
@@ -17,7 +17,7 @@ Este módulo te guía por los fundamentos del control de versiones con Git y Git
 
 - Un ordenador de sobremesa con Git instalado (consulta la [página de descargas de Git](https://git-scm.com/downloads/)).
 - Una herramienta para usar Git. Según cómo prefieras trabajar, puedes usar:
-  - Un [cliente GUI de Git](https://git-scm.com/downloads/guis/) (te recomendamos [GitHub Desktop](https://desktop.github.com/download/), [SourceTree](https://www.sourcetreeapp.com/) o [Git Kraken](https://www.gitkraken.com/)).
+  - Un [cliente GUI de Git](https://git-scm.com/downloads/guis/) (te recomendamos [GitHub Desktop](https://desktop.github.com/download/), [Sourcetree](https://www.sourcetreeapp.com/) o [GitKraken](https://www.gitkraken.com/)).
   - Una ventana de línea de comandos/terminal (echa un vistazo a nuestro [curso intensivo de línea de comandos](/es/docs/Learn_web_development/Getting_started/Environment_setup/Command_line) para una introducción).
 - Una [cuenta de GitHub](https://github.com/signup). Si aún no tienes una, regístrate ahora con el enlace proporcionado.
 
