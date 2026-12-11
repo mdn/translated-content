@@ -24,8 +24,7 @@ TypeError: Attempted to assign to readonly property. (Safari)
 La variable globale ou la propriété de l'objet à laquelle on a tenté d'affecter une valeur est en lecture seule.
 (Techniquement, il s'agit d'une [propriété de donnée en lecture seule](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty#attribut_writable).)
 
-Cette erreur ne se produit qu'avec [le mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode). En
-mode non strict, l'affectation est ignorée silencieusement.
+Cette erreur ne se produit qu'avec [le mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode). Hors mode strict, l'affectation est ignorée silencieusement.
 
 ## Exemples
 
