@@ -21,7 +21,7 @@ SyntaxError: Invalid regular expression: negated class set may contain strings (
 
 ## Quel est le problème ?
 
-En mode `v`, les classes de caractères peuvent correspondre à plus d'un caractère. Par exemple, `/[\q{abc}]/v` correspond à la séquence `"abc"`, et `/[\p{RGI_Emoji_Flag_Sequence}]/v` correspond à toute séquence de caractères représentant un drapeau emoji. Cependant, les classes de caractères niées `[^...]` ne sont pas autorisées à correspondre à des chaînes de caractères, donc `/[^\p{RGI_Emoji_Flag_Sequence}]/v` est invalide, car il n'est pas clair combien de caractères elle doit correspondre. Pour plus d'informations, voir la référence sur la [classe de caractères en mode `v`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_class#classe_de_caractères_du_mode_v).
+En mode `v`, les classes de caractères peuvent correspondre à plus d'un caractère. Par exemple, `/[\q{abc}]/v` correspond à la séquence `"abc"`, et `/[\p{RGI_Emoji_Flag_Sequence}]/v` correspond à toute séquence de caractères représentant un indicateur emoji. Cependant, les classes de caractères niées `[^...]` ne sont pas autorisées à correspondre à des chaînes de caractères, donc `/[^\p{RGI_Emoji_Flag_Sequence}]/v` est invalide, car il n'est pas clair combien de caractères elle doit correspondre. Pour plus d'informations, voir la référence sur la [classe de caractères en mode `v`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_class#classe_de_caractères_du_mode_v).
 
 ## Exemples
 
@@ -34,7 +34,7 @@ En mode `v`, les classes de caractères peuvent correspondre à plus d'un caract
 ### Cas valides
 
 ```js example-good
-// Correspond à deux caractères qui ne sont pas une séquence de drapeau emoji
+// Correspond à deux caractères qui ne sont pas une séquence d'indicateur emoji
 /(?!\p{RGI_Emoji_Flag_Sequence})../v;
 ```
 
