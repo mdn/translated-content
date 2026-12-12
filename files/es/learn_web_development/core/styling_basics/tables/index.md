@@ -2,10 +2,8 @@
 title: Estilizando tablas
 slug: Learn_web_development/Core/Styling_basics/Tables
 l10n:
-  sourceCommit: 1b7c3c1e03f14c3878e4d8518b0f1a89bedfdc9c
+  sourceCommit: 369d5bee61f35000c07a81bcd8aa3c4c202a1fcc
 ---
-
-{{LearnSidebar}}
 
 {{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Test_your_skills/Images", "Learn_web_development/Core/Styling_basics/Home_color_scheme_search", "Learn_web_development/Core/Styling_basics")}}
 
@@ -43,14 +41,14 @@ Comencemos por ver una tabla HTML típica. Bueno, digo típica porque la mayorí
 ```html live-sample___unstyled live-sample___punk-style live-sample___best-practice-style
 <table>
   <caption>
-    A summary of the UK's most famous punk bands
+    Resumen de las bandas de punk más famosas del Reino Unido
   </caption>
   <thead>
     <tr>
-      <th scope="col">Band</th>
-      <th scope="col">Year formed</th>
-      <th scope="col">No. of Albums</th>
-      <th scope="col">Most famous song</th>
+      <th scope="col">Banda</th>
+      <th scope="col">Año de formación</th>
+      <th scope="col">N.º de álbumes</th>
+      <th scope="col">Canción más famosa</th>
     </tr>
   </thead>
   <tbody>
@@ -105,7 +103,7 @@ Comencemos por ver una tabla HTML típica. Bueno, digo típica porque la mayorí
   </tbody>
   <tfoot>
     <tr>
-      <th scope="row" colspan="2">Total albums</th>
+      <th scope="row" colspan="2">Total de álbumes</th>
       <td colspan="2">77</td>
     </tr>
   </tfoot>
@@ -119,10 +117,10 @@ La tabla está bien marcada, es fácil de estilizar y accesible, gracias a carac
 Necesitamos usar algo de CSS para arreglar esto. Puedes aplicar estilos a una tabla de la forma que quieras usando CSS. Por ejemplo, creamos este diseño de aspecto bastante "punk":
 
 ```css hidden live-sample___punk-style
-/* font import */
+/* importación de fuentes */
 @import "https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap";
 
-/* spacing */
+/* espaciado */
 table {
   table-layout: fixed;
   width: 100%;
@@ -155,7 +153,7 @@ td {
   padding: 20px;
 }
 
-/* typography */
+/* tipografía */
 html {
   font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif;
 }
@@ -181,7 +179,7 @@ tfoot th {
   text-align: right;
 }
 
-/* graphics */
+/* gráficos */
 thead,
 tfoot {
   background: url("https://mdn.github.io/learning-area/css/styling-boxes/styling-tables/leopardskin.jpg");
@@ -212,7 +210,7 @@ table {
   background-color: #ff33cc;
 }
 
-/* caption */
+/* título */
 caption {
   font-family: "Rock Salt", cursive;
   padding: 20px;
@@ -307,7 +305,7 @@ tfoot tr :nth-child(2) {
 }
 ```
 
-Aquí hemos usado la pseudoclase {{cssxref(":nth-child")}}; un selector útil que te permite seleccionar un hijo numerado específico de un elemento, o una secuencia específica. Aquí la usamos para seleccionar elementos `<td>` específicos dentro de los elementos <th>.
+Usamos la pseudoclase {{cssxref(":nth-child")}} para seleccionar elementos según su posición entre sus hermanos. Por ejemplo, `tr :nth-child(2)` equivale a `tr *:nth-child(2)`. El espacio es un [combinador descendiente](/es/docs/Web/CSS/Reference/Selectors/Descendant_combinator), así que el selector coincide con cualquier descendiente de un `<tr>` que sea el segundo hijo de su padre. En la primera declaración del fragmento anterior, coincide con la segunda celda de cada fila.
 
 Fíjate en que también hemos establecido anchos específicos en las filas de la tabla, con las filas que contienen texto configuradas mucho más anchas que las que contienen números. Esta es una buena idea — las filas que contienen más contenido necesitan más espacio para tener la mayor posibilidad de que su contenido quede en una sola línea. Las filas que contienen menos contenido no necesitan tanto espacio para mostrar sus datos, y de hecho, si les das mucho espacio, los datos se pierden un poco en el espacio y por lo tanto son más difíciles de leer.
 
@@ -317,7 +315,7 @@ También deberíamos asegurarnos de que nuestros elementos de datos estén aline
 th,
 td {
   vertical-align: top;
-  padding: 0.3em;
+  padding: 0.6em;
 }
 ```
 
@@ -358,7 +356,9 @@ tbody tr:nth-child(odd) {
 }
 ```
 
-Anteriormente viste el selector {{cssxref(":nth-child")}} usado para seleccionar elementos hijo específicos. También se le puede dar una fórmula como parámetro, de modo que seleccione una secuencia de elementos. La fórmula `2n+1` seleccionaría todos los hijos con número impar (1, 3, 5, etc.) y la fórmula `2n` seleccionaría todos los hijos con número par (2, 4, 6, etc.) Hemos usado la palabra clave `odd` en nuestro código, que es un atajo para la fórmula `2n+1` (`even` es el atajo para `2n`).
+Los [selectores de alineación](#alineación) aplican `:nth-child()` a los elementos dentro de un `<tr>`. En `tbody tr:nth-child(odd)`, la pseudoclase está unida a `tr`, así que coincide con las filas dentro de un `<tbody>` que ocupan posiciones impares entre sus hermanos.
+
+La palabra clave `odd` es una abreviatura de la fórmula `2n+1`, que coincide con las posiciones 1, 3, 5, etc. La palabra clave `even` es una abreviatura de `2n`, que coincide con las posiciones 2, 4, 6, etc.
 
 De nuevo, no olvides guardar y actualizar para ver el resultado.
 
