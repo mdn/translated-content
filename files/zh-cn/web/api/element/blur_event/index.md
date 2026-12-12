@@ -7,6 +7,8 @@ slug: Web/API/Element/blur_event
 
 当一个元素失去焦点的时候 blur 事件被触发。它和 [`focusout`](/zh-CN/docs/Web/API/Element/focusout_event) 事件的主要区别是 focusout 支持冒泡。
 
+移除当前获得焦点的元素会使其失去焦点。在 Chrome 中，这会在被移除的元素上触发 `blur` 事件。在 Firefox 中，此时不会触发 `blur` 事件。
+
 ## 常规信息
 
 - 规范
@@ -27,17 +29,17 @@ slug: Web/API/Element/blur_event
 
 ## 属性
 
-| 属性                               | 类型                                  | 描述                                         |
-| ---------------------------------- | ------------------------------------- | -------------------------------------------- |
-| `target` {{readonlyInline}}        | {{domxref("EventTarget")}}            | 产生该事件的对象 (DOM 树中最顶级的那个对象). |
-| `type` {{readonlyInline}}          | {{jsxref("String")}}                  | 事件类型。                                   |
-| `bubbles` {{readonlyInline}}       | {{jsxref("Boolean")}}                 | 该事件是否冒泡。                             |
-| `cancelable` {{readonlyInline}}    | {{jsxref("Boolean")}}                 | 该事件是否可取消默认行为。                   |
-| `relatedTarget` {{readonlyInline}} | {{domxref("EventTarget")}} (DOM 元素) | 无                                           |
+| 属性                               | 类型                       | 描述                              |
+| ---------------------------------- | -------------------------- | --------------------------------- |
+| `target` {{readonlyInline}}        | {{domxref("EventTarget")}} | 失去焦点的元素。                  |
+| `type` {{readonlyInline}}          | {{jsxref("String")}}       | 事件类型。                        |
+| `bubbles` {{readonlyInline}}       | {{jsxref("Boolean")}}      | 该事件是否冒泡。                  |
+| `cancelable` {{readonlyInline}}    | {{jsxref("Boolean")}}      | 该事件是否可取消默认行为。        |
+| `relatedTarget` {{readonlyInline}} | {{domxref("EventTarget")}} | 获得焦点的对象，也可能为 `null`。 |
 
 ## 事件代理
 
-有两种方法来为这个事件实现事件代理：在支持 `focusout` 事件的浏览器中使用 focusout 事件（除了 FireFox 以外的浏览器都支持 focusout）或者通过设置 [`addEventListener`](/zh-CN/docs/Web/API/EventTarget/addEventListener) 方法的第三个参数 "useCapture" 为 `true：`
+要在祖先元素上处理后代元素的失焦，可以监听会冒泡的 [`focusout`](/zh-CN/docs/Web/API/Element/focusout_event) 事件。也可以监听 `blur`，并将 [`addEventListener()`](/zh-CN/docs/Web/API/EventTarget/addEventListener) 的第三个参数设为 `true`，以便在捕获阶段处理该事件。
 
 ### HTML
 
