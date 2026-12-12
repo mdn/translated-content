@@ -3,10 +3,10 @@ title: "IntersectionObserver: delay プロパティ"
 short-title: delay
 slug: Web/API/IntersectionObserver/delay
 l10n:
-  sourceCommit: 707183bfb6cffe53650c03e7e7c369ad089f55ae
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
-{{APIRef("Intersection Observer API")}}{{SeeCompatTable}}
+{{APIRef("Intersection Observer API")}}
 
 **`delay`** は {{domxref("IntersectionObserver")}} インターフェイスの読み取り専用プロパティで、このオブザーバーからの通知間の最小遅延を示します。
 
