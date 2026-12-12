@@ -2,7 +2,7 @@
 title: Intl.DurationFormat
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 **`Intl.DurationFormat`** 은 언어에 맞는 지속 시간 서식을 지원하는 객체입니다.
@@ -58,7 +58,7 @@ new Intl.DurationFormat("en", { style: "short" }).format(duration);
 
 // 서식 옵션을 "narrow"으로 설정하고, 로케일을 "pt"로 설정
 new Intl.DurationFormat("pt", { style: "narrow" }).format(duration);
-// "1h 46 min 40s"
+// "1 h 46 min 40 s"
 ```
 
 ## 명세서
