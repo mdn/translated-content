@@ -3,10 +3,10 @@ title: Int16Array() コンストラクター
 short-title: Int16Array()
 slug: Web/JavaScript/Reference/Global_Objects/Int16Array/Int16Array
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Int16Array()`** コンストラクターは、新しい {{jsxref("Int32Array")}} オブジェクトを生成します。初期化データが明示的に指定されていない場合、内容は `0` に初期化されます。
+**`Int16Array()`** コンストラクターは、新しい {{jsxref("Int16Array")}} オブジェクトを生成します。初期化データが明示的に指定されていない場合、内容は `0` に初期化されます。
 
 ## 構文
 
@@ -26,11 +26,11 @@ new Int16Array(buffer, byteOffset, length)
 
 ### 引数
 
-[`TypedArray`](/ja/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#引数)を参照してください。
+[`TypedArray`](/ja/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#引数) を参照してください。
 
 ### 例外
 
-[`TypedArray`](/ja/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#例外)を参照してください。
+[`TypedArray`](/ja/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#例外) を参照してください。
 
 ## 例
 
@@ -76,7 +76,7 @@ console.log(int16FromIterable);
 
 ## 関連情報
 
-- [`Int16Array` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [`Int16Array` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("TypedArray")}}
 - {{jsxref("ArrayBuffer")}}
