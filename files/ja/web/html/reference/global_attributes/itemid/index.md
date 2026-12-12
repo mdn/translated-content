@@ -1,9 +1,9 @@
 ---
-title: HTML itemid グローバル属性
+title: "`itemid` グローバル属性"
 short-title: itemid
 slug: Web/HTML/Reference/Global_attributes/itemid
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`itemid`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、アイテムの固有でグローバルな識別子の形でマイクロデータを提供します。
