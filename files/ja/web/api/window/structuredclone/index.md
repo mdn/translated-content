@@ -3,7 +3,7 @@ title: "Window: structuredClone() メソッド"
 short-title: structuredClone()
 slug: Web/API/Window/structuredClone
 l10n:
-  sourceCommit: 8b6cec0ceff01e7a9d6865cf5306788e15cce4b8
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("HTML DOM")}}
@@ -85,12 +85,12 @@ console.log(uInt8Array.byteLength); // 0
 ```
 
 任意の数のオブジェクトを複製し、それらのオブジェクトの任意のサブセットを移譲することができます。
-例えば、このコードでは、渡された値から `arrayBuffer` を移譲しますが、`arrayBuffer2` は移譲しません。
+例えば、このコードでは、渡された値から `arrayBuffer1` を移譲しますが、`arrayBuffer2` は移譲しません。
 
 ```js
 const transferred = structuredClone(
-  { x: { y: { z: arrayBuffer, w: arrayBuffer2 } } },
-  { transfer: [arrayBuffer] },
+  { x: { y: { z: arrayBuffer1, w: arrayBuffer2 } } },
+  { transfer: [arrayBuffer1] },
 );
 ```
 
@@ -148,6 +148,5 @@ const int32View1 = new Int32Array(object1.buffer);
 
 ## 関連情報
 
-- [`structuredClone` のポリフィル](https://github.com/zloirock/core-js#structuredclone)は [`core-js`](https://github.com/zloirock/core-js) にあります
+- [`structuredClone` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/structured-clone)
 - [構造化複製アルゴリズム](/ja/docs/Web/API/Web_Workers_API/Structured_clone_algorithm)
-- [構造化クローンのポリフィル](https://github.com/ungap/structured-clone)

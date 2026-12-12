@@ -3,7 +3,7 @@ title: "NodeList: forEach() メソッド"
 short-title: forEach()
 slug: Web/API/NodeList/forEach
 l10n:
-  sourceCommit: 312081aabba3885b35a81107b3c2fc53428896c5
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("DOM")}}
@@ -72,6 +72,6 @@ list.forEach(function (currentValue, currentIndex, listObj) {
 
 ## 関連情報
 
-- [`NodeList.prototype.forEach` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterable-dom-collections)
+- [`NodeList.prototype.forEach` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>
 - {{domxref("Node")}}
 - {{domxref("NodeList")}}

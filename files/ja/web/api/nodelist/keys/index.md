@@ -3,7 +3,7 @@ title: "NodeList: keys() メソッド"
 short-title: keys()
 slug: Web/API/NodeList/keys
 l10n:
-  sourceCommit: 312081aabba3885b35a81107b3c2fc53428896c5
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("DOM")}}
@@ -15,6 +15,10 @@ l10n:
 ```js-nolint
 keys()
 ```
+
+### 引数
+
+なし。
 
 ## 返値
 
@@ -42,11 +46,15 @@ for (const key of list.keys()) {
 
 結果は次の通りです。
 
-```
+```plain
 0
 1
 2
 ```
+
+## 仕様書
+
+{{Specifications}}
 
 ## ブラウザーの互換性
 
@@ -54,6 +62,6 @@ for (const key of list.keys()) {
 
 ## 関連情報
 
-- [`NodeList.prototype.keys` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterable-dom-collections)
+- [`NodeList.prototype.keys` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>
 - {{domxref("Node")}}
 - {{domxref("NodeList")}}
