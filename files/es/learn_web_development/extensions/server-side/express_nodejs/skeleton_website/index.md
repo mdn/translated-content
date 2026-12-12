@@ -349,7 +349,7 @@ Llegados a este punto, tenemos un proyecto esqueleto completo. El sitio web toda
      ```
 
      > [!NOTE]
-     > Este tutorial no cubre los comandos de PowerShell (los comandos "Windows" indicados asumen que usas el símbolo del sistema de Windows).
+     > En el resto de este tutorial no se incluyen los comandos de PowerShell (los comandos "Windows" indicados asumen que usas el símbolo del sistema de Windows).
 
    - En macOS o Linux, usa este comando:
 
