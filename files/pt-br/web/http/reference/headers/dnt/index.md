@@ -57,7 +57,7 @@ navigator.doNotTrack; // "0" or "1"
 - Cabeçalho {{HTTPHeader("Tk")}}
 - [Do Not Track no Wikipedia](https://en.wikipedia.org/wiki/Do_Not_Track)
 - [What Does the "Track" in "Do Not Track" Mean? – EFF](https://www.eff.org/deeplinks/2011/02/what-does-track-do-not-track-mean)
-- [donottrack.us](https://donottrack.us/)
+- [Do Not Track na EFF](https://www.eff.org/issues/do-not-track)
 - Ajuda das configurações DNT dos navegadores:
   - [Firefox](https://www.mozilla.org/pt-BR/firefox/dnt/)
   - [Chrome](https://support.google.com/chrome/answer/2790761)
