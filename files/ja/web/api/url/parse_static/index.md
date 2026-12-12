@@ -3,10 +3,10 @@ title: "URL: parse() 静的メソッド"
 short-title: parse()
 slug: Web/API/URL/parse_static
 l10n:
-  sourceCommit: 216794e76611c18e53222bb8efa570e898e990de
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
-{{ApiRef("URL API")}}
+{{APIRef("URL API")}} {{AvailableInWorkers}}
 
 **`URL.parse()`** は {{domxref("URL")}} インターフェイスの静的メソッドで、引数で定義された {{domxref("URL")}} を表す、新たに作成された URL オブジェクトを返します。
 
@@ -34,7 +34,8 @@ URL.parse(url, base)
     親ディレクトリーおよびカレントディレクトリーへの相対参照は、`base` URL のカレントディレクトリーを基準として解決されます。
     ルートへの相対参照は、`base` のオリジンを基準として解決されます。 詳細については、[相対参照の URL への解決](/ja/docs/Web/API/URL_API/Resolving_relative_references)を参照してください。
 
-> **Note:** `url` および `base` 引数は、渡した値が例えば {{domxref("HTMLAnchorElement")}} や {{domxref("HTMLAreaElement")}} 要素など、何であれそれぞれ文字列化されます。文字列を受け入れる他の Web API と同様です。
+> [!NOTE]
+> `url` および `base` 引数は、渡した値が例えば {{domxref("HTMLAnchorElement")}} や {{domxref("HTMLAreaElement")}} 要素など、何であれそれぞれ文字列化されます。文字列を受け入れる他の Web API と同様です。
 > 具体的には、どちらかの引数に既存の {{domxref("URL")}} オブジェクトを使用することができます。そのオブジェクトの {{domxref("URL.href", "href")}} プロパティから文字列化されます。
 
 ### 返値
@@ -119,7 +120,7 @@ if ("parse" in URL) {
 
 それぞれのチェックを以下に表示します。
 
-{{EmbedLiveSample('URL.parse()', '100%')}}
+{{EmbedLiveSample('using_url.parse', '100%')}}
 
 ## 仕様書
 
@@ -132,4 +133,4 @@ if ("parse" in URL) {
 ## 関連情報
 
 - [`URL()` コンストラクター](/ja/docs/Web/API/URL/URL): 渡された引数が不正な引数を定義している場合は例外が発生します。
-- [`URL.parse()` のポリフィル](https://github.com/zloirock/core-js#url-and-urlsearchparams) が [`core-js`](https://github.com/zloirock/core-js) で利用できます
+- [`URL.parse()` のポリフィル](https://core-js.io/docs/features/web-standards/url)<sup>(英語)</sup> が [`core-js`](https://core-js.io/) で利用できます
