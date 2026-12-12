@@ -2,7 +2,7 @@
 title: <set>
 slug: Web/SVG/Reference/Element/set
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<set>`** は [SVG](/ja/docs/Web/SVG) の要素で、指定した時間だけ属性の値を設定するという単純な意味を提供します。
@@ -17,6 +17,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("to")}}
   - : この属性は、アニメーションの再生時間の間、対象とする属性に適用する値を定義します。値は、対象とする属性の要求と一致しなければなりません。
