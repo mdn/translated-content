@@ -46,7 +46,7 @@ second.onchange = function () {
 };
 ```
 
-Pour l'exemple en entier, voir [Basic dedicated worder example](https://github.com/mdn/simple-web-worker) ([démonstration](https://mdn.github.io/simple-web-worker/)).
+Voir [l’exemple complet de worker dédié](https://github.com/mdn/dom-examples/tree/main/web-workers/simple-web-worker) ([démonstration](https://mdn.github.io/dom-examples/web-workers/simple-web-worker/)).
 
 > [!NOTE]
 > `postMessage()` peut n'envoyer qu'un objet à la fois. Comme ci-dessus, si vous voulez envoyez plusieurs valeurs, vous pouvez utiliser un tableau.
