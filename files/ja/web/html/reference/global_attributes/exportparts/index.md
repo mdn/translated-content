@@ -3,7 +3,7 @@ title: "`exportparts` グローバル属性"
 short-title: exportparts
 slug: Web/HTML/Reference/Global_attributes/exportparts
 l10n:
-  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`exportparts`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes) では、ネストした{{Glossary("shadow tree", "シャドウツリー")}}内に存在する要素をパーツ (`part`) 名でエクスポートして、そのスタイルを選択できるようにすることができます。
@@ -60,6 +60,17 @@ l10n:
 </card-component>
 ```
 
+#### CSS
+
+`<card-component>` シャドウツリーの各部分のスタイルを、 {{cssxref("::part")}} 擬似要素を使用して設定します。
+
+```css
+::part(body) {
+  color: red;
+  font-style: italic;
+}
+```
+
 #### JavaScript
 
 JavaScript を使用して、上記の HTML で定義したウェブコンポーネントを定義します。
@@ -78,17 +89,6 @@ customElements.define(
     }
   },
 );
-```
-
-#### CSS
-
-`<card-component>` シャドウツリーの各部分のスタイルを、 {{cssxref("::part")}} 擬似要素を使用して設定します。
-
-```css
-::part(body) {
-  color: red;
-  font-style: italic;
-}
 ```
 
 #### 結果
@@ -151,6 +151,32 @@ customElements.define(
 </card-component>
 ```
 
+#### CSS
+
+以下の CSS は、`<card-component>` の部分を、直接および `<card-wrapper>` 内に入れ子にした場合の両方でターゲットにします。
+
+```css
+h2 {
+  background-color: #dedede;
+}
+
+card-wrapper,
+card-component {
+  border: 1px dashed blue;
+  width: fit-content;
+}
+
+::part(body) {
+  color: red;
+  font-style: italic;
+}
+
+::part(header),
+::part(footer) {
+  font-weight: bold;
+}
+```
+
 #### JavaScript
 
 ```js hidden
@@ -183,32 +209,6 @@ customElements.define(
     }
   },
 );
-```
-
-#### CSS
-
-これで、`<card-wrapper>` 内に次のように入れ子にした場合、`<card-component>` の部分を直接対象とすることができます。
-
-```css
-h2 {
-  background-color: #dedede;
-}
-
-card-wrapper,
-card-component {
-  border: 1px dashed blue;
-  width: fit-content;
-}
-
-::part(body) {
-  color: red;
-  font-style: italic;
-}
-
-::part(header),
-::part(footer) {
-  font-weight: bold;
-}
 ```
 
 #### 結果
@@ -256,6 +256,22 @@ card-component {
 </template>
 ```
 
+#### CSS
+
+`<card-wrapper>` 内から `<card-component>` の部分をターゲットにすると、公開されているパーツ名を使用してエクスポートされた部分のみスタイルを設定できます。
+
+```css
+/* エクスポートされたパーツ名を選択 */
+::part(card__header) {
+  font-weight: bold;
+}
+/* 何も選択しない。これらのパーツ名はエクスポートされていない */
+::part(footer),
+::part(body) {
+  font-weight: bold;
+}
+```
+
 #### JavaScript
 
 ```js hidden
@@ -288,22 +304,6 @@ customElements.define(
     }
   },
 );
-```
-
-#### CSS
-
-`<card-wrapper>` 内から `<card-component>` の部分をターゲットとして、エクスポートされた部分のみ、公開されている部分名を使用してスタイルを設定することができます。
-
-```css
-/* エクスポートするパーツの名前を選択 */
-::part(card__header) {
-  font-weight: bold;
-}
-/* 何も選択しない。これらのパーツ名はエクスポートされていない */
-::part(footer),
-::part(body) {
-  font-weight: bold;
-}
 ```
 
 #### 結果
