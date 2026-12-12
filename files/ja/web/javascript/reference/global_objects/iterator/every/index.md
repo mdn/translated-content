@@ -3,10 +3,10 @@ title: Iterator.prototype.every()
 short-title: every()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/every
 l10n:
-  sourceCommit: 76972cdb4d87dd72e0a2a3146af07d82c7ef7d67
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`every()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、 {{jsxref("Array.prototype.every()")}} と似ています。指定されたテスト関数の条件を満たさない要素が見つかった場合は、`false` を返します。それ以外の場合、つまりそのような要素が見つからないままイテレーターが終了した場合は、`true` を返します。
+**`every()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、{{jsxref("Array.prototype.every()")}} と似ています。指定されたテスト関数の条件を満たさない要素が見つかった場合は、`false` を返します。それ以外の場合、つまりそのような要素が見つからないままイテレーターが終了した場合は、`true` を返します。
 
 ## 構文
 
@@ -17,7 +17,7 @@ every(callbackFn)
 ### 引数
 
 - `callbackFn`
-  - : このイテレーターによって生成された各要素に対して実行する関数。要素が試験に合格したことを示す[真値](/ja/docs/Glossary/Truthy)、またはそうでなければ[偽値](/ja/docs/Glossary/Falsy)を返さなければなりません。この関数は、以下の引数とともに呼び出されます。
+  - : このイテレーターによって生成された各要素に対して実行する関数。要素がテストに合格したことを示す[真値](/ja/docs/Glossary/Truthy)、またはそうでなければ[偽値](/ja/docs/Glossary/Falsy)を返さなければなりません。この関数は、以下の引数とともに呼び出されます。
     - `element`
       - : 処理中の現在の要素です。
     - `index`
@@ -29,11 +29,11 @@ every(callbackFn)
 
 ## 解説
 
-`every()` はイテレーターを反復処理し、各要素に対して一度ずつ `callbackFn` 関数を呼び出します。 コールバック関数が偽値を返した場合は、ただちに `false` を返します。そうでない場合は、イテレーターの最後まで反復処理を行い、 `true` を返します。 `every()` が `false` を返した場合、そのイテレーターの `return()` メソッドを呼び出して終了します。
+`every()` はイテレーターを反復処理し、各要素に対して一度ずつ `callbackFn` 関数を呼び出します。コールバック関数が偽値を返した場合は、ただちに `false` を返します。そうでない場合は、イテレーターの最後まで反復処理を行い、`true` を返します。`every()` が `false` を返した場合、そのイテレーターの `return()` メソッドを呼び出して終了します。
 
 イテレーターヘルパーの主な利点は、配列メソッドよりも「遅延的」であるということです。つまり、要求されたときにのみ次の値を生成するという意味です。これにより、不必要なコンピューター処理を避けることができ、また無限イテレーターでも使用することができます。無限イテレーターでは、`every()` は最初の偽値が得られるとすぐに `false` を返します。もし `callbackFn` が常に真値を返した場合、メソッドは終了しません。
 
-`every()` を呼び出すと、メソッドが早期に終了した場合でも、常にその元となるイテレーターが閉じられます。 イテレーターが未完了の状態で残されることはありません。
+`every()` を呼び出すと、メソッドが早期に終了した場合でも、常にその元となるイテレーターが閉じられます。イテレーターが未完了の状態で残されることはありません。
 
 ## 例
 
@@ -75,7 +75,7 @@ console.log(seq.next()); // { value: undefined, done: true }
 
 ## 関連情報
 
-- [`Iterator.prototype.every` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-helpers)
+- [`Iterator.prototype.every` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.every` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.prototype.find()")}}

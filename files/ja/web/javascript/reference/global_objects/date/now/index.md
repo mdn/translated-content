@@ -3,7 +3,7 @@ title: Date.now()
 short-title: now()
 slug: Web/JavaScript/Reference/Global_Objects/Date/now
 l10n:
-  sourceCommit: 91b5a448a517239876a4bc92640bbbf29e30b106
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Date.now()`** は静的メソッドで、 UTC (協定世界時) で 1970 年 1 月 1 日の夜半と定義されている[元期](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date#元期、タイムスタンプ、無効な日時)からの経過時間を、ミリ秒単位で返します。
@@ -47,12 +47,12 @@ Date.now()
 
 タイムスタンプは常にミリ秒単位の整数であるため、その分解能はすべてのコンテキストにおいて 1 ミリ秒に制限されます。これにより、基本的なセキュリティおよびプライバシーの要件はすでに満たされています。
 
-Firefox では、`privacy.reduceTimerPrecision` 設定はデフォルトで有効になっています。デフォルト設定では、タイムスタンプの分解能は 1 ms です。`privacy.resistFingerprinting` が有効になっている場合、丸め間隔は 16.667 ms または `privacy.resistFingerprinting.reduceTimerPrecision.microseconds` で設定された間隔のうち、いずれか大きい方となります。最終的な出力は整数に丸められます。
+Firefox では、`privacy.reduceTimerPrecision` 設定はデフォルトで有効になっています。デフォルト設定では、タイムスタンプの分解能は 1ms です。`privacy.resistFingerprinting` が有効になっている場合、丸め間隔は 16.667ms または `privacy.resistFingerprinting.reduceTimerPrecision.microseconds` で設定された間隔のうち、いずれか大きい方となります。最終的な出力は整数に丸められます。
 
 例えば、Firefox では次のような値が考えられます。
 
 ```js
-// デフォルト設定での時間の精度の低下 (1 ms)
+// デフォルト設定での時間の精度の低下 (1ms)
 Date.now();
 // 取りうる値:
 // 1519211809934
@@ -93,7 +93,7 @@ console.log(`経過時間: ${Date.now() - start} ms`);
 
 ## 関連情報
 
-- [`Date.now` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-date)
+- [`Date.now` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/date)
 - {{domxref("Performance.now()")}}
 - {{domxref("console/time_static", "console.time()")}}
 - {{domxref("console/timeEnd_static", "console.timeEnd()")}}

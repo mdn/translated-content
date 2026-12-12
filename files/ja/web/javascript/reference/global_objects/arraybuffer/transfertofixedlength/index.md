@@ -3,7 +3,7 @@ title: ArrayBuffer.prototype.transferToFixedLength()
 short-title: transferToFixedLength()
 slug: Web/JavaScript/Reference/Global_Objects/ArrayBuffer/transferToFixedLength
 l10n:
-  sourceCommit: 16f462ee43bbd7fd39561a480e3e323d1c542966
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`transferToFixedLength()`** は {{jsxref("ArrayBuffer")}} インスタンスのメソッドで、このバッファと同じバイト内容を持つサイズ変更不可能な新しい `ArrayBuffer` を作成し、その後でこのバッファを分離します。
@@ -79,7 +79,7 @@ console.log(view2[7]); // 4
 
 ## 関連情報
 
-- [`ArrayBuffer.prototype.transferToFixedLength` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#arraybufferprototypetransfer-and-friends)
+- [`ArrayBuffer.prototype.transferToFixedLength` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [es-shims による `ArrayBuffer.prototype.transferToFixedLength` のポリフィル](https://www.npmjs.com/package/arraybuffer.prototype.transfertofixedlength)
 - {{jsxref("ArrayBuffer")}}
 - {{jsxref("ArrayBuffer.prototype.detached")}}

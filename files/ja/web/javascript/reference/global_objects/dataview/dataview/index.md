@@ -3,10 +3,10 @@ title: DataView() コンストラクター
 short-title: DataView()
 slug: Web/JavaScript/Reference/Global_Objects/DataView/DataView
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`DataView()`** コンストラクターは、 {{jsxref("DataView")}} オブジェクトを生成します。
+**`DataView()`** コンストラクターは、{{jsxref("DataView")}} オブジェクトを生成します。
 
 {{InteractiveExample("JavaScript デモ: DataView() constructor")}}
 
@@ -32,7 +32,7 @@ new DataView(buffer, byteOffset, byteLength)
 ```
 
 > [!NOTE]
-> `DataView()` は [`new`](/ja/docs/Web/JavaScript/Reference/Operators/new) 付きでのみ構築できます。`new` 無しで呼び出そうとすると、{{jsxref("TypeError")}} が発生します。
+> `DataView()` は [`new`](/ja/docs/Web/JavaScript/Reference/Operators/new) 付きでのみ構築できます。`new` なしで呼び出そうとすると、{{jsxref("TypeError")}} が発生します。
 
 ### 引数
 
@@ -74,5 +74,5 @@ view.getInt16(1); // 42
 
 ## 関連情報
 
-- [`DataView` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [`DataView` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - {{jsxref("DataView")}}

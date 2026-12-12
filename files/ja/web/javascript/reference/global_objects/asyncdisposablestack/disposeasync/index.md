@@ -3,10 +3,10 @@ title: AsyncDisposableStack.prototype.disposeAsync()
 short-title: disposeAsync()
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/disposeAsync
 l10n:
-  sourceCommit: 7a5b580a28a0b1a33e42e9fb81c8234994ec0e36
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("AsyncDisposableStack")}} インスタンスの **`disposeAsync()`** メソッドは、登録されているすべてのディスポーザーを登録順とは逆の順序で呼び出し、各ディスポーザーの完了を待ってから次のディスポーザーを呼び出すことで、このスタックを破棄します。スタックがすでに解放されている場合、このメソッドは何も行いません。
+**`disposeAsync()`** は {{jsxref("AsyncDisposableStack")}} インスタンスのメソッドで、登録されているすべてのディスポーザーを登録順とは逆の順序で呼び出し、各ディスポーザーの完了を待ってから次のディスポーザーを呼び出すことで、このスタックを破棄します。スタックがすでに破棄されている場合、このメソッドは何も行いません。
 
 これは、スコープ終了時に `await using disposer = new AsyncDisposableStack()` と同じ処理を実行します。スコープ終了時以外の場所でクリーンアップが必要な場合に使用できます。
 
@@ -26,10 +26,10 @@ disposeAsync()
 
 ### 例外
 
-`disposeAsync()` は同期的にエラーをスローすることはありません。返されるプロミスは、次のいずれかのエラーで拒否される可能性があります。
+`disposeAsync()` は同期的にエラーを発生することはありません。返されるプロミスは、次のいずれかのエラーで拒否される可能性があります。
 
 - {{jsxref("SuppressedError")}}
-  - : スタック内の複数のディスポーザーがエラーをスローした場合に発生します。 エラーが 1 つだけの場合は、そのエラーがそのまま再スローされます。追加のエラーごとに新しい {{jsxref("SuppressedError")}} が作成され、元のエラーは `suppressed` プロパティに、新しいエラーは `error` プロパティに設定されます。
+  - : スタック内の複数のディスポーザーでエラーが発生した場合に発生します。エラーが 1 つだけの場合は、そのエラーがそのまま再発生されます。追加のエラーごとに新しい {{jsxref("SuppressedError")}} が作成され、元のエラーは `suppressed` プロパティに、新しいエラーは `error` プロパティに設定されます。
 
 ## 例
 
@@ -68,7 +68,7 @@ async function doSomething() {
   // 次の順序でログ出力されます:
   // Deferred disposer
   // Resource disposed
-  // Resource disposed via Symbol.dispose
+  // Resource disposed via Symbol.asyncDispose
 }
 
 doSomething();
@@ -84,6 +84,7 @@ doSomething();
 
 ## 関連情報
 
+- [`AsyncDisposableStack.prototype.disposeAsync` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("AsyncDisposableStack")}}
 - {{jsxref("AsyncDisposableStack.prototype.adopt()")}}

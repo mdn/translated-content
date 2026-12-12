@@ -3,7 +3,7 @@ title: AsyncIterator.prototype[Symbol.asyncDispose]()
 short-title: "[Symbol.asyncDispose]()"
 slug: Web/JavaScript/Reference/Global_Objects/AsyncIterator/Symbol.asyncDispose
 l10n:
-  sourceCommit: 99e4e41ce89ef69db3d08766296699f342c5a8ff
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{jsxref("AsyncIterator")}} インスタンスの **`[Symbol.asyncDispose]()`** メソッドは、_非同期破棄プロトコル_ を実装しており、{{jsxref("Statements/await_using", "await using")}} とともに使用したときに、そのインスタンスを破棄できるようにします。このメソッドは、`this` の `return()` メソッドが存在する場合、それを呼び出してその結果を待機します。
@@ -60,7 +60,7 @@ doSomething();
 
 ## 関連情報
 
-- [`AsyncIterator.prototype[Symbol.asyncDispose]` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#explicit-resource-management)
+- [`AsyncIterator.prototype[Symbol.asyncDispose]` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("Symbol.asyncDispose")}}
 - {{jsxref("Statements/await_using", "await using")}}
