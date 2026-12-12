@@ -3,7 +3,7 @@ title: Object.hasOwn()
 short-title: hasOwn()
 slug: Web/JavaScript/Reference/Global_Objects/Object/hasOwn
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Object.hasOwn()`** は静的メソッドで、指定されたオブジェクトが、指定されたプロパティを自身のプロパティとして持っている場合に `true` を返します。そのプロパティが継承されている場合、または存在しない場合、このメソッドは `false` を返します。
@@ -161,7 +161,7 @@ console.log(Object.hasOwn(foo, "prop")); // true
 
 ## 関連情報
 
-- [`Object.hasOwn` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.hasOwn` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [es-shims による `Object.hasOwn` のポリフィル](https://www.npmjs.com/package/object.hasown)
 - {{jsxref("Object.prototype.hasOwnProperty()")}}
 - [プロパティの列挙可能性と所有権](/ja/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties)

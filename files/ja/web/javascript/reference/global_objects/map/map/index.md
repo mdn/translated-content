@@ -3,7 +3,7 @@ title: Map() コンストラクター
 short-title: Map()
 slug: Web/JavaScript/Reference/Global_Objects/Map/Map
 l10n:
-  sourceCommit: 1d905454be7d8910d5e3b33f0c22d063fe212816
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Map()`** コンストラクターは、 {{jsxref("Map")}} オブジェクトを生成します。
@@ -45,7 +45,7 @@ const myMap = new Map([
 
 ## 関連情報
 
-- [`Map` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#map)
+- [`Map` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-map)
 - [es-shims による `Map` のポリフィル](https://www.npmjs.com/package/es-map)
 - {{jsxref("Set")}}
 - {{jsxref("WeakMap")}}

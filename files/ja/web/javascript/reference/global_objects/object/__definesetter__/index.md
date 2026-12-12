@@ -3,7 +3,7 @@ title: Object.prototype.__defineSetter__()
 short-title: __defineSetter__()
 slug: Web/JavaScript/Reference/Global_Objects/Object/__defineSetter__
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 > [!NOTE]
@@ -96,7 +96,7 @@ console.log(o.anotherValue); // 5
 
 ## 関連情報
 
-- [`Object.prototype.__defineSetter__` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.prototype.__defineSetter__` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [`Object.prototype.__defineGetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineGetter__)
 - {{jsxref("Functions/set", "set")}}
 - {{jsxref("Object.defineProperty()")}}

@@ -3,7 +3,7 @@ title: Number.isInteger()
 short-title: isInteger()
 slug: Web/JavaScript/Reference/Global_Objects/Number/isInteger
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Number.isInteger()`** は静的メソッドで、渡された値が整数かどうかを判定します。
@@ -85,6 +85,6 @@ Number.isInteger(4500000000000000.1); // true（精度が落ちるため）
 
 ## 関連情報
 
-- [`Number.isInteger` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-number)
+- [`Number.isInteger` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims による `Number.isInteger` のポリフィル](https://www.npmjs.com/package/number.isinteger)
 - {{jsxref("Number")}}

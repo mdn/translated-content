@@ -3,7 +3,7 @@ title: Object.keys()
 short-title: keys()
 slug: Web/JavaScript/Reference/Global_Objects/Object/keys
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Object.keys()`** は静的メソッドで、指定されたオブジェクトが持つプロパティの**名前**の配列を、通常のループで取得するのと同じ順序で返します。
@@ -101,7 +101,7 @@ console.log(Object.keys(100)); // []
 
 ## 関連情報
 
-- [`Object.keys` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.keys` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [es-shims による `Object.keys` のポリフィル](https://www.npmjs.com/package/object-key)
 - [列挙可能性とプロパティの所有権](/ja/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties)
 - {{jsxref("Object.entries()")}}

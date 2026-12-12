@@ -3,7 +3,7 @@ title: JSON.isRawJSON()
 short-title: isRawJSON()
 slug: Web/JavaScript/Reference/Global_Objects/JSON/isRawJSON
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`JSON.isRawJSON()`** は静的メソッドで、ある値が {{jsxref("JSON.rawJSON()")}} から返されるオブジェクトであるかどうかを検査します。
@@ -109,7 +109,7 @@ console.log(
 
 ## 関連情報
 
-- [`JSON.isRawJSON` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#jsonparse-source-text-access)
+- [`JSON.isRawJSON` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/json)
 - {{jsxref("JSON")}}
 - {{jsxref("JSON.stringify()")}}
 - {{jsxref("JSON.rawJSON()")}}

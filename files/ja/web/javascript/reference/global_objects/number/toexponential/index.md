@@ -3,7 +3,7 @@ title: Number.prototype.toExponential()
 short-title: toExponential()
 slug: Web/JavaScript/Reference/Global_Objects/Number/toExponential
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`toExponential()`** は {{jsxref("Number")}} 値のメソッドで、この数値を指数表記で表した文字列を返します。
@@ -36,11 +36,11 @@ toExponential(fractionDigits)
 
 - `fractionDigits` {{optional_inline}}
   - : オプションです。小数点の後の桁数を指定する整数です。
-    既定値はその数を表すのに必要な数の桁です。
+    デフォルト値はその数を表すのに必要な数の桁です。
 
 ### 返値
 
-{{jsxref("Number")}} オブジェクトを、指数表記 (小数点前は 1 桁、小数点の後は `fractionDigits` によって指定された桁で切り捨て) で表した文字列です。
+{{jsxref("Number")}} オブジェクトを、指数表記（小数点前は 1 桁、小数点の後は `fractionDigits` によって指定された桁で切り捨て）で表した文字列です。
 
 ### 例外
 
@@ -81,7 +81,7 @@ console.log((77).toExponential()); // 7.7e+1 と表示
 
 ## 関連情報
 
-- [`Number.prototype.toExponential` の多くのバグ修正を含んだポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-number)
+- [`Number.prototype.toExponential` の多くのバグ修正を含んだポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims による `Number.prototype.toExponential` のポリフィル](https://www.npmjs.com/package/number.prototype.toexponential)
 - {{jsxref("Number.prototype.toFixed()")}}
 - {{jsxref("Number.prototype.toPrecision()")}}
