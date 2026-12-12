@@ -11,7 +11,7 @@ l10n:
 El objetivo de esta prueba de habilidades es ayudarte a evaluar si entiendes las [imágenes y cómo incrustarlas en HTML](/es/docs/Learn_web_development/Core/Structuring_content/HTML_images).
 
 > [!NOTE]
-> Para obtener ayuda, lee nuestra guía de uso de [Pon a prueba tus habilidades](/es/docs/Learn_web_development#pon_a_prueba_tus_habilidades). También puedes contactarnos a través de uno de nuestros [canales de comunicación](/es/docs/MDN/Community/Communication_channels).
+> Para obtener ayuda, lee nuestra guía de uso de [Pon a prueba tus habilidades](/es/docs/Learn_web_development). También puedes contactarnos a través de uno de nuestros [canales de comunicación](/es/docs/MDN/Community/Communication_channels).
 
 ## Imágenes 1
 
@@ -30,11 +30,11 @@ El punto de partida de la tarea se ve así:
 Este es el código de este punto de partida:
 
 ```html live-sample___images-1
-<h1>Basic image embed</h1>
+<h1>Inserción básica de imagen</h1>
 
 <img />
 
-<p>You should see a picture of some blueberries above.</p>
+<p>Deberías ver una foto de unos arándanos arriba.</p>
 ```
 
 <!-- Código CSS compartido/de configuración -->
@@ -71,12 +71,12 @@ El contenido actualizado debería verse así:
 Tu HTML terminado debería verse así:
 
 ```html-nolint live-sample___images-1-finished
-<h1>Basic image embed</h1>
+<h1>Inserción básica de imagen</h1>
 
 <img src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/blueberries.jpg?raw=true"
-     alt="blueberries" width="400" height="273" />
+     alt="arándanos" width="400" height="273" />
 
-<p>You should see a picture of some blueberries above.</p>
+<p>Deberías ver una foto de unos arándanos arriba.</p>
 ```
 
 Calculamos el valor correcto de `height` con el cálculo 400 x 419/615.
@@ -94,11 +94,11 @@ El punto de partida de la tarea se ve así:
 Este es el código de este punto de partida:
 
 ```html live-sample___images-2
-<h1>Basic image title</h1>
+<h1>Título básico de imagen</h1>
 
 <img
   src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/larch.jpg?raw=true"
-  alt="Several tall evergreen trees called larches" />
+  alt="Varios árboles altos de hoja perenne llamados alerces" />
 ```
 
 No incluimos el contenido terminado de esta tarea, porque se ve igual que el punto de partida.
@@ -109,12 +109,12 @@ No incluimos el contenido terminado de esta tarea, porque se ve igual que el pun
 Tu HTML terminado debería verse así:
 
 ```html-nolint live-sample___images-2-finished
-<h1>Basic image title</h1>
+<h1>Título básico de imagen</h1>
 
 <img
   src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/larch.jpg?raw=true"
-  alt="Several tall evergreen trees called larches"
-  title="And now, Number 1, The Larch" />
+  alt="Varios árboles altos de hoja perenne llamados alerces"
+  title="Y ahora, el número 1: el alerce" />
 ```
 
 </details>
@@ -130,14 +130,14 @@ El punto de partida de la tarea se ve así:
 Este es el código de este punto de partida:
 
 ```html live-sample___images-3
-<h1>Image and caption</h1>
+<h1>Imagen y pie de imagen</h1>
 
 <img
   src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/firefox.png?raw=true"
-  alt="An abstract flaming fox wrapping around a blue sphere"
+  alt="Un zorro abstracto en llamas envolviendo una esfera azul"
   width="446"
   height="460" />
-The 2019 Firefox logo
+El logotipo de Firefox de 2019
 ```
 
 ```css hidden live-sample___images-3 live-sample___images-3-finished
@@ -156,15 +156,15 @@ El contenido actualizado debería verse así:
 Tu HTML terminado debería verse así:
 
 ```html live-sample___images-3-finished
-<h1>Image and caption</h1>
+<h1>Imagen y pie de imagen</h1>
 
 <figure>
   <img
     src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/firefox.png?raw=true"
-    alt="An abstract flaming fox wrapping around a blue sphere"
+    alt="Un zorro abstracto en llamas envolviendo una esfera azul"
     width="446"
     height="460" />
-  <figcaption>The 2019 Firefox logo</figcaption>
+  <figcaption>El logotipo de Firefox de 2019</figcaption>
 </figure>
 ```
 
