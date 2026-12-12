@@ -1,9 +1,9 @@
 ---
-title: HTML writingsuggestions グローバル属性
+title: "`writingsuggestions` グローバル属性"
 short-title: writingsuggestions
 slug: Web/HTML/Reference/Global_attributes/writingsuggestions
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: d19dec85109590176f946fcceef48c787d578b1e
 ---
 
 **`writingsuggestions`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、{{glossary("enumerated", "列挙型")}}属性であり、ブラウザーが指定した入力補完を要素のスコープで有効にするかどうかを示します。
@@ -14,7 +14,7 @@ l10n:
 
 ## 構文
 
-対応しているブラウザーでは、入力補完機能は既定では有効になっています。無効にするには、 `writingsuggestions` 属性の値を `false` に設定します。属性の値を `true` に設定するか、値を省略すると、入力補完機能が有効になります。
+対応しているブラウザーでは、入力補完機能はデフォルトでは有効になっています。無効にするには、 `writingsuggestions` 属性の値を `false` に設定します。属性の値を `true` に設定するか、値を省略すると、入力補完機能が有効になります。
 
 入力補完を無効にするには、次のようにします。
 
