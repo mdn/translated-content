@@ -3,10 +3,10 @@ title: AsyncDisposableStack.prototype.adopt()
 short-title: adopt()
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/adopt
 l10n:
-  sourceCommit: 419694495e070daaf466c923b413b3f476740fd6
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("AsyncDisposableStack")}} インスタンスの **`adopt()`** メソッドは、独自の破棄関数を提供することで、非同期破棄プロトコルを実装していない値をスタックに登録します。
+**`adopt()`** は {{jsxref("AsyncDisposableStack")}} インスタンスのメソッドで、独自の破棄関数を提供することで、非同期破棄プロトコルを実装していない値をスタックに登録します。
 
 `adopt()` メソッドの一般的な情報については、{{jsxref("DisposableStack.prototype.adopt()")}} を参照してください。
 
@@ -63,6 +63,7 @@ async function readFile(path) {
 
 ## 関連情報
 
+- [`AsyncDisposableStack.prototype.adopt` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("AsyncDisposableStack")}}
 - {{jsxref("AsyncDisposableStack.prototype.defer()")}}

@@ -3,10 +3,10 @@ title: AsyncDisposableStack.prototype.use()
 short-title: use()
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/use
 l10n:
-  sourceCommit: 419694495e070daaf466c923b413b3f476740fd6
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("AsyncDisposableStack")}} インスタンスの **`use()`** メソッドは、[非同期破棄プロトコル](/ja/docs/Web/JavaScript/Guide/Resource_management) を実装する値をスタックに登録します。
+**`use()`** は {{jsxref("AsyncDisposableStack")}} インスタンスのメソッドで、[非同期破棄プロトコル](/ja/docs/Web/JavaScript/Guide/Resource_management) を実装する値をスタックに登録します。
 
 `use()` メソッドに関する一般的な情報については {{jsxref("DisposableStack.prototype.use()")}} を参照してください。
 
@@ -58,6 +58,7 @@ async function readFileContents(path) {
 
 ## 関連情報
 
+- [`AsyncDisposableStack.prototype.use` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("AsyncDisposableStack")}}
 - {{jsxref("AsyncDisposableStack.prototype.adopt()")}}
