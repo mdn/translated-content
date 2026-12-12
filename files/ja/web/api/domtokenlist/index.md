@@ -2,12 +2,12 @@
 title: DOMTokenList
 slug: Web/API/DOMTokenList
 l10n:
-  sourceCommit: f45409ba2169ff05e433d21aa4ee0424079916b8
+  sourceCommit: 494edeb208c312a26b7f5efb0902799d89a2bb33
 ---
 
 {{APIRef("DOM")}}
 
-**`DOMTokenList`** インターフェイスは、スペースで区切られたトークンのセットを表します。こうしたセットは {{domxref("Element.classList")}} や {{domxref("HTMLLinkElement.relList")}} など、数多くのものから返されるものです。
+**`DOMTokenList`** インターフェイスは、空白で区切られたトークンのセットを表します。こうしたセットは {{domxref("Element.classList")}} や {{domxref("HTMLLinkElement.relList")}} など、数多くのものから返されるものです。
 
 `DOMTokenList` の添字は JavaScript の {{jsxref("Array")}} オブジェクトのように `0` から始まります。 `DOMTokenList` は常に大文字と小文字を区別します。
 
@@ -40,6 +40,8 @@ l10n:
   - : `DOMTokenList` オブジェクトの各要素に対して 1 回ずつ、指定したコールバック関数を実行します。
 - {{domxref("DOMTokenList.keys()")}}
   - : このオブジェクト内に含まれるすべてのキーと値のペアのうち、キーを反復処理することができる{{jsxref("Iteration_protocols", "イテレーター", "", 1)}}を返します。
+- {{domxref("DOMTokenList.toString()")}}
+  - : リストの空白区切りの値を文字列として表した、{{domxref("DOMTokenList.value")}}を返します。
 - {{domxref("DOMTokenList.values()")}}
   - : このオブジェクト内に含まれるすべてのキーと値のペアのうち、値を反復処理することができる{{jsxref("Iteration_protocols", "イテレーター", "", 1)}}を返します。
 
