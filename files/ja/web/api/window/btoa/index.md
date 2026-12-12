@@ -3,7 +3,7 @@ title: "Window: btoa() メソッド"
 short-title: btoa()
 slug: Web/API/Window/btoa
 l10n:
-  sourceCommit: 3e097148b4c6cb9c6d8824275599f855ca63827b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("HTML DOM")}}
@@ -119,7 +119,7 @@ await dataUrlToBytes("data:application/octet-stream;base64,AAEC"); // Uint8Array
 
 ## 関連情報
 
-- [`btoa` のポリフィル](https://github.com/zloirock/core-js#base64-utility-methods) は [`core-js`](https://github.com/zloirock/core-js) で利用できます。
+- [`btoa` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/atob-btoa) は [`core-js`](https://core-js.io/) で利用できます
 - [`data` URL](/ja/docs/Web/URI/Reference/Schemes/data)
 - {{domxref("WorkerGlobalScope.btoa()")}}: 同様のメソッドですが、ワーカースコープのものです。
 - {{domxref("Window.atob()")}}

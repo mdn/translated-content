@@ -3,7 +3,7 @@ title: "Window: setImmediate() メソッド"
 short-title: setImmediate()
 slug: Web/API/Window/setImmediate
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("HTML DOM")}} {{non-standard_header}}
@@ -56,7 +56,7 @@ setImmediate(func, param1, param2, /* …, */ paramN)
 
 ## 関連情報
 
-- [`setImmediate` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#setimmediate)
+- [`setImmediate` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/set-immediate)
 - [Microsoft の `setImmediate` API デモ](https://jphpsf.github.io/setImmediate-shim-demo/)
 - {{DOMxRef("Window.clearImmediate()")}}
 - {{DOMxRef("Window.requestIdleCallback()")}}

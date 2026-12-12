@@ -3,7 +3,7 @@ title: "URLSearchParams: delete() メソッド"
 short-title: delete()
 slug: Web/API/URLSearchParams/delete
 l10n:
-  sourceCommit: ed8ef3722c476fffa19914bef27689e7b2048b0e
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{ApiRef("URL API")}} {{AvailableInWorkers}}
@@ -85,4 +85,4 @@ console.log(`クエリー文字列（変更後）:\t ${params}`);
 
 ## 関連情報
 
-- [`URLSearchParams` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#url-and-urlsearchparams)
+- [`URLSearchParams` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/url)

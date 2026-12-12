@@ -2,16 +2,16 @@
 title: DOMException
 slug: Web/API/DOMException
 l10n:
-  sourceCommit: f45409ba2169ff05e433d21aa4ee0424079916b8
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{ APIRef("DOM") }}
+{{APIRef("DOM")}}{{AvailableInWorkers}}
 
 **`DOMException`** インターフェイスは、Web API のメソッドの呼び出しやプロパティへのアクセスによって異常なイベント（**例外**と呼ばれます）が発生したことを表します。これは基本的に、Web API 内部のエラーの状態を示すものです。
 
 それぞれの例外に**名称**があり、これはエラーまたは異常な状態を特定する "PascalCase" 形式の文字列です。
 
-`DOMException` は{{Glossary("Serializable object", "シリアライズ可能オブジェクト")}}ですので、 {{domxref("structuredClone()")}} で複製したり[ワーカー](/ja/docs/Web/API/Worker)間で {{domxref("Worker.postMessage()", "postMessage()")}} を用いて複製することができたりします。
+`DOMException` は{{Glossary("Serializable object", "シリアライズ可能オブジェクト")}}ですので、{{DOMxRef("Window.structuredClone", "structuredClone()")}} で複製したり、[ワーカー](/ja/docs/Web/API/Worker)間で {{domxref("Worker.postMessage()", "postMessage()")}} を用いてコピーしたりすることができます。
 
 ## コンストラクター
 
@@ -54,10 +54,10 @@ l10n:
   - : オブジェクトが見つかりません。（古いコード: `8`、古い定数名: `NOT_FOUND_ERR`）
 - `NotSupportedError`
   - : 操作をサポートしていません。（古いコード: `9`、古い定数名: `NOT_SUPPORTED_ERR`）
-- `InvalidStateError`
-  - : オブジェクトが無効な状態です。（古いコード: `11`、古い定数名: `INVALID_STATE_ERR`）
 - `InUseAttributeError`
   - : 属性が使用中です。（古いコード: `10`、古い定数名: `INUSE_ATTRIBUTE_ERR`）
+- `InvalidStateError`
+  - : オブジェクトが無効な状態です。（古いコード: `11`、古い定数名: `INVALID_STATE_ERR`）
 - `SyntaxError`
   - : 文字列が期待されたパターンに一致しません。（古いコード: `12`、古い定数名: `SYNTAX_ERR`）
 - `InvalidModificationError`
@@ -76,8 +76,8 @@ l10n:
   - : 操作が異常終了しました。（古いコード: `20`、古い定数名: `ABORT_ERR`）
 - `URLMismatchError` {{experimental_inline}}
   - : 与えられた URL が、別の URL と一致しません。（古いコード: `21`、古い定数名: `URL_MISMATCH_ERR`）
-- `QuotaExceededError` {{experimental_inline}}
-  - : クォータを超過しました。（古いコード: `22`、古い定数名: `QUOTA_EXCEEDED_ERR`）
+- {{domxref("QuotaExceededError")}}
+  - : クォータを超過しました。（古いコード: `22`、古い定数名: `QUOTA_EXCEEDED_ERR`）`DOMException` を継承する適切なインターフェイスです。
 - `TimeoutError`
   - : 操作がタイムアウトしました。（古いコード: `23`、古い定数名: `TIMEOUT_ERR`）
 - `InvalidNodeTypeError` {{experimental_inline}}
@@ -115,5 +115,5 @@ l10n:
 
 ## 関連情報
 
-- [`DOMException` のポリフィル](https://github.com/zloirock/core-js#domexception)が [`core-js`](https://github.com/zloirock/core-js) で利用できます
+- [`DOMException` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/dom-exception)
 - {{ domxref("DOMError") }}
