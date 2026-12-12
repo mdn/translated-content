@@ -15,7 +15,7 @@ HTML DOM 내의 `HTMLCollection`은 문서가 바뀔 때 실시간으로 업데�
 ## 속성
 
 - {{domxref("HTMLCollection.length")}} {{readonlyInline}}
-  - : 컬렉션 항목의 갯수를 반환합니다.
+  - : 컬렉션 항목의 개수를 반환합니다.
 
 ## 메서드
 
