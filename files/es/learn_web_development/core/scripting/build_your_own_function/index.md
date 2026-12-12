@@ -33,7 +33,7 @@ Con la mayor parte de la teoría esencial vista en el artículo anterior, este a
 La función personalizada que vamos a construir se llamará `displayMessage()`. Mostrará un cuadro de mensaje personalizado en una página web y servirá como reemplazo personalizado de la función [`alert()`](/es/docs/Web/API/Window/alert) integrada en el navegador. Ya la hemos visto antes, pero refresquemos la memoria. Escribe lo siguiente en la consola de JavaScript de tu navegador, en la página que quieras:
 
 ```js
-alert("This is a message");
+alert("Este es un mensaje");
 ```
 
 La función `alert()` recibe un único argumento: la cadena que se muestra en el cuadro de alerta. Prueba a cambiar la cadena para modificar el mensaje.
@@ -55,7 +55,7 @@ Para empezar, armemos una función básica.
      <head>
        <meta charset="utf-8" />
        <meta name="viewport" content="width=device-width" />
-       <title>Function start</title>
+       <title>Inicio de la función</title>
        <style>
          .msgBox {
            position: absolute;
@@ -90,7 +90,7 @@ Para empezar, armemos una función básica.
        </style>
      </head>
      <body>
-       <button>Display message box</button>
+       <button>Mostrar cuadro de mensaje</button>
 
        <script></script>
      </body>
@@ -119,7 +119,7 @@ Para empezar, armemos una función básica.
    body.appendChild(panel);
 
    const msg = document.createElement("p");
-   msg.textContent = "This is a message box";
+   msg.textContent = "Este es un cuadro de mensaje";
    panel.appendChild(msg);
 
    const closeBtn = document.createElement("button");
@@ -155,7 +155,7 @@ Las dos secciones siguientes usan las mismas funciones `createElement()` y `appe
 
 ```js
 const msg = document.createElement("p");
-msg.textContent = "This is a message box";
+msg.textContent = "Este es un cuadro de mensaje";
 panel.appendChild(msg);
 
 const closeBtn = document.createElement("button");
@@ -175,7 +175,7 @@ Básicamente, todo este bloque de código genera un bloque de HTML como el sigui
 
 ```html
 <div class="msgBox">
-  <p>This is a message box</p>
+  <p>Este es un cuadro de mensaje</p>
   <button>x</button>
 </div>
 ```
@@ -252,7 +252,7 @@ Tal como está, la función todavía no es muy útil: no queremos mostrar siempr
 2. Para usar el primer parámetro, cambia la siguiente línea dentro de tu función:
 
    ```js
-   msg.textContent = "This is a message box";
+   msg.textContent = "Este es un cuadro de mensaje";
    ```
 
    por
@@ -271,7 +271,7 @@ Tal como está, la función todavía no es muy útil: no queremos mostrar siempr
 
    ```js
    btn.addEventListener("click", () =>
-     displayMessage("Woo, this is a different message!"),
+     displayMessage("¡Vaya, este es un mensaje diferente!"),
    );
    ```
 
@@ -334,7 +334,7 @@ Pasemos al siguiente parámetro. Este requiere un poco más de trabajo: haremos 
 
    ```js
    btn.addEventListener("click", () =>
-     displayMessage("Woo, this is a different message!"),
+     displayMessage("¡Vaya, este es un mensaje diferente!"),
    );
    ```
 
@@ -342,11 +342,14 @@ Pasemos al siguiente parámetro. Este requiere un poco más de trabajo: haremos 
 
    ```js
    btn.addEventListener("click", () =>
-     displayMessage("Your inbox is almost full — delete some mails", "warning"),
+     displayMessage(
+       "Tu bandeja de entrada está casi llena: elimina algunos correos",
+       "warning",
+     ),
    );
 
    btn.addEventListener("click", () =>
-     displayMessage("Brian: Hi there, how are you today?", "chat"),
+     displayMessage("Brian: Hola, ¿cómo estás hoy?", "chat"),
    );
    ```
 
@@ -357,7 +360,7 @@ Pasemos al siguiente parámetro. Este requiere un poco más de trabajo: haremos 
 Si seguiste todos los pasos anteriores, tu ejemplo debería verse así:
 
 ```html hidden live-sample___final-result
-<button>Display message box</button>
+<button>Mostrar cuadro de mensaje</button>
 ```
 
 ```css hidden live-sample___final-result
@@ -398,7 +401,7 @@ Si seguiste todos los pasos anteriores, tu ejemplo debería verse así:
 ```js hidden live-sample___final-result
 const btn = document.querySelector("button");
 btn.addEventListener("click", () =>
-  displayMessage("Brian: Hi there, how are you today?", "chat"),
+  displayMessage("Brian: Hola, ¿cómo estás hoy?", "chat"),
 );
 
 function displayMessage(msgText, msgType) {
