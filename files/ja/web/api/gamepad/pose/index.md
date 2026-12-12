@@ -3,14 +3,14 @@ title: "Gamepad: pose プロパティ"
 short-title: pose
 slug: Web/API/Gamepad/pose
 l10n:
-  sourceCommit: 339595951b78774e951b1a9d215a6db6b856f6b2
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("Gamepad")}}{{SeeCompatTable}}
+{{APIRef("Gamepad")}}{{non-standard_header}}
 
-**`pose`** は {{domxref("Gamepad")}} インターフェイスの読み取り専用プロパティで、 WebVR コントローラーに関連付けられたポーズ情報（3D 空間での位置と方向など）を表す {{domxref("GamepadPose")}} オブジェクトを返します。
+**`pose`** は {{domxref("Gamepad")}} インターフェイスの読み取り専用プロパティで、 WebVR コントローラーに関連付けられたポーズ情報（三次元空間での位置と方向など）を表す {{domxref("GamepadPose")}} オブジェクトを返します。
 
-### 値
+## 値
 
 {{domxref("GamepadPose")}} オブジェクト。
 

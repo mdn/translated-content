@@ -1,21 +1,18 @@
 ---
-title: GamepadPose.hasOrientation
+title: "GamepadPose: hasOrientation プロパティ"
+short-title: hasOrientation
 slug: Web/API/GamepadPose/hasOrientation
+l10n:
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-{{domxref("GamepadPose")}} インターフェイスの **`hasOrientation`** 読み取り専用プロパティは、 {{domxref("Gamepad")}} が方向情報を返すことができるかどうかを示す {{jsxref("Boolean")}} を返します。
+**`hasOrientation`** は {{domxref("GamepadPose")}} インターフェイスの読み取り専用プロパティで、{{domxref("Gamepad")}} が方向情報を追跡して返すことができるかどうかを示す論理値を返します。
 
-## 構文
+## 値
 
-```js
-var hasItGotOrientation = gamepadPoseInstance.hasOrientation;
-```
-
-### 値
-
-{{jsxref("Boolean")}} 。
+論理値です。
 
 ## 例
 

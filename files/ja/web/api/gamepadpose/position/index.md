@@ -1,13 +1,14 @@
 ---
 title: "GamepadPose: position プロパティ"
+short-title: position
 slug: Web/API/GamepadPose/position
 l10n:
-  sourceCommit: d8f04d843dd81ab8cea1cfc0577ae3c5c9b77d5c
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-{{domxref("GamepadPose")}} インターフェイスの読み取り専用プロパティ **`position`** は、{{domxref("Gamepad")}} の位置を 3 次元ベクトルで返します。
+**`position`** は {{domxref("GamepadPose")}} インターフェイスの読み取り専用プロパティで、{{domxref("Gamepad")}} の位置を三次元ベクトルで返します。
 
 座標系は以下の通りです。
 
@@ -15,7 +16,7 @@ l10n:
 - Y の正の方向は上です。
 - Z の正の方向はユーザーの後ろです。
 
-位置は原点 (センサーから値が最初に取得された時の位置) からのメートル単位で計測されます。
+位置は原点（センサーから値が最初に取得された時の位置）からのメートル単位で計測されます。
 
 ## 値
 
@@ -39,4 +40,4 @@ TBD
 ## 関連情報
 
 - [WebVR API](/ja/docs/Web/API/WebVR_API)
-- [Gamepad API](/ja/docs/Web/API/Gamepad_API)
+- [ゲームパッド API](/ja/docs/Web/API/Gamepad_API)
