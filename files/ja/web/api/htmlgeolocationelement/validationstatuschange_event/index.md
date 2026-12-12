@@ -3,22 +3,24 @@ title: "HTMLGeolocationElement: validationstatuschange イベント"
 short-title: validationstatuschange
 slug: Web/API/HTMLGeolocationElement/validationstatuschange_event
 l10n:
-  sourceCommit: fce59e0706ab0114d9968c23722dccfacaebf998
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
-**`validationstatuschange`** は {{domxref("HTMLGeolocationElement")}} インターフェイスのイベントで、{{htmlelement("geolocation")}} 要素の {{domxref("HTMLGeolocationElement.isValid", "isValid")}} 値が変更されるたびに発生します。
-
-これは、`<geolocation>` 要素に[ブロッカー](/ja/docs/Web/HTML/Reference/Elements/geolocation#geolocation_のブロック)が追加または除去された結果として発生します。
+**`validationstatuschange`** は {{domxref("HTMLGeolocationElement")}} インターフェイスのイベントで、{{htmlelement("geolocation")}} 要素の検証状態が変化するたびに発生します。この変化は、{{domxref("HTMLGeolocationElement.invalidReason", "invalidReason")}} プロパティの変化に反映されます。また、要素が有効または無効になった場合（[無効化とブロック](/ja/docs/Web/HTML/Guides/Permission_elements#検証とブロック)を参照）は、{{domxref("HTMLGeolocationElement.isValid", "isValid")}} プロパティの変化にも反映されます。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+イベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
 ```js-nolint
 addEventListener("validationstatuschange", (event) => { })
+```
 
+インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
 onvalidationstatuschange = (event) => { }
 ```
 
@@ -30,7 +32,7 @@ onvalidationstatuschange = (event) => { }
 
 ### `validationstatuschange` を使用して無効な理由を報告
 
-[埋め込み地図](https://mdn.github.io/dom-examples/geolocation-element/embedded-map/)の例（[ソースコード](https://github.com/mdn/dom-examples/tree/main/geolocation-element/embedded-map)）では、`validationstatuschange` イベントハンドラーを使用して、`<geolocation>` 要素が有効になったことを報告し、また無効になった際はその無効の理由を報告します。
+[無効な理由を探るデモ](https://mdn.github.io/dom-examples/geolocation-element/exploring-invalid-reasons/)（[ソースコード](https://github.com/mdn/dom-examples/tree/main/geolocation-element/exploring-invalid-reasons)）では、`validationstatuschange` イベントハンドラーを使用して、`<geolocation>` 要素が有効になったことを報告し、また無効になった際は無効な理由を報告します。
 
 ```js
 geo.addEventListener("validationstatuschange", () => {
