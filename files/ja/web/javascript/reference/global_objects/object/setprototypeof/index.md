@@ -3,7 +3,7 @@ title: Object.setPrototypeOf()
 short-title: setPrototypeOf()
 slug: Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Object.setPrototypeOf()`** は静的メソッドで、指定されたオブジェクトのプロトタイプ（つまり、内部の `[[Prototype]]` プロパティ）を、別のオブジェクトまたは [`null`](/ja/docs/Web/JavaScript/Reference/Operators/null) に設定します。
@@ -59,7 +59,7 @@ Object.setPrototypeOf(obj, prototype)
 
 もし引数 `obj` がオブジェクト（例えば、数値、文字列など）でない場合、このメソッドは何もせず、オブジェクトに変換したり、プロトタイプを設定することなく、直接 `obj` をプリミティブ値として返します。もし `prototype` が `obj` のプロトタイプと同じ値であれば、 `obj` のプロトタイプが不変であっても `TypeError` は発生せずに `obj` が直接返されます。
 
-セキュリティの観点から、プロトタイプが不変であるように設計された組み込みオブジェクトがあります。これにより、プロトタイプ汚染攻撃、特に[プロキシー関連の攻撃](https://github.com/tc39/ecma262/issues/272)を防ぐことができます。コア言語では、不変のプロトタイプを持つエキゾチックオブジェクトとして `Object.prototype` のみを指定しており、そのプロトタイプは常に `null` です。ブラウザーでは、 [`window`](/ja/docs/Web/API/Window) や [`location`](/ja/docs/Web/API/Window/location) の 2 つがとても一般的な例です。
+セキュリティの観点から、プロトタイプが不変であるように設計された組み込みオブジェクトがあります。これにより、[プロトタイプ汚染攻撃](/ja/docs/Web/Security/Attacks/Prototype_pollution)、特に[プロキシー関連の攻撃](https://github.com/tc39/ecma262/issues/272)を防ぐことができます。コア言語では、不変のプロトタイプを持つエキゾチックオブジェクトとして `Object.prototype` のみを指定しており、そのプロトタイプは常に `null` です。ブラウザーでは、 [`window`](/ja/docs/Web/API/Window) や [`location`](/ja/docs/Web/API/Window/location) の 2 つがとても一般的な例です。
 
 ```js
 Object.isExtensible(Object.prototype); // true。プロパティを追加できる
@@ -145,7 +145,7 @@ const superMan = new SuperHero();
 
 ## 関連情報
 
-- [`Object.setPrototypeOf` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.setPrototypeOf` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - {{jsxref("Reflect.setPrototypeOf()")}}
 - {{jsxref("Object.prototype.isPrototypeOf()")}}
 - {{jsxref("Object.getPrototypeOf()")}}

@@ -2,7 +2,7 @@
 title: Map
 slug: Web/JavaScript/Reference/Global_Objects/Map
 l10n:
-  sourceCommit: c5a0ee66baf779b702ffae6d964d1f365381767c
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Map`** オブジェクト（対応表）はキーと値のペアを保持し、キーが最初に挿入された順序を覚えています。
@@ -257,7 +257,7 @@ interface RTCStatsReport {
 
 `Map` 風オブジェクトは読み取り専用のことも、読み書き可能なこともあります。(上の IDL の `readonly` キーワードに注目してください)
 
-- 読み取り専用の `Map` 風オブジェクトは、プロパティ {{jsxref("Map/size", "size")}} と、メソッド {{jsxref("Map/entries", "entries()")}}, {{jsxref("Map/forEach", "forEach()")}}, {{jsxref("Map/get", "get()")}}, {{jsxref("Map/has", "has()")}}, {{jsxref("Map/keys", "keys()")}}, {{jsxref("Map/values", "values()")}}, [`Symbol.iterator()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Map/Symbol.iterator) を持ちます。
+- 読み取り専用の `Map` 風オブジェクトは、プロパティ {{jsxref("Map/size", "size")}} と、メソッド {{jsxref("Map/entries", "entries()")}}, {{jsxref("Map/forEach", "forEach()")}}, {{jsxref("Map/get", "get()")}}, {{jsxref("Map/has", "has()")}}, {{jsxref("Map/keys", "keys()")}}, {{jsxref("Map/values", "values()")}}, [`[Symbol.iterator]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Map/Symbol.iterator) を持ちます。
 - 書き込み可能な `Map` 風オブジェクトは、これに加えてメソッド {{jsxref("Map/clear", "clear()")}}, {{jsxref("Map/delete", "delete()")}}, {{jsxref("Map/set", "set()")}} を持ちます。
 
 これらのメソッドとプロパティは、キーと値の型の制約を除いて、`Map` の対応するエンティティと同様にふるまいます。
@@ -509,7 +509,7 @@ console.log(merged.get(3)); // three
 
 ## 関連情報
 
-- [`Map` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#map)
+- [`Map` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-map)
 - [es-shims による `Map` のポリフィル](https://www.npmjs.com/package/es-map)
 - {{jsxref("Set")}}
 - {{jsxref("WeakMap")}}

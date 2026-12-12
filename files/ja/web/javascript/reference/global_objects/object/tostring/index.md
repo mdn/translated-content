@@ -3,7 +3,7 @@ title: Object.prototype.toString()
 short-title: toString()
 slug: Web/JavaScript/Reference/Global_Objects/Object/toString
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`toString()`** は {{jsxref("Object")}} インスタンスのメソッドで、このオブジェクトを表す文字列を返します。このメソッドは、独自の[強制型変換](/ja/docs/Web/JavaScript/Guide/Data_structures#型の強制変換)ロジックのために派生オブジェクトがオーバーライドするためのものです。
@@ -154,7 +154,7 @@ Object.prototype.toString.call(new Date()); // [object prototype polluted]
 
 ## 関連情報
 
-- [`Object.prototype.toString` で `Symbol.toStringTag` に対応したポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.prototype.toString` で `Symbol.toStringTag` に対応したポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - {{jsxref("Object.prototype.valueOf()")}}
 - {{jsxref("Number.prototype.toString()")}}
 - {{jsxref("Symbol.toPrimitive")}}

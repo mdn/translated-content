@@ -3,7 +3,7 @@ title: Object.prototype.__defineGetter__()
 short-title: __defineGetter__()
 slug: Web/JavaScript/Reference/Global_Objects/Object/__defineGetter__
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 > [!NOTE]
@@ -88,7 +88,7 @@ console.log(o.gimmeFive); // 5
 
 ## 関連情報
 
-- [`Object.prototype.__defineGetter__` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object) で利用できます
+- [`Object.prototype.__defineGetter__` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [`Object.prototype.__defineSetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineSetter__)
 - {{jsxref("Functions/get", "get")}}
 - {{jsxref("Object.defineProperty()")}}

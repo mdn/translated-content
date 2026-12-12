@@ -3,7 +3,7 @@ title: Number.EPSILON
 short-title: EPSILON
 slug: Web/JavaScript/Reference/Global_Objects/Number/EPSILON
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Number.EPSILON`** は静的データプロパティで、 1 と 1 より大きな最小の浮動小数点数の差を表します。
@@ -100,6 +100,6 @@ console.log(equal(x + y, z, 2000 * Number.EPSILON)); // true
 
 ## 関連情報
 
-- [`Number.EPSILON` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-number)
+- [`Number.EPSILON` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims による `Number.EPSILON` のポリフィル](https://www.npmjs.com/package/es-constants)
 - {{jsxref("Number")}}

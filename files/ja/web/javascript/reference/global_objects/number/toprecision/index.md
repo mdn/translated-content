@@ -3,7 +3,7 @@ title: Number.prototype.toPrecision()
 short-title: toPrecision()
 slug: Web/JavaScript/Reference/Global_Objects/Number/toPrecision
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`toPrecision()`** は {{jsxref("Number")}} 値のメソッドで、この数値を指定された有効桁数で表す文字列を返します。
@@ -91,6 +91,7 @@ console.log(num.toPrecision(10)); // '1.234500000e-7'
 
 ## 関連情報
 
+- [現行の `Number.prototype.toPrecision` の動作のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - {{jsxref("Number.prototype.toFixed()")}}
 - {{jsxref("Number.prototype.toExponential()")}}
 - {{jsxref("Number.prototype.toString()")}}

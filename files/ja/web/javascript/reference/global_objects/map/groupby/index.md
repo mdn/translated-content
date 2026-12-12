@@ -3,7 +3,7 @@ title: Map.groupBy()
 short-title: groupBy()
 slug: Web/JavaScript/Reference/Global_Objects/Map/groupBy
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 > [!NOTE]
@@ -120,7 +120,7 @@ console.log(result.get(restock2)); // undefined
 
 ## 関連情報
 
-- [`Map.groupBy` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#array-grouping)
+- [`Map.groupBy` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-map)
 - [es-shims による `Map.groupBy` のポリフィル](https://www.npmjs.com/package/map.groupby)
 - [インデックス付きコレクション](/ja/docs/Web/JavaScript/Guide/Indexed_collections)
 - {{jsxref("Array.prototype.reduce()")}}
