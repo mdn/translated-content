@@ -1,9 +1,9 @@
 ---
-title: CSS `<calc-keyword>` データ型
+title: "`<calc-keyword>` データ型"
 short-title: <calc-keyword>
 slug: Web/CSS/Reference/Values/calc-keyword
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: bc838d9946a95b501a9ce3e522929eebcce7a3e5
 ---
 
 **`<calc-keyword>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、 `e` や `pi` のようなよく定義された定数を表します。これらの数学定数を何桁も手作業で入力したり、計算したりする必要はなく、利便性のために CSS によって直接提供されています。
@@ -48,10 +48,6 @@ l10n:
 > `infinity` を `calc()` の引数として使用する必要があることは稀ですが、ハードコードされた「マジックナンバー」を避けたり、特定の値が常に他の値よりも大きくなるようにするために使用することができます。
 > プロパティがそのデータ型に対して「可能な限り大きな値」を持つことを明白にする必要がある場合に有益なことがあります。
 
-### 公式定義
-
-{{CSSSyntax}}
-
 ## 解説
 
 数学定数は [CSS 数学関数](/ja/docs/Web/CSS/Reference/Values/Functions#数学関数)の内部でのみ計算に使用することができます。数学定数は CSS キーワードではありませんが、計算以外で使用する場合は他のキーワードと同様に扱われます。
@@ -67,7 +63,7 @@ l10n:
 技術的には数値ではありませんが、 {{CSSxRef("number")}} 値として動作するので、例えば無限大の {{CSSxRef("length")}} を取得するには `calc(infinity * 1px)` のような式が必要となります。
 
 `infinity` と `NaN` の値は、主にシリアライズをよりシンプルでわかりやすくするために記載することができますが、無限の値は許容範囲にクランプされるため、「可能な最大の値」を示すために使用することができます。
-これが合理的であることは稀ですが、無限大を使用する場合は、スタイルシートに莫大な数値を入れたり、マジックナンバーをハードコーディングするよりもはるかに簡単です。
+これは合理的な場合が稀ですが、無限大を使用する方が、スタイルシートに莫大な数値を入れたり、マジックナンバーをハードコードしたりするよりもはるかに簡単です。
 
 `NaN` 以外の定数はすべて大文字と小文字を区別しないので、`calc(Pi)`、`calc(E)`、`calc(InFiNiTy)` はいずれも有効になります。
 
@@ -84,13 +80,17 @@ InFiNiTy
 NaN
 ```
 
-The following are all invalid:
+次のものはすべて無効です。
 
 ```plain example-bad
 nan
 Nan
 NAN
 ```
+
+## 形式文法
+
+{{CSSSyntax}}
 
 ## 例
 
