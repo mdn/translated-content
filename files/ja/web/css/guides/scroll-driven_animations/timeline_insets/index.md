@@ -2,10 +2,10 @@
 title: タイムラインインセットを理解する
 slug: Web/CSS/Guides/Scroll-driven_animations/Timeline_insets
 l10n:
-  sourceCommit: 7f138099644a02640a903b2abc39e685ca8ca7cd
+  sourceCommit: 72aed6ccb177c3121f9895079173a7be7d8977f0
 ---
 
-デフォルトで、[ビュー進行タイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines) は、[アニメーション添付範囲](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#the_animation_attachment_range) 全体にわたって要素を追跡します。`0%` の進行点は範囲の先頭にあり、`100%` の進行点は範囲の末尾にあります。アニメーションの添付範囲は、[タイムライン範囲名](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names)を設定することで変更可能で、範囲内の `0%` および `100%` の進行点の位置は、長さまたはパーセント値に基づくインセット値を設定することで調整できます。
+デフォルトで、[ビュー進行タイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines)は、[アニメーション添付範囲](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#アニメーション添付範囲)全体にわたって要素を追跡します。`0%` の進行点は範囲の先頭にあり、`100%` の進行点は範囲の末尾にあります。アニメーションの添付範囲は、[タイムライン範囲名](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names)を設定することで変更可能で、範囲内の `0%` および `100%` の進行点の位置は、長さまたはパーセント値に基づくインセット値を設定することで調整できます。
 
 このガイドでは、長さまたはパーセント値のインセット値を使用して、アニメーションタイムラインの範囲のうち特定の部分にアニメーションタイムラインを制限する方法について説明します。
 
@@ -111,9 +111,9 @@ article {
   background-image: linear-gradient(
     to top,
     transparent calc(var(--start) - 1px),
-    #ccc calc(var(--start) - 1px) calc(var(--start) + 1px),
+    #cccccc calc(var(--start) - 1px) calc(var(--start) + 1px),
     transparent calc(var(--start) + 1px) calc(var(--end) - 1px),
-    #ccc calc(var(--end) - 1px) calc(var(--end) + 1px),
+    #cccccc calc(var(--end) - 1px) calc(var(--end) + 1px),
     transparent calc(var(--end) + 1px)
   );
 }
@@ -257,9 +257,9 @@ article {
     background-image: linear-gradient(
       to top,
       transparent 49.5px,
-      #666 49.5px 50.5px,
+      #666666 49.5px 50.5px,
       transparent 50.5px 99.5px,
-      #666 99.5px 100.5px,
+      #666666 99.5px 100.5px,
       transparent 100.5px
     );
     background-origin: content-box;
@@ -356,9 +356,9 @@ i {
   background-image: linear-gradient(
     to bottom,
     transparent calc(20% - 1px),
-    #3333 calc(20% - 1px) calc(20% + 1px),
+    #33333333 calc(20% - 1px) calc(20% + 1px),
     transparent calc(20% + 1px) calc(60% - 1px),
-    #3333 calc(60% - 1px) calc(60% + 1px),
+    #33333333 calc(60% - 1px) calc(60% + 1px),
     transparent calc(60% + 1px)
   );
 }
@@ -380,15 +380,15 @@ article {
     linear-gradient(
       to top,
       transparent 0 calc(var(--containerHeight) * 0.2 - 0.5px),
-      #3333 calc(var(--containerHeight) * 0.2 - 0.5px)
+      #33333333 calc(var(--containerHeight) * 0.2 - 0.5px)
         calc(var(--containerHeight) * 0.2 + 0.5px),
       transparent calc(var(--containerHeight) * 0.2 + 0.5px)
         calc(var(--containerHeight) * 0.6 - 0.5px),
-      #3333 calc(var(--containerHeight) * 0.6 - 0.5px)
+      #33333333 calc(var(--containerHeight) * 0.6 - 0.5px)
         calc(var(--containerHeight) * 0.6 + 0.5px),
       transparent 0 calc(var(--containerHeight) * 0.6 + 0.5px)
     );
-  background-position: local, local, fixed;
+  background-attachment: local, local, fixed;
 }
 ```
 
@@ -515,6 +515,7 @@ body .animated_element {
     center 25%,
     center 75%;
   background-repeat: repeat-x;
+}
 ```
 
 {{EmbedLiveSample("center", "100%", "310")}}
