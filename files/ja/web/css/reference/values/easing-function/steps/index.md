@@ -1,9 +1,9 @@
 ---
-title: CSS `steps()` 関数
+title: "`steps()` 関数"
 short-title: steps()
 slug: Web/CSS/Reference/Values/easing-function/steps
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 **`steps()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、入力時間を同じ長さの指定した数値の間隔に分割する遷移を定義します。ステップ関数のサブクラスは、「階段関数」とも呼ばれることがあります。

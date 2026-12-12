@@ -1,9 +1,9 @@
 ---
-title: "`background-attachment` プロパティ (CSS)"
+title: "`background-attachment` プロパティ"
 short-title: background-attachment
 slug: Web/CSS/Reference/Properties/background-attachment
 l10n:
-  sourceCommit: d4dc9d899ebec0e9c22a5bb9229f39f33457d8df
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 **`background-attachment`** は [CSS](/ja/docs/Web/CSS) のプロパティで、背景画像の位置を{{glossary("viewport", "ビューポート")}}の中で固定するか、包含ブロックと一緒にスクロールするかを設定します。
