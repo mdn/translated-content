@@ -2,7 +2,7 @@
 title: Plantilla de página de función CSS
 slug: MDN/Writing_guidelines/Page_structures/Page_types/CSS_function_page_template
 l10n:
-  sourceCommit: 8f0171397993605739530a8d32f24a804d06f882
+  sourceCommit: 6617bef91f128f6642ec754d25a82d9803f90abd
 ---
 
 > [!NOTE]
@@ -79,6 +79,19 @@ Comienza el contenido de la página con un párrafo introductorio que nombre la 
 ## Pruébalo
 
 Esta sección es generada por la macro `InteractiveExample`. Incluye el título de la sección "Pruébalo" y el editor de código. Consulta la sección de [Ejemplos interactivos](/es/docs/MDN/Writing_guidelines/Page_structures/Code_examples#ejemplos_interactivos) en nuestras _Guías de escritura_ para más información.
+
+## Propiedades y funciones asociadas
+
+Incluye la lista de propiedades y funciones CSS que aceptan la función en sus definiciones de valor (o como parámetro).
+
+Por ejemplo:
+
+```md
+Esta función se acepta en los valores de las siguientes propiedades CSS:
+
+- \{{cssxref("filter")}}
+- \{{cssxref("backdrop-filter")}}
+```
 
 ## Sintaxis
 
