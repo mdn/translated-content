@@ -2,7 +2,7 @@
 title: Fundamentos de estilo con CSS
 slug: Learn_web_development/Core/Styling_basics
 l10n:
-  sourceCommit: cdf7db9ffe08cb952243d7e20b9beee4e9c9451b
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{NextMenu("Learn_web_development/Core/Styling_basics/What_is_CSS", "Learn_web_development/Core")}}
@@ -76,7 +76,7 @@ Estos tutoriales no forman parte del itinerario de aprendizaje, pero resultan in
 
 - [Learn HTML and CSS](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup>
   - : El curso _Learn HTML and CSS_ de [Scrimba](https://scrimba.com/?via=mdn) te enseña HTML y CSS construyendo y desplegando cinco proyectos geniales, con lecciones y desafíos interactivos divertidos impartidos por profesores expertos.
-- [Write your first lines of CSS!](https://scrimba.com/the-frontend-developer-career-path-c0j/~015?via=mdn), Scrimba <sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup>
+- [Write your first lines of CSS!](https://scrimba.com/frontend-path-c0j/~015?via=mdn), Scrimba <sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup>
   - : Esta lección interactiva ofrece una introducción útil a la sintaxis de CSS.
 
 {{NextMenu("Learn_web_development/Core/Styling_basics/What_is_CSS", "Learn_web_development/Core")}}
