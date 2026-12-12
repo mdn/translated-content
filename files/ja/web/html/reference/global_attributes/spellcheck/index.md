@@ -1,9 +1,9 @@
 ---
-title: HTML spellcheck グローバル属性
+title: "`spellcheck` グローバル属性"
 short-title: spellcheck
 slug: Web/HTML/Reference/Global_attributes/spellcheck
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 8d9cda4e9080e9c324a521f40c7e0704ef94ce07
 ---
 
 **`spellcheck`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)は[列挙型](/ja/docs/Glossary/Enumerated)属性で、要素でスペルミスのチェックを行うかを定義します。
@@ -28,7 +28,7 @@ This exampull will nut be checkd fur spellung when you try to edit it.</textarea
 - 空文字列または `true`: 可能であればその要素でスペルチェックを行うことを示す
 - `false`: その要素でスペルチェックを行わないことを示す
 
-この属性が設定されていない場合、既定では要素型およびブラウザーで定義された値となります。この既定値は継承も可能です。これは、最も近い祖先の _spellcheck_ の状態が `true` である場合にのみ、要素のコンテンツがスペルミスをチェックすることを意味します。
+この属性が設定されていない場合、デフォルトでは要素型およびブラウザーで定義された値となります。このデフォルト値は継承も可能です。これは、最も近い祖先の _spellcheck_ の状態が `true` である場合にのみ、要素のコンテンツがスペルミスをチェックすることを意味します。
 
 ## セキュリティとプライバシーの考慮事項
 
