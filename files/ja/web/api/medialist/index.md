@@ -1,6 +1,8 @@
 ---
 title: MediaList
 slug: Web/API/MediaList
+l10n:
+  sourceCommit: a84b606ffd77c40a7306be6c932a74ab9ce6ab96
 ---
 
 {{APIRef("CSSOM")}}
@@ -24,13 +26,15 @@ slug: Web/API/MediaList
 - {{domxref("MediaList.deleteMedium()")}}
   - : `MediaList` からメディアクエリーを削除します。
 - {{domxref("MediaList.item()")}}
-  - : メディアクエリーをテキストとして返すゲッターです。メディアクエリーの `MediaList` 内での位置を指定します。
+  - : メディアクエリーの `MediaList` 内のインデックス値を指定すると、メディアクエリーをテキストとして表す文字列を返すゲッターです。このメソッドは角括弧 (`[]`) の構文でも呼び出すことができます。
+- {{domxref("MediaList.toString()")}}
+  - : オブジェクトの {{domxref("MediaList.mediaText")}} プロパティと同じ形式で、このメディアリストの文字列表現を返します。
 
 ## 例
 
 以下は、現在の文書に適用された最初のスタイルシートの `MediaList` のテキスト表現をコンソールにログ出力するものです。
 
-```css
+```js
 const stylesheets = document.styleSheets;
 let stylesheet = stylesheets[0];
 console.log(stylesheet.media.mediaText);
