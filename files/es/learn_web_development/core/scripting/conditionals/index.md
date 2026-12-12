@@ -102,7 +102,7 @@ if (shoppingDone === true) {
 }
 ```
 
-Este código, tal como está, siempre da como resultado que la variable `shoppingDone` devuelva `false`, lo que significa una decepción para nuestra pobre criatura. Depende de nosotros proporcionar un mecanismo para que la variable `shoppingDone` se establezca en `true` si las compras se hicieron.
+Este código, tal como está, siempre da como resultado que la variable `shoppingDone` devuelva `false`, lo que significa una decepción para nuestra pobre criatura. Depende de nosotros proporcionar un mecanismo para que la madre o el padre establezca `shoppingDone` en `true` si la criatura hizo las compras.
 
 Por ejemplo:
 
