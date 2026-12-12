@@ -3,12 +3,15 @@ title: "Window: beforeinstallprompt イベント"
 short-title: beforeinstallprompt
 slug: Web/API/Window/beforeinstallprompt_event
 l10n:
-  sourceCommit: f5e710f5c620c8d3c8b179f3b062d6bbdc8389ec
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
 {{APIRef}}
 
 **`beforeinstallprompt`** イベントは、ブラウザーがウェブサイトを[プログレッシブウェブアプリとしてインストール可能](/ja/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)であると検出したときに発生します。
+
+> [!NOTE]
+> `beforeinstallprompt` の代わりに、アプリ内のインストール UI を作成するには、{{htmlelement("install")}} 要素または {{domxref("Navigator.install()")}} メソッドを使用することを推奨します。どちらも直感的で、使いやすいものです。`beforeinstallprompt` イベントは、対応していないブラウザー向けの代替手段としてのみ使用してください。詳しくは、[アプリの UI からインストールを起動する](/ja/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt)を参照してください。
 
 このイベントがいつ発生するかは保証されませんが、通常はページの読み込み時に発生します。
 
@@ -23,11 +26,15 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} のようなメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+イベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用します。
 
 ```js-nolint
 addEventListener("beforeinstallprompt", (event) => { })
+```
 
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
 onbeforeinstallprompt = (event) => { }
 ```
 
@@ -36,15 +43,6 @@ onbeforeinstallprompt = (event) => { }
 {{domxref("BeforeInstallPromptEvent")}} です。 {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("BeforeInstallPromptEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("Event")}} から継承したプロパティがあります。_
-
-- {{domxref("BeforeInstallPromptEvent.platforms")}} {{ReadOnlyInline}}{{Non-standard_Inline}} {{Experimental_Inline}}
-  - : イベントが配信されたプラットフォームを含む文字列の配列を返します。これは、例えば "web" や "play" といったバージョンの選択肢をユーザーに表示したいユーザーエージェント向けに提供されており、これによりユーザーはウェブ版と Android 版の間で選択できるようになります。
-- {{domxref("BeforeInstallPromptEvent.userChoice")}} {{ReadOnlyInline}}{{Non-standard_Inline}} {{Experimental_Inline}}
-  - : アプリのインストールを促された際、ユーザーが選択した内容を説明したオブジェクトに解決される {{jsxref("Promise")}} を返します。
 
 ## イベントメソッド
 
@@ -105,3 +103,5 @@ installButton.addEventListener("click", async () => {
 
 - {{domxref("BeforeInstallPromptEvent.prompt")}}
 - {{domxref("BeforeInstallPromptEvent")}}
+- {{domxref("Navigator.install()")}}
+- {{htmlelement("install")}} 要素
