@@ -313,7 +313,7 @@ function createParagraph() {
 
 이 데모는 앞의 두 섹션과 완전히 같은 기능을 가지고 있지만 {{htmlelement("button")}} 요소가 버튼 클릭 동작을 `onclick` 인라인 처리기로 포함한다는 점만 다릅니다.
 
-**하지만, 이 방법을 사용하지 말아주세요.** JavaScript로 HTML 코드를 물들이는 것은 나쁜 방법일 뿐더러 비효율적입니다. JavaScript를 적용하려는 모든 버튼마다 일일히 `onclick="createParagraph()"`를 추가해야 하니까요.
+**하지만, 이 방법을 사용하지 말아주세요.** JavaScript로 HTML 코드를 물들이는 것은 나쁜 방법일 뿐더러 비효율적입니다. JavaScript를 적용하려는 모든 버튼마다 일일이 `onclick="createParagraph()"`를 추가해야 하니까요.
 
 ### 대신 addEventListener 사용하기
 
