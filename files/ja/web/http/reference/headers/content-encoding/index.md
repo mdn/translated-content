@@ -3,7 +3,7 @@ title: Content-Encoding ヘッダー
 short-title: Content-Encoding
 slug: Web/HTTP/Reference/Headers/Content-Encoding
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
 **`Content-Encoding`** は{{Glossary("representation header", "表現ヘッダー")}}で、リソースに適用されたエンコード方式とその順序を示します。
@@ -60,11 +60,11 @@ Content-Encoding: deflate, gzip
   - : {{glossary("Brotli compression","Brotli")}} アルゴリズム構造を使用した形式です（{{rfc(7932)}} で定義されています）。
 - `zstd`
   - : {{glossary("Zstandard compression","Zstandard")}} アルゴリズム構造を使用した形式です（{{rfc(8878)}} で定義されています）。
-- `dcb` {{experimental_inline}}
-  - : [圧縮辞書 Brotli アルゴリズム](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-brotl)を使用した形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
+- `dcb`
+  - : [圧縮辞書 Brotli アルゴリズム](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-brotli)を使用した形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
 
-- `dcz` {{experimental_inline}}
-  - : [圧縮辞書 Zstandard アルゴリズム](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-zstan)を使用した形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
+- `dcz`
+  - : [圧縮辞書 Zstandard アルゴリズム](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-zstandard)を使用した形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
 
 ## 例
 
