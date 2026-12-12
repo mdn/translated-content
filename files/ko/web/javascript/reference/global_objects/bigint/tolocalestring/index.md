@@ -119,7 +119,7 @@ console.log(bigint.toLocaleString(["ban", "id"]));
 
 ### options 사용하기
 
-`toLocaleString()`의 결과는 `options` 매개변수를 사용함으로서 사용자 지정할 수 있습니다.
+`toLocaleString()`의 결과는 `options` 매개변수를 사용함으로써 사용자 지정할 수 있습니다.
 
 ```js
 const bigint = 123456789123456789n;
