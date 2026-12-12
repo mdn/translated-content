@@ -3,7 +3,7 @@ title: Map.prototype.getOrInsert()
 short-title: getOrInsert()
 slug: Web/JavaScript/Reference/Global_Objects/Map/getOrInsert
 l10n:
-  sourceCommit: 5956b80db199b86203b2cdfafe3e6ce45b6ad3c3
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`getOrInsert()`** は {{jsxref("Map")}} インスタンスのメソッドで、この対応表 (`Map`) 内で指定されたキーに対応する値を返します。キーが存在しない場合、指定されたデフォルト値を持つ新しい項目を挿入し、挿入された値を返します。
@@ -91,8 +91,8 @@ document.body.dataset.theme = options.get("theme");
 
 ## 関連情報
 
-- [`Map.prototype.getOrInsert` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#map-upsert)
-- [es-shims による `Map.prototype.getOrInsert` のポリフィル](https://www.npmjs.com/package/weakmap.prototype.getorinsert)
+- [`Map.prototype.getOrInsert` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-map)
+- [es-shims による `Map.prototype.getOrInsert` のポリフィル](https://www.npmjs.com/package/map.prototype.getorinsert)
 - {{jsxref("Map")}}
 - {{jsxref("Map.prototype.get()")}}
 - {{jsxref("Map.prototype.set()")}}
