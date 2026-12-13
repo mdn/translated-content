@@ -2,7 +2,7 @@
 title: ServiceWorkerContainer
 slug: Web/API/ServiceWorkerContainer
 l10n:
-  sourceCommit: 981e2d17e897c6280fd27364746a34d8560d30d1
+  sourceCommit: db443a6062d0e858a62af2f9a3a7558335ffd2dd
 ---
 
 {{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
@@ -20,7 +20,7 @@ l10n:
 - {{domxref("ServiceWorkerContainer.controller")}} {{ReadOnlyInline}}
   - : 現在のページを制御するアクティブなサービスワーカーを表す {{domxref("ServiceWorker")}} オブジェクトです。このページにアクティブまたは起動中のサービスワーカーがない場合は `null` を返します。
 - {{domxref("ServiceWorkerContainer.ready")}} {{ReadOnlyInline}}
-  - : プロミス（{{jsxref('Promise')}}）を返します。これは現在のページに関連付けられている {{domxref("ServiceWorkerRegistration")}} で解決します。ただし、アクティブなサービスワーカーがある場合のみです。
+  - : {{jsxref('Promise')}} を返します。これは現在のページに関連付けられている {{domxref("ServiceWorkerRegistration")}} で解決します。ただし、アクティブなサービスワーカーがある場合のみです。
     これは、サービスワーカーがアクティブになるまでコードの実行を遅らせる方法を提供します。
 
 ## インスタンスメソッド
@@ -79,10 +79,7 @@ if ("serviceWorker" in navigator) {
   // 次に、ハンドラーを登録して、新しいまたは更新された
   // サービスワーカーが制御を取得するタイミングを検出します。
   navigator.serviceWorker.oncontrollerchange = () => {
-    console.log(
-      "このページは次のものが制御しています。",
-      navigator.serviceWorker.controller,
-    );
+    console.log("このページを制御中:", navigator.serviceWorker.controller);
   };
 } else {
   console.log("サービスワーカーに対応していません。");

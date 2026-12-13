@@ -94,7 +94,7 @@ YYYY-MM-DD T HH:mm:ss.sssssssss Z/±HH:mm
 - {{jsxref("Temporal/Instant/until", "Temporal.Instant.prototype.until()")}}
   - : 新しい {{jsxref("Temporal.Duration")}} オブジェクトを作成し、この時点からある時点（{{jsxref("Temporal/Instant/from", "Temporal.Instant.from()")}} によって変換可能な形式のもの）までの期間を表す値を設定して返します。この期間は、ある時点がこの時点の後にある場合には正の値となり、前にある場合は負の値となります。
 - {{jsxref("Temporal/Instant/valueOf", "Temporal.Instant.prototype.valueOf()")}}
-  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.Instant` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)ことが防止されます。
+  - : {{jsxref("TypeError")}} が発生します。これにより、算術演算や比較演算で使用される際、`Temporal.Instant` のインスタンスが[プリミティブ型へ暗黙的に変換される](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)ことが防止されます。
 
 ## 仕様書
 

@@ -3,7 +3,7 @@ title: "Document : propriété documentURI"
 short-title: documentURI
 slug: Web/API/Document/documentURI
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: b9569fcd65bb09ea7e032ef0938185eccdc2d9c4
 ---
 
 {{APIRef("DOM")}}
@@ -16,12 +16,6 @@ Une chaîne de caractères.
 
 ## Exemples
 
-### JavaScript
-
-```js
-document.getElementById("url").textContent = document.documentURI;
-```
-
 ### HTML
 
 ```html
@@ -29,6 +23,12 @@ document.getElementById("url").textContent = document.documentURI;
   URL&nbsp;:<br />
   <span id="url">L'URL va ici</span>
 </p>
+```
+
+### JavaScript
+
+```js
+document.getElementById("url").textContent = document.documentURI;
 ```
 
 ### Résultat

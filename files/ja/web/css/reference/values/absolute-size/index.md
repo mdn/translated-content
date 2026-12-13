@@ -1,13 +1,21 @@
 ---
-title: <absolute-size>
+title: "`<absolute-size>` データ型"
+short-title: <absolute-size>
 slug: Web/CSS/Reference/Values/absolute-size
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 1c750f4aaa4462d570112a79df5e779d892e9a8d
 ---
 
 **`<absolute-size>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、絶対サイズキーワードを記述します。このデータ型は {{cssxref("font")}} の一括指定と {{cssxref("font-size")}} プロパティで使用します。
 
 フォントサイズのキーワードは、 HTML の非推奨の `size` 属性に対応します。下記の [HTML size 属性](#html_の_size_属性)の節を参照してください。
+
+## 関連プロパティ
+
+このデータ型は、次の CSS プロパティの値として使用できます。
+
+- {{cssxref("font-size")}}
+- 一括指定の {{cssxref("font")}} プロパティ
 
 ## 構文
 

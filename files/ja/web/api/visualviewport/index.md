@@ -5,9 +5,9 @@ l10n:
   sourceCommit: 93b34fcdb9cf91ff44f5dfe7f4dcd13e961962da
 ---
 
-{{APIRef("Visual Viewport")}}
+{{APIRef("CSSOM view API")}}
 
-**`VisualViewport`** は{{domxref("Visual Viewport API", "視覚的ビューポート API", "", "nocode")}} のインターフェイスで、指定されたウィンドウの視覚的ビューポートを表します。 iframe があるページでは、コンテナーページだけでなく、それぞれの iframe にも固有のウィンドウオブジェクトが存在します。ページ上の各ウィンドウには、そのウィンドウに関連付けられたプロパティを表す固有の `VisualViewport` が存在します。
+**`VisualViewport`** は{{domxref("CSSOM view API", "CSSOM ビュー API", "", "nocode")}} のインターフェイスで、指定されたウィンドウの視覚的ビューポートを表します。 iframe があるページでは、コンテナーページだけでなく、それぞれの iframe にも固有のウィンドウオブジェクトが存在します。ページ上の各ウィンドウには、そのウィンドウに関連付けられたプロパティを表す固有の `VisualViewport` が存在します。
 
 ウィンドウの視覚的ビューポートは、 {{domxref("Window.visualViewport")}} を使用して取得することができます。
 

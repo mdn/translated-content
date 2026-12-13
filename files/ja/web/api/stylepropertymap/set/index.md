@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 16e398809d62247dbadc89ff4024a0ffa4781f0e
 ---
 
-{{APIRef("CSS Typed Object Model API")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}}
 
 **`set()`** は {{domxref("StylePropertyMap")}} インターフェイスのメソッドで、指定したプロパティの CSS 宣言を変更します。
 

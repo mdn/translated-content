@@ -1,8 +1,9 @@
 ---
-title: text-emphasis-color
+title: "`text-emphasis-color` プロパティ"
+short-title: text-emphasis-color
 slug: Web/CSS/Reference/Properties/text-emphasis-color
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`text-emphasis-color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、圏点の色を設定します。この値は一括指定の {{cssxref("text-emphasis")}} を使用して設定することもできます。
@@ -61,8 +62,10 @@ text-emphasis-color: unset;
 
 ### 値
 
+このプロパティには、単一の `<color>` 値を指定します。
+
 - `<color>`
-  - : 記号の色を定義します。色が存在しない場合、既定で `currentColor` になります。
+  - : 圏点の色を定義します。色が指定されていない場合は、デフォルトで `currentColor` になります。
 
 ## 公式定義
 
@@ -74,7 +77,15 @@ text-emphasis-color: unset;
 
 ## 例
 
-### 色と固有の文字で強調
+### 色と独自の文字で強調
+
+#### HTML
+
+```html
+<p>例はこちら:</p>
+
+<em>ここには圏点があります！</em>
+```
 
 #### CSS
 
@@ -85,17 +96,9 @@ em {
 }
 ```
 
-#### HTML
-
-```html
-<p>例はこちら:</p>
-
-<em>ここには圏点があります！</em>
-```
-
 #### 結果
 
-{{EmbedLiveSample("色と固有の文字で強調", 450, 100)}}
+{{EmbedLiveSample("Emphasis_with_a_color_and_custom_character", 450, 100)}}
 
 ## 仕様書
 

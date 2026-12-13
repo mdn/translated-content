@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 4b5b3e16c8260a429db07dd54420ae40794b96c2
 ---
 
-{{APIRef("Visual Viewport")}}
+{{APIRef("CSSOM view API")}}
 
 **`resize`** は {{domxref("VisualViewport")}} インターフェイスのイベントで、視覚的ビューポートがリサイズされた際に発行されます。これによって、通常はレイアウトビューポートに固定されている要素を、視覚的ビューポートがズームされた際に相対的に位置指定することができます。
 
