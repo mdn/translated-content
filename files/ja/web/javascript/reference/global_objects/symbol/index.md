@@ -2,10 +2,10 @@
 title: Symbol
 slug: Web/JavaScript/Reference/Global_Objects/Symbol
 l10n:
-  sourceCommit: b6a36de3428f4b42c7707c8f190a349db13bf531
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Symbol`** は組み込みオブジェクトであり、コンストラクターは一意であることが保証されているシンボル[プリミティブ](/ja/docs/Glossary/Primitive)（**シンボル値**または単に**シンボル**）を返します。シンボルは、他のコードがオブジェクトに追加する可能性のあるキーと衝突しないように、また、他のコードがオブジェクトにアクセスするために通常使用するメカニズムから隠されるるように、一意のプロパティキーをオブジェクトに追加するためによく使用されます。これによって弱い{{Glossary("encapsulation","カプセル化")}}、または弱い形の[情報隠蔽](https://ja.wikipedia.org/wiki/情報隠蔽)が実現できます。
+**`Symbol`** は組み込みオブジェクトであり、コンストラクターは一意であることが保証されているシンボル[プリミティブ](/ja/docs/Glossary/Primitive)（**シンボル値**または単に**シンボル**）を返します。シンボルは、他のコードがオブジェクトに追加する可能性のあるキーと衝突しないように、また、他のコードがオブジェクトにアクセスするために通常使用するメカニズムから隠されるように、一意のプロパティキーをオブジェクトに追加するためによく使用されます。これによって弱い{{Glossary("encapsulation","カプセル化")}}、または弱い形の[情報隠蔽](https://ja.wikipedia.org/wiki/情報隠蔽)が実現できます。
 
 `Symbol()` を呼び出すたびに、一意なシンボルを返すことが保証されています。すべての `Symbol.for("key")` を呼び出すと、指定された `"key"` の値に対して常に同じ Symbol を返します。`Symbol.for("key")` が呼び出されると、与えられたキーを持つ Symbol がグローバルな Symbol レジストリーで見つかれば、その Symbol が返されます。そうでない場合は、新しい Symbol が作成され、与えられたキーの下でグローバル Symbol レジストリーに追加され、返されます。
 
@@ -212,7 +212,7 @@ obj[Object(sym)]; // still 1
 
 ## 関連情報
 
-- [`Symbol` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
-- {{jsxref("Operators/typeof", "typeof")}}
+- [`Symbol` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
+- {{jsxref("typeof")}}
 - [JavaScript データ型とデータ構造](/ja/docs/Web/JavaScript/Guide/Data_structures)
-- [ES6 In Depth: Symbols](https://hacks.mozilla.org/2015/06/es6-in-depth-symbols/) (hacks.mozilla.org, 2015)
+- [ES6 In Depth: Symbols](https://hacks.mozilla.org/2015/06/es6-in-depth-symbols/) - hacks.mozilla.org (2015)

@@ -3,7 +3,7 @@ title: String.prototype.trimStart()
 short-title: trimStart()
 slug: Web/JavaScript/Reference/Global_Objects/String/trimStart
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`trimStart()`** は {{jsxref("String")}} 値のメソッドで、元の文字列を変更せずに、文字列の先頭のホワイトスペースを削除した新しい文字列を返します。`trimLeft()` はこのメソッドの別名です。
@@ -72,7 +72,7 @@ console.log(str); // 'foo  '
 
 ## 関連情報
 
-- [`String.prototype.trimStart` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.trimStart` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.trimStart` のポリフィル](https://www.npmjs.com/package/string.prototype.trimstart)
 - {{jsxref("String.prototype.trim()")}}
 - {{jsxref("String.prototype.trimEnd()")}}
