@@ -2,7 +2,7 @@
 title: <feComposite>
 slug: Web/SVG/Reference/Element/feComposite
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feComposite>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、Porter-Duff 合成演算（`over`、`in`、`atop`、`out`、`xor`、`lighter`、`arithmetic`）のいずれかを使用して、画像空間において 2 つの入力画像をピクセル単位で合成します。
@@ -33,7 +33,7 @@ l10n:
         <p>in <img src="operation_in.png" alt="in 演算" /></p>
       </td>
       <td>
-        <code>in</code> 属性で定義された元のグラフィックの部分のうち、<code>in2</code>属性で定義された宛先グラフィックと重なる部分は、その宛先グラフィックを置き換えます。
+        <code>in</code> 属性で定義された元のグラフィックの部分のうち、<code>in2</code> 属性で定義された宛先グラフィックと重なる部分は、その宛先グラフィックを置き換えます。
       </td>
     </tr>
     <tr>
@@ -49,7 +49,8 @@ l10n:
         <p>atop <img src="operation_atop.png" alt="atop 演算" /></p>
       </td>
       <td>
-        <code>in</code> 属性で定義された元のグラフィックのうち、<code>in2</code> 属性で定義された宛先グラフィックと重なる部分は、宛先グラフィックに置き換えます。元のグラフィックと重ならない宛先グラフィックの部分は、変更されません。
+        <code>in</code> 属性で定義された元のグラフィックのうち、<code>in2</code> 属性で定義された宛先グラフィックと重なる部分が、宛先グラフィックを置き換えます。
+        元のグラフィックと重ならない宛先グラフィックの部分は、変更されません。
       </td>
     </tr>
     <tr>
@@ -101,6 +102,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}: 指定されたフィルタープリミティブに対する 1 つ目の入力。
 - {{SVGAttr("in2")}}: 指定されたフィルタープリミティブに対する 2 つ目の入力（`in` 属性と同様に動作します）。
