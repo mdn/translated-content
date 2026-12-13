@@ -2,12 +2,18 @@
 title: <feGaussianBlur>
 slug: Web/SVG/Reference/Element/feGaussianBlur
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feGaussianBlur>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、ベルカーブを定義する {{SVGAttr("stdDeviation")}} で指定された量だけ入力画像をぼかします。
 
-他のフィルタープリミティブと同様に、既定では色成分を `linearRGB` {{glossary("color space", "色空間")}}で処理します。 {{svgattr("color-interpolation-filters")}} を使用すると、代わりに `sRGB` を使用することができます。
+他のフィルタープリミティブと同様に、デフォルトでは色成分を `linearRGB` {{glossary("color space", "色空間")}}で処理します。{{svgattr("color-interpolation-filters")}} を使用すると、代わりに `sRGB` を使用できます。
+
+ガウスぼかしは入力画像の境界を越えて広がることがあります。{{SVGElement("filter")}} 要素の {{SVGAttr("x")}}、{{SVGAttr("y")}}、{{SVGAttr("width")}}、{{SVGAttr("height")}} 属性は、ぼかしの出力が描画されるフィルター領域を定義します。この領域の外側のピクセルは切り取られます。デフォルトでは、`x` と `y` は `-10%`、`width` と `height` は `120%` で、ぼかしが広がる余白が確保されています。{{SVGAttr("stdDeviation")}} の値が大きい場合は、フィルター領域をさらに広げてください。例えば、次のように指定します。
+
+```svg
+<filter x="-30%" y="-30%" width="160%" height="160%">
+```
 
 ## 使用コンテキスト
 
@@ -15,9 +21,17 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("stdDeviation")}}
 - {{SVGAttr("edgeMode")}}
+- [フィルタープリミティブ属性](/ja/docs/Web/SVG/Reference/Attribute#フィルタープリミティブ属性（プレゼンテーション属性）): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM インターフェイス
 

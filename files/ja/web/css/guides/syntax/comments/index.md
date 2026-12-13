@@ -48,4 +48,4 @@ span {
 
 - [CSS 構文](/ja/docs/Web/CSS/Guides/Syntax)モジュール
 - [CSS の構文](/ja/docs/Web/CSS/Guides/Syntax/Introduction)ガイド
-- [CSS のエラー処理](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)
+- [CSS エラー処理](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)

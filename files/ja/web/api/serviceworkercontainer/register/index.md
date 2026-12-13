@@ -3,7 +3,7 @@ title: "ServiceWorkerContainer: register() メソッド"
 short-title: register()
 slug: Web/API/ServiceWorkerContainer/register
 l10n:
-  sourceCommit: f8ef875113a7d3e9952f41de68be1e3a3a1e6988
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
@@ -64,12 +64,12 @@ register(scriptURL, options)
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : `scriptURL` または `scope URL` が失敗しています。
     これは、URL が有効な URL に解決できない場合や、`http:` または `https` 以外のスキームが使用されている場合に発生する可能性があります。
     同時に、`scriptURL` が {{domxref("TrustedScriptURL")}} でない場合にも現れることがあります。これは、サイトの[信頼型ポリシー](/ja/docs/Web/API/Trusted_Types_API)の要件となっています。
 
-    また、`scriptURL` または `scope URL` のパスに、大文字と小文字を区別しない ASCII 文字 "%2f" (`*`) または "%5c" (`=`) が含まれている場合にも、この例外が発生します。
+    また、`scriptURL` または `scope URL` のパスに、大文字と小文字を区別しない ASCII 文字列 "%2F" (`/`) または "%5C" (`\`) が含まれている場合にも、この例外が発生します。
 
 - `SecurityError` {{domxref("DOMException")}}
   - : `scriptURL` は、`localhost` や `https` URL のような、信頼できる可能性のあるオリジンではありません。

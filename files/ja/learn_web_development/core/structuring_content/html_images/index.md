@@ -3,7 +3,7 @@ title: HTML の画像
 short-title: 画像
 slug: Learn_web_development/Core/Structuring_content/HTML_images
 l10n:
-  sourceCommit: 06e6e54baef7032c4e81ca93291fde0a0585de8b
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Structuring_a_page_of_content", "Learn_web_development/Core/Structuring_content/Test_your_skills/Images", "Learn_web_development/Core/Structuring_content")}}
@@ -85,9 +85,6 @@ l10n:
 
 > [!NOTE]
 > {{htmlelement("img")}} や {{htmlelement("video")}} のような要素は、**置換要素**と呼ばれることがあります。これは、要素の内容とサイズが、要素自体の内容ではなく、外部リソース（画像ファイルや動画ファイルなど）によって定義されているためです。詳しくは{{ glossary("replaced elements", "置換要素")}}を参照してください。
-
-> [!NOTE]
-> この節で仕上げた例は、 [Github で実行する](https://mdn.github.io/learning-area/html/multimedia-and-embedding/images-in-html/index.html)ことができます（[ソースコード](https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/images-in-html/index.html)も参照してください）。
 
 ### 代替テキスト
 
@@ -221,16 +218,8 @@ HTML で `width` 属性と `height` 属性を用いて画像の実際のサイ�
 今度はあなたの番です。この課題では、画像の組み込みを行います。
 
 1. 下記コードブロック内の **"Play"** をクリックして、MDN Playground で例を編集してください。
-2. 既存の {{htmlelement("img")}} タグを編集し、次のURLにある画像を埋め込むようにしてください。
-
-   ```url
-   https://raw.githubusercontent.com/mdn/learning-area/master/html/multimedia-and-embedding/images-in-html/dinosaur_small.jpg
-   ```
-
-   > [!NOTE]
-   > 以前、許可なく他サーバーの画像をホットリンクしてはいけないと言いましたが、この画像は当社の GitHub リポジトリーにあるため問題ありません。
-
-3. 代替テキストを追加し、画像 URL のスペルを間違えて機能することを確認します。
+2. 既存の {{htmlelement("img")}} 要素を編集し、画像 `dinosaur_small.jpg` を埋め込むようにしてください。
+3. 代替テキストを追加し、画像ファイル名のスペルを間違えて機能することを確認します。
 4. 画像の正しい `width` と `height` （ヒント: 幅 200 ピクセル、高さ 171 ピクセル）を設定し、他の値を試してその効果を確認します。
 5. 画像に `title` を設定します。
 
@@ -249,7 +238,7 @@ HTML で `width` 属性と `height` 属性を用いて画像の実際のサイ�
 
 ```html
 <img
-  src="https://raw.githubusercontent.com/mdn/learning-area/master/html/multimedia-and-embedding/images-in-html/dinosaur_small.jpg"
+  src="dinosaur_small.jpg"
   alt="恐竜の骨格の頭部と胴体。大きな頭部には長く鋭い歯をつけている。"
   width="200"
   height="171"
@@ -302,7 +291,7 @@ HTML で `width` 属性と `height` 属性を用いて画像の実際のサイ�
 
 パブリックドメインで公開された作品は、「権利留保なし」と呼ばれることがあります。著作権が適用されず、その権限はなく、ライセンス条件を履行する必要もなく、使用することができます。作品がパブリックドメインになるのは、著作権の失効や特定の権利の放棄など、様々な意味があります。
 
-作品をパブリックドメインにする最も効果的な方法の1つは、 [CC0](https://creativecommons.org/share-your-work/public-domain/cc0/) でライセンスすることです。 CC0 は、そのために明確で曖昧さのない法的手段を提供する固有のクリエイティブ・コモンズライセンスです。
+作品をパブリックドメインにする最も効果的な方法の 1 つは、[CC0](https://wiki.creativecommons.org/CC0) でライセンスすることです。 CC0 は、そのために明確で曖昧さのない法的手段を提供する固有のクリエイティブ・コモンズライセンスです。
 
 パブリックドメインの画像を使用する場合は、その画像がパブリックドメインであるという証拠を入手し、記録として保管してください。例えば、ライセンス状態が明確に掲載されている元画像のスクリーンショットを撮ったり、ライセンス要求されている画像とともに取得した画像の一覧を掲載したページをウェブサイトに追加することを検討してください。
 
@@ -379,7 +368,7 @@ HTML で `width` 属性と `height` 属性を用いて画像の実際のサイ�
 
 ```html-nolint live-sample___images-2
 <img
-  src="https://raw.githubusercontent.com/mdn/learning-area/master/html/multimedia-and-embedding/images-in-html/dinosaur_small.jpg"
+  src="dinosaur_small.jpg"
   alt="恐竜の骨格の頭部と胴体。大きな頭部には長く鋭い歯を付けている。"
   width="200"
   height="171"
@@ -396,7 +385,7 @@ HTML で `width` 属性と `height` 属性を用いて画像の実際のサイ�
 ```html
 <figure>
   <img
-    src="https://raw.githubusercontent.com/mdn/learning-area/master/html/multimedia-and-embedding/images-in-html/dinosaur_small.jpg"
+    src="dinosaur_small.jpg"
     alt="恐竜の骨格の頭部と胴体。大きな頭部には長く鋭い歯を付けている。"
     width="200"
     height="171" />

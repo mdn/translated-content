@@ -2,12 +2,12 @@
 title: <xsl:attribute-set>
 slug: Web/XML/XSLT/Reference/Element/attribute-set
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:attribute-set>` 要素は名前付き属性の集合を作成します。属性の集合は、CSS の名前付きスタイルに類似した方法で出力文書全体に適用されます。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:attribute-set name=NAME use-attribute-sets=LIST-OF-NAMES>

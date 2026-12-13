@@ -2,7 +2,7 @@
 title: Comparaisons d'égalité et de similitude
 slug: Web/JavaScript/Guide/Equality_comparisons_and_sameness
 l10n:
-  sourceCommit: 188029af4111e0adc8e577c4727cc70c38844b85
+  sourceCommit: 99cfd882b48968c7678dba22b6da00643614503b
 ---
 
 JavaScript fournit trois opérations permettant de comparer des valeurs&nbsp;:
@@ -25,6 +25,8 @@ Elles correspondent à trois des quatre algorithmes d'égalité en JavaScript&nb
 - [SameValueZero <sup>(angl.)</sup>](https://tc39.es/ecma262/multipage/abstract-operations.html#sec-samevaluezero)&nbsp;: utilisé par de nombreuses opérations intégrées
 
 Notez que la distinction entre ces opérations concerne toutes leur traitement des valeurs primitives&nbsp;; aucune d'entre elles ne compare si les paramètres sont conceptuellement similaires dans leur structure. Pour des objets non primitifs `x` et `y` qui ont la même structure mais qui sont des objets distincts, toutes les formes ci-dessus sont évaluées à `false`.
+
+Comparer le contenu d'objets ou de tableaux distincts de manière récursive s'appelle {{Glossary("deep equality", "l'égalité profonde")}}. JavaScript ne fournit pas d'opérateur de comparaison profonde général&nbsp;; les bibliothèques et les API hôtes peuvent fournir des utilitaires de comparaison avec des règles différentes.
 
 ## Égalité stricte avec `===`
 
@@ -147,7 +149,7 @@ L'égalité de même valeur zéro seule diffère de l'égalité stricte en consi
 
 Les personnes comparent souvent le double égal et le triple égal en affirmant que l'un est une version «&nbsp;améliorée&nbsp;» de l'autre. Par exemple, on peut dire que le double égal est une version étendue du triple égal, car le premier fait tout ce que fait le second, mais avec une conversion de type sur ses opérandes — par exemple, `6 == "6"`. À l'inverse, on peut affirmer que le double égal est la référence, et que le triple égal en est une version améliorée, car il exige que les deux opérandes soient du même type, ajoutant ainsi une contrainte supplémentaire.
 
-Cependant, cette façon de penser implique que les comparaisons d'égalité forment un «&nbsp;spectre&nbsp;» unidimensionnel où «&nbsp;totalement strict&nbsp;» se situe à une extrémité et «&nbsp;totalement souple&nbsp;» à l'autre. Ce modèle ne tient pas la route avec {{JSxRef("Object.is()")}}, car celui-ci n'est ni «&nbsp;plus faible&nbsp;» que le double égal, ni «&nbsp;plus strict&nbsp;» que le triple égal, et ne se situe pas non plus entre les deux (c'est-à-dire à la fois plus strict que le double égal, mais plus faible que le triple égal). Nous pouvons voir dans le tableau de comparaison de l'égalité ci-dessous que cela est dû à la manière dont {{JSxRef("Object.is()")}} traite {{JSxRef("NaN")}}. Notez que si `Object.is(NaN, NaN)` donne `false`, on _peut_ dire qu'il se situe sur le spectre «&nbsp;faible/strict&nbsp;» en tant que forme encore plus stricte du triple égal, qui fait la distinction entre `-0` et `+0`. Cependant, la gestion de {{JSxRef("NaN")}} signifie que ce n'est pas le cas. Malheureusement, {{JSxRef("Object.is()")}} doit être considéré en fonction de ses caractéristiques spécifiques, plutôt qu'en fonction de son caractère «&nbsp;faible&nbsp;» ou «&nbsp;strict&nbsp;» par rapport aux opérateurs d'égalité.
+Cependant, cette façon de penser implique que les comparaisons d'égalité forment un «&nbsp;spectre&nbsp;» unidimensionnel où «&nbsp;totalement strict&nbsp;» se situe à une extrémité et «&nbsp;totalement souple&nbsp;» à l'autre. Ce modèle ne tient pas la route avec {{JSxRef("Object.is()")}}, car celui-ci n'est ni «&nbsp;plus faible&nbsp;» que le double égal, ni «&nbsp;plus strict&nbsp;» que le triple égal, et ne se situe pas non plus entre les deux (c'est-à-dire à la fois plus strict que le double égal, mais plus faible que le triple égal). Nous pouvons voir dans le tableau de comparaison de l'égalité ci-dessous que c'est dû à la manière dont {{JSxRef("Object.is()")}} traite {{JSxRef("NaN")}}. Notez que si `Object.is(NaN, NaN)` donne `false`, on _peut_ dire qu'il se situe sur le spectre «&nbsp;faible/strict&nbsp;» en tant que forme encore plus stricte du triple égal, qui fait la distinction entre `-0` et `+0`. Cependant, la gestion de {{JSxRef("NaN")}} signifie que ce n'est pas le cas. Malheureusement, {{JSxRef("Object.is()")}} doit être considéré en fonction de ses caractéristiques spécifiques, plutôt qu'en fonction de son caractère «&nbsp;faible&nbsp;» ou «&nbsp;strict&nbsp;» par rapport aux opérateurs d'égalité.
 
 | x                    | y                    | `==`       | `===`      | `Object.is` | `SameValueZero` |
 | -------------------- | -------------------- | ---------- | ---------- | ----------- | --------------- |
@@ -204,7 +206,7 @@ Se fier à {{JSxRef("Object.is")}} lorsque le signe des zéros n'est pas pris en
 
 ### Mise en garde : `Object.is()` et `NaN`
 
-La spécification de {{JSxRef("Object.is")}} considère toutes les instances de {{JSxRef("NaN")}} comme le même objet. Cependant, comme les [tableaux typés](/fr/docs/Web/JavaScript/Guide/Typed_arrays) sont disponibles, nous pouvons avoir des représentations en virgule flottante distinctes de `NaN` qui ne se comportent pas de manière identique dans tous les contextes. Par exemple&nbsp;:
+{{JSxRef("Object.is()")}} considère toutes les instances de {{JSxRef("NaN")}} comme la même valeur. Cependant, comme les [tableaux typés](/fr/docs/Web/JavaScript/Guide/Typed_arrays) sont disponibles, nous pouvons avoir des représentations en virgule flottante distinctes de `NaN` qui ne se comportent pas de manière identique dans tous les contextes. Par exemple&nbsp;:
 
 ```js
 const f2b = (x) => new Uint8Array(new Float64Array([x]).buffer);

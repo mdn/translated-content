@@ -3,14 +3,16 @@ title: "Navigator: serviceWorker プロパティ"
 short-title: serviceWorker
 slug: Web/API/Navigator/serviceWorker
 l10n:
-  sourceCommit: ef75c1741b450c2331204be5563ee964ad5f4c48
+  sourceCommit: 5d29bef0815f8cc4b5b152b9ee1ab53f002ee617
 ---
 
-{{APIRef("Service Workers API")}}
+{{securecontext_header}}{{APIRef("Service Workers API")}}
 
-**`Navigator.serviceWorker`** は読み取り専用のプロパティで、 {{domxref("ServiceWorkerContainer")}} オブジェクトを返します。これは[関連付けられた文書](https://html.spec.whatwg.org/multipage/browsers.html#concept-document-window)で {{domxref("ServiceWorker")}} の登録、削除、更新、通信へのアクセスを提供します。
+**`serviceWorker`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、[関連付けられた文書](https://html.spec.whatwg.org/multipage/browsers.html#concept-document-window)に対応する {{domxref("ServiceWorkerContainer")}} オブジェクトを返します。このオブジェクトを通じて、サービスワーカーの登録、登録解除、更新、{{domxref("ServiceWorker")}} との通信ができます。
 
 この機能はプライベートモードでは利用できない可能性があります。
+
+ワーカーも同様に、{{domxref("WorkerNavigator.serviceWorker")}} を使って文書に対応する {{domxref("ServiceWorkerContainer")}} にアクセスできます。
 
 ## 値
 
@@ -22,7 +24,7 @@ l10n:
 
 ```js
 if ("serviceWorker" in navigator) {
-  // Supported!
+  // 対応
 }
 ```
 
@@ -36,5 +38,5 @@ if ("serviceWorker" in navigator) {
 
 ## 関連情報
 
-- [サービスワーカー API](/ja/docs/Web/API/Service_Worker_API)
+- {{domxref("Service Worker API", "", "", "nocode")}}
 - [サービスワーカーの使用](/ja/docs/Web/API/Service_Worker_API/Using_Service_Workers)

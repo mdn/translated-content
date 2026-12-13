@@ -2,13 +2,13 @@
 title: <feColorMatrix>
 slug: Web/SVG/Reference/Element/feColorMatrix
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<feColorMatrix>`** は [SVG](/ja/docs/Web/SVG) のフィルター要素で、変換行列に基づいて色を変化させます。すべてのピクセルのカラー値 `[R,G,B,A]` は 5 x 5 の行列で[行列乗算](https://en.wikipedia.org/wiki/Matrix_multiplication)され、新しい色 `[R',G',B',A']` を生成します。
+**`<feColorMatrix>`** は [SVG](/ja/docs/Web/SVG) のフィルター要素で、変換行列に基づいて色を変化させます。すべてのピクセルの色値 `[R,G,B,A]` と 5 × 5 の色変換行列との[行列乗算](https://ja.wikipedia.org/wiki/行列の乗法)を行い、新しい色値 `[R',G',B',A']` を生成します。
 
 > [!NOTE]
-> 基本的な記号 **`'`** は、数学で変換された結果を表すために使用されます。
+> プライム記号 **`'`** は、数学で変換結果を表すために使用されます。
 
 ```plain
 | R' |     | r1 r2 r3 r4 r5 |   | R |
@@ -18,7 +18,7 @@ l10n:
 | 1  |     | 0  0  0  0  1  |   | 1 |
 ```
 
-簡略化すると、新しいピクセルの各色のチャンネルがどのように計算されるかを以下に示します。最後の行は値が一定なので無視されます。
+簡略化すると、新しいピクセルの各色チャンネルは以下のように計算されます。最後の行は値が一定なので無視されます。
 
 ```plain
 R' = r1*R + r2*G + r3*B + r4*A + r5
@@ -35,13 +35,13 @@ A' = a1*R + a2*G + a3*B + a4*A + a5
 - 旧ピクセルの緑成分 `G` の `r2` 倍
 - 旧ピクセルの青成分 `B` の `r3` 倍
 - 旧ピクセルのアルファ成分 `A` の `r4` 倍
-- 加えて加算値の `r5`
+- 加算値 `r5`
 
-これらの指定された数量は任意の実数を取ることができますが、最終的な **R'** は 0 ～ 1 の間に丸められます。 **G'**, **B'**, **A'** についても同様です。
+これらの係数には任意の実数を指定できますが、最終的な **R'** は 0 ～ 1 の範囲に収められます。**G'**、**B'**、**A'** についても同様です。
 
 ```plain
 R'      =      r1 * R      +        r2 * G      +       r3 * B      +       r4 * A       +       r5
-New red = [ r1 * old red ] + [ r2 * old green ] + [ r3 * old Blue ] + [ r4 * old Alpha ] + [ shift of r5 ]
+新しい赤 = [ r1 * 旧ピクセルの赤 ] + [ r2 * 旧ピクセルの緑 ] + [ r3 * 旧ピクセルの青 ] + [ r4 * 旧ピクセルのアルファ ] + [ r5 の加算値 ]
 ```
 
 例えば、真っ黒な画像をより赤くしたい場合は、 `r5` を正の実数 _x_ とすれば、新しい画像の各画素の赤さを _x_ だけ増加させます。
@@ -58,13 +58,20 @@ A' | 0 0 0 1 0 |
 
 この中では、新しい値はすべて古い値のちょうど 1 倍の値であり、それ以外は何も加えられていません。ここから行列の操作を始めることをお勧めします。
 
-他のフィルタープリミティブと同様に、既定では色成分を `linearRGB` {{glossary("color space", "色空間")}}で処理します。 {{svgattr("color-interpolation-filters")}} を使用すると、代わりに `sRGB` を使用することができます。
+他のフィルタープリミティブと同様に、デフォルトでは色成分を `linearRGB` {{glossary("color space", "色空間")}}で処理します。{{svgattr("color-interpolation-filters")}} を使用すると、代わりに `sRGB` を使用できます。
 
 ## 使用コンテキスト
 
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - {{SVGAttr("type")}}: 値には、`matrix`、`saturate`、`hueRotate`、および `luminanceToAlpha` が指定できます。
@@ -87,7 +94,7 @@ A' | 0 0 0 1 0 |
   preserveAspectRatio="xMidYMid meet"
   xmlns="http://www.w3.org/2000/svg"
   xmlns:xlink="http://www.w3.org/1999/xlink">
-  <!-- ref -->
+  <!-- 参照用 -->
   <defs>
     <g id="circles">
       <circle cx="30" cy="30" r="20" fill="blue" fill-opacity="0.5" />

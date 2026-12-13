@@ -5,9 +5,9 @@ l10n:
   sourceCommit: 5a6f98403115fb88a4a123caf35e85e06ac0e3ee
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
-{{domxref('File System Access API')}} の **`FileSystemWritableFileStream`** インターフェイスは、便利なメソッドが追加された {{domxref('WritableStream')}} オブジェクトで、ディスク上の単一のファイルを扱います。このインターフェイスには {{domxref('FileSystemFileHandle.createWritable()')}} メソッドを通じてアクセスします。
+{{domxref("File System API", "File System API", "", "nocode")}} の **`FileSystemWritableFileStream`** インターフェイスは、便利なメソッドが追加された {{domxref('WritableStream')}} オブジェクトで、ディスク上の単一のファイルを扱います。このインターフェイスには {{domxref('FileSystemFileHandle.createWritable()')}} メソッドを通じてアクセスします。
 
 {{InheritanceDiagram}}
 
