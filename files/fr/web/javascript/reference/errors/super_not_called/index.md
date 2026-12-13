@@ -21,7 +21,7 @@ ReferenceError: 'super()' must be called in derived constructor before accessing
 
 ## Quel est le problème ?
 
-L'appel à `super()` ne peut être effectué qu'au maximum une seule fois pour chaque appel à `new` d'un constructeur de classe dérivée. Souvent, vous devez l'appeler exactement une fois, car si vous ne l'appelez pas, le constructeur parent ne peut pas initialiser la valeur de `this`, vous ne pouvez donc pas accéder à `this` dans le constructeur dérivé et `this` n'est pas considéré comme un objet construit valide (et génère une exception si le constructeur dérivé se termine dans cet état). La solution consiste à retourner un objet depuis le constructeur de la classe dérivée, auquel cas l'objet retourné est utilisé comme objet construit à la place de `this`, ce qui permet de ne pas appeler `super()`. C'est toutefois rarement fait.
+L'appel à `super()` ne peut être effectué qu'au maximum une seule fois pour chaque appel à `new` d'un constructeur de classe dérivée. Souvent, vous devez l'appeler exactement une fois, car si vous ne l'appelez pas, le constructeur parent ne peut pas initialiser la valeur de `this`, vous ne pouvez donc pas accéder à `this` dans le constructeur dérivé et `this` n'est pas considéré comme un objet construit valide (et lève une exception si le constructeur dérivé se termine dans cet état). La solution consiste à retourner un objet depuis le constructeur de la classe dérivée, auquel cas l'objet retourné est utilisé comme objet construit à la place de `this`, ce qui permet de ne pas appeler `super()`. C'est toutefois rarement fait.
 
 ## Exemples
 
