@@ -2,8 +2,6 @@
 title: "SuppressedError: error"
 short-title: error
 slug: Web/JavaScript/Reference/Global_Objects/SuppressedError/error
-page-type: javascript-instance-data-property
-browser-compat: javascript.builtins.SuppressedError.error
 l10n:
   sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
