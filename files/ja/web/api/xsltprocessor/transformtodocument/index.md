@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 5a1a007bb35afdda0e46c4472d65a7610ab655fd
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 `transformToDocument()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、 `XSLTProcessor` に関連付けられた XSLT スタイルシートを使用して、指定された {{DOMxRef("Node")}} のソースを {{domxref("Document")}} に変換します。
 

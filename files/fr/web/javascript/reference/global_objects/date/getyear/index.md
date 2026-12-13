@@ -3,10 +3,8 @@ title: "Date : méthode getYear()"
 short-title: getYear()
 slug: Web/JavaScript/Reference/Global_Objects/Date/getYear
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
-
-{{Deprecated_Header}}
 
 La méthode **`getYear()`** des instances de {{JSxRef("Date")}} retourne l'année pour cette date selon l'heure locale. Comme `getYear()` ne retourne pas les années complètes (problème de l'an 2000), elle est obsolète et a été remplacée par la méthode {{JSxRef("Date/getFullYear", "getFullYear()")}}.
 
@@ -22,7 +20,7 @@ Aucun.
 
 ### Valeur de retour
 
-Un entier représentant l'année pour la date indiquée selon l'heure locale, auquel on a soustrait 1900. Retourne `NaN` si la date est [invalide](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#lepoch_les_timestamps_et_la_date_invalide).
+Un entier représentant l'année pour la date indiquée selon l'heure locale, auquel on a soustrait 1900. Retourne `NaN` si la date est [invalide](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#lepoch_les_horodatages_et_la_date_invalide).
 
 - Pour les années supérieures ou égales à 2000, la valeur est 100 ou plus. Par exemple, si l'année est 2026, `getYear()` retourne 126.
 - Pour les années comprises entre 1900 et 1999 inclus, la valeur retournée par `getYear()` est comprise entre 0 et 99. Par exemple, si l'année est 1976, `getYear()` retourne 76.
@@ -79,8 +77,8 @@ const annee = noel.getYear(); // retourne 95
 
 ## Voir aussi
 
-- [Prothèse d'émulation de `Date.prototype.getYear` dans `core-js` <sup>(angl.)</sup>](https://github.com/zloirock/core-js#ecmascript-date)
-- [Prothèse d'émulation es-shims de `Date.prototype.getYear` <sup>(angl.)</sup>](https://www.npmjs.com/package/date.prototype.getyear)
+- [La prothèse d'émulation (<i lang="en">polyfill</i> en anglais) de `Date.prototype.getYear` dans `core-js` <sup>(angl.)</sup>](https://core-js.io/docs/features/ecmascript/date)
+- [La prothèse d'émulation (<i lang="en">polyfill</i> en anglais) es-shims de `Date.prototype.getYear` <sup>(angl.)</sup>](https://www.npmjs.com/package/date.prototype.getyear)
 - La méthode {{JSxRef("Date.prototype.getFullYear()")}}
 - La méthode {{JSxRef("Date.prototype.getUTCFullYear()")}}
 - La méthode {{JSxRef("Date.prototype.setYear()")}}

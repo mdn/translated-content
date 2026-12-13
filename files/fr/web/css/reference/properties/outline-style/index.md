@@ -3,10 +3,12 @@ title: Propriété CSS `outline-style`
 short-title: outline-style
 slug: Web/CSS/Reference/Properties/outline-style
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
-La propriété [CSS](/fr/docs/Web/CSS) **`outline-style`** définit le style du contour d'un élément. Un contour est une ligne tracée autour d'un élément, à l'extérieur de la {{CSSxRef("border")}}.
+La propriété [CSS](/fr/docs/Web/CSS) **`outline-style`** définit le style du contour d'un élément. Un contour est une ligne tracée autour d'un élément, à l'extérieur de la bordure ({{CSSxRef("border")}}).
+
+Il est souvent plus pratique d'utiliser la propriété raccourcie {{CSSxRef("outline")}} lors de la définition de l'apparence d'un contour.
 
 {{InteractiveExample("Démonstration CSS&nbsp;: outline-style")}}
 
@@ -47,8 +49,6 @@ outline-style: inset;
 }
 ```
 
-Il est souvent plus pratique d'utiliser la propriété raccourcie {{CSSxRef("outline")}} lors de la définition de l'apparence d'un contour.
-
 ## Syntaxe
 
 ```css
@@ -72,14 +72,14 @@ outline-style: revert-layer;
 outline-style: unset;
 ```
 
-La propriété `outline-style` est définie avec une des valeurs listées ci-après.
-
 ### Valeurs
+
+Cette propriété est définie par l'un des mots-clés suivants&nbsp;:
 
 - `auto`
   - : Permet à l'agent utilisateur d'afficher un style de contour personnalisé.
 - `none`
-  - : Aucun contour n'est utilisé. La {{CSSxRef("outline-width")}} est `0`.
+  - : Aucun contour n'est utilisé.
 - `dotted`
   - : Le contour est une série de points.
 - `dashed`

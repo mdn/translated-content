@@ -3,10 +3,10 @@ title: Propriété CSS `math-style`
 short-title: math-style
 slug: Web/CSS/Reference/Properties/math-style
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-La propriété [CSS](/fr/docs/Web/CSS) **`math-style`** indique si les équations MathML devraient être affichées en hauteur normale ou compacte.
+La propriété [CSS](/fr/docs/Web/CSS) **`math-style`** indique si les équations MathML doivent être affichées en hauteur normale ou compacte.
 
 ## Syntaxe
 
@@ -25,6 +25,8 @@ math-style: unset;
 
 ### Valeurs
 
+Cette propriété est définie comme l'un des mots-clés suivants&nbsp;:
+
 - `normal`
   - : La valeur initiale, indiquant un rendu normal.
 - `compact`
@@ -41,17 +43,6 @@ math-style: unset;
 ## Exemples
 
 ### Changer le style d'une formule en compact
-
-#### CSS
-
-```css
-math {
-  math-style: normal;
-}
-.compact {
-  math-style: compact;
-}
-```
 
 #### HTML
 
@@ -93,6 +84,17 @@ math {
   </math>
   des équations.
 </p>
+```
+
+#### CSS
+
+```css
+math {
+  math-style: normal;
+}
+.compact {
+  math-style: compact;
+}
 ```
 
 #### Résultat

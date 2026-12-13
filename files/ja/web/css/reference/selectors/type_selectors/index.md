@@ -2,10 +2,10 @@
 title: 要素型セレクター
 slug: Web/CSS/Reference/Selectors/Type_selectors
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-CSS の**要素型セレクター** (type selector) は、ノード名で要素を一致させます。つまり、文書内にある指定された型の要素をすべて選択します。
+CSS の**要素型セレクター** (type selector) は、要素のノード名を基に要素を照合します。つまり、文書内で指定した型の要素をすべて選択します。
 
 ```css
 /* すべての <a> 要素。 */
@@ -28,20 +28,20 @@ a {
 
 ## 例
 
-### CSS
-
-```css
-span {
-  background-color: skyblue;
-}
-```
-
 ### HTML
 
 ```html
 <span>テキストを持つ span です。</span>
 <p>テキストを持つ p です。</p>
 <span>追加のテキストを持つ span です。</span>
+```
+
+### CSS
+
+```css
+span {
+  background-color: skyblue;
+}
 ```
 
 ### 結果
