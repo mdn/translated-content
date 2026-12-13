@@ -2,7 +2,7 @@
 title: Plantilla de página de glosario
 slug: MDN/Writing_guidelines/Page_structures/Page_types/Glossary_page_template
 l10n:
-  sourceCommit: a84b606ffd77c40a7306be6c932a74ab9ce6ab96
+  sourceCommit: c44003c788a907ef19e0d766e98f29ffca5b6798
 ---
 
 > [!NOTE]
@@ -46,7 +46,7 @@ Incluye más información de apoyo según sea necesario, pero no demasiada; no m
 
 ## Véase también
 
-Incluye una lista de enlaces que apunten a información técnica y general más detallada. Por ejemplo, puedes añadir enlaces a artículos de Wikipedia, otras entradas de enciclopedias, tutoriales técnicos y especificaciones. Para obtener pautas sobre cómo añadir esta lista de enlaces, consulta la [sección Véase también](/es/docs/MDN/Writing_guidelines/Writing_style_guide#seccion_vease_tambien) en la _Guía de estilo de escritura_.
+Incluye una lista de enlaces que apunten a información técnica y general más detallada. Por ejemplo, puedes añadir enlaces a artículos de Wikipedia, otras entradas de enciclopedias, tutoriales técnicos y especificaciones. Para obtener pautas sobre cómo añadir esta lista de enlaces, consulta la [sección Véase también](/es/docs/MDN/Writing_guidelines/Writing_style_guide#sección_véase_también) en la _Guía de estilo de escritura_.
 
 - enlace1
 - enlace2

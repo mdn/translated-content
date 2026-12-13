@@ -2,10 +2,13 @@
 title: C/C++ から WebAssembly へのコンパイル
 slug: WebAssembly/Guides/C_to_Wasm
 l10n:
-  sourceCommit: e4e57ab3ccb5f93319f8fe13848d4895d3e1e771
+  sourceCommit: b3a170eaaa0451125e1f24a6425a302eadc6c94f
 ---
 
-C/C++ のような言語でコードを書いたら、[Emscripten](https://emscripten.org/) などのツールを使って WebAssembly にコンパイルすることができます。どのように作業するかを見てみましょう。
+C/C++ のような言語でコードを書いたら、[Emscripten](https://emscripten.org/) などのツールを使って WebAssembly にコンパイルすることができます。どのように動作するかを見てみましょう。
+
+> [!NOTE]
+> このガイドでは、WebAssembly へのコンパイルに使用できる最も高機能なツールチェーンである Emscripten を使用します。Emscripten は、C 標準ライブラリー、ファイルシステム、C プログラムが通常必要とするその他のオペレーティングシステム機能をエミュレートします。コードにランタイムのサポートが必要ない場合は、[Clang/LLVM](https://surma.dev/things/c-to-webassembly/) や [WASI SDK](https://github.com/WebAssembly/wasi-sdk) などの低レベルのツールチェーンを使用して C を WebAssembly に直接コンパイルすることもできます。これらはどちらも、依存関係が少なく、モジュールを小さく生成します。
 
 ## Emscripten の環境設定
 
@@ -57,12 +60,12 @@ Emscripten SDK を取得します。以下の指示に従ってください。<h
 
 ### サンプルコードの実行
 
-WebAssembly に対応しているブラウザーで `hello.html` を読み込むだけです。既定で有効なのは Firefox 52, Chrome 57, Opera 44 以降です。
+WebAssembly に対応しているブラウザーで `hello.html` を読み込むだけです。既定で有効なのは Firefox 52、Chrome 57、Edge 57、Opera 44 以降です。
 
 > [!NOTE]
 > 生成された HTML ファイル (`hello.html`) をローカルのハードドライブから直接開こうとすると（例: `file://your_path/hello.html`）、 \_`both async and sync fetching of the wasm failed` という複数行のエラーメッセージが表示されます。 HTML ファイルを HTTP サーバー (`http://`) で実行する必要があります。詳しくは [ローカルテストサーバーを用意するには](/ja/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server) を参照してください。
 
-全てが計画通りに機能していれば、ウェブページ上の Emscripten コンソールに "Hello world" の出力が表示されるはずです。おめでとうございます、ようやく C を WebAssembly にコンパイルしてブラウザーで実行することができました。
+全てが計画通りに機能していれば、ウェブページ上の Emscripten コンソールとブラウザーの JavaScript コンソールに "Hello world" の出力が表示されるはずです。おめでとうございます、ようやく C を WebAssembly にコンパイルしてブラウザーで実行することができました。
 ![image](helloworld.png)
 
 ### カスタム HTML テンプレートを使う
@@ -94,12 +97,40 @@ WebAssembly に対応しているブラウザーで `hello.html` を読み込む
 
 4. この例を実行してみましょう。上記のコマンドで hello2.html が生成されます。これは生成された Wasm コードに対してロード、実行などを行うグルーコードを含むテンプレートと同じ内容を持ちます。ブラウザーを開いて最後の例と同じ出力であることを確認してください。
 
-> [!NOTE]
-> HTML ファイルの代わりに .js ファイルを `-o` フラグで指定することで、完全な HTML ではなく、 JavaScript の「グルー」ファイル*だけ*を出力するように指定することができます。例えば `emcc -o hello2.js hello2.c -O3` とします。そうすると、完全にスクラッチでカスタム HTML を作成することができますが、これは高度なアプローチであり、通常は提供されている HTML テンプレートを使用する方が簡単です。
->
-> Emscripten は、メモリー割り当て、メモリーリーク、その他多くの問題を処理するために、多種多様な JavaScript の「グルー」コードを必要とします。
+### JavaScript モジュールへのコンパイル
 
-### C で定義されたカスタム関数を呼び出す
+完全な HTML ではなく、JavaScript の「グルー」ファイルだけを出力するように指定できます。Emscripten は、メモリー割り当て、メモリーリーク、その他多数の問題を処理するために、多種多様な JavaScript の「グルー」コードを必要とします。次のように、`-o` フラグで HTML ファイルではなく `.js` ファイルを指定します。
+
+```bash
+emcc -o hello.js hello.c -O3
+```
+
+この JavaScript ファイルをプログラムに組み込むことができます。特にバンドラーを使用していて HTML を直接扱わない場合に便利です。例えば、生成された JavaScript グルーファイルをインポートして、副作用として実行できます。アプリケーションのエントリモジュールに次を追加します。
+
+```js
+import "./hello.js";
+```
+
+または、ファクトリーモジュールを生成できます。これにより、モジュールの複数のインスタンスを生成できます（デフォルトではグルーコードがモジュールをグローバルに読み込むため、複数のインスタンスが競合します）。
+
+```bash
+emcc -o hello.mjs hello.c -O3 -sMODULARIZE
+```
+
+> [!NOTE]
+> 出力ファイルの拡張子が `.mjs` ではなく `.js` の場合、JavaScript モジュールを出力するために `-sEXPORT_ES6` 設定を追加する必要があります。
+
+その後、コード内でファクトリモジュールをインポートし、呼び出します。
+
+```js
+import createModule from "./hello.mjs";
+
+createModule().then((Module) => {
+  console.log("Wasm ready", Module);
+});
+```
+
+## C で定義されたカスタム関数を呼び出す
 
 C で定義された関数があって、それを JavaScript から呼び出したい場合、 Emscripten の `ccall()` 関数と `EMSCRIPTEN_KEEPALIVE` 宣言（対象の関数をエクスポートする関数リストに加えるものです（[Why do functions in my C/C++ source code vanish when I compile to JavaScript, and/or I get No functions to process?](https://emscripten.org/docs/getting_started/FAQ.html#why-do-functions-in-my-c-c-source-code-vanish-when-i-compile-to-webassembly) を参照））を使用します。これがどのように動作するか見てみましょう。
 
@@ -131,7 +162,7 @@ C で定義された関数があって、それを JavaScript から呼び出し
    > `#ifdef` ブロックを加えたことによって、C++ のコードからこの例をインクルードしようとしても動作するでしょう。 C と C++ の間でのマングリング規則によって、他の場合では壊れることもありますが、ここでは C++ を使用している場合に、外部の C の関数として扱うように設定しています。
 
 2. 便宜上、この新しいディレクトリーに `html_template/shell_minimal.html` （もちろん、このファイルはあなたの実際の開発環境に置きます）を加えます。
-3. さて、再びコンパイル手順を実行しましょう。最新のディレクトリーの中（そして、Emscripten コンパイラー環境の入っているターミナルウィンドウの中）で、次のようにして C のコードをコンパイルします。`NO_EXIT_RUNTIME` オプションを付与してコンパイルする必要があることに注意してください。そうしないと、`main()` 関数が存在した場合、ランタイムがシャットダウンされ、コンパイルされたコードが正しく呼び出されません。これは適切に C をエミュレーションするのに、例えば [`atexit()`](https://en.cppreference.com/w/c/program/atexit) 関数を呼び出せるようにするために必要です。
+3. さて、再びコンパイル手順を実行しましょう。最新のディレクトリーの中（そして、Emscripten コンパイラー環境の入っているターミナルウィンドウの中）で、次のようにして C のコードをコンパイルします。`NO_EXIT_RUNTIME` オプションを付与してコンパイルする必要があることに注意してください。そうしないと、`main()` 関数が存在した場合、ランタイムがシャットダウンされ、コンパイルされたコードが正しく呼び出されません。これは適切に C をエミュレーションするのに、例えば [`atexit()`](https://en.cppreference.com/c/program/atexit) 関数を呼び出せるようにするために必要です。
 
    ```bash
    emcc -o hello3.html hello3.c --shell-file html_template/shell_minimal.html -s NO_EXIT_RUNTIME=1 -s "EXPORTED_RUNTIME_METHODS=['ccall']"
@@ -142,19 +173,19 @@ C で定義された関数があって、それを JavaScript から呼び出し
 6. 以下のような {{HTMLElement("button")}} を最初の `<script type="text/javascript">` タグの上に加えましょう。
 
    ```html
-   <button id="my-button">Run myFunction</button>
+   <button id="my-button">myFunction を実行</button>
    ```
 
 7. そして、 {{HTMLElement("script")}} 要素内の最後に次のコードを追加します。
 
    ```js
    document.getElementById("my-button").addEventListener("click", () => {
-     alert("check console");
+     alert("コンソールを確認してください");
      const result = Module.ccall(
-       "myFunction", // name of C function
-       null, // return type
-       null, // argument types
-       null, // arguments
+       "myFunction", // C 関数名
+       null, // 返値の型
+       null, // 引数の型
+       null, // 引数
      );
    });
    ```

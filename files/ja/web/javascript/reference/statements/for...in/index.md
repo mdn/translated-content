@@ -2,7 +2,7 @@
 title: for...in
 slug: Web/JavaScript/Reference/Statements/for...in
 l10n:
-  sourceCommit: b6a36de3428f4b42c7707c8f190a349db13bf531
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`for...in`** 文は、オブジェクトの[列挙可能プロパティ](/ja/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties)すべてに対して、継承された列挙可能プロパティも含めて反復処理を行います（[Symbol](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol) がキーになったものは無視します）。
@@ -51,9 +51,9 @@ for (variable in object)
 
 現代の ECMAScript の仕様では、走査順序は明確に定義されており、 実装同士の間で一貫しています。プロトタイプチェーンのそれぞれの成分内では、非負の整数値（配列の添字となるもの）はすべて値の昇順で最初に走査され、次に文字列のキーがプロパティの作成時系列で昇順に走査されます。
 
-`for...in` の `variable` 部分は、`=` 演算子の前に来ることができるものであれば、何でも受け入れることができます。ループ本体の中で再代入されない限り、{{jsxref("Statements/const", "const")}} を使用して変数を宣言できます（これらは反復処理毎に別々の変数と見なされるため、変化が可能です）。そうでない場合は、{{jsxref("Statements/let", "let")}} を使用してください。複数のローカル変数に代入するには[構造分解](/ja/docs/Web/JavaScript/Reference/Operators/Destructuring)が使用できます。または、`for (x.y in iterable)` のようなプロパティアクセサーを使用してオブジェクトのプロパティに値を代入することもできます。ただし、{{jsxref("Statements/using", "using")}} および {{jsxref("Statements/await_using", "await using")}} は許可されません。これらの宣言では破棄可能なオブジェクトが必要ですが、変数は常に文字列またはシンボルとなるためです。
+`for...in` の `variable` 部分は、`=` 演算子の前に来ることができるものであれば、何でも受け入れることができます。ループ本体の中で再代入されない限り、{{jsxref("Statements/const", "const")}} を使用して変数を宣言できます（これらは反復処理毎に別々の変数と見なされるため、変化しても問題ありません）。そうでない場合は、{{jsxref("Statements/let", "let")}} を使用してください。複数のローカル変数に代入するには[構造分解](/ja/docs/Web/JavaScript/Reference/Operators/Destructuring)が使用できます。または、`for (x.y in iterable)` のようなプロパティアクセサーを使用してオブジェクトのプロパティに値を代入することもできます。ただし、{{jsxref("Statements/using", "using")}} および {{jsxref("Statements/await_using", "await using")}} は許可されません。これらの宣言では破棄可能なオブジェクトが必要ですが、変数は常に文字列となるためです。
 
-[古い構文](/ja/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#文)では、初期化子付きのループ変数を `var` 宣言で行うことができます。これは厳格モードでは[構文エラー](/ja/docs/Web/JavaScript/Reference/Errors/Invalid_for-in_initializer)が発生し、非厳格モードでは無視されます。
+[古い構文](/ja/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#文)では、初期化子付きのループ変数を `var` 宣言で行うことができます。これは厳格モードでは[構文エラー](/ja/docs/Web/JavaScript/Reference/Errors/Invalid_for-in_initializer)が発生します。非厳格モードでは、初期化子が一度だけ評価され、その値が反復処理開始前にループ変数に代入されます。
 
 ### 削除、追加、変更されたプロパティ
 
@@ -92,7 +92,7 @@ for (variable in object)
 
 `Object.keys` は列挙可能な自分自身の文字列プロパティのリストを返す一方、 `Object.getOwnPropertyNames` は列挙可能でないプロパティも格納します。
 
-多くの JavaScript スタイルガイドやリンターは、`for...in` の使用を推奨していません。なぜなら、プロトタイプチェーン全体を反復処理するので、望んだ結果になることはほとんどなく、より広く使用されている `for...of` ループと混同してしまう可能性があるからです。`for...in` の最も実用的な用途はデバッグで、（コンソールに出力するなどして）オブジェクトのプロパティを調べるのに簡単な方法でしょう。オブジェクトがアドホックなキーと値のペアとして使用されるような状況では、`for...in`によって、それらのキーのいずれかが具体的な値を保持しているかどうかを調べることができます。
+多くの JavaScript スタイルガイドやリンターは、`for...in` の使用を推奨していません。なぜなら、プロトタイプチェーン全体を反復処理するので、望んだ結果になることはほとんどなく、より広く使用されている `for...of` ループと混同してしまう可能性があるからです。`for...in` の最も実用的な用途はデバッグで、（コンソールに出力するなどして）オブジェクトのプロパティを調べるのに簡単な方法でしょう。オブジェクトがアドホックなキーと値のペアとして使用されるような状況では、`for...in` によって、それらのキーのいずれかが具体的な値を保持しているかどうかを調べることができます。
 
 ## 例
 

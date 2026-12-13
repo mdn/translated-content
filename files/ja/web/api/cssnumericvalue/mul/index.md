@@ -3,7 +3,7 @@ title: CSSNumericValue.mul()
 slug: Web/API/CSSNumericValue/mul
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`mul()`** は {{domxref("CSSNumericValue")}} インターフェイスのメソッドで、この `CSSNumericValue` に指定された値を乗算します。
 

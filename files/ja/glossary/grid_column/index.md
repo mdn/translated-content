@@ -2,10 +2,8 @@
 title: Grid Column (グリッド列)
 slug: Glossary/Grid_Column
 l10n:
-  sourceCommit: d267a8cb862c20277f81bbc223221b36b0c613e6
+  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
-
-{{GlossarySidebar}}
 
 **グリッド列**とは [CSS グリッドレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout)における縦のトラックであり、二つの垂直方向のグリッド線に挟まれた領域のことです。グリッド列は {{cssxref("grid-template-columns")}} プロパティまたは一括指定の {{cssxref("grid")}} や {{cssxref("grid-template")}} プロパティで定義されます。
 
@@ -24,4 +22,4 @@ l10n:
 
 ### 参考情報
 
-- CSS グリッドレイアウトガイド: _[グリッドレイアウトの基本概念](/ja/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)_
+- [グリッドレイアウトの基本概念](/ja/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
