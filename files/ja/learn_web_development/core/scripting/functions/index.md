@@ -3,7 +3,7 @@ title: 関数 — 再利用可能なコードブロック
 short-title: 関数
 slug: Learn_web_development/Core/Scripting/Functions
 l10n:
-  sourceCommit: 9460d587cd7ec549f83621777d123d754dd6e68c
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Loops","Learn_web_development/Core/Scripting/Build_your_own_function", "Learn_web_development/Core/Scripting")}}
@@ -91,7 +91,7 @@ JavaScript 言語にはたくさんの組み込み関数があるので、いろ
 
 これまで利用してきた組み込み関数は両方です。関数でありメソッドでもあります。組み込みオブジェクトとそのメソッドと同様に、組み込み関数の一覧は [JavaScript リファレンス](/ja/docs/Web/JavaScript/Reference/Global_Objects)で確認できます。
 
-このコースのここまででもたくさんのカスタム関数を見てきました。ブラウザーの内部でではなくあなたのコードの中で定義された関数です。独自の名前の直後にカッコがついてるものを見かけたら、それはカスタム関数を使っているということです。[ループの記事](/ja/docs/Learn_web_development/Core/Scripting/Loops)で出てきた [random-canvas-circles.html](https://mdn.github.io/learning-area/javascript/building-blocks/loops/random-canvas-circles.html) の例（[ソースコード](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/random-canvas-circles.html)はこちら）には、独自に作った `draw()` 関数が含まれていました。次のようなものです。
+このコースのここまででもたくさんのカスタム関数を見てきました。ブラウザーの内部でではなくあなたのコードの中で定義された関数です。独自の名前の直後にカッコがついてるものを見かけたら、それはカスタム関数を使っているということです。ループの記事の [100 個のランダムな円](/ja/docs/Learn_web_development/Core/Scripting/Loops#ループのコード例)の例には、独自に作った `draw()` 関数が含まれていました。次のようなものです。
 
 ```js
 function draw() {
@@ -367,17 +367,49 @@ function greeting() {
 
 コードの一部を関数内にまとめることで、こうした問題を回避でき、ベストプラクティスとされています。
 
-これは動物園に似ています。ライオン、シマウマ、トラ、ペンギンはそれぞれ専用の檻に入れられており、その中にあるものしか利用できません。これは関数スコープに似ています。もし彼らが他の檻の中に侵入できたら問題が起きることでしょう。良くて、知らない住人に囲まれて気まずい思いをします。寒くて水だらけのペンギンの檻に入ったライオンやトラは酷い気分になるでしょう。最悪の場合、ライオンやトラはペンギンを食べてみようとするかもしれません。
+これはマンションの建物に似ています。
 
-![動物園でそれぞれの生息地に囲まれた 4 匹の動物](mdn-mozilla-zoo.png)
-
-動物園の飼育係はグローバルスコープのようなものです。彼らはすべての檻にアクセスする鍵を持っており、餌を補充したり、病気の動物の世話をしたりします。
+- 各部屋は、そこに住む人にとってプライベートな空間です。これは関数スコープに似ています。関数内のコードは、その中で定義された変数や関数にアクセスできますが、関数外のコードにはアクセスできません。全員が他の人の部屋にアクセスできたら問題が起きるでしょう。ほかの人の持ち物が移動したり壊されたり盗まれたりするかもしれません。
+- 建物には、プール、ジム、談話室など、全員が利用できる共用施設がある場合があります。これはグローバルスコープに似ています。そこで宣言されたものには、すべての関数からアクセスできます。誰もが共用スペースを利用できますが、それは理にかなっています。
 
 ### スコープで遊んでみよう
 
 スコープを示すための実際の例を見てみましょう。
 
-1. まず [function-scope.html](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/functions/function-scope.html) の例のローカルコピーを作成します。これには `a()` と `b()` という 2 つの関数と、`x`、`y`、`z` の 3 つの変数が含まれます。これらの変数のうち 2 つは関数内で定義され、もう 1 つはグローバルスコープ内で定義されます。また `output()` という 3 番目の関数も含まれています。この関数は単一の引数を取り、ページの段落に出力します。
+1. まず、ローカルファイルシステムに新しい HTML ファイルを作成し、次のコードを入力します。
+
+   ```html
+   <!doctype html>
+   <html lang="en-US">
+     <head>
+       <meta charset="utf-8" />
+       <meta name="viewport" content="width=device-width" />
+       <title>関数スコープの例</title>
+     </head>
+     <body>
+       <script>
+         const x = 1;
+
+         function a() {
+           const y = 2;
+         }
+
+         function b() {
+           const z = 3;
+         }
+
+         function output(value) {
+           const para = document.createElement("p");
+           document.body.appendChild(para);
+           para.textContent = `値: ${value}`;
+         }
+       </script>
+     </body>
+   </html>
+   ```
+
+   これには `a()` と `b()` の 2 つの関数と、`x`、`y`、`z` の 3 つの変数が含まれます。これらの変数のうち 2 つは関数内で定義され、もう 1 つはグローバルスコープ内で定義されます。また `output()` という 3 番目の関数も含まれています。この関数は単一の引数を取り、ページの段落に出力します。
+
 2. ブラウザーとテキストエディターでサンプルを開きます。
 3. ブラウザーの開発者ツールで JavaScript コンソールを開きます。JavaScript コンソールで、次のコマンドを入力します。
 
@@ -512,6 +544,6 @@ for (let i = 0; i <= 1; i++) {
 
 - [関数の詳細ガイド](/ja/docs/Web/JavaScript/Guide/Functions) — ここに含まれていないいくつかの高度な機能について説明します。
 - [関数](/ja/docs/Web/JavaScript/Reference/Functions)
-- [Using functions to write less code](https://scrimba.com/the-frontend-developer-career-path-c0j/~04g?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup> - 便利な関数の概要を紹介するインタラクティブなレッスンです。
+- [Using functions to write less code](https://scrimba.com/frontend-path-c0j/~04g?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup> - 便利な関数の概要を紹介するインタラクティブなレッスンです。
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Loops","Learn_web_development/Core/Scripting/Build_your_own_function", "Learn_web_development/Core/Scripting")}}

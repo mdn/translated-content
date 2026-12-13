@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 9a4005caa5cc13f5174e3b8981eeec5631ed83d1
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 **`XSLTProcessor`** は、[XSLT](/ja/docs/Web/XML/XSLT) スタイルシート変換を XML 文書に適用して、新しい XML 文書を出力として生成します。 XSLT スタイルシートをロードし、 `<xsl:param>` 引数の値を操作し、変換処理を文書に適用するメソッドを持っています。
 

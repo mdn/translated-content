@@ -2,7 +2,7 @@
 title: イテレーターとジェネレーター
 slug: Web/JavaScript/Guide/Iterators_and_generators
 l10n:
-  sourceCommit: b6a36de3428f4b42c7707c8f190a349db13bf531
+  sourceCommit: 1474534461893381d54c502e655f334b5568e597
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Typed_arrays", "Web/JavaScript/Guide/Resource_management")}}
@@ -118,7 +118,9 @@ for (const itItem of iter) {
 
 console.log(iter[Symbol.iterator]() === iter); // true
 
-// この例は、ジェネレーター（イテレーター）が反復可能オブジェクトであることを示しています。このオブジェクトは、 [Symbol.iterator]() メソッドが`iter`（自分自身）を返すメソッドを保有しており、その結果、このオブジェクトは一度だけ反復処理することができます。
+// この例は、ジェネレーター（イテレーター）が反復可能オブジェクトであることを示しています。
+// このオブジェクトは、[Symbol.iterator]() メソッドが `iter` 自身を返し、
+// その結果、`iter` オブジェクトは一度だけ反復処理できます。
 
 // `iter` の [Symbol.iterator]() メソッドを、新しいイテレーター/ジェネレーターオブジェクトを返す関数/ジェネレーターに変更すると、 `iter` は何度も反復処理することができます。
 

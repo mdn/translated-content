@@ -2,7 +2,7 @@
 title: Les bases de JavaScript, orienté objet
 slug: Learn_web_development/Core/Scripting/Object_basics
 l10n:
-  sourceCommit: ce12c10364f35c64184dec44be85537b7e10d91f
+  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Events","Learn_web_development/Core/Scripting/Test_your_skills/Object_basics", "Learn_web_development/Core/Scripting")}}
@@ -36,9 +36,36 @@ Dans cet article, nous examinons la syntaxe fondamentale des objets JavaScript e
 
 Un objet est une collection de données et/ou de fonctionnalités connexes. Ceux-ci se composent généralement de plusieurs variables et fonctions (qui sont appelées propriétés et méthodes lorsqu'elles sont à l'intérieur des objets). Passons à un exemple pour comprendre à quoi ils ressemblent.
 
-Pour commencer, faites une copie locale de notre fichier [`oojs.html` <sup>(angl.)</sup>](https://github.com/mdn/learning-area/blob/master/javascript/oojs/introduction/oojs.html). Il contient peu de choses&nbsp;: un élément HTML {{HTMLElement("script")}} pour écrire notre code à l'intérieur. Nous utilisons ces éléments de base pour explorer les bases de la syntaxe objet. Durant cet exemple, vous devez avoir [la console JavaScript des outils de développement](/fr/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools#la_console_javascript) ouverte et prête, pour y saisir des commandes.
+Pour commencer, créez un nouveau fichier HTML sur votre système local et ajoutez-y le code suivant&nbsp;:
 
-Comme pour beaucoup de choses dans JavaScript, la création d'un objet commence souvent par définir et initialiser une variable. Essayez de saisir la ligne suivante sous le code JavaScript qui est déjà dans votre fichier, puis enregistrer et rafraîchissez la page&nbsp;:
+```html
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Exemple de JavaScript orienté objet</title>
+  </head>
+
+  <body>
+    <p>
+      Cet exemple nécessite que vous saisissiez des commandes dans la console
+      JavaScript de votre navigateur (voir
+      <a
+        href="https://developer.mozilla.org/fr/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools"
+        >Outils de développement du navigateur</a
+      >
+      pour plus d'informations).
+    </p>
+
+    <script></script>
+  </body>
+</html>
+```
+
+Il contient peu de choses — un élément HTML {{HTMLElement("script")}} pour écrire notre code à l'intérieur. Nous utilisons ces éléments de base pour explorer les bases de la syntaxe objet. Durant cet exemple, vous devez avoir [la console JavaScript des outils de développement](/fr/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools#la_console_javascript) ouverte et prête, pour y saisir des commandes.
+
+Comme pour beaucoup de choses dans JavaScript, la création d'un objet commence souvent par définir et initialiser une variable. Essayez de saisir la ligne suivante entre vos balises `<script></script>`, puis enregistrez et actualisez&nbsp;:
 
 ```js
 const personne = {};
@@ -305,7 +332,7 @@ const personne2 = {
 
 Dans ce cas, `personne1.salutation()` affiche «&nbsp;Bonjour&nbsp;! Je m'appelle Christophe.&nbsp;»&nbsp;; `personne2.salutation()` affiche «&nbsp;Bonjour&nbsp;! Je m'appelle Bruno.&nbsp;». Cela s'explique par le fait que lorsque la méthode est appelée, `this` fait référence à l'objet sur lequel la méthode est appelée, ce qui permet à la même définition de méthode de fonctionner pour plusieurs objets.
 
-Ce n'est pas très utile lorsque vous écrivez des littéraux d'objet à la main, car l'utilisation du nom de l'objet (`personne1` et `personne2`) donne exactement le même résultat, mais cela est essentiel lorsque nous commençons à utiliser des **constructeurs** pour créer plusieurs objets à partir d'une seule définition d'objet, ce qui est le sujet de la section suivante.
+Ce n'est pas très utile lorsque vous écrivez des littéraux d'objet à la main, car l'utilisation du nom de l'objet (`personne1` et `personne2`) donne exactement le même résultat, mais c'est essentiel lorsque nous commençons à utiliser des **constructeurs** pour créer plusieurs objets à partir d'une seule définition d'objet, ce qui est le sujet de la section suivante.
 
 ## Présentation des constructeurs
 
@@ -406,7 +433,7 @@ const maNotification = new Notification("Bonjour !");
 
 ## Résumé
 
-Vous devez maintenant avoir une bonne idée de la manière dont fonctionnent les objets en JavaScript — y compris la création de vos propres objets simples. Vous devez également comprendre que les objets sont très utiles en tant que structures permettant de stocker des données et des fonctionnalités connexes — si vous essayiez de garder une trace de toutes les propriétés et méthodes de notre objet `personne` sous forme de variables et de fonctions distinctes, c'est inefficace et frustrant, et nous courrions le risque d'entrer en conflit avec d'autres variables et fonctions portant les mêmes noms. Les objets nous permettent de conserver les informations en toute sécurité dans leur propre package, à l'abri de tout danger.
+Vous devez maintenant avoir une bonne idée de la manière dont fonctionnent les objets en JavaScript — y compris la création de vos propres objets simples. Vous devez également comprendre que les objets sont très utiles en tant que structures permettant de stocker des données et des fonctionnalités connexes — si vous essayiez de garder une trace de toutes les propriétés et méthodes de notre objet `personne` sous forme de variables et de fonctions distinctes, c'est inefficace et frustrant, et nous courrions le risque d'entrer en conflit avec d'autres variables et fonctions portant les mêmes noms. Les objets nous permettent de conserver les informations en toute sécurité dans leur propre paquet, à l'abri de tout danger.
 
 Dans le prochain article, nous vous proposons quelques tests que vous pouvez utiliser pour vérifier si vous avez bien compris et retenu toutes ces informations.
 

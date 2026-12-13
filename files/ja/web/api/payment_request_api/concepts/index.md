@@ -2,63 +2,65 @@
 title: 決済処理の概要
 slug: Web/API/Payment_Request_API/Concepts
 l10n:
-  sourceCommit: c244d3b2cb6c17e6ba8692e3faec393afd9988ca
+  sourceCommit: 03e93e0948768ea78474e77a53795698ebca5836
 ---
 
-{{securecontext_header}}{{DefaultAPISidebar("Payment Request API")}}
+{{DefaultAPISidebar("Payment Request API")}}
 
-[決済リクエスト API](/ja/docs/Web/API/Payment_Request_API) により、ウェブサイトやアプリで決済を簡単に処理することができます。この記事では、APIをどのように運営し、各成分がどのような働きをするのかを見ていきます。
+[決済リクエスト API](/ja/docs/Web/API/Payment_Request_API) により、ウェブサイトやアプリで決済を簡単に処理することができます。この記事では、API がどのように動作し、それぞれの構成要素が何をするのかを説明します。
 
 ## 用語
 
-API を操作する詳細に入る前に、知っておいていただきたい項目があります。
+API の動作を詳しく見る前に、知っておくべき用語を確認します。
 
-- 払主（または販売者）
-  - : 販売者（個人または組織）は、決済リクエスト API を通じて金銭の受け取りを希望するウェブサイトまたはアプリケーションを持ちます。
+- 受取人（または販売者）
+  - : 決済リクエスト API を通じて金銭を受け取ろうとするウェブサイトまたはアプリの運営者（個人または組織）。
 - 支払者
-  - : ウェブサイトやアプリを使用して購入する人または組織。支払者は、決済手段の要求に応じて、自分自身を認証した後、支払いを承認します。
+  - : ウェブサイトやアプリを使用して購入する人または組織。支払者は、決済手段に応じて本人確認を行い、決済を承認します。
 - 決済手段
   - : クレジットカードやオンライン決済サービスなど、決済を行うための手段。
 - 決済手段提供者
   - : 指定された決済手段を用いて決済を行うために必要な技術を提供する組織。例えば、決済にクレジットカードを使用する場合、クレジットカード処理サービスは決済手段提供者となる。
 - 決済ハンドラー
-  - : 決済を処理するために、具体的な決済手段プロバイダーとのインターフェイスに必要なコードの実装です。
+  - : 決済を処理するために、特定の決済手段提供者とやり取りするためのコード実装。
 
-決済ハンドラーの中には、**販売者検証**を使用するものがあります。これは、何らかの形で販売者の身元を検証するプロセスで、通常は公開鍵などの何らかの暗号化レスポンスを形成するものを使用します。検証された販売者は、決済ハンドラーとのインターフェイスが許可されます。
+決済ハンドラーの中には、**販売者検証**を使用するものがあります。これは、何らかの方法で販売者の身元を検証するプロセスで、通常は暗号学的なチャレンジを使用します。検証が成功すると、販売者はその決済ハンドラーを利用することができます。
 
 ## 決済手段識別情報
 
-決済ハンドラーは、**決済手段識別子**によって識別され ますが、これは決済ハンドラーを一意に識別する文字列です。これらは、標準化された決済ハンドラー識別子のいずれか、または決済処理サービスがそれ自体を識別し、決済を処理するために使用する URL のいずれかである可能性があります。
+決済ハンドラーは、**決済手段識別子**によって識別されます。これは決済ハンドラーを一意に識別する文字列です。決済手段識別子には、標準化されたものと、決済処理サービスが自らを識別して決済を処理するために使用する URL があります。
 
 ### 決済手段識別子の標準化
 
-現在、登録されている[標準決済手段識別子](https://www.w3.org/TR/payment-method-id/#registry)は 1 つだけです（今後、追加される可能性があります）。
+標準化された決済手段識別子は、[決済手段レジストリー](https://w3c.github.io/payment-method-id/#registry)に掲載されています。
 
+- `secure-payment-confirmation`
+  - : [セキュア決済確認](https://w3c.github.io/secure-payment-confirmation/)<sup>(英語)</sup> の決済手段を識別します。この決済手段の決済リクエストデータは {{domxref("SecurePaymentConfirmationRequest")}} 辞書で定義されています。詳しくは[セキュア決済確認の使用](/ja/docs/Web/API/Payment_Request_API/Using_secure_payment_confirmation)を参照してください。
 - `basic-card`
-  - : 決済は基本カード決済の仕様で処理します。詳しくは {{domxref("BasicCardRequest")}} を参照。**_この仕様と使用する方法についての記事が必要です_**。
+  - : この決済手段識別子は、決済リクエスト API を通じてウェブ上でカード決済を行うために導入されました。[Web Payments Working Group](https://www.w3.org/groups/wg/payments) は、この決済手段を廃止しました。
 
 ### URL ベースの決済手段識別子
 
-これらは具体的なサービス内容によって大きく異なり、指定された処理サービスでは、API のバージョンや通信技術などによって、複数の URL を使用することができる場合があります。
+これらの識別子は通常、決済サービス提供者が導入や統合の際に提示します。サービスの詳細、API のバージョン、通信技術によって大きく異なることがあります。開発者は通常、自分で識別子を探すのではなく、選択した決済サービス提供者のドキュメントで確認します。
 
 - `https://apple.com/apple-pay`
-  - : 決済は [Apple Pay](https://www.apple.com/apple-pay/) のサービスを使用します。現在、Apple Pay は Safari のみ対応しています。
+  - : [Apple Pay](https://www.apple.com/apple-pay/) を使用して決済します。この決済手段は、主に対応する Apple 製端末上の Safari で利用することができます。
 - `https://google.com/pay`
-  - : 決済は [Google Pay](https://pay.google.com/payments/home) で処理されます。現在、Chrome および Chromium ベースのブラウザーのみ対応しています。
+  - : [Google Pay](https://pay.google.com/payments/home/) を使用して決済します。対応状況は Payment Handler API を実装しているブラウザーに依存します（現時点では主に Chromium ベースのブラウザー）。
 
 ## 決済ハンドラーの機能
 
-{{Glossary("user agent", "ユーザーエージェント")}} は、特定の種類の決済に対応する組み込みのサポートを提供する場合があります。さらに、[決済ハンドラー API](https://w3c.github.io/payment-handler/) は、それを提供するブラウザーの中で、追加の決済手段提供者のための対応を確立するために使用することができます。いずれの場合も、決済ハンドラーは以下の責任を負います。
+{{Glossary("user agent", "ユーザーエージェント")}} は、特定の種類の決済に組み込みで対応する場合があります。さらに、[ウェブベースの決済ハンドラー API](https://w3c.github.io/web-based-payment-handler/) を使用すると、これに対応するブラウザーで追加の決済手段提供者にも対応することができます。いずれの場合も、決済ハンドラーは以下の責任を負います。
 
-1. **決済が可能かどうか確認する。** 決済手段やユーザーの決済リクエストによって使用可能な条件は異なります。例えば、支払先が受け入れていないクレジットカードをユーザーが使用すると、決済ができません。
+1. **決済が可能かどうか確認する。** 使用可能な条件は、決済手段やユーザーの決済リクエストによって異なります。例えば、支払先が受け入れていないクレジットカードをユーザーが使用すると、決済を完了することができません。
 2. **決済ハンドラーが販売者検証に対応している場合、ユーザーエージェントからの販売者検証リクエストに対応する。** 詳しくは[販売者検証](#販売者検証)を参照してください。
 3. **ユーザーから指定された情報が、有効な取引につながるかどうかを確認する。** その結果、トランザクションを処理するために必要な情報を格納した決済手段固有のオブジェクトが生成され、返されます。
 
 ## 販売者検証
 
-決済ハンドラーの中には、*販売者検証*を使用するものがあります。これは、何らかの形で販売者の身元を検証するプロセスで、通常は何らかの形の暗号チャレンジを使用します。販売者が検証に成功しなかった場合、その決済ハンドラーを使用することはできません。
+決済ハンドラーの中には、販売者検証を使用するものがあります。これは、何らかの方法で販売者の身元を検証するプロセスで、通常は暗号学的なチャレンジを使用します。販売者が検証に成功しなかった場合、その販売者は決済ハンドラーを使用することができません。
 
-正確な検証技術は決済ハンドラーに依存し、販売者の検証は完全にオプションです。結局、ウェブサイトやアプリケーションが担当するのは、販売者の検証キーをフェッチしてイベントの {{domxref("MerchantValidationEvent.complete", "complete()")}} メソッドに渡すことだけです。
+正確な検証技術は決済ハンドラーによって異なり、販売者検証は完全に任意です。最終的に、ウェブサイトやアプリが行うのは、販売者の検証キーを取得してイベントの {{domxref("MerchantValidationEvent.complete", "complete()")}} メソッドに渡すことだけです。
 
 ```js
 paymentRequest.onmerchantvalidation = (event) => {
@@ -66,11 +68,11 @@ paymentRequest.onmerchantvalidation = (event) => {
 };
 ```
 
-この例では、`fetchValidationData()` は、`validationURL` で指定されたアドレスから決済ハンドラーの固有の識別情報を読み込む関数です。なぜなら、クライアントは通常、バリデーション URL そのものにアクセスしないからです。
+この例では、`fetchValidationData()` は、`validationURL` で指定されたアドレスから決済ハンドラー固有の識別情報を取得する関数です。通常、クライアントは `validationURL` に直接アクセスしないためです。
 
-その後、このデータ（または読み込んだデータに解決する {{jsxref("Promise")}}）を `complete()` に渡して決済ハンドラーに渡すことで、決済ハンドラーは取得したデータと対応するアルゴリズムや他のデータを使用して、販売者が決済ハンドラーを使用できることを確認できるようになります。
+その後、このデータ（または取得したデータで履行される {{jsxref("Promise")}}）を `complete()` に渡して決済ハンドラーに送ることで、決済ハンドラーは対応するアルゴリズムやその他のデータを使用して、販売者にその決済ハンドラーの利用資格があるかを確認します。
 
-したがって重要なのは、{{Glossary("user agent", "ユーザーエージェント")}}が {{domxref("PaymentRequest.merchantvalidation_event", "merchantvalidation")}} イベントを送ることは、ユーザーエージェント自身が決済ハンドラーを実装しない限りあり得ないということです。例えば、Safari は Apple Pay の対応を統合しているので、Apple Pay の決済ハンドラーはこれを利用して、`merchantvalidation` をクライアントに送信し、サーバーの検証データを取得するよう指示して `complete()` を呼び出し、それを決済ハンドラーに配信して、Apple Pay が販売者への支払いに使用できることを確認します。
+したがって重要なのは、{{Glossary("user agent", "ユーザーエージェント")}}自身が決済ハンドラーを実装していなければ、{{domxref("PaymentRequest.merchantvalidation_event", "merchantvalidation")}} イベントを送信しないということです。例えば、Safari は Apple Pay に対応しているので、Apple Pay の決済ハンドラーはこのイベントを利用してクライアントに `merchantvalidation` を送信し、サーバーの検証データを取得するよう指示します。その後、クライアントは `complete()` を呼び出してデータを決済ハンドラーに渡し、Apple Pay で販売者への支払いが成立することを確認します。
 
 ## 仕様書
 
@@ -82,3 +84,5 @@ paymentRequest.onmerchantvalidation = (event) => {
 - [決済リクエスト API の使用](/ja/docs/Web/API/Payment_Request_API/Using_the_Payment_Request_API)
 - [Introducing the Payment Request API for Apple Pay](https://webkit.org/blog/8182/introducing-the-payment-request-api-for-apple-pay/)
 - [Google Pay API PaymentRequest Tutorial](https://developers.google.com/pay/api/web/guides/paymentrequest/tutorial)
+- [Android Payment Apps Developers Guide](https://web.dev/articles/android-payment-apps-developers-guide)
+- [Samsung Internet Web Payments Integration Guide](https://developer.samsung.com/browser/android/web-payments-integration-guide.html)

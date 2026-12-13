@@ -1,8 +1,9 @@
 ---
-title: "<header>: ヘッダー要素"
+title: "`<header>` ヘッダー要素"
+short-title: <header>
 slug: Web/HTML/Reference/Elements/header
 l10n:
-  sourceCommit: 0ab262675372b83fc870accf3dc46d6a367c451c
+  sourceCommit: 4b8ea679f2d55adbc1234f44583ca23a9729fbdc
 ---
 
 **`<header>`** は [HTML](/ja/docs/Web/HTML) の要素で、導入的なコンテンツ、ふつうは導入部やナビゲーション補助のグループを表します。見出し要素だけでなく、ロゴ、検索フォーム、著者名、その他の要素を含むこともできます。
@@ -16,11 +17,11 @@ l10n:
 
 <article>
   <header>
-    <h1>Beagles</h1>
-    <time>08.12.2014</time>
+    <h1>ビーグル犬</h1>
+    <time>2014年12月8日</time>
   </header>
   <p>
-    ビーグル犬が<em>実に</em>大好き！実に、めっちゃ。可愛くて、耳が実に、実にふわふわで気持ちいいの！
+    ビーグル犬が<em>本当に</em>大好き！本当に、大好きなの。かわいいし、耳は本当にふわふわで柔らかいんだ！
   </p>
 </article>
 ```
@@ -49,19 +50,19 @@ header > time {
 }
 ```
 
+## 属性
+
+この要素には[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)のみがあります。
+
 ## 使用上のメモ
 
 [区分コンテンツ](/ja/docs/Web/HTML/Guides/Content_categories#区分コンテンツ)、{{htmlelement("main")}}、またはこれらの要素の暗黙的な ARIA ロールとして同じ ARIA ロールのある要素の中に含まれていない限り、`<header>` 要素は、ウェブサイト全体の [`banner`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) ランドマークロールと同じ意味を持ちます。これはグローバルサイトヘッダーを定義します。通常、ロゴ、会社名、検索機能、場合によってはグローバルナビゲーションやスローガンを含むことがあります。一般的にページの上部に配置されます。
 
-そうでない場合、これらの要素内に内包されると、そのランドマークとしての地位を失い、周囲のセクションに対する導入部またはナビゲーション補助のグループを表します。通常、周囲のセクションの見出し（`h1`～`h6` 要素）とオプションのサブ見出しが含まれていますが、これは必須では**ありません**。
+そうでない場合、これらの要素内に含まれていると、そのランドマークとしての地位を失い、周囲のセクションに対する導入部またはナビゲーション補助のグループを表します。通常、周囲のセクションの見出し（`h1`～`h6` 要素）とオプションのサブ見出しが含まれていますが、これは必須では**ありません**。
 
 ### 歴史的な使用法
 
 `<header>` 要素は、もともと HTML の初期に見出しのために存在していました。これは [the very first website](https://info.cern.ch/) に見られます。ある時点で見出しは [`<h1>` ～ `<h6>`](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements) となり、`<header>` が自由に別なロールを担うことができるようになりました。
-
-## 属性
-
-この要素には[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)のみがあります。
 
 ## アクセシビリティ
 
@@ -89,7 +90,7 @@ header > time {
 ```html-nolint
 <article>
   <header>
-    <h2>プランテットアース</h2>
+    <h2>プラネットアース</h2>
     <p>
       <time datetime="2017-10-04">2017 年 10 月 4 日</time>に Jane Smith が投稿
     </p>

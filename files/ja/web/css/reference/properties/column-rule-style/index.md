@@ -1,12 +1,12 @@
 ---
-title: CSS `column-rule-style` プロパティ
+title: "`column-rule-style` プロパティ"
 short-title: column-rule-style
 slug: Web/CSS/Reference/Properties/column-rule-style
 l10n:
-  sourceCommit: e9c03ba87f9ff4123150d8f7dc457bd546bdab83
+  sourceCommit: edc9ab5479d1253d9edd93bfe90dd1d100605c26
 ---
 
-**`column-rule-style`** は [CSS](/ja/docs/Web/CSS) のプロパティで、複数列のグリッド、フレックス、段組みレイアウトで列・段の間に引かれる罫線のスタイルを設定します。
+**`column-rule-style`** は [CSS](/ja/docs/Web/CSS) のプロパティで、複数列のグリッド、フレックスボックス、段組みレイアウトで列や段の間に引かれる罫線のスタイルを設定します。
 
 {{InteractiveExample("CSS デモ: column-rule-style")}}
 
@@ -86,7 +86,7 @@ column-rule-style: unset;
   - : {{cssxref("repeat()")}} 関数に、第一引数で {{cssxref("&lt;integer&gt;")}} で `1` 以上の値を指定し、それ以降の引数で 1 つ以上の {{cssxref("&lt;line-style&gt;")}} 値を指定したものです。この整数値は、`<line-style>` の値が何回繰り返されるかを指定します。
 
 - `<auto-repeat-line-style>`
-  - : {{cssxref("repeat()")}} 関数に、第一引数で `auto` を指定し、それ以降の引数で 1 つ以上の `<line-style>` 値を指定したものです。指定された `<line-style>` の値は、プロパティ値の他の要素によって明示的に指定されていない罫線に対して値を埋めるために、必要な回数だけ繰り返して使用されます。
+  - : {{cssxref("repeat()")}} 関数に、第一引数で `auto` を指定し、それ以降の引数で 1 つ以上の `<line-style>` 値を指定したものです。指定された `<line-style>` の値は、プロパティ値の他の要素によって明示的に指定されていない列間罫に対して値を埋めるために、必要な回数だけ繰り返して使用されます。
 
 ## 解説
 
@@ -102,7 +102,7 @@ column-rule-style: unset;
 column-rule-style: double;
 ```
 
-複数の `<line-style>` が宣言されている場合は、列・段間の罫線に、指定された順序で適用されます。罫線の数が `<line-style>` の値の数より多い場合、すべての罫線にスタイルが割り当てられるまで、スタイルのリストが繰り返し適用されます。例えば、次のように宣言すると、奇数番目の罫線は `double`、偶数番目の罫線は `groove` になります。
+複数の `<line-style>` が宣言されている場合は、列間罫・段間罫に、指定された順序で適用されます。列間罫の数が `<line-style>` の値の数より多い場合、すべての列間罫にスタイルが割り当てられるまで、スタイルのリストが繰り返し適用されます。例えば、次のように宣言すると、奇数番目の罫線は `double`、偶数番目の罫線は `groove` になります。
 
 ```css
 column-rule-style: double, groove;
@@ -123,13 +123,13 @@ column-rule-style: solid, repeat(2, outset, inset);
 
 ### 自動反復される罫線のスタイル
 
-`repeat()` 関数は、正の整数の代わりに、第一引数として `auto` を受け取ることもできます。第一引数に `auto` を指定すると、その後の引数として渡された `<line-style>` の値は、プロパティ値の他の要素によって明示的に指定されていない列・段間の罫線に対して、値を埋めるのに必要な回数だけ繰り返されます。
+`repeat()` 関数は、正の整数の代わりに、第一引数として `auto` を受け取ることもできます。第一引数に `auto` を指定すると、その後の引数として渡された `<line-style>` の値は、プロパティ値の他の要素によって明示的に指定されていない列間罫・段間罫に対して、値を埋めるのに必要な回数だけ繰り返されます。
 
 ```css
 column-rule-style: solid, repeat(auto, dotted), solid;
 ```
 
-この場合、コンテナーの列・段数が 3、6、11、16、21 のどれであっても、最初と最後の列・段間罫線は常に `solid` となり、それ以外のすべての列・段間罫線は `dotted` となります。列・段が 2 つまたは 3 つしかない場合は、点線の段間罫線は存在しません。
+この場合、コンテナーの列・段数が 3、6、11、16、21 のどれであっても、最初と最後の列間罫・段間罫は常に `solid` となり、それ以外のすべての列間罫・段間罫は `dotted` となります。列・段が 2 つまたは 3 つしかない場合は、点線の段間罫は存在しません。
 
 `auto` キーワードを`repeat()` 関数内で使用すると、リストの他の部分から値を受け取らない罫線の値を設定する自動リピーターを作成し、リストが繰り返されるのを防ぎます。`column-rule-style` の値内では、`repeat(auto, <line-style>)` を 1 つだけ指定することができます。
 
@@ -213,6 +213,8 @@ ul {
 
 この例は、スタイルのリストに含まれる値の数が罫線の数よりも少ない場合、値が繰り返し適用される様子を示しています。
 
+#### CSS
+
 前回の例と同じ HTML と CSS を使用し、`column-rule-style` の値として、カンマで区切られた 3 つのスタイルを記載します。
 
 ```css live-sample___repeat
@@ -221,11 +223,17 @@ ul {
 }
 ```
 
+#### 結果
+
 {{EmbedLiveSample("Repeat", "", "180")}}
 
 ### `repeat()` 関数の使用
 
-この例では、`column-rule-style` プロパティの値内で `repeat()` 関数を使用する方法を示します。HTML と CSS は前回の例と同じものを使用します。`repeat()` 関数を記載し、2 つの `<line-style>` 値のリストを 3 回繰り返すように設定しています。
+この例では、`column-rule-style` プロパティの値内で `repeat()` 関数を使用する方法を示します。
+
+#### CSS
+
+前回の例と同じ HTML と CSS を使用します。`repeat()` 関数を記載し、2 つの `<line-style>` 値のリストを 3 回繰り返すように設定しています。
 
 ```css live-sample___func live-sample___auto
 ul {
@@ -233,22 +241,27 @@ ul {
 }
 ```
 
+#### 結果
+
 {{EmbedLiveSample("func", "", "180")}}
 
-このフレックスコンテナーには 6 つの列があり、溝は 5 つあります。`repeat()` 関数は、2 つのスタイルを 3 回繰り返して、8 つのスタイルのリストを作成します。リスト中の最後の 3 つの値は破棄されます。
-<!-- 英語版をそのまま翻訳していますが、英語版の説明が矛盾しているので、後から修正される可能性があります。 -->
+このフレックスコンテナーには 6 つの列があり、溝は 5 つあります。`repeat()` 関数は 2 つのスタイルを 3 回繰り返すため、8 つのスタイルのリストが生成され、リストの最後の 3 つの値は破棄されます。
 
 ### `auto` を `repeat()` で使用
 
 この例では、`repeat()` 関数内で整数の代わりに `auto` を使用する方法を示しています。
 
-`repeat(auto, <line-style>)` を使用することで、すべての列間罫線を `groove` に設定しますが、最初と最後の列間罫線のみを `solid` に設定します。
+#### CSS
+
+`repeat(auto, <line-style>)` を使用することで、すべての列間罫を `groove` に設定しますが、最初と最後の列間罫のみを `solid` に設定します。
 
 ```css live-sample___auto
 ul {
   column-rule-style: solid, repeat(auto, groove), solid;
 }
 ```
+
+#### 結果
 
 {{EmbedLiveSample("auto", "", "180")}}
 
@@ -282,4 +295,5 @@ ul {
 - {{cssxref("column-rule")}} 一括指定
 - {{cssxref("rule-style")}} 一括指定
 - {{cssxref("rule")}} 一括指定
+- [CSS 隙間の定義](/ja/docs/Web/CSS/Guides/Gaps/Defining_gaps)
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

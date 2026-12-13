@@ -2,7 +2,7 @@
 title: Plantilla de página de elemento SVG
 slug: MDN/Writing_guidelines/Page_structures/Page_types/SVG_element_page_template
 l10n:
-  sourceCommit: 8d9cda4e9080e9c324a521f40c7e0704ef94ce07
+  sourceCommit: 8f0171397993605739530a8d32f24a804d06f882
 ---
 
 {{MDNSidebar}}
@@ -40,7 +40,7 @@ l10n:
 > - **page-type**
 >   - : Siempre `svg-element`.
 > - **status**
->   - : Etiquetas que describen el estado de la funcionalidad. Un array que puede contener uno o más de las siguientes opciones: [**experimental**](/es/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#experimental), [**desaprobada**](/es/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#deprecated), **no estándar** (si no está en una pista de estándares). Esta clave no debe configurarse manualmente: Se configura automáticamente basado en los valores de los datos de compatibilidad del navegador para esta funcionalidad. Consulta ["como se agregan o actualizan los estados de las funcionalidades"](/es/docs/MDN/Writing_guidelines/Page_structures/Feature_status#how_feature_statuses_are_added_or_updated).
+>   - : Etiquetas que describen el estado de la funcionalidad. Un array que puede contener uno o más de las siguientes opciones: [**experimental**](/es/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#experimental), [**desaprobada**](/es/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#obsoleto), **no estándar** (si no está en una pista de estándares). Esta clave no debe configurarse manualmente: Se configura automáticamente basado en los valores de los datos de compatibilidad del navegador para esta funcionalidad. Consulta ["como se agregan o actualizan los estados de las funcionalidades"](/es/docs/MDN/Writing_guidelines/Page_structures/Feature_status#cómo_se_agregan_o_actualizan_los_estados_de_las_características).
 > - **browser-compat**
 >   - : Reemplaza el valor de marcador de posición `svg.elements.NombreDelElemento` con la cadena de consulta para el elemento en el [repositorio de datos de compatibilidad del navegador](https://github.com/mdn/browser-compat-data).
 >     La herramienta utiliza automáticamente la clave para completar las secciones de compatibilidad y especificación (reemplazando las macros `\{{Compat}}` y `\{{Specifications}}`).
@@ -60,10 +60,9 @@ l10n:
 >
 > - `\{{SeeCompatTable}}` — esto genera un banner de **Esta es una tecnología experimental** que indica que la tecnología es [experimental](/es/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#experimental).
 >   Si es experimental y la tecnología está oculta mediante una preferencia en Firefox, también debes completar su entrada en la página [Funcionalidades experimentales en Firefox](/es/docs/Mozilla/Firefox/Experimental_features)
-> - `\{{Deprecated_Header}}` — esto genera un banner de **Obsoleto** que indica que el uso de la tecnología está [desaconsejado](/es/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#deprecated).
 > - `\{{Non-standard_Header}}` — esto genera un banner **No estándar** que indica que la funcionalidad no forma parte de ninguna especificación.
 >
-> Consulta ["como se agregan o actualizan los estados de las funcionalidades"](/es/docs/MDN/Writing_guidelines/Page_structures/Feature_status#how_feature_statuses_are_added_or_updated) para más información.
+> Consulta ["como se agregan o actualizan los estados de las funcionalidades"](/es/docs/MDN/Writing_guidelines/Page_structures/Feature_status#cómo_se_agregan_o_actualizan_los_estados_de_las_características) para más información.
 >
 > Los ejemplos de los banners para **Experimental**, **Obsoleto**, and **No estándar** se muestran después de este bloque de notas.
 >
@@ -86,9 +85,9 @@ _Para usar esta macro, elimina las comillas invertidas y la barra invertida en e
 
 ### Atributos globales
 
-- [Atributos principales](/es/docs/Web/SVG/Reference/Attribute#core_attributes)
-- [Atributos de evento](/es/docs/Web/SVG/Reference/Attribute#event_attributes)
-- [Atributos de presentación](/es/docs/Web/SVG/Reference/Attribute#presentation_attributes)
+- [Atributos principales](/es/docs/Web/SVG/Reference/Attribute#atributos_principales)
+- [Atributos de evento](/es/docs/Web/SVG/Reference/Attribute)
+- [Atributos de presentación](/es/docs/Web/SVG/Reference/Attribute#atributos_presentacionales)
 - {{SVGAttr("class")}}
 - {{SVGAttr("style")}}
 - {{SVGAttr("transform")}}
