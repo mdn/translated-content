@@ -62,7 +62,7 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/content_security_policy
 "content_security_policy": "script-src 'self' https://*.jquery.com; object-src 'self'"
 ```
 
-[`eval()` や類似する機能](/ja/docs/Mozilla/Add-ons/WebExtensions/Content_Security_Policy#eval%28%29_and_friends)を許可:
+[`eval()` や類似する機能](/ja/docs/Mozilla/Add-ons/WebExtensions/Content_Security_Policy#eval_とその仲間)を許可:
 
 ```json
 "content_security_policy": "script-src 'self' 'unsafe-eval'; object-src 'self';"

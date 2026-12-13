@@ -3,12 +3,14 @@ title: "TrustedScript: toJSON() メソッド"
 short-title: toJSON()
 slug: Web/API/TrustedScript/toJSON
 l10n:
-  sourceCommit: 736da094f1fe86aefb458e5505ad216789b0ba12
+  sourceCommit: 15d531b54c7f0d96ac80ef00b494fd40743d59ce
 ---
 
 {{APIRef("Trusted Types API")}}{{AvailableInWorkers}}
 
-**`toJSON()`** は {{domxref("TrustedScript")}} インターフェイスのメソッドで、格納されているデータの JSON 表現を返します。
+**`toJSON()`** は {{domxref("TrustedScript")}} インターフェイスのメソッドで、`TrustedScript` オブジェクトを表す文字列を返します。これは {{domxref("TrustedScript.toString()")}} が返す文字列と同じです。
+
+このメソッドは、[JSON](/ja/docs/Glossary/JSON) のシリアライズ中に `TrustedScript` オブジェクトに遭遇すると、{{jsxref("JSON.stringify()")}} によって自動的に呼び出されます。シリアライズされた値は、{{jsxref("JSON.parse()")}} の復元関数の中で {{domxref("TrustedTypePolicy.createScript()")}} メソッドを使用して元に戻せます。このとき、ポリシーの変換が再度実行されます。
 
 ## 構文
 
@@ -22,15 +24,34 @@ toJSON()
 
 ### 返値
 
-文字列で、格納されているデータの JSON 表現が入ります。
+文字列です。
 
 ## 例
 
-定数 `sanitized` は、信頼型ポリシーによって作成されたオブジェクトです。`toString()` メソッドは、スクリプトとして安全に実行できる文字列を返します。
+### toJSON() を直接呼び出す
+
+この例では、`TrustedScript` オブジェクトを作成します。`toJSON()` を直接呼び出すと、格納されている文字列の値が返されます。
 
 ```js
 const sanitized = scriptPolicy.createScript("eval('2 + 2')");
-console.log(sanitized.toJSON());
+
+const json = sanitized.toJSON();
+console.log(json); // sanitized.toString() と同じ値
+console.log(typeof json); // "string"
+```
+
+### JSON 文字列へのシリアライズ
+
+前の例の `TrustedScript` オブジェクトは、{{jsxref("JSON.stringify()")}} を使用してシリアライズされます。{{jsxref("JSON.stringify()")}} は `toJSON()` メソッドを自動的に呼び出します。
+
+```js
+console.log(JSON.stringify(sanitized));
+```
+
+次の JSON 文字列がログ出力されます。前後の二重引用符も、この JSON 文字列の内容に含まれます。
+
+```json
+"eval('2 + 2')"
 ```
 
 ## 仕様書

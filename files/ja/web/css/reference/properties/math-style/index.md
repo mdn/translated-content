@@ -1,12 +1,12 @@
 ---
-title: math-style
+title: "`math-style` プロパティ"
+short-title: math-style
 slug: Web/CSS/Reference/Properties/math-style
-original_slug: Web/CSS/math-style
 l10n:
-  sourceCommit: 18a07f5d474f44cdc6b343a5439e8792c6ce8d62
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-`math-style` プロパティは、 MathML の数式を通常の高さで表示するか、コンパクトな高さで表示するかを指定します。
+`math-style` プロパティは、MathML の数式を通常の高さで表示するか、コンパクトな高さで表示するかを示します。
 
 ## 構文
 
@@ -25,6 +25,8 @@ math-style: unset;
 
 ### 値
 
+このプロパティには、次のいずれかのキーワード値を指定します。
+
 - `normal`
   - : 初期値であり、通常のレンダリングを示します。
 - `compact`
@@ -42,22 +44,11 @@ math-style: unset;
 
 ### 数式のスタイルを compact に変更
 
-#### CSS
-
-```css
-math {
-  math-style: normal;
-}
-.compact {
-  math-style: compact;
-}
-```
-
 #### HTML
 
 ```html
 <p>
-  Normal height
+  通常の高さで表示された
   <math>
     <mrow>
       <munderover>
@@ -74,7 +65,7 @@ math {
       </munderover>
     </mrow>
   </math>
-  and compact height
+  数式と、コンパクトな高さで表示された
   <math class="compact">
     <mrow>
       <munderover>
@@ -91,8 +82,19 @@ math {
       </munderover>
     </mrow>
   </math>
-  equations.
+  数式。
 </p>
+```
+
+#### CSS
+
+```css
+math {
+  math-style: normal;
+}
+.compact {
+  math-style: compact;
+}
 ```
 
 #### 結果

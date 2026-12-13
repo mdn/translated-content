@@ -3,7 +3,7 @@ title: XSLT リファレンス
 short-title: リファレンス
 slug: Web/XML/XSLT/Reference
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 このページは、ウェブ上での XSLT の使用方法のリファレンスを紹介します。

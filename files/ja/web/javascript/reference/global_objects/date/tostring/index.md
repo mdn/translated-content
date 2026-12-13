@@ -1,13 +1,12 @@
 ---
 title: Date.prototype.toString()
+short-title: toString()
 slug: Web/JavaScript/Reference/Global_Objects/Date/toString
 l10n:
-  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
+  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
 ---
 
-{{JSRef}}
-
-**`toString()`** は {{jsxref("Date")}} インスタンスのメソッドで、この日時を地方時で解釈したものを表す文字列を返します。
+**`toString()`** は {{jsxref("Date")}} インスタンスのメソッドで、この日時を現地時間で解釈したものを表す文字列を返します。
 
 {{InteractiveExample("JavaScript デモ: Date.prototype.toString()", "shorter")}}
 
@@ -35,7 +34,7 @@ toString()
 
 ## 解説
 
-`toString()` メソッドは、[型変換プロトコル](/ja/docs/Web/JavaScript/Guide/Data_structures#型変換)の一部です。 `Date` には [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive) メソッドがあるため、 `Date` オブジェクトが暗黙的に[文字列へ変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)される場合、このメソッドが常に `toString()` よりも優先されます。ただし、 `Date.prototype[Symbol.toPrimitive]()` は、内部では依然として `this.toString()` を呼び出します。
+`toString()` メソッドは、[強制型変換プロトコル](/ja/docs/Web/JavaScript/Guide/Data_structures#型の強制変換)の一部です。`Date` には [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive) メソッドがあるため、`Date` オブジェクトが暗黙的に[文字列に強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)される場合、このメソッドが常に `toString()` よりも優先されます。ただし、`Date.prototype[Symbol.toPrimitive]()` は、内部では依然として `this.toString()` を呼び出します。
 
 {{jsxref("Date")}} オブジェクトは、 {{jsxref("Object")}} の {{jsxref("Object/toString", "toString()")}} メソッドを上書きします。この文字列は、日付と時刻の両方が含まれており、 {{jsxref("Date/toDateString", "toDateString()")}} と {{jsxref("Date/toTimeString", "toTimeString()")}} で指定された文字列表現が、間に空白を入れて結合されたものです。例えば、 "Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)" のようになります。
 
@@ -43,7 +42,7 @@ toString()
 
 - 日付部分を取得したい場合は、 {{jsxref("Date/toDateString", "toDateString()")}} を使用してください。
 - 時刻部分を取得したい場合は、 {{jsxref("Date/toTimeString", "toTimeString()")}} を使用してください。
-- 日付を地方時ではなく UTC として解釈したい場合は、 {{jsxref("Date/toUTCString", "toUTCString()")}} を使用してください。
+- 日付を現地時間ではなく UTC として解釈したい場合は、 {{jsxref("Date/toUTCString", "toUTCString()")}} を使用してください。
 - 日付をもっとユーザーが読みやすい形式（例えばローカライズ）で整形したい場合は、 {{jsxref("Date/toLocaleString", "toLocaleString()")}} を使用してください。
 
 ## 例

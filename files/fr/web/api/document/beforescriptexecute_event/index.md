@@ -3,20 +3,24 @@ title: "Document : évènement beforescriptexecute"
 short-title: beforescriptexecute
 slug: Web/API/Document/beforescriptexecute_event
 l10n:
-  sourceCommit: a7265fc3effa7c25b9997135104370c057a65293
+  sourceCommit: 1c322acc575d927494ecff49c04159ba34aec781
 ---
 
-{{APIRef("DOM")}}{{Non-standard_Header}}{{Deprecated_Header}}
+{{APIRef("DOM")}}{{Non-standard_Header}}
 
 L'évènement `beforescriptexecute` de l'interface {{DOMxRef("Document")}} se déclenche lorsqu'un élément HTML {{HTMLElement("script")}} statique est sur le point de commencer à s'exécuter. Il ne se déclenche pas si l'élément est ajouté dynamiquement, par exemple avec {{DOMxRef("Node.appendChild()", "appendChild()")}}.
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènement.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("beforescriptexecute", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété du gestionnaire d'évènement](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onbeforescriptexecute = (event) => { }
 ```
 
@@ -32,7 +36,8 @@ function starting(e) {
 }
 
 document.addEventListener("beforescriptexecute", starting);
-// ou
+// Ou (mais notez que cela remplace les autres écouteurs d'évènements
+// ajoutés à l'aide de onbeforescriptexecute, le cas échéant)
 document.onbeforescriptexecute = starting;
 ```
 
