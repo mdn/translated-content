@@ -1,11 +1,10 @@
 ---
-title: corner-end-end-shape
+title: "`corner-end-end-shape` プロパティ"
+short-title: corner-end-end-shape
 slug: Web/CSS/Reference/Properties/corner-end-end-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`corner-end-end-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのブロック末尾、インライン末尾の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 

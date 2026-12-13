@@ -232,7 +232,7 @@ span {
 
 ## 関連情報
 
-- [グリッドレイアウトのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)
+- [グリッドレイアウトでのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)
 - [CSS ボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment)モジュール
 - {{CSSxRef("justify-items")}}
 - {{cssxref("align-self")}}

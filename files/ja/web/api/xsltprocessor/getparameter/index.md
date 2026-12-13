@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 80a9cc85c3f718386f709c22a9e01a2a5c74580d
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 `getParameter()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、プロセッサーにインポートされたスタイルシートの引数 (`<xsl:param>`) の値を返します。
 

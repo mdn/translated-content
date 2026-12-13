@@ -3,7 +3,7 @@ title: Propriété CSS `transition-timing-function`
 short-title: transition-timing-function
 slug: Web/CSS/Reference/Properties/transition-timing-function
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 5d20ba73fde9de229a91dbdabe3be20966e95a65
 ---
 
 La propriété [CSS](/fr/docs/Web/CSS) **`transition-timing-function`** décrit la façon dont les valeurs intermédiaires des propriétés CSS affectées par un [effet de transition](/fr/docs/Web/CSS/Guides/Transitions/Using) sont calculées.
@@ -54,7 +54,7 @@ Cela vous permet, en substance, de définir une courbe d'accélération afin que
 
 Cette courbe d'accélération est définie à l'aide d'une {{CSSxRef("easing-function")}} pour chaque propriété à faire transiter.
 
-Vous pouvez définir plusieurs fonctions d'accélération&nbsp;; chacune sera appliquée à la propriété correspondante telle que définie par la propriété {{CSSxRef("transition-property")}}, qui agit comme une liste de `transition-property`. Si moins de fonctions d'accélération sont définies que d'éléments dans la liste `transition-property`, l'agent utilisateur doit calculer la valeur utilisée en répétant la liste de valeurs jusqu'à ce qu'il y en ait une pour chaque propriété en transition. Si davantage de fonctions d'accélération sont définies, la liste est tronquée à la bonne taille. Dans les deux cas, la déclaration CSS reste valide.
+Vous pouvez définir plusieurs fonctions d'accélération&nbsp;; chacune est appliquée à la propriété correspondante telle que définie par la propriété {{CSSxRef("transition-property")}}, qui agit comme une liste de `transition-property`. Si moins de fonctions d'accélération sont définies que d'éléments dans la liste `transition-property`, l'agent utilisateur doit calculer la valeur utilisée en répétant la liste de valeurs jusqu'à ce qu'il y en ait une pour chaque propriété en transition. Si davantage de fonctions d'accélération sont définies, la liste est tronquée à la bonne taille. Dans les deux cas, la déclaration CSS reste valide.
 
 ## Syntaxe
 
@@ -96,7 +96,7 @@ transition-timing-function: unset;
 - `<easing-function>`
   - : Chaque valeur {{CSSxRef("&lt;easing-function&gt;")}} représente une fonction temporelle à rattacher à chaque propriété de la transition définies grâce à {{CSSxRef("transition-property")}}.
 
-    Les valeurs des mots-clés qui ne sont pas des étapes (`ease`, `linear`, `ease-in-out`, etc.) représentent chacune une courbe de Bézier cubique avec quatre points de contrôle fixes, tandis que la fonction `cubic-bezier()` permet d'utiliser une valeur non prédéfinie. Les fonctions d'accélération par étapes divisent la durée d'entrée en un nombre spécifié d'intervalles de durée égale. Elles sont définies par un nombre d'étapes et une position d'étape.
+    Les valeurs des mots-clés qui ne sont pas des étapes (`ease`, `linear`, `ease-in-out`, etc.) représentent chacune une courbe de Bézier cubique avec quatre points de contrôle fixes, tandis que la fonction `cubic-bezier()` permet d'utiliser une valeur non prédéfinie. Les fonctions d'accélération par étapes divisent la durée d'entrée en un nombre défini d'intervalles de durée égale. Elles sont définies par un nombre d'étapes et une position d'étape.
     - `ease`
       - : Correspond à `cubic-bezier(0.25, 0.1, 0.25, 1.0)`, c'est la valeur par défaut, la vitesse de la transition augmente au milieu de celle-ci puis ralentit à la fin.
     - `linear`
@@ -106,7 +106,7 @@ transition-timing-function: unset;
     - `ease-out`
       - : Correspond à `cubic-bezier(0, 0, 0.58, 1.0)`, la transition commence rapidement puis ralentit jusqu'à la fin.
     - `ease-in-out`
-      - : Correspond à `cubic-bezier(0.42, 0, 0.58, 1.0)`, la transition commence lentement, accèlere puis ralentit à nouveau avant la fin.
+      - : Correspond à `cubic-bezier(0.42, 0, 0.58, 1.0)`, la transition commence lentement, accélère puis ralentit à nouveau avant la fin.
     - `cubic-bezier(p1, p2, p3, p4)`
       - : Une courbe de Bézier paramétrable à l'aide de quatre coefficient compris entre 0 et 1.
     - `steps( n, <jumpterm>)`
@@ -131,7 +131,7 @@ transition-timing-function: unset;
 
 ## Accessibilité
 
-Certaines animations permettent de guider les utilisateur·ice·s vers les actions possibles et utiles, d'illustrer les relations qui existent entre les éléments d'interface et d'informer les utilisateur·ice·s quant aux actions qui se sont produites. Les animations réduisent ainsi la charge cognitive et améliorent la perception du changement.
+Certaines animations peuvent être utiles pour guider les utilisateur·ice·s afin qu'ils·elles comprennent les actions attendues, montrer les relations au sein de l'interface utilisateur et informer les utilisateur·ice·s des actions effectuées. Les animations peuvent aider à réduire la charge cognitive, prévenir l'aveuglement au changement et améliorer la mémorisation des relations spatiales. Toutefois, certaines animations peuvent être problématiques pour les personnes ayant des troubles cognitifs tels que le trouble déficitaire de l'attention avec ou sans hyperactivité (TDAH), et certains types de mouvements peuvent déclencher des troubles vestibulaires, l'épilepsie, la migraine ou la sensibilité scotopique.
 
 Prévoyez un mécanisme permettant de mettre en pause ou de désactiver l'animation, ainsi que d'utiliser la [requête média sur la réduction des mouvements](/fr/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) (ou l'équivalent [à l'indication du client de l'agent utilisateur](/fr/docs/Web/HTTP/Guides/Client_hints#indications_du_client_sur_lagent_utilisateur) {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}}) pour offrir une expérience adaptée aux utilisateur·ice·s ayant exprimé une préférence pour moins d'animations.
 

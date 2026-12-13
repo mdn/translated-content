@@ -3,7 +3,7 @@ title: CSS 基本ボックスモデル入門
 short-title: 入門
 slug: Web/CSS/Guides/Box_model/Introduction
 l10n:
-  sourceCommit: ca5d9f9e63b460fc0c9e15ac57d9739e10e4ea0d
+  sourceCommit: 298079b550c76f20de6611c4ecdde4c30dc68b2b
 ---
 
 ブラウザーのレンダリングエンジンは文書をレイアウトする際に、それぞれの要素を標準的な **CSS 基本ボックスモデル**に基づいた長方形のボックスとして表現します。 CSS はこれらのボックスの寸法、位置、プロパティ（色、背景、境界の幅など）を決定します。
@@ -58,6 +58,6 @@ l10n:
     - [計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値)
     - [使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)
     - [実効値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#実効値)
-  - [値の定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
+  - [値定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
   - [一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)
   - {{glossary("Replaced elements", "置換要素")}}

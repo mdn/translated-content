@@ -114,7 +114,7 @@ CSS プロパティの中には、 {{cssxref("&lt;dimension&gt;")}} と {{cssxre
 - `<ending-shape>`
   - : 放射グラデーションで使用されます。`circle` または `ellipse` のキーワード値を指定することができます。
 - `<size>`
-  - : 放射グラデーションの末端のの大きさを決定します。キーワードまたは `<length>` を指定できますが、パーセント値は指定できません。
+  - : 放射グラデーションの末端の大きさを決定します。キーワードまたは `<length>` を指定できますが、パーセント値は指定できません。
 
 ## 2 次元の位置指定
 
@@ -215,6 +215,6 @@ CSS プロパティの中には、 {{cssxref("&lt;dimension&gt;")}} と {{cssxre
 
 ## 関連情報
 
-- [CSS 単位と値](/ja/docs/Web/CSS/Guides/Values_and_units)
+- [CSS 値と単位](/ja/docs/Web/CSS/Guides/Values_and_units)
 - [CSS 入門: 値と単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units)
 - [CSS 関数記法](/ja/docs/Web/CSS/Reference/Values/Functions)

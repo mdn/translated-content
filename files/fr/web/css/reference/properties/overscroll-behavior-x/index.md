@@ -3,7 +3,7 @@ title: Propriété CSS `overscroll-behavior-x`
 short-title: overscroll-behavior-x
 slug: Web/CSS/Reference/Properties/overscroll-behavior-x
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 151d527b2d48812d732cb4f3fdffa0737682e684
 ---
 
 La propriété [CSS](/fr/docs/Web/CSS) **`overscroll-behavior-x`** définit le comportement du navigateur lorsqu'il atteint la limite horizontale d'une zone de défilement.
@@ -15,6 +15,7 @@ Voir {{CSSxRef("overscroll-behavior")}} pour plus de détails.
 ```css
 /* Valeurs avec un mot-clé */
 overscroll-behavior-x: auto; /* Par défaut */
+overscroll-behavior-x: chain;
 overscroll-behavior-x: contain;
 overscroll-behavior-x: none;
 
@@ -26,16 +27,18 @@ overscroll-behavior-x: revert-layer;
 overscroll-behavior-x: unset;
 ```
 
-La propriété `overscroll-behavior-x` est définie avec un des mots-clés définis ci-après.
-
 ### Valeurs
 
+Cette propriété est définie par l'un des mots-clés suivants&nbsp;:
+
 - `auto`
-  - : Le dépassement de la zone de défilement se déroule normalement.
+  - : Permet le comportement par défaut à une limite de défilement. Le défilement peut continuer dans un autre conteneur de défilement.
+- `chain`
+  - : Permet au défilement de continuer en dehors du conteneur de défilement, mais empêche les effets de «&nbsp;rebondissement&nbsp;» de dépassement de défilement.
 - `contain`
-  - : Le comportement de dépassement de la zone de défilement par défaut (par exemple, les effets de «&nbsp;rebond&nbsp;») est observé à l'intérieur de l'élément où cette valeur est définie. Cependant, aucune {{Glossary("Scroll_chaining", "chaîne de défilement")}} ne se produit sur les zones de défilement voisines&nbsp;; les éléments sous-jacents ne défileront pas. La valeur `contain` désactive la navigation native du navigateur, y compris le geste de rafraîchissement vertical par glissement et la navigation horizontale par balayage.
+  - : Empêche le défilement de continuer en dehors du conteneur de défilement. Les effets de «&nbsp;rebondissement&nbsp;» peuvent toujours se produire.
 - `none`
-  - : Aucune chaîne de défilement ne se produit vers les zones de défilement voisines et le comportement de dépassement de la zone de défilement par défaut est empêché.
+  - : Empêche le défilement de continuer en dehors du conteneur de défilement et empêche également les effets de «&nbsp;rebondissement&nbsp;» de dépassement de défilement.
 
 ## Définition formelle
 
@@ -49,9 +52,9 @@ La propriété `overscroll-behavior-x` est définie avec un des mots-clés défi
 
 ### Empêcher un élément sous-jacent de défiler horizontalement
 
-Dans notre [exemple `overscroll-behavior-x` <sup>(angl.)</sup>](https://mdn.github.io/css-examples/overscroll-behavior/overscroll-behavior-x) (voir également [le code source <sup>(angl.)</sup>](https://github.com/mdn/css-examples/blob/main/overscroll-behavior/overscroll-behavior-x.html)), nous avons deux boîtes de niveau bloc, l'une à l'intérieur de l'autre. La boîte externe a une grande largeur ({{CSSxRef("width")}}) définie dessus afin que la page puisse défiler horizontalement. La boîte interne a une petite largeur (et {{CSSxRef("height")}}) définie dessus afin qu'elle s'adapte confortablement à l'intérieur de la fenêtre d'affichage, mais son contenu a une grande largeur afin qu'il puisse également défiler horizontalement.
+Dans notre [exemple `overscroll-behavior-x` <sup>(angl.)</sup>](https://mdn.github.io/css-examples/overscroll-behavior/overscroll-behavior-x) (voir également [le code source <sup>(angl.)</sup>](https://github.com/mdn/css-examples/blob/main/overscroll-behavior/overscroll-behavior-x.html)), nous avons deux boîtes de niveau bloc, l'une à l'intérieur de l'autre. La boîte externe a une grande largeur ({{CSSxRef("width")}}) définie dessus afin que la page puisse défiler horizontalement. La boîte interne a une petite largeur (et {{CSSxRef("height")}}) définie dessus afin qu'elle s'adapte confortablement à l'intérieur de la zone d'affichage, mais son contenu a une grande largeur afin qu'il puisse également défiler horizontalement.
 
-Par défaut, lorsque la boîte interne est défilée et qu'une limite de défilement est atteinte, toute la page commencera à défiler, ce qui n'est probablement pas ce que nous voulons. Pour éviter cela, vous pouvez définir `overscroll-behavior-x: contain` sur la boîte interne&nbsp;:
+Par défaut, lorsque la boîte interne est défilée et qu'une limite de défilement est atteinte, toute la page commence à défiler, ce qui n'est probablement pas ce que nous voulons. Pour éviter cela, vous pouvez définir `overscroll-behavior-x: contain` sur la boîte interne&nbsp;:
 
 ```css
 main > div {
