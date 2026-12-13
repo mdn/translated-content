@@ -2,7 +2,7 @@
 title: await
 slug: Web/JavaScript/Reference/Operators/await
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
 L'opérateur **`await`** est utilisé pour attendre une promesse ({{JSxRef("Promise")}}) et obtenir sa valeur de complétion (<i lang="en">fulfill</i> en anglais). Il ne peut être utilisé qu'à l'intérieur d'une [fonction asynchrone](/fr/docs/Web/JavaScript/Reference/Statements/async_function) ou au niveau supérieur d'un [module](/fr/docs/Web/JavaScript/Guide/Modules).
@@ -40,7 +40,7 @@ Une `expression` est résolue de la même manière que {{JSxRef("Promise.resolve
 
 Même lorsque la promesse utilisée est déjà acquittée, l'exécution de la fonction asynchrone est toujours suspendue jusqu'au battement d'horloge suivant. Pendant ce temps, l'appelant de la fonction asynchrone reprend l'exécution. [Voir l'exemple ci-dessous.](#observer_les_effets_de_await_sur_le_flux)
 
-Comme `await` n'est valide qu'à l'intérieur des fonctions asynchrones et des modules, qui sont eux-mêmes asynchrones et retournent des promesses, l'expression `await` ne bloque jamais le thread principal et ne fait que différer l'exécution du code qui dépend réellement du résultat, c'est-à-dire de tout ce qui se trouve après l'expression `await`.
+Comme `await` n'est valide qu'à l'intérieur des fonctions asynchrones et des modules, qui sont eux-mêmes asynchrones et retournent des promesses, l'expression `await` ne bloque jamais le fil d'exécution principal et ne fait que différer l'exécution du code qui dépend réellement du résultat, c'est-à-dire de tout ce qui se trouve après l'expression `await`.
 
 ## Exemples
 
@@ -154,16 +154,20 @@ Cependant, si `fonctionPromesse()` lève une erreur de manière synchrone, le ge
 
 ### `await` au niveau supérieur
 
-Vous pouvez utiliser le mot-clé `await` seul, en dehors d'une fonction asynchrone, au niveau supérieur d'un [module](/fr/docs/Web/JavaScript/Guide/Modules). Ainsi, les modules qui possèdent des modules enfants utilisant `await` attendent l'exécution de ces modules enfants avant de s'exécuter eux-mêmes, sans bloquer le chargement des autres modules enfants.
+Vous pouvez utiliser le mot-clé `await` seul, en dehors d'une fonction asynchrone, au niveau supérieur d'un [module](/fr/docs/Web/JavaScript/Guide/Modules). Ainsi, les modules qui possèdent des modules enfants utilisant `await` attendent l'exécution de ces modules enfants avant de s'exécuter eux-mêmes, tout en ne bloquant pas l'exécution des modules voisins qui ne dépendent pas de ces modules enfants.
 
 Voici un exemple de module qui utilise [l'API Fetch <sup>(angl.)</sup>](/fr/docs/Web/API/Fetch_API) et définit `await` dans l'instruction [`export`](/fr/docs/Web/JavaScript/Reference/Statements/export). Les modules qui incluent ce module attendent la résolution de la requête avant d'exécuter du code.
 
 ```js
 // Requête Fetch
-const couleurs = fetch("../data/colors.json").then((reponse) => reponse.json());
+const couleurs = fetch(
+  "https://mdn.github.io/js-examples/module-examples/top-level-await/data/colors.json",
+).then((reponse) => reponse.json());
 
 export default await couleurs;
 ```
+
+Un `await` au niveau supérieur n'est pas gratuit&nbsp;; il a des implications profondes, car cela signifie qu'une partie du [graphe des modules](/fr/docs/Web/JavaScript/Guide/Modules/Module_graph) ne peut être évaluée que de manière asynchrone. Voir le guide sur le [graphe des modules](/fr/docs/Web/JavaScript/Guide/Modules/Module_graph#await_de_niveau_supérieur_et_évaluation_asynchrone) pour plus d'informations.
 
 ### Observer les effets de `await` sur le flux
 

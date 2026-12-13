@@ -2,7 +2,7 @@
 title: Expressions rationnelles
 slug: Web/JavaScript/Reference/Regular_expressions
 l10n:
-  sourceCommit: 8f53af45fae665627a95ac50e177b15d0228b920
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Une **expression rationnelle** (_expression rationnelle_ pour faire court) permet aux développeur·euse·s de faire correspondre des chaînes de caractères à un modèle, d'extraire des informations sur les sous-correspondances ou simplement de tester si la chaîne de caractères respecte ce modèle. Les expressions rationnelles sont utilisées dans de nombreux langages de programmation, et la syntaxe de JavaScript est inspirée de [Perl <sup>(angl.)</sup>](https://www.perl.org/).
@@ -60,7 +60,7 @@ Les sections ci-dessous répertorient toutes les syntaxes d'expressions rationne
 
 ### Assertions
 
-Les assertions sont des constructions qui vérifient si la chaîne de caractères satisfait une certaine condition à la position définie, sans consommer de caractères. Les assertions ne peuvent pas être [quantifiées](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier).
+Les assertions sont des constructions qui vérifient si la chaîne de caractères satisfait une certaine condition à la position définie, mais ne consomment pas de caractères. Les assertions ne peuvent pas être [quantifiées](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier).
 
 - [Assertion de limite de tampon&nbsp;: `\A`, `\z`, `\Z`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion)
   - : Assure que la position actuelle dans la chaîne de caractères se trouve strictement au début ou à la fin de la chaîne de caractères entière (`\Z` autorise également un retour à la ligne en fin de chaîne de caractères), quelle que soit la présence de l'indicateur `m`.
@@ -75,7 +75,7 @@ Les assertions sont des constructions qui vérifient si la chaîne de caractère
 
 ### Atomes
 
-Les atomes sont les unités les plus élémentaires d'une expression rationnelle. Chaque atome _consomme_ un ou plusieurs caractères dans la chaîne de caractères, et échoue soit la correspondance, soit permet au motif de continuer à correspondre avec l'atome suivant.
+Les atomes sont les unités les plus élémentaires d'une expression rationnelle. Chaque atome _consomme_ de zéro à plusieurs caractères dans la chaîne de caractères, et échoue soit la correspondance, soit permet au motif de continuer à correspondre avec l'atome suivant.
 
 - [Rétro-référence&nbsp;: `\1`, `\2`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Backreference)
   - : Correspond à un sous-motif précédemment capturé avec un groupe capturant.
@@ -115,32 +115,32 @@ Ces fonctionnalités ne définissent aucun motif à elles seules, mais servent �
 
 Les _séquences d'échappement_ des expressions rationnelles désignent toute syntaxe formée de `\` suivi d'un ou plusieurs caractères. Elles peuvent avoir des fonctions très différentes selon ce qui suit `\`. Voici la liste de toutes les «&nbsp;séquences d'échappement&nbsp;» valides&nbsp;:
 
-| Séquence d'échappement | Suivie de                                                                       | Signification                                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `\A`                   | Aucun                                                                           | [Assertion de limite de tampon][BBA]                                                                                                      |
-| `\B`                   | Aucun                                                                           | [Assertion négative de limite de mot][WBA]                                                                                                |
-| `\D`                   | Aucun                                                                           | [Séquence de classe de caractères échappé][CCE] représentant les caractères non numériques                                                |
-| `\P`                   | `{`, une propriété et/ou une valeur Unicode, puis `}`                           | [Séquence de classe de caractères Unicode échappé][UCCE] représentant les caractères sans la propriété Unicode indiquée                   |
-| `\S`                   | Aucun                                                                           | [Séquence de classe de caractères échappé][CCE] représentant les caractères qui ne sont pas des espaces                                   |
-| `\W`                   | Aucun                                                                           | [Séquence de classe de caractères échappé][CCE] représentant les caractères qui ne sont pas des caractères de mot                         |
-| `\Z`                   | Aucun                                                                           | [Assertion de limite de tampon][BBA]                                                                                                      |
-| `\b`                   | Aucun                                                                           | [Assertion de limite de mot][WBA]&nbsp;; dans les [classes de caractères][CC], représente U+0008 (RETOUR ARRIÈRE)                         |
-| `\c`                   | Une lettre de `A` à `Z` ou de `a` à `z`                                         | Une [séquence de caractère échappé][CE] représentant le caractère de contrôle dont la valeur correspond à celle de la lettre modulo 32    |
-| `\d`                   | Aucun                                                                           | [Séquence de classe de caractères échappé][CCE] représentant les chiffres (`0` à `9`)                                                     |
-| `\f`                   | Aucun                                                                           | [Séquence de caractère échappé][CE] représentant U+000C (SAUT DE PAGE)                                                                    |
-| `\k`                   | `<`, un identifiant, puis `>`                                                   | Une [rétro-référence nommée][NBR]                                                                                                         |
-| `\n`                   | Aucun                                                                           | [Séquence de caractère échappé][CE] représentant U+000A (SAUT DE LIGNE)                                                                   |
-| `\p`                   | `{`, une propriété et/ou une valeur Unicode, puis `}`                           | [Séquence de classe de caractères Unicode échappé][UCCE] représentant les caractères associés à la propriété Unicode indiquée             |
-| `\q`                   | `{`, une chaîne de caractères, puis `}`                                         | Valide uniquement dans les [classes de caractères du mode `v`][VCC]&nbsp;; représente littéralement la chaîne de caractères à reconnaître |
-| `\r`                   | Aucun                                                                           | [Séquence de caractère échappé][CE] représentant U+000D (RETOUR CHARIOT)                                                                  |
-| `\s`                   | Aucun                                                                           | [Séquence de classe de caractères échappé][CCE] représentant les caractères d'espacement                                                  |
-| `\t`                   | Aucun                                                                           | [Séquence de caractère échappé][CE] représentant U+0009 (TABULATION)                                                                      |
-| `\u`                   | 4 chiffres hexadécimaux&nbsp;; ou `{`, de 1 à 6 chiffres hexadécimaux, puis `}` | [Séquence de caractère échappé][CE] représentant le caractère associé au point de code indiqué                                            |
-| `\v`                   | Aucun                                                                           | [Séquence de caractère échappé][CE] représentant U+000B (TABULATION VERTICALE)                                                            |
-| `\w`                   | Aucun                                                                           | [Séquence de classe de caractères échappé][CCE] représentant les caractères de mot (`A` à `Z`, `a` à `z`, `0` à `9`, `_`)                 |
-| `\x`                   | 2 chiffres hexadécimaux                                                         | [Séquence de caractère échappé][CE] représentant le caractère associé à la valeur indiquée                                                |
-| `\z`                   | Aucun                                                                           | [Assertion de limite de tampon][BBA]                                                                                                      |
-| `\0`                   | Aucun                                                                           | [Séquence de caractère échappé][CE] représentant U+0000 (NUL)                                                                             |
+| Séquence d'échappement | Suivie de                                                                          | Signification                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `\A`                   | Aucun                                                                              | [Assertion de limite de tampon][BBA]                                                                                                      |
+| `\B`                   | Aucun                                                                              | [Assertion négative de limite de mot][WBA]                                                                                                |
+| `\D`                   | Aucun                                                                              | [Séquence de classe de caractères échappé][CCE] représentant les caractères non numériques                                                |
+| `\P`                   | `{`, une propriété et/ou une valeur Unicode, puis `}`                              | [Séquence de classe de caractères Unicode échappé][UCCE] représentant les caractères sans la propriété Unicode indiquée                   |
+| `\S`                   | Aucun                                                                              | [Séquence de classe de caractères échappé][CCE] représentant les caractères qui ne sont pas des espaces                                   |
+| `\W`                   | Aucun                                                                              | [Séquence de classe de caractères échappé][CCE] représentant les caractères qui ne sont pas des caractères de mot                         |
+| `\Z`                   | Aucun                                                                              | [Assertion de limite de tampon][BBA]                                                                                                      |
+| `\b`                   | Aucun                                                                              | [Assertion de limite de mot][WBA]&nbsp;; dans les [classes de caractères][CC], représente U+0008 (RETOUR ARRIÈRE)                         |
+| `\c`                   | Une lettre de `A` à `Z` ou de `a` à `z`                                            | Une [séquence de caractère échappé][CE] représentant le caractère de contrôle dont la valeur correspond à celle de la lettre modulo 32    |
+| `\d`                   | Aucun                                                                              | [Séquence de classe de caractères échappé][CCE] représentant les chiffres (`0` à `9`)                                                     |
+| `\f`                   | Aucun                                                                              | [Séquence de caractère échappé][CE] représentant U+000C (SAUT DE PAGE)                                                                    |
+| `\k`                   | `<`, un identifiant, puis `>`                                                      | Une [rétro-référence nommée][NBR]                                                                                                         |
+| `\n`                   | Aucun                                                                              | [Séquence de caractère échappé][CE] représentant U+000A (SAUT DE LIGNE)                                                                   |
+| `\p`                   | `{`, une propriété et/ou une valeur Unicode, puis `}`                              | [Séquence de classe de caractères Unicode échappé][UCCE] représentant les caractères associés à la propriété Unicode indiquée             |
+| `\q`                   | `{`, une chaîne de caractères, puis `}`                                            | Valide uniquement dans les [classes de caractères du mode `v`][VCC]&nbsp;; représente littéralement la chaîne de caractères à reconnaître |
+| `\r`                   | Aucun                                                                              | [Séquence de caractère échappé][CE] représentant U+000D (RETOUR CHARIOT)                                                                  |
+| `\s`                   | Aucun                                                                              | [Séquence de classe de caractères échappé][CCE] représentant les caractères d'espacement                                                  |
+| `\t`                   | Aucun                                                                              | [Séquence de caractère échappé][CE] représentant U+0009 (TABULATION)                                                                      |
+| `\u`                   | 4 chiffres hexadécimaux&nbsp;; ou `{`, de un chiffre hexadécimal ou plus, puis `}` | [Séquence de caractère échappé][CE] représentant le caractère associé au point de code indiqué                                            |
+| `\v`                   | Aucun                                                                              | [Séquence de caractère échappé][CE] représentant U+000B (TABULATION VERTICALE)                                                            |
+| `\w`                   | Aucun                                                                              | [Séquence de classe de caractères échappé][CCE] représentant les caractères de mot (`A` à `Z`, `a` à `z`, `0` à `9`, `_`)                 |
+| `\x`                   | 2 chiffres hexadécimaux                                                            | [Séquence de caractère échappé][CE] représentant le caractère associé à la valeur indiquée                                                |
+| `\z`                   | Aucun                                                                              | [Assertion de limite de tampon][BBA]                                                                                                      |
+| `\0`                   | Aucun                                                                              | [Séquence de caractère échappé][CE] représentant U+0000 (NUL)                                                                             |
 
 [BBA]: /fr/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion
 [CC]: /fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_class

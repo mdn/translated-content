@@ -2,7 +2,7 @@
 title: eval()
 slug: Web/JavaScript/Reference/Global_Objects/eval
 l10n:
-  sourceCommit: 06f8ebf948372dfb6c3c22d26d4f672c99cd4e0d
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
 > [!WARNING]
@@ -344,7 +344,7 @@ elt.addEventListener("click", () => {
 });
 ```
 
-[Les closures](/fr/docs/Web/JavaScript/Guide/Closures) sont également utiles pour créer des fonctions paramétrées sans concaténer des chaînes de caractères.
+[Les fermetures](/fr/docs/Web/JavaScript/Guide/Closures) sont également utiles pour créer des fonctions paramétrées sans concaténer des chaînes de caractères.
 
 #### Utiliser JSON
 
@@ -411,7 +411,7 @@ Ensuite, nous utilisons l'objet `policy` pour créer un objet `TrustedScript` à
 // La chaîne de caractères potentiellement malveillante
 const untrustedScript = "alert('Code potentiellement malveillant !');";
 
-// Créer une instance TrustedScriptURL à l'aide de la politique
+// Créer une instance TrustedScript à l'aide de la politique
 const trustedScript = policy.createScript(untrustedScript);
 ```
 

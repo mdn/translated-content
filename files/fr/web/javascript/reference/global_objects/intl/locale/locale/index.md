@@ -3,7 +3,7 @@ title: Constructeur Intl.Locale()
 short-title: Intl.Locale()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/Locale
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 Le constructeur **`Intl.Locale()`** crée des objets {{JSxRef("Intl.Locale")}}.
@@ -59,6 +59,8 @@ new Intl.Locale(tag, options)
       - : Le [système de numération](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/numberingSystem). Toute chaîne de caractères syntaxiquement valide suivant la grammaire [`type` <sup>(angl.)</sup>](https://unicode.org/reports/tr35/#Unicode_locale_identifier) est acceptée, mais l'implémentation ne reconnaît que certains types, qui sont listés dans [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge).
     - `caseFirst`
       - : [L'option de tri de case en premier](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/caseFirst). Les valeurs possibles sont `"upper"`, `"lower"` ou `"false"`.
+    - `firstDayOfWeek`
+      - : Le [premier jour de la semaine](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/firstDayOfWeek). Les valeurs possibles sont `"mon"`, `"tue"`, `"wed"`, `"thu"`, `"fri"`, `"sat"`, ou `"sun"`, ou leurs équivalents numériques&nbsp;: `"1"`, `"2"`, `"3"`, `"4"`, `"5"`, `"6"`, et `"0"` ou `"7"` pour dimanche.
     - `hourCycle`
       - : Le [cycle horaire](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/hourCycle). Les valeurs possibles sont `"h23"`, `"h12"`, `"h11"`, ou le `"h24"` pratiquement inutilisé, qui sont expliqués dans [`Intl.Locale.prototype.getHourCycles`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getHourCycles#types_de_cycles_horaires_pris_en_charge).
     - `numeric`
@@ -74,9 +76,9 @@ Sous sa forme la plus simple, le constructeur `Intl.Locale()` prend comme argume
 const us = new Intl.Locale("en-US");
 ```
 
-### Utiliser le constructeur Locale avec un objet options
+### Utiliser le constructeur `Locale` avec un objet `options`
 
-Le constructeur prend un deuxième argument qui permet de configurer la locale et d'indiquer plusieurs types d'extensions. Ainsi, la propriété {{JSxRef("Intl/Locale/hourCycle", "hourCycle")}} utilisée sur l'objet de configuration permettra d'indiquer le type de cycle horaire souhaité&nbsp;:
+Le constructeur prend un deuxième argument qui permet de configurer la locale et d'indiquer plusieurs types d'extensions. Ainsi, la propriété {{JSxRef("Intl/Locale/hourCycle", "hourCycle")}} utilisée sur l'objet de configuration permet d'indiquer le type de cycle horaire souhaité&nbsp;:
 
 ```js
 const locale = new Intl.Locale("en-US", { hourCycle: "h12" });

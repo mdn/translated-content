@@ -2,18 +2,18 @@
 title: Boolean
 slug: Web/JavaScript/Reference/Global_Objects/Boolean
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 Les valeurs **`Boolean`** peuvent être l'une des deux valeurs&nbsp;: `true` ou `false`, représentant la valeur de vérité d'une proposition logique.
 
 ## Description
 
-Les valeurs booléennes sont généralement produites par les [opérateurs relationnels](/fr/docs/Web/JavaScript/Reference/Operators#opérateurs_relationnels), les [opérateurs d'égalité](/fr/docs/Web/JavaScript/Reference/Operators#opérateurs_dégalité) et l'[opérateur logique NOT (`!`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_NOT). Elles peuvent aussi être produites par des fonctions qui représentent des conditions, comme {{JSxRef("Array.isArray()")}}. Notez que les [opérateurs logiques binaires](/fr/docs/Web/JavaScript/Reference/Operators#opérateurs_logiques) tels que `&&` et `||` retournent les valeurs des opérandes, qui peuvent ou non être des valeurs booléennes.
+Les valeurs booléennes sont généralement produites par les [opérateurs relationnels](/fr/docs/Web/JavaScript/Reference/Operators#opérateurs_relationnels), les [opérateurs d'égalité](/fr/docs/Web/JavaScript/Reference/Operators#opérateurs_dégalité) et [l'opérateur logique NOT (`!`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_NOT). Elles peuvent aussi être produites par des fonctions qui représentent des conditions, comme {{JSxRef("Array.isArray()")}}. Notez que les [opérateurs logiques binaires](/fr/docs/Web/JavaScript/Reference/Operators#opérateurs_logiques) tels que `&&` et `||` retournent les valeurs des opérandes, qui peuvent ou non être des valeurs booléennes.
 
-Les valeurs booléennes sont généralement utilisées dans des tests conditionnels, comme la condition des instructions {{JSxRef("Statements/if...else", "if...else")}} et {{JSxRef("Statements/while", "while")}}, l'[opérateur conditionnel](/fr/docs/Web/JavaScript/Reference/Operators/Conditional_operator) (`? :`) ou la valeur de retour prédicat de {{JSxRef("Array.prototype.filter()")}}.
+Les valeurs booléennes sont généralement utilisées dans des tests conditionnels, comme la condition des instructions {{JSxRef("Statements/if...else", "if...else")}} et {{JSxRef("Statements/while", "while")}}, [l'opérateur conditionnel](/fr/docs/Web/JavaScript/Reference/Operators/Conditional_operator) (`? :`) ou la valeur de retour prédicat de {{JSxRef("Array.prototype.filter()")}}.
 
-Vous aurez rarement besoin de convertir explicitement quelque chose en une valeur booléenne, car JavaScript le fait automatiquement dans les contextes booléens, vous pouvez donc utiliser n'importe quelle valeur comme si c'était un booléen, en fonction de son [équivalent à vrai](#coercition_booléenne). Il est conseillé d'utiliser `if (condition)` et `if (!condition)` plutôt que `if (condition === true)` ou `if (condition === false)` dans votre code afin de profiter de cette convention. Cependant, veiller à ce que les valeurs représentant des conditions soient toujours des booléens peut aider à clarifier l'intention de votre code.
+Vous avez rarement besoin de convertir explicitement quelque chose en une valeur booléenne, car JavaScript le fait automatiquement dans les contextes booléens, vous pouvez donc utiliser n'importe quelle valeur comme étant un booléen, en fonction de son [équivalent à vrai](#coercition_booléenne). Il est conseillé d'utiliser `if (condition)` et `if (!condition)` plutôt que `if (condition === true)` ou `if (condition === false)` dans votre code afin de profiter de cette convention. Cependant, veiller à ce que les valeurs représentant des conditions soient toujours des booléens peut aider à clarifier l'intention de votre code.
 
 ```js
 // Faites ceci :
@@ -73,7 +73,7 @@ De nombreuses opérations intégrées qui attendent des booléens convertissent 
 - [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) devient `false`.
 - `0`, `-0` et `NaN` deviennent `false`&nbsp;; les autres nombres deviennent `true`.
 - `0n` devient `false`&nbsp;; les autres [BigInts](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt) deviennent `true`.
-- La chaîne vide `""` devient `false`&nbsp;; les autres chaînes de caractères deviennent `true`.
+- La chaîne de caractères vide `""` devient `false`&nbsp;; les autres chaînes de caractères deviennent `true`.
 - [Symboles](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol) deviennent `true`.
 - Tous les objets deviennent `true`.
 
@@ -103,13 +103,22 @@ if ([] == false) {
 // [] == false
 ```
 
-`[]` est équivalent à vrai, mais il est aussi faiblement égal à `false`. Il est équivalent à vrai, car tous les objets sont équivalents à vrai. Cependant, lors d'une comparaison avec `false`, qui est une valeur primitive, `[]` est aussi converti en une valeur primitive, qui est `""` via {{JSxRef("Array.prototype.toString()")}}. Comparer des chaînes de caractères et des booléens fait que les deux sont [convertis en nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), et ils deviennent tous deux `0`, donc `[] == false` vaut `true`. En général, l'équivalence à faux et `== false` diffèrent dans les cas suivants&nbsp;:
+`[]` est équivalent à vrai, mais il est aussi faiblement égal à `false`. Il est équivalent à vrai, car tous les objets sont équivalents à vrai. Cependant, lors d'une comparaison avec `false`, qui est une valeur primitive, `[]` est aussi converti en une valeur primitive, qui est `""` avec {{JSxRef("Array.prototype.toString()")}}. Comparer des chaînes de caractères et des booléens fait que les deux sont [convertis en nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), et ils deviennent tous deux `0`, donc `[] == false` vaut `true`. En général, l'équivalence à faux et `== false` diffèrent dans les cas suivants&nbsp;:
 
 - `NaN`, `undefined` et `null` sont équivalents à faux mais ne sont pas faiblement égaux à `false`.
 - `"0"` (et d'autres littéraux de chaîne de caractères qui ne sont pas `""` mais [sont convertis en 0](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre)) est équivalent à vrai mais faiblement égal à `false`.
 - Les objets sont toujours équivalents à vrai, mais leur représentation primitive peut être faiblement égale à `false`.
 
 Les valeurs équivalentes à vrai sont encore moins susceptibles d'être faiblement égales à `true`. Toutes les valeurs sont soit équivalentes à vrai, soit équivalentes à faux, mais la plupart des valeurs ne sont faiblement égales ni à `true` ni à `false`.
+
+### L'objet `Boolean.prototype`
+
+Pour des raisons de compatibilité, `Boolean.prototype` est un objet `Boolean` qui encapsule la valeur `false`.
+
+```js
+console.log(Boolean.prototype.valueOf()); // false (s'attend à lever une erreur)
+console.log(Boolean(Boolean.prototype)); // true (reste un objet équivalent à vrai)
+```
 
 ## Constructeur
 
