@@ -3,7 +3,7 @@ title: CSSNumericValue.sub()
 slug: Web/API/CSSNumericValue/sub
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`sub()`** は {{domxref("CSSNumericValue")}} インターフェイスのメソッドで、この `CSSNumericValue` から指定された値を減算します。
 

@@ -3,10 +3,12 @@ title: Propriété CSS `shape-margin`
 short-title: shape-margin
 slug: Web/CSS/Reference/Properties/shape-margin
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 La propriété [CSS](/fr/docs/Web/CSS) **`shape-margin`** définit la marge autour d'une forme CSS créée avec {{CSSxRef("shape-outside")}}.
+
+La marge permet d'ajuster la distance entre le contour de la forme (**l'élément flottant**) et le contenu autour.
 
 {{InteractiveExample("Démonstration CSS&nbsp;: shape-margin")}}
 
@@ -60,8 +62,6 @@ shape-margin: 5%;
 }
 ```
 
-La marge permet d'ajuster la distance entre le contour de la forme (**l'élément flottant**) et le contenu autour.
-
 ## Syntaxe
 
 ```css
@@ -107,7 +107,7 @@ shape-margin: unset;
   économiques de la société sont incertaines pour tout le monde, sauf pour
   certains individus qui tentent de les exposer&nbsp;; mais avant que le monde
   ne soit façonné, le carré sur l'hypoténuse était égal à la somme des carrés
-  sur les deux autres côtés d'un triangle rectangle, et il en sera de même après
+  sur les deux autres côtés d'un triangle rectangle, et il en est de même après
   la mort de ce monde&nbsp;; et l'habitant de Mars, s'il en existe un, connaît
   probablement sa vérité comme nous la connaissons.
 </section>
@@ -131,7 +131,7 @@ section {
 }
 ```
 
-#### Result
+#### Résultat
 
 {{EmbedLiveSample("Ajouter une marge à un polygone", 500, 250)}}
 

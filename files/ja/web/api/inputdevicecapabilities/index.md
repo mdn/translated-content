@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 387d0d4d8690c0d2c9db1b85eae28ffea0f3ac1f
 ---
 
-{{APIRef("InputDeviceCapabilities API")}}{{SeeCompatTable}}
+{{APIRef("Input Device Capabilities API")}}{{SeeCompatTable}}
 
 **`InputDeviceCapabilities`** は[入力機器能力 API](/ja/docs/Web/API/InputDeviceCapabilities_API) のインターフェイスは、入力イベントを発生させる物理機器または関連の機器グループに関する情報を提供します。同じ物理入力機器によって発生させられたイベントは、このオブジェクトの同じインスタンスを取得しますが、逆はそうとは限りません。例えば、システム内の同じ能力を持つ 2 つのマウスは、単一の `InputDeviceCapabilities` インスタンスとして現れるかもしれません。
 

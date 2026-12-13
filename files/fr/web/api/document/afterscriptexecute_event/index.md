@@ -3,20 +3,24 @@ title: "Document : évènement afterscriptexecute"
 short-title: afterscriptexecute
 slug: Web/API/Document/afterscriptexecute_event
 l10n:
-  sourceCommit: a7265fc3effa7c25b9997135104370c057a65293
+  sourceCommit: 1c322acc575d927494ecff49c04159ba34aec781
 ---
 
-{{APIRef("DOM")}}{{Non-standard_Header}}{{Deprecated_Header}}
+{{APIRef("DOM")}}{{Non-standard_Header}}
 
 L'évènement `afterscriptexecute` de l'interface {{DOMxRef("Document")}} est déclenché lorsqu'un élément HTML {{HTMLElement("script")}} statique termine l'exécution de son script. Il n'est pas déclenché si l'élément est ajouté dynamiquement, par exemple avec la méthode {{DOMxRef("Node.appendChild()", "appendChild()")}}.
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènement.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("afterscriptexecute", (event) => { })
+```
 
+De manière alternative, assignez à la [propriété du gestionnaire d'évènement](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onafterscriptexecute = (event) => { }
 ```
 
@@ -32,7 +36,8 @@ function finished(e) {
 }
 
 document.addEventListener("afterscriptexecute", finished);
-// or
+// Ou (mais notez que cela remplace les autres gestionnaires d'évènement
+// ajoutés avec onafterscriptexecute, le cas échéant)
 document.onafterscriptexecute = finished;
 ```
 

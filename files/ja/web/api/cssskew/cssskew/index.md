@@ -5,7 +5,7 @@ l10n:
   sourceCommit: bf30e32f3b51f59080f2c76795beadb247a551eb
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`CSSSkew()`** コンストラクターは、新しい {{domxref("CSSSkew")}} オブジェクトを返します。これは、CSS の {{CSSXRef('transform')}} プロパティの [`skew()`](/ja/docs/Web/CSS/Reference/Values/transform-function/skew) の値を表します。
 

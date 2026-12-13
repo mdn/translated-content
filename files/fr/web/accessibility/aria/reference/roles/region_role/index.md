@@ -3,7 +3,7 @@ title: "ARIA : rôle region"
 short-title: region
 slug: Web/Accessibility/ARIA/Reference/Roles/region_role
 l10n:
-  sourceCommit: 5e815d522e796fb2209fa8470616b37e31c572b4
+  sourceCommit: 05c1aed375bab88f322b15319e45fb326e4a341c
 ---
 
 Le rôle **`region`** sert à identifier les zones d'un document jugées importantes par l'auteur·ice. Il s'agit d'un repère générique permettant d'aider à la navigation lorsqu'aucun autre rôle de repère n'est approprié.
@@ -22,12 +22,12 @@ Chaque élément avec le rôle `region` doit inclure un label décrivant la fina
 
 Le contenu d'un repère `region` doit avoir du sens s'il est séparé du contenu principal du document.
 
-L'utilisation de l'élément {{HTMLElement('section')}} communique automatiquement qu'une section possède le rôle `region` si elle a un nom accessible. Il est toujours préférable d'utiliser l'élément HTML sémantique approprié, ici `<section>`, plutôt que d'utiliser ARIA.
+L'utilisation de l'élément {{HTMLElement("section")}} communique automatiquement qu'une section possède le rôle `region` si elle a un nom accessible. Il est toujours préférable d'utiliser l'élément HTML sémantique approprié, ici `<section>`, plutôt que d'utiliser ARIA.
 
 ## Propriétés, états et rôles WAI-ARIA associés
 
 - [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
-  -&nbsp;: Utilisez cet attribut pour labelliser la région. Souvent, la valeur de `aria-labelledby` sera l'identifiant de l'élément titrant la section. Si aucun titre visible n'est présent, utilisez `aria-label`.
+  -&nbsp;: Utilisez cet attribut pour labelliser la région. Souvent, la valeur de `aria-labelledby` est l'identifiant de l'élément titrant la section. Si aucun titre visible n'est présent, utilisez `aria-label`.
 
 ## Exemples
 
@@ -50,7 +50,7 @@ N'utilisez le rôle `region` que si aucun autre élément de sectionnement de co
 
 ### Privilégier le HTML
 
-L'utilisation de l'élément HTML {{HTMLElement('section')}} communique automatiquement que l'élément possède le rôle `region` s'il a un nom accessible. Si possible, préférez utiliser l'élément sémantique `<section>` à la place du rôle `region`.
+L'utilisation de l'élément HTML {{HTMLElement("section")}} communique automatiquement que l'élément possède le rôle `region` s'il a un nom accessible. Si possible, préférez utiliser l'élément sémantique `<section>` à la place du rôle `region`.
 
 ### Labelliser les repères
 
@@ -78,11 +78,11 @@ Dans cet exemple, le label de la région est généré par l'attribut [`aria-lab
 
 ### Zones de contenu défilantes avec texte débordant
 
-Si une zone de contenu possède `tabindex="0"`, ajoutez `role="region"` pour indiquer aux utilisateur·ice·s de lecteur d'écran qu'il s'agit d'une région générique. Cela permet aux utilisateur·ice·s clavier de faire défiler les régions avec du texte débordant.
+Une zone défilante peut nécessiter `tabindex="0"` pour permettre aux utilisateur·ice·s qui utilisent uniquement le clavier de la sélectionner et de la faire défiler. Cela ne transforme pas, à lui seul, la zone en repère. Réservez `role="region"` aux sections suffisamment importantes de la page pour que les utilisateur·ice·s puissent les retrouver à l'aide de la navigation par repères, et donnez à chacune de ces régions un nom accessible descriptif et unique (par exemple, avec `aria-labelledby`). Pour le contenu défilant ordinaire qui ne justifie pas un repère, consultez le [rôle `group`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/group_role#zones_de_contenu_défilables).
 
 ### SVG
 
-`role="region"` peut être déclaré sur des zones de {{SVGElement('svg')}} avec un `aria-label` pour permettre de décrire chaque section de l'image SVG.
+`role="region"` peut être déclaré sur des zones de {{SVGElement("svg")}} avec un `aria-label` pour permettre de décrire chaque section de l'image SVG.
 
 ## Spécifications
 
@@ -90,7 +90,7 @@ Si une zone de contenu possède `tabindex="0"`, ajoutez `role="region"` pour ind
 
 ## Voir aussi
 
-- L'élément HTML {{HTMLElement('section')}}
+- L'élément HTML {{HTMLElement("section")}}
 - [ARIA&nbsp;: rôle `banner`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role)
 - [ARIA&nbsp;: rôle `main`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/main_role)
 - [ARIA&nbsp;: rôle `contentinfo`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role)

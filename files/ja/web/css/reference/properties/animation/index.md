@@ -1,11 +1,12 @@
 ---
-title: animation
+title: "`animation` プロパティ"
+short-title: animation
 slug: Web/CSS/Reference/Properties/animation
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: 4aba58b4ad2745a73054f60b6d649d8e29b7b44d
 ---
 
-**`animation`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、スタイル間のアニメーションを適用します。これは {{cssxref("animation-name")}}, {{cssxref("animation-duration")}}, {{cssxref("animation-timing-function")}}, {{cssxref("animation-delay")}}, {{cssxref("animation-iteration-count")}}, {{cssxref("animation-direction")}}, {{cssxref("animation-fill-mode")}}, {{cssxref("animation-play-state")}} の一括指定です。
+**`animation`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、スタイル間のアニメーションを適用します。これは {{cssxref("animation-name")}}, {{cssxref("animation-duration")}}, {{cssxref("animation-timing-function")}}, {{cssxref("animation-delay")}}, {{cssxref("animation-iteration-count")}}, {{cssxref("animation-direction")}}, {{cssxref("animation-fill-mode")}}, {{cssxref("animation-play-state")}}, {{cssxref("animation-timeline")}} の一括指定です。
 
 {{InteractiveExample("CSS デモ: animation")}}
 
@@ -55,86 +56,116 @@ animation: 0.5s linear 1s infinite alternate slide-in;
 
 このプロパティは以下のプロパティの一括指定です。
 
+- {{cssxref("animation-name")}}
+- {{cssxref("animation-duration")}}
+- {{cssxref("animation-timing-function")}}
 - {{cssxref("animation-delay")}}
 - {{cssxref("animation-direction")}}
-- {{cssxref("animation-duration")}}
-- {{cssxref("animation-fill-mode")}}
 - {{cssxref("animation-iteration-count")}}
-- {{cssxref("animation-name")}}
+- {{cssxref("animation-fill-mode")}}
 - {{cssxref("animation-play-state")}}
 - {{cssxref("animation-timeline")}}
-- {{cssxref("animation-timing-function")}}
+
+### リセットのみのサブプロパティ
+
+このプロパティは、以下の CSS プロパティを初期値にリセットします。
+
+- {{cssxref("animation-range-end")}}
+- {{cssxref("animation-range-start")}}
+- {{cssxref("animation-delay-end")}}
+- {{cssxref("animation-composition")}}
+- {{cssxref("animation-trigger")}}
 
 ## 構文
 
 ```css
-/* @keyframes duration | easing-function | delay |
-iteration-count | direction | fill-mode | play-state | name */
+/* 再生時間 | イージング関数 | 遅延 |
+反復回数 | 方向 | 塗りつぶしモード | 再生状態 | 名前 */
 animation: 3s ease-in 1s 2 reverse both paused slide-in;
 
-/* @keyframes duration | easing-function | delay | name */
+/* 再生時間 | イージング関数 | 遅延 | 名前 */
 animation: 3s linear 1s slide-in;
 
-/* 2 つのアニメーション */
+/* 再生時間 | 名前 */
+animation: 3s slide-in;
+
+/* 複数のアニメーション */
 animation:
   3s linear slide-in,
   3s ease-out 5s slide-out;
 ```
 
-`animation` プロパティは 1 つまたはカンマで区切った複数のアニメーションとして指定します。
-
-それぞれ個別のアニメーションは以下のように定義されます。
-
-- 0 ～ 2 個の {{cssxref("&lt;time&gt;")}} の値
-
-- 以下の値は 0 ～ 1 回出現します。
-  - [`<single-easing-function>`](#single-easing-function)
-  - [`<single-animation-iteration-count>`](#single-animation-iteration-count)
-  - [`<single-animation-direction>`](#single-animation-direction)
-  - [`<single-animation-fill-mode>`](#single-animation-fill-mode)
-  - [`<single-animation-play-state>`](#single-animation-play-state)
-
-- アニメーションの名前は任意で、 `none`, {{cssxref("&lt;custom-ident&gt;")}}, {{cssxref("&lt;string&gt;")}} のいずれかになります。
-
-> [!NOTE]
-> {{cssxref("animation-timeline")}}、{{cssxref("animation-range-start")}}、{{cssxref("animation-range-end")}} は、現在の実装ではリセットのみであるため、現在のところこのリストには掲載されていません。つまり、 `animation` があると、それ以前に宣言した `animation-timeline` の値は `auto` に、それ以前に宣言した `animation-range-start` と `animation-range-end` の値は `normal` にリセットされますが、これらのプロパティを `animation` で設定することはできません。 [CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations) を作成する場合、 `animation` の一括指定を宣言した後に、これらのプロパティを宣言しなければ効果を得ることはできません。
-
 ### 値
 
-- `<single-easing-function>`
-  - : 推移の形式を決定します。値は {{cssxref("easing-function")}} で利用できる値のいずれかでなければなりません。
-- `<single-animation-iteration-count>`
-  - : アニメーションが実行される回数です。 {{cssxref("animation-iteration-count")}} で利用できる値の一つでなければなりません。
+このプロパティは、`<animation>` 値のカンマ区切りリストとして指定し、それぞれの値は以下の値の空白区切りリストとなります。
+
+- `<keyframes-name>` または `none`
+  - : 要素に適用するアニメーションを指定する {{cssxref("@keyframes")}} アットルールの名前です。{{cssxref("animation-name")}} の初期値は `none` です。
+- `<animation-duration>`
+  - : アニメーションが 1 サイクルを完了するまでの時間を指定します。値は、{{cssxref("animation-duration")}} で利用できる値のいずれかでなければなりません。初期値は `0s` です。
+- `<easing-function>`
+  - : 推移の種類を決定します。値は {{cssxref("animation-timing-function")}} で利用できる値のいずれかでなければなりません。初期値は `ease` です。
+- `<animation-delay>`
+  - : 要素にアニメーションを適用してから、そのアニメーションの実行が始まるまでの待機時間を指定します。値は、{{cssxref("animation-delay")}} で利用できる値のいずれかでなければなりません。初期値は `0s` です。
 - `<single-animation-direction>`
-  - : アニメーションが実行される方向です。 {{cssxref("animation-direction")}} で利用できる値の一つでなければなりません。
+  - : アニメーションが実行される方向です。{{cssxref("animation-direction")}} で利用できる値のいずれかでなければなりません。{{cssxref("animation-direction")}} の初期値は `normal` です。
+- `<single-animation-iteration-count>`
+  - : アニメーションが実行される回数です。{{cssxref("animation-iteration-count")}} で利用できる値のいずれかでなければなりません。{{cssxref("animation-iteration-count")}} の初期値は `1` です。
 - `<single-animation-fill-mode>`
-  - : アニメーションの実行の前後にどのようにスタイルが適用されるかを定めます。 {{cssxref("animation-fill-mode")}} で利用できる値の一つでなければなりません。
+  - : アニメーションの実行前と実行後に、対象のスタイルをどのように適用するかを定めます。{{cssxref("animation-fill-mode")}} で利用できる値のいずれかでなければなりません。初期値は `none` です。
 - `<single-animation-play-state>`
-  - : アニメーションが実行中かどうかを定めます。 {{cssxref("animation-play-state")}} で利用できる値の一つでなければなりません。
+  - : アニメーションが再生中かどうかを定めます。{{cssxref("animation-play-state")}} で利用できる値のいずれかでなければなりません。初期値は `running` です。
+- `<single-animation-timeline>`
+  - : アニメーションの進行を制御するために使用するタイムラインを指定します。この値は、{{cssxref("animation-timeline")}} で利用できる値のいずれかでなければなりません。初期値は `auto` です。
 
 ## 解説
 
-それぞれのアニメーションの定義の中での順序は重要です。 {{cssxref("&lt;time&gt;")}} として解釈される最初の値は {{cssxref("animation-duration")}} に、そして 2 番目の値は、{{cssxref("animation-delay")}} に割り当てられます。
+`animation` プロパティは、カンマで区切られた 1 つ以上の単一のアニメーションとして指定されます。カンマ区切りのアニメーションリストに含まれるそれぞれの `animation` は、{{cssxref("animation-name")}}、{{cssxref("animation-duration")}}、{{cssxref("animation-timing-function")}}、{{cssxref("animation-delay")}}、{{cssxref("animation-iteration-count")}}、{{cssxref("animation-direction")}}、{{cssxref("animation-fill-mode")}}、{{cssxref("animation-play-state")}}、{{cssxref("animation-timeline")}} を設定します。いずれかの要素が `animation` 宣言に含まれていない場合、その要素の値は初期値に設定されます。
 
-それぞれのアニメーション定義内の他の値の順序も、 {{cssxref("animation-name")}} 値と他の値を判別するために重要です。もし `animation` の一括指定の値が `animation-name` 以外のアニメーションプロパティの値として解釈できる場合、その値は最初のプロパティに適用され、 `animation-name` には適用されません。このため、 `animation` 一括指定を使用する場合は、値のリストの最後の値として `animation-name` の値を指定することをお勧めします。これは、`animation` 一括指定を使用してカンマで区切られた複数のアニメーションを指定する場合でも同様です。
+> [!NOTE]
+> `animation` 一括指定プロパティは、{{cssxref("animation-range-start")}}、{{cssxref("animation-range-end")}}、{{cssxref("animation-trigger")}} プロパティを、それぞれ初期値の `normal`、`normal`、`none` にリセットします。これらのリセットのみのサブプロパティは `animation` 一括指定では設定できず、これらを含めると宣言全体が無効になります。`animation` 宣言はこれらのプロパティを初期値に設定するため、`animation` 一括指定の後に宣言するか、より高い[詳細度](/ja/docs/Web/CSS/Guides/Cascade/Specificity)で宣言する必要があります。
 
-アニメーションを適用するにはアニメーション名を設定する必要がありますが、`animation` 一括指定の値はすべてオプションで、それぞれの個別指定の `animation` 成分の既定値が設定されます。 `animation-name` の初期値は `none` です。つまり、`animation` 一括指定のプロパティで `animation-name` の値が宣言されていない場合、どのプロパティにもアニメーションは適用されません。
+### animation-name
 
-`animation-duration` 値が `animation` 一括指定プロパティにおいて除外された場合、このプロパティの値は `0s` が既定値となります。この場合、アニメーションは発生しますが（[`animationStart`](/ja/docs/Web/API/Element/animationstart_event) と [`animationEnd`](/ja/docs/Web/API/Element/animationend_event) イベントは発行されますが）、アニメーションは表示されません。
+それぞれのアニメーションの `<animation-name>` 成分は、アニメーションの名前であり、`none`、{{cssxref("&lt;custom-ident&gt;")}}、{{cssxref("&lt;string&gt;")}} のいずれかになります。`animation-name` の初期値は `none` です。つまり、`animation` 一括指定プロパティで `animation-name` の値が宣言されていない場合、どのプロパティに対してもアニメーションは適用されません。
+
+アニメーション定義内のその他の値の順序は、{{cssxref("animation-name")}} の値を他の値から区別する上で重要です。`animation` 一括指定内にある値が、`animation-name` 以外のアニメーションプロパティの値として解釈される場合、その値は `animation-name` ではなく、そのプロパティに先に適用されます。このため、`animation` 一括指定を使用する際は、`animation-name` の値を値リストの最後に指定することを推奨します。これは、`animation` 一括指定を使用してカンマ区切りで複数のアニメーションを指定する場合でも同様です。
+
+### 時間値
+
+アニメーションごとに、{{cssxref("&lt;time&gt;")}} の値を 0 回、1 回、または 2 回含めることができます。それぞれのアニメーション定義内での時間値の順序は重要です。{{cssxref("&lt;time&gt;")}} として構文解析可能な 1 つ目の値は {{cssxref("animation-duration")}} に、2 つ目となる値は {{cssxref("animation-delay")}} に代入されます。
+
+`animation` 一括指定プロパティで `animation-duration` の値を指定しない場合、デフォルトで `0s` になります。この場合もアニメーションイベント（[`animationStart`](/ja/docs/Web/API/Element/animationstart_event) と [`animationEnd`](/ja/docs/Web/API/Element/animationend_event)）は発生しますが、アニメーションはユーザーに表示されません。
+
+### animation-timeline
+
+`<animation-timeline>` が `animation` 一括指定に含まれていない場合、その一括指定の宣言によって、以前に宣言された `animation-timeline` の値はすべて `auto` にリセットされます。これにより、タイムラインはデフォルトの {{domxref("documentTimeline")}} に設定されます。
+
+`<animation-timeline>` の値を含めていても、ユーザーエージェントが一括指定内の `<animation-timeline>` の値に対応していない場合、`animation` 宣言全体が無効になり、無視されます。そのため、[CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations)を作成する場合は、効果が得られるように、`animation` 一括指定の後で `animation-timeline` プロパティを宣言する必要があります。
+
+また、CSS の {{cssxref("@supports")}} ブロック内で、`animation` 一括指定に `<animation-timeline>` を設定することもできます。例えば、次のようにします。
+
+```css
+@supports (animation: view()) {
+  /* `animation` 一括指定内の <animation-timeline> に対応しているブラウザー向けの CSS */
+}
+```
+
+### animation-fill-mode と新しい重ね合わせコンテキスト
 
 `animation-fill-mode` の値が [forwards](/ja/docs/Web/CSS/Reference/Properties/animation-fill-mode#forwards) の場合、アニメーションするプロパティは、設定された {{cssxref("will-change")}} プロパティの値に記載されているかのように動作します。アニメーション中に新しい重ね合わせコンテキストが作成された場合、アニメーションの完了後も、対象要素は重ね合わせコンテキストを保持します。
 
 ## アクセシビリティ
 
-点滅を伴うアニメーションは、注意欠陥障害 (ADHD) のような認知障害を持つ人々に問題を起こす可能性があります。加えて、特定の種類の動きが、前庭障害、てんかん、片頭痛、痙攣感受性などの引き金になることもあります。
+点滅を伴うアニメーションは、注意欠陥・多動性障害 (ADHD) などの認知上の課題を抱える人々にとって問題となる場合があります。加えて、特定の種類の動きが、前庭障害、てんかん、片頭痛、視覚的刺激への過敏性の引き金になることもあります。
 
-アニメーションを停止したり無効にしたりする仕組みを、できれば[動きを縮小するメディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)を使用して、アニメーションを削減した操作の設定を表明したユーザーの希望を叶えるように作成することができます。
+アニメーションを停止または無効にする方法を用意することを検討してください。また、[動きを縮小するメディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)を使って、アニメーションの少ない表示を希望するユーザーに配慮することも検討してください。
 
-- [Designing Safer Web Animation For Motion Sensitivity · An A List Apart Article](https://alistapart.com/article/designing-safer-web-animation-for-motion-sensitivity/)
-- [An Introduction to the Reduced Motion Media Query | CSS-Tricks](https://css-tricks.com/introduction-reduced-motion-media-query/)
-- [Responsive Design for Motion | WebKit](https://webkit.org/blog/7551/responsive-design-for-motion/)
-- [MDN WCAG を理解する、ガイドライン 2.2 の説明](/ja/docs/Web/Accessibility/Guides/Understanding_WCAG/Operable#ガイドライン_2.2_—_十分な時間_コンテンツを読んで使用するのに十分な時間をユーザーに提供する)
-- [Understanding Success Criterion 2.2.2 | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/time-limits-pause.html)
+- [Designing Safer Web Animation For Motion Sensitivity](https://alistapart.com/article/designing-safer-web-animation-for-motion-sensitivity/) via A List Apart (2015)
+- [An Introduction to the Reduced Motion Media Query](https://css-tricks.com/introduction-reduced-motion-media-query/) via CSS-Tricks (2017)
+- [Responsive Design for Motion](https://webkit.org/blog/7551/responsive-design-for-motion/) via WebKit (2017)
+- [MDN WCAG を理解する、ガイドライン 2.2 の解説](/ja/docs/Web/Accessibility/Guides/Understanding_WCAG/Operable#ガイドライン_2.2_—_十分な時間_コンテンツを読んで使用するのに十分な時間をユーザーに提供する)
+- [Understanding WCAG Success Criterion 2.2.2: Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide) via W3C (2026)
 
 ## 公式定義
 
@@ -149,54 +180,73 @@ animation:
 > [!NOTE]
 > [CSS ボックスモデル](/ja/docs/Web/CSS/Guides/Box_model) プロパティのアニメーションは推奨されません。ボックスモデルのプロパティをアニメーションさせると、本質的に CPU に負荷がかかります。代わりに [transform](/ja/docs/Web/CSS/Reference/Properties/transform) プロパティのアニメーションを検討してください。
 
-### 日の出
+### 基本的な使い方: 日の出
 
-ここでは、水色の空を昇る黄色い太陽をアニメーション化しています。太陽は
-ビューポートの中心まで上昇してから、下落して見えなくなります。
+この例では、`animation` 一括指定の基本的な使い方として、水色の空を横切る黄色い太陽をアニメーションさせます。太陽はビューポートの中央まで昇り、その後、視界から消えていきます。
+
+#### HTML
+
+太陽を表すために、単一の {{htmlelement("div")}} 要素を記載します。
 
 ```html
 <div class="sun"></div>
 ```
 
+#### CSS
+
+まず、太陽と空を作成します。空は HTML 文書の {{cssxref(":root")}} です。 {{cssxref("overflow")}} を hidden に設定することで、ビューポートの外側にあるコンテンツ、この場合は太陽の地平線より下にある部分を非表示にします。同時に、{{cssxref("justify-content")}} プロパティを使用して、太陽を背景の中央に配置します。太陽の色を黄色にし、{{cssxref("height")}} をビューポートの高さ (`100vh`) に設定し、{{cssxref("aspect-ratio")}} を `1` に設定して幅を高さと等しくします。さらに、{{cssxref("border-radius")}} プロパティを使用して、正方形の `<div>` を円に変えます。
+
 ```css
 :root {
-  overflow: hidden; /* 地平線下の部分の太陽を隠す */
+  overflow: hidden;
   background-color: lightblue;
   display: flex;
-  justify-content: center; /* 太陽を背景の中心に配置する */
+  justify-content: center;
 }
 
 .sun {
   background-color: yellow;
-  border-radius: 50%; /* 丸い背景を作成 */
-  height: 100vh; /* 太陽をビューポートの大きさにする */
-  aspect-ratio: 1 / 1;
-  animation: 4s linear 0s infinite alternate sun-rise;
+  border-radius: 50%;
+  height: 100vh;
+  aspect-ratio: 1;
+  animation: 4s linear 0s infinite alternate sunrise;
 }
+```
 
-@keyframes sun-rise {
+次に、適用された要素をビューポートの下まで押し下げ、その後 [CSS 座標変換](/ja/docs/Web/CSS/Guides/Transforms)を使用して、その要素をデフォルトの位置に戻すアニメーション {{cssxref("@keyframes")}} を定義します。
+
+```css
+@keyframes sunrise {
   from {
-    /* ビューポートを通過して太陽を下に押し下げる */
     transform: translateY(110vh);
   }
   to {
-    /* 太陽を既定の位置に戻す */
     transform: translateY(0);
   }
 }
 ```
 
-{{EmbedLiveSample('Sun_Rise')}}
+最後のステップは、アニメーションを適用することです。`animation` 一括指定プロパティを使用して、`sunrise` キーフレームアニメーションを `.sun` の `<div>` に適用します。アニメーションは無限に繰り返し再生されるように設定されており、それぞれの再生時間は 4 秒です。また、アニメーションの方向は繰り返しごとに交互に変わります。
+
+```css
+.sun {
+  animation: 4s linear 0s infinite alternate sunrise;
+}
+```
+
+#### 結果
+
+{{EmbedLiveSample('Basic usage: a sunrise')}}
 
 ### 複数のプロパティのアニメーション
 
-前回の例の太陽のアニメーションに追加して、太陽が昇ったり沈んだりするときの色を変える 2 つ目のアニメーションを追加します。太陽が地平線の下にあるときは暗い赤色から始まり、上に近づくにつれて明るいオレンジ色に変わります。
+この例では、単一の要素に複数のアニメーションを適用する方法を示します。水色の背景の上で太陽が昇ったり沈んだりする前回の例をさらに発展させ、ここでは太陽の色を徐々に変化させて虹色を巡回させていきます。太陽の位置と色の変化のタイミングは互いに独立しています。
 
-```html
+```html hidden
 <div class="sun"></div>
 ```
 
-```css
+```css hidden
 :root {
   overflow: hidden;
   background-color: lightblue;
@@ -209,62 +259,21 @@ animation:
   border-radius: 50%;
   height: 100vh;
   aspect-ratio: 1 / 1;
-  animation: 4s linear 0s infinite alternate animating-multiple-properties;
 }
 
-/* 単一のアニメーションで複数のプロパティをアニメーションさせることができる */
-@keyframes animating-multiple-properties {
+@keyframes sunrise {
   from {
     transform: translateY(110vh);
-    background-color: red;
-    filter: brightness(75%);
   }
   to {
     transform: translateY(0);
-    background-color: orange;
-    /* 設定されていないプロパティ、つまり 'filter' は既定値に戻る */
   }
 }
 ```
 
-{{EmbedLiveSample('Animating Multiple Properties')}}
-
-### 複数のアニメーションの適用
-
-水色の背景に昇ったり沈んだりする太陽。太陽は徐々に虹色に回転します。太陽の位置と色のタイミングは独立しています。
-
-```html
-<div class="sun"></div>
-```
+前回の例と同じ HTML と CSS を記載し、2 つ目のアニメーション `@keyframes` として、[`hue-rotate()`](/ja/docs/Web/CSS/Reference/Values/filter-function/hue-rotate) フィルター関数を使用して、色相をすべての可能な値にわたって巡回させる {{cssxref("filter")}} を適用するものを追加します。
 
 ```css
-:root {
-  overflow: hidden;
-  background-color: lightblue;
-  display: flex;
-  justify-content: center;
-}
-
-.sun {
-  background-color: yellow;
-  border-radius: 50%;
-  height: 100vh;
-  aspect-ratio: 1 / 1;
-  /* 複数のアニメーションをカンマで区切り、各アニメーションの引数を個別に設定 */
-  animation:
-    4s linear 0s infinite alternate rise,
-    24s linear 0s infinite psychedelic;
-}
-
-@keyframes rise {
-  from {
-    transform: translateY(110vh);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
 @keyframes psychedelic {
   from {
     filter: hue-rotate(0deg);
@@ -275,17 +284,29 @@ animation:
 }
 ```
 
-{{EmbedLiveSample('Applying Multiple Animations')}}
+次に、これらの2つのアニメーションを太陽に適用します。複数のアニメーションをカンマで区切り、それぞれのアニメーションの引数は別個に設定します。
+
+```css
+.sun {
+  animation:
+    4s linear 0s infinite alternate sunrise,
+    24s linear 0s infinite psychedelic;
+}
+```
+
+#### 結果
+
+{{EmbedLiveSample('Applying multiple animations')}}
 
 ### 複数のアニメーションのカスケード
 
-ここでは、水色の背景に黄色の太陽があります。太陽はビューポートの左側と右側の間で跳ね返ります。上昇アニメーションを定義しても、太陽はビューポートに残ります。上昇アニメーションの座標変換プロパティは、跳ね返るアニメーションによって「上書き」されます。
+この例では、複数のアニメーションが同じプロパティの値を定義した場合に何が起こるかを示しています。この例は、[基本的な使い方](#基本的な使い方_日の出)の例をさらに発展させたもので、どちらも {{cssxref("transform")}} の値を設定する 2 つのアニメーションを適用しています。
 
-```html
+```html hidden
 <div class="sun"></div>
 ```
 
-```css
+```css hidden
 :root {
   overflow: hidden;
   background-color: lightblue;
@@ -298,17 +319,13 @@ animation:
   border-radius: 50%;
   height: 100vh;
   aspect-ratio: 1 / 1;
-  /*
-    カスケードの後半で宣言されたアニメーションは、
-    それ以前に宣言されたアニメーションのプロパティを上書きする
-  */
-  /* 跳ね返りは上昇の座標変換を「上書き」するため、太陽は水平方向にしか移動しない */
-  animation:
-    4s linear 0s infinite alternate rise,
-    4s linear 0s infinite alternate bounce;
 }
+```
 
-@keyframes rise {
+最初の例と同じ HTML と CSS を使用します。これには、元の `sunrise` アニメーションに加え、`bounce` という名前付きの 2 つ目のアニメーションも含まれます。これら 2 つのアニメーションは、同じプロパティの値を宣言しています。
+
+```css
+@keyframes sunrise {
   from {
     transform: translateY(110vh);
   }
@@ -327,9 +344,21 @@ animation:
 }
 ```
 
+両方のアニメーションを太陽に適用します。2つのアニメーションが同じプロパティに異なる値を適用する場合、カスケードにおいて後に宣言されたアニメーションが、以前に宣言されたアニメーションを上書きします。この場合、`transform` 値については `bounce` アニメーションの[カスケード](/ja/docs/Web/CSS/Guides/Cascade/Introduction#css_アニメーションとカスケード)において優先され、`sunrise` で設定された transform を上書きするため、太陽は水平方向のみに移動することになります。
+
+```css
+.sun {
+  animation:
+    4s linear 0s infinite alternate sunrise,
+    4s linear 0s infinite alternate bounce;
+}
+```
+
+#### 結果
+
 {{EmbedLiveSample('Cascading Multiple Animations')}}
 
-これ以外の例は [CSS アニメーションの使用](/ja/docs/Web/CSS/Guides/Animations/Using#例)を参照してください。
+太陽がビューポートの左側と右側の間を行き来しています。`sunrise` アニメーションが定義されているにもかかわらず、太陽はビューポート内に留まったままです。`sunrise` アニメーションの transform プロパティは、この跳ね返りアニメーションによって上書きされています。
 
 ## 仕様書
 
@@ -342,4 +371,6 @@ animation:
 ## 関連情報
 
 - [CSS アニメーションの使用](/ja/docs/Web/CSS/Guides/Animations/Using)
+- [CSS アニメーション](/ja/docs/Web/CSS/Guides/Animations)モジュール
+- [CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations)モジュール
 - JavaScript の {{domxref("AnimationEvent")}} API

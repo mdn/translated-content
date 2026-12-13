@@ -3,7 +3,7 @@ title: Propriété CSS `scroll-initial-target`
 short-title: scroll-initial-target
 slug: Web/CSS/Reference/Properties/scroll-initial-target
 l10n:
-  sourceCommit: a8b7faffbd3fdeae5c0be97793d963d8a31cd1cf
+  sourceCommit: b7e9f482c51817d3a885e26092f8219fd0d9d278
 ---
 
 {{SeeCompatTable}}
@@ -26,6 +26,8 @@ scroll-initial-target: unset;
 ```
 
 ### Valeurs
+
+Cette propriété est définie comme l'un des mots-clés suivants&nbsp;:
 
 - `none`
   - : L'élément n'est pas une cible de défilement initiale.
@@ -123,7 +125,7 @@ div.none {
 /* alignement scroll-snap pour les enfants */
 div > div {
   scroll-snap-align: center;
-  scroll-initial-target: always;
+  scroll-snap-stop: always;
 }
 ```
 

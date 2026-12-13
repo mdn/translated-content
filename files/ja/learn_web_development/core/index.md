@@ -2,16 +2,14 @@
 title: コア学習モジュール
 slug: Learn_web_development/Core
 l10n:
-  sourceCommit: 5b20f5f4265f988f80f513db0e4b35c7e0cd70dc
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
-
-{{LearnSidebar}}
 
 **コアモジュール**では、すべてのウェブ開発者が身につけておくべき基礎知識を網羅しています。これには、開発者が現行の最善の手法に従うことで、基本的なアクセシビリティを備えたウェブアプリを設計・構築し、適切なツールを使用してコードを管理・展開するために必要なすべての情報が記載されています。
 
 ## 前提条件
 
-この一連のモジュールを開始するにあたって、前提となる知識は必要ありませんが、コンピューターに馴染み、基本的なアプリケーション（ウェブブラウザーやコードエディターなど）がインストールされていることを確認し、ウェブやウェブ技術に関する予備知識を身につけておくことをお勧めします。 これらのトピックはすべて、私たちの[入門モジュール](/ja/docs/Learn_web_development/Getting_started)で取り上げています。
+この一連のモジュールを開始するにあたって、前提となる知識は必要ありませんが、コンピューターに馴染み、基本的なアプリケーション（ウェブブラウザーやコードエディターなど）がインストールされていることを確認し、ウェブやウェブ技術に関する予備知識を身につけておくことをお勧めします。これらのトピックはすべて、私たちの[入門モジュール](/ja/docs/Learn_web_development/Getting_started)で取り上げています。
 
 特に、コードを書いたことがない方には、[初めてのウェブサイトモジュール](/ja/docs/Learn_web_development/Getting_started/Your_first_website)をお勧めします。このモジュールでは、ウェブ技術をとてもやさしく紹介し、簡単なウェブサイトを構築するプロセスを案内します。
 
@@ -36,7 +34,10 @@ l10n:
 - [バージョン管理](/ja/docs/Learn_web_development/Core/Version_control)
   - : バージョン管理ツールは、コードベースのバックアップや共同作業を行うために、現行のワークフローに不可欠な要素です。このモジュールでは、 Git と GitHub を使用してバージョン管理の要点を紹介します。
 
-## 関連情報
-
-- [The Frontend Developer Career Path](https://v2.scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) <sup>_MDN カリキュラムパートナー_</sup>
-  - : [Scrimba](https://scrimba.com?via=mdn) のフロントエンド開発者キャリアパスでは、楽しく対話しながら学べるレッスンや課題、知識豊富な講師、対応しているコミュニティを通じて、有能なフロントエンドウェブ開発者になるために必要なすべてを学ぶことができます。ゼロから最初のフロントエンドの仕事に就くまで、このコースの多くの部分は、無料版として単独で利用できます。
+> [!CALLOUT]
+>
+> ### パートナーの動画コースをお試しください
+>
+> 記事を補完する対話型の動画コースに興味がありますか？Scrimba の [Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn)<sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup> でも、MDN コアモジュールに含まれるトピックなどを学ぶことができます！
+>
+> <mdn-scrim-inline url="https://scrimba.com/s06icdv" scrimtitle="Scrimba + MDN"></scrim-inline>

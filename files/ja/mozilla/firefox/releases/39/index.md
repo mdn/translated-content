@@ -49,7 +49,7 @@ Firefox 39 は、米国時間 2015 年 6 月 30 日にリリースされまし�
 
 ### インターフェイス/API/DOM
 
-- 実験的機能である {{domxref("CanvasRenderingContext2D.addHitRegion()")}} メソッドで、`path` オプションをサポートしました。これは [hit region](/ja/docs/Web/API/Canvas_API/Tutorial#hit_regions) を {{domxref("Path2D")}} オブジェクトに追加できます ([Firefox バグ 1129147](https://bugzil.la/1129147))。
+- 実験的機能である {{domxref("CanvasRenderingContext2D.addHitRegion()")}} メソッドで、`path` オプションをサポートしました。これにより、ヒット領域を {{domxref("Path2D")}} オブジェクトに追加できます ([Firefox バグ 1129147](https://bugzil.la/1129147))。
 - {{domxref("FormData")}} オブジェクトを操作する新たなメソッドを追加しました ([Firefox バグ 1085283](https://bugzil.la/1085283))。また、Web workers で `FormData` をサポートしました ([Firefox バグ 739173](https://bugzil.la/739173))。
 - 非標準の {{domxref("XMLHttpRequest.sendAsBinary()")}} メソッドを削除しました ([Firefox バグ 853162](https://bugzil.la/853162))。
 - Web Animations の実験的な実装を続けています。{{domxref("AnimationPlayer.startTime")}} が書き込み可能になりました ([Firefox バグ 1073379](https://bugzil.la/1073379))。
