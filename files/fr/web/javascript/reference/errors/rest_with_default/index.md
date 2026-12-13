@@ -5,7 +5,7 @@ l10n:
   sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
 
-L'exception JavaScript «&nbsp;rest parameter may not have a default&nbsp;» se produit lorsqu'un [paramètre du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters) a une [valeur par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters). Comme le paramètre rest crée toujours un tableau, la valeur par défaut ne s'applique jamais.
+L'exception JavaScript «&nbsp;rest parameter may not have a default&nbsp;» se produit lorsqu'un [paramètre du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters) a une [valeur par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters). Comme le paramètre du reste crée toujours un tableau, la valeur par défaut ne s'applique jamais.
 
 ## Message
 
