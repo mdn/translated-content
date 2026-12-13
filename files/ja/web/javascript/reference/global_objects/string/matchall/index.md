@@ -3,7 +3,7 @@ title: String.prototype.matchAll()
 short-title: matchAll()
 slug: Web/JavaScript/Reference/Global_Objects/String/matchAll
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`matchAll()`** は {{jsxref("String")}} 値のメソッドで、この文字列と[正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)を照合したすべての結果を、[キャプチャグループ](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)を含み、イテレーターで返すメソッドです。
@@ -32,7 +32,7 @@ matchAll(regexp)
 ### 引数
 
 - `regexp`
-  - : 正規表現オブジェクト、または [`Symbol.matchAll`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/match) を持つ任意のオブジェクトです。
+  - : 正規表現オブジェクト、または [`Symbol.matchAll`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/matchAll) を持つ任意のオブジェクトです。
 
     `regexp` が `RegExp` 以外のオブジェクトであった場合、暗黙的に {{jsxref("RegExp")}} への変換が `new RegExp(regexp, 'g')` を使用して行われます。
 
@@ -40,7 +40,7 @@ matchAll(regexp)
 
 ### 返値
 
-一致したものの[反復可能なイテレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator)（再起動不可能なもの）、または一致するものがなければ空のイテレーターです。イテレーターが生成するそれぞれの値は、{{jsxref("RegExp.prototype.exec()")}} の返値と同じ形です。
+一致したものの[反復可能なイテレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator)（再開できないもの）、または一致するものがなければ空のイテレーターです。イテレーターが生成するそれぞれの値は、{{jsxref("RegExp.prototype.exec()")}} の返値と同じ形です。
 
 ### 例外
 
@@ -115,7 +115,7 @@ Array.from(str.matchAll(regexp), (m) => `${regexp.lastIndex} ${m[0]}`);
 
 しかし、これは [`regexp.exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) をループ内で使うのとは異なり、正規表現を進めたり戻したりするために `lastIndex` を変更することができないことを意味します。
 
-### キャプチャリンググループへのより良いアクセス（String.prototype.match() との比較）
+### キャプチャグループへのよりよいアクセス（String.prototype.match() との比較）
 
 `matchAll` はキャプチャグループへのよりよいアクセスを実現します。
 
@@ -163,7 +163,7 @@ str.matchAll({
 
 ## 関連情報
 
-- [`String.prototype.matchAll` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.matchAll` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.matchAll` のポリフィル](https://www.npmjs.com/package/string.prototype.matchall)
 - [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)ガイド
 - [グループと後方参照](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)ガイド

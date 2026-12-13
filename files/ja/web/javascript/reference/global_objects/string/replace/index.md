@@ -3,7 +3,7 @@ title: String.prototype.replace()
 short-title: replace()
 slug: Web/JavaScript/Reference/Global_Objects/String/replace
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`replace()`** は {{jsxref("String")}} 値のメソッドで、`pattern` に一致する文字列の一部またはすべてを `replacement` で置き換えた新しい文字列を返します。`pattern` には文字列または正規表現 ({{jsxref("RegExp")}}) を指定することができ、 `replacement` には文字列または一致するごとに呼び出される関数を指定することができます。`pattern` が文字列の場合、最初に一致した箇所のみを置き換えます。元の文字列は変更されません。
@@ -11,14 +11,16 @@ l10n:
 {{InteractiveExample("JavaScript デモ: String.prototype.replace()")}}
 
 ```js interactive-example
-const paragraph = "I think Ruth's dog is cuter than your dog!";
+const paragraph = "This dog's name is just Dog! Yes, that is the name.";
 
-console.log(paragraph.replace("Ruth's", "my"));
-// 予想される結果: "I think my dog is cuter than your dog!"
+console.log(paragraph.replace("name", "nickname"));
+// 予想される結果: "This dog's nickname is just Dog! Yes, that is the name."
 
-const regex = /Dog/i;
-console.log(paragraph.replace(regex, "ferret"));
-// 予想される結果: "I think Ruth's ferret is cuter than your dog!"
+console.log(paragraph.replace(/\bis\b/, "was"));
+// 予想される結果: "This dog's name was just Dog! Yes, that is the name."
+
+console.log(paragraph.replace(/\bis\b/g, "was"));
+// 予想される結果: "This dog's name was just Dog! Yes, that was the name."
 ```
 
 ## 構文
@@ -257,7 +259,7 @@ console.log("abcd".replace(/(?<group>bc)/, addOffset)); // "abc (1) d"
 
 ## 関連情報
 
-- [`String.prototype.replace` のポリフィル (`core-js`) （`Symbol.replace` への対応など、現代の修正や実装に対応したもの）](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.replace` のポリフィル (`core-js`) （`Symbol.replace` への対応など、現代の修正や実装に対応したもの）](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)ガイド
 - {{jsxref("String.prototype.replaceAll()")}}
 - {{jsxref("String.prototype.match()")}}

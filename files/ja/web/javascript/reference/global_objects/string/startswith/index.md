@@ -3,7 +3,7 @@ title: String.prototype.startsWith()
 short-title: startsWith()
 slug: Web/JavaScript/Reference/Global_Objects/String/startsWith
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`startsWith()`** は {{jsxref("String")}} 値のメソッドで、文字列が引数で指定された文字列で始まるかを判定して `true` か `false` を返します。
@@ -45,7 +45,7 @@ startsWith(searchString, position)
 
 ## 解説
 
-文字列が特定の文字列で終わるかどうかを判断できます。このメソッドでは（英文字の）大文字小文字は区別されます。
+文字列が特定の文字列で始まるかどうかを判断できます。このメソッドでは（英文字の）大文字小文字は区別されます。
 
 ## 例
 
@@ -69,7 +69,7 @@ console.log(str.startsWith("not to be", 10)); // true
 
 ## 関連情報
 
-- [`String.prototype.startsWith` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.startsWith` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.startsWith` のポリフィル](https://www.npmjs.com/package/string.prototype.startsWith)
 - {{jsxref("String.prototype.endsWith()")}}
 - {{jsxref("String.prototype.includes()")}}

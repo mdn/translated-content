@@ -3,7 +3,7 @@ title: String.prototype.fixed()
 short-title: fixed()
 slug: Web/JavaScript/Reference/Global_Objects/String/fixed
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`fixed()`** は {{jsxref("String")}} 値のメソッドで、この文字列を {{HTMLElement("tt")}} 要素に埋め込み (`<tt>str</tt>`)、この文字列が固定幅フォントで表示されるような文字列を生成します。
@@ -62,7 +62,7 @@ document.getElementById("yourElemId").style.fontFamily = "monospace";
 
 ## 関連情報
 
-- [`String.prototype.fixed` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.fixed` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.fixed` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
 - [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
 - {{HTMLElement("tt")}}
