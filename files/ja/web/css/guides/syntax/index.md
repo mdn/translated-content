@@ -21,7 +21,7 @@ l10n:
 
 ### 主要概念
 
-- {{cssxref("at-rule", "アットルール")}}
+- [アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)
 - [文字エスケープ](/ja/docs/Web/CSS/Reference/Values/custom-ident#エスケープ文字)
 - [CSS コメント](/ja/docs/Web/CSS/Guides/Syntax/Comments)
 - [CSS 宣言](/ja/docs/Web/API/CSS_Object_Model/CSS_Declaration)
@@ -34,7 +34,7 @@ l10n:
 
 - {{glossary("CSS descriptor", "CSS 記述子")}}
 - {{glossary("Parse", "構文解析")}}
-- {{glossary("Stylesheet", "スタイルシート")}}
+- {{glossary("Style_sheet", "スタイルシート")}}
 - {{glossary("Whitespace", "ホワイトスペース")}}
 
 ## ガイド
@@ -42,10 +42,10 @@ l10n:
 - [CSS 構文の概要: 宣言、ルールセット、文](/ja/docs/Web/CSS/Guides/Syntax/Introduction)
   - : CSS の全体的な構文、および宣言、宣言ブロック、ルールセット、文がスタイルルールを形成する方法について説明します。
 
-- [値の定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
+- [値定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
   - : CSS プロパティと関数の有効な値を定義するための正式な文法を、意味づけ制約とともに説明します。 CSS の成分値の型、結合子、乗算子を理解するためのガイドです。
 
-- [CSS のエラー処理](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)
+- [CSS エラー処理](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)
   - : ブラウザーが不正な CSS を処理する方法の概要。
 
 - [CSS 第一歩の学習: CSS の構文](/ja/docs/Learn_web_development/Core/Styling_basics/What_is_CSS#css_の構文)

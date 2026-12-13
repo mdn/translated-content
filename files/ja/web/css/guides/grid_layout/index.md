@@ -3,16 +3,16 @@ title: CSS グリッドレイアウト
 short-title: グリッドレイアウト
 slug: Web/CSS/Guides/Grid_layout
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 04dfe418f2942ae739d41592c22fafa3679fc03c
 ---
 
-**CSS グリッドレイアウト**モジュールは、ページを大きな領域に分割することや、 HTML のプリミティブから構成されたコントロールの部品間の、寸法、位置、レイヤーに関する関係を定義することに優れています。
+**CSS グリッドレイアウト**モジュールは、ページを大きな領域に分割したり、HTML のプリミティブから構成されるコントロールの各部品について、寸法、位置、レイヤーに関する関係を定義したりするのに優れています。
 
-表と同様に、グリッドレイアウトによって要素を列と行に整列させることができます。しかし、 CSS グリッドを使用すると、表で実現するよりもより複雑なレイアウトが可能で、あるいは簡単に実現できます。例えば、グリッドのコンテナー内にある子要素は、 CSS の位置指定された要素と同様に自分自身の位置を決めることができるので、実際に重ね合わせてレイヤーになるように配置することができます。
+表と同様に、グリッドレイアウトによって要素を列と行に整列させることができます。しかし、CSS グリッドでは、表では実現できないレイアウトや、表よりも簡単に実現できるレイアウトを数多く作成できます。例えば、グリッドコンテナー内の子要素は、CSS の位置指定された要素と同様に自分自身の位置を決められるため、実際に重ね合わせてレイヤーになるように配置できます。
 
 ## グリッドレイアウトの実演
 
-次の例では、最小値 100 ピクセル、最大値 auto で作成された列を含む、3 つの行を表示します。要素は線ベースの配置に従ってグリッド上に配置されます。
+次の例では、3 列のグリッドを示します。新しい行は、最小の高さが 100 ピクセル、最大の高さが `auto` となるように作成されます。要素は線ベースの配置に従ってグリッド上に配置されます。
 
 ```html hidden
 <div class="wrapper">
@@ -74,7 +74,7 @@ l10n:
 
 {{EmbedLiveSample("Grid_layout_in_action", "100%", "460")}}
 
-この例では、グリッドの作成に {{cssxref("display")}}、{{cssxref("grid-template-columns")}}、{{cssxref("grid-template-rows")}}、{{cssxref("gap")}} を使用し、グリッド内のアイテムの位置指定に {{cssxref("grid-column")}} と {{cssxref("grid-row")}} を使用しています。使用されている HTML と CSS を表示・編集するには、例の右上にある 'Play' をクリックしてください。
+このサンプルアニメーションでは、グリッドの作成に {{cssxref("display")}}、{{cssxref("grid-template-columns")}}、{{cssxref("grid-template-rows")}}、{{cssxref("gap")}} を使用し、グリッド内のアイテムの位置指定に {{cssxref("grid-column")}} と {{cssxref("grid-row")}} を使用しています。使用されている HTML と CSS を表示・編集するには、例の右上にある "Play" をクリックしてください。
 
 ## リファレンス
 
@@ -98,11 +98,11 @@ l10n:
 
 ### 関数
 
-- {{CSSxRef("repeat", "repeat()")}}
-- {{CSSxRef("minmax", "minmax()")}}
-- {{CSSxRef("fit-content_function", "fit-content()")}}
+- {{cssxref("repeat()")}}
+- {{cssxref("minmax()")}}
+- {{cssxref("fit-content()")}}
 
-### データ型
+### データ型と値
 
 - {{CSSxRef("&lt;flex&gt;")}} （`fr` 単位）
 
@@ -154,11 +154,14 @@ l10n:
 - [サブグリッド](/ja/docs/Web/CSS/Guides/Grid_layout/Subgrid)
   - : サブグリッドの用途とデザインパターン、何を解決するのか。
 
-- [メイソンリーレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout/Masonry_layout)
-  - : メイソンリーレイアウトとは何か、そしてそれがどのように使用されるかを詳細に説明します。
+- [グリッドレーンレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout/Grid_lanes)
+  - : グリッドレーンレイアウトとは何か、そしてそれがどのように使用されるかを詳細に説明します。
 
 - [グリッドレイアウトでのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)
   - : グリッドレイアウトにおけるボックス配置の動作です。
+
+- [CSS 隙間の定義](/ja/docs/Web/CSS/Guides/Gaps/Defining_gaps)
+  - : グリッド、フレックスボックス、段組みレイアウトでの隙間の定義方法と、パーセント値の解決方法について説明します。
 
 ## 関連機能
 
@@ -172,15 +175,28 @@ l10n:
 - {{cssxref("align-content")}}
 - {{cssxref("align-items")}}
 - {{cssxref("align-self")}}
-- {{cssxref("column-gap")}}
-- {{cssxref("gap")}}
 - {{cssxref("justify-content")}}
 - {{cssxref("justify-items")}}
 - {{cssxref("justify-self")}}
 - {{cssxref("place-content")}}
 - {{cssxref("place-items")}}
 - {{cssxref("place-self")}}
-- {{cssxref("row-gap")}}
+
+[CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール
+
+- {{cssxref("gap")}} 一括指定
+  - {{cssxref("column-gap")}}
+  - {{cssxref("row-gap")}}
+- {{cssxref("rule")}} 一括指定
+  - {{cssxref("column-rule")}}
+  - {{cssxref("row-rule")}}
+- {{cssxref("rule-break")}}
+- {{cssxref("rule-color")}}
+- {{cssxref("rule-inset")}}
+- {{cssxref("rule-overlap")}}
+- {{cssxref("rule-style")}}
+- {{cssxref("rule-visibility-items")}}
+- {{cssxref("rule-width")}}
 
 [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
 
@@ -196,7 +212,7 @@ l10n:
 - {{cssxref("min-content")}} 値
 - {{cssxref("max-content")}} 値
 - {{cssxref("fit-content")}} 値
-- {{cssxref("fit-content_function", "fit-content()")}} 関数
+- {{cssxref("fit-content()")}} 関数
 
 ## 仕様書
 

@@ -3,12 +3,12 @@ title: Criterios para la inclusión en MDN Web Docs
 short-title: Criterios para la inclusión
 slug: MDN/Writing_guidelines/Criteria_for_inclusion
 l10n:
-  sourceCommit: 0e7eafea05cd771c86e77947639f3396e7a59b2b
+  sourceCommit: f4c221962681b1472cd57da60379ad7825fe5081
 ---
 
 Este artículo describe detalladamente los criterios de inclusión de contenido en MDN Web Docs, el proceso de solicitud para nueva documentación y las expectativas y pautas para la parte solicitante.
 
-Esto está dirigido a proyectos más grandes. Para sugerir una nueva página o artículo, consulta la sección [Sugerir contenido](/es/docs/MDN/Writing_guidelines/What_we_write#suggesting_content) en la página "Qué escribimos".
+Esto está dirigido a proyectos más grandes. Para sugerir una nueva página o artículo, consulta la sección [Sugerir contenido](/es/docs/MDN/Writing_guidelines/What_we_write#sugerir_contenido) en la página "Qué escribimos".
 
 ## Tecnologías de estándares web
 

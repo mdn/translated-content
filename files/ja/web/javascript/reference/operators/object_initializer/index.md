@@ -1,11 +1,11 @@
 ---
-title: オブジェクト初期化子
+title: オブジェクト初期化子（オブジェクトリテラル）
 slug: Web/JavaScript/Reference/Operators/Object_initializer
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
 
-**オブジェクト初期化子** (object initializer) は、オブジェクトのプロパティ名と関連する値の 0 個以上のペアを中括弧 (`{}`) で囲んだカンマ区切りのリストです。オブジェクトは [`Object.create()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/create) や [`new`](/ja/docs/Web/JavaScript/Guide/Working_with_objects#using_a_constructor_function) 演算子で[コンストラクター関数を呼び出して](/ja/docs/Web/JavaScript/Reference/Operators/new)使用することもできます。
+**オブジェクト初期化子**は、**オブジェクトリテラル**とも呼ばれ、オブジェクトのプロパティ名と関連する値の 0 個以上のペアを中括弧 (`{}`) で囲んだカンマ区切りのリストです。オブジェクトは [`Object.create()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/create) を使用したり、[`new`](/ja/docs/Web/JavaScript/Reference/Operators/new) 演算子で[コンストラクター関数を呼び出したり](/ja/docs/Web/JavaScript/Guide/Working_with_objects#コンストラクター関数の使用)して初期化することもできます。
 
 {{InteractiveExample("JavaScript デモ: オブジェクト初期化子", "taller")}}
 
@@ -68,7 +68,7 @@ o = {
 - JSON オブジェクトプロパティの値で取りうるのは、文字列、数値、`true`、`false`、`null`、配列、他の JSON オブジェクトのみです。これは JSON がメソッドや、プレーンでないオブジェクト、例えば [`Map`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Map) や [`RegExp`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp) を表現できないことを意味しています。
 - JSON では、 `"__proto__"` は通常のプロパティキーです。オブジェクトリテラルでは、[オブジェクトのプロトタイプを設定します](#プロトタイプセッター)。
 
-JSON はオブジェクトリテラル構文の _厳格なサブセット_ であり、有効な JSON テキストはすべてオブジェクトリテラルとして解釈でき、構文エラーを発生させないことを意味しています。唯一の例外は、オブジェクトリテラル構文では `__proto__` キーの重複を禁止していることです。これは [`JSON.parse()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) には適用されません。後者は `__proto__` を通常のプロパティのように扱い、最後に出現した値をプロパティの値として導きます。オブジェクトリテラルではオブジェクトのプロトタイプを設定し、 JSON では通常のプロパティを設定します。
+JSON はオブジェクトリテラル構文の厳格なサブセットです。つまり、有効な JSON テキストはすべてオブジェクトリテラルとして構文解析でき、構文エラーが発生する可能性はあまりありません。唯一の例外は、オブジェクトリテラル構文では重複した `__proto__` キーを禁止することですが、これは [`JSON.parse()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) には当てはまりません。後者は `__proto__` を通常のプロパティとして扱い、最後に現れた値をプロパティの値とします。オブジェクトリテラルと JSON とで表されるオブジェクトの意味が異なるのは、ソースに `__proto__` キーが含まれる場合だけです。オブジェクトリテラルではオブジェクトのプロトタイプを設定し、JSON では通常のプロパティを設定します。
 
 ```js
 console.log(JSON.parse('{ "__proto__": 0, "__proto__": 1 }')); // {__proto__: 1}
@@ -88,7 +88,7 @@ console.log({ "__proto__": {} }); // {} (with {} as prototype)
 const object = {};
 ```
 
-しかし、*リテラル*記法、*初期化子*記法の利点は、中括弧内にプロパティをもつオブジェクトを簡潔に生成できる点です。 `key: value` の組をカンマで区切ったリストで記述することができます。
+しかし、リテラル記法、初期化子記法の利点は、中括弧内にプロパティをもつオブジェクトを簡潔に生成できる点です。 `key: value` の組をカンマで区切ったリストで記述することができます。
 
 以下のコードでは、 `"foo"`、`"age"`、`"baz"` の 3 つのプロパティをもつオブジェクトを生成します。これらのキーの値はそれぞれ、文字列の `"bar"`、数値の `42`、そして他のオブジェクトです。
 
@@ -137,7 +137,7 @@ const c = {};
 // 略記プロパティ名
 const o = { a, b, c };
 
-// In other words,
+// つまり、
 console.log(o.a === { a }.a); // true
 ```
 
@@ -234,9 +234,9 @@ console.log(config); // {size: 12, mobileSize: 4}
 
 ### スプレッドプロパティ
 
-オブジェクトリテラルは[スプレッド構文](/ja/docs/Web/JavaScript/Reference/Operators/Spread_syntax)に対応しています。これは、指定されたオブジェクトから新しいオブジェクトに自分自身で列挙可能なプロパティをコピーされます。
+オブジェクトリテラルは[スプレッド構文](/ja/docs/Web/JavaScript/Reference/Operators/Spread_syntax)に対応しています。これは、指定されたオブジェクトから新しいオブジェクトに、そのオブジェクト自身の列挙可能なプロパティをコピーします。
 
-{{jsxref("Object.assign()")}} を使うよりも短いコードで `prototype` を除いたシャロークローンの作成や、マージしたオブジェクトの作成を書くことができます。
+{{jsxref("Object.assign()")}} を使うよりも短いコードで `prototype` を除いた浅いコピーの作成や、マージしたオブジェクトの作成を書くことができます。
 
 ```js
 const obj1 = { foo: "bar", x: 42 };
@@ -321,7 +321,7 @@ const obj7 =  {
 
 ## 関連情報
 
-- [メンバー演算子](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)
+- [プロパティアクセサー](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)
 - [`get`](/ja/docs/Web/JavaScript/Reference/Functions/get)
 - [`set`](/ja/docs/Web/JavaScript/Reference/Functions/set)
 - [メソッド定義](/ja/docs/Web/JavaScript/Reference/Functions/Method_definitions)

@@ -57,7 +57,7 @@ _変更なし。_
 
 #### IndexedDB
 
-- ロケールを明示したインデックスの作成を可能にする、[Locale-aware Sorting](/ja/docs/Web/API/IndexedDB_API/Using_IndexedDB#locale-aware_sorting) と呼ばれる新機能を追加しました。ロケールの規則に従ってデータをソートするために使用できます ([Firefox バグ 871846](https://bugzil.la/871846))。これは、非標準の Firefox 独自機能です。
+- ロケールを明示したインデックスの作成を可能にする、Locale-aware Sorting と呼ばれる新機能を追加しました。ロケールの規則に従ってデータをソートするために使用できます ([Firefox バグ 871846](https://bugzil.la/871846))。これは、非標準の Firefox 独自機能です。
 
 #### サービスワーカー
 
