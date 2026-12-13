@@ -2,12 +2,12 @@
 title: <mtext>
 slug: Web/MathML/Reference/Element/mtext
 l10n:
-  sourceCommit: c263f06fa14ed56153e345006bb459c9df014b98
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<mtext>`** は [MathML](/ja/docs/Web/MathML) の要素で、コメントや注釈などの表記の意味を*もたない*任意のテキストをレンダリングするために使用されます。
 
-表記の意味*で*テキストを表示するには、 {{ MathMLElement("mi") }} や {{ MathMLElement("mo") }} を代わりに使用してください。
+表記の意味つきでテキストを表示するには、代わりに {{ MathMLElement("mi") }}、{{ MathMLElement("mn") }}、{{ MathMLElement("mo") }}、{{ MathMLElement("ms") }} を使用してください。
 
 ## 属性
 
@@ -25,7 +25,7 @@ l10n:
 </math>
 ```
 
-{{ EmbedLiveSample('mtext_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
 
 ## 技術的概要
 
