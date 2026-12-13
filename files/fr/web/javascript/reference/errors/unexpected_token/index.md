@@ -61,7 +61,7 @@ Parfois, vous oubliez des parenthèses autour des instructions `if`&nbsp;:
 
 ```js-nolint example-bad
 function round(n, upperBound, lowerBound) {
-if (n > upperBound) || (n < lowerBound) { // Missing parentheses here!
+if (n > upperBound) || (n < lowerBound) { // Parenthèse manquante ici !
     throw new Error(`Number ${n} is more than ${upperBound} or less than ${lowerBound}`);
   } else if (n < (upperBound + lowerBound) / 2) {
     return lowerBound;
@@ -77,7 +77,7 @@ Les parenthèses peuvent sembler correctes au premier abord, mais notez comment 
 function round(n, upperBound, lowerBound) {
   if ((n > upperBound) || (n < lowerBound)) {
     throw new Error(
-      `Number ${n} is more than ${upperBound} or less than ${lowerBound}`,
+      `Le nombre ${n} est plus grand que ${upperBound} ou moins grand que ${lowerBound}`,
     );
   } else if (n < (upperBound + lowerBound) / 2) {
     return lowerBound;
