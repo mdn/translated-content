@@ -1,37 +1,36 @@
 ---
 title: "console : méthode statique group()"
+short-title: group()
 slug: Web/API/console/group_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.group()`** crée un nouveau groupe dans le journal affiché dans la console. Les messages affichés ensuite seront indentés d'un niveau jusqu'à ce que [`console.groupEnd()`](/fr/docs/Web/API/console/groupEnd_static) soit appelée.
-
-{{AvailableInWorkers}}
+La méthode statique **`console.group()`** crée un nouveau groupe en incise dans le journal de la [console Web <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/web_console/index.html), ce qui fait que tous les messages de la console suivants sont indentés d'un niveau supplémentaire, jusqu'à ce que {{DOMxRef("console/groupEnd_static", "console.groupEnd()")}} soit appelée.
 
 ## Syntaxe
 
 ```js-nolint
-group()
-group(libelle)
+console.group()
+console.group(label)
 ```
 
 ### Paramètres
 
-- `libelle` {{optional_inline}}
-  - : Un libellé pour identifier le groupe.
+- `label` {{Optional_Inline}}
+  - : Le libellé pour le groupe.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
 
 ## Exemples
 
-Vous pouvez utiliser des groupes imbriqués pour organiser l'affichage dans la console et regrouper les messages associés. Pour créer un nouveau bloc imbriqué, on appellera `console.group()`. La méthode [`console.groupCollapsed()`](/fr/docs/Web/API/console/groupCollapsed_static) est similaire, mais produit un groupe replié par défaut (il faut cliquer sur le symbole de dépliage pour voir les messages).
+Vous pouvez utiliser des groupes imbriqués pour organiser l'affichage dans la console et regrouper visuellement les messages associés. Pour créer un nouveau bloc imbriqué, appelez `console.group()`. La méthode `console.groupCollapsed()` est similaire, mais le nouveau bloc est replié et nécessite de cliquer sur un bouton de divulgation pour le lire.
 
-Pour clôturer le groupe courant, on appellera [`console.groupEnd()`](/fr/docs/Web/API/console/groupEnd_static). Par exemple, si on a écrit&nbsp;:
+Pour quitter le groupe actuel, appelez `console.groupEnd()`. Par exemple, étant donné ce code&nbsp;:
 
 ```js
 console.log("Il s'agit du niveau extérieur");
@@ -46,11 +45,11 @@ console.groupEnd();
 console.log("Retour au niveau extérieur");
 ```
 
-L'affichage dans la console ressemblera à ceci&nbsp;:
+Le résultat ressemble à ceci&nbsp;:
 
 ![Une capture d'écran des messages imbriqués dans la sortie de la console.](nesting.png)
 
-Voir [Utiliser les groupes dans la console](/fr/docs/Web/API/console#utiliser_des_groupes_dans_la_console) pour plus de détails.
+Voir [Utiliser des groupes dans la console](/fr/docs/Web/API/console#utiliser_des_groupes_dans_la_console) dans la documentation de {{DOMxRef("console")}} pour plus de détails.
 
 ## Spécifications
 
@@ -62,5 +61,8 @@ Voir [Utiliser les groupes dans la console](/fr/docs/Web/API/console#utiliser_de
 
 ## Voir aussi
 
-- [`console.groupEnd()`](/fr/docs/Web/API/console/groupEnd_static)
-- [`console.groupCollapsed()`](/fr/docs/Web/API/console/groupCollapsed_static)
+- La méthode statique {{DOMxRef("console/groupEnd_static", "console.groupEnd()")}}
+- La méthode statique {{DOMxRef("console/groupCollapsed_static", "console.groupCollapsed()")}}
+- [La documentation de Microsoft Edge pour `console.group()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#group)
+- [La documentation de Node.js pour `console.group()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consolegrouplabel)
+- [La documentation de Google Chrome pour `console.group()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#group)

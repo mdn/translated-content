@@ -1,22 +1,27 @@
 ---
 title: "ServiceWorker: error イベント"
+short-title: error
 slug: Web/API/ServiceWorker/error_event
 l10n:
-  sourceCommit: 4ba12fec878a1f941492ada3edd467bfd76532cf
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Service Workers API")}}
+{{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
-`error` イベントは、サービスワーカーでエラーが発生するたびに発行されます。
+`error` イベントは、サービスワーカーでエラーが発生すると発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("error", (event) => {});
+```js-nolint
+addEventListener("error", (event) => { })
+```
 
-onerror = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#using_onevent_properties)に代入することもできます。
+
+```js-nolint
+onerror = (event) => { }
 ```
 
 ## イベント型
@@ -34,7 +39,7 @@ if (navigator.serviceWorker) {
 
   navigator.serviceWorker.ready.then((registration) => {
     registration.active.onerror = (event) => {
-      console.log("An error occurred in the service worker!");
+      console.log("サービスワーカーでエラーが発生しました！");
     };
   });
 }

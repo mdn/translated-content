@@ -2,7 +2,7 @@
 title: 文字クラス
 slug: Web/JavaScript/Guide/Regular_expressions/Character_classes
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
 文字クラスは、文字や数字の区別など、文字の種類を区別します。
@@ -93,7 +93,7 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>数字文字クラスエスケープ:</strong></a>
-          あらゆる（アラビア）数字に一致します。<code>[0-9]</code> に相当します。例えば <code>/\d/</code> や <code>/[0-9]/</code> は "B2 is the suite number" の "2" に一致します。
+          あらゆる ASCII 数字に一致します。<code>[0-9]</code> に相当します。例えば <code>/\d/</code> や <code>/[0-9]/</code> は "B2 is the suite number" の "2" に一致します。
         </p>
       </td>
     </tr>
@@ -102,7 +102,7 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>非数字文字クラスエスケープ:</strong></a>
-          あらゆる（アラビア）数字以外の文字に一致します。<code>[^0-9]</code> に相当します。例えば <code>/\D/</code> や <code>/[^0-9]/</code> は "B2 is the suite number" の "B" に一致します。
+          あらゆる ASCII 数字以外の文字に一致します。<code>[^0-9]</code> に相当します。例えば <code>/\D/</code> や <code>/[^0-9]/</code> は "B2 is the suite number" の "B" に一致します。
         </p>
       </td>
     </tr>
@@ -111,7 +111,7 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>英数文字クラスエスケープ:</strong></a>
-          アンダースコアを含むあらゆる半角英数字（基本ラテンアルファベット）に一致します。 <code>[A-Za-z0-9_]</code> に相当します。例えば <code>/\w/</code> は、"apple" の "a"、"$5.28" の "5"、"3D" の "3"、"Émanuel" の "m" に一致します。
+          あらゆる ASCII 英字、数字、アンダースコアに一致します。Unicode 対応モードで大文字小文字を区別しない照合を行う場合、Unicode の大文字・小文字変換でこれらの英字のいずれかに対応する文字も含まれます。<code>[A-Za-z0-9_]</code> に相当します。例えば <code>/\w/</code> は、"apple" の "a"、"$5.28" の "5"、"3D" の "3"、"Émanuel" の "m" に一致します。
         </p>
       </td>
     </tr>
@@ -120,7 +120,7 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>非英数文字クラスエスケープ:</strong></a>
-          基本ラテンアルファベットの文字以外に一致します。 <code>[^A-Za-z0-9_]</code> と同等です。例えば <code>/\W/</code> や <code>/[^A-Za-z0-9_]/</code> は、"50%" の "%" や "Émanuel" の "É" に一致します。
+          <code>\w</code> が一致しない文字に一致します。<code>[^A-Za-z0-9_]</code> に相当します。例えば <code>/\W/</code> や <code>/[^A-Za-z0-9_]/</code> は、"50%" の "%" や "Émanuel" の "É" に一致します。
         </p>
       </td>
     </tr>
@@ -186,7 +186,7 @@ console.log(moods.match(regexpEmoticons));
           <a href="https://ja.wikipedia.org/wiki/
 キャレット記法"
             >キャレット記法</a
-          >を使用した制御文字に一致します。 "X" には A–Z の文字が入ります（コードポイント<code>U+0001</code><em>–</em><code>U+001A</code> に対応します）。例えば
+          >を使用した制御文字に一致します。"X" には A–Z または a–z の英字が入ります（コードポイント <code>U+0001</code><em>–</em><code>U+001A</code> に対応します）。例えば
           <code>/\cM\cJ/</code> は "\r\n" に一致します。
         </p>
       </td>
@@ -196,23 +196,26 @@ console.log(moods.match(regexpEmoticons));
         <code>\x<em>hh</em></code>
       </td>
       <td>
-        <code><em>hh</em></code> （2 桁の 16 進数）コードからなる文字に一致します。
+        <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>16 進エスケープ:</strong></a>
+        <code><em>hh</em></code>（2 桁の 16 進数）のコードを持つ文字に一致します。
       </td>
     </tr>
     <tr>
       <td>
-        <code>\u<em>hhhh</em></code>
+        <code>\u<em>HHHH</em></code>
       </td>
       <td>
-        <code><em>hhhh</em></code> （4 桁の 16 進数）の値からなる UTF-16 コードユニットに一致します。
+        <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode エスケープ:</strong></a>
+        値が <code><em>HHHH</em></code>（4 桁の 16 進数）である UTF-16 コードユニットに一致します。
       </td>
     </tr>
     <tr>
       <td>
-        <code>\u<em>{hhhh}</em></code> または <code><em>\u{hhhhh}</em></code>
+        <code>\u{<em>H…H</em>}</code>
       </td>
       <td>
-        （<code>u</code> フラグがセットされた時のみ） <code>U+<em>hhhh</em></code> または <code>U+<em>hhhhh</em></code> (16 進数) Unicode 値からなる文字に一致します。
+        <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode コードポイントエスケープ:</strong></a>
+        Unicode 値 <code>U+<em>H…H</em></code> の文字に一致します（16 進数 1 桁以上で、値は <code>0x10FFFF</code> 以下）。<a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
       </td>
     </tr>
     <tr>
@@ -223,7 +226,7 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape"><strong>Unicode 文字クラスエスケープ:</strong></a>
-          Unicode 文字プロパティに基づいた文字に一致します。例えば、絵文字、日本語のカタカナ、中国語や日本語の漢字などです。
+          絵文字かどうか、カタカナかどうかなど、Unicode 文字プロパティに基づいて文字に一致します。<code>v</code> フラグを指定すると、<code>\p</code> は Unicode 文字列プロパティを使って有限長の文字列にも一致できます。<a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
         </p>
       </td>
     </tr>
@@ -288,12 +291,12 @@ console.table(randomData.match(regexpFourDigits));
 
 ### A から始まる（ラテンアルファベットの）単語を探す
 
-この例では、A で始まる単語を照合します。`\b` は[単語境界](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)（単語の途中から照合を始めない）を示します。`[aA]` は文字 "a" または "A" を示します。`\w+` はラテンアルファベットの任意の文字を複数回示します（`+` は[数量子](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)です）。なお、すでに単語の文字がなくなるまで照合するので、末尾の `\b` 境界は必要ありません。
+この例では、A で始まる単語に一致させます。`\b` は[単語境界](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)（単語の途中から照合を始めないこと）を示します。`[aA]` は文字 "a" または "A" を示します。`\w*` は単語構成文字（ASCII 英字、数字、アンダースコア）に 0 回以上一致します。`*` [数量子](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)を使うと、パターンは "a" または "A" だけにも一致します。パターンは単語構成文字が続く限り一致するため、末尾に `\b` 境界を置く必要はありません。
 
 ```js
 const aliceExcerpt =
   "I'm sure I'm not Ada,' she said, 'for her hair goes in such long ringlets, and mine doesn't go in ringlets at all.";
-const regexpWordStartingWithA = /\b[aA]\w+/g;
+const regexpWordStartingWithA = /\b[aA]\w*/g;
 
 console.table(aliceExcerpt.match(regexpWordStartingWithA));
 // ['Ada', 'and', 'at', 'all']
@@ -311,7 +314,7 @@ const regexpBMPWord = /([\u0000-\u0019\u0021-\uFFFF])+/gu;
 // U+0000 から U+FFFF までの BMP、ただし、U+0020 は空白
 
 console.table(nonEnglishText.match(regexpBMPWord));
-["Приключения", "Алисы", "в", "Стране", "чудес"];
+// ["Приключения", "Алисы", "в", "Стране", "чудес"]
 ```
 
 それ以外の例は [Unicode 文字クラスエスケープ](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape)リファレンスを参照してください。
@@ -336,7 +339,7 @@ console.log("母音の数:", aliceExcerpt.match(regexpVowels).length);
 - [数量子](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)ガイド
 - [グループと後方参照](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
 - [`RegExp`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)リファレンス
+- [正規表現](/ja/docs/Web/JavaScript/Reference/Regular_expressions)リファレンス
 - [文字クラス: `[...]`, `[^...]`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class)
 - [文字クラスエスケープ: `\d`, `\D`, `\w`, `\W`, `\s`, `\S`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape)
 - [文字エスケープ: `\n`, `\u{...}`](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)

@@ -1,11 +1,10 @@
 ---
 title: Date.prototype.valueOf()
+short-title: valueOf()
 slug: Web/JavaScript/Reference/Global_Objects/Date/valueOf
 l10n:
-  sourceCommit: 9645d14f12d9b93da98daaf25a443bb6cac3f2a6
+  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
 ---
-
-{{JSRef}}
 
 **`valueOf()`** は {{jsxref("Date")}} インスタンスのメソッドで、この日時の、 1970 年 1 月 1 日午前 0 時 (UTC) を[元期](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date#元期、タイムスタンプ、無効な日時)として定義し、それからのミリ秒数を返します。
 
@@ -39,7 +38,7 @@ valueOf()
 
 ## 解説
 
-`valueOf()` メソッドは、[型変換プロトコル](/ja/docs/Web/JavaScript/Guide/Data_structures#型変換)の一部です。 `Date` には [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive) メソッドがあるため、 `Date` オブジェクトが暗黙的に[文字列へ変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)される場合、このメソッドが常に `valueOf()` よりも優先されます。ただし、 `Date.prototype[Symbol.toPrimitive]()` は、内部では依然として `this.valueOf()` を呼び出します。
+`valueOf()` メソッドは、[強制型変換プロトコル](/ja/docs/Web/JavaScript/Guide/Data_structures#型の強制変換)の一部です。`Date` には [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive) メソッドがあるため、`Date` オブジェクトが暗黙的に[数値に強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number#数値への強制変換)される場合、このメソッドが常に `valueOf()` よりも優先されます。ただし、`Date.prototype[Symbol.toPrimitive]()` は、内部では依然として `this.valueOf()` を呼び出します。
 
 {{jsxref("Date")}} オブジェクトは、 {{jsxref("Object")}} の {{jsxref("Object/valueOf", "valueOf()")}} メソッドを上書きします。 `Date.prototype.valueOf()` は、日付のタイムスタンプを返します。これは、 {{jsxref("Date.prototype.getTime()")}} メソッドと機能的に同等です。
 

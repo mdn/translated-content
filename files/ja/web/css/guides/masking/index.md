@@ -68,7 +68,7 @@ CSS でのクリップとマスクは、SVG と同じ方法で動作します。
 - [複数のマスクの宣言](/ja/docs/Web/CSS/Guides/Masking/Multiple_masks)
   - : マスクレイヤーの概要と、複数のマスク画像を宣言する方法について説明します。
 
-- [CSS マスクプロパティ](/ja/docs/Web/CSS/Guides/Masking/Mask_properties)
+- [CSS のマスクプロパティ](/ja/docs/Web/CSS/Guides/Masking/Mask_properties)
   - : CSS マスクと `mask` 一括指定の成分プロパティの解説と例による探求です。
 
 ## 関連概念

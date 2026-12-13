@@ -1,11 +1,12 @@
 ---
 title: "ARIA: search ロール"
+short-title: search
 slug: Web/Accessibility/ARIA/Reference/Roles/search_role
 l10n:
-  sourceCommit: f65f7f6e4fda2cb1bd0e7db17777e2cb20be7d27
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-検索 (`search`) ロールは、ページ、サイト、またはサイトのコレクションの検索に使用されるページのセクションを識別するために使用します。
+`search` ロールは、ページ、サイト、サイトの集まりを検索するためのページのセクションを識別します。
 
 ```html
 <form role="search">
@@ -15,42 +16,32 @@ l10n:
 
 ## 説明
 
-検索 (`search`) ロールは、文書やアプリケーションの検索機能を構成するために組み合わされたすべての要素を囲むコンテナー要素に追加できる[ランドマーク](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)で、これには子孫要素として [`<input type="search">`](/ja/docs/Web/HTML/Reference/Elements/input/search) が含まれます。文書に複数の検索が含まれている場合、それぞれに固有のラベルを持つべきです。ただし、同じ検索が繰り返される場合は同じラベルを使用します。 [`<input>` 要素の `search` 型](/ja/docs/Web/HTML/Reference/Elements/input/search)がありますが、これ自体は検索ランドマークを定義するものではありません。検索ランドマークを定義するには、{{HTMLElement('search')}} 要素を使用してください。
+`search` ロールは[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)で、文書やアプリケーションの検索機能を構成するすべての要素を囲むコンテナー要素に追加できます。子孫要素には [`<input type="search">`](/ja/docs/Web/HTML/Reference/Elements/input/search) を含めることができます。文書に複数の検索がある場合は、それぞれに固有のラベルを付けてください。同じ検索を繰り返す場合は、同じラベルを使用します。[`<input>` 要素の `search` 型](/ja/docs/Web/HTML/Reference/Elements/input/search)がありますが、これだけでは検索ランドマークを定義しません。検索ランドマークを定義するには、{{HTMLElement("search")}} 要素を使用してください。
 
-## 例
+## アクセシビリティの注意事項
 
-{{HTMLElement('form')}} 要素が検索フォームの場合、[`form`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/form_role) ロールの代わりに `search` ロールを使用してください。
-
-```html
-<form id="search" role="search">
-  <label for="search-input">このサイトを検索</label>
-  <input type="search" id="search-input" name="search" spellcheck="false" />
-  <input value="検索" type="submit" />
-</form>
-```
-
-## アクセシビリティの考慮
-
-[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)は、文書のより大きな全体的なセクションを識別するために、控えめに使用することを意図しています。 あまりにも多くのランドマークロールを使用すると、スクリーンリーダーで「ノイズ」が発生し、ページ全体のレイアウトを理解することが難しくなります。
+[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)は、文書の大きな全体的なセクションを識別するために控えめに使用することを意図しています。ランドマークロールを多く使うと、スクリーンリーダーで「ノイズ」が発生し、ページ全体のレイアウトを理解しにくくなることがあります。
 
 ## ベストプラクティス
 
-### 好ましい HTML
+### HTML を推奨
 
-{{HTMLElement('form')}} を検索ロール (`role="search"`) の宣言と共に使用することで、最大限のサポートが提供されます。
+{{HTMLElement("search")}} 要素を使用すると、その要素が `search` ロールを持つことがブラウザーから自動的に伝えられます。可能であれば、`search` ロールの代わりに意味を持つ `<search>` 要素を使用してください。
+
+`search` 型の `<input>` がすでに {{HTMLElement("form")}} 内に含まれている場合は、フォームを別の `<search>` 要素で囲む必要がないかもしれません。この場合、`<form>` 自体に `role="search"` を使用してもかまいません。
 
 ### ランドマークのラベル付け
 
 #### 複数のランドマーク
 
-文書内に複数の検索 (`search`) ランドマークロールがある場合は、各ランドマークにラベルを付けます。 このラベルで、支援技術のユーザーがそれぞれのランドマークの目的を素早く理解することができます。
+文書内に複数の `search` ランドマークロールがある場合は、それぞれのランドマークにラベルを付けます。このラベルにより、支援技術のユーザーはそれぞれのランドマークの目的を素早く理解できます。
 
 ```html
 <form id="site-search" role="search" aria-label="サイト全体">
   <!-- 検索入力 -->
 </form>
 
-...
+…
 
 <form id="page-search" role="search" aria-label="このページ">
   <!-- 検索入力 -->
@@ -59,7 +50,7 @@ l10n:
 
 #### 繰り返されるランドマーク
 
-文書内で検索 (`search`) ランドマークロールが繰り返され、両方のランドマークのコンテンツが同じ場合は、各ランドマークに同じラベルを使用します。 この例では、ページの上部と下部でサイト全体の検索が繰り返されています。
+文書内で `search` ランドマークロールが繰り返され、両方のランドマークのコンテンツが同じ場合は、それぞれに同じラベルを使用してください。例えば、ページの上部と下部でサイト全体の検索を繰り返す場合です。
 
 ```html
 <header>
@@ -79,7 +70,19 @@ l10n:
 
 #### 冗長な説明
 
-スクリーンリーダーは、ランドマークロールの種類をアナウンスします。 このため、ラベルでランドマークが何であるかを説明する必要はありません。 例えば、検索ロール (`role="search"`) の宣言で [`aria-label="サイト全体の検索"`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) と設定すると、「サイト全体の検索検索」として重複してアナウンスされることがあります。
+スクリーンリーダーは、ランドマークロールの種類を読み上げます。このため、ラベルでランドマークが何であるかを説明する必要はありません。例えば、検索ロール (`role="search"`) の宣言で [`aria-label="サイト全体の検索"`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) と設定すると、「サイト全体の検索検索」と重複して読み上げられることがあります。
+
+## 例
+
+{{HTMLElement("form")}} が検索フォームの場合、[`form`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/form_role) ロールの代わりに `search` ロールを使用してください。
+
+```html
+<form id="search" role="search">
+  <label for="search-input">このサイトを検索</label>
+  <input type="search" id="search-input" name="search" spellcheck="false" />
+  <input value="検索" type="submit" />
+</form>
+```
 
 ## 仕様書
 

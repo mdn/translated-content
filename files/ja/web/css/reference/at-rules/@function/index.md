@@ -1,11 +1,10 @@
 ---
-title: "@function"
+title: "`@function` アットルール"
+short-title: "@function"
 slug: Web/CSS/Reference/At-rules/@function
 l10n:
-  sourceCommit: 6ad108adad746bd7ed79b5b32d8d3e05e5ec685a
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`@function`** は [CSS](/ja/docs/Web/CSS) の[アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)で、[CSS カスタム関数](/ja/docs/Web/CSS/Guides/Custom_functions_and_mixins/Using_custom_functions)を定義することができます。定義された独自の関数は、任意のプロパティ値内で {{cssxref("&lt;dashed-function>")}} 構文（`--my-function(30px, 3)` など）を使用して呼び出すことができます。
 
@@ -36,7 +35,7 @@ l10n:
 - `<declaration-rule-list>`
   - : この関数の論理を定義する関数本体を構成する、1 つ以上の CSS 宣言またはアットルールです。中の宣言には以下を含めることができます。
     - 関数本体にローカルにスコープされる CSS カスタムプロパティ。
-    - `result` 記述子は。`@function` アットルール内に直接記述するか、またはネストされたアットルール内に記述します。
+    - `result` 記述子は、`@function` アットルール内に直接記述するか、またはネストされたアットルール内に記述します。
 
 ### 記述子
 

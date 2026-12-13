@@ -2,7 +2,7 @@
 title: <xsl:preserve-space>
 slug: Web/XML/XSLT/Reference/Element/preserve-space
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:preserve-space>` 要素は空白を保存する要素をソース文書内で定義します。複数の要素がある場合は、名前を空白文字で区切ります。空白を保持するのが既定の設定なので、この要素が必要になるのは `<xsl:strip-space>` 要素を打ち消すためだけです。
