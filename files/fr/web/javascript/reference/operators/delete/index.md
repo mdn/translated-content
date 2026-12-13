@@ -158,7 +158,7 @@ console.log(toto.truc); // undefined
 
 Lorsque vous supprimez un élément de tableau, la propriété `length` du tableau n'est pas affectée. Cela reste vrai même si vous supprimez le dernier élément du tableau.
 
-Lorsque l'opérateur `delete` supprime un élément de tableau, cet élément n'est plus présent dans le tableau. Dans l'exemple suivant, `trees[3]` est supprimé avec `delete`.
+Lorsque l'opérateur `delete` supprime un élément de tableau, cet élément n'est plus présent dans le tableau. Dans l'exemple suivant, `arbres[3]` est supprimé avec `delete`.
 
 ```js
 const arbres = ["pin écossais", "laurier", "cèdre", "chêne", "érable"];
@@ -166,7 +166,7 @@ delete arbres[3];
 console.log(3 in arbres); // false
 ```
 
-Cela crée un [tableau creux](/fr/docs/Web/JavaScript/Guide/Indexed_collections#tableaux_creux) avec un emplacement vide. Si vous voulez qu'un élément de tableau existe mais ait une valeur `undefined`, utilisez la valeur `undefined` au lieu de l'opérateur `delete`. Dans l'exemple suivant, `trees[3]` se voit attribuer la valeur `undefined`, mais l'élément du tableau existe toujours&nbsp;:
+Cela crée un [tableau creux](/fr/docs/Web/JavaScript/Guide/Indexed_collections#tableaux_creux) avec un emplacement vide. Si vous voulez qu'un élément de tableau existe mais ait une valeur `undefined`, utilisez la valeur `undefined` au lieu de l'opérateur `delete`. Dans l'exemple suivant, `arbres[3]` se voit attribuer la valeur `undefined`, mais l'élément du tableau existe toujours&nbsp;:
 
 ```js
 const arbres = ["pin écossais", "laurier", "cèdre", "chêne", "érable"];
