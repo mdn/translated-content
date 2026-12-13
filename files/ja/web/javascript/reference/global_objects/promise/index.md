@@ -2,7 +2,7 @@
 title: Promise
 slug: Web/JavaScript/Reference/Global_Objects/Promise
 l10n:
-  sourceCommit: a6a2daec3965d85ef6dfc06cfd3507c1b2f886e2
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Promise`** オブジェクトは、非同期処理の完了（もしくは失敗）の結果およびその結果の値を表します。
@@ -19,7 +19,7 @@ l10n:
 - 履行 (_fulfilled_): 処理が成功して完了したことを意味します。
 - 拒否 (_rejected_): 処理が失敗したことを意味します。
 
-待機状態のプロミスの _最終的な状態_ は、何らかの値を持つ履行 (_fulfilled_) 状態、もしくは何らかの理由 (エラー) を持つ拒否 (_rejected_) 状態のいずれかになります。
+待機状態のプロミスの最終的な状態は、何らかの値を持つ履行 (_fulfilled_) 状態、もしくは何らかの理由 (エラー) を持つ拒否 (_rejected_) 状態のどちらかになります。
 これらのどちらの状態になっても、プロミスの `then` メソッドによってキューに入れられた、関連付けられたハンドラーが呼び出されます。対応するハンドラーが登録された時点でプロミスがすでに履行済みまたは拒否済みである場合でも、そのハンドラーは呼び出されるため、非同期操作の完了とハンドラーの登録との間に競合状態は発生しません。
 
 プロミスが履行または拒否のいずれかで、待機以外の状態になった場合は、決定 (_settled_) と呼ばれます。
@@ -105,7 +105,7 @@ myPromise
 > [!NOTE]
 > より高速に実行するためには、できればすべての同期アクションを 1 つのハンドラー内で行うようにしてください。そうしなければ、すべてのハンドラーを順番に実行するのに数カウントかかることになります。
 
-JavaScript は[ジョブキュー](/ja/docs/Web/JavaScript/Reference/Execution_model)を維持します。 JavaScript は毎回、キューからジョブを選択し、それを完全に実行します。 ジョブは、`Promise()` コンストラクターの実行者、`then` に渡されたハンドラー、またはプロミスを返すプラットフォーム API によって定義されます。 連鎖するプロミスは、これらのジョブ間の依存関係を表します。 プロミスが確定すると、それに関連付けられた各ハンドラーがジョブキューの最後に追加されます。
+JavaScript は[ジョブキュー](/ja/docs/Web/JavaScript/Reference/Execution_model)を維持します。JavaScript は毎回、キューからジョブを選択し、それを完全に実行します。ジョブは、`Promise()` コンストラクターの `executor`、`then` に渡されたハンドラー、またはプロミスを返すプラットフォーム API によって定義されます。連鎖するプロミスは、これらのジョブ間の依存関係を表します。プロミスが決定すると、それに関連付けられた各ハンドラーがジョブキューの最後に追加されます。
 
 プロミスは複数の連鎖に参加できます。次のコードにおいて、`promiseA` が履行されると、`handleFulfilled1` と `handleFulfilled2` の両方がジョブキューに追加されます。`handleFulfilled1` が最初に登録されているため、最初に呼び出されます。
 
@@ -160,7 +160,7 @@ Promise.resolve(thenable); // プロミスは 42 で履行
 `Promise` クラスは，非同期タスクの[並行処理](https://ja.wikipedia.org/wiki/並行計算)を容易にするために、主な 4 つの静的メソッドを提供しています。
 
 - {{jsxref("Promise.all()")}}
-  - : **すべて**のが履行されたときに履行され、**いずれか**のプロミスが拒否されると拒否される。
+  - : **すべて**のプロミスが履行されたときに履行され、**いずれか**のプロミスが拒否されると拒否される。
 - {{jsxref("Promise.allSettled()")}}
   - : **すべて**のプロミスが決定されたときに履行される。
 - {{jsxref("Promise.any()")}}
@@ -217,9 +217,9 @@ JavaScript はもともと[シングルスレッド](/ja/docs/Glossary/Thread)�
 - {{jsxref("Promise.resolve()")}}
   - : 与えられた値で解決された `Promise` オブジェクトを返します。もし値が Thenable （つまり `then` メソッドを持っているオブジェクト）ならば、返されるプロミスはその Thenable をたどり、その結果を採用します。そうでなければ、返されるプロミスは与えられた値で履行されます。
 - {{jsxref("Promise.try()")}}
-  - : あらゆる種類のコールバック（復帰か例外か、同期的か非同期的にかかわらず）を受け取り、その結果を `Promise` に変換します。
+  - : あらゆる種類のコールバック（値を返すかエラーを発生させるか、同期的か非同期的かにかかわらず）を受け取り、その結果を `Promise` に解決します。
 - {{jsxref("Promise.withResolvers()")}}
-  - : {{jsxref("Promise/Promise", "Promise()")}} コンストラクターの実行側に渡された 2 つの引数に対応する、新しい `Promise` オブジェクトとそれを解決または拒否する 2 つの関数を格納したオブジェクトを返します。
+  - : {{jsxref("Promise/Promise", "Promise()")}} コンストラクターの `executor` に渡される 2 つの引数に対応する、新しい `Promise` オブジェクトとそれを解決または拒否する 2 つの関数を格納したオブジェクトを返します。
 
 ## インスタンスプロパティ
 
@@ -538,7 +538,7 @@ imgLoad(imgUrl).then(
 
 ## 関連情報
 
-- [`Promise` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-promise)
+- [`Promise` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/promise)
 - [プロミスの使用](/ja/docs/Web/JavaScript/Guide/Using_promises)ガイド
 - [Promises/A+ specification](https://promisesaplus.com/)
 - [JavaScript Promises: an introduction](https://web.dev/articles/promises) - web.dev (2013)
