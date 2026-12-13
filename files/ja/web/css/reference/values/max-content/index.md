@@ -107,4 +107,4 @@ grid-template-columns: 200px 1fr max-content;
 ## 関連情報
 
 - 関連する大きさのキーワード: {{cssxref("min-content")}}, {{cssxref("fit-content")}}
-- [CSS ボックスサイズ](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
+- [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール

@@ -2,7 +2,7 @@
 title: Arrière-plans et bordures
 slug: Learn_web_development/Core/Styling_basics/Backgrounds_and_borders
 l10n:
-  sourceCommit: 1b7c3c1e03f14c3878e4d8518b0f1a89bedfdc9c
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Test_your_skills/Sizing", "Learn_web_development/Core/Styling_basics/Test_your_skills/Backgrounds_and_borders", "Learn_web_development/Core/Styling_basics")}}
@@ -118,7 +118,7 @@ La propriété {{CSSxRef("background-repeat")}} permet de contrôler le comporte
 - `space` — répète autant de fois que possible, en ajoutant de l'espace entre les images si de l'espace supplémentaire est disponible.
 - `round` — similaire à `space`, mais étire les images pour remplir tout espace supplémentaire
 
-Essayez ces valeurs dans l'exemple ci-dessous. Nous avons défini la valeur sur `no-repeat` afin que vous ne voyiez qu'une seule étoile. Essayez les différentes valeurs pour voir leurs effets.
+Essayez ces valeurs dans l'exemple ci-dessous. Nous avons défini la valeur sur `no-repeat` afin que vous ne voyez qu'une seule étoile. Essayez les différentes valeurs pour voir leurs effets.
 
 ```html live-sample___repeat
 <div class="boite"></div>
@@ -385,7 +385,7 @@ Une autre option pour les arrière-plans consiste à définir la façon dont ils
 
 La propriété {{CSSxRef("background-attachment")}} n'a d'effet que lorsqu'il y a du contenu à faire défiler. Nous avons donc créé une démonstration pour montrer les différences entre ces trois valeurs&nbsp;:
 
-```html hidden live-sample___background-atachment
+```html hidden live-sample___background-attachment
 <section>
   <article class="scroll">
     <p>
@@ -420,7 +420,7 @@ La propriété {{CSSxRef("background-attachment")}} n'a d'effet que lorsqu'il y 
 </section>
 ```
 
-```css hidden live-sample___background-atachment
+```css hidden live-sample___background-attachment
 html,
 body {
   margin: 0;
@@ -447,7 +447,7 @@ body {
 p {
   padding: 10px;
   color: white;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(0 0 0 / 0.3);
 }
 
 section {
@@ -458,8 +458,8 @@ section {
 article {
   flex: 1;
   height: 300px;
-  background-color: rgba(0, 0, 0, 0.5);
-  background-image: url(https://mdn.github.io/shared-assets/images/examples/grapefruit-slice.jpg);
+  background-color: rgb(0 0 0 / 0.5);
+  background-image: url("https://mdn.github.io/shared-assets/images/examples/grapefruit-slice.jpg");
   background-size: 400px 400px;
   background-repeat: no-repeat;
   background-position: top center;
@@ -490,7 +490,7 @@ Essayez de faire défiler l'ensemble de l'exemple intégré, puis les conteneurs
 
 ## Utiliser la propriété raccourcie `background`
 
-Vous verrez souvent des arrière-plans définis grâce à la propriété raccourcie {{CSSxRef("background")}}, qui permet de définir toutes les différentes propriétés en une seule déclaration.
+Vous voyez souvent des arrière-plans définis grâce à la propriété raccourcie {{CSSxRef("background")}}, qui permet de définir toutes les différentes propriétés en une seule déclaration.
 
 Si vous utilisez plusieurs arrière-plans, vous devez définir toutes les propriétés pour le premier arrière-plan, puis ajouter votre prochain arrière-plan après une virgule. Dans l'exemple ci-dessous, nous avons un dégradé avec une taille et une position, puis une image d'arrière-plan avec `no-repeat` et une position, puis une couleur.
 

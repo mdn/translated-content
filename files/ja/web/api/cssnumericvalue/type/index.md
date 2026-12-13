@@ -3,7 +3,7 @@ title: CSSNumericValue.type()
 slug: Web/API/CSSNumericValue/type
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`type()`** は {{domxref("CSSNumericValue")}} インターフェイスのメソッドで、 `CSSNumericValue` の型をf `angle`, `flex`,
 `frequency`, `length`, `resolution`,

@@ -3,25 +3,29 @@ title: "ServiceWorkerGlobalScope: notificationclick イベント"
 short-title: notificationclick
 slug: Web/API/ServiceWorkerGlobalScope/notificationclick_event
 l10n:
-  sourceCommit: 28848ba41c082db2a8c55e85c804bd06363afb57
+  sourceCommit: 5019c0ab87d0e75a5505c0d12aac1e135e1877d7
 ---
 
 {{APIRef("Web Notifications")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
 
-**`notificationclick`** は {{domxref("ServiceWorkerGlobalScope")}} インターフェイスのイベントで、 {{domxref("ServiceWorkerRegistration.showNotification()")}} によって生み出されたシステム通知がクリックされたことを示すために発生します。
+**`notificationclick`** は {{domxref("ServiceWorkerGlobalScope")}} インターフェイスのイベントで、{{domxref("ServiceWorkerRegistration.showNotification()")}} によって生成されたシステム通知がクリックされたことを示すために発生します。
 
-メインスレッドまたは {{domxref("Notification.Notification","Notification()")}} コンストラクターを使用するサービスワーカーではないワーカーで作成された通知は、{{domxref("Notification/click_event", "click")}} イベントを代わりに {{domxref("Notification")}} オブジェクト自体で受け取ります。
+メインスレッドまたはサービスワーカー以外のワーカーで {{domxref("Notification.Notification","Notification()")}} コンストラクターを使って作成された通知では、代わりに {{domxref("Notification/click_event", "click")}} イベントが {{domxref("Notification")}} オブジェクト自体に発生します。
 
 このイベントはキャンセル不可で、バブリングしません。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+イベント名は {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("notificationclick", (event) => {});
+```js-nolint
+addEventListener("notificationclick", (event) => { })
+```
 
-onnotificationclick = (event) => {};
+または、このインターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#using_onevent_properties)にイベントハンドラーを代入します。
+
+```js-nolint
+onnotificationclick = (event) => { }
 ```
 
 ## イベント型
@@ -30,26 +34,17 @@ onnotificationclick = (event) => {};
 
 {{InheritanceDiagram("NotificationEvent")}}
 
-## イベントプロパティ
-
-_祖先である {{domxref("ExtendableEvent")}} および {{domxref("Event")}} からプロパティを継承しています_。
-
-- {{domxref("NotificationEvent.notification")}} {{ReadOnlyInline}}
-  - : クリックされイベントが発行された通知を表す {{domxref("Notification")}} オブジェクトを返します。
-- {{domxref("NotificationEvent.action")}} {{ReadOnlyInline}}
-  - : ユーザーがクリックした通知ボタンの文字列 ID を返します。この値は、ユーザーがアクションボタン以外のどこかで通知をクリックした場合、またはその通知にボタンがなかった場合、空文字列を返します。
-
 ## 例
 
-`notificationclick` イベントは {{domxref("EventTarget/addEventListener", "addEventListener")}} メソッド内で使用することができます。
+`notificationclick` イベント名は {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
 ```js
 self.addEventListener("notificationclick", (event) => {
   console.log("On notification click: ", event.notification.tag);
   event.notification.close();
 
-  // This looks to see if the current is already open and
-  // focuses if it is
+  // 対象のウィンドウが開いているか確認し、
+  // 開いていればフォーカス
   event.waitUntil(
     clients
       .matchAll({
@@ -57,7 +52,12 @@ self.addEventListener("notificationclick", (event) => {
       })
       .then((clientList) => {
         for (const client of clientList) {
-          if (client.url === "/" && "focus" in client) return client.focus();
+          if (
+            client.url === new URL("/", self.location.origin).href &&
+            "focus" in client
+          ) {
+            return client.focus();
+          }
         }
         if (clients.openWindow) return clients.openWindow("/");
       }),
@@ -65,15 +65,15 @@ self.addEventListener("notificationclick", (event) => {
 });
 ```
 
-または、 `onnotificationclick` イベントハンドラープロパティを使用してください。
+または、`onnotificationclick` イベントハンドラープロパティを使用します。ただし、`onnotificationclick` で追加された他のイベントリスナーがある場合、このプロパティによって置き換えられます。
 
 ```js
 self.onnotificationclick = (event) => {
   console.log("On notification click: ", event.notification.tag);
   event.notification.close();
 
-  // This looks to see if the current is already open and
-  // focuses if it is
+  // 対象のウィンドウが開いているか確認し、
+  // 開いていればフォーカス
   event.waitUntil(
     clients
       .matchAll({
@@ -81,7 +81,12 @@ self.onnotificationclick = (event) => {
       })
       .then((clientList) => {
         for (const client of clientList) {
-          if (client.url === "/" && "focus" in client) return client.focus();
+          if (
+            client.url === new URL("/", self.location.origin).href &&
+            "focus" in client
+          ) {
+            return client.focus();
+          }
         }
         if (clients.openWindow) return clients.openWindow("/");
       }),
@@ -89,14 +94,14 @@ self.onnotificationclick = (event) => {
 };
 ```
 
-イベントのアクションは `event.action` を使って `notificationclick` イベントハンドラーの中で処理することができます。
+`notificationclick` イベントハンドラー内で `event.action` を使って、イベントのアクションを処理できます。
 
 ```js
 navigator.serviceWorker.register("sw.js");
 Notification.requestPermission().then((result) => {
   if (result === "granted") {
     navigator.serviceWorker.ready.then((registration) => {
-      // Archive というタイトルのアクションを含んだ通知を表示します。
+      // "Archive" をタイトルとするアクション付き通知を表示
       registration.showNotification("New mail from Alice", {
         actions: [
           {
@@ -109,20 +114,16 @@ Notification.requestPermission().then((result) => {
   }
 });
 
-self.addEventListener(
-  "notificationclick",
-  (event) => {
-    event.notification.close();
-    if (event.action === "archive") {
-      // ユーザーが [Archive] アクションを選択しました。
-      archiveEmail();
-    } else {
-      // ユーザーが通知本文を選択（例：クリック）した。
-      clients.openWindow("/inbox");
-    }
-  },
-  false,
-);
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  if (event.action === "archive") {
+    // ユーザーが "Archive" アクションを選択
+    archiveEmail();
+  } else {
+    // ユーザーが通知本文を選択（例：クリック）
+    clients.openWindow("/inbox");
+  }
+});
 ```
 
 ## 仕様書

@@ -82,7 +82,7 @@ l10n:
 
 - [フレックスボックスの基本概念](/ja/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts)
 - [フレックスコンテナーのアイテムの配置](/ja/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items)
-- [グリッドレイアウトのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)
+- [グリッドレイアウトでのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)
 - [CSS 表示方法](/ja/docs/Web/CSS/Guides/Display)モジュール
 - [CSS フレックスボックスレイアウト](/ja/docs/Web/CSS/Guides/Flexible_box_layout)モジュール
 - [CSS グリッドレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout)モジュール

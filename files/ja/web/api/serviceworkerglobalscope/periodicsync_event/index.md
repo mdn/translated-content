@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: periodicsync イベント"
 short-title: periodicsync
 slug: Web/API/ServiceWorkerGlobalScope/periodicsync_event
 l10n:
-  sourceCommit: b74d47ab6e99d2bd43ef9638367d9c69fca04402
+  sourceCommit: 5019c0ab87d0e75a5505c0d12aac1e135e1877d7
 ---
 
 {{APIRef("Periodic Background Sync")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("periodicsync", (event) => {});
+```js-nolint
+addEventListener("periodicsync", (event) => { })
+```
 
-onperiodicsync = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onperiodicsync = (event) => { }
 ```
 
 ## イベント型
@@ -27,13 +31,6 @@ onperiodicsync = (event) => {};
 {{domxref("PeriodicSyncEvent")}} です。 {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("PeriodicSyncEvent")}}
-
-## イベントプロパティ
-
-_祖先である {{domxref("Event")}} からプロパティを継承しています_。
-
-- {{domxref('PeriodicSyncEvent.tag')}} {{ReadOnlyInline}}
-  - : この `PeriodicSyncEvent` の開発者定義の識別子を返します。ウェブアプリケーションで複数のタグを使用すると、異なる頻度で異なる定期的なタスクを実行することができます。
 
 ## 例
 
@@ -47,11 +44,11 @@ self.addEventListener("periodicsync", (event) => {
 });
 ```
 
-また、 `onperiodicsync` プロパティを使用してイベントハンドラーを設定することもできます。
+また、`onperiodicsync` プロパティを使用してイベントハンドラーを設定することもできます。ただし、既存の `onperiodicsync` リスナーがある場合は置換されることに注意してください。
 
 ```js
 self.onperiodicsync = (event) => {
-  // ...
+  // …
 };
 ```
 
@@ -66,4 +63,3 @@ self.onperiodicsync = (event) => {
 ## 関連情報
 
 - [Richer offline experiences with the Periodic Background Sync API](https://developer.chrome.com/docs/capabilities/periodic-background-sync)
-- [A Periodic Background Sync demo app](https://webplatformapis.com/periodic_sync/periodicSync_improved.html)

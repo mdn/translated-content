@@ -3,7 +3,7 @@ title: "Document : propriété URL"
 short-title: URL
 slug: Web/API/Document/URL
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: b9569fcd65bb09ea7e032ef0938185eccdc2d9c4
 ---
 
 {{APIRef("DOM")}}
@@ -16,12 +16,6 @@ Une chaîne de caractères contenant l'URL du document.
 
 ## Exemples
 
-### JavaScript
-
-```js
-document.getElementById("url").textContent = document.URL;
-```
-
 ### HTML
 
 ```html
@@ -31,11 +25,17 @@ document.getElementById("url").textContent = document.URL;
 </p>
 ```
 
+### JavaScript
+
+```js
+document.getElementById("url").textContent = document.URL;
+```
+
 ### Résultat
 
 {{EmbedLiveSample("Exemples", "100%", 100)}}
 
-## Specifications
+## Spécifications
 
 {{Specifications}}
 
