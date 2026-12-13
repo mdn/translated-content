@@ -23,7 +23,7 @@ SyntaxError: Unexpected token '...'. Expected a parameter pattern or a ')' in pa
 
 ## Quel est le problème ?
 
-La syntaxe de la propriété [`set`](/fr/docs/Web/JavaScript/Reference/Functions/set) ressemble à une fonction, mais elle est plus stricte et toute la syntaxe des fonctions n'est pas autorisée. Un mutateur est toujours invoqué avec exactement un argument, donc le définir avec un autre nombre de paramètres est probablement une erreur. Ce paramètre peut être [déstructuré](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) ou avoir une [valeur par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters), mais il ne peut pas être un [paramètre du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters).
+La syntaxe de la propriété [`set`](/fr/docs/Web/JavaScript/Reference/Functions/set) ressemble à une fonction, mais elle est plus stricte et toute la syntaxe des fonctions n'est pas autorisée. Un mutateur est toujours invoqué avec exactement un argument, donc le définir avec un autre nombre de paramètres est probablement une erreur. Ce paramètre peut être [décomposée](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) ou avoir une [valeur par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters), mais il ne peut pas être un [paramètre du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters).
 
 Notez que cette erreur ne s'applique qu'aux mutateurs de propriétés utilisant la syntaxe `set`. Si vous définissez le mutateur en utilisant {{JSxRef("Object.defineProperty()")}}, etc., le mutateur est défini comme une fonction normale, bien qu'il soit probablement toujours une erreur si le mutateur attend un autre nombre d'arguments, car il l'appelle avec exactement un.
 
