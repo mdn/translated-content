@@ -2,7 +2,7 @@
 title: Number
 slug: Web/JavaScript/Reference/Global_Objects/Number
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 **`Number`** （数値）の値は `37` や `-9.25` のような浮動小数点数を表します。
@@ -110,6 +110,15 @@ new Uint8Array([257, -257]); // Uint8Array(2) [ 1, 255 ]
 // -257 = 1110 1111 1111
 //      =      1111 1111 (mod 2^8)
 //      = 255 (as unsigned integer)
+```
+
+### Number.prototype オブジェクト
+
+過去の互換性のため、`Number.prototype` は値 `0` をラップする `Number` オブジェクトです。
+
+```js
+console.log(Number.prototype.valueOf()); // 0（エラーが発生することが期待される）
+console.log(Number(Number.prototype)); // 0（通常のオブジェクトでは NaN が期待される）
 ```
 
 ## コンストラクター
