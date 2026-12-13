@@ -3,7 +3,7 @@ title: WeakMap.prototype.getOrInsertComputed()
 short-title: getOrInsertComputed()
 slug: Web/JavaScript/Reference/Global_Objects/WeakMap/getOrInsertComputed
 l10n:
-  sourceCommit: 7e14795a6ef2bf5e760c315ce64800dd1cd98c29
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`getOrInsertComputed()`** は {{jsxref("WeakMap")}} インスタンスのメソッドで、この `WeakMap` 内で指定されたキーに対応する値を返します。キーが存在しない場合、指定されたコールバックから計算されたデフォルト値と共にキーを持つ新しい項目を挿入し、挿入された値を返します。
@@ -36,7 +36,7 @@ getOrInsertComputed(key, callback)
 - `key`
   - : `WeakMap` オブジェクトから値を取得する項目のキー。オブジェクトまたは[非登録シンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#グローバルシンボルレジストリー内の共有シンボル)のどちらかでなければなりません。オブジェクトのキーは値ではなく[参照](/ja/docs/Glossary/Object_reference)として比較されます。
 - `callback`
-  - : `Map` オブジェクトにキーが存在しない場合に挿入して返す値を返す関数。この関数は次の引数で呼び出されます。
+  - : `WeakMap` オブジェクトにキーが存在しない場合に挿入して返す値を返す関数。この関数は次の引数で呼び出されます。
     - `key`
       - : `getOrInsertComputed()` に渡されたものと同じキー。
 
@@ -47,7 +47,9 @@ getOrInsertComputed(key, callback)
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : `key` がオブジェクトでも[非登録シンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#グローバルシンボルレジストリー内の共有シンボル)でもない場合、または `callback` が呼び出し可能でない場合に発生します。
+  - : 次のどちらかの場合に発生します。
+    - `key` がオブジェクトでも[非登録シンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#グローバルシンボルレジストリー内の共有シンボル)でもない場合。
+    - `callback` が呼び出し可能でない場合。
 
 ## 例
 
@@ -87,7 +89,7 @@ const value2 = computeWithCache(options); // ログ出力なし
 
 ## 関連情報
 
-- [`WeakMap.prototype.getOrInsertComputed` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#map-upsert)
+- [`WeakMap.prototype.getOrInsertComputed` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-weakmap)
 - [es-shims による `WeakMap.prototype.getOrInsertComputed` のポリフィル](https://www.npmjs.com/package/weakmap.prototype.getorinsertcomputed)
 - {{jsxref("WeakMap")}}
 - {{jsxref("WeakMap.prototype.get()")}}
