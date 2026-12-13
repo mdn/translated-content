@@ -1,12 +1,10 @@
 ---
 title: "ARIA: radio ロール"
+short-title: radio
 slug: Web/Accessibility/ARIA/Reference/Roles/radio_role
-original_slug: Web/Accessibility/ARIA/Roles/radio_role
 l10n:
-  sourceCommit: 019ca5c9ce641bfa02825e1ba0444f35dfb646cc
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
-
-{{AccessibilitySidebar}}
 
 `radio` ロールは `radiogroup` 内のチェック可能なラジオボタンのグループの 1 つで、一度に複数のラジオボタンをチェックすることはできません。
 
@@ -16,7 +14,7 @@ l10n:
 
 ```html
 <div role="radiogroup" aria-labelledby="legend25" id="radiogroup25">
-  <p id="legend25">Ipsum and lorem?</p>
+  <p id="legend25">Ipsum と lorem のどちらですか？</p>
   <div>
     <span
       role="radio"
@@ -24,7 +22,7 @@ l10n:
       tabindex="0"
       aria-labelledby="q25_radio1-label"
       data-value="True"></span>
-    <label id="q25_radio1-label">True</label>
+    <label id="q25_radio1-label">はい</label>
   </div>
   <div>
     <span
@@ -33,7 +31,7 @@ l10n:
       tabindex="0"
       aria-labelledby="q25_radio2-label"
       data-value="False"></span>
-    <label id="q25_radio2-label">False</label>
+    <label id="q25_radio2-label">いいえ</label>
   </div>
   <div>
     <span
@@ -42,7 +40,7 @@ l10n:
       tabindex="0"
       aria-labelledby="q25_radio3-label"
       data-value="huh?"></span>
-    <label id="q25_radio3-label">What is the question?</label>
+    <label id="q25_radio3-label">問題文は何ですか？</label>
   </div>
 </div>
 ```
@@ -54,18 +52,18 @@ l10n:
 
 ```html
 <fieldset>
-  <legend>Ipsum and lorem?</legend>
+  <legend>Ipsum と lorem のどちらですか？</legend>
   <div>
     <input type="radio" value="True" id="q25_radio1" name="q25" />
-    <label for="q25_radio1">True</label>
+    <label for="q25_radio1">はい</label>
   </div>
   <div>
     <input type="radio" value="False" id="q25_radio2" name="q25" />
-    <label for="q25_radio2">False</label>
+    <label for="q25_radio2">いいえ</label>
   </div>
   <div>
     <input type="radio" value="huh?" id="q25_radio3" name="q25" checked />
-    <label for="q25_radio3">What is the question?</label>
+    <label for="q25_radio3">問題文は何ですか？</label>
   </div>
 </fieldset>
 ```
@@ -82,9 +80,9 @@ l10n:
 
 プログラムでラジオボタンがラジオグループから選ばれなければならないことを示すには、 `radiogroup` 要素に `true` の値を持つ [`aria-required`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-required) 属性を指定しなければなりません。個々の ARIA ラジオボタンに `aria-required` 属性を使用することは想定されていません。
 
-### 子孫はすべて表示用
+### すべての子孫は表示用になる
 
-プラットフォームのアクセシビリティ API で表すと、テキストしか格納できないユーザーインターフェイスコンポーネントの型があります。アクセシビリティ API は `radio` に格納された意味づけ要素を表す方法を持っていません。この制限に対応するために、ブラウザーは `radio` 要素の子孫要素すべてに自動的にロール [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) を適用します。
+プラットフォームのアクセシビリティ API で表すと、テキストしか格納できないユーザーインターフェイスコンポーネントの型があります。アクセシビリティ API は `radio` に格納された意味を持つ要素を表す方法を持っていません。この制限に対応するため、ブラウザーは任意の `radio` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む次の `radio` 要素を考えてみましょう。
 
@@ -92,7 +90,7 @@ l10n:
 <div role="radio"><h6>name of my radio</h6></div>
 ```
 
-`radio` の子孫は存在するので、以下のコードは等価です。
+`radio` の子孫は表示用であるため、次のコードは同等です。
 
 ```html
 <div role="radio"><h6 role="presentation">name of my radio</h6></div>
@@ -104,7 +102,7 @@ l10n:
 <div role="radio">name of my radio</div>
 ```
 
-## 関連する WAI-ARIA ロール、状態、プロパティ
+### 関連する WAI-ARIA のロール、ステート、プロパティ
 
 - [`radiogroup`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/radiogroup_role) ロール
   - : ラジオボタンは `radiogroup` というロールを持つ要素に格納されているか、自分自身で所有しています。マークアップ内で `radiogroup` 内に入れ子にすることができない場合、 `radiogroup` の `aria-owns` 属性はグループ内の入れ子になっていないラジオボタンの `id` 値を格納します。
@@ -119,7 +117,7 @@ l10n:
 > [!NOTE]
 > `role="radio"` をキーボードフォーカスを受け付けない要素に使用する場合は、 [`tabindex` 属性](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex)を使用してください。例えば、 `<div>` や `<span>` などです。
 
-## キーボード操作
+### キーボード操作
 
 - <kbd>Tab</kbd> + <kbd>Shift</kbd>
   - : ラジオグループへのフォーカスの移動と、ラジオグループからのフォーカスの移動。ラジオグループにフォーカスが移動し、ラジオボタンがすでにチェックされている場合、チェックされたボタンにフォーカスが設定されます。どのラジオボタンもチェックされていない場合は、グループの最初のラジオボタンに設定します。
@@ -135,14 +133,18 @@ l10n:
 
 ### ツールバー内のラジオボタン
 
-矢印キーはツールバーの要素間を移動するために使用し、 <kbd>Tab</kbd> キーはツールバーにフォーカスを移したり戻したりするので、ラジオグループがツールバーの中に入れ子になっている場合、ラジオグループのキーボード操作はツールバーの中にないラジオグループとは少し異なります。詳細は [`radiogroup` のキーボード操作](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/radiogroup_role#keyboard_interactions)を参照してください。
+矢印キーはツールバーの要素間を移動するために使用し、 <kbd>Tab</kbd> キーはツールバーにフォーカスを移したり戻したりするので、ラジオグループがツールバーの中に入れ子になっている場合、ラジオグループのキーボード操作はツールバーの中にないラジオグループとは少し異なります。詳細は [`radiogroup` のキーボード操作](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/radiogroup_role#キーボード操作)を参照してください。
 
 ## 必要な JavaScript
 
 - `onClick`
   - : `aria-checked` 属性の値を変更することによって、ラジオボタンの状態を変更するラジオボタンと関連付けられたラベルの両方をマウスでクリックする処理と、ラジオボタンの外観を変更して、目の見えるユーザーにはチェックされているかチェックされていないかに見えるようにします。
-- `onKeyPress`
+- `onKeyDown`
   - : ユーザーが <kbd>Space</kbd> キーを押してラジオボタンの状態を変更する場合、 `aria-checked` 属性の値とラジオボタンの外観を変更して、目の見えるユーザーにはチェックされているかチェックされていないかに見えるように処理します。
+
+## ベストプラクティス
+
+ARIA の第一のルールは、ネイティブの HTML 要素または属性に要求される意味と振る舞いがある場合、要素を再利用して ARIA ロール、ステート、プロパティを追加してアクセシブルにするのではなく、その要素を使用することです。このため、JavaScript と ARIA でラジオボタンの機能を再作成するのではなく、ネイティブの [HTML ラジオボタン](/ja/docs/Web/HTML/Reference/Elements/input/radio) フォームコントロールを使用することを推奨します。
 
 ## 例
 
@@ -153,8 +155,8 @@ l10n:
 ```html
 <div role="radiogroup" aria-labelledby="legend" id="radiogroup">
   <p id="legend">
-    Should you be using the <code>radio</code> role or
-    <code>&lt;input type="radio"></code>?
+    <code>radio</code> ロールを使用すべきか、
+    <code>&lt;input type="radio"></code> を使用すべきか？
   </p>
   <div>
     <span
@@ -200,44 +202,40 @@ l10n:
 意味づけされていない HTML からラジオボタンを作るには、多くの JavaScript が必要になります。
 
 ```js
-// initialize all the radio role elements
+// ラジオロール要素をすべて初期化
 
 const radioGroups = document.querySelectorAll('[role="radiogroup"]');
 
-for (let i = 0, groups = radioGroups.length; i < groups; i++) {
-  const radios = radioGroups[i].querySelectorAll("[role=radio]");
-  for (let j = 0, radiobuttons = radios.length; j < radios; j++) {
-    radios[j].addEventListener("keydown", function () {
-      handleKeydown();
-    });
-    radios[j].addEventListener("click", function () {
-      handleClick();
-    });
+for (const radioGroup of radioGroups) {
+  const radios = radioGroup.querySelectorAll("[role=radio]");
+  for (const radio of radios) {
+    radio.addEventListener("keydown", handleKeydown);
+    radio.addEventListener("click", handleClick);
   }
 }
 
-// handle mouse and touch events
-let handleClick = function (event) {
+// マウスおよびタッチイベントを処理
+function handleClick(event) {
   setChecked(this);
   event.stopPropagation();
   event.preventDefault();
-};
+}
 
-// handle key presses
-let handleKeydown = function (event) {
-  switch (event.keyCode) {
-    case 32: // space
-    case 12: // return
+// キー押下を処理
+function handleKeydown(event) {
+  switch (event.code) {
+    case "Space":
+    case "Enter":
       currentChecked();
       break;
 
-    case 38: // up
-    case 37: // left
+    case "ArrowUp":
+    case "ArrowLeft":
       previousRadioChecked();
       break;
 
-    case 40: // down
-    case 39: // right
+    case "ArrowDown":
+    case "ArrowRight":
       nextItemChecked();
       break;
 
@@ -246,33 +244,33 @@ let handleKeydown = function (event) {
   }
   event.stopPropagation();
   event.preventDefault();
-};
+}
 
-// when a radio is selected, give it focus, set checked to true;
-// ensure all other radios in radio group are not checked
+// ラジオが選択されたとき、フォーカスを移し、チェック状態に設定
+// ラジオグループ内の他のラジオがすべて未チェックであることを確認
 
-setChecked = function () {
-  // uncheck all the radios in group
-  // iterated through all the radios in radio group
+function setChecked() {
+  // グループ内のラジオをすべてチェック解除
+  // ラジオグループ内のすべてのラジオを反復
   // eachRadio.tabIndex = -1;
-  // eachRadio.setAttribute('aria-checked', 'false');
-  // set the selected radio to checked
-  // thisRadio.setAttribute('aria-checked', 'true');
+  // eachRadio.setAttribute("aria-checked", "false");
+  // 選択されたラジオをチェック状態に設定
+  // thisRadio.setAttribute("aria-checked", "true");
   // thisRadio.tabIndex = 0;
   // thisRadio.focus();
-  // set the value of the radioGroup to the value of the currently selected radio
-};
+  // ラジオグループの値を、現在選択されたラジオの値に設定
+}
 ```
 
 <!-- {{EmbedLiveSample("Examples", 230, 250)}} -->
 
-ラジオボタンのグループ内の各ラジオボタンの名前が同じである意味づけされた HTML 要素を使用していれば、 JavaScript（あるいは CSS）は必要ありませんでした。
+ラジオボタンのグループ内の各ラジオボタンの名前が同じである意味的な HTML 要素を使用していれば、JavaScript（あるいは CSS）は必要ありません。
 
 ```html
 <fieldset>
   <legend>
-    Should you be using the <code>radio</code> role or
-    <code>&lt;input type="radio"></code>?
+    <code>radio</code> ロールを使用すべきか、
+    <code>&lt;input type="radio"></code> を使用すべきか？
   </legend>
   <div>
     <input type="radio" name="bestPractices" id="ariaLabel" value="True" />
@@ -284,10 +282,6 @@ setChecked = function () {
   </div>
 </fieldset>
 ```
-
-## ベストプラクティス
-
-ARIA の最初のルールは、ネイティブの HTML 要素や属性に要求される意味づけや動作がある場合、要素を再利用して ARIA ロール、状態、プロパティを追加してアクセシビリティを持たせるのではなく、それを使用することです。このように、 JavaScript と ARIA でラジオの機能を再作成する代わりに、ネイティブの [HTML ラジオボタン](/ja/docs/Web/HTML/Reference/Elements/input/radio)フォームコントロールを使用することを推奨します。
 
 ## 関連情報
 

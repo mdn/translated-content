@@ -1,11 +1,10 @@
 ---
-title: corner-bottom-right-shape
+title: "`corner-bottom-right-shape` プロパティ"
+short-title: corner-bottom-right-shape
 slug: Web/CSS/Reference/Properties/corner-bottom-right-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`corner-bottom-right-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスの右下の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
@@ -58,7 +57,7 @@ corner-bottom-right-shape: unset;
 
 #### CSS
 
-ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を `30% / 20%` に、`corner-bottom-left-shape` を `notch` に適用しています。
+ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を `30% / 20%` に、`corner-bottom-right-shape` を `notch` に適用しています。
 
 ```css hidden live-sample___basic-usage
 body {

@@ -43,4 +43,4 @@ true && "dog";
   - {{Glossary("Falsy", "偽値")}}
   - {{Glossary("Type_Coercion", "型変換")}}
   - {{Glossary("Boolean", "論理型")}}
-- [論理型への変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)
+- [論理値への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)

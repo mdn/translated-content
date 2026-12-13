@@ -1,9 +1,9 @@
 ---
-title: CSS `minmax()` 関数
+title: "`minmax()` 関数"
 short-title: minmax()
 slug: Web/CSS/Reference/Values/minmax
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`minmax()`** は [CSS の関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、寸法の範囲を _min_ 以上、 _max_ 以下で定義します。 [CSS グリッド](/ja/docs/Web/CSS/Guides/Grid_layout)で使用されます。
@@ -119,6 +119,16 @@ _max_ < _min_ であった場合、_max_ は無視され、`minmax(min,max)` は
 
 ## 例
 
+### HTML
+
+```html
+<div id="container">
+  <div>コンテンツと同じ幅で、最大 300 ピクセルのアイテムです。</div>
+  <div>幅は自由ですが、最小 200 ピクセルが必要なアイテムです。</div>
+  <div>幅 150 ピクセルの柔軟性のないアイテムです。</div>
+</div>
+```
+
 ### CSS
 
 ```css
@@ -137,16 +147,6 @@ _max_ < _min_ であった場合、_max_ は無視され、`minmax(min,max)` は
   background-color: #8ca0ff;
   padding: 5px;
 }
-```
-
-### HTML
-
-```html
-<div id="container">
-  <div>コンテンツと同じ幅で、最大 300 ピクセルのアイテムです。</div>
-  <div>幅は自由ですが、最小 200 ピクセルが必要なアイテムです。</div>
-  <div>幅 150 ピクセルの柔軟性のないアイテムです。</div>
-</div>
 ```
 
 ### 結果

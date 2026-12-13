@@ -1,12 +1,10 @@
 ---
-title: CSS `if()` 関数
+title: "`if()` 関数"
 short-title: if()
 slug: Web/CSS/Reference/Values/if
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`if()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、条件付き検査の結果に応じて、プロパティに異なる値を設定することができます。この検査は、[スタイルクエリー](/ja/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries#コンテナースタイルクエリー)、[メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries/Using)、[機能クエリー](/ja/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries)に基づいて行うことができます。
 
@@ -94,7 +92,7 @@ div {
 }
 ```
 
-この場合、`--scheme` [カスタムプロパティ](/ja/docs/Web/CSS/Reference/Properties/--*) が `ice` と`fire` のどちらに設定されているかによって、{{htmlelement("div")}} 要素の {{cssxref("background-image")}} として異なる {{cssxref("linear-gradient()")}} を設定しています。 `--scheme` が存在しない場合、または存在しても他の値に設定されている場合は、 `else` の値が適用され、 `background-image` プロパティは `none` に設定されます。
+この場合、`--scheme` [カスタムプロパティ](/ja/docs/Web/CSS/Reference/Properties/--*) が `ice` と `fire` のどちらに設定されているかによって、{{htmlelement("div")}} 要素の {{cssxref("background-image")}} として異なる {{cssxref("linear-gradient()")}} を設定しています。`--scheme` が存在しない場合、または存在しても他の値に設定されている場合は、`else` の値が適用され、`background-image` プロパティは `none` に設定されます。
 
 > [!NOTE]
 > それぞれの条件は、関連付けられた値とコロンで区切り、それぞれの `<if-condition> : <value>` ペアはセミコロンで区切る必要が あります。最後の `<if-condition> : <value>` ペアでは、セミコロンはオプションです。
@@ -268,7 +266,7 @@ margin-top: if(
 );
 ```
 
-機能クエリーは、特定の値または別個のプロパティの対応状況に 基づいて単一のプロパティの値を変更する必要がある場合、 `if()` 文内で実に便利です。1 つの機能クエリーに基づいて複数の宣言またはルールを設定する場合は、通常の {{cssxref("@supports")}} 構文を使用することをお勧めします。この 2 つの手法は相互に補完的であり、用途も異なります。
+機能クエリーは、特定の値または別個のプロパティの対応状況に基づいて単一のプロパティの値を変更する必要がある場合、`if()` 文内で実に便利です。1 つの機能クエリーに基づいて複数の宣言またはルールを設定する場合は、通常の {{cssxref("@supports")}} 構文を使用することをお勧めします。この 2 つの手法は相互に補完的であり、用途も異なります。
 
 ### 代替値の指定
 
@@ -435,14 +433,14 @@ HTML には、いくつかのコンテンツを含む {{htmlelement("article")}}
 
 ```html-nolint live-sample___color-scheme
 <article>
-  <h1>Main heading</h1>
+  <h1>メイン見出し</h1>
   <p>
     Lorem ipsum dolor sit amet consectetur adipiscing elit.
     Quisque faucibus ex sapien vitae pellentesque sem placerat.
     In id cursus mi pretium tellus duis convallis.
   </p>
   <aside>
-    <h2>An aside</h2>
+    <h2>補足</h2>
     <p>
       Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus
       fringilla lacus nec metus bibendum egestas.
@@ -458,28 +456,15 @@ HTML には、いくつかのコンテンツを含む {{htmlelement("article")}}
   <label for="scheme">配色を選択:</label>
   <select id="scheme">
     <option value="">デフォルト</option>
-    <option value="ice">Ice</option>
-    <option value="fire">Fire</option>
+    <option value="ice">氷</option>
+    <option value="fire">炎</option>
   </select>
 </form>
 ```
 
-### JavaScript
+#### CSS
 
-JavaScript は、`<select>` 要素に [`change`](/ja/docs/Web/API/HTMLElement/change_event) イベントリスナーを追加します。新しい値が選択されると、スクリプトは `<article>` 要素の [`class`](/ja/docs/Web/HTML/Reference/Global_attributes/class) 属性をその値に設定します。
-
-```js live-sample___color-scheme
-const articleElem = document.querySelector("article");
-const selectElem = document.querySelector("select");
-
-selectElem.addEventListener("change", () => {
-  articleElem.className = selectElem.value;
-});
-```
-
-### CSS
-
-CSS では、`<body>` 要素に `700px` の {{cssxref("max-width")}} を指定し、`auto` {{cssxref("margin")}} の値を使用して中央に配置しています。しかし、メディアクエリー `<if-test>` を含む `if()` 関数を使用して、ビューポートの幅が `700px` 未満の場合は `margin` 一括指定内の {{cssxref("margin-top")}} 要素を `0` に、それより広い場合は `20px` に設定します。これは、広い画面ではコンテンツの上部に少しマージンが取得されるが、狭い画面ではそれが除去され、少し奇妙に見えることを意味している。
+CSS では、`<body>` 要素に `700px` の {{cssxref("max-width")}} を指定し、`auto` の {{cssxref("margin")}} 値を使用して中央に配置します。ただし、メディアクエリー `<if-test>` を含む `if()` 関数を使用し、ビューポートの幅が `700px` 未満の場合は `margin` 一括指定の {{cssxref("margin-top")}} 部分を `0` に、それより広い場合は `20px` に設定します。これにより、広い画面ではコンテンツ上部に少し余白を設け、見た目が少し不自然になる狭い画面では余白をなくします。
 
 ```css hidden live-sample___color-scheme
 * {
@@ -515,7 +500,7 @@ body {
 }
 ```
 
-次に、`<article>` 要素の `class` 名と一致するように、`--scheme` というカスタムプロパティを設定します。このクラスは、`<select>` 要素で新しい値が選択されると、JavaScript によって設定されます。カスタム要素の値の重要性は、次の CSS ブロックでわかります。
+次に、`<article>` 要素の `class` 名と一致するように、`--scheme` というカスタムプロパティを設定します。このクラスは、`<select>` 要素で新しい値が選択されると、JavaScript によって設定されます。このカスタムプロパティの値が重要な理由は、次の CSS ブロックでわかります。
 
 ```css live-sample___color-scheme
 .ice {
@@ -529,7 +514,7 @@ body {
 
 CSS の `if()` 関数の真の実力は、カスタムプロパティと組み合わせたときに発揮されます。ここでは、`if()` 関数を使用して、カスタムプロパティ `--scheme` の値に応じて、カスタムプロパティ `--color1` と `--color2` に異なる色値を設定しています。次に、`<article>` 要素の {{cssxref("color")}}、{{cssxref("border")}}、{{cssxref("background-image")}} プロパティ、および `<aside>` 要素の `color` および `background-color` プロパティで、`--color1` および `--color2` の値を使用しています。
 
-ここでは、独自のプロパティを使用して、 `if()` 関数で設定したさまざまな値によって、配色全体を制御しています。
+ここでは、カスタムプロパティを使用し、`if()` 関数で設定したさまざまな値によって配色全体を制御しています。
 
 ```css-nolint live-sample___color-scheme
 article {
@@ -565,7 +550,7 @@ aside {
 最後に、`if()` 関数をさらに 2 か所で使用します。
 
 - ビューポートの幅が `700px` より広い場合は、`<h1>` 要素の {{cssxref("font-size")}} を `calc(3rem + 2vw)` に設定し、それ以外の場合は `3rem` に設定します。これは、広い画面ではフォントサイズがビューポートの幅の変化に応じて動的に更新され、狭い画面ではフォントサイズが変更されないことを意味しています。
-- `--scheme` カスタムプロパティの値に応じて、`<h1>` 要素の {{cssxref("::before")}} 擬似クラスの {{cssxref("content")}} に適切な絵文字を設定します。
+- `--scheme` カスタムプロパティの値に応じて、`<h1>` 要素の {{cssxref("::before")}} 擬似要素の {{cssxref("content")}} に適切な絵文字を設定します。
 
 ```css-nolint live-sample___color-scheme
 h1 {
@@ -583,6 +568,19 @@ h1::before {
     else: "";
   );
 }
+```
+
+#### JavaScript
+
+JavaScript は、`<select>` 要素に [`change`](/ja/docs/Web/API/HTMLElement/change_event) イベントリスナーを追加します。新しい値が選択されると、スクリプトは `<article>` 要素の [`class`](/ja/docs/Web/HTML/Reference/Global_attributes/class) 属性をその値に設定します。
+
+```js live-sample___color-scheme
+const articleElem = document.querySelector("article");
+const selectElem = document.querySelector("select");
+
+selectElem.addEventListener("change", () => {
+  articleElem.className = selectElem.value;
+});
 ```
 
 #### 結果
