@@ -1,208 +1,128 @@
 ---
-title: L'opérateur delete
+title: delete
 slug: Web/JavaScript/Reference/Operators/delete
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur **`delete`** permet de retirer une propriété d'un objet.
+L'opérateur **`delete`** permet de retirer une propriété d'un objet. Si la valeur de la propriété est un objet et qu'il n'existe plus de références vers cet objet, l'objet détenu par cette propriété est éventuellement libéré automatiquement.
 
-{{InteractiveExample("JavaScript Demo: Expressions - delete operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur delete")}}
 
 ```js interactive-example
-const Employee = {
-  firstname: "Maria",
-  lastname: "Sanchez",
+const employee = {
+  firstName: "Maria",
+  lastName: "Sanchez",
 };
 
-console.log(Employee.firstname);
-// Expected output: "Maria"
+console.log(employee.firstName);
+// Résultat attendu : "Maria"
 
-delete Employee.firstname;
+delete employee.firstName;
 
-console.log(Employee.firstname);
-// Expected output: undefined
+console.log(employee.firstName);
+// Résultat attendu : undefined
 ```
 
 ## Syntaxe
 
-```js
-delete expression;
-```
-
-où _expression_ est évaluée comme une référence à une propriété :
-
-```js
-delete objet.propriete;
-delete objet["propriete"];
+```js-nolint
+delete expression
 ```
 
 ### Paramètres
 
-- `objet`
-  - : Le nom d'un objet ou une expression dont l'évaluation fournit un objet.
-- `propriete`
-  - : La propriété qu'on souhaite supprimer.
+- `expression`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 14 (opérateurs préfixes) ou plus, envoyée aux [restrictions ci-dessous](#description). En général, seuls les [accesseurs de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors) conduisent à des comportements significatifs.
 
 ### Valeur de retour
 
-`true` pour tous les cas sauf lorsque la propriété est une propriété [propre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwnProperty) [non-configurable](/fr/docs/Web/JavaScript/Reference/Errors/Cant_delete) auquel cas `false` est renvoyé en mode non-strict.
+`true` pour tous les cas sauf lorsque la propriété est une propriété [propre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn) [n'est pas configurable](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty#attributs_configurables), auquel cas `false` est retourné hors mode strict.
 
 ### Exceptions
 
-Cet opérateur lève une exception {{jsxref("TypeError")}} en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) si la propriété est une propriété propre qui est non-configurable.
+- {{JSxRef("TypeError")}}
+  - : Levée en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) si la propriété est une propriété propre qui n'est pas configurable.
+- {{JSxRef("ReferenceError")}}
+  - : Levée si `object` est un [`super`](/fr/docs/Web/JavaScript/Reference/Operators/super).
 
 ## Description
 
-Contrairement à ce qu'on pourrait penser, l'opérateur `delete` n'a rien à voir avec une libération de mémoire directe. La gestion de la mémoire en JavaScript est réalisée de façon indirecte en tenant compte des références, [voir cette page pour plus de détails](/fr/docs/Web/JavaScript/Guide/Memory_management).
+L'opérateur `delete` a la même [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence) que les autres opérateurs unaire comme {{JSxRef("typeof")}}. Par conséquent, il accepte toute expression formée par des opérateurs de plus haute précédence. Cependant, les formes suivantes entraînent des erreurs de syntaxe précoces en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode)&nbsp;:
 
-L'opérateur **`delete`** permet de retirer une propriété donnée d'un objet. Lorsque la suppression se déroule sans problème, l'opération renvoie `true`, sinon c'est la valeur `false` qui est renvoyée. Voici quelques scénarios importants qui précisent ce comportement :
-
-- Si la propriété qu'on souhaite supprimer n'existe pas, `delete` n'aura aucun effet et l'opération renverra `true`
-- Si une propriété du même nom existe sur la chaîne de prototypes, après la suppression, l'objet utilisera la propriété disponible sur la chaîne de prototypes. Autrement dit, `delete` n'a d'effet que sur les propriétés directement rattachées à un objet (les propriétés « propres »).
-- Toute propriété déclarée avec {{jsxref("Statements/var","var")}} ne peut pas être supprimée de la portée globale ou de la portée d'une fonction.
-  - Aussi, `delete` ne pourra supprimer des fonctions de la portée globale (que ce soit une définition de fonction ou une expression de fonction).
-  - Les fonctions qui font partie d'un objet (à l'exception de la portée globale) peuvent être supprimées avec `delete`.
-
-- Toute propriété déclarée avec {{jsxref("Statements/let","let")}} ou {{jsxref("Statements/const","const")}} ne peut être supprimée de la portée dans laquelle elles ont été créées.
-- Les propriétés non-configurable ne peuvent pas être retirées. Cela inclut les propriétés des objets natifs comme {{jsxref("Math")}}, {{jsxref("Array")}}, {{jsxref("Object")}} et les propriétés qui sont créées comme non-configurable grâce à la méthode {{jsxref("Object.defineProperty()")}}.
-
-Voici un fragment de code qui illustre certains cas :
-
-```js
-var Employe = {
-  age: 28,
-  nom: "abc",
-  designation: "developpeur",
-};
-
-console.log(delete Employe.nom); // renvoie true
-console.log(delete Employe.age); // renvoie true
-
-// Lorsqu'on souhaite supprimer une propriété
-// inexistante, on obtient true
-console.log(delete Employe.salaire); // renvoie true
+```js-nolint example-bad
+delete identifier;
+delete object.#privateProperty;
 ```
 
-### Les propriétés non-configurables
+Parce que les [classes](/fr/docs/Web/JavaScript/Reference/Classes) sont automatiquement en mode strict, et que les [éléments privés](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements) ne peuvent être légalement référencés que dans les corps de classe, cela signifie que les éléments privés ne peuvent jamais être supprimés. Bien que `delete identifier` [puisse fonctionner](#supprimer_des_propriétés_globales) si `identifier` fait référence à une propriété configurable de l'objet global, vous devez éviter cette forme et la préfixer avec {{JSxRef("globalThis")}} à la place.
 
-Lorsqu'une propriété est marquée comme non-configurable, `delete` n'aura aucun effet et l'opération renverra `false`. En mode strict, cela déclenchera une exception `TypeError`.
+D'autres expressions sont acceptées, mais elles ne conduisent pas à des comportements significatifs&nbsp;:
 
-```js
-var Employe = {};
-Object.defineProperty(Employe, "nom", { configurable: false });
-
-console.log(delete Employe.nom); // renvoie false
+```js example-bad
+delete console.log(1);
+// Journalise 1, retourne true, mais rien n'est supprimé
 ```
 
-{{jsxref("Statements/var","var")}} (ou `let` ou `const`) crée des propriétés non-configurables qui ne peuvent pas être supprimées via `delete` :
+L'opérateur `delete` supprime une propriété donnée d'un objet. En cas de suppression réussie, il retourne `true`, sinon `false` est retourné. Contrairement à ce que suggère la croyance populaire (peut-être en raison d'autres langages de programmation comme [delete en C++ <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/cpp/cpp/delete-operator-cpp?view=msvc-170)), l'opérateur `delete` n'a **rien** à voir avec la libération directe de la mémoire. La gestion de la mémoire se fait indirectement avec la rupture des références. Voir la page sur la [gestion de la mémoire](/fr/docs/Web/JavaScript/Guide/Memory_management) pour plus de détails.
 
-```js
-var autreNom = "XYZ";
+Il est important de considérer les scénarios suivants&nbsp;:
 
-// On peut accéder à la description de cette
-// propriété globale grâce à :
-Object.getOwnPropertyDescriptor(window, "autreNom");
-
-/* Object {value: "XYZ",
-                  writable: true,
-                  enumerable: true,
-                  configurable: false}
-*/
-
-// On voit que "autreNom", ajouté avec var
-// est marquée comme "non-configurable"
-
-delete autreNom; // renvoie false
-```
-
-En mode strict, cela aurait déclenché une exception.
-
-### Mode strict ou non-strict ?
-
-Lorsqu'on est en mode strict, si `delete` est utilisé sur une référence directe à une variable, un argument de fonction ou un nom de fonction, il déclenchera une exception {{jsxref("SyntaxError")}}**.**
-
-Toute variable définie avec `var` est marquée comme non-configurable. Dans l'exemple qui suit, `salaire` est non-configurable et ne peut pas être supprimé. En mode non-strict, l'opération `delete` renverra `false`.
-
-```js
-function Employe() {
-  delete salaire;
-  var salaire;
-}
-
-Employe();
-```
-
-Voyons comment ce code se comporte en mode strict : au lieu de renvoyer false, l'instruction lève une exception `SyntaxError`.
-
-```js
-"use strict";
-
-function Employe() {
-  delete salaire; // SyntaxError
-  var salaire;
-}
-
-// De même, tout accès direct à une fonction
-// avec delete lèvera une SyntaxError
-
-function DemoFunction() {
-  //du code
-}
-
-delete DemoFunction; // SyntaxError
-```
+- Si la propriété que vous essayez de supprimer n'existe pas, `delete` n'a aucun effet et retourne `true`.
+- `delete` n'a d'effet que sur les propriétés propres. Si une propriété portant le même nom existe dans la chaîne de prototypes de l'objet, alors après la suppression, l'objet utilise la propriété de la chaîne de prototypes.
+- Les propriétés non configurables ne peuvent pas être supprimées. Cela inclut les propriétés des objets intégrés comme {{JSxRef("Math")}}, {{JSxRef("Array")}}, {{JSxRef("Object")}} et les propriétés créées comme non configurables avec des méthodes comme {{JSxRef("Object.defineProperty()")}}.
+- La suppression de variables, y compris les paramètres de fonction, ne fonctionne jamais. `delete variable` lève une {{JSxRef("SyntaxError")}} en mode strict, et n'a aucun effet en mode non strict.
+  - Toute variable déclarée avec {{JSxRef("var")}} ne peut pas être supprimée de la portée globale ou de la portée d'une fonction, car bien qu'elle puisse être attachée à {{Glossary("Global_object", "l'objet global")}}, elle n'est pas configurable.
+  - Toute variable déclarée avec {{JSxRef("let")}} ou {{JSxRef("const")}} ne peut pas être supprimée de la portée dans laquelle elle a été définie, car elle n'est pas attachée à un objet.
 
 ## Exemples
 
-```js
-// on crée la propriété adminName sur la portée globale
-adminName = "xyz";
+### Utiliser `delete`
 
-// on crée la propriété empCount sur la portée globale
-// On utilise var, elle est donc non-configurable
+> [!NOTE]
+> L'exemple suivant utilise uniquement des fonctionnalités du mode non strict, comme la création implicite de variables globales et la suppression d'identifiants, ce qui est interdit en mode strict.
+
+```js
+// Crée la propriété empCount dans la portée globale.
+// Comme nous utilisons var, elle est marquée comme non configurable.
 var empCount = 43;
 
-EmployeeDetails = {
+// Crée la propriété DetailsEmployee dans la portée globale.
+// Comme elle a été définie sans "var", elle est marquée comme configurable.
+DetailsEmployee = {
   name: "xyz",
   age: 5,
-  designation: "Developer",
+  designation: "Développeur",
 };
 
-// adminName est une propriété de la portée globale
-// qui peut être supprimée car configurable.
-delete adminName; // renvoie true
+// delete peut être utilisé pour supprimer des propriétés d'objets.
+delete DetailsEmployee.name; // retourne true
 
-// En revanche empCount n'est pas configurable
-// car c'est var qui a été utilisée.
-delete empCount; // renvoie false
+// Même lorsque la propriété n'existe pas, delete retourne "true".
+delete DetailsEmployee.salary; // retourne true
 
-// delete peut être utilisé pour retirer des propriétés
-// d'objets
-delete EmployeeDetails.name; // renvoie true
+// DetailsEmployee est une propriété de la portée globale.
+delete DetailsEmployee; // retourne true
 
-// Même lorsque la propriété n'existe pas,
-// l'opération renvoie "true"
-delete EmployeeDetails.salary; // renvoie true
+// En revanche, empCount n'est pas configurable
+// puisque var a été utilisé.
+delete empCount; // retourne false
 
-// delete n'a pas d'impact sur les propriétés
-// statiques natives
-delete Math.PI; // renvoie false
-
-// EmployeeDetails est une propriété de la portée globale
-// définie sans var, elle est donc configurable
-delete EmployeeDetails; // renvoie true
+// delete n'affecte pas non plus les propriétés statiques intégrées
+// qui ne sont pas configurables.
+delete Math.PI; // retourne false
 
 function f() {
   var z = 44;
 
-  // delete n'a pas d'impact sur les noms
-  // des variables locales
-  delete z; // returns false
+  // delete n'affecte pas les noms de variables locales
+  delete z; // retourne false
 }
 ```
 
 ### `delete` et la chaîne de prototypes
 
-Dans l'exemple qui suit, on supprime une propriété directement rattachée à un objet (une propriété « propre ») alors qu'une propriété du même nom existe sur la chaîne de prototypes :
+Dans l'exemple suivant, nous supprimons une propriété propre à un objet alors qu'une propriété portant le même nom est disponible dans la chaîne de prototypes&nbsp;:
 
 ```js
 function Toto() {
@@ -211,63 +131,99 @@ function Toto() {
 
 Toto.prototype.truc = 42;
 
-var toto = new Toto();
+const toto = new Toto();
 
-// L'instruction suivante renvoie true,
-// après avoir effectivement supprimé
-// la propriété de l'objet toto
-delete toto.truc;
+// toto.truc est associé à la
+// propriété propre.
+console.log(toto.truc); // 10
 
-// toto.truc est toujours disponible car
-// elle est disponible sur la chaîne de
-// prototypes
-console.log(toto.truc);
+// Supprime la propriété propre de
+// l'objet toto.
+delete toto.truc; // retourne true
 
-// Ici on supprime la propriété du prototype
-delete Toto.prototype.truc;
+// toto.truc est toujours disponible dans la
+// chaîne de prototypes.
+console.log(toto.truc); // 42
 
-// On aura "undefined" dans la console
-// car l'objet n'hérite plus de cette propriété
-// qui a été supprimée
-console.log(toto.truc);
+// Supprime la propriété sur le prototype.
+delete Toto.prototype.truc; // retourne true
+
+// La propriété « truc » ne peut plus être
+// héritée de Toto puisqu'elle a été
+// supprimée.
+console.log(toto.truc); // undefined
 ```
 
-### Supprimer les éléments d'un tableau
+### Supprimer des éléments de tableau
 
-Lorsqu'on supprime un élément d'un tableau, la longueur du tableau n'est pas modifiée. Cela vaut également lorsqu'on supprime le dernier élément du tableau.
+Lorsque vous supprimez un élément de tableau, la propriété `length` du tableau n'est pas affectée. Cela reste vrai même si vous supprimez le dernier élément du tableau.
 
-Lorsqu'on utilise `delete` pour retirer un élément du tableau, cet élément n'est plus dans le tableau. Dans l'exemple suivant, on retire `arbres[3]` grâce à `delete`.
+Lorsque l'opérateur `delete` supprime un élément de tableau, cet élément n'est plus présent dans le tableau. Dans l'exemple suivant, `trees[3]` est supprimé avec `delete`.
 
 ```js
-var arbres = ["cèdre", "pin", "chêne", "érable", "sapin"];
+const arbres = ["pin écossais", "laurier", "cèdre", "chêne", "érable"];
 delete arbres[3];
-if (3 in arbres) {
-  // Le code ici ne sera pas exécuté
-}
+console.log(3 in arbres); // false
 ```
 
-Si on veut conserver l'existence d'un élément du tableau avec une valeur indéfinie, on pourra affecter la valeur `undefined` à cet élément. Ainsi, contrairement à l'exemple précédent, en utilisant `undefined`, `arbres[3]` continue d'être présent :
+Cela crée un [tableau creux](/fr/docs/Web/JavaScript/Guide/Indexed_collections#tableaux_creux) avec un emplacement vide. Si vous voulez qu'un élément de tableau existe mais ait une valeur `undefined`, utilisez la valeur `undefined` au lieu de l'opérateur `delete`. Dans l'exemple suivant, `trees[3]` se voit attribuer la valeur `undefined`, mais l'élément du tableau existe toujours&nbsp;:
 
 ```js
-var arbres = ["cèdre", "pin", "chêne", "érable", "sapin"];
+const arbres = ["pin écossais", "laurier", "cèdre", "chêne", "érable"];
 arbres[3] = undefined;
-if (3 in arbres) {
-  // Le code ici sera bien exécuté
-}
+console.log(3 in arbres); // true
 ```
 
-Si on souhaite plutôt retirer un élément du tableau en changeant le contenu du tableau, on pourra utiliser la méthode {{jsxref("Array.splice()")}}. Dans l'exemple qui suit, la valeur actuelle de `arbres[3]` est retirée du tableau grâce à `splice()` mais l'index suivant se décale et arbres\[4] devient arbres\[3] :
+Si, au contraire, vous voulez supprimer un élément de tableau en modifiant le contenu du tableau, utilisez la méthode {{JSxRef("Array/splice", "splice()")}}. Dans l'exemple suivant, `arbres[3]` est supprimé complètement du tableau en utilisant {{JSxRef("Array/splice", "splice()")}}&nbsp;:
 
 ```js
-var arbres = ["cèdre", "pin", "chêne", "érable", "sapin"];
-if (3 in arbres) {
-  // Le code ici sera exécuté
-}
+const arbres = ["pin écossais", "laurier", "cèdre", "chêne", "érable"];
 arbres.splice(3, 1);
-console.log(arbres); // ["cèdre","pin","chêne","sapin"];
-if (3 in arbres) {
-  // Le code ici sera également exécuté
-}
+console.log(arbres); // ["pin écossais", "laurier", "cèdre", "érable"]
+```
+
+### Supprimer des propriétés non configurable
+
+Lorsqu'une propriété est marquée comme non configurable, `delete` n'a aucun effet et retourne `false`. En mode strict, cela lève une `TypeError`.
+
+```js
+const Employee = {};
+Object.defineProperty(Employee, "nom", { configurable: false });
+
+console.log(delete Employee.nom); // retourne false
+```
+
+{{JSxRef("var")}} crée des propriétés non configurables qui ne peuvent pas être supprimées avec l'opérateur `delete`&nbsp;:
+
+```js
+// Comme "autreNom" est ajouté en utilisant
+// le mot-clé var, il est marqué comme non configurable
+var autreNom = "XYZ";
+
+// Nous pouvons accéder à cette propriété globale en utilisant :
+Object.getOwnPropertyDescriptor(globalThis, "autreNom");
+// {
+//   value: "XYZ",
+//   writable: true,
+//   enumerable: true,
+//   configurable: false
+// }
+
+delete globalThis.autreNom; // retourne false
+```
+
+En mode strict, cela lève une exception.
+
+### Supprimer des propriétés globales
+
+Si une propriété globale est configurable (par exemple, avec une affectation directe de propriété), elle peut être supprimée, et les références ultérieures à celle-ci en tant que variable globale produisent une {{JSxRef("ReferenceError")}}.
+
+```js
+globalThis.globalVar = 1;
+console.log(globalVar); // 1
+// Hors mode strict, vous pouvez également utiliser `delete globalVar`
+delete globalThis.globalVar;
+console.log(globalVar); // ReferenceError: globalVar is not defined
 ```
 
 ## Spécifications
@@ -280,6 +236,5 @@ if (3 in arbres) {
 
 ## Voir aussi
 
-- [Une analyse de `delete` par Kangax, en anglais](https://perfectionkills.com/understanding-delete/)
-- {{jsxref("Reflect.deleteProperty()")}}
-- {{jsxref("Map.prototype.delete()")}}
+- La méthode statique {{JSxRef("Reflect.deleteProperty()")}}
+- La méthode {{JSxRef("Map.prototype.delete()")}}
