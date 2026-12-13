@@ -1,13 +1,14 @@
 ---
-title: SerialPort.readable
+title: "SerialPort: readable プロパティ"
+short-title: readable
 slug: Web/API/SerialPort/readable
 l10n:
-  sourceCommit: e0e09b1df51489867f2e74c18586d168ba5e00d1
+  sourceCommit: 6fe7a18b80e55d9d25dcc16dfb010eec09460bb8
 ---
 
-{{SecureContext_Header}}{{APIRef("Serial API")}}{{SeeCompatTable}}
+{{APIRef("Web Serial API")}}{{SecureContext_Header}}{{AvailableInWorkers("window_and_dedicated")}}
 
-{{domxref("SerialPort")}} の読み取り専用プロパティ **`readable`** は、ポートに接続されたデバイスからデータを受信する用の {{domxref("ReadableStream")}} を返します。このストリームから読み出せるチャンクは、{{jsxref("Uint8Array")}} のインスタンスです。このプロパティは、ポートが開かれており、かつ致命的なエラーが起きていない限り、`null` にはなりません。
+**`readable`** は {{domxref("SerialPort")}} インターフェイスの読み取り専用プロパティで、ポートに接続された機器からデータを受信するための {{domxref("ReadableStream")}} を返します。このストリームから読み取られるチャンクは、{{jsxref("Uint8Array")}} のインスタンスです。ポートが開いていて、致命的なエラーが発生していない間は、このプロパティは `null` になりません。
 
 ## 値
 

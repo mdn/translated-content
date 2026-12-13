@@ -82,4 +82,4 @@ Firefox 147 は、米国時間 [2026 年 1 月 13 日](https://whattrainisitnow.
 ## 実験的なウェブ機能
 
 このリリースで追加した実験的な機能はありません。
-ほかのリリースの実験的な機能は [Firefox における実験的機能: CSS Anchor Positioning](/ja/docs/Mozilla/Firefox/Experimental_features#css_anchor_positioning) で確認してください。
+ほかのリリースの実験的な機能は [Firefox における実験的機能](/ja/docs/Mozilla/Firefox/Experimental_features) で確認してください。

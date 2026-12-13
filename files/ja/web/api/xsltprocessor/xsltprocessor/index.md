@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 6788d086c530ae04793a497d12863db3d8adf040
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 **`XSLTProcessor()`** コンストラクターは、新しい {{domxref("XSLTProcessor")}} オブジェクトインスタンスを作成します。
 

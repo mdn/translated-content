@@ -3,12 +3,12 @@ title: Fonction CSS `color()`
 short-title: color()
 slug: Web/CSS/Reference/Values/color_value/color
 l10n:
-  sourceCommit: 99251a2a7cc534462d5c0ad6fbcb17905e4df826
+  sourceCommit: c44003c788a907ef19e0d766e98f29ffca5b6798
 ---
 
 La [fonction](/fr/docs/Web/CSS/Reference/Values/Functions) [CSS](/fr/docs/Web/CSS) **`color()`** permet de définir une couleur dans un {{Glossary("color space", "espace colorimétrique")}} particulier, au lieu de l'espace colorimétrique sRGB implicite utilisé par la plupart des autres fonctions de couleur.
 
-Vous pouvez détecter la prise en charge d'un espace colorimétrique particulier avec la fonctionnalité média CSS [`color-gamut`](/fr/docs/Web/CSS/Reference/At-rules/@media/color-gamut).
+Vous pouvez détecter la prise en charge d'un espace colorimétrique particulier avec la caractéristique média CSS [`color-gamut`](/fr/docs/Web/CSS/Reference/At-rules/@media/color-gamut).
 
 ## Syntaxe
 
@@ -205,7 +205,7 @@ div {
 
 #### Résultat
 
-{{EmbedLiveSample("utiliser_les_espaces_colorimétriques_prédéfinis_avec_color")}}
+{{EmbedLiveSample("Utiliser les espaces colorimétriques prédéfinis avec `color()`")}}
 
 ### Utiliser l'espace colorimétrique xyz avec `color()`
 
@@ -248,7 +248,7 @@ div {
 
 #### Résultat
 
-{{EmbedLiveSample("utiliser_lespace_colorimétrique_xyz_avec_color")}}
+{{EmbedLiveSample("Utiliser l'espace colorimétrique xyz avec `color()`")}}
 
 ### Utiliser les media queries `color-gamut` avec `color()`
 
@@ -297,7 +297,7 @@ div {
 
 #### Résultat
 
-{{EmbedLiveSample("utiliser_les_media_queries_color-gamut_avec_color")}}
+{{EmbedLiveSample("Utiliser les media queries `color-gamut` avec `color()`")}}
 
 ### Utiliser les couleurs relatives avec `color()`
 
@@ -371,7 +371,7 @@ Les variantes sont définies en passant la propriété personnalisée [--base-co
 
 Le résultat est le suivant&nbsp;:
 
-{{ EmbedLiveSample("utiliser_les_couleurs_relatives_avec_color", "100%", "200") }}
+{{EmbedLiveSample("Utiliser les couleurs relatives avec `color()`", "100%", 200)}}
 
 ## Spécifications
 
@@ -388,5 +388,5 @@ Le résultat est le suivant&nbsp;:
 - [Utiliser les couleurs relatives](/fr/docs/Web/CSS/Guides/Colors/Using_relative_colors)
 - [Outil de conversion de format de couleur](/fr/docs/Web/CSS/Guides/Colors/Color_format_converter)
 - Le module [des couleurs CSS](/fr/docs/Web/CSS/Guides/Colors)
-- Fonctionnalité média [`color-gamut`](/fr/docs/Web/CSS/Reference/At-rules/@media/color-gamut)
+- Caractéristique média [`color-gamut`](/fr/docs/Web/CSS/Reference/At-rules/@media/color-gamut)
 - [Large gamme de couleurs en CSS avec Display-p3 <sup>(angl.)</sup>](https://webkit.org/blog/10042/wide-gamut-color-in-css-with-display-p3/)

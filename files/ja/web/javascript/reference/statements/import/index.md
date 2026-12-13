@@ -2,10 +2,10 @@
 title: import
 slug: Web/JavaScript/Reference/Statements/import
 l10n:
-  sourceCommit: 3d3046d13482ca979db8b98b6eb55927b9b3a51f
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
-静的な **`import`** 宣言は、他のモジュールによって[エクスポート](/ja/docs/Web/JavaScript/Reference/Statements/export)された読み込み専用の動的{{glossary("binding", "バインド")}}をインポートするために使用します。インポートしたバインドは、バインドをエクスポートしたモジュールによって更新される一方、インポートしているモジュールによって再割り当てすることができないために、「_動的バインド_」と呼ばれています。
+静的な **`import`** 宣言は、他のモジュールによって[エクスポート](/ja/docs/Web/JavaScript/Reference/Statements/export)された読み込み専用の動的{{glossary("binding", "バインド")}}をインポートするために使用します。インポートしたバインドは、バインドをエクスポートしたモジュールによって更新される一方、インポートしているモジュールによって再割り当てすることができないために、「動的バインド」と呼ばれています。
 
 ソースファイルの中で `import` 宣言を使用するためには、ランタイムがそのファイルを[モジュール](/ja/docs/Web/JavaScript/Guide/Modules)と見なす必要があります。HTML では、`type="module"` を {{HTMLElement("script")}} タグに加えることがこれに相当します。モジュールは、自動的に[厳格モード](/ja/docs/Web/JavaScript/Reference/Strict_mode)として解釈されます。
 
@@ -32,7 +32,7 @@ import "module-name";
 - `module-name`
   - : インポート元のモジュール。 単一引用符および二重引用符で囲まれた文字列リテラルのみが許可されます。 指定子の評価はホストによって規定されます。ほとんどのホストはブラウザーに準拠し、指定子を現在のモジュール URL（[`import.meta.url`](/ja/docs/Web/JavaScript/Reference/Operators/import.meta) 参照）に対する相対 URL として解決します。Node、bundlers、その他の非ブラウザー環境では、これに加えて独自の機能を定義していることが多いため、正確なルールを理解するにはそれらのドキュメントを参照する必要があります。[モジュール指定子の解決](#モジュール指定子の解決)の節にも詳細情報が記載されています。
 - `name`
-  - : インポートを参照するとき名前空間のように用いられるモジュールオブジェクトの名前。JavaScript の識別子として有効な文字列でなければなりません。
+  - : インポートを参照するとき名前空間のように用いられる[モジュール名前空間オブジェクト](/ja/docs/Web/JavaScript/Reference/Operators/import#モジュール名前空間オブジェクト)の名前。JavaScript の識別子として有効な文字列でなければなりません。
 - `exportN`
   - : インポートするエクスポートの名前。`module-name` のモジュールがエクスポートしている内容によって、識別子にも文字列リテラルにもどちらにもなりえます。文字列リテラルの場合、有効な識別子を用いて別名を割り当てなければなりません。
 - `aliasN`
@@ -42,11 +42,18 @@ import "module-name";
 
 ## 解説
 
-`import` 宣言はモジュールのトップレベル（要するにブロックや関数などの中以外）にのみ書くことができます。パーサーが `import` 宣言をモジュール以外の文脈（例えば `type="module"` のない `<script>` タグ、`eval`、`new Function` など、「スクリプト」や「関数の本体」をパース時の目標として持つもの） で検出すると、`SyntaxError` を発生させます。モジュール以外の文脈でモジュールをロードするには、[ダイナミックインポート](/ja/docs/Web/JavaScript/Reference/Operators/import)という構文を代わりに使用してください。
+`import` 宣言はモジュールの最上位（要するにブロックや関数などの中以外）にのみ書くことができます。パーサーが `import` 宣言をモジュール以外の文脈（例えば `type="module"` のない `<script>` タグ、`eval`、`new Function` など、「スクリプト」や「関数の本体」をパース時の目標として持つもの）で検出すると、`SyntaxError` が発生します。モジュール以外の文脈でモジュールを[読み込む](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#グラフの読み込み)には、代わりに[ダイナミックインポート](/ja/docs/Web/JavaScript/Reference/Operators/import)構文を使用してください。
 
 インポートされたすべてのバインドは、同じスコープに複数存在してはいけません。これは {{jsxref("Statements/let", "let")}} や {{jsxref("Statements/const", "const")}}、 {{jsxref("Statements/class", "class")}}、 {{jsxref("Statements/function", "function")}}、 {{jsxref("Statements/var", "var")}}、それから `import` といった、他のあらゆる宣言と同様です。
 
-`import` 宣言は構文的に硬直したものとなっています。例えば、文字列リテラルしか指定子に使えなかったり、トップレベルでしか使用できなかったり、すべてのバインドが識別子でなければならない、といった制限があります。この制限により、モジュールは評価する前に静的に解析してリンクさせることができます。これはモジュールを非同期にロードする上で鍵となる性質で、[トップレベル await](/ja/docs/Web/JavaScript/Guide/Modules#最上位の_await) といった機能を実現させてくれています。
+`import` 宣言は構文的に硬直したものとなっています。例えば、文字列リテラルしか指定子に使えなかったり、最上位でしか使用できなかったり、すべてのバインドが識別子でなければならない、といった制限があります。この制限により、モジュールは[評価](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#モジュールの評価)の前に静的に解析して[リンク](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#モジュールのリンク)させることができます。これにより、依存関係を非同期で読み込むことができ、[最上位の await](/ja/docs/Web/JavaScript/Guide/Modules#最上位の_await) などの機能を実現できます。
+
+`import` キーワードの後には、モジュールのインポート処理を特定のフェーズで停止させるフェーズ修飾子を指定できます。
+
+- [`import defer`](/ja/docs/Web/JavaScript/Reference/Operators/import/defer)
+- [`import source`](/ja/docs/Web/JavaScript/Reference/Operators/import/source)
+
+これらの構文はいずれも個別の宣言型として扱われます。
 
 ### import 宣言の形
 
@@ -82,7 +89,7 @@ import { reallyReallyLongModuleExportName as shortName } from "/modules/my-modul
 モジュールからエクスポートされている名前が、識別子としては無効な文字列リテラルになっていることがあります。その場合対象の名前を現在のスコープで使用するには、別名を付けなければなりません。
 
 ```js
-// /modules/my-module.js
+// -- /modules/my-module.js --
 const a = 1;
 export { a as "a-b" };
 ```
@@ -96,7 +103,7 @@ import { "a-b" as a } from "/modules/my-module.js";
 
 #### デフォルトの import
 
-デフォルトエクスポートでエクスポートされた値は、対応するデフォルトのインポート構文を用いてインポートする必要があります。このバージョンでは、デフォルトの値を直接インポートします。
+デフォルトエクスポートでエクスポートされた値は、対応するデフォルトのインポート構文を用いてインポートできます。このバージョンでは、デフォルトの値を直接インポートします。
 
 ```js
 import myDefault from "/modules/my-module.js";
@@ -154,7 +161,7 @@ import "/modules/my-module.js";
 
 ### 巻き上げ
 
-インポート宣言は[巻き上げ](/ja/docs/Glossary/Hoisting)が行われます。この場合、インポートが導入する識別子がモジュール全体で利用できるということ、そしてその副作用がモジュールの残りのコードが実行される前に生じるということを意味しています。
+インポート宣言は[巻き上げ](/ja/docs/Glossary/Hoisting)が行われます。この場合、インポートが導入するバインディングがモジュール全体で利用できること、インポートしたモジュールの副作用がモジュールの残りのコードが実行される前に生じることを意味します。[循環インポート](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#循環インポート)では、インポートしたモジュールが評価を完了していないため、インポートしたバインディングがまだ初期化されていないことがあります。
 
 ```js
 myModule.doAllTheAmazingThings(); // myModule.doAllTheAmazingThings は次の行でインポートされる
@@ -175,7 +182,7 @@ HTML 仕様書、Node、その他多くの実装で広く認知されている�
 相対指定子に関する最も重要な注意点（特に [CommonJS](https://wiki.commonjs.org/wiki/CommonJS) の規約に慣れたユーザーにとって）は、ブラウザーでは 1 つの指定子が暗黙的に複数の候補に解決されることを禁止している点です。CommonJS では、`main.js` と `utils/index.js` が存在する場合、以下のいずれの記述も `utils/index.js` の「デフォルトエクスポート」をインポートします。
 
 ```js
-// main.js
+// -- main.js --
 const utils = require("./utils"); // "index.js" のファイル名を省略
 const utils = require("./utils/index"); // ".js" の拡張子のみを省略
 const utils = require("./utils/index.js"); // もっとも明示的
@@ -204,7 +211,7 @@ const utils = require("./utils/index.js"); // もっとも明示的
 
 - [`node:` URL](https://nodejs.org/api/esm.html#node-imports) は、Node.js の組み込みモジュールに解決されます。これらは Node および Bun など、Node との互換性を主張する他のランタイムで使用できます。
 
-CommonJS によって普及した素の指定子は、`node_modules` ディレクトリー内で解決されます。例えば、`import x from "foo"` がある場合、ランタイムは現在のモジュールの親ディレクトリー内にある任意の `node_modules` ディレクトリー内で `foo` パッケージを探します。この動作は、[import maps](/ja/docs/Web/JavaScript/Guide/Modules#importing_modules_using_import_maps) を使用することでブラウザーでも再現可能であり、他の方法で解決をカスタマイズすることもできます。
+CommonJS によって普及した素の指定子は、ホスト固有のルールに従って解決されます。Node.js では、パッケージ名は一般的に `node_modules` ディレクトリー内のパッケージに解決されます。例えば、`import x from "foo"` がある場合、Node.js は現在のモジュールのディレクトリーから親ディレクトリーへと進みながら、`node_modules` ディレクトリー内の `foo` パッケージを検索します。ブラウザーでは、素の指定子を解決するには [import maps](/ja/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#importing_modules_using_import_maps) が必要です。これらのマップは、名前を URL に関連付けるもので、`node_modules` ディレクトリーを検索しません。
 
 モジュール解決アルゴリズムは、HTML仕様書で定義されている [`import.meta.resolve`](/ja/docs/Web/JavaScript/Reference/Operators/import.meta/resolve) 関数を使用して、プログラム的に実行することも可能です。
 
@@ -215,14 +222,13 @@ CommonJS によって普及した素の指定子は、`node_modules` ディレ�
 こちらの例では、指定した範囲内におけるすべての素数を取得する関数をエクスポートする、再使用可能なモジュールを作ります。
 
 ```js
-// getPrimes.js
+// -- getPrimes.js --
 /**
  * `max` より小さな素数のリストを返す。
  */
 export function getPrimes(max) {
   const isPrime = Array.from({ length: max }, () => true);
   isPrime[0] = isPrime[1] = false;
-  isPrime[2] = true;
   for (let i = 2; i * i < max; i++) {
     if (isPrime[i]) {
       for (let j = i ** 2; j < max; j += i) {
@@ -249,7 +255,7 @@ console.log(getPrimes(10)); // [2, 3, 5, 7]
 値の変更は [モジュール名前空間オブジェクト](/ja/docs/Web/JavaScript/Reference/Operators/import#モジュール名前空間オブジェクト)を通じて観測することもできます。
 
 ```js
-// my-module.js
+// -- my-module.js --
 export let myValue = 1;
 setTimeout(() => {
   myValue = 2;
@@ -257,7 +263,7 @@ setTimeout(() => {
 ```
 
 ```js
-// main.js
+// -- main.js --
 import { myValue } from "/modules/my-module.js";
 import * as myModule from "/modules/my-module.js";
 
@@ -273,7 +279,7 @@ setTimeout(() => {
 
 ### JavaScript 以外のモジュールのインポート
 
-JavaScript 以外のモジュールも `import` 文でインポートできますが、その型は [import 属性](/ja/docs/Web/JavaScript/Reference/Statements/import/with)を使用して明示的に宣言する必要があります。例えば、JSON モジュールをインポートするには、`type: "json"` 属性を指定する必要があります。
+JavaScript 以外のモジュールも `import` 文でインポートできます。一部のモジュール型は、[import 属性](/ja/docs/Web/JavaScript/Reference/Statements/import/with)を使用して明示的に宣言する必要があります。例えば、JSON モジュールをインポートするには、`type: "json"` 属性を指定する必要があります。
 
 ```js
 import data from "./data.json" with { type: "json" };

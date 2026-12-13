@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 010a96869db46dc6e1a9bc9808dc3a1588bf025a
 ---
 
-{{securecontext_header}}{{APIRef("Cookie Store")}}{{SeeCompatTable}}
+{{securecontext_header}}{{APIRef("Cookie Store API")}}{{SeeCompatTable}}
 
 {{domxref("CookieStoreManager")}} インターフェイスの **`unsubscribe()`** メソッドは、{{domxref("ServiceWorkerRegistration")}} が以前購読していたイベントを受け取るのを止めます。
 

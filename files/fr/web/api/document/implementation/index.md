@@ -3,12 +3,12 @@ title: "Document : propriété implementation"
 short-title: implementation
 slug: Web/API/Document/implementation
 l10n:
-  sourceCommit: be8f7f155a48e11b30c240f8731afb1845f85378
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-La propriété **`implementation`** de l'interface {{DOMxRef("Document")}} retourne un objet {{DOMxRef("DOMImplementation")}} associé au document courant.
+La propriété en lecture seule **`implementation`** de l'interface {{DOMxRef("Document")}} retourne un objet {{DOMxRef("DOMImplementation")}} associé au document courant.
 
 ## Valeur
 
