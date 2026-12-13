@@ -3,7 +3,7 @@ title: RegExp.prototype[Symbol.match]()
 short-title: "[Symbol.match]()"
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`[Symbol.match]()`** は {{jsxref("RegExp")}} インスタンスのメソッドで、 [`String.prototype.match()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/match) がどのように動作するのかを指定します。さらに、これが存在するかどうかが、そのオブジェクトが正規表現とみなされるかどうかにも影響します。
@@ -45,9 +45,7 @@ regexp[Symbol.match](str)
 
 ## 解説
 
-このメソッドは、{{jsxref("String.prototype.match()")}} で内部的に呼び出されます。
-
-たとえば、次の 2 つの例は同じ結果を返します。
+このメソッドは、`RegExp` サブクラス内で照合の動作をカスタマイズするために存在します。{{jsxref("String.prototype.match()")}} で内部的に呼び出されます。たとえば、次の 2 つの例は同じ結果を返します。
 
 ```js
 "abc".match(/a/);
@@ -55,9 +53,16 @@ regexp[Symbol.match](str)
 /a/[Symbol.match]("abc");
 ```
 
-正規表現がグローバル（`g` フラグ付き）である場合、この正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) メソッドは、 `exec()` が `null` を返すまで繰り返し呼び出されます。そうでない場合、 `exec()` は一度だけ呼び出され、その結果が `[Symbol.match]()` の返値となります。
+正規表現がグローバル（`g` フラグ付き）である場合、まず [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 に設定するため、照合は常に文字列の先頭から開始されます。その正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) メソッドは、`exec()` が `null` を返すまで繰り返し呼び出されます。現在の一致が空文字列である場合でも、`lastIndex` は進みます。正規表現が[Unicode 対応](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード)モードであれば Unicode コードポイント 1 つ分進み、そうでなければ UTF-16 コード単位 1 つ分進みます。
 
-`[Symbol.match]()` は `exec()` を `null` が返るまで呼び出し続け、最後の照合に失敗すると自動的に正規表現の [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 にリセットします。しかし、正規表現が[粘着的](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky)であるもののグローバルではない場合、 `lastIndex` はリセットされません。この場合、 `match()` を呼び出すたびに異なる結果を返すかもしれません。
+```js
+console.log("😄".match(/(?:)/g)); // [ '', '', '' ]
+console.log("😄".match(/(?:)/gu)); // [ '', '' ]
+```
+
+正規表現がグローバルでない場合、`exec()` は一度だけ呼び出され、その結果が `[Symbol.match]()` の返値になります。
+
+`exec()` は最後の照合に失敗すると自動的に [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 にリセットするため、グローバル正規表現では開始時の `lastIndex` が 0 であれば、`[Symbol.match]()` に副作用が残ることは通常ありません。ただし、正規表現が[粘着的](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky)であるもののグローバルではない場合、`exec()` は一度しか呼び出されないため、照合が成功すると `lastIndex` はリセットされません。この場合、`match()` を呼び出すたびに異なる結果を返すかもしれません。
 
 ```js
 const re = /[abc]/y;
@@ -76,15 +81,6 @@ for (let i = 0; i < 5; i++) {
 ```js
 console.log("ab-c".match(/[abc]/gy)); // [ 'a', 'b' ]
 ```
-
-もし現在の照合が空文字列であったとしても、 `lastIndex` は進みます。正規表現が [Unicode 対応](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード)モードであれば、Unicode のコードポイント 1 つ分進みます。そうでなければ、 UTF-16 コード単位分進みます。
-
-```js
-console.log("😄".match(/(?:)/g)); // [ '', '', '' ]
-console.log("😄".match(/(?:)/gu)); // [ '', '' ]
-```
-
-このメソッドは `RegExp` サブクラス内で照合の動作をカスタマイズするために存在します。
 
 さらに、`[Symbol.match]()` プロパティは[オブジェクトが正規表現であるかどうか](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp#正規表現の特殊な扱い)をチェックするために使われます。
 
@@ -136,7 +132,7 @@ console.log(result.group(3)); // 02
 
 ## 関連情報
 
-- [`RegExp.prototype[Symbol.match]` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`RegExp.prototype[Symbol.match]` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - {{jsxref("String.prototype.match()")}}
 - [`RegExp.prototype[Symbol.matchAll]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.matchAll)
 - [`RegExp.prototype[Symbol.replace]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.replace)
