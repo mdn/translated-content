@@ -3,23 +3,19 @@ title: MathML 要素リファレンス
 short-title: 要素
 slug: Web/MathML/Reference/Element
 l10n:
-  sourceCommit: c263f06fa14ed56153e345006bb459c9df014b98
+  sourceCommit: 9ba3ab2c48fb51423f811d329818071e4c79caca
 ---
 
-これは MathML 要素のアルファベット順リストです。これらはすべて {{domxref("MathMLElement")}} クラスを実装しています。
+このページでは、すべての MathML 要素を列挙しています。特記のない限り、これらはすべて {{domxref("MathMLElement")}} クラスを実装しています。
 
 > [!NOTE]
-> [MathML](/ja/docs/Web/MathML) のメインページで説明されているように、 MDN は [MathML Core](https://w3c.github.io/mathml-core/) を参照仕様として使用しています。しかし、一部のブラウザーでまだ実装されている古い機能も文書化しています。 [MathML 4](https://w3c.github.io/mathml/) には、これらの機能やその他の機能の詳細が記載されています。
+> [MathML](/ja/docs/Web/MathML) のメインページで説明されているように、MDN は [MathML Core](https://w3c.github.io/mathml-core/) を参照仕様として使用しています。しかし、一部のブラウザーでまだ実装されている古い機能も文書化しています。[MathML 4](https://w3c.github.io/mathml/) には、これらの機能やその他の機能の詳細が記載されています。
 
 ## MathML 要素（アルファベット順）
 
-### math
-
-- {{MathMLElement("math")}} （最上位要素）
-
 ### A
 
-- {{MathMLElement("maction")}} {{deprecated_inline}} （部分式にバインドされたアクション）
+- {{MathMLElement("a")}} （ハイパーリンク、{{domxref("MathMLAnchorElement")}} を実装）
 - {{MathMLElement("annotation")}} （データ注釈）
 - {{MathMLElement("annotation-xml")}} （XML 注釈）
 
@@ -39,6 +35,8 @@ l10n:
 
 ### M
 
+- {{MathMLElement("maction")}} {{deprecated_inline}} （部分式に結び付けられたアクション）
+- {{MathMLElement("math")}} （最上位要素）
 - {{MathMLElement("mmultiscripts")}} （前置字とテンソル添字）
 
 ### N
@@ -101,6 +99,7 @@ l10n:
 
 ### 一般レイアウト
 
+- {{MathMLElement("a")}} （ハイパーリンク、{{domxref("MathMLAnchorElement")}} を実装）
 - {{MathMLElement("menclose")}} {{non-standard_inline}} （囲みコンテンツ）
 - {{MathMLElement("merror")}} （囲み構文エラーメッセージ）
 - {{MathMLElement("mfenced")}} {{non-standard_inline}}{{deprecated_inline}} （括弧）
@@ -131,7 +130,7 @@ l10n:
 
 ### カテゴリー外の要素
 
-- {{MathMLElement("maction")}} {{deprecated_inline}} （部分式にバインドされたアクション）
+- {{MathMLElement("maction")}} {{deprecated_inline}} （部分式に結び付けられたアクション）
 
 ## 意味的注釈
 
