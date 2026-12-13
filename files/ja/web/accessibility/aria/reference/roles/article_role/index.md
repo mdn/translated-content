@@ -1,90 +1,90 @@
 ---
 title: "ARIA: article ロール"
+short-title: article
 slug: Web/Accessibility/ARIA/Reference/Roles/article_role
-original_slug: Web/Accessibility/ARIA/Roles/article_role
+l10n:
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-記事 (`article`) ロールは、ページ、文書、またはウェブサイト上で容易に自立することができるページのセクションを示します。 これは、通常、コメント、フォーラム投稿、新聞記事、または 1 ページにまとめられたその他項目などの関連コンテンツの項目に設定します。
+`article` ロールは、ページ、文書、またはウェブサイト内で、それ自体で完結できるセクションを示します。通常は、コメント、フォーラム投稿、新聞記事など、1 ページにまとめられた関連コンテンツに設定します。
 
 ```html
 <div role="article">
-  <h2>この断片の見出し</h2>
-  <p>この断片の段落。</p>
+  <h2>この区間の見出し</h2>
+  <p>この区間の段落。</p>
   <p>別の段落。</p>
-  ... 記事とインタラクションしたり、共有したり等するためのコントロール ...
+  ... 記事を操作したり共有したりするためのコントロール ...
 </div>
 <div role="article">...</div>
 ```
 
-この例では、同じように構成され、関連している 2 つの記事を 1 ページに並べて表示しています。
+この例では、同じような構造を持ち、互いに関連する 2 つの記事を 1 ページに並べて表示しています。
 
 > [!NOTE]
-> 記事 (`article`) ロールを持つ `<div>` ではなく、`<article>` 要素を使用します。 利用可能な場合は、いつでもネイティブの要素を使用します。
+> `article` ロールを持つ `<div>` ではなく、{{HTMLElement('article')}} 要素を使用してください。**利用できる場合は、常にネイティブの要素を使用してください。**
 
-`role="article"` を使用する代わりに、{{htmlelement("article")}} 要素を使用することができます。
+`role="article"` を使用せず、代わりに `<article>` 要素を使用してください。
 
 ```html
 <article>
-  <h2>この断片の見出し</h2>
-  <p>この断片の段落。</p>
+  <h2>この区間の見出し</h2>
+  <p>この区間の段落。</p>
   <p>別の段落。</p>
-  ... 記事とインタラクションしたり、共有したり等するためのコントロール ...
+  ... 記事を操作したり共有したりするためのコントロール ...
 </article>
 <article>...</article>
 ```
 
-## 説明
+## 解説
 
-記事 (`article`) ロールは、文書、ページ、サイトのセクションを表し、それが自立している場合は、完全な文書、ページ、サイトとして見ることができます。 一連の記事セクションの目的は、互いの関係を示すことです。
+`article` [文書構造ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#1._文書構造ロール)は、文書、ページ、またはサイト内のセクションを表します。そのセクションだけで独立していれば、完全な文書、ページ、またはサイトとして見ることができます。複数の記事セクションをまとめる目的は、それらの関係を示すことです。
 
-記事は、ナビゲーションに関するランドマークとは見なされませんが、ランドマークをサポートする多くの支援技術は、記事間をナビゲートする手段をサポートします。 また、記事内のネスト関係の表示をサポートすることもあります。
+記事はナビゲーションランドマークとは見なされませんが、ランドマークに対応する多くの支援技術は、記事間を移動する手段も提供します。また、記事内のネスト関係を表示することもあります。
 
-記事をネストすることができ、ネストされた記事は、それをネストしているものと直接関係しますが、必ずしもネスト階層の外側にあるものに関連しているとは限りません。 具体的な使用事例については、例を参照してください。
+記事はネストできます。ネストされた記事は、それを含む記事に直接関連しますが、ネスト階層の外側にある記事とは必ずしも関連しません。具体的な使用例については、例を参照してください。
 
-記事がフィード (feed) の一部である場合、`aria-posinset` 属性および `aria-setsize` 属性を設定して、この特定の記事がフィード内のどの位置にあるかを示すことができます。
+記事がフィードの一部である場合、[`aria-posinset`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-posinset) 属性と [`aria-setsize`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-setsize) 属性を設定して、その記事がフィード内のどの位置にあるかを示すことができます。
 
-スクリーンリーダーやその他の支援技術がパススルーモードになるようなアプリケーション (`application`) やその他のウィジェット内では、記事を使用して、囲まれたコンテンツを再び通常のウェブコンテンツとして扱うように切り替えるべきであることを示すことができます。
+スクリーンリーダーやその他の支援技術がパススルーモードになる `application` ロールやその他のウィジェット内では、記事を使用して、囲まれたコンテンツを通常のウェブコンテンツとして扱うように切り替えるべきであることを示せます。
 
-意味論のない要素に記事 (`article`) ロールを含める代わりに、{{htmlelement("article")}} 要素を使用するべきです。 ユーザーエージェントは、これを記事 (`article`) ロールのような適切なアクセシビリティ情報に変換します。 `<article>` 要素を使用すると、検索エンジンがページの構造をより適切に見いだすのにも役立ちます。 `role="article"`、または好ましくは `<article>` の適切な使用例には、ブログ投稿、フォーラム投稿、フォーラムまたはブログ投稿へのコメント、フォーラムまたはブログ投稿へのコメントへのコメント、ソーシャルメディアフィード内の項目等が含まれます。
+意味的な情報を持たない要素に `article` ロールを指定するのではなく、{{HTMLElement('article')}} 要素を使用してください。ユーザーエージェントは、この要素を `article` ロールと同様に適切なアクセシビリティ情報へ変換します。{{HTMLElement('article')}} 要素を使用すると、検索エンジンがページ構造をより適切に把握するのにも役立ちます。`role="article"`、またはできれば `<article>` の適切な使用例には、ブログ投稿、フォーラム投稿、フォーラムやブログ投稿へのコメント、ソーシャルメディアフィード内の項目などがあります。
 
 ### 関連する WAI-ARIA のロール、ステート、プロパティ
 
-- aria-posinset
-  - : フィードのコンテキストでは、1 から始まるカウントに基づいて、そのフィード内のこの特定の記事の位置を示します。
-- aria-setsize
-  - : フィードのコンテキストでは、そのフィード内にいくつの記事の項目があるかを示します。
+- [`aria-posinset`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-posinset)
+  - : フィード内で、1 から始まる番号に基づいて、この記事の位置を示します。
+- [`aria-setsize`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-setsize)
+  - : フィード内の記事の総数を示します。
 
-### キーボードインタラクション
+### キーボード操作
 
-このロールは、具体的なキーボードインタラクションをサポートしていません。
+このロールは、特定のキーボード操作に対応していません。
 
 ### 必要な JavaScript 機能
 
 - イベントハンドラー
-  - : このロールでは、イベントハンドラーは必要ありません。
+  - : このロールにイベントハンドラーは必要ありません。
 - 属性値の変更
-  - : フィードを作成するときは、各記事 (`article`) ロールの `aria-posinset` 属性と `aria-setsize` 属性を適切な値に設定します。 `aria-posinset` は、1 ベースであることに注意してください。
+  - : フィードを作成するときは、各 `article` ロールに適切な値の `aria-posinset` 属性と `aria-setsize` 属性を設定してください。`aria-posinset` の値は 1 から始まります。
 
 > [!NOTE]
-> 常にネイティブの要素を使用してください。 記事 (`article`) ロールを持つ `<div>` ではなく、{{htmlelement("article")}} 要素を使用するべきです。
+> **利用できる場合は、常にネイティブの要素を使用してください。** `article` ロールを持つ `<div>` ではなく、{{HTMLElement('article')}} 要素を使用してください。
+
+## 優先順位
+
+このロールは HTML の {{HTMLElement('article')}} 要素に対応するため、可能であればその要素を使用してください。このロールの子要素に特定のロールを指定する必要はありません。[`feed`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/feed_role) ロールを持つ要素の直接の子として許可されるロールは、これだけです。
 
 ## 例
 
-- WAI-ARIA Authoring Practices 1.1 の feed のデザインパターンから、[お薦めのレストランのフィード表示](https://www.w3.org/TR/wai-aria-practices-1.1/examples/feed/feedDisplay.html)とそれと分けられた[文書](https://www.w3.org/TR/wai-aria-practices-1.1/examples/feed/feed.html)
+- WAI-ARIA 1.1 のオーサリングプラクティスにあるフィードデザインパターンの[レストラン推薦フィードの表示例](https://www.w3.org/WAI/ARIA/apg/patterns/feed/examples/feed-display.html)と、別ページの[解説](https://www.w3.org/WAI/ARIA/apg/patterns/feed/examples/feed/)
 
 ## 仕様書
 
 {{Specifications}}
 
-## 優先順位
-
-このロールは、HTML の {{htmlelement("article")}} 要素に対応し、可能な場合はその要素を代わりに使用するべきです。 このロールは、その子たちの間に具体的なロールが存在する必要はありません。 これは、フィード ([`feed`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/feed_role)) ロールを持つ要素の直接の子として許可される唯一のロールです。
-
 ## 関連情報
 
-- [feed ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/feed_role)
-- [section ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/section_role)
-- {{htmlelement("article")}} 要素
-- [RSS](/ja/docs/Glossary/RSS)
-
-1. [**WAI-ARIA ロール**](/ja/docs/Web/Accessibility/ARIA/Reference/Roles){{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/ARIA/Roles")}}
+- [`feed` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/feed_role)
+- [`section` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/section_role)
+- {{HTMLElement('article')}} 要素
+- {{Glossary("RSS")}}

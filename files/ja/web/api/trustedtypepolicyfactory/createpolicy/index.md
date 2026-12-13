@@ -3,7 +3,7 @@ title: "TrustedTypePolicyFactory: createPolicy() メソッド"
 short-title: createPolicy()
 slug: Web/API/TrustedTypePolicyFactory/createPolicy
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 7efbaca51434b652347fbec19c2bab59fc747124
 ---
 
 {{APIRef("Trusted Types API")}}{{AvailableInWorkers}}
@@ -54,9 +54,9 @@ const escapeHTMLPolicy = trustedTypes.createPolicy("myEscapePolicy", {
 
 ### 既定のポリシーの作成
 
-信頼型が、[`require-trusted-types-for`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) ディレクティブが `script` に設定するコンテンツセキュリティポリシーによって強制されているサイトでは、スクリプトを受け入れるあらゆる注入スクリプトは、信頼型オブジェクトを期待します。代わりに文字列が挿入された場合、[既定のポリシー](/ja/docs/Web/API/Trusted_Types_API#既定のポリシー)が使用されます。
+[`require-trusted-types-for`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) ディレクティブを `'script'` に設定したコンテンツセキュリティポリシーで信頼型が強制されているサイトでは、どのインジェクションシンクも信頼型オブジェクトを期待します。代わりに文字列が挿入された場合、[既定のポリシー](/ja/docs/Web/API/Trusted_Types_API#既定のポリシー)が使用されます。
 
-既定のポリシーは、コンソールにメッセージをログ出力し、開発者にアプリケーションのこの部分をリファクタリングして信頼型オブジェクトを使用するよう促します。同時に、返される値に、既定のポリシー、型、および注入先の使用に関する詳細情報を付加します。
+既定のポリシーは、コンソールにメッセージをログ出力し、開発者にアプリケーションのこの部分をリファクタリングして信頼型オブジェクトを使用するよう促します。同時に、返される値に、既定のポリシー、型、およびインジェクションシンクの使用に関する詳細情報を付加します。
 
 ```js
 trustedTypes.createPolicy("default", {

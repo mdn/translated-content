@@ -3,10 +3,10 @@ title: "Window: navigation プロパティ"
 short-title: navigation
 slug: Web/API/Window/navigation
 l10n:
-  sourceCommit: 0496643fbc14a6bad2bf46c94ab27c541f6928ff
+  sourceCommit: 7e14795a6ef2bf5e760c315ce64800dd1cd98c29
 ---
 
-{{APIRef("Navigation API")}}{{SeeCompatTable}}
+{{APIRef("Navigation API")}}
 
 **`navigation`** は {{domxref("Window")}} インターフェイスの読み取り専用のプロパティであり、現在の `window` に関連付けられた {{domxref("Navigation")}} オブジェクトを返します。
 

@@ -1,49 +1,52 @@
 ---
 title: "console : méthode statique timeEnd()"
+short-title: timeEnd()
 slug: Web/API/console/timeEnd_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: e61741cfd9f4758eb36694246364ad58e1e8dc56
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.timeEnd()`** arrête un chronomètre qui avait été démarré à l'aide de [`console.time()`](/fr/docs/Web/API/console/time_static).
+La méthode statique **`console.timeEnd()`** arrête un chronomètre qui a démarré à l'aide de {{DOMxRef("console/time_static", "console.time()")}}.
 
-Voir [la section sur les chronomètres de la documentation de `console`](/fr/docs/Web/API/console#chronomètres) pour plus de détails et d'exemples.
-
-{{AvailableInWorkers}}
+Voir [Chronomètres](/fr/docs/Web/API/console#chronomètres) dans la documentation pour plus de détails et d'exemples.
 
 ## Syntaxe
 
 ```js-nolint
-timeEnd()
-timeEnd(libelle)
+console.timeEnd()
+console.timeEnd(label)
 ```
 
 ### Paramètres
 
-- `libelle` {{optional_inline}}
-  - : Une chaîne de caractères qui représente le nom à donner au chronomètre. Lorsque le chronomètre associé est arrêté, la durée écoulée (exprimée en millisecondes) est affichée dans la console avec une indication que la mesure est terminée. Si cet argument est omis, le libellé `"default"` sera utilisé.
+- `label` {{Optional_Inline}}
+  - : Une chaîne de caractères représentant le nom du chronomètre à arrêter. Une fois arrêté, le temps écoulé est automatiquement affiché dans la console avec une indication que le chronomètre est terminé. Si omis, le libellé «&nbsp;default&nbsp;» est utilisé.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
+
+## Description
+
+Les outils de développement peuvent également inclure l'intervalle entre `console.time()` et `console.timeEnd()` dans un enregistrement de performance. Ce comportement de profilage est séparé de la sortie de la console et n'est pas défini par l'API Console. Pour des entrées de chronométrage standard accessibles à JavaScript, utilisez {{DOMxRef("Performance.mark", "performance.mark()")}} et {{DOMxRef("Performance.measure", "performance.measure()")}}.
 
 ## Exemples
 
 ```js
-console.time("ma mesure de temps");
+console.time("temps de réponse");
 alert("Cliquez pour continuer");
-console.timeLog("ma mesure de temps");
-alert("Faire d'autres trucs…");
-console.timeEnd("ma mesure de temps");
+console.timeLog("temps de réponse");
+alert("Faire un tas d'autres choses…");
+console.timeEnd("temps de réponse");
 ```
 
-Avec le fragment de code ci-avant, on affichera le temps écoulé après que la personne a fermé la première fenêtre modale, puis le temps total pris pour fermer les deux fenêtres&nbsp;:
+La sortie de l'exemple ci-dessus montre le temps pris par l'utilisateur·ice pour fermer la première boîte d'alerte, suivi du temps cumulé qu'il a fallu pour que l'utilisateur·ice ferme les deux alertes&nbsp;:
 
-![L'affichage produit par le chronomètre dans la console de Firefox](timer_output.png)
+![Rendu d'un chronomètre dans la console Firefox](timer_output.png)
 
-On notera que le nom du chronomètre est affiché avec la durée lors de l'appel à `timeLog()`, puis lors de l'arrêt. Quand on appelle `timeEnd()`, on a en plus le message «&nbsp;chronomètre arrêté&nbsp;» qui précise que le chronomètre est terminé.
+Notez que le nom du chronomètre est affiché lorsque la valeur du chronomètre est enregistrée à l'aide de `console.timeLog()` et à nouveau lorsqu'il est arrêté. De plus, l'appel à `console.timeEnd()` comporte l'information supplémentaire, «&nbsp;chronomètre arrêté&nbsp;» pour indiquer clairement que le chronomètre ne suit plus le temps.
 
 ## Spécifications
 
@@ -55,5 +58,11 @@ On notera que le nom du chronomètre est affiché avec la durée lors de l'appel
 
 ## Voir aussi
 
-- [`console.time()`](/fr/docs/Web/API/console/time_static)
-- [`console.timeLog()`](/fr/docs/Web/API/console/timeLog_static)
+- Voir {{DOMxRef("console/timeLog_static", "console.timeLog()")}} pour plus d'exemples
+- La méthode statique {{DOMxRef("console/time_static", "console.time()")}}
+- La méthode statique {{DOMxRef("console/timeStamp_static", "console.timeStamp()")}}
+- La méthode statique {{DOMxRef("Performance.mark", "performance.mark()")}}
+- La méthode statique {{DOMxRef("Performance.measure", "performance.measure()")}}
+- [La documentation de Microsoft Edge pour `console.timeEnd()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#timeend)
+- [La documentation de Node.js pour `console.timeEnd()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consoletimeendlabel)
+- [La documentation de Google Chrome pour `console.timeEnd()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#timeend)

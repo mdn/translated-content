@@ -3,7 +3,7 @@ title: Propriété CSS `position-anchor`
 short-title: position-anchor
 slug: Web/CSS/Reference/Properties/position-anchor
 l10n:
-  sourceCommit: 31086145b865d6c5c2fec3ba700fd424d57fdf42
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 La propriété [CSS](/fr/docs/Web/CSS) **`position-anchor`** définit le nom de l'ancre de **l'élément d'ancrage** pour un élément positionné.
@@ -39,7 +39,7 @@ position-anchor: unset;
   - : L'élément positionné n'est pas associé à un élément d'ancrage.
 
 - {{CSSxRef("dashed-ident")}}
-  - : Le nom de l'élément d'ancrage auquel associer l'élément positionné, tel qu'indiqué dans la propriété {{CSSxRef("anchor-name")}} de l'élément d'ancrage. Cela est connu sous le nom de **spécificateur d'ancrage par défaut**.
+  - : Le nom de l'élément d'ancrage auquel associer l'élément positionné, tel qu'indiqué dans la propriété {{CSSxRef("anchor-name")}} de l'élément d'ancrage. C'est connu sous le nom de **spécificateur d'ancrage par défaut**.
 
 - `match-parent`
   - : Utilise le même élément d'ancrage par défaut que l'élément parent, ou l'élément d'origine si c'est un {{Glossary("Pseudo-element", "pseudo-élément")}}, à condition que ce soit un élément d'ancrage acceptable (c'est-à-dire [faisant partie de l'arbre](/fr/docs/Web/CSS/Reference/Selectors/Pseudo-elements#les_pseudo-éléments_conformes_à_larborescence)). Sinon, il n'a pas d'élément d'ancrage par défaut.
@@ -57,6 +57,8 @@ S'il y a plusieurs éléments d'ancrage avec le même nom d'ancrage listé dans 
 Pour annuler une association précédemment établie entre un élément positionné et un élément d'ancrage, vous pouvez définir la valeur de `position-anchor` de l'élément positionné sur `none`.
 
 Pour attacher un élément positionné à son ancre, il doit être placé par rapport à un élément d'ancrage en utilisant une fonctionnalité de positionnement d'ancrage, telle que la fonction {{CSSxRef("anchor()")}} (définie comme valeur sur les {{Glossary("inset properties", "propriétés d'encart")}}) ou la propriété {{CSSxRef("position-area")}}.
+
+Lors du positionnement d'éléments par rapport à des [ancres implicites](/fr/docs/Web/CSS/Guides/Anchor_positioning/Using#associer_implicitement_une_ancre) en utilisant `anchor()`, définissez `position-anchor: auto` sur l'élément positionné par rapport à l'ancre pour opter pour l'association implicite. Voir [Positionnement de l'ancre de la fenêtre contextuelle](/fr/docs/Web/API/Popover_API/Using#positionnement_dancrage_des_fenêtres_contextuelles) pour plus d'informations.
 
 Si l'ancre associée est masquée, par exemple avec {{CSSxRef("display", "display: none")}} ou {{CSSxRef("visibility", "visibility: hidden")}}, ou si elle fait partie des [contenus ignorés](/fr/docs/Web/CSS/Guides/Containment/Using#ignorer_son_contenu) d'un autre élément en raison de la définition de {{CSSxRef("content-visibility", "content-visibility: hidden")}} sur celui-ci, l'élément positionné par rapport à l'ancre n'est pas affiché.
 
@@ -157,7 +159,7 @@ body {
 }
 ```
 
-Each of the positioned elements is given a `position-anchor` property with a value matching one of the two anchor names. The positioned elements are then given anchor-relative positioning information using a combination of inset, alignment, and margin properties.
+Chacun des éléments positionnés se voit attribuer une propriété `position-anchor` avec une valeur correspondant à l'un des deux noms d'ancre. Les éléments positionnés reçoivent ensuite des informations de positionnement relatives à l'ancre en utilisant une combinaison de propriétés inset, alignment et margin.
 
 ```css hidden
 .boite-information {
@@ -200,7 +202,7 @@ const selecteur2 = document.querySelector("#selecteur-ancre-ancre2");
 // Obtenir des références à toutes les ancres dans un NodeList (semblable à un tableau)
 const ancres = document.querySelectorAll("#conteneur-ancres > div");
 
-// Définir le même gestionnaire d'événements de changement sur les deux menus select
+// Définir le même gestionnaire d'évènements de changement sur les deux menus select
 selecteur1.addEventListener("change", changerNomAncre);
 selecteur2.addEventListener("change", changerNomAncre);
 
@@ -311,7 +313,7 @@ La sortie est ancrée au curseur. Modifiez la valeur et la sortie reste au-dessu
 {{EmbedLiveSample("Utiliser le curseur d'une plage comme ancre", "100%", 225)}}
 
 > [!NOTE]
-> Le positionnement par ancre CSS pour cette démonstration ne fonctionne actuellement pas dans Firefox. Le curseur de la glissière peut être ciblé avec le pseudo-élément {{CSSxRef("::-moz-range-thumb")}} dans Firefox, mais il n'est actuellement pas disponible en tant qu'ancre (voir [bogue Firefox 1993699 <sup>(angl.)</sup>](https://bugzil.la/1993699)).
+> Le positionnement par une ancre CSS pour cette démonstration ne fonctionne actuellement pas dans Firefox. Le curseur de la glissière peut être ciblé avec le pseudo-élément {{CSSxRef("::-moz-range-thumb")}} dans Firefox, mais il n'est actuellement pas disponible en tant qu'ancre (voir [bogue Firefox 1993699 <sup>(angl.)</sup>](https://bugzil.la/1993699)).
 
 ## Spécifications
 
@@ -326,5 +328,5 @@ La sortie est ancrée au curseur. Modifiez la valeur et la sortie reste au-dessu
 - La propriété {{CSSxRef("anchor-name")}}
 - La propriété {{CSSxRef("anchor-scope")}}
 - L'attribut HTML [`anchor`](/fr/docs/Web/HTML/Reference/Global_attributes/anchor)
-- Le module [de positionnement par ancre CSS anchor positioning](/fr/docs/Web/CSS/Guides/Anchor_positioning)
-- Le guide [d'utilisation du positionnement par ancre CSS](/fr/docs/Web/CSS/Guides/Anchor_positioning/Using)
+- Le module [de positionnement par une ancre CSS](/fr/docs/Web/CSS/Guides/Anchor_positioning)
+- Le guide [d'utilisation du positionnement par une ancre CSS](/fr/docs/Web/CSS/Guides/Anchor_positioning/Using)

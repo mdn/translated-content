@@ -6,7 +6,7 @@ l10n:
   sourceCommit: ed8b0abcd17844e033c2af350e7d2b314ca56ac4
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 `setParameter()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、このプロセッサーでインポートされたスタイルシート内の引数（`<xsl:param>`）の値を設定します。
 

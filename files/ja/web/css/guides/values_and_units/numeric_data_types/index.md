@@ -2,7 +2,7 @@
 title: 数値データ型
 slug: Web/CSS/Guides/Values_and_units/Numeric_data_types
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 CSS 宣言はすべて、プロパティと値のペアから成っています。値には、単一のキーワード、整数、関数、異なる型の組み合わせなど、プロパティに応じてさまざまなデータ型を含めることがあります。また、値には単位を持つものもあれば、持たないものもあります。数値データ型には {{cssxref("&lt;integer&gt;")}}、{{cssxref("&lt;number&gt;")}}、{{cssxref("&lt;dimension&gt;")}}、{{cssxref("&lt;percentage&gt;")}} の値があります。このガイドは数値データ型の概要です。より詳細な情報については、各値の型に対応するページを参照してください。
