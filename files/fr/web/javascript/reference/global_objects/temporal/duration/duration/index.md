@@ -3,7 +3,7 @@ title: Constructeur Temporal.Duration()
 short-title: Temporal.Duration()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/Duration/Duration
 l10n:
-  sourceCommit: 4c5b1bd7b5f9142c4c53ab6321e19bfdfaf1ddda
+  sourceCommit: c44f591049bc129b356acb0a9ce281974c035113
 ---
 
 Le constructeur **`Temporal.Duration()`** crée des objets {{JSxRef("Temporal.Duration")}}.

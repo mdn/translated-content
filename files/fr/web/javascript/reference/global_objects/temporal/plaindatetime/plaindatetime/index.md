@@ -3,7 +3,7 @@ title: Constructeur Temporal.PlainDateTime()
 short-title: Temporal.PlainDateTime()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/PlainDateTime/PlainDateTime
 l10n:
-  sourceCommit: 76c2e04d720aa8260ba7d75788ed96776aac35c6
+  sourceCommit: c44f591049bc129b356acb0a9ce281974c035113
 ---
 
 Le constructeur **`Temporal.PlainDateTime()`** crée des objets {{JSxRef("Temporal.PlainDateTime")}}.

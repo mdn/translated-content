@@ -3,7 +3,7 @@ title: "RegExp : propriété unicodeSets"
 short-title: unicodeSets
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets
 l10n:
-  sourceCommit: 9fac65196ac2b9a26afabbcb7f14fd58621916ae
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`unicodeSets`** des instances de {{JSxRef("RegExp")}} retourne si l'indicateur `v` est utilisé ou non avec cette expression rationnelle.
@@ -35,6 +35,8 @@ Certaines expressions rationnelles valides en mode `u` deviennent invalides en m
 > Le mode `v` n'interprète pas les grappes de graphèmes comme des caractères uniques&nbsp;; elles restent constituées de plusieurs points de code. Par exemple, `/[🇺🇳]/v` peut toujours correspondre à `"🇺"`.
 
 L'accesseur définit `unicodeSets` sur `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.unicodeSets === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 ## Exemples
 
