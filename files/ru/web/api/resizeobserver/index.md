@@ -1,8 +1,6 @@
 ---
 title: ResizeObserver
 slug: Web/API/ResizeObserver
-page-type: web-api-interface
-browser-compat: api.ResizeObserver
 l10n:
   sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
