@@ -1,74 +1,75 @@
 ---
-title: "SyntaxError: unterminated string literal"
+title: "SyntaxError: string literal contains an unescaped line break"
 slug: Web/JavaScript/Reference/Errors/String_literal_EOL
-original_slug: Web/JavaScript/Reference/Errors/Unterminated_string_literal
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;string literal contains an unescaped line break&nbsp;» se produit lorsqu'il existe un [littéral de chaîne de caractères](/fr/docs/Web/JavaScript/Guide/Grammar_and_types#littéral_de_chaîne_de_caractères) non terminé quelque part. Les littéraux de chaînes de caractères doivent être délimités par des guillemets simples (`'`) ou des guillemets doubles (`"`) et ne peuvent pas s'étendre sur plusieurs lignes.
 
 ## Message
 
-```
-SyntaxError: Unterminated string constant (Edge)
-SyntaxError: unterminated string literal (Firefox)
+```plain
+SyntaxError: Invalid or unexpected token (basé sur le moteur V8)
+SyntaxError: '' string literal contains an unescaped line break (Firefox)
+SyntaxError: Unexpected EOF (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-Une chaîne de caractères ({{jsxref("String")}}) n'est pas bien délimitée quelque part. Les littéraux de chaînes de caractères doivent être délimités par des simples quotes (') ou par des doubles quotes ("). [Les séquences d'échappement](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#échappement_des_caractères) permet de représenter dans ces chaînes de caractères. Pour réparer cette erreur :
+Il y a un [littéral de chaîne de caractères](/fr/docs/Web/JavaScript/Guide/Grammar_and_types#littéral_de_chaîne_de_caractères) non terminé quelque part. Les littéraux de chaînes de caractères doivent être délimités par des guillemets simples (`'`) ou des guillemets doubles (`"`) et JavaScript ne fait pas de distinction entre les chaînes de caractères délimitées par des guillemets simples et celles délimitées par des guillemets doubles.
+Les [séquences d'échappement](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#séquences_déchappement) fonctionnent dans les chaînes de caractères créées avec des guillemets simples ou des guillemets doubles.
+Pour corriger cette erreur, vérifiez que&nbsp;:
 
-- Vérifiez que la chaîne est bien délimitée au début et à la fin par des doubles quotes ou par des simples quotes,
-- Vérifiez que les caractères spéciaux de la chaîne ont bien été échappés,
-- Vérifiez que le littéral est bien découpé pour gérer plusieurs lignes (si c'est le cas).
+- vous avez des guillemets ouvrantes et fermantes (simples ou doubles) pour votre littéral de chaîne de caractères,
+- vous avez correctement échappé votre littéral de chaîne de caractères,
+- votre littéral de chaîne de caractères n'est pas divisé sur plusieurs lignes.
 
 ## Exemples
 
-### Gérer plusieurs lignes
+### Lignes multiples
 
-En JavaScript, on ne peut pas écrire une chaîne simple sur plusieurs lignes comme ceci :
+Vous ne pouvez pas écrire une chaîne de caractères sur plusieurs lignes comme ceci en JavaScript&nbsp;:
 
-```js example-bad
-var longString = "This is a very long string which needs
-                  to wrap across multiple lines because
-                  otherwise my code is unreadable.";
+```js-nolint example-bad
+const longueChaineCaracteres = "C'est une très longue chaîne de
+                caractères qui nécessite de s'étendre sur plusieurs
+                lignes parce que sinon mon code est illisible.";
 // SyntaxError: unterminated string literal
 ```
 
-Pour écrire une chaîne sur plusieurs lignes, on pourra utiliser :
-
-- [L'opérateur +](</fr/docs/Web/JavaScript/Reference/Operators#Addition_()>),
-- Une barre oblique inversée ("\\")
-- [Des littéraux de gabarits](/fr/docs/Web/JavaScript/Reference/Template_literals)
-
-Voici la première variante avec l'opérateur de concaténation :
+À la place, utilisez l'opérateur [+](/fr/docs/Web/JavaScript/Reference/Operators/Addition), une barre oblique inversée ou les [littéraux de gabarits](/fr/docs/Web/JavaScript/Reference/Template_literals).
+La variante avec l'opérateur `+` ressemble à ceci&nbsp;:
 
 ```js example-good
-var longString =
-  "This is a very long string which needs " +
-  "to wrap across multiple lines because " +
-  "otherwise my code is unreadable.";
+const longueChaineCaracteres =
+  "C'est une très longue chaîne de caractères qui nécessite " +
+  "de s'étendre sur plusieurs lignes parce que " +
+  "sinon mon code est illisible.";
 ```
 
-Sinon, on peut utiliser une barre oblique inversée à la fin de chaque ligne pour indiquer qu'elle continue sur la ligne suivante. Attention, il faudra qu'il n'y ait aucun espace ou autre caractère après la barre oblique (il peut bien entendu y avoir un saut de ligne) :
+Ou vous pouvez utiliser le caractère barre oblique inversée («&nbsp;\\&nbsp;») à la fin de chaque ligne pour indiquer que la chaîne de caractères se poursuit sur la ligne suivante. Assurez-vous qu'il n'y a pas d'espace ou d'autre caractère après la barre oblique inversée (sauf pour un saut de ligne), ou comme indentation&nbsp;; sinon ça ne fonctionne pas. Cette forme ressemble à ceci&nbsp;:
 
 ```js example-good
-var longString =
-  "This is a very long string which needs \
-to wrap across multiple lines because \
-otherwise my code is unreadable.";
+const longueChaineCaracteres =
+  "C'est une très longue chaîne de caractères qui nécessite \
+de s'étendre sur plusieurs lignes parce que \
+sinon mon code est illisible.";
 ```
 
-On pourra également utiliser [les littéraux de gabarits](/fr/docs/Web/JavaScript/Reference/Template_literals) qui sont pris en charge par les environnement ECMAScript 2015 :
+Une autre possibilité est d'utiliser les [littéraux de gabarits](/fr/docs/Web/JavaScript/Reference/Template_literals).
 
 ```js example-good
-var longString = `This is a very long string which needs
-                  to wrap across multiple lines because
-                  otherwise my code is unreadable.`;
+const longueChaineCaracteres = `C'est une très longue chaîne de
+caractères qui nécessite de s'étendre sur plusieurs lignes parce
+que sinon mon code est illisible.`;
 ```
 
 ## Voir aussi
 
-- {{jsxref("String")}}
+- [Les littéraux de chaîne de caractères](/fr/docs/Web/JavaScript/Guide/Grammar_and_types#littéral_de_chaîne_de_caractères)
 - [Les littéraux de gabarits](/fr/docs/Web/JavaScript/Reference/Template_literals)
