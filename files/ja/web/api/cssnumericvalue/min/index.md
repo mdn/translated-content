@@ -3,7 +3,7 @@ title: CSSNumericValue.min()
 slug: Web/API/CSSNumericValue/min
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`min()`** は {{domxref('CSSNumericValue')}} インターフェイスのメソッドで、渡された値のうちで最も小さい値を返します。渡された値は同じ型でなければなりません。
 

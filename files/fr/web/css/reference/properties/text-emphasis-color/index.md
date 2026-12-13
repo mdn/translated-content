@@ -3,7 +3,7 @@ title: Propriété CSS `text-emphasis-color`
 short-title: text-emphasis-color
 slug: Web/CSS/Reference/Properties/text-emphasis-color
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 La propriété [CSS](/fr/docs/Web/CSS) **`text-emphasis-color`** définit la couleur utilisée pour dessiner les marques d'emphase. Celle-ci peut être définie grâce à la propriété raccourcie {{CSSxRef("text-emphasis")}}.
@@ -66,8 +66,10 @@ text-emphasis-color: unset;
 
 ### Valeurs
 
+Cette propriété est définie comme une valeur `<color>`&nbsp;:
+
 - `<color>`
-  - : Définit la couleur des marques d'emphase. Si aucune couleur n'est définie, la valeur par défaut sera `currentColor`.
+  - : Définit la couleur des marques d'emphase. Si aucune couleur n'est définie, la valeur par défaut est `currentColor`.
 
 ## Définition formelle
 
@@ -81,6 +83,14 @@ text-emphasis-color: unset;
 
 ### Emphase avec une couleur et un caractère personnalisé
 
+#### HTML
+
+```html
+<p>Voici un exemple&nbsp;:</p>
+
+<em>Voici des marques d'emphase&nbsp;!</em>
+```
+
 #### CSS
 
 ```css
@@ -88,14 +98,6 @@ em {
   text-emphasis-color: green;
   text-emphasis-style: "*";
 }
-```
-
-#### HTML
-
-```html
-<p>Voici un exemple&nbsp;:</p>
-
-<em>Voici des marques d'emphase&nbsp;!</em>
 ```
 
 #### Résultat

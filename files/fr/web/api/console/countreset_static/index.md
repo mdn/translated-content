@@ -1,54 +1,49 @@
 ---
 title: "console : méthode statique countReset()"
+short-title: countReset()
 slug: Web/API/console/countReset_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.countReset()`** permet de réinitialiser le compteur utilisé avec [`console.count()`](/fr/docs/Web/API/console/count_static).
-
-{{AvailableInWorkers}}
+La méthode statique **`console.countReset()`** réinitialise le compteur utilisé avec {{DOMxRef("console/count_static", "console.count()")}}.
 
 ## Syntaxe
 
 ```js-nolint
-countReset()
-countReset(libelle)
+console.countReset()
+console.countReset(label)
 ```
 
 ### Paramètres
 
-- `libelle` {{optional_inline}}
-  - : Une chaîne de caractères. Si cet argument est fourni, `countReset()` remet à zéro le compteur associé à ce libellé. Si l'argument est absent, `countReset()` remet à zéro le compteur par défaut.
+- `label` {{Optional_Inline}}
+  - : Une chaîne de caractères. Si fourni, `countReset()` réinitialise le compteur associé à ce libellé à 0. Si omis, `countReset()` réinitialise le compteur par défaut à 0.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
 
 ## Exemples
 
-Prenons le code suivant par exemple&nbsp;:
+Par exemple, étant donné le code suivant&nbsp;:
 
 ```js
-let personne = "";
-
-function salutations() {
+function salutation(utilisateur) {
   console.count();
-  return `Coucou ${personne}`;
+  return `salut ${utilisateur}`;
 }
 
-personne = "bob";
-salutations();
-personne = "alice";
-salutations();
-salutations();
+salutation("olivier");
+salutation("camille");
+salutation("camille");
 console.count();
 console.countReset();
 ```
 
-La console affichera ce qui suit&nbsp;:
+Le résultat dans la console est le suivant&nbsp;:
 
 ```plain
 "default: 1"
@@ -58,38 +53,34 @@ La console affichera ce qui suit&nbsp;:
 "default: 0"
 ```
 
-On voit que l'appel à `console.counterReset()` réinitialise la valeur du compteur par défaut à 0.
+Notez que l'appel à `console.counterReset()` réinitialise la valeur du compteur par défaut à 0.
 
-Si on passe la variable `personne` en paramètre pour le libellé (ici d'abord avec `"bob"`, puis avec `"alice"`)&nbsp;:
+Si nous passons la variable `utilisateur` à l'argument `label` avec la chaîne de caractères «&nbsp;olivier&nbsp;» lors du premier appel à `console.count()`, et la chaîne de caractères «&nbsp;camille&nbsp;» lors du second&nbsp;:
 
 ```js
-let personne = "";
-
-function salutations() {
-  console.count(personne);
-  return `Coucou ${personne}`;
+function salutation(utilisateur) {
+  console.count(utilisateur);
+  return `salut ${utilisateur}`;
 }
 
-personne = "bob";
-salutations();
-personne = "alice";
-salutations();
-salutations();
-console.countReset("bob");
-console.count("alice");
+salutation("olivier");
+salutation("camille");
+salutation("camille");
+console.countReset("olivier");
+console.count("camille");
 ```
 
-On obtiendra le résultat suivant&nbsp;:
+Nous obtenons le résultat suivant&nbsp;:
 
 ```plain
-"bob: 1"
-"alice: 1"
-"alice: 2"
-"bob: 0"
-"alice: 3"
+"olivier: 1"
+"camille: 1"
+"camille: 2"
+"olivier: 0"
+"camille: 3"
 ```
 
-En réinitialisant la valeur du compteur `"bob"`, on ne modifie pas pour autant le compteur `"alice"`.
+En réinitialisant la valeur du compteur `"olivier"`, on ne modifie pas pour autant le compteur `"camille"`.
 
 ## Spécifications
 
@@ -98,3 +89,9 @@ En réinitialisant la valeur du compteur `"bob"`, on ne modifie pas pour autant 
 ## Compatibilité des navigateurs
 
 {{Compat}}
+
+## Voir aussi
+
+- [La documentation de Microsoft Edge pour `console.countReset()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#countreset)
+- [La documentation de Node.js pour `console.countReset()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#countresetlabel)
+- [La documentation de Google Chrome pour `console.countReset()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#countreset)

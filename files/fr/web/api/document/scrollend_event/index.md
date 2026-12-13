@@ -3,7 +3,7 @@ title: "Document : évènement scrollend"
 short-title: scrollend
 slug: Web/API/Document/scrollend_event
 l10n:
-  sourceCommit: a7265fc3effa7c25b9997135104370c057a65293
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 {{APIRef("CSSOM view API")}}
@@ -19,11 +19,15 @@ Pour détecter lorsque le défilement à l'intérieur d'un élément est termin�
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènements.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("scrollend", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onscrollend = (event) => { }
 ```
 
@@ -72,18 +76,18 @@ Lorsque l'utilisateur·ice arrête de faire défiler, l'évènement `scrollend` 
   <div class="box"></div>
   <div class="box"></div>
 </div>
-<p id="output">En attente des événements de défilement...</p>
+<p id="output">En attente des évènements de défilement...</p>
 ```
 
 ```js
 const output = document.querySelector("p#output");
 
 document.addEventListener("scroll", (event) => {
-  output.textContent = "Événement de défilement du document déclenché !";
+  output.textContent = "Évènement de défilement du document déclenché !";
 });
 
 document.addEventListener("scrollend", (event) => {
-  output.textContent = "Événement de fin de défilement du document déclenché !";
+  output.textContent = "Évènement de fin de défilement du document déclenché !";
 });
 ```
 
@@ -93,7 +97,7 @@ document.addEventListener("scrollend", (event) => {
 
 L'exemple suivant montre comment utiliser la propriété de gestionnaire d'évènements `scrollend` pour détecter lorsque l'utilisateur·ice a arrêté de faire défiler le document.
 Dans l'exemple, il y a du contenu dans le cadre intégrée qui est plus grand et plus large que le cadre intégré elle-même, donc le défilement à l'intérieur de le cadre intégré dans les deux directions est possible.
-Cela s'appuie sur le premier exemple, mais utilise `document.onscrollend` au lieu d'un écouteur d'évènements&nbsp;:
+Cela s'appuie sur le premier exemple, mais utilise `document.onscrollend` au lieu d'un écouteur d'évènements (notez que cela remplace les autres écouteurs d'évènements ajoutés avec `onscroll` et `onscrollend`, le cas échéant)&nbsp;:
 
 ```css hidden
 * {
@@ -128,16 +132,16 @@ Cela s'appuie sur le premier exemple, mais utilise `document.onscrollend` au lie
   <div class="box"></div>
   <div class="box"></div>
 </div>
-<p id="output">En attente des événements de défilement...</p>
+<p id="output">En attente des évènements de défilement...</p>
 ```
 
 ```js
 document.onscroll = (event) => {
-  output.textContent = "Événement de défilement du document déclenché !";
+  output.textContent = "Évènement de défilement du document déclenché !";
 };
 
 document.onscrollend = (event) => {
-  output.textContent = "Événement de fin de défilement du document déclenché !";
+  output.textContent = "Évènement de fin de défilement du document déclenché !";
 };
 ```
 

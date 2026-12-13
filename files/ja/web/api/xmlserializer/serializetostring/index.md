@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 87a9f73c410c9b9e91300695c8aa4931367243fb
 ---
 
-{{APIRef("DOM Parsing")}}
+{{APIRef("HTML DOM")}}
 
 {{domxref("XMLSerializer")}} の **`serializeToString()`** メソッドは、指定された {{Glossary("DOM")}} ツリーを表す {{Glossary("XML")}} 形式の文字列を構築します。
 

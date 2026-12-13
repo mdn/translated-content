@@ -1,13 +1,15 @@
 ---
-title: Notification.vibrate
+title: "Notification: vibrate プロパティ"
+short-title: vibrate
 slug: Web/API/Notification/vibrate
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: 85577061e99da7082b48263fa19f9b1ef4187eda
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{SecureContext_Header}}{{SeeCompatTable}}
+{{APIRef("Web Notifications")}}{{SecureContext_Header}} {{AvailableInWorkers}}{{non-standard_header}}
 
-`vibrate` は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、通知が発行されたときに端末のバイブレーションハードウェアが出力する[バイブレーションパターン](/ja/docs/Web/API/Vibration_API#vibration_patterns)を指定します。これは {{domxref("Notification.Notification","Notification()")}} コンストラクターの `vibrate` オプションで指定されます。
+**`vibrate`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、通知が発生したときに端末のバイブレーション機器が出力する[バイブレーションパターン](/ja/docs/Web/API/Vibration_API#vibration_patterns)を指定します。
+これは {{domxref("Notification.Notification","Notification()")}} コンストラクターの `vibrate` オプションで指定します。
 
 ## 値
 
@@ -15,17 +17,18 @@ l10n:
 
 ## 例
 
-次のスニペットは、端末の振動も発生させるような通知を作成するためのものです。シンプルな `options` オブジェクトが作成され、`Notification()` コンストラクターを使用して、通知が発行されます。
+次のスニペットは、端末の振動も発生させる通知を作成します。
+シンプルな `options` オブジェクトを生成し、`Notification()` コンストラクターを使用して通知を発生させます。
 
 ```js
 const options = {
-  body: "Do you like my body?",
+  body: "コードの提出に対して、新しいレビューコメントが 3 件追加されました。",
   vibrate: [200, 100, 200],
 };
 
-const n = new Notification("Test notification", options);
+const n = new Notification("レビューに関する新しいアクティビティ", options);
 
-console.log(n.vibrate); // should log [200,100,200]
+console.log(n.vibrate); // [200,100,200] とログ出力されるはず
 ```
 
 ## 仕様書

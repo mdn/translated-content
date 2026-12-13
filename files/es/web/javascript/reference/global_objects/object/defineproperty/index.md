@@ -52,7 +52,7 @@ Un descriptor de datos tiene además las siguientes claves opcionales:
   - : El valor asociado a la propiedad. Puede ser cualquier tipo valido de JavaScript (number, object, function, etc).
     **Por defecto es {{jsxref("undefined")}}.**
 - `writable`
-  - : `true` Indica si el valor de la propiedad puede modificarse con el {{jsxref("Operators", "operador de asignación", "Assignment_operators", 1)}}.
+  - : `true` Indica si el valor de la propiedad puede modificarse con el {{jsxref("Operators", "operador de asignación", "#Assignment_operators", 1)}}.
     **Defaults to `false`.**
 
 Un descriptor de acceso además tiene las siguientes claves opcionales:
@@ -328,8 +328,8 @@ console.log(instance.myname); // this is my name string
 - {{jsxref("Object.defineProperties()")}}
 - {{jsxref("Object.propertyIsEnumerable()")}}
 - {{jsxref("Object.getOwnPropertyDescriptor()")}}
-- {{jsxref("Object.prototype.watch()")}}
-- {{jsxref("Object.prototype.unwatch()")}}
+- `Object.prototype.watch()`
+- `Object.prototype.unwatch()`
 - {{jsxref("Functions/get", "get")}}
 - {{jsxref("Functions/set", "set")}}
 - {{jsxref("Object.create()")}}
