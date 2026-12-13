@@ -2,7 +2,7 @@
 title: Macros de enlace
 slug: MDN/Writing_guidelines/Page_structures/Links
 l10n:
-  sourceCommit: 94e900db86109d76e8a1e120e3b135db0d543c87
+  sourceCommit: c37d4a5c0a0e464242d54ee7378d8adb2c9c5a4f
 ---
 
 MDN ofrece numerosas macros para crear enlaces siempre actualizados a su contenido. En esta guía, aprenderás sobre las macros de referencia cruzada de MDN, las cuales puedes usar para incluir un único enlace a otra página o una lista de enlaces a todas las subpáginas de un documento.
@@ -20,7 +20,7 @@ MDN ofrece macros que crean una lista de enlaces:
 - [`\{{QuickLinksWithSubpages()}}`](https://github.com/mdn/rari/blob/main/crates/rari-doc/src/templ/templs/quick_links_with_subpages.rs)
   - : Crea un conjunto de enlaces rápidos usando las páginas secundarias de la página actual (o de la página especificada) como destinos. Esto crea listas jerárquicas de hasta dos niveles de profundidad. Los títulos de las páginas se utilizan como texto del enlace y sus resúmenes como información emergente (tooltips).
 
-Por ejemplo, para incluir una lista ordenada de enlaces que incluya esta página y sus páginas relacionadas, escribe lo siguiente:
+Por ejemplo, para incluir una lista ordenada de enlaces que incluya esta página y sus páginas hermanas, escribe lo siguiente:
 
 ```md
 \{{ListSubpagesForSidebar("/es/docs/MDN/Writing_guidelines/Page_structures/Macros", 1)}}
@@ -53,7 +53,7 @@ Por eso, usar macros para agregar enlaces es rápido y fácil.
 
 ### Personalizar el texto visible
 
-Por defecto, el texto visible del enlace es el primer parámetro que se pasa a la macro. Para mostrar un texto diferente, usa el segundo parámetro. Por ejemplo, `\{{JSxRef("Array")}}` genera {{JSxRef("Array")}}. Para mostrar una variación de ese texto, usa `\{{JSxRef("Array", "JavaScript arrays")}}`, que genera {{JSxRef("Array", "JavaScript arrays")}}. Notarás que el enlace resultante tiene formato de código debido al comportamiento por defecto de la macro. Consulta la sección [Desactivar el formato de código](#disabling_code_formatting) para ver cómo omitir el estilo de código.
+Por defecto, el texto visible del enlace es el primer parámetro que se pasa a la macro. Para mostrar un texto diferente, usa el segundo parámetro. Por ejemplo, `\{{JSxRef("Array")}}` genera {{JSxRef("Array")}}. Para mostrar una variación de ese texto, usa `\{{JSxRef("Array", "JavaScript arrays")}}`, que genera {{JSxRef("Array", "JavaScript arrays")}}. Notarás que el enlace resultante tiene formato de código debido al comportamiento por defecto de la macro. Consulta la sección [Desactivar el formato de código](#desactivar_el_formato_de_código) para ver cómo omitir el estilo de código.
 
 ### Enlazar a páginas anidadas
 
@@ -75,7 +75,7 @@ Por ejemplo:
 - `\{{CSSxRef("pow")}}` enlaza a la página de la función en `Web/CSS/Reference/Values/pow`.
 - `\{{CSSxRef("<color>")}}` enlaza a la página del tipo de dato en `Web/CSS/Reference/Values/color_value`.
 
-Al igual que la macro `HTMLElement`, la macro `CSSxRef` añade el estilo adecuado al texto del enlace según el tipo de característica. Así, `\{{CSSxRef("acos")}}` añade corchetes angulares al texto del enlace resultante, como en {{CSSxRef("acos")}}.
+Al igual que la macro `HTMLElement`, la macro `CSSxRef` añade el estilo adecuado al texto del enlace según el tipo de característica. Así, `\{{CSSxRef("acos")}}` añade paréntesis al texto del enlace resultante, como en {{CSSxRef("acos")}}.
 
 Otros comportamientos de la macro `CSSxRef` que vale la pena mencionar incluyen:
 
@@ -122,4 +122,4 @@ Por ejemplo, `\{{CSSxRef("background-color")}}` crea el enlace "{{CSSxRef("backg
 
 - [Uso de macros](/es/docs/MDN/Writing_guidelines/Page_structures/Macros)
 - [Macros usadas comúnmente](/es/docs/MDN/Writing_guidelines/Page_structures/Macros/Commonly_used_macros), incluidas las macros de BCD (`\{{Compat}}`) y las macros de especificaciones (`\{{Specifications}}`).
-- [Guía de banners y avisos](/es/docs/MDN/Writing_guidelines/Page_structures/Banners_and_notices), que incluye las macros `\{{SeeCompatTable}}`, `\{{Deprecated_Header}}` y `\{{SecureContext_Header}}`.
+- [Guía de banners y avisos](/es/docs/MDN/Writing_guidelines/Page_structures/Banners_and_notices), que incluye las macros `\{{SeeCompatTable}}` y `\{{SecureContext_Header}}`.

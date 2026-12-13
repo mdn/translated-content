@@ -2,12 +2,12 @@
 title: <xsl:output>
 slug: Web/XML/XSLT/Reference/Element/output
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:output>` 要素は出力文書の特性を制御します。 Netscape で正しく機能するには、 method 属性を持つこの要素を使用する必要があります。 7.0 より `method="text"` は期待通りに機能します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:output

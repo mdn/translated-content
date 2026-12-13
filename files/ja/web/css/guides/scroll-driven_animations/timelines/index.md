@@ -2,7 +2,7 @@
 title: スクロール駆動アニメーションのタイムライン
 slug: Web/CSS/Guides/Scroll-driven_animations/Timelines
 l10n:
-  sourceCommit: 11d748f9e217b6a9fd16291d7815a6f803f0136d
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 一般的な UI パターンには、ユーザーがページを縦方向または横方向にスクロールする際にアニメーションする要素が含まれます。これらの「スクロール駆動アニメーション」は、ページのスクロールやページ内のスクロールコンテナーのオーバーフローに直接反応して発生します。
@@ -35,7 +35,7 @@ CSS では、要素にキーフレームアニメーションを適用するこ�
 
 {{cssxref("animation-timeline")}} プロパティは、 [CSS アニメーション](/ja/docs/Web/CSS/Guides/Animations)モジュールで定義されており、このアニメーションで使用するタイムラインを設定します。
 
-[CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations)モジュールは、`animation-timeline` をスクロール進行度またはビュー進行度のタイムラインとして設定する機能を定義しています。`scroll-timeline-*` および `view-timeline-*` プロパティを使用して、要素をタイムラインコントローラーとして明示的に指定し、その名前を子孫要素の `animation-timeline` として設定できます。また、[`scroll()`](#スクロール進行タイムライン) および [`view()`](#ビュー進行タイムライン) 関数を使用して、無名スクロール進行タイムライン、および無名表示進行度タイムラインを定義することもできます。
+[CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations)モジュールは、`animation-timeline` をスクロール進行度またはビュー進行度のタイムラインとして設定する機能を定義しています。`scroll-timeline-*` および `view-timeline-*` プロパティを使用して、要素をタイムラインコントローラーとして明示的に指定し、その名前を子孫要素の `animation-timeline` として設定できます。また、[`scroll()`](#スクロール進行タイムライン) および [`view()`](#ビュー進行タイムライン) 関数を使用して、無名スクロール進行タイムライン、および無名ビュー進行タイムラインを定義することもできます。
 
 あるいは、`animation-timeline` プロパティを使用して、[デフォルトの文書タイムラインを使用する](#通常の_css_アニメーション_デフォルトの文書タイムライン)ことを明示的に指定したり、[アニメーションにタイムラインを持たない](#アニメーションタイムラインの除去)ことを指定して、アニメーションをまったく発生させないようにすることもできます。
 
@@ -320,7 +320,7 @@ span {
 
 スクロールタイムラインの `scroll()` 関数とは異なり、`<scroller>` 引数は `view()` 関数には存在しません。これは、ビュータイムラインが常に直近のスクロールコンテナー内で対象を追跡するためです。
 
-この例では、インセット値を使用しているため、`from` および `to` キーフレームセレクターが使用できます。
+この例では、インセット値を使用しているため、`from` および `to` [キーフレームセレクター](/ja/docs/Web/CSS/Reference/Selectors/Keyframe_selectors)が使用できます。
 
 ```css live-sample___anon_view_args
 @keyframes action {
@@ -360,5 +360,7 @@ span {
 
 ## 関連情報
 
-- [CSS アニメーション](/ja/docs/Web/CSS/Guides/Animations)
+- [タイムライン範囲名を理解する](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names)
+- [スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations)モジュール
+- [CSS アニメーション](/ja/docs/Web/CSS/Guides/Animations)モジュール
 - [ウェブアニメーション API](/ja/docs/Web/API/Web_Animations_API)

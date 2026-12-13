@@ -2,101 +2,121 @@
 title: console
 slug: Web/API/console
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: 6c8fe847cba7ba4c85b003a21eb7e6d4005054e3
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-L'objet **`console`** permet d'accéder à la console de débogage de l'environnement JavaScript (par exemple [la console web](https://firefox-source-docs.mozilla.org/devtools-user/web_console/index.html) de Firefox). Son fonctionnement varie d'un navigateur à l'autre, mais certaines fonctionnalités sont standardisées et généralement fournies.
+L'objet **`console`** fournit un accès à la console de débogage (par exemple, la [console web <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/web_console/index.html) dans Firefox).
 
-On peut accéder à l'objet `console` depuis n'importe quel objet global, [`Window`](/fr/docs/Web/API/Window) pour les contextes de navigation classiques et [`WorkerGlobalScope`](/fr/docs/Web/API/WorkerGlobalScope) dans les <i lang="en">workers</i>, grâce à la propriété `console`. Exposé via [`Windows.console`](/fr/docs/Web/API/console), on peut y faire référence avec `console`. Par exemple&nbsp;:
+Les implémentations de l'API console peuvent différer selon les environnements d'exécution. En particulier, certaines méthodes de la console peuvent fonctionner différemment ou ne pas fonctionner du tout dans certains éditeurs en ligne et IDE. Pour observer le comportement décrit dans cette documentation, essayez les méthodes dans les outils de développement de votre navigateur, bien qu'il existe également des différences entre navigateurs.
 
 ```js
 console.log("Erreur à l'ouverture du lien indiqué.");
 ```
 
-Dans cette page, nous verrons [les méthodes](#méthodes) disponibles sur l'objet `console` et donnerons quelques [cas d'utilisation](#cas_dutilisation).
+## Méthodes d'instance
 
-{{AvailableInWorkers}}
-
-> [!NOTE]
-> Certains IDE et éditeurs peuvent implémenter l'API Console différemment. Cela se traduit par un comportement différent ou une absence de certaines fonctionnalités de l'API. Par exemple, les méthodes liées aux chronomètres pourraient ne pas afficher les durées en sortie. En cas de doute, utilisez la console des outils de développement de votre navigateur pour observer le fonctionnement décrit dans cette documentation.
-
-## Méthodes statiques
-
-- [`console.assert()`](/fr/docs/Web/API/console/assert_static)
-  - : Affiche un message dans la console si l'assertion passée comme premier argument est fausse.
-- [`console.clear()`](/fr/docs/Web/API/console/clear_static)
-  - : Vide le contenu de la console.
-- [`console.count()`](/fr/docs/Web/API/console/count_static)
-  - : Affiche le nombre de fois que le compteur avec le libellé correspondant a été appelé.
-- [`console.countReset()`](/fr/docs/Web/API/console/countReset_static)
-  - : Réinitialise la valeur du compteur avec le libellé corredpondant.
-- [`console.debug()`](/fr/docs/Web/API/console/debug_static)
-  - : Affiche un message de débogage dans la console.
-- [`console.dir()`](/fr/docs/Web/API/console/dir_static)
-  - : Affiche une représentation hiérarchique d'un objet JavaScript. L'interface utilisateur permet de déplier l'arborescence pour examiner le contenu des objets enfants.
-- [`console.dirxml()`](/fr/docs/Web/API/console/dirxml_static)
-  - : Affiche une représentation d'un objet XML/HTML fourni (ou la vue JavaScript équivalente de `console.dir()` par défaut).
-- [`console.error()`](/fr/docs/Web/API/console/error_static)
-  - : Affiche un message d'erreur. Ce message peut contenir des [chaînes de caractères de substitution](#utiliser_des_chaînes_de_substitution) et d'autres valeurs fournies comme arguments complémentaires.
-- `console.exception()` {{Non-standard_inline}} {{deprecated_inline}}
-  - : Un synonyme pour `console.error()`.
-- [`console.group()`](/fr/docs/Web/API/console/group_static)
-  - : Crée un nouveau [groupe](#utiliser_des_groupes_dans_la_console), indentant l'affichage des messages suivants. Pour revenir au niveau courant, on appellera `console.groupEnd()`.
-- [`console.groupCollapsed()`](/fr/docs/Web/API/console/groupCollapsed_static)
-  - : Crée un nouveau [groupe](#utiliser_des_groupes_dans_la_console), indentant l'affichage des messages suivants. Toutefois, contrairement à `console.group()`, les messages du groupe sont repliés. Pour revenir au niveau courant, on appellera `console.groupEnd()`.
-- [`console.groupEnd()`](/fr/docs/Web/API/console/groupEnd_static)
-  - : Ferme le [groupe](#utiliser_des_groupes_dans_la_console) courant.
-- [`console.info()`](/fr/docs/Web/API/console/info_static)
-  - : Affiche des informations dans la console. Ce message peut contenir des [chaînes de caractères de substitution](#utiliser_des_chaînes_de_substitution) et d'autres valeurs fournies comme arguments complémentaires.
-- [`console.log()`](/fr/docs/Web/API/console/log_static)
-  - : Affiche des messages généraux dans la console. Ce message peut contenir des [chaînes de caractères de substitution](#utiliser_des_chaînes_de_substitution) et d'autres valeurs fournies comme arguments complémentaires.
-- [`console.profile()`](/fr/docs/Web/API/console/profile_static) {{Non-standard_inline}}
-  - : Démarre l'enregistrement d'un profil de performance. Un nom peut être fourni en argument et associé au profil ainsi créé.
-- [`console.profileEnd()`](/fr/docs/Web/API/console/profileEnd_static) {{Non-standard_inline}}
-  - : Arrête l'enregistrement du profil de performance.
-- [`console.table()`](/fr/docs/Web/API/console/table_static)
-  - : Affiche des données tabulaires sous forme d'un tableau.
-- [`console.time()`](/fr/docs/Web/API/console/time_static)
-  - : Démarre un [chronomètre](#chronomètres) avec un nom fourni en paramètre.
-- [`console.timeEnd()`](/fr/docs/Web/API/console/timeEnd_static)
-  - : Arrête le [chronomètre](#chronomètres) indiqué et affiche la durée écoulée (exprimée en millisecondes) depuis le début de la mesure.
-- [`console.timeLog()`](/fr/docs/Web/API/console/timeLog_static)
-  - : Affiche la valeur du [chronomètre](#chronomètres) indiqué dans la console.
-- [`console.timeStamp()`](/fr/docs/Web/API/console/timeStamp_static) {{Non-standard_inline}}
-  - : Ajoute un marqueur de performance pour l'outil de mesure des performances du navigateur ([Firefox](https://profiler.firefox.com/docs/#/), [Chrome](https://developer.chrome.com/docs/devtools/performance/reference)).
-- [`console.trace()`](/fr/docs/Web/API/console/trace_static)
-  - : Affiche la [trace de la pile d'appels](#trace_de_piles_dappels).
-- [`console.warn()`](/fr/docs/Web/API/console/warn_static)
-  - : Affiche un message d'avertissement dans la console. Ce message peut contenir des [chaînes de caractères de substitution](#utiliser_des_chaînes_de_substitution) et d'autres valeurs fournies comme arguments complémentaires.
+- {{DOMxRef("console/assert_static", "console.assert()")}}
+  - : Journalise un message d'erreur dans la console si le premier argument est `false`.
+- {{DOMxRef("console/clear_static", "console.clear()")}}
+  - : Efface la console.
+- {{DOMxRef("console/context_static", "console.context()")}} {{Non-standard_Inline}}
+  - : Crée un nouveau contexte de console, un objet avec la plupart des méthodes `console` dont les messages sont associés à une étiquette optionnelle.
+- {{DOMxRef("console/count_static", "console.count()")}}
+  - : Journalise le nombre de fois que cette ligne a été appelée avec l'étiquette donnée.
+- {{DOMxRef("console/countReset_static", "console.countReset()")}}
+  - : Réinitialise la valeur du compteur avec l'étiquette donnée.
+- {{DOMxRef("console/debug_static", "console.debug()")}}
+  - : Rend un message dans la console avec le niveau de journalisation de débogage.
+- {{DOMxRef("console/dir_static", "console.dir()")}}
+  - : Affiche une liste interactive des propriétés d'un objet JavaScript donné. Cette liste permet d'utiliser les triangles de divulgation pour examiner le contenu des objets enfants.
+- {{DOMxRef("console/dirxml_static", "console.dirxml()")}}
+  - : Affiche une représentation sous forme d'élément XML/HTML de l'objet donné si possible, ou la vue Objet JavaScript si cela n'est pas possible.
+- {{DOMxRef("console/error_static", "console.error()")}}
+  - : Rend un message dans la console avec le niveau de journalisation d'erreur.
+- `console.exception()` {{Non-standard_Inline}} {{Deprecated_Inline}}
+  - : Un alias de `console.error()`.
+- {{DOMxRef("console/group_static", "console.group()")}}
+  - : Crée un nouveau [groupe](#utiliser_des_groupes_dans_la_console) en incise, en indentant d'un niveau supplémentaire toutes les sorties suivantes. Pour revenir au niveau précédent, appelez `console.groupEnd()`.
+- {{DOMxRef("console/groupCollapsed_static", "console.groupCollapsed()")}}
+  - : Crée un nouveau [groupe](#utiliser_des_groupes_dans_la_console) en incise, en indentant d'un niveau supplémentaire toutes les sorties suivantes. Toutefois, contrairement à `console.group()`, ce groupe commence replié et nécessite l'utilisation d'un bouton de divulgation pour être développé. Pour revenir au niveau précédent, appelez `console.groupEnd()`.
+- {{DOMxRef("console/groupEnd_static", "console.groupEnd()")}}
+  - : Quitte le [groupe](#utiliser_des_groupes_dans_la_console) en incise courant.
+- {{DOMxRef("console/info_static", "console.info()")}}
+  - : Rend un message dans la console avec le niveau de journalisation d'information.
+- {{DOMxRef("console/log_static", "console.log()")}}
+  - : Rend un message dans la console.
+- {{DOMxRef("console/profile_static", "console.profile()")}} {{Non-standard_Inline}}
+  - : Lance l'outil de profilage intégré au navigateur (par exemple, [l'outil de performance Firefox <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/performance/index.html)). Vous pouvez définir un nom facultatif pour le profil.
+- {{DOMxRef("console/profileEnd_static", "console.profileEnd()")}} {{Non-standard_Inline}}
+  - : Arrête l'outil de profilage. Vous pouvez consulter le profil obtenu dans l'outil de performance du navigateur (par exemple, [l'outil de performance Firefox <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/performance/index.html)).
+- {{DOMxRef("console/table_static", "console.table()")}}
+  - : Affiche des données tabulaires sous forme de tableau.
+- {{DOMxRef("console/time_static", "console.time()")}}
+  - : Lance un [chronomètre](#chronomètres) dont le nom est donné comme paramètre d'entrée. Jusqu'à 10 000 chronomètres simultanés peuvent être lancés sur une même page.
+- {{DOMxRef("console/timeEnd_static", "console.timeEnd()")}}
+  - : Arrête le [chronomètre](#chronomètres) donné et journalise le temps écoulé en millisecondes depuis son lancement.
+- {{DOMxRef("console/timeLog_static", "console.timeLog()")}}
+  - : Journalise la valeur du [chronomètre](#chronomètres) donné dans la console.
+- {{DOMxRef("console/timeStamp_static", "console.timeStamp()")}} {{Non-standard_Inline}}
+  - : Ajoute un marqueur à un enregistrement de performance dans les outils de développement qui le prennent en charge. L'enregistrement et l'affichage dépendent du navigateur et de l'outil de profilage.
+- {{DOMxRef("console/trace_static", "console.trace()")}}
+  - : Rend une [trace de pile](#traces_de_piles_dappels).
+- {{DOMxRef("console/warn_static", "console.warn()")}}
+  - : Rend un message dans la console avec le niveau de journalisation d'avertissement.
 
 ## Exemples
 
-### Afficher du texte dans la console
+### Rendre du texte dans la console
 
-On utilise la plupart du temps la console pour journaliser du texte et d'autres données. Il existe plusieurs catégories de messages qu'on peut afficher grâce aux méthodes [`console.log()`](/fr/docs/Web/API/console/log_static), [`console.info()`](/fr/docs/Web/API/console/info_static), [`console.warn()`](/fr/docs/Web/API/console/warn_static), [`console.error()`](/fr/docs/Web/API/console/error_static), et [`console.debug()`](/fr/docs/Web/API/console/debug_static). Les messages de chacune de ces méthodes seront affichés différemment et l'interface du navigateur vous permettra de les filtrer en fonction du niveau qui vous intéresse.
+La fonctionnalité la plus couramment utilisée de la console est l'enregistrement de texte et d'autres données. Il existe plusieurs catégories de sorties que vous pouvez générer à l'aide des méthodes {{DOMxRef("console/log_static", "console.log()")}}, {{DOMxRef("console/info_static", "console.info()")}}, {{DOMxRef("console/warn_static", "console.warn()")}}, {{DOMxRef("console/error_static", "console.error()")}} ou {{DOMxRef("console/debug_static", "console.debug()")}}. Chacune d'entre elles génère un affichage différent dans le journal, et vous pouvez utiliser les commandes de filtrage fournies par votre navigateur pour n'afficher que les types d'informations qui vous intéressent.
 
-Chacune de ces méthodes peut être utilisée de deux façons&nbsp;: soit en passant une liste d'objet dont les représentations en texte seront concaténées sur une seule chaîne de caractères puis affichées, soit en passant une chaîne de caractères contenant plusieurs chaînes de substitution, suivie d'une liste d'objet pour ces substitutions.
+Il existe deux façons d'utiliser chacune de ces méthodes d'affichage&nbsp;:
 
-#### Afficher un objet
+- Passer un nombre variable d'arguments dont les représentations sous forme de chaînes de caractères sont concaténées en une seule chaîne de caractères, puis affichées dans la console.
+- Passer une chaîne de caractères contenant zéro ou plusieurs chaînes de caractère de substitution, suivies d'un nombre variable d'arguments destinés à les remplacer.
 
-Un usage simple consiste à afficher les informations d'un objet&nbsp;:
+#### Rendre un objet simple
+
+La manière la plus simple d'utiliser les méthodes de journalisation est d'afficher un seul objet&nbsp;:
 
 ```js
 const unObjet = { str: "Du texte", id: 5 };
 console.log(unObjet);
 ```
 
-Le résultat dans la console ressemblera à&nbsp;:
+Le résultat dans la console ressemble à&nbsp;:
 
 ```plain
 {str:"Du texte", id:5}
 ```
 
-#### Afficher plusieurs objets
+Le navigateur affiche autant d'informations sur l'objet qu'il le peut et qu'il le souhaite. Par exemple, l'état privé de l'objet peut également être affiché. Certains types d'objets, tels que les éléments DOM ou les fonctions, peuvent également être affichés de manière spéciale.
 
-On peut aussi afficher les données de plusieurs objets&nbsp;:
+#### Créer un instantané d'objets
+
+Les informations sur un objet sont récupérées de manière paresseuse. Cela signifie que le message de journal affiche le contenu d'un objet au moment où il est consulté pour la première fois, et non au moment où il a été enregistré. Par exemple&nbsp;:
+
+```js
+const obj = {};
+console.log(obj);
+obj.prop = 123;
+```
+
+Cela affiche `{}`. Cependant, si vous développez les détails de l'objet, vous voyez `prop: 123`.
+
+Si vous mutez votre objet et souhaitez empêcher la mise à jour des informations enregistrées, vous pouvez [cloner profondément](/fr/docs/Glossary/Deep_copy) l'objet avant de l'enregistrer. Une méthode courante consiste à utiliser {{JSxRef("JSON.stringify()")}} puis {{JSxRef("JSON.parse()")}}&nbsp;:
+
+```js
+console.log(JSON.parse(JSON.stringify(obj)));
+```
+
+Il existe d'autres alternatives qui fonctionnent dans les navigateurs, telles que {{DOMxRef("Window.structuredClone", "structuredClone()")}}, qui sont plus efficaces pour cloner différents types d'objet.
+
+#### Rendre plusieurs objets
+
+Vous pouvez également afficher plusieurs objets en les indiquant lors de l'appel à la méthode de journalisation, comme ceci&nbsp;:
 
 ```js
 const voiture = "Peugeot 404";
@@ -109,49 +129,54 @@ console.info(
 );
 ```
 
-Dans la console, on verra le message suivant&nbsp;:
+Le résultat ressemble à ceci&nbsp;:
 
 ```plain
 Ma première voiture était une Peugeot 404. L'objet est : {str:"Du texte", id:5}
 ```
 
-#### Utiliser des chaînes de substitution
+#### Utiliser les substitutions de chaînes de caractères
 
-Lorsqu'on passe une chaîne de caractères à l'une des méthodes d'affichage de `console` (telle que `log()`), on peut utiliser des chaînes de substitution&nbsp;:
+Le premier paramètre des méthodes de journalisation peut être une chaîne de caractères contenant zéro substitution de chaîne de caractères ou plus. Chaque substitution de chaîne de caractères est remplacée par la valeur correspondante de l'argument.
 
-- `%o` ou `%O`
-  - : Permettra d'afficher un objet JavaScript. L'interface permettra de cliquer sur le nom de l'objet pour consulter plus d'informations dans l'inspecteur.
+- `%o`
+  - : Rend un objet JavaScript dans le style de mise en forme «&nbsp;le plus utile possible&nbsp;», les éléments DOM pouvant par exemple être affichés de la même manière que dans l'inspecteur d'éléments.
+- `%O`
+  - : Rend un objet JavaScript dans le style de mise en forme «&nbsp;générique des objets JavaScript&nbsp;», généralement sous la forme d'une arborescence développable. Cela ressemble à {{DOMxRef("console/dir_static", "console.dir()")}}.
 - `%d` ou `%i`
-  - : Permettra d'afficher un entier. Le formatage numérique est pris en charge et on pourra par exemple écrire `console.log("Toto %.2d", 1.1)` qui indiquera qu'il faut écrire le nombre avec deux chiffres significatifs et un 0 devant&nbsp;: `Toto 01`.
+  - : Rend un entier.
 - `%s`
-  - : Permettra d'afficher une chaîne de caractères.
+  - : Rend une chaîne de caractères.
 - `%f`
-  - : Permettra d'afficher une valeur décimale. Le formatage numérique est pris en charge et on pourra par exemple écrire `console.log("Toto %.2f", 1.1)` pour avoir deux chiffres décimaux&nbsp;: `Toto 1.10`.
+  - : Rend une valeur à virgule flottante.
+- `%c`
+  - : Applique des règles de mise en forme CSS à tout le texte suivant. Voir [Mettre en forme la sortie de la console](#mettre_en_forme_la_sortie_de_la_console).
 
-> [!WARNING]
-> Ce formatage pour la précision numérique ne fonctionne pas dans Chrome.
+Certains navigateurs peuvent implémenter des spécificateurs de format supplémentaires. Par exemple, Safari et Firefox prennent en charge la mise en forme de précision de style C `%.<precision>f`. Par exemple, `console.log("Foo %.2f", 1.1)` rend le nombre avec 2 décimales&nbsp;: `Foo 1.10`, tandis que `console.log("Foo %.2d", 1.1)` rend le nombre avec deux chiffres significatifs précédés d'un 0&nbsp;: `Foo 01`.
 
-Chaque chaîne de substitution est associé au paramètre correspondant dans la liste (la première chaîne avec le deuxième paramètre, la deuxième chaîne avec le troisième paramètre, et ainsi de suite).
+Chacune de ces méthodes prend l'argument suivant après la chaîne de caractères de format dans la liste des paramètres. Par exemple&nbsp;:
 
 ```js
 for (let i = 0; i < 5; i++) {
-  console.log("Coucou, %s. Vous m'avez appelé %d fois.", "Olivier", i + 1);
+  console.log("Bonjour, %s. Vous m'avez appelé %d fois.", "Olivier", i + 1);
 }
 ```
 
-Avec le fragment de code précédent, le résultat sera&nbsp;:
+Le résultat ressemble à ceci&nbsp;:
 
 ```plain
-Coucou, Olivier. Vous m'avez appelé 1 fois.
-Coucou, Olivier. Vous m'avez appelé 2 fois.
-Coucou, Olivier. Vous m'avez appelé 3 fois.
-Coucou, Olivier. Vous m'avez appelé 4 fois.
-Coucou, Olivier. Vous m'avez appelé 5 fois.
+Bonjour, Olivier. Vous m'avez appelé 1 fois.
+Bonjour, Olivier. Vous m'avez appelé 2 fois.
+Bonjour, Olivier. Vous m'avez appelé 3 fois.
+Bonjour, Olivier. Vous m'avez appelé 4 fois.
+Bonjour, Olivier. Vous m'avez appelé 5 fois.
 ```
 
 #### Mettre en forme la sortie de la console
 
-La directive `%c` permet d'appliquer une règle CSS pour mettre en forme le message dans la console&nbsp;:
+Vous pouvez utiliser la directive `%c` pour appliquer une mise en forme CSS à la sortie de la console&nbsp;:
+
+<!-- cSpell:ignore cmessage -->
 
 ```js
 console.log(
@@ -160,11 +185,13 @@ console.log(
 );
 ```
 
-Le texte situé avant la directive n'est pas modifié. Le texte situé après sera mis en forme à l'aide des déclarations CSS du deuxième paramètre.
+Le texte situé avant la directive n'est pas affecté, mais le texte situé après la directive est mis en forme à l'aide des déclarations CSS du paramètre.
 
 ![Texte mis en forme dans la console de Firefox](css-styling.png)
 
-La directive `%c` peut être utilisée plusieurs fois&nbsp;:
+Vous pouvez utiliser `%c` plusieurs fois&nbsp;:
+
+<!-- cSpell:ignore corange cred -->
 
 ```js
 console.log(
@@ -175,76 +202,79 @@ console.log(
 );
 ```
 
-Les propriétés qui peuvent être utilisées avec cette syntaxe sont (au moins pour Firefox)&nbsp;:
+Les propriétés utilisables avec la syntaxe `%c` sont les suivantes (au moins dans Firefox — elles peuvent différer dans d'autres navigateurs)&nbsp;:
 
-- [`background`](/fr/docs/Web/CSS/Reference/Properties/background) et les propriétés détaillées correspondantes
-- [`border`](/fr/docs/Web/CSS/Reference/Properties/border) et les propriétés détaillées correspondantes
-- [`border-radius`](/fr/docs/Web/CSS/Reference/Properties/border-radius)
-- [`box-decoration-break`](/fr/docs/Web/CSS/Reference/Properties/box-decoration-break)
-- [`box-shadow`](/fr/docs/Web/CSS/Reference/Properties/box-shadow)
-- [`clear`](/fr/docs/Web/CSS/Reference/Properties/clear) et [`float`](/fr/docs/Web/CSS/Reference/Properties/float)
-- [`color`](/fr/docs/Web/CSS/Reference/Properties/color)
-- [`cursor`](/fr/docs/Web/CSS/Reference/Properties/cursor)
-- [`display`](/fr/docs/Web/CSS/Reference/Properties/display)
-- [`font`](/fr/docs/Web/CSS/Reference/Properties/font) et les propriétés détaillées correspondantes
-- [`line-height`](/fr/docs/Web/CSS/Reference/Properties/line-height)
-- [`margin`](/fr/docs/Web/CSS/Reference/Properties/margin)
-- [`outline`](/fr/docs/Web/CSS/Reference/Properties/outline) et les propriétés détaillées correspondantes
-- [`padding`](/fr/docs/Web/CSS/Reference/Properties/padding)
-- Les propriétés `text-*` comme [`text-transform`](/fr/docs/Web/CSS/Reference/Properties/text-transform)
-- [`white-space`](/fr/docs/Web/CSS/Reference/Properties/white-space)
-- [`word-spacing`](/fr/docs/Web/CSS/Reference/Properties/word-spacing) et [`word-break`](/fr/docs/Web/CSS/Reference/Properties/word-break)
-- [`writing-mode`](/fr/docs/Web/CSS/Reference/Properties/writing-mode)
+- {{CSSxRef("background")}} et ses propriétés détaillées correspondantes
+- {{CSSxRef("border")}} et ses propriétés détaillées correspondantes
+- {{CSSxRef("border-radius")}}
+- {{CSSxRef("box-decoration-break")}}
+- {{CSSxRef("box-shadow")}}
+- {{CSSxRef("clear")}} et {{CSSxRef("float")}}
+- {{CSSxRef("color")}}
+- {{CSSxRef("cursor")}}
+- {{CSSxRef("display")}}
+- {{CSSxRef("font")}} et ses propriétés détaillées correspondantes
+- {{CSSxRef("line-height")}}
+- {{CSSxRef("margin")}}
+- {{CSSxRef("outline")}} et ses propriétés détaillées correspondantes
+- {{CSSxRef("padding")}}
+- Les propriétés `text-*` comme {{CSSxRef("text-transform")}}
+- {{CSSxRef("white-space")}}
+- {{CSSxRef("word-spacing")}} et {{CSSxRef("word-break")}}
+- {{CSSxRef("writing-mode")}}
 
 > [!NOTE]
-> Le message de la console se comporte par défaut comme un élément en ligne. Pour observer des effets avec `padding`, `margin` ou autre, il faut modifier son affichage, par exemple avec `display: inline-block`.
+> Chaque message de la console se comporte par défaut comme un élément en incise. Si vous voulez que des propriétés telles que `padding`, `margin`, etc. aient un effet, vous pouvez définir la propriété `display` sur `display: inline-block`.
+
+> [!NOTE]
+> Dans le but de prendre en charge à la fois les thèmes clairs et sombres, {{CSSxRef("color_value/light-dark")}} peut être utilisé lors de la spécification des couleurs&nbsp;; par exemple&nbsp;: `color: light-dark(#D00000, #FF4040);`
 
 ### Utiliser des groupes dans la console
 
-On peut utiliser des groupes imbriqués pour organiser le contenu affiché dans la console. Pour créer un nouveau groupe, on utilisera la méthode `console.group()`. La méthode `console.groupCollapsed()` permettra également de créer un groupe, mais qui sera automatiquement replié (et qu'il faudra déplier via l'interface pour en consulter les informations).
+Vous pouvez utiliser des groupes imbriqués pour aider à organiser votre résultat en combinant visuellement les éléments associés. Pour créer un nouveau bloc imbriqué, appelez `console.group()`. La méthode `console.groupCollapsed()` est similaire mais crée le nouveau bloc replié, nécessitant l'utilisation d'un bouton de divulgation pour l'ouvrir afin de le lire.
 
-Pour clôturer le groupe courant, on appellera `console.groupEnd()`. Ainsi, si on écrit&nbsp;:
+Pour quitter le groupe courant, appelez `console.groupEnd()`. Par exemple, avec ce code&nbsp;:
 
 ```js
 console.log("Il s'agit du niveau extérieur");
-console.group();
-console.log("Niveau 2");
-console.group();
-console.log("Niveau 3");
-console.warn("Un avertissement au niveau 3");
+console.group("Premier groupe");
+console.log("Dans le premier groupe");
+console.group("Second groupe");
+console.log("Dans le second groupe");
+console.warn("Toujours dans le second groupe");
 console.groupEnd();
-console.log("Retour au niveau 2");
+console.log("De retour au premier groupe");
 console.groupEnd();
-console.log("Retour au niveau extérieur");
+console.debug("De retour au niveau extérieur");
 ```
 
-L'affichage dans la console ressemblera à ceci&nbsp;:
+Le résultat ressemble à ceci&nbsp;:
 
-![Une capture d'écran des messages imbriqués dans la sortie de la console.](nesting.png)
+![Démonstration des groupes imbriqués dans la console Firefox](console_groups_demo.png)
 
 ### Chronomètres
 
-On peut démarrer un chronomètre pour mesurer la durée d'une opération donnée. Pour lancer un chronomètre, on appellera la méthode `console.time()`, à laquelle on pourra passer un nom comme paramètre. Pour arrêter le chronomètre et obtenir la durée écoulée, on appellera la méthode `console.timeEnd()` (à laquelle on pourra aussi passer un nom en argument pour arrêter un chronomètre donné). Pour une page web donnée, on peut exécuter jusqu'à 10&nbsp;000 chronomètres simultanément.
+Vous pouvez lancer un chronomètre pour calculer la durée d'une opération donnée. Pour en lancer un, appelez la méthode `console.time()` et donnez-lui un nom comme seul paramètre. Pour arrêter le chronomètre et obtenir le temps écoulé en millisecondes, appelez simplement la méthode `console.timeEnd()` en passant une fois de plus le nom du chronomètre comme paramètre. Jusqu'à 10 000 chronomètres peuvent être lancés simultanément sur une même page.
 
-Si on écrit cela, par exemple&nbsp;:
+Par exemple, avec ce code&nbsp;:
 
 ```js
-console.time("ma mesure de temps");
+console.time("temps de réponse");
 alert("Cliquez pour continuer");
-console.timeLog("ma mesure de temps");
-alert("Faire d'autres trucs…");
-console.timeEnd("ma mesure de temps");
+console.timeLog("temps de réponse");
+alert("Faire un tas d'autres choses…");
+console.timeEnd("temps de réponse");
 ```
 
-Avec le fragment de code ci-avant, on affichera le temps écoulé après que la personne a fermé la première fenêtre modale, puis le temps total pris pour fermer les deux fenêtres&nbsp;:
+Journalise le temps nécessaire à l'utilisateur·ice pour fermer la fenêtre bloquante, journalise ce temps dans la console, attend que l'utilisateur·ice ferme la seconde fenêtre bloquante, puis journalise le temps final dans la console&nbsp;:
 
-![L'affichage produit par le chronomètre dans la console de Firefox](console-timelog.png)
+![Chronométrage dans la console Firefox](console-timelog.png)
 
-On peut voir que le nom du chronomètre est affiché au démarrage et à l'arrêt de celui-ci.
+Le nom du chronomètre s'affiche aussi bien au démarrage qu'à l'arrêt de celui-ci.
 
 ### Traces de piles d'appels
 
-L'objet `console` permet également d'afficher une trace de pile d'appels. Cela permet de connaître la pile d'appels suivie pour atteindre le point où la méthode [`console.trace()`](/fr/docs/Web/API/console/trace_static) a été appelée&nbsp;:
+L'objet console prend aussi en charge l'affichage d'une trace de pile&nbsp;; cela affiche le chemin d'appel suivi pour atteindre le point où vous appelez {{DOMxRef("console/trace_static", "console.trace()")}}. Avec du code comme ceci&nbsp;:
 
 ```js
 function toto() {
@@ -257,9 +287,9 @@ function toto() {
 toto();
 ```
 
-Avec le fragment de code précédent, on aura la trace suivante dans la console&nbsp;:
+Le résultat dans la console ressemble à ceci&nbsp;:
 
-![Trace de la pile d'appels dans la console Firefox](api-trace2.png)
+![Trace de pile dans la console Firefox](api-trace2.png)
 
 ## Spécifications
 
@@ -269,12 +299,11 @@ Avec le fragment de code précédent, on aura la trace suivante dans la console&
 
 {{Compat}}
 
-> [!NOTE]
-> Dans Firefox, si une page définit un objet `console`, cet objet surchargera l'objet natif exposé par Firefox.
-
 ## Voir aussi
 
-- [Google Chrome](https://developer.chrome.com/docs/devtools/console/api/)
-- [Microsoft Edge](https://learn.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/console/)
-- [Apple Safari](https://developer.apple.com/library/archive/documentation/AppleApplications/Conceptual/Safari_Developer_Guide/Console/Console.html)
-- [Mozilla Firefox](https://firefox-source-docs.mozilla.org/devtools-user/web_console/index.html)
+- [Les outils de développement de Firefox <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/index.html)
+- [La console Web <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/web_console/index.html) — comment la console Web dans Firefox gère les appels à l'API console
+- [about:debugging <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/about_colon_debugging/index.html) — comment voir la sortie de la console lorsque la cible de débogage est un appareil mobile
+- [Les outils de développement de Google Chrome <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/)
+- [Les outils de développement de Microsoft Edge <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/archive/microsoft-edge/legacy/developer/)
+- [L'inspecteur web de Safari <sup>(angl.)</sup>](https://developer.apple.com/library/archive/documentation/AppleApplications/Conceptual/Safari_Developer_Guide/Console/Console.html)

@@ -3,12 +3,12 @@ title: "Document : propriété xmlEncoding"
 short-title: xmlEncoding
 slug: Web/API/Document/xmlEncoding
 l10n:
-  sourceCommit: b25d8774aa7bcc6a053e26cf804ad454f51e134b
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef("DOM")}}{{Deprecated_Header}}
+{{APIRef("DOM")}}
 
-La propriété **`xmlEncoding`** de l'interface {{DOMxRef("Document")}} retourne le codage déterminé par la déclaration XML. Devrait être `null` si non précisé ou inconnu.
+La propriété en lecture seule **`xmlEncoding`** de l'interface {{DOMxRef("Document")}} retourne le codage déterminé par la déclaration XML. Doit être `null` si non définie ou inconnue.
 
 > [!WARNING]
 > N'utilisez pas cet attribut&nbsp;; il a été supprimé de la spécification DOM Niveau 4 et n'est plus pris en charge dans Firefox 10.0.

@@ -3,7 +3,7 @@ title: "Document : méthode hasPrivateToken()"
 short-title: hasPrivateToken()
 slug: Web/API/Document/hasPrivateToken
 l10n:
-  sourceCommit: ee03b8deb5423c80e1cb8f6930a6f52e3f49e678
+  sourceCommit: 2eb88572e8e972bb87a446f17a4a9a23de0108b5
 ---
 
 {{APIRef("Storage Access API")}}{{SeeCompatTable}}
@@ -33,7 +33,7 @@ Une promesse ({{JSxRef("Promise")}}) qui se résout avec une valeur booléenne i
   - : Levée si&nbsp;:
     - Le {{DOMxRef("Document")}} actuel n'est pas chargé dans un {{Glossary("Secure_Context", "contexte sécurisé")}}.
     - Le nombre maximum d'émetteurs par {{Glossary("Origin", "origine")}} de niveau supérieur (deux) a été dépassé.
-- `TypeError` {{DOMxRef("DOMException")}}
+- {{JSxRef("TypeError")}}
   - : Levée si `issuer` n'est pas une URL valide.
 
 ## Exemples

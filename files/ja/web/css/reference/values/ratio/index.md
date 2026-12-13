@@ -75,5 +75,5 @@ l10n:
 - [コンテナーのサイズおよびスタイルクエリーの使用](/ja/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries)ガイド
 - [CSS メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries)モジュール
 - [CSS コンテナー](/ja/docs/Web/CSS/Guides/Containment)モジュール
-- [CSS ボックスサイズ](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
+- [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
 - [CSS 値と単位](/ja/docs/Web/CSS/Guides/Values_and_units)モジュール
