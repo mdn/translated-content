@@ -2,12 +2,14 @@
 title: encodeURIComponent()
 slug: Web/JavaScript/Reference/Global_Objects/encodeURIComponent
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
-La fonction **`encodeURIComponent()`** encode un {{Glossary("URI")}} en remplaçant chaque occurrence de certains caractères par une, deux, trois ou quatre séquences d'échappement représentant l'encodage {{Glossary("UTF-8")}} du caractère (il n'y aura quatre séquences d'échappement que pour les caractères composés de deux demi-codets). Par rapport à {{JSxRef("encodeURI()")}}, cette fonction encode davantage de caractères, y compris ceux qui font partie de la syntaxe de l'URI.
+La fonction **`encodeURIComponent()`** encode un {{Glossary("URI")}} en remplaçant chaque occurrence de certains caractères par une, deux, trois ou quatre séquences d'échappement représentant l'encodage {{Glossary("UTF-8")}} du caractère (il n'y a quatre séquences d'échappement que pour les caractères composés de deux demi-codets). Par rapport à {{JSxRef("encodeURI()")}}, cette fonction encode davantage de caractères, y compris ceux qui font partie de la syntaxe de l'URI.
 
 {{InteractiveExample("Démonstration JavaScript&nbsp;: encodeURIComponent()", "shorter")}}
+
+<!-- cSpell:ignore шеллы -->
 
 ```js interactive-example
 // Encode les caractères tels que ?,=,/,&,:
@@ -91,7 +93,7 @@ function encodeRFC5987ValueChars(str) {
 
 ### Encodage pour RFC3986
 
-La [RFC3986 <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/html/rfc3986) plus récente réserve `!`, `'`, `(`, `)` et `*`, même si ces caractères n'ont pas d'usage formalisé de délimitation d'URI. La fonction suivante encode une chaîne de caractères pour le format de composant d'URL conforme à RFC3986. Elle encode également `[` et `]`, qui font partie de la syntaxe URI {{Glossary("IPv6")}}. Une implémentation conforme à RFC3986 de `encodeURI` ne doit pas les échapper, ce qui est démontré dans l'[exemple `encodeURI()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/encodeURI#encodage_pour_rfc3986).
+La [RFC3986 <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/html/rfc3986) plus récente réserve `!`, `'`, `(`, `)` et `*`, même si ces caractères n'ont pas d'usage formalisé de délimitation d'URI. La fonction suivante encode une chaîne de caractères pour le format de composant d'URL conforme à RFC3986. Elle encode également `[` et `]`, qui font partie de la syntaxe URI {{Glossary("IPv6")}}. Une implémentation conforme à RFC3986 de `encodeURI` ne doit pas les échapper, ce qui est démontré dans [l'exemple `encodeURI()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/encodeURI#encodage_pour_rfc3986).
 
 ```js
 function encodeRFC3986URIComponent(str) {
@@ -104,7 +106,7 @@ function encodeRFC3986URIComponent(str) {
 
 ### Encoder un codet suppléant isolé génère une exception
 
-Une {{JSxRef("URIError")}} sera levée si vous tentez d'encoder un codet suppléant qui ne fait pas partie d'une paire haut-bas. Par exemple&nbsp;:
+Une {{JSxRef("URIError")}} est levée si vous tentez d'encoder un codet suppléant qui ne fait pas partie d'une paire haut-bas. Par exemple&nbsp;:
 
 ```js
 // Paire haut-bas OK

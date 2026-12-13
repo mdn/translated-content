@@ -2,7 +2,7 @@
 title: Expressions et opérateurs
 slug: Web/JavaScript/Reference/Operators
 l10n:
-  sourceCommit: 5c8d0ac21db572edebbd4ad428efca0af3ec1734
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
 
 Ce chapitre documente l'ensemble des opérateurs, expressions et mots-clés pour le langage JavaScript.
@@ -19,7 +19,7 @@ Les mots-clés de base et les expressions générales en JavaScript. Ces express
   - : Le mot-clé `this` fait référence à une propriété spéciale d'un contexte d'exécution.
 - [Littéraux](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#littéraux)
   - : Littéraux de base `null`, booléens, nombres et chaînes de caractères.
-- {{JSxRef("Array", "[]")}}
+- {{JSxRef("Operators/Array_initializer", "[]")}}
   - : Syntaxe d'initialisation/littérale d'un tableau.
 - {{JSxRef("Operators/Object_initializer", "{}")}}
   - : Syntaxe d'initialisation/littérale d'un objet.
@@ -47,7 +47,9 @@ Les valeurs situées à gauche sont la cible de l'affectation.
 - {{JSxRef("Operators/Property_accessors", "Accesseurs de propriété", "", 1)}}
   - : Les opérateurs d'accès aux membres permettent d'accéder à une propriété ou à une méthode d'un objet (`object.property` et `object["property"]`).
 - {{JSxRef("Operators/Optional_chaining", "?.")}}
-  - : L'opérateur de chaînage optionnel retourne `undefined` au lieu de provoquer une erreur si une référence est [&équivalent à nulle](/fr/docs/Glossary/Nullish) ([`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) ou [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+  - : L'opérateur de chaînage optionnel retourne `undefined` au lieu de provoquer une erreur si une référence est {{Glossary("Nullish", "équivalent à nulle")}} ({{JSxRef("null")}} ou {{JSxRef("undefined")}}).
+- [L'appel de fonction](/fr/docs/Web/JavaScript/Reference/Operators/Function_call)
+  - : Évalue le corps d'une fonction en utilisant les arguments donnés et retourne le résultat.
 - {{JSxRef("new")}}
   - : L'opérateur `new` crée une instance d'un constructeur.
 - {{JSxRef("Operators/new.target", "new.target")}}
@@ -58,6 +60,10 @@ Les valeurs situées à gauche sont la cible de l'affectation.
   - : Le mot-clé `super` appelle le constructeur parent ou permet d'accéder aux propriétés de l'objet parent.
 - {{JSxRef("Operators/import", "import()")}}
   - : La syntaxe `import()` permet de charger un module de manière asynchrone et dynamique dans un environnement qui n'est pas nécessairement un module.
+- {{JSxRef("Operators/import/defer", "import.defer()")}}
+  - : La syntaxe `import.defer()` charge un module de manière dynamique, différant l'évaluation synchrone jusqu'à ce que les propriétés de l'espace de noms retourné soient accédées.
+- {{JSxRef("Operators/import/source", "import.source()")}}
+  - : La syntaxe `import.source()` retourne un objet représentant le code source compilé du module, sans charger ses dépendances, le lier ou l'évaluer.
 
 ### Incrémentation et décrémentation
 
@@ -85,7 +91,7 @@ Une opération unaire est une opération qui ne manipule qu'un seul opérande.
 - {{JSxRef("Operators/Unary_plus", "+")}}
   - : L'opérateur plus unaire convertit son opérande en type `Number`.
 - {{JSxRef("Operators/Unary_negation", "-")}}
-  - : L'opérateur de négation unaire convertit son opérande en type `Number`, puis le rend négatif.
+  - : L'opérateur de négation unaire convertit son opérande en type numérique et le rend négatif.
 - {{JSxRef("Operators/Bitwise_NOT", "~")}}
   - : L'opérateur NOT binaire.
 - {{JSxRef("Operators/Logical_NOT", "!")}}
@@ -156,7 +162,7 @@ Ces opérations permettent de décaler les bits de la représentation binaire de
 
 ### Opérateurs binaires booléens
 
-Les opérateurs binaires traitent leurs opérandes comme un ensemble de 32 bits (zéros et uns) et retournent des valeurs numériques standard en JavaScript.
+Les opérateurs binaires traitent leurs opérandes comme un ensemble de bits (zéros et uns), utilisant 32 bits pour les nombres, et retournent un nombre ou un grand entier.
 
 - {{JSxRef("Operators/Bitwise_AND", "&amp;")}}
   - : ET/AND binaire.

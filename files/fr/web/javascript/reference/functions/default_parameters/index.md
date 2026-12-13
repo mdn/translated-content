@@ -229,11 +229,11 @@ sansValeurParDefaut.call({ value: "=^_^=" });
 // [undefined, 5, 5, ":P", {value:"=^_^="}, arguments, "=^_^="]
 ```
 
-### Affecter une valeur par défaut à un paramètre déstructuré
+### Affecter une valeur par défaut à un paramètre décomposé
 
-Vous pouvez utiliser l'affectation de valeur par défaut avec la syntaxe de [déstructuration](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring).
+Vous pouvez utiliser l'affectation de valeur par défaut avec la syntaxe de [décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring).
 
-Une façon courante de procéder consiste à définir un objet/tableau vide comme valeur par défaut du paramètre déstructuré, par exemple&nbsp;: `[x = 1, y = 2] = []`. Cela permet de ne rien passer à la fonction tout en préremplissant ces valeurs&nbsp;:
+Une façon courante de procéder consiste à définir un objet/tableau vide comme valeur par défaut du paramètre décomposé, par exemple&nbsp;: `[x = 1, y = 2] = []`. Cela permet de ne rien passer à la fonction tout en préremplissant ces valeurs&nbsp;:
 
 ```js
 function tableauPreRempli([x = 1, y = 2] = []) {
