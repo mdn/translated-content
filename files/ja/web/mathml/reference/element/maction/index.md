@@ -2,10 +2,10 @@
 title: <maction>
 slug: Web/MathML/Reference/Element/maction
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
 ---
 
-**`<maction>`** は [MathML](/ja/docs/Web/MathML) の要素で、数式にアクションを結びつけることができます。デフォルトでまず最初の子要素のみがレンダリングされますが、一部のブラウザーでは `actiontype` および `selection` 属性を考慮して、独自の動作を実装する場合があります。
+**`<maction>`** は [MathML](/ja/docs/Web/MathML) の要素で、数式にアクションを結びつけることができます。デフォルトでは最初の子要素のみがレンダリングされますが、一部のブラウザーでは `actiontype` および `selection` 属性を考慮して、独自の動作を実装する場合があります。
 
 > [!NOTE]
 > 過去には、この要素は MathML の数式をインタラクティブにする仕組みを提供していました。現在では、この用途を実装するには、[JavaScript](/ja/docs/Web/JavaScript) などのウェブ技術を利用することが推奨されています。
@@ -21,7 +21,7 @@ l10n:
       構文は `<maction actiontype="toggle" selection="positive-integer" > 式1 式2 式N </maction>` の形です。
 
 - `selection` {{Deprecated_Inline}} {{Non-standard_Inline}}
-  - : 現在表示されている子要素。`actiontype="toggle"` または標準外の `actiontype` 値の場合にのみ考慮されます。デフォルト値は `1` で、これはまず最初の子要素を指します。
+  - : 現在表示されている子要素です。`actiontype="toggle"` または標準外の `actiontype` 値の場合にのみ考慮されます。デフォルト値は `1` で、最初の子要素を指します。
 
 ## 例
 
