@@ -23,7 +23,7 @@ void ctx.clearRect(x, y, width, height);
   - : El eje **y** de la coordenada para el punto de inicio del rectangulo.
 - width
   - : El ancho del rectangulo.
-- heigth
+- height
   - : el alto del rectangulo.
 
 ## Notas de uso

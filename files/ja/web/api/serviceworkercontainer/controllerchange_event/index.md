@@ -1,22 +1,27 @@
 ---
 title: "ServiceWorkerContainer: controllerchange イベント"
+short-title: controllerchange
 slug: Web/API/ServiceWorkerContainer/controllerchange_event
 l10n:
-  sourceCommit: e0e09b1df51489867f2e74c18586d168ba5e00d1
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Service Workers API")}}
+{{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
 **`controllerchange`** は {{domxref("ServiceWorkerContainer")}} インターフェイスのイベントで、文書の関連する {{domxref("ServiceWorkerRegistration")}} が新しいアクティブ ({{domxref("ServiceWorkerRegistration.active","active")}}) ワーカーを取得したときに発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("controllerchange", (event) => {});
+```js-nolint
+addEventListener("controllerchange", (event) => { })
+```
 
-oncontrollerchange = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#using_onevent_properties)に代入することもできます。
+
+```js-nolint
+oncontrollerchange = (event) => { }
 ```
 
 ## イベント型
@@ -26,7 +31,9 @@ oncontrollerchange = (event) => {};
 ## 例
 
 ```js
-// TBD
+navigator.serviceWorker.addEventListener("controllerchange", () => {
+  console.log("現在の閲覧コンテキストのコントローラーが変更されました。");
+});
 ```
 
 ## 仕様書

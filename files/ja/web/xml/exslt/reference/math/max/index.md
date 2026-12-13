@@ -2,12 +2,12 @@
 title: math:max()
 slug: Web/XML/EXSLT/Reference/math/max
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`math:max()` は、ノードセットの最大値を返します。
+`math:max()` は、ノード集合の最大値を返します。
 
-ノードセットの最大値を求めるには、まずそのノードセットをデータ型に `number` を指定した [`xsl:sort()`](/ja/docs/Web/XML/XSLT/Reference/Element/sort) と同様に降順で並べ替えます。次に、その並べ替えられたリストの先頭ノードを数値に変換したものが最大値になります。
+ノード集合の最大値を求めるには、まずそのノード集合をデータ型に `number` を指定した [`xsl:sort()`](/ja/docs/Web/XML/XSLT/Reference/Element/sort) と同様に降順で並べ替えます。次に、その並べ替えられたリストの先頭ノードを数値に変換したものが最大値になります。
 
 ## 構文
 
@@ -18,7 +18,7 @@ math:max(nodeSet)
 ### 引数
 
 - `nodeSet`
-  - : 最大値を取得する対象のノードセット。
+  - : 最大値を取得する対象のノード集合。
 
 ### 返値
 

@@ -3,7 +3,7 @@ title: GamepadHapticActuator.type
 slug: Web/API/GamepadHapticActuator/type
 ---
 
-{{APIRef("Gamepad")}}{{SeeCompatTable}}
+{{APIRef("Gamepad API")}}{{SeeCompatTable}}
 
 {{domxref("GamepadHapticActuator")}} インターフェイスの **`type`** 読み取り専用プロパティは、触覚ハードウェアの型を表す列挙型を返します。
 
