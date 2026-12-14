@@ -2,7 +2,7 @@
 title: ShadowRoot
 slug: Web/API/ShadowRoot
 l10n:
-  sourceCommit: a23122d0e86fb376234614beb5b350b217068054
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{APIRef("Shadow DOM")}}
@@ -61,8 +61,16 @@ l10n:
   - : 指定された座標における最上位の要素を返します。
 - {{domxref("ShadowRoot.elementsFromPoint()")}} {{Non-standard_Inline}}
   - : 指定された座標における全要素からなる配列を返します。
+- {{DOMxRef("ShadowRoot.appendHTML()")}} {{Experimental_Inline}}
+  - : HTML 文字列を構文解析・無害化して {{domxref("DocumentFragment")}} に変換し、それを `ShadowRoot` の最後の子の後のシャドウ DOM 内の既存ツリーに配置する、[XSS に安全なメソッド](/ja/docs/Web/API/HTML_Sanitizer_API#safe_methods)です。
+- {{DOMxRef("ShadowRoot.appendHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : HTML 文字列を無害化せずに文書フラグメントとして構文解析し、それを `ShadowRoot` の最後の子の後のシャドウ DOM 内の既存ツリーに配置します。HTML 文字列には宣言型シャドウルートを含めることができます。宣言型シャドウルートは、[`ShadowRoot.innerHTML`](/ja/docs/Web/API/ShadowRoot/innerHTML) を使用して HTML を設定した場合と同様に、テンプレート要素として構文解析されます。
+- {{DOMxRef("ShadowRoot.prependHTML()")}} {{Experimental_Inline}}
+  - : HTML 文字列を構文解析・無害化して {{domxref("DocumentFragment")}} に変換し、それを `ShadowRoot` の最初の子の前のシャドウ DOM 内の既存ツリーに配置する、[XSS に安全なメソッド](/ja/docs/Web/API/HTML_Sanitizer_API#safe_methods)です。
+- {{DOMxRef("ShadowRoot.prependHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : HTML 文字列を無害化せずに文書フラグメントとして構文解析し、それを `ShadowRoot` の最初の子の前のシャドウ DOM 内の既存ツリーに配置します。HTML 文字列には宣言型シャドウルートを含めることができます。宣言型シャドウルートは、[`ShadowRoot.innerHTML`](/ja/docs/Web/API/ShadowRoot/innerHTML) を使用して HTML を設定した場合と同様に、テンプレート要素として構文解析されます。
 - {{DOMxRef("ShadowRoot.setHTML()")}}
-  - : HTML 文字列を構文解析・無害化して {{domxref("DocumentFragment")}} に変換し、それをシャドウ DOM 内の既存のツリーと置き換える、XSS 対策済みの安全な方法を提供します。
+  - : HTML 文字列を構文解析・無害化して {{domxref("DocumentFragment")}} に変換し、それをシャドウ DOM 内の既存のツリーと置き換える、[XSS に安全なメソッド](/ja/docs/Web/API/HTML_Sanitizer_API#safe_methods)です。
 - {{DOMxRef("ShadowRoot.setHTMLUnsafe()")}}
   - : HTML 文字列を無害化せずに文書フラグメントとして構文解析し、シャドウルートに元から存在するサブツリーと置き換えます。HTML 文字列には宣言型シャドウルートを含めることができます。これは、[`ShadowRoot.innerHTML`](/ja/docs/Web/API/ShadowRoot/innerHTML) を使用して HTML を設定した場合と同様に、テンプレート要素として構文解析されます。
 
@@ -70,7 +78,7 @@ l10n:
 
 以下のイベントは {{domxref("HTMLSlotElement")}} からのイベントバブリングによって `ShadowRoot` で利用できます。
 
-- `HTMLSlotElement` {{domxref("HTMLSlotElement.slotchange_event", "slotchange")}} event
+- `HTMLSlotElement` {{domxref("HTMLSlotElement.slotchange_event", "slotchange")}} イベント
   - : そのスロットに含まれるノードが変更されたときに発行されるイベント。
 
 ## 例
