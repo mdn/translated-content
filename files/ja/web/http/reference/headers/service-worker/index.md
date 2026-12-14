@@ -26,3 +26,23 @@ HTTP の **`Service-Worker`** {{Glossary("request header", "リクエストヘ�
 
 ```http
 Service-Worker: script
+```
+
+## ディレクティブ
+
+- `script`
+  - : これがスクリプトであることを示す値です。
+    このヘッダーで許可されるディレクティブはこれだけです。
+
+## 仕様書
+
+{{Specifications}}
+
+## ブラウザーの互換性
+
+{{Compat}}
+
+## 関連情報
+
+- {{HTTPHeader("Service-Worker-Allowed")}} ヘッダー
+- [サービスワーカー API](/ja/docs/Web/API/Service_Worker_API)
