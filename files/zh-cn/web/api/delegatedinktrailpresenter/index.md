@@ -25,7 +25,7 @@ l10n:
 
 在此示例中，我们将在 2D 画布上绘制一条轨迹。在代码开头附近，我们调用 {{domxref("Ink.requestPresenter()")}}，将其作为呈现区域传递给该函数，并将其返回的 Promise 存储在 `presenter` 变量中。
 
-随后，在 `pointermove` 事件监听器中，每次事件触发时，都会将轨迹起点的新的位置绘制到画布上。此外，当 `presenter`  Promise 兑现时返回的 `DelegatedInkTrailPresenter` 对象会调用其 {{domxref("DelegatedInkTrailPresenter.updateInkTrailStartPoint", "updateInkTrailStartPoint()")}} 方法；该方法接收以下参数：
+随后，在 `pointermove` 事件监听器中，每次事件触发时，都会将轨迹起点的新的位置绘制到画布上。此外，当 `presenter` Promise 兑现时，返回的 `DelegatedInkTrailPresenter` 对象会调用其 {{domxref("DelegatedInkTrailPresenter.updateInkTrailStartPoint", "updateInkTrailStartPoint()")}} 方法；该方法接收以下参数：
 
 - 代表当前帧渲染点的最后一个可信指针事件。
 - 一个包含颜色和直径设置的 `style` 对象。
