@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 09ba70170e8962533f9566c7c6b6b047ed0eb090
 ---
 
-**`stroke-linejoin`** 属性は、描線（線）が描かれたときにパスの角に使用する形状を定義する表示属性です。
+**`stroke-linejoin`** 属性は、描線（線）が描かれたときにパスの角に使用する形状を定義するプレゼンテーション属性です。
 
 > [!NOTE]
 > プレゼンテーション属性であるため、 `stroke-linejoin` には対応する CSS プロパティ {{cssxref("stroke-linejoin")}} があります。両方が指定された場合、 CSS プロパティが優先されます。
