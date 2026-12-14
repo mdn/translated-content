@@ -24,3 +24,5 @@ HTTP の **`Service-Worker`** {{Glossary("request header", "リクエストヘ�
 
 ## 構文
 
+```http
+Service-Worker: script
