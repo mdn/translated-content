@@ -46,7 +46,7 @@ svg {
       </td>
     </tr>
     <tr>
-      <th scope="row">既定値</th>
+      <th scope="row">デフォルト値</th>
       <td>なし</td>
     </tr>
     <tr>
