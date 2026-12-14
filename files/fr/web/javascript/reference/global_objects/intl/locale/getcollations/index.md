@@ -3,7 +3,7 @@ title: "Intl.Locale : méthode getCollations()"
 short-title: getCollations()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/getCollations
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 La méthode **`getCollations()`** des instances de {{JSxRef("Intl.Locale")}} retourne une liste d'un ou plusieurs [types de collation <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/tr35-collation.html#CLDR_collation) pour cette locale.
@@ -23,7 +23,7 @@ Aucun.
 
 ### Valeur de retour
 
-Un tableau de chaînes de caractères représentant tous les types de collation couramment utilisés pour la `Locale`, triés par ordre alphabétique, les valeurs `standard` et `search` étant toujours exclues. Si la `Locale` possède déjà une {{JSxRef("Intl.Locale.prototype.collation", "collation")}}, alors le tableau retourné contient cette seule valeur.
+Un tableau de chaînes de caractères représentant tous les types de collation couramment utilisés pour la `Locale`, triés par ordre alphabétique, les valeurs `standard` et `search` étant toujours exclues. Si la `Locale` possède déjà une valeur {{JSxRef("Intl.Locale.prototype.collation", "collation")}} définie, alors le tableau retourné contient cette seule valeur.
 
 Pour une liste des types de collation pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_collation_pris_en_charge).
 
@@ -35,7 +35,7 @@ Si l'objet `Locale` ne possède pas déjà un `collation`, `getCollations()` lis
 
 ```js
 const locale = new Intl.Locale("zh");
-console.log(locale.getCollations()); // ["pinyin", "stroke", "zhuyin", "emoji", "eor"]
+console.log(locale.getCollations()); // ["emoji", "eor", "pinyin", "stroke", "zhuyin"]
 ```
 
 ## Spécifications

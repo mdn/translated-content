@@ -2,7 +2,7 @@
 title: 配列
 slug: Learn_web_development/Core/Scripting/Arrays
 l10n:
-  sourceCommit: 9d3d642daf9df9ece138fa39972edc5f7d6dcd6b
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Strings", "Learn_web_development/Core/Scripting/Test_your_skills/Arrays", "Learn_web_development/Core/Scripting")}}
@@ -40,7 +40,7 @@ l10n:
 前回までの記事と同様に、JavaScript コンソールに配列の基礎となるコード例を[ブラウザーの開発者コンソール](/ja/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools)に入力しながら学びましょう。
 
 > [!NOTE]
-> Scrimba の [Aside: Intro to arrays](https://scrimba.com/the-frontend-developer-career-path-c0j/~06e?via=mdn) scrim <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>は、例題の解説や知識を検査するための課題を交えた、配列に関する有益なインタラクティブな入門ガイドを提供しています。
+> Scrimba の [Aside: Intro to arrays](https://scrimba.com/frontend-path-c0j/~06e?via=mdn) scrim <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>は、例題の解説や知識を検査するための課題を交えた、配列に関する有益なインタラクティブな入門ガイドを提供しています。
 
 ## 配列の作成
 

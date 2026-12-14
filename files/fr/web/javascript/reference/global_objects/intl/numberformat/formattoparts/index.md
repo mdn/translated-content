@@ -3,10 +3,10 @@ title: "Intl.NumberFormat : méthode formatToParts()"
 short-title: formatToParts()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/formatToParts
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
-La méthode **`formatToParts()`** des instances de {{JSxRef("Intl.NumberFormat")}} retourne un tableau d'objets représentant chaque partie de la chaîne de caractères formatée qui serait retournée par {{JSxRef("Intl/NumberFormat/format", "format()")}}. Elle est utile pour construire des chaînes de caractères personnalisées à partir des jetons spécifiques à la locale.
+La méthode **`formatToParts()`** des instances de {{JSxRef("Intl.NumberFormat")}} retourne un tableau d'objets représentant chaque partie de la chaîne de caractères formatée qui est retournée par {{JSxRef("Intl/NumberFormat/format", "format()")}}. Elle est utile pour construire des chaînes de caractères personnalisées à partir des jetons spécifiques à la locale.
 
 {{InteractiveExample("Démonstration JavaScript&nbsp;: Intl.NumberFormat.prototype.formatToParts()")}}
 
@@ -19,7 +19,7 @@ const parts = numberFormat.formatToParts(amount);
 const partValues = parts.map((p) => p.value);
 
 console.log(partValues);
-// Résultat attendu : "["$", "654", ",", "321", ".", "99"]"
+// Résultat attendu : Array ["$", "654", ",", "321", ".", "99"]
 ```
 
 ## Syntaxe
@@ -31,11 +31,11 @@ formatToParts(number)
 ### Paramètres
 
 - `number`
-  - : Un nombre ({{JSxRef("Number")}}), un grand entier ({{JSxRef("BigInt")}}), ou une chaîne de caractères, à formater. Les chaînes de caractères sont analysées de la même manière que dans [la conversion de nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre), sauf que `formatToParts()` utilisera la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
+  - : Un nombre ({{JSxRef("Number")}}), un grand entier ({{JSxRef("BigInt")}}), ou une chaîne de caractères, à formater. Les chaînes de caractères sont analysées de la même manière que dans [la conversion de nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre), sauf que `formatToParts()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
 
 ### Valeur de retour
 
-Un tableau ({{JSxRef("Array")}}) d'objets contenant le nombre formaté en parties. Chaque objet possède deux propriétés, `type` et `value`, chacune contenant une chaîne de caractères. La concaténation des valeurs de `value`, dans l'ordre fourni, donnera la même chaîne de caractères que {{JSxRef("Intl/NumberFormat/format", "format()")}}. La propriété `type` peut être l'une des suivantes&nbsp;:
+Un tableau ({{JSxRef("Array")}}) d'objets contenant le nombre formaté en parties. Chaque objet possède deux propriétés, `type` et `value`, chacune contenant une chaîne de caractères. La concaténation des valeurs de `value`, dans l'ordre fourni, donne la même chaîne de caractères que {{JSxRef("Intl/NumberFormat/format", "format()")}}. La propriété `type` peut être l'une des suivantes&nbsp;:
 
 - `literal`
   - : Toute chaîne de caractères faisant partie du modèle de format&nbsp;; par exemple `" "`. Notez que les jetons courants comme le séparateur décimal ou les signes plus/moins ont leurs propres types de jetons.
@@ -70,7 +70,7 @@ Un tableau ({{JSxRef("Array")}}) d'objets contenant le nombre formaté en partie
 - `currency`
   - : La chaîne de caractères représentant la devise, telle que `"$"`, `"€"`, `"Dollar"` ou `"Euro"`. Présent uniquement lorsque `options.style` est `"currency"`. La forme (`"code"`, `"symbol"`, `"narrowSymbol"` ou `"name"`) peut être contrôlée par `options.currencyDisplay`.
 - `unknown`
-  - : Réservé pour tout jeton qui n'est pas reconnu comme l'un des précédents&nbsp;; devrait être rarement rencontré.
+  - : Réservé pour tout jeton qui n'est pas reconnu comme l'un des précédents&nbsp;; doit être rarement rencontré.
 
 ## Exemples
 

@@ -3,7 +3,7 @@ title: "Promise : méthode statique allKeyed()"
 short-title: allKeyed()
 slug: Web/JavaScript/Reference/Global_Objects/Promise/allKeyed
 l10n:
-  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
+  sourceCommit: 9fac65196ac2b9a26afabbcb7f14fd58621916ae
 ---
 
 {{SeeCompatTable}}
@@ -72,7 +72,7 @@ function repousse(value, timeout) {
   return new Promise((res) => setTimeout(() => res(value), timeout));
 }
 
-const sym = Symbol();
+const sym = Symbol("exemple");
 
 const promesses = {
   a: repousse("a", 500),

@@ -2,7 +2,7 @@
 title: Champs de classe publics
 slug: Web/JavaScript/Reference/Classes/Public_class_fields
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 Les **champs publics** sont des propriétés qui peuvent être écrites, énumérées et configurées, définies sur chaque instance de classe ou constructeur de classe.
@@ -125,7 +125,7 @@ const instance = new Derivee();
 console.log(instance.champ); // 2
 ```
 
-Les champs sont ajoutés un par un. Les initialisations de champs peuvent faire référence aux valeurs des champs situés au-dessus, mais pas en dessous. Toutes les méthodes d'instance et statiques sont ajoutées au préalable et peuvent être accessibles, bien que les appeler puisse ne pas se comporter comme prévu si elles font référence à des champs situés en dessous.
+Les champs sont ajoutés un par un. Les initialisations de champs peuvent faire référence aux valeurs des champs situés au-dessus d'eux, mais pas en dessous. Toutes les méthodes d'instance et statiques sont ajoutées au préalable et peuvent être accessibles, bien que les appeler puisse ne pas se comporter comme prévu si elles font référence à des champs situés en dessous d'eux.
 
 ```js
 class C {
@@ -248,6 +248,6 @@ console.log(new Professeur("Radev", 54).nom); // "Professeur Radev"
 - Le guide pour [Utiliser les classes](/fr/docs/Web/JavaScript/Guide/Using_classes)
 - [Les classes](/fr/docs/Web/JavaScript/Reference/Classes)
 - [Les éléments privés](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements)
-- L'instruction {{JSxRef("Statements/class", "class")}}
+- La déclaration {{JSxRef("Statements/class", "class")}}
 - [La sémantique de tous les éléments de classe JavaScript <sup>(angl.)</sup>](https://rfrn.org/~shu/2018/05/02/the-semantics-of-all-js-class-elements.html) par Shu-yu Guo (2018)
 - [Les champs publics et privés des classes <sup>(angl.)</sup>](https://v8.dev/features/class-fields) sur v8.dev (2018)
