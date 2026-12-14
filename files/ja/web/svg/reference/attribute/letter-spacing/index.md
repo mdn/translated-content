@@ -2,7 +2,7 @@
 title: letter-spacing
 slug: Web/SVG/Reference/Attribute/letter-spacing
 l10n:
-  sourceCommit: da8c3171b7a7ea6694af71fac7a3194d8e9ba869
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`letter-spacing`** 属性は、テキスト文字間の間隔を制御します。
@@ -31,7 +31,7 @@ l10n:
 </svg>
 ```
 
-{{EmbedLiveSample}}
+{{EmbedLiveSample("controlling_svg_letter_spacing")}}
 
 ## 使用上のメモ
 
@@ -42,7 +42,7 @@ l10n:
       <td><code>normal</code> | {{cssxref("length")}}</td>
     </tr>
     <tr>
-      <th scope="row">既定値</th>
+      <th scope="row">デフォルト値</th>
       <td><code>normal</code></td>
     </tr>
     <tr>
