@@ -19,7 +19,7 @@ l10n:
 
 ## 値
 
-このプロパティを取得すると、シャドウルートの子要素の HTML シリアライズが含まれた文字列が返されます。
+このプロパティを取得すると、シャドウルートの子孫要素の HTML シリアライズが含まれた文字列が返されます。
 
 このプロパティを設定する際は、{{domxref("TrustedHTML")}} オブジェクトまたは文字列のどちらかを受け付けます。
 この値は HTML として構文解析され、要素の子要素すべてがその結果に置き換えられます。
@@ -47,11 +47,11 @@ l10n:
 
 ```js
 const name = "<img src='x' onerror='alert(1)'>";
-shadowRoot.innerHTML = name; // shows the alert
+shadowRoot.innerHTML = name; // 警告を表示
 ```
 
-これらの課題を軽減するには、文字列の代わりに常に {{domxref("TrustedHTML")}} オブジェクトを割り当て、CSP の [`require-trusted-types-for`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) ディレクティブを使用して[信頼型を強制する](/ja/docs/Web/API/Trusted_Types_API#csp_を使用した信頼型の強制)ことで、これらの問題を軽減できます。
-これにより、入力が変換関数を通過し、その関数によって、入力が挿入される前に、潜在的に危険なマークアップが除去されるための[無害化処理](/ja/docs/Web/Security/Attacks/XSS#sanitization)が行われる可能性があります。
+これらの課題を軽減するには、文字列の代わりに常に {{domxref("TrustedHTML")}} オブジェクトを代入し、CSP の [`require-trusted-types-for`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) ディレクティブを使用して[信頼型を強制する](/ja/docs/Web/API/Trusted_Types_API#csp_を使用した信頼型の強制)ことで、これらの問題を軽減できます。
+これにより、入力が変換関数を通過し、その関数によって、入力が挿入される前に、潜在的に危険なマークアップが除去されるための[無害化処理](/ja/docs/Web/Security/Attacks/XSS#無害化)が行われる可能性があります。
 
 ## 例
 
@@ -80,8 +80,8 @@ console.log(contents); // "\n  <p>私の名前はジョーです</p>\n"
 
 ### シャドウルートの innerHTML の設定
 
-この例では、要素の `innerHTML` プロパティに HTML を割り当てることで、その要素の DOM を置き換えます。
-XSS のリスクを軽減するため、まず HTML を含む文字列から `TrustedHTML` オブジェクトを生成し、そのオブジェクトを `innerHTML` に割り当てます。
+この例では、要素の `innerHTML` プロパティに HTML を代入することで、その要素の DOM を置き換えます。
+XSS のリスクを軽減するため、まず HTML を含む文字列から `TrustedHTML` オブジェクトを生成し、そのオブジェクトを `innerHTML` に代入します。
 
 信頼型はまだすべてのブラウザーで対応していないため、まず [信頼型 tinyfill](/ja/docs/Web/API/Trusted_Types_API#信頼型_tinyfill) を定義します。
 これは、信頼型 JavaScript API の透過的な代替として機能します。
