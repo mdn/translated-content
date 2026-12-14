@@ -146,7 +146,7 @@ HTTP のレスポンスステータスコードは、特定の [HTTP](/ja/docs/W
 - {{HTTPStatus(421, "421 Misdirected Request")}}
   - : リクエストは、レスポンスを生成できないサーバーに送られました。
     リクエストの URI に含まれているスキームや権限の組み合わせに対してレスポンスを生成するよう設定されていないサーバーが、このコードを送ることがあります。
-- {{HTTPStatus(422, "422 Unprocessable Content")}} ({{Glossary("WebDAV")}})
+- {{HTTPStatus(422, "422 Unprocessable Content")}}
   - : リクエストは適正ですが、意味が誤っているために従うことができません。
 - {{HTTPStatus(423, "423 Locked")}} ({{Glossary("WebDAV")}})
   - : アクセス中のリソースはロックされています。
