@@ -1,20 +1,20 @@
 ---
 title: Domain (ドメイン)
 slug: Glossary/Domain
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**ドメイン**とは、インターネット上で独自のリソースを管理する主体です。その「ドメイン名」は、{{Glossary("URL")}} の階層の一部としてこの主体を識別するためのもので、通常はブランド名のように最も覚えやすい部分です。
 
-ドメインとは、インターネット上の独自のリソースを識別し管理する機関のことです。 "ドメイン名"は、{{Glossary("URL")}}の階層の一部として使用します。たいていはブランド名のような最も記憶に残る部分です。
+完全修飾ドメイン名 (FQDN) には、インターネットの {{Glossary("DNS")}} システムを使ってこの管理主体を名前から一意に検索するために必要な要素がすべて含まれています。
 
-完全修飾ドメイン名（FQDN）には、インターネットの{{Glossary("DNS")}}システムを使用してこの権限を名前で一意に検索するために必要なすべてが含まれています。
+例えば、"developer.mozilla.org" の場合は次のようになります。
 
-例として、"developer.mozilla.org"というドメイン名の場合：
+1. "org" は[トップレベルドメイン](https://ja.wikipedia.org/wiki/トップレベルドメイン)と呼ばれます。トップレベルドメインは、[IANA](https://ja.wikipedia.org/wiki/Internet_Assigned_Numbers_Authority) によってインターネット標準として登録されています。ここで "org" は "organization"（組織）を意味し、トップレベルドメインのレジストリーで定義されています。
+2. "mozilla" はドメインです。ドメインを所有するには、トップレベルドメインのレジストリーから登録を認められた多数の[レジストラ](https://ja.wikipedia.org/wiki/レジストラ)のいずれかを通じて登録する必要があります。
+3. "developer" はサブドメインです。ドメインの所有者は、自分でサブドメインを定義できます。多くの所有者は、{{Glossary("World_Wide_Web")}} のリソースを指すサブドメインとして "www" を選びますが、必須ではなく、以前ほどは好まれなくなっています。
 
-1. "org"は、 [トップレベルドメイン](https://ja.wikipedia.org/wiki/トップレベルドメイン) です。トップレベルドメインは、 [IANA](https://ja.wikipedia.org/wiki/Internet_Assigned_Numbers_Authority) によってインターネット標準として登録されています。 ここでは"org"とは、最上位のドメインレジストリで定義される"organization（組織）"を意味します。
-2. "mozilla"は、ドメインです。ドメインを所有したい場合は、最上位のドメインレジストリで許可されているドメイン名 [レジストラ](https://ja.wikipedia.org/wiki/レジストラ)のひとつとして登録する必要があります。
-3. "developer"は、サブドメインです。あなたがドメインの所有者であると自分自身を定義することができます。 多くのドメイン所有者は{{Glossary("World_Wide_Web")}}リソースを指すようにサブドメインに "www"を選択しますが、必須ではありません（ただし、余り好ましくないです）。
+## 関連情報
 
-## 詳細情報
-
-- Wikipedia 上の記事： [ドメイン名](https://ja.wikipedia.org/wiki/ドメイン名)
+- [ドメイン名](https://ja.wikipedia.org/wiki/ドメイン名) - ウィキペディア
