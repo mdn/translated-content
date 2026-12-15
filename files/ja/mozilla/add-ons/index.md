@@ -1,9 +1,9 @@
 ---
 title: アドオン
 slug: Mozilla/Add-ons
+l10n:
+  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
 ---
-
-{{AddonSidebarMain}}
 
 開発者はアドオン (add-on) を作成して Firefox の機能を拡張したり変更したりすることができます。 アドオンは JavaScript、HTML、CSS といったウェブ標準技術と、幾つかの専用の JavaScript API を使って作成します。
 
@@ -23,7 +23,7 @@ WebExtensions API を使って Firefox 向けに作った拡張機能は、ブ�
 
 ### 拡張機能ワークショップ
 
-[Firefox Extension Workshop](https://extensionworkshop.com) は、 Firefox 用の拡張機能を開発し、ユーザーが閲覧の使い勝手をカスタマイズできるようにする、シンプルかつ強力な方法を提供するお手伝いをします。次のようなものがあります。
+[Firefox Extension Workshop](https://extensionworkshop.com/) は、Firefox 用の拡張機能の開発を支援し、ユーザーがシンプルながら強力な方法で閲覧環境をカスタマイズできるようにします。次の情報を提供しています。
 
 - [Firefox 拡張機能の概要](https://extensionworkshop.com/#about)
 - [開発とテストのためのツールとプロセス](https://extensionworkshop.com/documentation/develop/)
@@ -37,15 +37,9 @@ WebExtensions API を使って Firefox 向けに作った拡張機能は、ブ�
 
 2020 年に、 Mozilla は新しい Android 版 Firefox の操作形態をリリースします。この新しい高性能な Android 向けブラウザーは、Mozilla のモバイルブラウザーエンジンである GeckoView を使って作り直されています。現在、 GeckoView で WebExtensions API のサポートを構築中です。
 
-### 既存の拡張機能の移行
-
-XUL overlay、bootstrapped、add-on SDK などを使用した既存の拡張機能を保守している場合は、 WebExtension API を使って移植できます。 MDN の[関連記事](https://extensionworkshop.com/documentation/develop/porting-a-legacy-firefox-extension/)をご覧ください。
-
-移行全般のサポート情報は、 [Wiki ページ](https://wiki.mozilla.org/Add-ons/developer/communication)を参照してください。
-
 ## アドオンの公開
 
-[Addons.mozilla.org](https://addons.mozilla.org) は、 "AMO" と呼ばれる Mozilla 公式サイトです。開発者はアドオンを掲載し、ユーザーはアドオンを探すことができます。アドオンを開発したら AMO にアップロードして、ユーザーやクリエイターのコミュニティに注目してもらいましょう。
+[Addons.mozilla.org](https://addons.mozilla.org/) は、"AMO" と呼ばれる Mozilla 公式サイトです。開発者はアドオンを掲載し、ユーザーはアドオンを探すことができます。アドオンを開発したら AMO にアップロードして、ユーザーやクリエイターのコミュニティに注目してもらいましょう。
 
 開発したアドオンを AMO に掲載することは必須ではありませんが、 Mozilla が署名しない限り、ユーザーはインストールできません。
 
@@ -55,8 +49,8 @@ XUL overlay、bootstrapped、add-on SDK などを使用した既存の拡張機�
 
 拡張機能の他にも、ユーザーが Firefox をカスタマイズするためのアドオンが何種類かあります。
 
-- [User dictionaries](/ja/docs/Mozilla/Creating_a_spell_check_dictionary_add-on) は、色々な言語のスペルチェックを可能にします。
-- [Language packs](https://support.mozilla.org/kb/use-firefox-interface-other-languages-language-pack) は、 Firefox のユーザーインターフェイスで更に多くの言語に対応できるようにします。
+- [ユーザー辞書](https://support.mozilla.org/ja/kb/how-do-i-use-firefox-spell-checker) を使うと、さまざまな言語でスペルチェックできます。
+- [言語パック](https://support.mozilla.org/ja/kb/use-firefox-another-language) を使うと、Firefox のユーザーインターフェイスをより多くの言語で利用できます。
 
 ## 連絡先
 
