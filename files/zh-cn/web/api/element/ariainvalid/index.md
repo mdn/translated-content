@@ -27,7 +27,7 @@ l10n:
 
 ## 示例
 
-在此示例中，ID 为 `quote` 的元素没有设置 [`aria-invalid`](/zh-CN/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid) 属性，因此读取 `ariaInvalid` 会返回 `null`，而辅助技术将该状态视为 `false`。由于文本中有两处错误，我们通过 `ariaInvalid` 将其值更新为 `"grammar"`。
+在此示例中，ID 为 `quote` 的元素没有设置 [`aria-invalid`](/zh-CN/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid) 属性，因此读取 `ariaInvalid` 会返回 `null`，而辅助技术将该状态视为 `false`。文本 `you are your best thing..` 中有两处错误，句首的 `y` 应大写，句末多了一个句点。因此，我们通过 `ariaInvalid` 将其值更新为 `"grammar"`。
 
 ```html
 <div id="quote" role="textbox" contenteditable>you are your best thing..</div>
