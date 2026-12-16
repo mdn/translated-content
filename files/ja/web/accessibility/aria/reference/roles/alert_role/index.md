@@ -1,12 +1,10 @@
 ---
 title: "ARIA: alert ロール"
+short-title: alert
 slug: Web/Accessibility/ARIA/Reference/Roles/alert_role
-original_slug: Web/Accessibility/ARIA/Roles/alert_role
 l10n:
-  sourceCommit: 019ca5c9ce641bfa02825e1ba0444f35dfb646cc
+  sourceCommit: 15e1155ab8a0587405601cc4753bb789cd6ac47c
 ---
-
-{{AccessibilitySidebar}}
 
 `alert` ロールは、重要で、通常は時間に敏感な情報のためのものです。 `alert` はアトミックライブリージョンとして処理される [`status`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/status_role) の一種です。
 
@@ -27,7 +25,7 @@ l10n:
 > [!WARNING]
 > その押しつけがましい性質から、`alert` ロールは控えめに、ユーザーの緊急な注意が要求される状況でだけ使用してください。
 
-[`alert`](https://www.w3.org/TR/wai-aria-1.1/#alert) ロールは 5 つの[ライブリージョン](/ja/docs/Web/Accessibility/ARIA/Guides/Live_regions)のロールのうちの 1 つです。緊急性の低い動的な変更には、`aria-live="polite"` を含めたり、[`status`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/status_role) のような他のライブリージョンのロールを使用するなど、より控えめな方法を使用してください。ユーザーがアラートを閉じることが期待される場合は、代わりに [`alertdialog`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/alertdialog_role) ロールを使用してください。
+[`alert`](https://w3c.github.io/aria/#alert) ロールは 5 つの[ライブリージョン](/ja/docs/Web/Accessibility/ARIA/Guides/Live_regions)のロールのうちの 1 つです。緊急性の低い動的な変更には、`aria-live="polite"` を含めたり、[`status`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/status_role) のような他のライブリージョンのロールを使用するなど、より控えめな方法を使用してください。ユーザーがアラートを閉じることが期待される場合は、代わりに [`alertdialog`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/alertdialog_role) ロールを使用してください。
 
 `alert` の役割について知っておくべき最も重要なことは、動的に表示されるコンテンツのためのものであり、ページ読み込み時に現れるコンテンツのためのものではないということです。ユーザーがフォームに入力し、エラーメッセージを追加するために JavaScript が使用された場合などに最適です。ユーザーが対話しない HTML には使用しないでください。例えば、複数の目に見えるアラートが散在しているページが読み込まれた場合、メッセージは動的に発生させられたものではないので、alert ロールは使用すべきではありません。
 
@@ -72,10 +70,10 @@ JavaScript を用いると、`role="alert"` で要素の内部で動的にコン
 
 ```js
 // コンテナーのコンテンツをクリア
-document.getElementById("alertContainer").innerHTML = "";
+document.getElementById("alertContainer").textContent = "";
 // 新しいアラートメッセージを挿入
-document.getElementById("alertContainer").innerHTML =
-  "セッションはあと " + expiration + " 分で期限切れになります";
+document.getElementById("alertContainer").textContent =
+  `セッションはあと ${expiration} 分で期限切れになります`;
 ```
 
 ### 例 3: スクリーンリーダー通知のための視覚的に非表示のアラートコンテナー
@@ -102,9 +100,9 @@ document.getElementById("alertContainer").innerHTML =
 
 ```js
 // コンテナーのコンテンツをクリア
-document.getElementById("hiddenAlertContainer").innerHTML = "";
+document.getElementById("hiddenAlertContainer").textContent = "";
 // 新しいアラートメッセージを挿入
-document.getElementById("hiddenAlertContainer").innerHTML =
+document.getElementById("hiddenAlertContainer").textContent =
   "すべてのアイテムが在庫から除去されました。";
 ```
 
@@ -122,5 +120,4 @@ document.getElementById("hiddenAlertContainer").innerHTML =
 - [ARIA: `timer` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/timer_role)
 - [ARIA: `alertdialog` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/alertdialog_role)
 - [ARIA: ライブリージョン](/ja/docs/Web/Accessibility/ARIA/Guides/Live_regions)
-- [ARIA alert support - The Paciello Group](https://www.tpgi.com/aria-alert-support/)
 - [ARIA Practices alert example](https://www.w3.org/WAI/ARIA/apg/patterns/alert/examples/alert/)
