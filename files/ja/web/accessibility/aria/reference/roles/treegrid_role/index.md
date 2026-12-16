@@ -1,19 +1,19 @@
 ---
 title: "ARIA: treegrid ロール"
+short-title: treegrid
 slug: Web/Accessibility/ARIA/Reference/Roles/treegrid_role
 l10n:
-  sourceCommit: 50f209459d9e1db35bf0d973d7878ea4600acb8c
+  sourceCommit: 9a211854aefbe716aabfcebb0b2f0de2c1a52b23
 ---
 
 `treegrid` ロールは、要素を `tree` と同じ方法で行を展開および折りたたみできるグリッドとして識別します。
 
-## 説明
+## 解説
 
 `treegrid` は階層データグリッド（表）であり、編集可能または対話型の表形式情報で構成されます。`treegrid` は [`tree`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/tree_role) と [`grid`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role) のロールの組み合わせです。`grid` と同様に、`treegrid` は行、列、およびグリッドセルで構成されます。`tree` と同様に、`treegrid` 内の親ノードは展開および折りたたみ可能です。
-
 `treegrid` ウィジェットには、1つ以上の [`row`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) 要素が含まれ、オプションで行をグループ化する [`rowgroup`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role) 要素も含まれます。各行には、1つ以上のセルが含まれます。各セルは、行要素の DOM の子孫であるか、行要素によって所有されており、[`columnheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/columnheader_role)、[`rowheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/rowheader_role)、または [`gridcell`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/gridcell_role) 要素のいずれかです。列または行見出し情報を含まないすべてのセルには `gridcell` ロールが使用されます。
 
-子行のセットを表示または非表示にするために展開または折りたたみできる `row` は **親行** です。各親行には、行要素または行に含まれるセルのいずれかに [`aria-expanded`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) 状態が設定されています。
+子の一連の行を表示または非表示にするために展開または折りたたみできる `row` は **親行** です。各親行には、行要素または行に含まれるセルのいずれかに [`aria-expanded`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) 状態が設定されています。
 
 `aria-expanded` 状態は、子行が表示されている場合は `true` に設定され、子行が非表示の場合は `false` に設定されます。子行の表示を制御しない要素には `aria-expanded` 属性を設定しないでください。この属性の存在は、その属性を持つ要素が親であることを支援技術に示すためです。
 
@@ -55,12 +55,6 @@ l10n:
 
 `treegrid` に右クリック時に開く [`menu`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/menu_role) が付属している場合は、`treegrid` 要素に [`aria-haspopup="true"`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-haspopup) を含めてください。これは、`treegrid` に関連するポップアップがあることを支援技術に知らせます。キーボードユーザーとポインティングデバイスユーザーの両方がメニューを開いてフォーカスを設定する機能は、JavaScript で追加する必要があります。
 
-### 読み取り専用のツリーグリッド
-
-デフォルトでは、ツリーグリッドは編集可能であると想定されます。ツリーグリッドが編集可能でない場合は、[`aria-readonly`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-readonly) 属性を使用して、`treegrid` が読み取り専用であることを支援技術に知らせてください。この属性値は、`treegrid` ロールを持つ要素に設定されると、すべての `columnheader` 、`rowheader` 、および `gridcell` 要素に伝播されます。そのグローバル値は、個々のツリーグリッド要素の子孫に `aria-readonly` を含めることで、個々の `gridcell` 要素に対して上書きできます。
-
-すべての ARIA 属性と同様に、`aria-readonly` を追加することは、コンテンツが編集可能かどうかを支援技術に知らせるだけで、対話性を有効または無効にすることはありません。これは HTML のグローバル [`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable) 属性または JavaScript で行う必要があります。
-
 ### 関連する WAI-ARIA ロール、状態、プロパティ
 
 - [`row`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) ロール
@@ -75,6 +69,8 @@ l10n:
   - : 表形式構造内の `row` の見出し情報を含むセルです。
 - [`aria-expanded`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded)
   - : 展開可能なアイテムの場合、値は `true` または `false` です。また、アイテムが展開可能であることを示すため、アイテムが展開できない場合は存在すべきではありません。
+- [`aria-readonly`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-readonly)
+  - : セル内容の編集機能を提供するツリーグリッドにおいて、セル内容が編集可能かどうかを示します。ツリーグリッドがセル内容の編集機能を提供しない場合は、この属性を省略してください。なお、行の展開や折りたたみはセル内容の編集には当たりません。この属性値はツリーグリッドに設定するとそのグリッドセルに伝播され、個々のグリッドセルで上書きできます。この属性は支援技術に情報を提供するだけで、編集を有効または無効にはしません。
 - [`aria-owns`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-owns)
   - : DOM 階層を使用して関係を表現できない場合に、親とその子要素間のコンテキスト関係を識別します
 - [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
@@ -82,16 +78,16 @@ l10n:
 - [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
   - : `treegrid` を識別する人間が読める文字列値です。可視ラベルがある場合は、代わりに `aria-labelledby` を使用する必要があります。
 
-### キーボードインタラクション
+### キーボード操作
 
 アクセシブルなツリーグリッドを作成するためには、キーボードでグリッドの行とセル間でフォーカスを移動できることを実装する必要があります。グリッドにフォーカスを移動すると、最初のセルまたは最初の行にフォーカスが移る場合があります。フォーカスが次の隣接するセルに移動するか、行に移動するかは、そのコンテンツ要件によって異なり、一部のツリーグリッドでは行にフォーカスを提供しません。
 
-ユーザーが Tab でグリッドにフォーカスを移動した後など、グリッド内の要素がフォーカスを受け取った際に、以下のキーボードインタラクションをサポートする必要があります。
+ユーザーが Tab でグリッドにフォーカスを移動した後など、グリッド内の要素がフォーカスを受け取った際に、以下のキーボード操作をサポートする必要があります。
 
 - <kbd>Enter</kbd>
   - : セルのみのフォーカスが有効で、`aria-expanded` プロパティを持つ最初のセルにフォーカスがある場合、子行を開くまたは閉じます。それ以外の場合は、セルのデフォルトアクションを実行します。
 - <kbd>Tab</kbd>
-  - : フォーカスを含む行に {{HTMLElement('input')}} 、 {{HTMLElement('button')}} または {{HTMLElement('a')}} などのフォーカス可能な要素が含まれている場合、行内の次の入力にフォーカスを移動します。フォーカスが行内の最後のフォーカス可能な要素にある場合、ツリーグリッドウィジェットから次のフォーカス可能な要素にフォーカスを移動します。
+  - : フォーカスを含む行に {{HTMLElement('input')}}、{{HTMLElement('button')}}、{{HTMLElement('a')}} などのフォーカス可能な要素が含まれている場合、行内の次の入力にフォーカスを移動します。フォーカスが行内の最後のフォーカス可能な要素にある場合、ツリーグリッドウィジェットから次のフォーカス可能な要素にフォーカスを移動します。
 - <kbd>→</kbd>
   - : フォーカスが折りたたまれた行にある場合、行を展開します。フォーカスが展開された行にある場合、または子行を持たない行にある場合は、行内の最初のセルにフォーカスを移動します。フォーカスが行内の右端のセルにある場合、フォーカスは移動しません。フォーカスが他のセルにある場合、フォーカスを右に 1 セル移動します。
 - <kbd>←</kbd>
@@ -130,9 +126,21 @@ l10n:
 
 矢印キーなどのナビゲーションキーがセルからセルにフォーカスを移動している間、それらはコンボボックスを操作したり、セル内で編集カレットを移動したりするなどのことには利用できません。この機能が必要な場合は、[Editing and Navigating Inside a Cell](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#gridNav_inside) を参照してください。
 
-## アクセシビリティの懸念事項
+<!--
+### Required JavaScript features
+-->
+
+## アクセシビリティの注意事項
 
 スクリーンリーダーは、ユーザーがグリッドと対話する際、一般的にドキュメント読み取りモードではなくアプリケーション読み取りモードになるため、すべてのセルがキーボードフォーカスを受け取るか含むことができることが重要です。アプリケーションモードでは、スクリーンリーダーユーザーはフォーカス可能な要素とフォーカス可能な要素にラベルを付けるコンテンツのみを聞きます。コンテンツがフォーカスを受け取れない場合、スクリーンリーダーユーザーはツリーグリッドに含まれる要素を知らずに見落とす可能性があります。
+
+<!--
+## Best Practices
+
+### Prefer HTML
+
+## Examples
+-->
 
 ## 仕様書
 
