@@ -3,7 +3,7 @@ title: DisposableStack.prototype.use()
 short-title: use()
 slug: Web/JavaScript/Reference/Global_Objects/DisposableStack/use
 l10n:
-  sourceCommit: 11449f5f9b7c64af49c2a1c54e3332e473ace92b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`use()`** は {{jsxref("DisposableStack")}} インスタンスのメソッドで、[破棄可能プロトコル](/ja/docs/Web/JavaScript/Guide/Resource_management)を実装する値をスタックに登録します。

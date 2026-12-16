@@ -3,7 +3,7 @@ title: DisposableStack.prototype.disposed
 short-title: disposed
 slug: Web/JavaScript/Reference/Global_Objects/DisposableStack/disposed
 l10n:
-  sourceCommit: 11449f5f9b7c64af49c2a1c54e3332e473ace92b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`disposed`** は {{jsxref("DisposableStack")}} インスタンスのアクセサープロパティで、次のいずれかの操作によってこの `DisposableStack` が破棄または移動されたかどうかを示す論理値を返します。

@@ -3,10 +3,10 @@ title: DisposableStack.prototype.defer()
 short-title: defer()
 slug: Web/JavaScript/Reference/Global_Objects/DisposableStack/defer
 l10n:
-  sourceCommit: 11449f5f9b7c64af49c2a1c54e3332e473ace92b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("DisposableStack")}} インスタンスの **`defer()`** メソッドは、スタックが破棄されるときに呼び出されるコールバック関数を受け取ります。
+**`defer()`** は {{jsxref("DisposableStack")}} インスタンスのメソッドで、スタックが破棄されるときに呼び出されるコールバック関数を受け取ります。
 
 ## 構文
 
@@ -26,9 +26,9 @@ defer(onDispose)
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : `onDispose` が関数でない場合にスローされます。
+  - : `onDispose` が関数でない場合に発生します。
 - {{jsxref("ReferenceError")}}
-  - : スタックがすでに破棄されている場合にスローされます。
+  - : スタックがすでに破棄されている場合に発生します。
 
 ## 解説
 
@@ -38,7 +38,7 @@ defer(onDispose)
 function consumeReader(reader) {
   using disposer = new DisposableStack();
   disposer.defer(() => reader.releaseLock());
-  // reader に対する何らかの処理
+  // reader に対して何らかの処理
 }
 ```
 

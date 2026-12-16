@@ -3,7 +3,7 @@ title: DisposableStack.prototype.dispose()
 short-title: dispose()
 slug: Web/JavaScript/Reference/Global_Objects/DisposableStack/dispose
 l10n:
-  sourceCommit: 11449f5f9b7c64af49c2a1c54e3332e473ace92b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`dispose()`** は {{jsxref("DisposableStack")}} インスタンスのメソッドで、登録されているすべてのディスポーザーを登録順とは逆の順序で呼び出すことで、このスタックを破棄します。スタックがすでに破棄されている場合、このメソッドは何も行いません。
