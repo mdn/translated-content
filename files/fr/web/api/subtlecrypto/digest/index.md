@@ -17,13 +17,13 @@ const digest = crypto.subtle.digest(algorithm, data);
 
 ### Paramètres
 
-- _`algorithm`_ est une {{jsxref("String")}} indiquant la fonction de condensé à utiliser. Les valeurs possibles sont:
+- _`algorithm`_ est une {{jsxref("String")}}, ou un objet dont la propriété `name` est une chaîne (par exemple `{ name: "SHA-256" }`), indiquant la fonction de condensé à utiliser. Les valeurs possibles sont:
   - `SHA-1` (ne pas utiliser pour des applications cryptographiques)
   - `SHA-256`
   - `SHA-384`
   - `SHA-512`.
 
-- _`data`_ est un {{jsxref("ArrayBuffer")}} ou un {{jsxref("TypedArray")}} contenant les données à traiter.
+- _`data`_ est un {{jsxref("ArrayBuffer")}}, un {{jsxref("TypedArray")}} ou un {{jsxref("DataView")}} contenant les données à traiter.
 
 ### Valeur retournée
 
