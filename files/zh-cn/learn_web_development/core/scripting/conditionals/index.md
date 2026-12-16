@@ -2,8 +2,6 @@
 title: 在代码中做决定——条件语句
 short-title: 条件语句
 slug: Learn_web_development/Core/Scripting/Conditionals
-page-type: learn-module-chapter
-sidebar: learnsidebar
 l10n:
   sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
 ---
