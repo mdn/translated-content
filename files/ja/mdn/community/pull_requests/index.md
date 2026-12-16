@@ -1,13 +1,11 @@
 ---
-title: プルリクエストの提出とレビューのガイドライン
+title: プルリクエストの提出とレビュー
 slug: MDN/Community/Pull_requests
 l10n:
-  sourceCommit: 6610050dace0bfa2bba703576225aef6f84f36fe
+  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
 ---
 
-{{MDNSidebar}}
-
-この記事では、協力者が MDN Web Docs に変更を加える方法と、変更がどのようにレビューされ、サイトに掲載されるかを記述しています。
+この記事では、協力者が MDN Web Docs に変更を加える方法と、変更がどのようにレビューされ、サイトに掲載されるかを記述します。
 MDN Web Docs へのコンテンツの変更には以下のものが含まれます。
 
 - **日々のコンテンツ改善作業** - API、CSS プロパティ、プラットフォームの更新、コンテンツの追加などのドキュメント。
@@ -30,9 +28,9 @@ MDN Web Docs へのコンテンツの変更には以下のものが含まれま�
 ### 価値と参加
 
 私たちは MDN Web Docs が、誰もが誇りに思えるような、歓迎され、友好的なコミュニティであることを望んでいます。
-すべての参加者は、私たちの[行動規範](https://github.com/mdn/content/blob/main/CODE_OF_CONDUCT.md)に従う必要があり、それは [Mozilla コミュニティ参加ガイドライン](https://www.mozilla.org/ja/about/governance/policies/participation/)を遵守することを意味します。
+すべての参加者は、[コミュニティ参加ガイドライン](/ja/docs/MDN/Community/Community_Participation_Guidelines)に従う必要があります。これは [Mozilla コミュニティ参加ガイドライン](https://www.mozilla.org/ja/about/governance/policies/participation/)を基にしています。
 プルリクエストを開くため、レビューコメントを書くため、プルリクエスト作成者や他のコミュニティメンバーと対話するときは、礼儀正しく、建設的であるべきです。
-あなたや他の誰かが、違法である可能性のある行動を経験したり、安全でない、歓迎されていない、または不快に感じたりした場合は、[報告する](https://www.mozilla.org/ja/about/governance/policies/participation/reporting/) ことをお勧めします。
+あなたや他の誰かが、違法である可能性のある行動を経験したり、安全でない、歓迎されていない、または不快に感じたりした場合は、[報告する](/ja/docs/MDN/Community/Community_Participation_Guidelines#報告プロセス)ことをお勧めします。
 
 ### 始める前に
 
@@ -40,7 +38,7 @@ MDNで作業を始める前に、下記の一覧にある推奨事項とガイ�
 
 **プルリクエストは、既存の課題 (issue) を解決するか、部分的に修正するものにしてください。**
 このような制約があるのは、他の誰かがすでに作業している可能性のある種類の作業を始めることを避けるためです。
-協力したい [MDN リポジトリー](https://github.com/orgs/mdn/repositories) の課題やプルリクエストを検索し、始めたい作業がすでに作業されていないことを確認してください。
+協力したい [MDN リポジトリー](https://github.com/orgs/mdn/repositories) の課題やプルリクエストを検索し、始めたい作業がまだ作業されていないことを確認してください。
 MDN プロジェクトに協力しようとするとき、あなたは以下のようないずれかの状況に置かれるでしょう。
 
 - **プロジェクトに協力したい場合**、[MDN GitHub リポジトリー](https://github.com/orgs/mdn/repositories)（例: [`mdn/content` の issues](https://github.com/mdn/content/issues)）と私たちの [public GitHub project boards](https://github.com/orgs/mdn/projects) にある 'Issues' でタスクを探すことができます。
@@ -57,18 +55,21 @@ MDN プロジェクトに協力しようとするとき、あなたは以下の�
 
 プルリクエストを開くための準備ができたら、以下のガイドラインに従ってください。
 
+- **プルリクエストを開く前に変更点を見直してください。** 自動化ツールが代わりに作成したプルリクエストを含め、すべてのプルリクエストは開く前に人間が見直さなければなりません。
+  それぞれの変更内容を理解し、コードをテストしてください。
 - **プルリクエストは短く、1 つの課題に焦点を当てたものであるべきです。** 可能であれば、関連のある一連の変更を複数の小さなプルリクエストにまとめてください。
   プルリクエストが大きすぎた場合、レビュアーはそのプルリクエストを閉じ、一緒になっている論理的な変更の集合ごとにプルリクエストを送信するように要求することがあります。
-- **変更点の説明を追加してください。** プルリクエストのコンテキストと根拠をできるだけ多く指定されたものを提供します。
+- **変更点の説明を追加してください。** 何を変更したのか、その理由を自分自身の言葉で説明してください。
 - **閉じる課題へのリンクを追加してください。** プルリクエストの説明文に、その課題を完全に解決する場合は 'Fixes' を、関連する課題である場合は 'Relates to' を追加します。
-  プルリクエストの課題へのリンクに関する詳しい情報は、[GitHub のドキュメント](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword)にあります。
+  プルリクエストの課題へのリンクに関する詳しい情報は、[GitHub のドキュメント](https://docs.github.com/ja/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword)にあります。
 - 先にマージしなければならないプルリクエストがある場合、依存関係へのリンクを持つ **'depends on' を追加してください**（例：他のリポジトリーにあるコードの例など）。
 - **サンプルコードの変更は、コンテンツの変更と一緒に行ってください。** これは、更新された例が正しく提供されることを確実にするために重要です。
   例が使用される方法に影響を与えるようなコンテンツの変更を行う場合、関連するサンプルコードも更新する必要があります。
 - **レビュアーを追加します。** チームメンバーやトピックオーナーなど、プルリクエストをレビューすべき人が既に決まっている場合、レビュアーを追加することができます。
 - **文法だけの変更はしないでください。** MDN Web Docs は技術ドキュメントです。文法が間違っている場合を除いて、文のスタイルの変更を提案すべきではありません。
 - 特定の書式設定に従ったページでは、**むやみに改行を追加したり削除したりしないようにしましょう。**
-- **auto-merge を有効にしないでください。**
+
+これらのガイドラインに従っていないプルリクエストは閉じる権利を留保します。
 
 ### プルリクエストを開いた後
 
@@ -77,10 +78,10 @@ MDN プロジェクトに協力しようとするとき、あなたは以下の�
   もし、問題を解決する方法がわからなければ、助けを求めることができます。
 - **マージの競合を解決してください**。メインブランチとの競合が発生した場合、解決するのはあなたの責任です。
   これを行うには、`mdn/main` ブランチを自分のブランチにマージしてください。
-  詳しくは、GitHub ドキュメントの [pull request の同期を維持する方法について](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#pull-request-%E3%81%AE%E5%90%8C%E6%9C%9F%E3%82%92%E7%B6%AD%E6%8C%81%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参照してください。
+  詳しくは、GitHub ドキュメントの [pull request の同期を維持する方法について](https://docs.github.com/ja/pull-requests/how-tos/create-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch#about-keeping-your-pull-request-in-sync)を参照してください。
 - **フィードバックに対応してください。**
   これは、レビューに基づいてプルリクエストに変更を加える準備をしておくということです。
-  レビューが行われ、変更が行われなかった場合、そのプルリクエストは閉じられるかもしれません。
+  レビューが行われても、変更が行われなかった場合、そのプルリクエストは閉じられるかもしれません。
 - **レビュー中は忍耐強く。**
   MDN の組織は大量のプルリクエストを受け取っており、チームがあなたの協力をレビューするのに時間を必要とする場合があります。
 - **閉じられたプルリクエストを再開しないでください。**
@@ -88,7 +89,7 @@ MDN プロジェクトに協力しようとするとき、あなたは以下の�
 
 ## プルリクエストのレビュープロセス
 
-プルリクエストを開くと、レビュアーが `CODEOWNERS` ファイルに基づいて自動的に割り当てられますが、レビューを依頼したい特定の人物がいる場合は、手動で[レビューを依頼](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review)することができます。
+プルリクエストを開くと、レビュアーが `CODEOWNERS` ファイルに基づいて自動的に割り当てられますが、レビューを依頼したい特定の人物がいる場合は、手動で[レビューを依頼](https://docs.github.com/ja/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review)することができます。
 また、私たちはプルリクエストのトリアージに役立つように、プルリクエストに自動ラベル付けを使用します。
 メンテナーはプルリクエストをさらにトリアージし、コンテキストに基づいて必要であれば、`needs-info` や `on-hold` のような追加のラベルを追加することができます。
 
@@ -135,14 +136,14 @@ MDN Web Docs チームは、レビュアーと担当者 (assignee) を使用し�
   さらに、リポジトリーを見ている協力者は大量の通知を受け取り、テストの失敗によって発生させられる不要なノイズに苛立つことになります。
   失敗したテストを修正する方法がわからない場合は、[助けを求める](/ja/docs/MDN/Community/Communication_channels)か、プルリクエストを他の人に割り当ててください。
 
-もしプルリクエストが、小さな誤字や他にも小さな課題を除けば良いものに見えたら、その問題を直接修正したいと思うかもしれません。
-[プルリクエストが変更を許可する](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork)ように設定されている場合は、これを行うことができます。
-小さな問題を修正するための[提案としてコメントを使用](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)すると、一括してコミットすることができるのでおすすめです。
+小さな誤字やその他の軽微な問題以外は問題がないように見える場合は、その問題を直接修正したいと思うかもしれません。
+[プルリクエストが変更を許可する](https://docs.github.com/ja/pull-requests/how-tos/work-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork)ように設定されている場合は、これを行うことができます。
+小さな問題を修正するための[提案としてコメントを使用](https://docs.github.com/ja/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request#adding-comments-to-a-pull-request)すると、一括してコミットすることができるのでおすすめです。
 
 レビューを送信する際には、 **approve**（承認）、 **comment**（コメント）、 **request changes**（変更リクエスト）の 3 つの オプションをつけることができます。
 この章では、各オプションを使用するタイミングについて、以下の節で説明します。
 
-#### Requesting changes
+### Requesting changes
 
 あなたが提供したフィードバックが作成者によって対処された後、プルリクエストを承認してマージする前にレビュアーが再レビューする必要がある場合、 Request changes オプションを使用してください。
 
@@ -198,5 +199,5 @@ reviewer: @jpmedley
 レビュアーは、以下の記事を読んで、よくある作業に役立ててください。
 
 - [The Art of Closing](https://blog.jessfraz.com/post/the-art-of-closing/) では、未完成または却下されたプルリクエストを閉じる方法について説明します。
-- [Kindness and Code Reviews: Improving the Way We Give Feedback](https://product.voxmedia.com/2018/8/21/17549400/kindness-and-code-reviews-improving-the-way-we-give-feedback) は、フィードバックをするための有益なヒントを与えてくれます。
 - [Code Review Guidelines for the Reviewer](https://phauer.com/2018/code-review-guidelines/#code-reviews-guidelines-for-the-reviewer) は、良いフィードバックと悪いフィードバックの例を提供しています。
+- [How to do a code review](https://google.github.io/eng-practices/review/reviewer/)（英語）では、コードレビューの方法を説明します。

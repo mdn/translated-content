@@ -3,7 +3,7 @@ title: Constructeur Temporal.PlainTime()
 short-title: Temporal.PlainTime()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/PlainTime/PlainTime
 l10n:
-  sourceCommit: 4c5b1bd7b5f9142c4c53ab6321e19bfdfaf1ddda
+  sourceCommit: c44f591049bc129b356acb0a9ce281974c035113
 ---
 
 Le constructeur **`Temporal.PlainTime()`** crée des objets {{JSxRef("Temporal.PlainTime")}}.

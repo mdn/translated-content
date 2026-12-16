@@ -1,13 +1,14 @@
 ---
 title: "GamepadPose: orientation プロパティ"
+short-title: orientation
 slug: Web/API/GamepadPose/orientation
 l10n:
-  sourceCommit: d8f04d843dd81ab8cea1cfc0577ae3c5c9b77d5c
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-{{domxref("GamepadPose")}} の読み取り専用プロパティ **`orientation`** は、{{domxref("Gamepad")}} の向きをクォータニオン値で返します。
+**`orientation`** は {{domxref("GamepadPose")}} の読み取り専用プロパティで、{{domxref("Gamepad")}} の向きをクォータニオン値で返します。
 
 値は、以下の値からなる {{jsxref("Float32Array")}} です。
 
@@ -16,7 +17,7 @@ l10n:
 - ロール: Z 軸のまわりの回転です。
 - w: 4 次元目 (通常は 1) です。
 
-向きのうちヨー (y 軸のまわりの回転) は、センサーから値を最初に取得したときのヨーの初期値からの相対値です。
+向きのうちヨー（y 軸のまわりの回転）は、センサーから値を最初に取得したときのヨーの初期値からの相対値です。
 
 ## 値
 

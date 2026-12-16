@@ -3,7 +3,7 @@ title: "RegExp : propriété global"
 short-title: global
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/global
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`global`** des instances de {{JSxRef("RegExp")}} retourne si l'indicateur `g` est utilisé pour cette expression rationnelle.
@@ -29,6 +29,8 @@ console.log(regex2.global);
 Certaines méthodes, telles que {{JSxRef("String.prototype.matchAll()")}} et {{JSxRef("String.prototype.replaceAll()")}}, vérifient que, si le paramètre est une expression rationnelle, elle est globale. Les méthodes [`[Symbol.match]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match) et [`[Symbol.replace]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.replace) de l'expression rationnelle (appelées par {{JSxRef("String.prototype.match()")}} et {{JSxRef("String.prototype.replace()")}}) ont également des comportements différents lorsque l'expression rationnelle est globale.
 
 L'accesseur en écriture de `global` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.global === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 ## Exemples
 

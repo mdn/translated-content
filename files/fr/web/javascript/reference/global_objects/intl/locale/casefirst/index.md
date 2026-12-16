@@ -3,10 +3,10 @@ title: "Intl.Locale : propriété caseFirst"
 short-title: caseFirst
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/caseFirst
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
-La propriété d'accesseur **`caseFirst`** des instances de {{JSxRef("Intl.Locale")}} retourne la valeur indiquant si la casse est prise en compte pour les règles de collation de cette locale.
+La propriété d'accesseur **`caseFirst`** des instances de {{JSxRef("Intl.Locale")}} retourne si les majuscules ou les minuscules sont triées en premier dans les règles de collation de cette locale.
 
 ## Description
 
@@ -14,11 +14,11 @@ Les règles de collation d'une locale sont utilisées pour déterminer comment l
 
 | Valeur  | Description                                                          |
 | ------- | -------------------------------------------------------------------- |
-| `upper` | Les majuscules devraient être triées avant les minuscules.           |
-| `lower` | Les minuscules devraient être triées avant les majuscules.           |
+| `upper` | Les majuscules doivent être triées avant les minuscules.             |
+| `lower` | Les minuscules doivent être triées avant les majuscules.             |
 | `false` | La casse n'a pas d'importance pour le tri des chaînes de caractères. |
 
-La valeur de la propriété `caseFirst` est définie au moment de la construction, soit avec la clé `kf` de l'identifiant de la locale, soit avec l'option `caseFirst` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; et si aucune n'est présente, la propriété a pour valeur `undefined`.
+La valeur de la propriété `caseFirst` est définie au moment de la construction, soit avec la clé `kf` de l'identifiant de la locale, soit avec l'option `caseFirst` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; si aucune n'est présente, la propriété a pour valeur `undefined`.
 
 Le mutateur d'accesseur de `caseFirst` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
 
@@ -28,7 +28,7 @@ Comme pour d'autres sous-balises de locale, la valeur `caseFirst` peut être ajo
 
 ### Ajouter une valeur `caseFirst` par le biais de la chaîne de caractères de la locale
 
-Dans la [spécification Unicode des chaînes de caractères de locale <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/), `caseFirst` est une «&nbsp;sous-balise d'extension&nbsp;». Ces sous-balises ajoutent des informations supplémentaires concernant la locale et sont ajoutées aux identifiants de locale à l'aide de la clé d'extension `-u`. Pour ajouter la valeur `caseFirst` à la chaîne de caractères d'identifiant de la locale initiale passée au constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}, ajoutez d'abord la clé d'extension `-u` si elle n'existe pas. Ensuite, ajoutez l'extension `-kf` pour indiquer que vous ajoutez une valeur pour `caseFirst`. Enfin, ajoutez la valeur `caseFirst`.
+Dans la [spécification Unicode des chaînes de caractères de locale <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/), `caseFirst` est une «&nbsp;sous-balise d'extension&nbsp;». Ces sous-balises fournissent des informations supplémentaires concernant la locale et sont ajoutées aux identifiants de locale à l'aide de la clé d'extension `-u`. Pour ajouter la valeur `caseFirst` à la chaîne de caractères d'identifiant de la locale initiale passée au constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}, ajoutez d'abord la clé d'extension `-u` si elle n'existe pas. Ensuite, ajoutez l'extension `-kf` pour indiquer que vous ajoutez une valeur pour `caseFirst`. Enfin, ajoutez la valeur `caseFirst`.
 
 ```js
 const locale = new Intl.Locale("fr-Latn-FR-u-kf-upper");

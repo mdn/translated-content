@@ -2,7 +2,7 @@
 title: regexp:test()
 slug: Web/XML/EXSLT/Reference/regexp/test
 l10n:
-  sourceCommit: 8b0250d2e2bd4676046dbb441da91f7cefc32507
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `regexp:test()` は、文字列が指定された正規表現に一致するかどうかを調べます。

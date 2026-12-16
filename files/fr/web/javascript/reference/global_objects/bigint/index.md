@@ -9,7 +9,7 @@ l10n:
 
 ## Description
 
-Une **valeur BigInt**, parfois simplement appelée **BigInt**, est un `bigint` {{Glossary("Primitive", "primitif")}}, créée en ajoutant un `n` à la fin d'un littéral d'entier, ou en appelant la fonction {{JSxRef("BigInt/BigInt", "BigInt()")}} (sans l'opérateur `new`) et en lui fournissant une valeur entière ou une chaîne de caractères.
+Une **valeur de grand entier**, parfois simplement appelée **<i lang="en">BigInt</i>** en anglais, est un `bigint` {{Glossary("Primitive", "primitif")}}, créée en ajoutant un `n` à la fin d'un littéral d'entier, ou en appelant la fonction {{JSxRef("BigInt/BigInt", "BigInt()")}} (sans l'opérateur `new`) et en lui fournissant une valeur entière ou une chaîne de caractères.
 
 ```js
 const plusGrandEntier = 9007199254740991n;
@@ -66,12 +66,12 @@ Les opérateurs qui retournent un booléen permettent de mélanger des valeurs `
 Quelques opérateurs ne prennent pas du tout en charge `BigInt`&nbsp;:
 
 - [Plus unaire (`+`)](/fr/docs/Web/JavaScript/Reference/Operators/Unary_plus) ne peut pas être pris en charge en raison d'un usage conflictuel dans asm.js, il a donc été laissé de côté [pour ne pas casser asm.js <sup>(angl.)</sup>](https://github.com/tc39/proposal-bigint/blob/master/ADVANCED.md#dont-break-asmjs).
-- [Décalage à droite non signé (`>>>`)](/fr/docs/Web/JavaScript/Reference/Operators/Unsigned_right_shift) est le seul opérateur binaire non pris en charge, car toute valeur BigInt est signée.
+- [Décalage à droite non signé (`>>>`)](/fr/docs/Web/JavaScript/Reference/Operators/Unsigned_right_shift) est le seul opérateur binaire non pris en charge, car toute valeur de grand entier est signée.
 
 Cas particuliers&nbsp;:
 
-- L'addition (`+`) impliquant une chaîne de caractères et un BigInt retourne une chaîne de caractères.
-- La division (`/`) tronque les composantes fractionnaires vers zéro, car BigInt ne peut pas représenter de quantités fractionnaires.
+- L'addition (`+`) impliquant une chaîne de caractères et un grand entier retourne une chaîne de caractères.
+- La division (`/`) tronque les composantes fractionnaires vers zéro, car un grand entier ne peut pas représenter de quantités fractionnaires.
 
 ```js
 const previousMaxSafe = BigInt(Number.MAX_SAFE_INTEGER); // 9007199254740991n
@@ -229,6 +229,22 @@ console.log(deserialise);
 > De plus, l'exemple ci‑dessus crée un objet entier lors du remplacement et de la reconstitution, ce qui peut avoir des implications en matière de performance ou de stockage pour des objets plus volumineux contenant de nombreux `BigInt`. Si vous connaissez la structure de la charge utile, il peut être préférable de simplement les sérialiser sous forme de chaînes de caractères et de les reconstituer en fonction du nom de la clé de propriété.
 
 En fait, JSON permet d'utiliser des nombres de longueur arbitraire&nbsp;; mais ils ne peuvent pas être analysés avec une précision totale en JavaScript. Si vous communiquez avec un autre programme dans un langage qui prend en charge des entiers plus longs (comme les entiers 64 bits) et que vous souhaitez transmettre le `BigInt` sous la forme d'un nombre JSON plutôt que d'une chaîne de caractères JSON, voir [Sérialisation des nombres sans perte](/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON#utiliser_des_nombres_json).
+
+### Conversion en grand entier
+
+De nombreuses opérations intégrées qui attendent des grands entiers convertissent d'abord leurs arguments en grands entiers. [L'opération <sup>(angl.)</sup>](https://tc39.es/ecma262/multipage/abstract-operations.html#sec-tobigint) peut être résumée comme suit&nbsp;:
+
+- Les grands entiers sont retournés tels quels.
+- {{JSxRef("undefined")}} et {{JSxRef("null")}} déclenchent une {{JSxRef("TypeError")}}.
+- `true` devient `1n` ; `false` devient `0n`.
+- Les chaînes de caractères sont converties en les analysant comme si elles contiennent un littéral entier. Tout échec d'analyse entraîne une {{JSxRef("SyntaxError")}}. La syntaxe est un sous-ensemble des [littéraux numériques sous forme de chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique), où les points décimaux ou les indicateurs d'exposant ne sont pas autorisés.
+- [Les nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number) déclenchent une {{JSxRef("TypeError")}} pour éviter qu'une coercition implicite involontaire ne provoque une perte de précision.
+- [Les symboles](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol) déclenchent une {{JSxRef("TypeError")}}.
+- Les objets sont d'abord [convertis en primitive](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_primitive) en appelant leurs méthodes [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive) (avec `"number"` comme indice), `valueOf()` et `toString()`, dans cet ordre. La primitive résultante est ensuite convertie en grand entier.
+
+La meilleure façon d'obtenir un effet presque identique en JavaScript est d'utiliser la fonction {{JSxRef("BigInt/BigInt", "BigInt")}}&nbsp;: `BigInt(x)` utilise le même algorithme pour convertir `x`, sauf que [les nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number) ne déclenchent pas de {{JSxRef("TypeError")}}, mais sont convertis en grands entiers s'ils sont des entiers.
+
+Notez que les opérations intégrées qui attendent des grands entiers tronquent souvent le grand entier à une largeur fixe après coercition. Cela inclut {{JSxRef("BigInt.asIntN()")}}, {{JSxRef("BigInt.asUintN()")}}, et les méthodes de {{JSxRef("BigInt64Array")}} et {{JSxRef("BigUint64Array")}}.
 
 ## Constructeur
 

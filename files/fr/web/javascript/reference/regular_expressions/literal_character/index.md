@@ -2,7 +2,7 @@
 title: "Caractère littéral : a, b"
 slug: Web/JavaScript/Reference/Regular_expressions/Literal_character
 l10n:
-  sourceCommit: aff319cd81d10cfda31b13adb3263deafb284b20
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Un **caractère littéral** (<i lang="en">literal character</i> en anglais) correspond exactement à lui-même dans le texte d'entrée.
@@ -32,6 +32,7 @@ Les caractères suivants sont des caractères de syntaxe dans les expressions ra
 
 - [`^`, `$`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion)
 - [`\`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)
+- [`.`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Wildcard)
 - [`*`, `+`, `?`, `{`, `}`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier)
 - [`(`, `)`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group)
 - [`[`, `]`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_class)
@@ -58,7 +59,7 @@ Dans les classes de caractères, davantage de caractères peuvent apparaître li
   </thead>
   <tbody>
     <tr>
-      <td><code>123456789&nbsp;"'<br>ACEFGHIJKLMN<br>OPQRTUVXYZ_<br>aceghijklmop<br>quxyz</code></td>
+      <td><code>123456789&nbsp;"'<br>CEFGHIJKLMN<br>OPQRTUVXY_<br>aceghijklmop<br>quxy</code></td>
       <td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td>
     </tr>
     <tr>
@@ -86,7 +87,7 @@ Dans les classes de caractères, davantage de caractères peuvent apparaître li
       <td>✅</td><td>⚠️</td><td>✅</td><td>⚠️</td><td>✅</td><td>⚠️</td>
     </tr>
     <tr>
-      <td><code>B</code></td>
+      <td><code>ABZz</code></td>
       <td>✅</td><td>⚠️</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td>
     </tr>
     <tr>
@@ -117,13 +118,13 @@ Dans les classes de caractères, davantage de caractères peuvent apparaître li
 
 Lorsque vous souhaitez faire correspondre littéralement un caractère syntaxique, vous devez [l'échapper](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape) avec une barre oblique inversée (`\`). Par exemple, pour faire correspondre un `*` littéral dans un motif, vous devez écrire `\*` dans le motif. L'utilisation de caractères syntaxiques comme caractères littéraux entraîne des résultats inattendus ou des erreurs de syntaxe — par exemple, `/*/` n'est pas une expression rationnelle valide, car le quantificateur n'est précédé d'aucun motif. En [mode insensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode), `]`, `{`, et `}` peuvent apparaître littéralement s'il est impossible de les analyser comme la fin d'une classe de caractères ou comme des délimiteurs de quantificateur. Il s'agit d'une [syntaxe obsolète pour la compatibilité du Web](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#regexp), et vous ne devez pas vous y fier.
 
-Les littéraux d'expression rationnelle ne peuvent pas définir certains caractères littéraux non syntaxiques. `/` ne peut pas apparaître comme caractère littéral dans un littéral d'expression rationnelle, car `/` en est le délimiteur. Vous devez l'échapper sous la forme `\/` pour faire correspondre un `/` littéral. Les terminateurs de ligne ne peuvent pas non plus apparaître comme caractères littéraux dans un littéral d'expression rationnelle, car un littéral ne peut pas s'étendre sur plusieurs lignes. Vous devez plutôt utiliser un [caractère échappé](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape) tel que `\n`. Il n'y a pas de telles restrictions avec le constructeur {{JSxRef("RegExp/RegExp", "RegExp()")}}, bien que les littéraux de chaîne de caractères suivent leurs propres règles d'échappement (par exemple, `"\\"` représente une seule barre oblique inversée, donc `new RegExp("\\*")` et `/\*/` sont équivalents).
+Les littéraux d'expression rationnelle ne peuvent pas définir certains caractères littéraux non syntaxiques. `/` ne peut pas apparaître comme caractère littéral en dehors des classes de caractères dans un littéral d'expression rationnelle, car `/` en est le délimiteur. Vous devez l'échapper sous la forme `\/` pour faire correspondre un `/` littéral. À l'intérieur d'une classe de caractères, `/` peut apparaître non échappé, comme dans `/[/]/` (sauf si l'indicateur `v` est défini). Les terminateurs de ligne ne peuvent pas non plus apparaître comme caractères littéraux dans un littéral d'expression rationnelle, car un littéral ne peut pas s'étendre sur plusieurs lignes. Vous devez plutôt utiliser un [caractère échappé](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape) comme `\n` à la place. Ces restrictions sur les délimiteurs et les terminateurs de ligne ne s'appliquent pas lors de l'utilisation du constructeur {{JSxRef("RegExp/RegExp", "RegExp()")}}, bien que les littéraux de chaîne de caractères suivent leurs propres règles d'échappement (par exemple, `"\\"` représente une seule barre oblique inversée, donc `new RegExp("\\*")` et `/\*/` sont équivalents).
 
 En [mode insensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode), le motif est interprété comme une séquence [d'unités de code UTF-16](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#caractères_utf-16_points_de_code_unicode_et_groupes_de_graphèmes). Cela signifie que les paires de substituts représentent réellement deux caractères littéraux. Cela provoque des comportements inattendus lorsqu'elles sont associées à d'autres fonctionnalités&nbsp;:
 
 ```js
-/^[😄]$/.test("😄"); // false, parce que le motif est interprété comme /^[\ud83d\udc04]$/
-/^😄+$/.test("😄😄"); // false, parce que le motif est interprété comme /^\ud83d\udc04+$/
+/^[😄]$/.test("😄"); // false, parce que le motif est interprété comme /^[\ud83d\ude04]$/
+/^😄+$/.test("😄😄"); // false, parce que le motif est interprété comme /^\ud83d\ude04+$/
 ```
 
 En mode sensible à l'Unicode, le motif est interprété comme une séquence de points de code Unicode et les paires de substituts ne sont pas séparées. Vous devez donc toujours privilégier l'indicateur `u`.

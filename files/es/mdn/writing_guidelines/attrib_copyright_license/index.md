@@ -2,7 +2,7 @@
 title: Atribución y licencia de derechos de autor
 slug: MDN/Writing_guidelines/Attrib_copyright_license
 l10n:
-  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 El contenido de MDN Web Docs está disponible de forma gratuita y bajo varias licencias de código abierto.
@@ -20,7 +20,7 @@ Tu reutilización del contenido aquí se publica bajo la misma licencia que el c
 
 > ["Atribución y licencia de derechos de autor"](/es/docs/MDN/Writing_guidelines/Attrib_copyright_license) por Colaboradores de Mozilla, bajo licencia [CC-BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
 
-También es recomendable enlazar "Colaboradores de Mozilla" a un archivo `contributors.txt` en el pie de página de la página que estás referenciando para obtener una lista de autores, si es razonable. Consulta las [Prácticas recomendadas para la atribución](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) para más detalles.
+También es recomendable enlazar "Colaboradores de Mozilla" a un archivo `contributors.txt` en el pie de página de la página que estás referenciando para obtener una lista de autores, si es razonable. Consulta las [Prácticas recomendadas para la atribución](https://wiki.creativecommons.org/Recommended_practices_for_attribution) para más detalles.
 
 ### Ejemplos de código
 

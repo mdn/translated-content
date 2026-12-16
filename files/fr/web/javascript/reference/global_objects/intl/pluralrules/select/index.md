@@ -3,7 +3,7 @@ title: "Intl.PluralRules : méthode select()"
 short-title: select()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/select
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 42d98fed2b93ad7f7efd643a2965c61e913dbe06
 ---
 
 La méthode **`select()`** des instances de {{JSxRef("Intl.PluralRules")}} retourne une chaîne de caractères qui indique la règle de nombre utilisée pour le formatage relatif à la locale.
@@ -33,7 +33,7 @@ select(number)
 ### Paramètres
 
 - `number`
-  - : Le nombre pour lequel on souhaite obtenir la règle de nombre associée.
+  - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}) ou chaîne de caractères pour obtenir une règle de pluriel. Les chaînes de caractères sont analysées de la même manière que dans la [conversion de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique), sauf que `select()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
 
 ### Valeur de retour
 
@@ -51,14 +51,14 @@ Ces options sont définies dans le constructeur [`Intl.PluralRules()`](/fr/docs/
 
 Tout d'abord, créez un objet `Intl.PluralRules`, en passant les paramètres `locales` et `options` appropriés.
 Ici, nous créons un objet de règles de pluriel pour l'arabe dans le dialecte égyptien.
-Comme le `type` n'est pas défini, l'objet de règles fournira un formatage pour les nombres cardinaux (par défaut).
+Comme le `type` n'est pas défini, l'objet de règles fourni un formatage pour les nombres cardinaux (par défaut).
 
 ```js
 const pr = new Intl.PluralRules("ar-EG");
 ```
 
-Ensuite, appelez `select()` sur l'objet de règles, en spécifiant le nombre pour lequel la forme plurielle est requise.
-Notez que l'arabe a 5 formes pour les nombres cardinaux, comme indiqué.
+Ensuite, appelez `select()` sur l'objet de règles, en définissant le nombre pour lequel la forme plurielle est requise.
+Notez que l'arabe a 6 formes pour les nombres cardinaux, comme indiqué.
 
 ```js
 pr.select(0); // 'zero'
@@ -66,6 +66,7 @@ pr.select(1); // 'one'
 pr.select(2); // 'two'
 pr.select(6); // 'few'
 pr.select(18); // 'many'
+pr.select(100); // 'other'
 ```
 
 ## Spécifications

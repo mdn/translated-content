@@ -1,148 +1,156 @@
 ---
 title: 'TypeError: "x" is not a function'
 slug: Web/JavaScript/Reference/Errors/Not_a_function
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;is not a function&nbsp;» se produit lorsqu'il y a eu une tentative d'appeler une valeur comme une fonction, mais que cette valeur n'est pas réellement une fonction.
 
 ## Message
 
-```
-TypeError: Object doesn't support property or method {x} (Edge)
-TypeError: "x" is not a function
+```plain
+TypeError: "x" is not a function. (basé sur le moteur V8 & Firefox & Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}.
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-Une valeur a été utilisée pour un appel de fonction alors que cette valeur n'est pas une fonction. Autrement dit, un fragment de code attendait une fonction mais a reçu des valeurs d'un autre type.
+Il y a eu une tentative d'appeler une valeur comme une fonction, mais la valeur n'est pas réellement une fonction.
+Certaines parties du code s'attendent à ce qu'une fonction soit fournie, mais ce n'est pas le cas.
 
-Il est possible qu'il y ait une coquille dans le nom de la fonction. Peut être que l'objet sur lequel la méthode est invoquée ne possède pas cette fonction (par exemple, les objets `Array` possèdent une fonction `map()` mais d'autres objets ne l'ont pas).
+Peut-être y a-t-il une faute de frappe dans le nom de la fonction&nbsp;? Peut-être que l'objet sur lequel vous appelez la méthode n'a pas cette fonction&nbsp;? Par exemple, les objets (`Object`) JavaScript n'ont pas de fonction `map`, mais l'objet JavaScript `Array` en possède une.
 
-Il existe de nombreuses fonctions natives qui fonctionnent à l'aide d'une fonction (_callback_) passée en argument :
+Il existe de nombreuses fonctions natives qui nécessitent une fonction de rappel. Vous devez fournir une fonction afin que ces méthodes fonctionnent correctement&nbsp;:
 
-- Pour les objets {{jsxref("Array")}} ou {{jsxref("TypedArray")}}, voici les fonctions qui utilisent une fonction en argument :
-  - {{jsxref("Array.prototype.every()")}}, {{jsxref("Array.prototype.some()")}}, {{jsxref("Array.prototype.forEach()")}}, {{jsxref("Array.prototype.map()")}}, {{jsxref("Array.prototype.filter()")}}, {{jsxref("Array.prototype.reduce()")}}, {{jsxref("Array.prototype.reduceRight()")}}, {{jsxref("Array.prototype.find()")}}
+- Lorsqu'elles sont utilisées avec des objets {{JSxRef("Array")}} ou {{JSxRef("TypedArray")}}&nbsp;:
+  - {{JSxRef("Array.prototype.every()")}}, {{JSxRef("Array.prototype.some()")}}, {{JSxRef("Array.prototype.forEach()")}}, {{JSxRef("Array.prototype.map()")}}, {{JSxRef("Array.prototype.filter()")}}, {{JSxRef("Array.prototype.reduce()")}}, {{JSxRef("Array.prototype.reduceRight()")}}, {{JSxRef("Array.prototype.find()")}}.
 
-- Pour les objets {{jsxref("Map")}} et {{jsxref("Set")}}, voici les méthodes concernées :
-  - {{jsxref("Map.prototype.forEach()")}} and {{jsxref("Set.prototype.forEach()")}}
+- Lorsqu'elles sont utilisées avec des objets {{JSxRef("Map")}} et {{JSxRef("Set")}}&nbsp;:
+  - {{JSxRef("Map.prototype.forEach()")}} et {{JSxRef("Set.prototype.forEach()")}}.
 
 ## Exemples
 
-### Une coquille dans le nom de la fonction
+### Faute de frappe dans le nom de la fonction
 
-Dans ce cas, qui arrive bien trop souvent, il y a une faute d'orthographe dans le nom de la fonction utilisée :
+Dans ce cas, qui se produit beaucoup trop souvent, il y a une faute de frappe dans le nom de la méthode&nbsp;:
 
 ```js example-bad
-var x = document.getElementByID("toto");
+const x = document.getElementByID("toto");
 // TypeError: document.getElementByID is not a function
 ```
 
-Le nom de la fonction est (dans cet exemple) `getElementById` (attention à la casse pour les noms en JavaScript) :
+Le nom correct de la fonction est `getElementById`&nbsp;:
 
 ```js example-good
-var x = document.getElementById("toto");
+const x = document.getElementById("toto");
 ```
 
-### Appeler une fonction sur le mauvais objet
+### Fonction appelée sur le mauvais objet
 
-Certaines méthodes ne fonctionnent que pour certains types d'objet et utilisent une fonction en argument. Ainsi, dans cet exemple, on utilise {{jsxref("Array.prototype.map()")}} qui ne fonctionne que sur les objets {{jsxref("Array")}}.
+Pour certaines méthodes, vous devez fournir une fonction (de rappel) et elle ne fonctionne que sur des objets spécifiques. Dans cet exemple, {{JSxRef("Array.prototype.map()")}} est utilisé, ce qui ne fonctionne qu'avec des objets {{JSxRef("Array")}}.
 
 ```js example-bad
-var obj = { a: 13, b: 37, c: 42 };
+const obj = { a: 13, b: 37, c: 42 };
 
-obj.map(function (num) {
-  return num * 2;
-});
+obj.map((nomb) => nomb * 2);
 
 // TypeError: obj.map is not a function
 ```
 
-Il faudra utiliser un tableau à la place :
+Utilisez plutôt un tableau&nbsp;:
 
 ```js example-good
-var nombres = [1, 4, 9];
+const nombres = [1, 4, 9];
 
-nombres.map(function (num) {
-  return num * 2;
-});
-
-// Array [ 2, 8, 18 ]
+nombres.map((nomb) => nomb * 2); // [2, 8, 18]
 ```
 
-### Utiliser le même nom pour une méthode et une propriété
+### Function partagée avec une propriété préexistante
 
-Lorsqu'on écrit une classe, on peut malheureusement utiliser le même nom pour une propriété et une méthode. Lorsqu'on appellera la fonction, celle-ci aura été remplacée par la propriété et cela déclenchera une erreur :
+Parfois, lors de la création d'une classe, vous pouvez avoir une propriété et une fonction portant le même nom. Lors de l'appel de la fonction, le compilateur pense que la fonction cesse d'exister.
 
 ```js example-bad
-var Chien = function () {
+function Chien() {
   this.age = 11;
   this.couleur = "noir";
   this.nom = "Ralph";
   return this;
-};
+}
 
 Chien.prototype.nom = function (nom) {
   this.nom = nom;
   return this;
 };
 
-var monNouveauChien = new Chien();
-monNouveauChien.nom("Cassidy"); // Uncaught TypeError: monNouveauChien.nom is not a function
+const monNouveauChien = new Chien();
+monNouveauChien.nom("Cassidy"); // TypeError: monNouveauChien.nom is not a function
 ```
 
-Pour résoudre le problème, on utilisera deux noms distincts pour la propriété et la méthode :
+Utilisez plutôt un nom de propriété différent&nbsp;:
 
 ```js example-good
-var Chien = function () {
+function Chien() {
   this.age = 11;
   this.couleur = "noir";
-  this.nomChien = "Ralph";
+  this.nomChien = "Ralph"; // Utilisation de this.nomChien au lieu de .nom
   return this;
-};
+}
 
 Chien.prototype.nom = function (nom) {
   this.nomChien = nom;
   return this;
 };
 
-var monNouveauChien = new Chien();
-monNouveauChien.nom("Cassidy"); // Chien { age: 11, couleur: "noir", nomChien: "Cassidy" }
+const monNouveauChien = new Chien();
+monNouveauChien.nom("Cassidy"); // Chien { age: 11, couleur: 'noir', nomChien: 'Cassidy' }
 ```
 
 ### Utiliser des parenthèses pour la multiplication
 
-En notation mathématique, on peut écrire 2(3+5) pour indiquer qu'on souhaite multiplier 2 par 3 + 5. Toutefois, une telle écriture n'est pas valide en JavaScript car il faut préciser l'opérateur de multiplication :
+En mathématiques, vous pouvez écrire 2 × (3 + 5) comme 2\*(3 + 5) ou simplement 2(3 + 5).
+
+Utiliser cette dernière forme lève une erreur&nbsp;:
 
 ```js example-bad
-var seize = 2(3 + 5);
-console.log("2 x (3 + 5) vaut " + String(seize));
+const seize = 2(3 + 5);
+console.log(`2 x (3 + 5) vaut ${seize}`);
 // Uncaught TypeError: 2 is not a function
 ```
 
-Pour corriger, il suffit d'ajouter l'opérateur `*` :
+Vous pouvez corriger le code en ajoutant un opérateur `*`&nbsp;:
 
 ```js example-good
-var seize = 2 * (3 + 5);
-console.log("2 x (3 + 5) is " + String(seize));
-//2 x (3 + 5) is 16
+const seize = 2 * (3 + 5);
+console.log(`2 x (3 + 5) vaut ${seize}`);
+// 2 x (3 + 5) vaut 16
 ```
 
-### Importer un module exporté correctement
+### Importer correctement le module exporté
 
-Assurez-vous d'importer le module correctement. Si par exemple, on dispose d'une bibliothèque `helpers.js` avec le code suivant :
+Assurez-vous d'importer le module correctement.
+
+Un exemple de bibliothèque d'aides (`helpers.js`)
 
 ```js
-let helpers = function () {};
-helpers.log = function (msg) {
-  console.log(msg);
+function helpers() {}
+
+helpers.groupBy = function (objectArray, property) {
+  return objectArray.reduce((acc, obj) => {
+    const key = obj[property];
+    acc[key] ??= [];
+    acc[key].push(obj);
+    return acc;
+  }, {});
 };
 
 export default helpers;
 ```
 
-Pour l'importer côté application, on écrira :
+L'utilisation correcte de l'importation (`App.js`)&nbsp;:
 
 ```js
 import helpers from "./helpers";

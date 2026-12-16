@@ -1,14 +1,14 @@
 ---
 title: GPL
 slug: Glossary/GPL
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+(GNU) GPL (General Public License) は、フリーソフトウェア財団が公開した{{Glossary("copyleft", "コピーレフト")}}のフリーソフトウェアライセンスです。GPL ライセンスで公開されたプログラムの利用者は、同じライセンスで変更の有無にかかわらずプログラムを再配布することを条件として、そのプログラムを使用したり、ソースコードを読んだり、変更したり、変更を加えて再配布したりする自由を得ます。
 
-(GNU) GPL （General Public License: 一般公開ライセンス） はフリーソフトウェア財団が公開した 「コピーレフト(copyleft)」 のフリーソフトウェアライセンスです。GPL ライセンスで公開されたプログラムの利用者は、プログラムソースコードを読むこと、変更すること、 また同じライセンスであれば（変更の有無問わず）再配布することにも自由にできます。
+## 関連情報
 
-## 詳細
-
-- GNU ライセンス（英語）に関する[FAQ](http://www.gnu.org/licenses/gpl-faq.html)
-- Wikipedia で [GNU GPL](https://ja.wikipedia.org/wiki/GNU_General_Public_License) を調べる
-- [GPL License](https://gnu.org/licenses/gpl.html) テキスト
+- GNU ライセンスに関する [FAQ](https://www.gnu.org/licenses/gpl-faq.html)<sup>(英語)</sup>
+- [GNU GPL](https://ja.wikipedia.org/wiki/GNU_General_Public_License) - ウィキペディア
+- [GPL ライセンス](https://www.gnu.org/licenses/gpl-3.0.html)の原文<sup>(英語)</sup>

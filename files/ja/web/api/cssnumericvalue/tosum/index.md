@@ -3,7 +3,7 @@ title: CSSNumericValue.toSum()
 slug: Web/API/CSSNumericValue/toSum
 ---
 
-{{APIRef("CSS Typed OM")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`toSum()`** は {{domxref("CSSNumericValue")}} インターフェイスのメソッドで、 {{domxref("CSSMathSum")}} オブジェクトの値を、指定した単位の値に変換するものです。
 

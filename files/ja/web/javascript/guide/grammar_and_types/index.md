@@ -2,7 +2,7 @@
 title: 文法とデータ型
 slug: Web/JavaScript/Guide/Grammar_and_types
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 5c2f37be306da020cd8b3a08f23a28a2bf6111a9
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Introduction", "Web/JavaScript/Guide/Control_flow_and_error_handling")}}
@@ -65,14 +65,20 @@ JavaScript のソーステキストは左から右にスキャンされ、_ト�
 
 ## 宣言
 
-JavaScript には変数を宣言する方法が 3 種類あります。
+JavaScript には変数を宣言する方法が 5 種類あります。
 
 - {{jsxref("Statements/var", "var")}}
   - : 変数を宣言し、ある値に初期化することもできる。
 - {{jsxref("Statements/let", "let")}}
-  - : ブロックスコープのローカル変数を宣言し、ある値に初期化することもできる。
+  - : ブロックスコープの変数を宣言し、ある値に初期化することもできる。
 - {{jsxref("Statements/const", "const")}}
-  - : ブロックスコープで読み取り専用の名前付き定数を宣言する。
+  - : 再代入できないブロックスコープの変数を宣言する。宣言時に初期化が必要。
+- {{jsxref("Statements/using", "using")}}
+  - : `const` のように、同期的に廃棄される変数を宣言する。
+- {{jsxref("Statements/await_using", "await using")}}
+  - : `const` のように、非同期的に廃棄される変数を宣言する。
+
+この記事では、最初の 3 種類である `var`、`let`、`const`についてのみ説明します。`using` と `await using` 宣言については、[JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)で紹介します。
 
 ### 変数
 
@@ -516,6 +522,8 @@ console.log(unusualPropertyNames["!"]); // バン!
 同時に、オブジェクトリテラルとクラス定義が近くなり、オブジェクトベースの設計でも同じ利便性の一部から利益を得ることができます。
 
 ```js
+const theProtoObj = {};
+const handler = {};
 const obj = {
   // __proto__
   __proto__: theProtoObj,

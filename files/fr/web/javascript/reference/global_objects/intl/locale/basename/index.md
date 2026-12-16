@@ -3,14 +3,14 @@ title: "Intl.Locale : propriété baseName"
 short-title: baseName
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/baseName
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 La propriété d'accesseur **`baseName`** des instances de {{JSxRef("Intl.Locale")}} retourne une sous-chaîne de caractères de la représentation textuelle de cette locale, contenant les informations essentielles à propos de cette locale, y compris la langue, le script, la région et les variantes, si disponibles.
 
 ## Description
 
-`baseName` retourne la sous-chaîne de caractères `language ["-" script] ["-" region] *("-" variant)` de la [grammaire `unicode_language_id` <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/#Identifiers). Elle inclut uniquement les informations spécifiquement indiquées dans le constructeur, soit par la chaîne d'identifiant de locale, soit par l'objet d'options.
+`baseName` retourne la sous-chaîne de caractères `language ["-" script] ["-" region] *("-" variant)` de la [grammaire `unicode_language_id` <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/#Identifiers). Elle inclut uniquement les informations spécifiquement indiquées dans le constructeur, soit par la chaîne de caractères d'identifiant de locale, soit par l'objet d'options.
 
 Le mutateur d'accesseur de `baseName` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
 
@@ -20,7 +20,7 @@ Le mutateur d'accesseur de `baseName` est `undefined`. Vous ne pouvez pas modifi
 
 ```js
 const myLoc = new Intl.Locale("fr-Latn-CA"); // Définit la locale sur le français canadien
-console.log(myLoc.toString()); // Affiche "fr-Latn-CA-u-ca-gregory"
+console.log(myLoc.toString()); // Affiche "fr-Latn-CA"
 console.log(myLoc.baseName); // Affiche "fr-Latn-CA"
 ```
 
@@ -29,7 +29,7 @@ console.log(myLoc.baseName); // Affiche "fr-Latn-CA"
 ```js
 // Définit la langue sur le japonais, la région sur le Japon,
 // calendrier sur grégorien, cycle horaire sur 24 heures
-const japan = new Intl.Locale("ja-JP-u-ca-gregory-hc-24");
+const japan = new Intl.Locale("ja-JP-u-ca-gregory-hc-h24");
 console.log(japan.toString()); // Affiche "ja-JP-u-ca-gregory-hc-h24"
 console.log(japan.baseName); // Affiche "ja-JP"
 ```
