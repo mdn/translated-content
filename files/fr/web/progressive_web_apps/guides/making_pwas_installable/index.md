@@ -13,6 +13,8 @@ On pense que A2HS fait partie de la philosophie des applications Web progressive
 
 A2HS est pris en charge par Mobile Chrome / Android Webview depuis la version 31, Opera pour Android depuis la version 32 et Firefox pour Android depuis la version 58 .
 
+Sur iPhone, vous pouvez aussi ajouter un site à l'écran d'accueil avec Safari : ouvrez le site, touchez le bouton de partage, puis choisissez « Sur l'écran d'accueil ».
+
 ## Comment l'utiliser?
 
 Nous avons écrit un exemple de site Web très simple ( voir la démo, et le code source ) qui ne fait pas grand chose, mais qui a été développé avec le code nécessaire pour pouvoir l'ajouter à un écran d'accueil. en tant qu'agent de service enregistré pour lui permettre d'être utilisé en mode hors connexion. L'exemple montre une série d'images de renard.
@@ -47,7 +49,10 @@ Pour permettre à votre application d'être ajoutée à un écran d'accueil, vou
 - Un site en HTTPS - Internet est de plus en plus plus sécurisée et de nombreuses technologies modernes (A2HS incluses) ne fonctionneront que dans des contextes sécurisés.
 - Avoir un fichier "manifest" contenant les champs appropriés, lié à partir de l'en-tête HTML.
 - Avoir une icône disponible pour l'affichage sur l'écran d'accueil.
-- Chrome exige en outre que l'application ait un agent de service enregistré (par exemple, pour pouvoir fonctionner en mode hors connexion).
+
+Depuis Chrome 108 sur mobile et Chrome 112 sur ordinateur, l'installation depuis le menu du navigateur [ne nécessite plus de service worker doté d'un gestionnaire `fetch`](https://developer.chrome.com/blog/update-install-criteria).
+
+Il faut distinguer trois choses : l'installation depuis le menu, l'invite d'installation que le navigateur affiche selon ses propres critères, et le fonctionnement hors connexion, qui nécessite toujours un service worker.
 
 ### Manifest
 
@@ -97,7 +102,7 @@ Pour ce qui est de la conception de l'icône, vous devez suivre les mêmes prati
 Pour terminer la configuration de votre "manifest", vous devez le référencer à partir du code HTML de la page d'accueil de votre application:
 
 ```html
-< link rel = " manifest " href = "
+<link rel="manifest" href="manifest.webmanifest" />
 ```
 
 Les navigateurs prenant en charge A2HS sauront où chercher votre manifeste une fois celui-ci en place.
