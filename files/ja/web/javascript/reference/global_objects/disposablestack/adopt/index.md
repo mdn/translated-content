@@ -3,10 +3,10 @@ title: DisposableStack.prototype.adopt()
 short-title: adopt()
 slug: Web/JavaScript/Reference/Global_Objects/DisposableStack/adopt
 l10n:
-  sourceCommit: 11449f5f9b7c64af49c2a1c54e3332e473ace92b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("DisposableStack")}} インスタンスの **`adopt()`** メソッドは、独自の破棄関数を提供することで、破棄可能プロトコルを実装していない値をスタックに登録します。
+**`adopt()`** は {{jsxref("DisposableStack")}} インスタンスのメソッドで、独自の破棄関数を提供することで、破棄可能プロトコルを実装していない値をスタックに登録します。
 
 ## 構文
 
