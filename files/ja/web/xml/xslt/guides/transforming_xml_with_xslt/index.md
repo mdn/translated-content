@@ -2,7 +2,7 @@
 title: XSLT による XML の変換
 slug: Web/XML/XSLT/Guides/Transforming_XML_with_XSLT
 l10n:
-  sourceCommit: 19bf2ac9d21bb9c97591c226d68edfbc0363a237
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 コンテンツとプレゼンテーションの分離は、[XML](/ja/docs/Web/XML) の重要な設計の特徴です。 XML 文書の構造は、このデータが最終的にどのように表現されるべきかを示す必要性に妨げられることなく、コンテンツ自体の個々の側面間の重要な関係を反映し、明確にするように設計されています。このインテリジェントな構造化は、より多くのデータ移行を自動化し、ネットワークでリンクされた異機種間で配置する際に具体的な意味を持ちます。
@@ -355,11 +355,13 @@ XML 文書のルートノードに一致するテンプレートは、基本的�
 
 ### 記事
 
-- [Hands-on XSL](https://developer.ibm.com/technologies/web-development/) by Don R. Day
+- [XSL Transformations](https://www.ibiblio.org/xml/books/bible3/chapters/ch15.html) by Elliotte Rusty Harold
 - [What is XSLT?](https://www.xml.com/pub/a/2000/08/holman/index.html) by G. Ken Holman
 
 ### チュートリアル/例
 
 - [Jeni's XSLT Pages](https://www.jenitennison.com/xslt/)
 - [XMLPitstop.com](https://web.archive.org/web/20211209064736/https://www.xmlpitstop.com/default_datatype_SSC.html)
-- [XSL Tutorial](https://nwalsh.com/docs/tutorials/xsl/)
+- [XPath Tutorial](https://zvon.org/xxl/XPathTutorial/General/examples.html) by Miloslav Nic, Jiri Jirat
+- [XSL Tutorial](https://nwalsh.com/docs/tutorials/xsl/) by Paul Grosso, Norman Walsh
+- [XSLT Tutorial](https://zvon.org/xxl/XSLTutorial/Books/Book1/index.html) by Miloslav Nic

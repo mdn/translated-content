@@ -3,7 +3,7 @@ title: "Intl.Locale : propriété region"
 short-title: region
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/region
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 La propriété d'accesseur **`region`** des instances de {{JSxRef("Intl.Locale")}} retourne la région du monde (généralement un pays) associée à cette locale.
@@ -12,7 +12,7 @@ La propriété d'accesseur **`region`** des instances de {{JSxRef("Intl.Locale")
 
 La région est l'un des attributs principaux d'une locale. Elle permet de distinguer les différences entre une même langue dans différents pays. Par exemple, l'anglais est parlé au Royaume-Uni et aux États-Unis, mais il existe des différences d'orthographe et d'autres conventions linguistiques entre ces deux pays. Connaître la région d'une locale aide les développeur·euse·ss JavaScript à s'assurer que le contenu de leurs sites et applications est correctement affiché lorsqu'il est consulté depuis différentes régions du monde.
 
-La valeur de la propriété `region` est définie lors de la construction, soit par la partie de l'identifiant de locale après `script`, soit par l'option `region` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; et si aucune n'est présente, la propriété a pour valeur `undefined`.
+La valeur de la propriété `region` est définie lors de la construction, soit par la partie de l'identifiant de locale après `script`, soit par l'option `region` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; si aucune n'est présente, la propriété a pour valeur `undefined`.
 
 Le mutateur d'accesseur de `region` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
 

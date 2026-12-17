@@ -1,19 +1,18 @@
 ---
-title: corner-inline-start-shape
+title: "`corner-inline-start-shape` プロパティ"
+short-title: corner-inline-start-shape
 slug: Web/CSS/Reference/Properties/corner-inline-start-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
 
-{{SeeCompatTable}}
-
-**`corner-inline-start-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのインライン先頭にあるの両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
+**`corner-inline-start-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのインライン先頭辺にある両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
 全体的な角の形状の解説と複数の例については、{{cssxref("corner-shape")}} 一括指定プロパティページを参照してください。
 
 ## 構成要素のプロパティ
 
-`corner-inline-end-shape` プロパティは、以下の論理的プロパティの一括指定です。
+`corner-inline-start-shape` プロパティは、以下の論理的プロパティの一括指定です。
 
 - {{cssxref("corner-start-start-shape")}}
 - {{cssxref("corner-end-start-shape")}}
@@ -72,7 +71,7 @@ corner-inline-start-shape: unset;
 
 #### CSS
 
-ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を 60 ピクセルに、`corner-inline-start-shape` を `square bebel` に適用しています。
+ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を 60 ピクセルに、`corner-inline-start-shape` を `square bevel` に適用しています。
 
 ```css hidden live-sample___basic-usage
 body {

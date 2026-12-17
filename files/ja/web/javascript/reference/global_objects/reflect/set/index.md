@@ -3,7 +3,7 @@ title: Reflect.set()
 short-title: set()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/set
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Reflect.set()`** は静的メソッドで、[プロパティアクセサー](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)および[代入構文](/ja/docs/Web/JavaScript/Reference/Operators/Assignment)に似ていますが、関数として実装されています。
@@ -36,15 +36,15 @@ Reflect.set(target, propertyKey, value, receiver)
 - `target`
   - : プロパティを設定する対象のオブジェクト。
 - `propertyKey`
-  - : 設定するプロパティ名。
+  - : 設定するプロパティ名です。
 - `value`
   - : 設定する値。
 - `receiver` {{optional_inline}}
-  - : `target`の`propertyKey`に対するセッター呼び出しに指定される`this`の値です。指定され、かつ`target`が`propertyKey`のセッターを持たない場合、代わりに`receiver`にプロパティが設定されます。
+  - : `target` の `propertyKey` に対するセッター呼び出し時に指定される `this` 値です。指定され、かつ `target` が `propertyKey` のセッターを持たない場合、代わりに `receiver` にプロパティが設定されます。デフォルトは `target` です。
 
 ### 返値
 
-プロパティが成功裏に設定できたかどうかを示す論理値 ({{jsxref("Boolean")}})。
+プロパティの設定に成功したかどうかを示す論理値 ({{jsxref("Boolean")}}) です。
 
 ### 例外
 
@@ -53,7 +53,7 @@ Reflect.set(target, propertyKey, value, receiver)
 
 ## 解説
 
-`Reflect.set()` は、[プロパティアクセス](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors) の反射的意味づけを提供します。つまり、`Reflect.set(target, propertyKey, value, receiver)` は意味づけ的に次のものと同等です。
+`Reflect.set()` は、[プロパティアクセス](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)のリフレクション機能を提供します。つまり、`Reflect.set(target, propertyKey, value, receiver)` は意味的に次と等価です。
 
 ```js
 target[propertyKey] = value;
@@ -78,7 +78,7 @@ const arr = ["duck", "duck", "duck"];
 Reflect.set(arr, 2, "goose"); // true
 arr[2]; // "goose"
 
-// 配列を切り詰められる。
+// 配列の長さを変更できる。
 Reflect.set(arr, "length", 1); // true
 arr; // ["duck"]
 
@@ -123,7 +123,7 @@ Reflect.set(target, "a", 2, receiver); // true
 
 ## 関連情報
 
-- [`Reflect.set` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-reflect)
+- [`Reflect.set` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - [プロパティアクセサー](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)
 - [`handler.set()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/set)

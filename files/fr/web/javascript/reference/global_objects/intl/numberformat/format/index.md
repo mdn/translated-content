@@ -3,7 +3,7 @@ title: "Intl.NumberFormat : méthode format()"
 short-title: format()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/format
 l10n:
-  sourceCommit: b5ee197a87ea18acbc4dd9544efa8c0e46253785
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 La méthode **`format()`** des instances de {{JSxRef("Intl.NumberFormat")}} formate un nombre en fonction des [options de locale et de format](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#paramètres) de cet objet `Intl.NumberFormat`.
@@ -81,7 +81,7 @@ console.log(numberFormat.format(654321.987));
 ### Utiliser la méthode `format()` avec `map()`
 
 Utilisez la fonction d'accesseur `format` pour formater tous les nombres d'un tableau.
-Notez que la fonction est liée à l'objet {{JSxRef("Intl.NumberFormat")}} dont elle provient, elle peut donc être passée directement à {{JSxRef("Array.prototype.map")}}.
+Notez que la fonction est liée à l'objet {{JSxRef("Intl.NumberFormat")}} dont elle provient, elle peut donc être passée directement à {{JSxRef("Array.prototype.map()")}}.
 Ceci est considéré comme un artefact historique, faisant partie d'une convention qui n'est plus suivie pour les nouvelles fonctionnalités, mais est conservée pour maintenir la compatibilité avec les programmes existants.
 
 ```js

@@ -3,7 +3,7 @@ title: "RegExp : propriété flags"
 short-title: flags
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/flags
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`flags`** des instances de {{JSxRef("RegExp")}} retourne les [indicateurs](/fr/docs/Web/JavaScript/Guide/Regular_expressions#recherche_avancée_avec_indicateurs) de cette expression rationnelle.
@@ -27,6 +27,8 @@ La propriété `RegExp.prototype.flags` a pour valeur une chaîne de caractères
 Toutes les fonctions intégrées lisent la propriété `flags` au lieu de lire les accesseurs d'indicateurs individuels.
 
 L'accesseur en écriture de `flags` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.flags === ""` (car les accesseurs d'indicateurs individuels retournent chacun `undefined`) même si `RegExp.prototype` n'est pas une instance de `RegExp`.
 
 ## Exemples
 

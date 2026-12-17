@@ -3,7 +3,7 @@ title: "`<mark>` テキストマーク要素"
 short-title: <mark>
 slug: Web/HTML/Reference/Elements/mark
 l10n:
-  sourceCommit: 15e1155ab8a0587405601cc4753bb789cd6ac47c
+  sourceCommit: 32eceacf42b6bff41d9605298eba143cb7e199a1
 ---
 
 **`<mark>`** は [HTML](/ja/docs/Web/HTML) の要素で、周囲の文脈での関連性によって参照したり表記したりする目的で**マーク付け**したり**強調表示**したりするテキストを表します。
@@ -44,35 +44,6 @@ mark {
 
 > [!NOTE]
 > `<mark>` 要素と {{HTMLElement("strong")}} 要素を混同しないよう注意してください。`<mark>` は*関連性*のあるコンテンツを表すために使用されますが、`<strong>` は*重要性*のある文字列の区間を表します。
-
-## アクセシビリティ
-
-`mark` 要素が存在することは、多くの読み上げ技術の既定の設定ではアナウンスされません。CSS の {{cssxref("content")}} プロパティを {{cssxref("::before")}} および {{cssxref("::after")}} 擬似要素と共に使うことでアナウンスさせることができます。
-
-```css
-mark::before,
-mark::after {
-  clip-path: inset(100%);
-  clip: rect(1px, 1px, 1px, 1px);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}
-
-mark::before {
-  content: " [強調開始] ";
-}
-
-mark::after {
-  content: " [強調終了] ";
-}
-```
-
-スクリーンリーダーを使用する人によっては、特に冗長になるコンテンツのアナウンスを意図的に無効にしていることがあります。このため、この手法を悪用しないようにすることは重要であり、コンテンツが強調されていることを知らないと理解に影響するような場面でのみ使用するようにしてください。
-
-- [Tweaking Text Level Styles, Reprised](https://adrianroselli.com/2025/04/tweaking-text-level-styles-reprised.html) - Adrian Roselli (2025)
 
 ## 例
 

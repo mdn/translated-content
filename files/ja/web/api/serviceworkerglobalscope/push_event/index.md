@@ -3,23 +3,27 @@ title: "ServiceWorkerGlobalScope: push イベント"
 short-title: push
 slug: Web/API/ServiceWorkerGlobalScope/push_event
 l10n:
-  sourceCommit: 3a91caa0ebbc5131ed75afe0e5168cd5bffc0976
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
 {{APIRef("Push API")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
 
-**`push`** イベントは、サービスワーカーがプッシュメッセージを受信したときにサービスワーカーのグローバルスコープ ({{domxref("ServiceWorkerGlobalScope")}} インターフェイスで表現されるもの) に送られます。
+**`push`** イベントは、サービスワーカーがプッシュメッセージを受信したときにサービスワーカーのグローバルスコープ（{{domxref("ServiceWorkerGlobalScope")}} インターフェイスで表現されるもの）に送られます。
 
 このイベントはキャンセル不可で、バブリングしません。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("push", (event) => {});
+```js-nolint
+addEventListener("push", (event) => { })
+```
 
-onpush = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onpush = (event) => { }
 ```
 
 ## イベント型
@@ -28,34 +32,23 @@ onpush = (event) => {};
 
 {{InheritanceDiagram("PushEvent")}}
 
-## イベントプロパティ
-
-_祖先である {{domxref("ExtendableEvent")}} からプロパティを継承しています_。
-
-- {{domxref("PushEvent.data")}} {{ReadOnlyInline}}
-  - : {{domxref("PushMessageData")}} オブジェクトへの参照を返します。これには {{domxref("PushSubscription")}} に送られたデータが含まれています。
-
 ## 例
 
 この例では、{{Glossary("JSON")}} データを受け取り、解釈し、メッセージに含まれる情報に基づいて処理するためにメッセージを送出する `push` イベント用のハンドラーを設定します。
 
 ```js
-self.addEventListener(
-  "push",
-  (event) => {
-    let message = event.data.json();
+self.addEventListener("push", (event) => {
+  let message = event.data.json();
 
-    switch (message.type) {
-      case "init":
-        doInit();
-        break;
-      case "shutdown":
-        doShutdown();
-        break;
-    }
-  },
-  false,
-);
+  switch (message.type) {
+    case "init":
+      doInit();
+      break;
+    case "shutdown":
+      doShutdown();
+      break;
+  }
+});
 ```
 
 ## 仕様書

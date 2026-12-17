@@ -3,7 +3,7 @@ title: Constructeur Intl.DurationFormat()
 short-title: Intl.DurationFormat()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat/DurationFormat
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 Le constructeur **`Intl.DurationFormat()`** crée des objets {{JSxRef("Intl.DurationFormat")}}.
@@ -22,7 +22,7 @@ new Intl.DurationFormat(locales, options)
 ### Paramètres
 
 - `locales` {{Optional_Inline}}
-  - : Une chaîne de caractères avec une {{Glossary("BCP 47 language tag", "balise de langue BCP 47")}} ou une instance de {{JSxRef("Intl.Locale")}}, ou un tableau de tels identifiants de locale. La locale par défaut de l'environnement d'exécution est utilisée lorsque `undefined` est passé ou lorsqu'aucun des identifiants de locale spécifiés n'est pris en charge. Pour la forme générale et l'interprétation de l'argument `locales`, voir [la description du paramètre sur la page principale de `Intl`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#argument_locales).
+  - : Une chaîne de caractères avec une {{Glossary("BCP 47 language tag", "balise de langue BCP 47")}} ou une instance de {{JSxRef("Intl.Locale")}}, ou un tableau de tels identifiants de locale. La locale par défaut de l'environnement d'exécution est utilisée lorsque `undefined` est passé ou lorsqu'aucun des identifiants de locale définis n'est pris en charge. Pour la forme générale et l'interprétation de l'argument `locales`, voir [la description du paramètre sur la page principale de `Intl`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#argument_locales).
 
     La clé d'extension Unicode suivante est autorisée&nbsp;:
     - `nu`
@@ -35,7 +35,7 @@ new Intl.DurationFormat(locales, options)
     - `localeMatcher`
       - : L'algorithme de correspondance de locale à utiliser. Les valeurs possibles sont `"lookup"` et `"best fit"`&nbsp;; la valeur par défaut est `"best fit"`. Pour plus d'informations sur cette option, voir [Identification et négociation de la locale](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#identification_et_négociation_de_locale).
     - `numberingSystem`
-      - : Le système de numération à utiliser pour la mise en forme des nombres, comme `"arab"`, `"hans"`, `"mathsans"`, and so on. Pour une liste des types de systèmes de numération pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge)&nbsp;; la valeur par défaut dépend de la locale. Cette option peut également être définie via la clé d'extension Unicode `nu`&nbsp;; si les deux sont fournis, cette propriété `options` a la priorité.
+      - : Le système de numération à utiliser pour la mise en forme des nombres, comme `"arab"`, `"hanidec"`, `"mathsans"` et ainsi de suite. Pour une liste des types de systèmes de numération pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge)&nbsp;; la valeur par défaut dépend de la locale. Cette option peut également être définie avec la clé d'extension Unicode `nu`&nbsp;; si les deux sont fournis, cette propriété `options` a la priorité.
     - `style`
       - : Le style de la durée mise en forme. Cette valeur est utilisée comme valeur par défaut pour toutes les autres options d'unité, et correspond également à l'option `style` de {{JSxRef("Intl/ListFormat/ListFormat", "Intl.ListFormat()")}} lors de la concaténation de la liste des unités de durée. Les valeurs possibles sont&nbsp;:
         - `"long"`
@@ -129,7 +129,7 @@ Lorsque le segment de temps utilise le style `"2-digit"`, les options suivantes 
 Lorsque le segment de temps utilise le style `"long"`, `"short"` ou `"narrow"`, les options suivantes sont également utilisées&nbsp;:
 
 - `style`&nbsp;: `"unit"` lorsque `"long"`, `"short"` ou `"narrow"` est défini, `undefined` sinon
-- `unit`&nbsp;: l'unité actuellement mise en forme (`"years"`, `"days"`, `"nanoseconds"`, etc.)
+- `unit`&nbsp;: l'unité actuellement mise en forme (`"year"`, `"day"`, `"nanosecond"`, etc.)
 - `unitDisplay`&nbsp;: la valeur du style du segment de temps (`"long"`, `"short"` ou `"narrow"`)
 
 ## Exemples

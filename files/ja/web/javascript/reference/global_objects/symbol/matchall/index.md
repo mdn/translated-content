@@ -3,7 +3,7 @@ title: Symbol.matchAll
 short-title: matchAll
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/matchAll
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Symbol.matchAll`** は静的データプロパティで、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.matchAll` を表します。{{jsxref("String.prototype.matchAll()")}} メソッドは最初の引数に対して、文字列に対する現在のオブジェクトの照合を行うイテレーターを返すメソッドを、このシンボルで探します。
@@ -54,7 +54,7 @@ console.log(Array.from(str.matchAll(numbers)));
 
 ## 関連情報
 
-- [`Symbol.matchAll` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
+- [`Symbol.matchAll` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - [es-shims による `Symbol.matchAll` のポリフィル](https://www.npmjs.com/package/string.prototype.matchall)
 - {{jsxref("Symbol.match")}}
 - {{jsxref("Symbol.replace")}}

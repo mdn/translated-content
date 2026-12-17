@@ -3,12 +3,12 @@ title: "`row-rule` プロパティ (CSS)"
 short-title: row-rule
 slug: Web/CSS/Reference/Properties/row-rule
 l10n:
-  sourceCommit: a9dc3374034d357cbfea717fd5d641605359e3c7
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-**`row-rule`** は[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)を行う [CSS](/ja/docs/Web/CSS) のプロパティで、複数行のグリッド、フレックス、段組みレイアウトで行・段の間に引かれる罫線の太さ、スタイル、色を設定します。
+**`row-rule`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、複数行のグリッド、フレックス、段組みレイアウトで行・段の間に引かれる罫線の太さ、スタイル、色を設定します。
 
 {{InteractiveExample("CSS デモ: row-rule")}}
 
@@ -100,7 +100,7 @@ row-rule: unset;
 
 ### 値
 
-`row-rule` プロパティは、次の値のカンマ区切りのリストで指定します。
+このプロパティは、値のカンマ区切りのリストで指定します。それぞれの値は、次の値型のいずれかです。
 
 - `<gap-rule>`
   - : 以下の値の一覧の中から 1 つ、2 つ、3 つを、順不同で指定します。
@@ -225,9 +225,11 @@ ul {
 
 ### 反復する値
 
-この例では、スタイルのリストに含まれる値の数が行間罫線よりも少ない場合に、値がどのように繰り返されるかを示しています。また、幅、色、スタイルのデフォルト値が、それぞれ `medium`、`currentcolor`、`none` となることも示しています。
+この例では、スタイルリストの値が行間罫の数より少ない場合に、値がどのように繰り返されるかを示します。また、幅、色、スタイルのデフォルト値が、それぞれ `medium`、`currentcolor`、`none` となることも示します。
 
-前回の例と同じ HTML と CSS を使用し、`row-rule` の値としてカンマ区切りの 4 つの `<gap-rule>` 値を指定します。まず最初の `<gap-rule>` では幅を、2 つ目では色を、3 つ目ではスタイルを省略し、4 つ目にはこれら 3 つの要素をすべて含みます。
+#### CSS
+
+前の例と同じ HTML と CSS を使用します。`row-rule` の値としてカンマ区切りの 4 つの `<gap-rule>` 値を指定し、最初の値では幅を、2 つ目では色を、3 つ目ではスタイルを省略します。4 つ目にはこれら 3 つの要素をすべて含めます。
 
 ```css live-sample___repeat
 ul {
@@ -239,13 +241,19 @@ ul {
 }
 ```
 
+#### 結果
+
 {{EmbedLiveSample("Repeat", "", "180")}}
 
 赤い線の幅は `3px` で、点線はテキストと同じ色です。また、幅 `5px` の青い線はありません。これは、3 つ目 `<gap-rule>` のスタイルがデフォルトで `none` に設定されているため、線が描画されないからです。
 
 ### `repeat()` 関数の使用
 
-この例では、`row-rule` プロパティの値内で `repeat()` 関数を使用する方法を示します。HTML と CSS は前回の例と同じものを使用します。`repeat()` 関数を記載し、2 つの `<gap-rule>` 値のリストを 3 回繰り返すように設定します。
+この例では、`row-rule` プロパティの値内で `repeat()` 関数を使用する方法を示します。
+
+#### CSS
+
+前の例と同じ HTML と CSS を使用します。`repeat()` 関数を追加し、2 つの `<gap-rule>` 値のリストを 3 回繰り返すように設定します。
 
 ```css live-sample___func live-sample___auto
 ul {
@@ -256,6 +264,8 @@ ul {
 }
 ```
 
+#### 結果
+
 {{EmbedLiveSample("func", "", "180")}}
 
 フレックスコンテナーには 6 つの行があるため、溝は 5 つあります。`repeat()` 関数は 2 つのスタイルを 3 回繰り返すため、8 つのスタイルからなるリストが生成されます。行の溝の罫線数はすべてのスタイルの数より少ないため、リストの最後の 3 つの値は破棄されます。
@@ -263,6 +273,8 @@ ul {
 ### `auto` を `repeat()` で使用
 
 この例では、`repeat()` 関数で整数の代わりに `auto` 引数を使用する方法を示しています。
+
+#### CSS
 
 `repeat(auto, <gap-rule>)` を使用し、すべての行間罫線を `1px dotted` に設定し、色を現在の色にデフォルトで設定します。ただし、最初と最後の行については、`3px solid red` に設定します。
 
@@ -274,6 +286,8 @@ ul {
     3px red solid;
 }
 ```
+
+#### 結果
 
 {{EmbedLiveSample("auto", "", "180")}}
 
@@ -306,4 +320,5 @@ ul {
 - {{cssxref("row-rule-style")}}
 - {{cssxref("column-rule")}} 一括指定
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

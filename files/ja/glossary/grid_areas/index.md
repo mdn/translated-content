@@ -1,11 +1,9 @@
 ---
-title: Grid Areas (グリッド領域)
+title: Grid Area (グリッド領域)
 slug: Glossary/Grid_Areas
 l10n:
-  sourceCommit: d267a8cb862c20277f81bbc223221b36b0c613e6
+  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
-
-{{GlossarySidebar}}
 
 **グリッド領域**はグリッド上で一つ以上の {{glossary("grid cell", "グリッドセル")}} からなる長方形の領域です。グリッド領域は[線指定による配置](/ja/docs/Web/CSS/Guides/Grid_layout/Line-based_placement)や[名前付きグリッド領域](/ja/docs/Web/CSS/Guides/Grid_layout/Grid_template_areas)で領域を定義すると作成されます。
 
@@ -78,4 +76,4 @@ l10n:
 
 - CSS グリッドレイアウトガイド: _[グリッドレイアウトの基本概念](/ja/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)_
 - CSS グリッドレイアウトガイド: _[グリッドテンプレート領域](/ja/docs/Web/CSS/Guides/Grid_layout/Grid_template_areas)_
-- [Definition of Grid Areas in the CSS Grid Layout specification](https://drafts.csswg.org/css-grid/#grid-area-concept)
+- [CSS グリッドレイアウト仕様書におけるグリッド領域の定義](https://drafts.csswg.org/css-grid/#grid-area-concept)

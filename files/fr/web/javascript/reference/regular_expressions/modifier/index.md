@@ -2,7 +2,7 @@
 title: "Modificateur : (?ims-ims:...)"
 slug: Web/JavaScript/Reference/Regular_expressions/Modifier
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Un **modificateur** (<i lang="en">modifier</i> en anglais) remplace les paramètres [d'indicateur](/fr/docs/Web/JavaScript/Reference/Regular_expressions#indicateurs_dexpressions_rationnelles) dans une partie spécifique d'une expression rationnelle. Il peut être utilisé pour activer ou désactiver des indicateurs qui modifient la signification de certains éléments de syntaxe des expressions rationnelles. Ces indicateurs sont [`i`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/ignoreCase), [`m`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline), et [`s`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/dotAll).
@@ -30,7 +30,7 @@ Un **modificateur** (<i lang="en">modifier</i> en anglais) remplace les paramèt
 
 Certains indicateurs modifient le sens des éléments de syntaxe des expressions rationnelles&nbsp;:
 
-- L'indicateur [`i`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/ignoreCase) rend l'expression rationnelle insensible à la casse en faisant correspondre sans distinction de casse tous les [caractères littéraux](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Literal_character) et les [classes de caractères](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_class).
+- L'indicateur [`i`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/ignoreCase) rend l'expression rationnelle insensible à la casse en normalisant la casse des [caractères littéraux](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Literal_character) et des [classes de caractères](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_class).
 - L'indicateur [`m`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) modifie le comportement des [assertions de limite d'entrée](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion) `^` et `$` pour qu'elles correspondent au début et à la fin de chaque ligne, en plus du début et de la fin de l'entrée.
 - L'indicateur [`s`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/dotAll) modifie le comportement du [joker](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Wildcard) `.` afin qu'il corresponde à n'importe quel caractère, y compris les terminateurs de ligne.
 

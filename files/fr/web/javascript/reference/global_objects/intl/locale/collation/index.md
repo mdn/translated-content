@@ -3,7 +3,7 @@ title: "Intl.Locale : propriété collation"
 short-title: collation
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/collation
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 La propriété d'accesseur **`collation`** des instances de {{JSxRef("Intl.Locale")}} retourne le [type de collation <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/tr35-collation.html#CLDR_Collation) pour cette locale, qui est utilisé pour ordonner les chaînes de caractères selon les règles de la locale.
@@ -18,11 +18,11 @@ Le mutateur d'accesseur de `collation` est `undefined`. Vous ne pouvez pas modif
 
 ## Exemples
 
-Comme les autres sous-balises de locale, le type de classement peut être ajouté à l'objet {{JSxRef("Intl.Locale")}} par le biais de la chaîne de locale ou d'un argument d'objet de configuration passé au constructeur.
+Comme les autres sous-balises de locale, le type de classement peut être ajouté à l'objet {{JSxRef("Intl.Locale")}} par le biais de la chaîne de caractères de locale ou d'un argument d'objet de configuration passé au constructeur.
 
-### Ajouter un type de collation par le biais de la chaîne de locale
+### Ajouter un type de collation par le biais de la chaîne de caractères de locale
 
-Dans la [spécification Unicode des chaînes de caractères de locale <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/), `collation` est une «&nbsp;sous-balise d'extension&nbsp;». Ces sous-balises ajoutent des informations supplémentaires concernant la locale et sont ajoutées aux identifiants de locale à l'aide de la clé d'extension `-u`. Pour ajouter le type de collation à la chaîne de caractères d'identifiant de locale initiale passée au constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}, ajoutez d'abord la clé d'extension `-u` si elle n'existe pas. Ensuite, ajoutez l'extension `-co` pour indiquer que vous ajoutez un type de collation. Enfin, ajoutez le type de collation.
+Dans la [spécification Unicode des chaînes de caractères de locale <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/), `collation` est une «&nbsp;sous-balise d'extension&nbsp;». Ces sous-balises fournissent des informations supplémentaires concernant la locale et sont ajoutées aux identifiants de locale à l'aide de la clé d'extension `-u`. Pour ajouter le type de collation à la chaîne de caractères d'identifiant de locale initiale passée au constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}, ajoutez d'abord la clé d'extension `-u` si elle n'existe pas. Ensuite, ajoutez l'extension `-co` pour indiquer que vous ajoutez un type de collation. Enfin, ajoutez le type de collation.
 
 ```js
 const locale = new Intl.Locale("zh-Hant-u-co-zhuyin");

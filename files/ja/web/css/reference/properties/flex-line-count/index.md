@@ -1,9 +1,9 @@
 ---
-title: "`flex-line-count` プロパティ (CSS)"
+title: "`flex-line-count` プロパティ"
 short-title: flex-line-count
 slug: Web/CSS/Reference/Properties/flex-line-count
 l10n:
-  sourceCommit: e5cd1cab36e2fdcf5dfe28e10b0a7cb235354e62
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 {{SeeCompatTable}}

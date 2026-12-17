@@ -1,25 +1,32 @@
 ---
-title: MediaList.mediaText
+title: "MediaList: mediaText プロパティ"
+short-title: mediaText
 slug: Web/API/MediaList/mediaText
+l10n:
+  sourceCommit: 63cbf204323f117a2a80c7aa6273e50253ab9d07
 ---
 
 {{APIRef("CSSOM")}}
 
-**`mediaText`** は {{domxref("MediaList")}} インターフェイスの{{Glossary("stringifier", "文字列化")}}プロパティで、この `MediaList` をテキストとして表す文字列を返します。新しい `MediaList` を設定することもできます。
+**`mediaText`** は {{domxref("MediaList")}} インターフェイスの{{Glossary("stringifier", "文字列化")}}プロパティで、この `MediaList` をテキストとして表す文字列を返します。
+新しい `MediaList` を設定することもできます。
 
 ## 値
 
-スタイルシートのメディアクエリーを表す文字列です。それぞれは、 `screen and (min-width: 480px), print` のようにカンマで区切られます。
+スタイルシートのメディアクエリーを表す文字列です。
+それぞれは、`screen and (width >= 480px), print` のようにカンマで区切られます。
 
-ドキュメントに新しいメディアクエリーを設定したい場合は、 `screen, print` のように、カンマで区切って文字列を指定する必要があります。 `MediaList` は生きたリストであることに注意してください。 `mediaText` によってリストを更新すると、ドキュメントの動作がすぐに更新されます。
+文書に新しいメディアクエリーを設定したい場合は、`screen, print` のように、カンマで区切って文字列を指定する必要があります。
+`MediaList` は生きたリストであることに注意してください。
+`mediaText` によってリストを更新すると、文書の動作がすぐに更新されます。
 
-また、 `mediaText` に `null` を設定しようとすると、空文字列として扱われ、その値は `""` に設定されることに注意してください。
+`null` を設定すると、`null` 値は空文字列 (`""`) に変換されるため、`ml.mediaText = null` は `ml.mediaText = ""` と等価になります。
 
 ## 例
 
-次の例は、現在のドキュメントに適用された最初のスタイルシートの `MediaList` のテキスト表現をコンソールにログ出力するものです。
+以下のコードは、現在の文書に適用される最初のスタイルシートの `MediaList` のテキスト表現をコンソールに出力します。
 
-```css
+```js
 const stylesheets = document.styleSheets;
 let stylesheet = stylesheets[0];
 console.log(stylesheet.media.mediaText);

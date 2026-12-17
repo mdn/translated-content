@@ -2,7 +2,7 @@
 title: "Quantificateur : *, +, ?, {n}, {n,}, {n,m}"
 slug: Web/JavaScript/Reference/Regular_expressions/Quantifier
 l10n:
-  sourceCommit: 0f6daa30cf89c66d37700c51b8a12e660fee29d9
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Un **quantificateur** (<i lang="en">quantifier</i> en anglais) répète un [atome](/fr/docs/Web/JavaScript/Reference/Regular_expressions#atomes) un certain nombre de fois. Le quantificateur est placé après l'atome auquel il s'applique.
@@ -114,7 +114,7 @@ Les quantificateurs s'appliquent à un seul atome. Si vous souhaitez quantifier 
 /^*/; // SyntaxError: Invalid regular expression: nothing to repeat
 ```
 
-En [mode sensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode), les [assertions anticipées](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion) peuvent être quantifiées. Il s'agit d'une [syntaxe obsolète pour la compatibilité du Web](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#regexp), et vous ne devez pas vous y fier.
+En [mode insensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode), les [assertions anticipées](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion) peuvent être quantifiées. Il s'agit d'une [syntaxe obsolète pour la compatibilité du Web](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#regexp), et vous ne devez pas vous y fier.
 
 ```js
 /(?=a)?b/.test("b"); // true ; l'assertion anticipée correspond 0 fois
@@ -128,7 +128,7 @@ L'exemple suivant supprime les balises HTML encadrées par des chevrons. Notez l
 
 ```js
 function retirerBalises(str) {
-  return str.replace(/<.+?>/g, "");
+  return str.replace(/<.+?>/gs, "");
 }
 
 retirerBalises("<p><em>lorem</em> <strong>ipsum</strong></p>"); // 'lorem ipsum'
@@ -153,7 +153,7 @@ En Markdown, les paragraphes sont séparés par une ou plusieurs lignes vides. L
 
 ```js
 function compterParagraphes(str) {
-  return str.match(/(?:\r?\n){2,}/g).length + 1;
+  return (str.match(/(?:\r?\n){2,}/g)?.length ?? 0) + 1;
 }
 
 compterParagraphes(`

@@ -1,15 +1,15 @@
 ---
-title: function* 宣言
+title: function*
 slug: Web/JavaScript/Reference/Statements/function*
 l10n:
-  sourceCommit: 042b7d8ab67ddb6416da7772a789fd452441b6f6
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`function*`** 宣言は、新しいジェネレーター関数を指定された名前への{{Glossary("binding", "バインド")}}として作成します。ジェネレーター関数は、脱出した後でそのコンテキスト（変数の{{Glossary("binding", "バインド")}}）を保存したまま再入することが可能です。
 
 ジェネレーター関数は [`function*` 式](/ja/docs/Web/JavaScript/Reference/Operators/function*)を使って定義することもできます。
 
-{{InteractiveExample("JavaScript デモ: Statement - Function*")}}
+{{InteractiveExample("JavaScript デモ: function* 宣言")}}
 
 ```js interactive-example
 function* generator(i) {
@@ -59,18 +59,18 @@ function* name(param0, param1, /* …, */ paramN) {
 
 `function*` 宣言は {{jsxref("GeneratorFunction")}} オブジェクトを生成します。ジェネレーター関数が呼び出されるたびに、新しい {{jsxref("Generator")}} オブジェクトが返され、これは[イテレータープロトコル](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#イテレータープロトコル)に準拠します。ジェネレーター関数の実行は、ある場所で中断されます。初期状態では関数本体の先頭で中断されます。ジェネレーター関数は複数回呼び出して複数のジェネレーターを同時に生成できます。各ジェネレーターは、ジェネレーター関数の[実行コンテキスト](/ja/docs/Web/JavaScript/Reference/Execution_model#stack_and_execution_contexts)を独自に保持し、独立してステップ実行できます。
 
-ジェネレーターは双方向の制御フローをすることができます。制御フローはジェネレーター関数（呼び出し先）とその呼び出し側の間で、双方が望む回数だけ移行できます。制御フローは呼び出し側から呼び出し先へ、ジェネレーターのメソッド、[`next()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/next)、[`throw()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/throw)、[`return()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/return) を呼んで移行します。制御フローは、`return` や `throw` を使用して通常通り関数を終了させたり、すべての文を実行したり、`yield` および `yield*` 式を使用したりすることで、呼び出し側から呼び出し先へ進むことができます。
+ジェネレーターは双方向の制御フローをします。ジェネレーター関数（呼び出し先）とその呼び出し側との間で、双方が望む回数だけ制御フローが移行できます。ジェネレーターのメソッド、[`next()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/next)、[`throw()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/throw)、[`return()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/return) を呼び出すことで、呼び出し側から呼び出し先へ制御フローが移行します。呼び出し先は `return` または `throw` を使用して関数を完了させたり、すべての文を実行したり、`yield` および `yield*` 式を使用したりすることで、呼び出し側へ制御フローを移行できます。
 
 ジェネレーターの [`next()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/next) メソッドが呼び出されると、ジェネレーター関数の本体は次のいずれかになるまで実行されます。
 
 - {{jsxref("Operators/yield", "yield")}} 式。この場合、`next()` メソッドは、yield で返された値を含む `value` プロパティと、常に `false` である `done` プロパティを持つオブジェクトを返します。次に `next()` が呼び出されると、`yield` 式は `next()` に渡された値に評価されます。
-- 別のイテレーターに委譲する {{jsxref("Operators/yield*", "yield*")}} 演算子。この場合、ジェネレーターに対するこの呼び出しおよび以降の `next()` 呼び出しは、委譲先のイテレーターが完了するまで、委譲先のイテレーターに対する `next()` 呼び出しと同等となります。
+- 別のイテレーターに委譲する {{jsxref("Operators/yield*", "yield*")}} 演算子。この場合、ジェネレーターに対するこの呼び出しおよび以降の `next()` 呼び出しは、委譲先のイテレーターが完了するまで、委譲先のイテレーターに対する `next()` 呼び出しと同等になります。
 - {{jsxref("Statements/return", "return")}} 文（{{jsxref("Statements/try...catch", "try...catch...finally")}} で介入されないもの）、または制御フローの終わり（暗黙的に `return undefined` を意味します）。この場合、ジェネレーターは完了し、`next()` メソッドは返値を含む `value` プロパティと常に `true` となる `done` プロパティを持つオブジェクトを返します。以降の `next()` 呼び出しは効果を持たず、常に `{ value: undefined, done: true }` を返します。
 - 関数内で発生したエラー（{{jsxref("Statements/throw", "throw")}} 文または未処理の例外による）。`next()`メソッドがこのエラーを発生させ、ジェネレータは完了する。以降の`next()`呼び出しは効果なく、常に`{ value: undefined, done: true }`を返す。
 
 ジェネレーターの [`throw()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/throw) メソッドが呼び出されると、現在の中断位置でジェネレーターの本体に `throw` 文が挿入されたかのように動作します。同様に、ジェネレーターの [`return()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator/return) メソッドが呼び出されると、現在の中断位置に `return` 文が挿入されたかのように動作します。どちらのメソッドも、ジェネレーター関数が {{jsxref("Statements/try...catch", "try...catch...finally")}} によって完了をキャッチしない限り、通常はジェネレーターを完了させます。
 
-ジェネレーターはかつて非同期プログラミングのパラダイムであり、[コールバック地獄](https://medium.com/@raihan_tazdid/callback-hell-in-javascript-all-you-need-to-know-296f7f5d3c1)を[制御の反転](https://frontendmasters.com/courses/rethinking-async-js/callback-problems-inversion-of-control/)によって避けることができました。現在では、この場合の解決はよりシンプルな [async 関数](/ja/docs/Web/JavaScript/Reference/Statements/async_function)モデルと {{jsxref("Promise")}} オブジェクトで解決されています。しかし、ジェネレーターは依然として他の多くのタスク、例えば[イテレーター](/ja/docs/Web/JavaScript/Guide/Iterators_and_generators)を直感的に定義するといった用途で有用です。
+ジェネレーターはかつて非同期プログラミングのパラダイムであり、[コールバック地獄](https://medium.com/@raihan_tazdid/callback-hell-in-javascript-all-you-need-to-know-296f7f5d3c1)<sup>(英語)</sup>を[制御の反転](https://en.wikipedia.org/wiki/Inversion_of_control)<sup>(英語)</sup>によって避けることができました。現在では、この場合の解決は、より単純な [async 関数](/ja/docs/Web/JavaScript/Reference/Statements/async_function)モデルと {{jsxref("Promise")}} オブジェクトで実現されています。しかし、ジェネレーターは依然として多くのタスク、例えば[イテレーター](/ja/docs/Web/JavaScript/Guide/Iterators_and_generators)を直感的に定義するなどの用途で有用です。
 
 `function*` 宣言は {{jsxref("Statements/function", "function")}} 宣言と同様の挙動を示します。これらはスコープの先頭に[巻き上げられ](/ja/docs/Glossary/Hoisting)、そのスコープ内のどこでも呼び出せます。また、特定のコンテキストでのみ再宣言が可能です。
 
@@ -216,7 +216,7 @@ console.log(Array.from(SomeObj)); // [ 'a', 'b' ]
 
 ```js
 function* f() {}
-const obj = new f(); // throws "TypeError: f is not a constructor
+const obj = new f(); // throws TypeError: f is not a constructor
 ```
 
 ### ジェネレーターの例
@@ -265,7 +265,6 @@ for (const power of powers(2)) {
 - {{jsxref("Operators/yield", "yield")}}
 - {{jsxref("Operators/yield*", "yield*")}}
 - {{jsxref("Generator")}}
-- [Regenerator](https://github.com/facebook/regenerator) - GitHub
 - [Promises and Generators: control flow utopia](https://youtu.be/qbKWsbJ76-s) presentation by Forbes Lindesay at JSConf (2013)
 - [Task.js](https://github.com/mozilla/task.js) on GitHub
 - [You Don't Know JS: Async & Performance, Ch.4: Generators](https://github.com/getify/You-Dont-Know-JS/blob/1st-ed/async%20%26%20performance/ch4.md) by Kyle Simpson

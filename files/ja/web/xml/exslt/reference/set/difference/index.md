@@ -2,7 +2,7 @@
 title: set:difference()
 slug: Web/XML/EXSLT/Reference/set/difference
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `set:difference()` は 2 つのノード集合の差を返します。つまり、一方のノード集合に含まれ、もう一方には含まれないノードからなるノード集合を返します。
