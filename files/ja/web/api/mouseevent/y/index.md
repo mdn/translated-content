@@ -3,12 +3,12 @@ title: "MouseEvent: y プロパティ"
 short-title: y
 slug: Web/API/MouseEvent/y
 l10n:
-  sourceCommit: 7b3ccaec4a93584da12939587ea746acaabe30bc
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("UI Events")}}
 
-**`MouseEvent.y`** プロパティは、 {{domxref("MouseEvent.clientY")}} プロパティの別名です。
+**`y`** は {{domxref("MouseEvent")}} インターフェイスの読み取り専用プロパティで、{{domxref("MouseEvent.clientY")}} プロパティの別名です。
 
 ## 仕様書
 
