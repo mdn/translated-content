@@ -3,12 +3,12 @@ title: "Window: orientation プロパティ"
 short-title: orientation
 slug: Web/API/Window/orientation
 l10n:
-  sourceCommit: cc070123f72376faec06e36622c4fc723a75325f
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef}}
 
-ビューポートの向きを、端末の自然な向きに対する角度（90 度単位）で返します。
+**`orientation`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、ビューポートの向きを、端末の自然な向きに対する角度（90 度単位）で返します。
 
 可能な値は `-90`、`0`、`90`、`180` のみです。正の値は反時計回り、負の値は時計回りを表します。
 
