@@ -39,7 +39,9 @@ const elements = document.getElementsByName(name);
 
 ## Notas
 
-El método también incluye elementos HTML que coinciden con el nombre aunque el atributo `name` no esté definido para ese tipo de elemento.
+El atributo `name` solo se puede usar en documentos (X)HTML.
+
+La {{domxref("NodeList")}} devuelta contiene _todos_ los elementos con el `name` indicado, como {{htmlelement("meta")}}, {{htmlelement("object")}} e incluso elementos que no admiten el atributo `name`.
 
 El comportamiento del método varía entre navegadores. En versiones de Internet Explorer anteriores a la 10, `getElementsByName()` también devuelve los elementos cuyo atributo `id` tiene el valor indicado. Por eso, conviene evitar el mismo valor para `name` y `id`.
 
