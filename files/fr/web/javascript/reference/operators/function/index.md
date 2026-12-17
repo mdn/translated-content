@@ -62,7 +62,7 @@ Un objet {{JSxRef("Function")}}.
 
 ## Description
 
-Une expression `function` est très similaire et a presque la même syntaxe qu'une [`déclaration de fonction`](/fr/docs/Web/JavaScript/Reference/Statements/function). La principale différence entre une expression `function` et une déclaration de fonction est le _nom de la fonction_, qui peut être omis dans les expressions `function` pour créer des fonctions _anonymes_. Une expression `function` peut être utilisée comme {{Glossary("IIFE")}} (<i lang="en">Immediately Invoked Function Expression</i>) qui s'exécute dès qu'elle est définie. Consultez également le chapitre sur les [fonctions](/fr/docs/Web/JavaScript/Reference/Functions) pour plus d'informations.
+Une expression `function` est très similaire et a presque la même syntaxe qu'une [déclaration `function`](/fr/docs/Web/JavaScript/Reference/Statements/function). La principale différence entre une expression `function` et une déclaration de fonction est le _nom de la fonction_, qui peut être omis dans les expressions `function` pour créer des fonctions _anonymes_. Une expression `function` peut être utilisée comme {{Glossary("IIFE")}} (<i lang="en">Immediately Invoked Function Expression</i>) qui s'exécute dès qu'elle est définie. Consultez également le chapitre sur les [fonctions](/fr/docs/Web/JavaScript/Reference/Functions) pour plus d'informations.
 
 ### Remontée des expressions de fonction
 
