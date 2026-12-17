@@ -32,7 +32,7 @@ fn(arg1, arg2, /* …, */ argN)
 - `fn`
   - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 17 (accès et appel) ou plus. Le résultat doit être une fonction appelable. Il s'agit généralement d'un identifiant, d'un [accesseur de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors), ou d'une expression littérale de fonction (le modèle {{Glossary("IIFE")}}).
 - `arg1`, …, `argN` {{Optional_Inline}}
-  - : Chaque argument peut être un [argument de propagation](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) ou une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus.
+  - : Chaque argument peut être un [argument de décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) ou une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus.
 
 ### Valeur de retour
 
