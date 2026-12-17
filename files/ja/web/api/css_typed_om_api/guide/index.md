@@ -239,7 +239,7 @@ for (const value of ofInterest) {
 
 ## CSSStyleValue
 
-`CSSStyleValue` は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Object_Model#css_typed_object_model) のインターフェイスで、型付きオブジェクトモデル API を通してアクセスできる全ての CSS 値、例えば、 {{domxref('CSSImageValue')}}, {{domxref('CSSKeywordValue')}}, {{domxref('CSSNumericValue')}}, {{domxref('CSSPositionValue')}}, {{domxref('CSSTransformValue')}}, {{domxref('CSSUnparsedValue')}} の基底クラスです。
+`CSSStyleValue` は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Object_Model#css_型付きオブジェクトモデル) のインターフェイスで、型付きオブジェクトモデル API を通してアクセスできる全ての CSS 値、例えば、 {{domxref('CSSImageValue')}}, {{domxref('CSSKeywordValue')}}, {{domxref('CSSNumericValue')}}, {{domxref('CSSPositionValue')}}, {{domxref('CSSTransformValue')}}, {{domxref('CSSUnparsedValue')}} の基底クラスです。
 
 2 つのメソッドがあります。
 

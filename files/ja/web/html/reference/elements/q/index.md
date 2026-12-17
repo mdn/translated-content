@@ -3,7 +3,7 @@ title: "`<q>` インライン引用要素"
 short-title: <q>
 slug: Web/HTML/Reference/Elements/q
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: bdd7e8cebc90c7350d2ccbe488b59f16889224b3
 ---
 
 **`<q>`** は [HTML](/ja/docs/Web/HTML) の要素で、中に含まれるテキストが短いインラインの引用であることを示します。最近の多くのブラウザーでは、文字列を引用符で囲むように実装しています。この要素は、段落区切りをまたがない短い引用のためのものです。長文の引用には、 {{HTMLElement("blockquote")}} 要素を使用してください。
@@ -37,16 +37,16 @@ q {
 
 ```html
 <p>
-  According to Mozilla's website,
-  <q cite="https://www.mozilla.org/en-US/about/history/details/">
-    Firefox 1.0 was released in 2004 and became a big success.
-  </q>
+  Mozilla のウェブサイトによると、
+  <q cite="https://www.mozilla.org/en-US/about/history/details/"
+    >Firefox 1.0 は 2004 年にリリースされ、大きな成功を収めました。</q
+  >
 </p>
 ```
 
 ### 結果
 
-{{EmbedLiveSample('Example')}}
+{{EmbedLiveSample('examples')}}
 
 ## 技術的概要
 
@@ -120,3 +120,4 @@ q {
 
 - {{HTMLElement("blockquote")}} 要素は長い引用のためのものです。
 - {{HTMLElement("cite")}} 要素は引用元のためのものです。
+- 引用符を指定する CSS の {{cssxref("quotes")}} プロパティ。

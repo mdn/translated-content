@@ -1,140 +1,150 @@
 ---
 title: Web Components
 slug: Web/API/Web_components
+l10n:
+  sourceCommit: f81527232ae480626f8cec10a7d2775a698be30a
 ---
 
 {{DefaultAPISidebar("Web Components")}}
 
-Los Componentes Web son un paquete de diferentes tecnologías que te permiten crear elementos personalizados reutilizables — con su funcionalidad encapsulada apartada del resto del código — y utilizarlos en las aplicaciones web.
+Web Components es un conjunto de diferentes tecnologías que te permiten crear elementos personalizados reutilizables —con su funcionalidad encapsulada y aislada del resto de tu código— y utilizarlos en tus aplicaciones web.
 
 ## Conceptos y uso
 
-Como desarrolladores, sabemos que reutilizar código tanto como sea posible es una buena idea. Esto tradicionalmente no es sencillo para estructuras de marcado personalizadas — piense en el complejo HTML (y sus estilos y scripts asociados) que en ocasiones se han tenido que escribir para renderizar controles de interfaz (UI) personalizados, y ahora usarlos múltiples veces puede crear un caos en la página si no se es cuidadoso.
+Como desarrolladores, todos sabemos que reutilizar código tanto como sea posible es una buena idea. Tradicionalmente, esto no ha resultado tan sencillo con las estructuras de marcado personalizadas: piensa en el HTML complejo (y en los estilos y scripts asociados) que a veces has tenido que escribir para renderizar controles de interfaz de usuario personalizados, y en cómo usarlos varias veces puede convertir tu página en un caos si no tienes cuidado.
 
-Los Componentes Web apuntan a resolver dichos problemas — consiste en tres tecnologías principalmente, las que se pueden usar juntas para crear elementos personalizables versátiles que encapsulan la funcionalidad y pueda ser reutilizada donde sea sin miedo a colisiones de código.
+Web Components busca resolver este tipo de problemas. Consta de tres tecnologías principales que se pueden usar juntas para crear elementos personalizados versátiles con funcionalidad encapsulada, que pueden reutilizarse con menos riesgo de conflictos de nombres y de estilos:
 
-- **Custom elements** (elementos personalizados): Un conjunto de APIs de JavaScript que permiten definir elementos personalizados y su comportamiento, que entonces puede ser utilizado como se deseé en la interfaz del usuario.
-- **Shadow DOM**: Un conjunto de APIs de JavaScript para fijar un árbol DOM "sombra" encapsulado a un elemento — que es renderizado por separado del documento DOM principal — y controlando funcionalidad asociada. De esta forma, se pueden mantener características de un elemento en privado, así puede tener el estilo y los scripts sin miedo de colisiones con otras partes del documento.
-- **HTML templates** (plantillas HTML): Los elementos {{HTMLElement("template")}} y {{HTMLElement("slot")}} permiten escribir plantillas de marcado que no son desplegadas en la página renderizada. Éstas pueden ser reutilizadas en múltiples ocasiones como base de la estructura de un elemento personalizado.
+- **Elementos personalizados**
+  - : Un conjunto de API de JavaScript que te permiten definir elementos personalizados y su comportamiento, y que luego puedes usar como desees en tu interfaz de usuario.
+- **Shadow DOM**
+  - : Un mecanismo para adjuntar a un elemento un árbol DOM "shadow" encapsulado, ya sea de forma imperativa mediante las API de JavaScript o de forma declarativa en HTML.
+    Esto te permite mantener privadas las características de un elemento, de modo que sus estilos y sus ID no entren en conflicto con otras partes del documento.
+- **Plantillas HTML**
+  - : Los elementos {{HTMLElement("template")}} y {{HTMLElement("slot")}} te permiten escribir plantillas de marcado que no se muestran en la página renderizada. Estas plantillas se pueden reutilizar luego varias veces como base de la estructura de un elemento personalizado.
 
-La aproximación básica para implementar un componente web, generalmente es la siguiente:
+El enfoque básico para implementar un componente web suele ser el siguiente:
 
-1. Crear una clase o función en la cual especificar la funcionalidad del componente web. Si se usa una clase, usar la sintaxis de ES2015 (ver [Clases](/es/docs/Web/JavaScript/Reference/Classes) para más información).
-2. Registrar el nuevo elemento personalizado utilizando el método {{domxref("CustomElementRegistry.define()")}}, pasándole el nombre del elemento a ser definido, la clase o función en la cuál su funcionalidad esta especificada, y opcionalmente, de que elemento hereda.
-3. Si se requiere, adjuntar un shadow DOM al elemento personalizado usando el método {{domxref("Element.attachShadow()")}}. Añadir elementos hijos, oyentes de eventos, etc., al shadow DOM utilizando métodos normales del DOM.
-4. Si se requiere, definir una plantilla HTML utilizando {{htmlelement("template")}} y {{htmlelement("slot")}}. Nuevamente usar métodos regulares del DOM para clonar la plantilla y acoplarla al shadow DOM.
-5. Utilizar los componentes personalizados en la página web cuando se desee, como se utilizaría cualquier otro elemento HTML.
-
-## Tutoriales
-
-- [Utilizando elementos personalizados (Using custom elements)](/es/docs/Web/API/Web_components/Using_custom_elements)
-  - : Guía que muestra como usar las características de los elementos personalizados para crear componentes web sencillos, así como revisar las llamadas del ciclo de vida y algunas características más avanzadas.
-- [Utilizando el shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM)
-  - : Guía que trata los fundamentos del shadow DOM, mostrando como adjuntar un shadow DOM a un elemento, añadir el árbol del shadow DOM, añadirle estilos y más.
-- [Usando templates y slots](/es/docs/Web/API/Web_components/Using_templates_and_slots)
-  - : Guía que muestra como definir una estructura HTML reutilizable utilizando elementos {{htmlelement("template")}} y {{htmlelement("slot")}} elements, y entonces usar esa estructura debto del componente web.
+1. Crea una clase en la que especifiques la funcionalidad de tu componente web, usando la sintaxis de [clases](/es/docs/Web/JavaScript/Reference/Classes).
+2. Registra tu nuevo elemento personalizado con el método {{domxref("CustomElementRegistry.define()")}}, al que le pasas el nombre del elemento que se va a definir, la clase o función en la que se especifica su funcionalidad y, opcionalmente, el elemento del que hereda. Puedes registrarlo en el registro global, a través de {{domxref("Window.customElements")}}, o crear un [registro con ámbito](/es/docs/Web/API/Web_components/Using_custom_elements#registros_de_elementos_personalizados_con_ámbito) con el constructor {{domxref("CustomElementRegistry.CustomElementRegistry()", "CustomElementRegistry()")}} para evitar conflictos de nombres entre componentes.
+3. Si es necesario, adjunta un shadow DOM al elemento personalizado mediante el método {{domxref("Element.attachShadow()")}}. Añade al shadow DOM elementos hijos, detectores de eventos, etc., con los métodos habituales del DOM.
+4. Si es necesario, define una plantilla HTML usando {{htmlelement("template")}} y {{htmlelement("slot")}}. De nuevo, usa los métodos habituales del DOM para clonar la plantilla y adjuntarla a tu shadow DOM.
+5. Usa tu elemento personalizado donde quieras en tu página, igual que cualquier otro elemento HTML.
 
 ## Referencia
 
 ### Elementos personalizados
 
 - {{domxref("CustomElementRegistry")}}
-  - : Contiene funcionalidad relacionada a los elementos personalizados, más notablemente el método {{domxref("CustomElementRegistry.define()")}} utilizado para registrar nuevos elementos personalizados para que se puedan usar en el documento
+  - : Contiene funcionalidad relacionada con elementos personalizados, sobre todo el método {{domxref("CustomElementRegistry.define()")}}, que se usa para registrar elementos personalizados nuevos y poder emplearlos después en tu documento. El constructor {{domxref("CustomElementRegistry.CustomElementRegistry()", "CustomElementRegistry()")}} permite crear registros con ámbito, y el método {{domxref("CustomElementRegistry.initialize()")}} asocia un registro con ámbito a un subárbol del DOM.
 - {{domxref("Window.customElements")}}
-  - : Retorna una referencia al objeto `CustomElementRegistry`.
-- [Llamadas del ciclo de vida (Life cycle callbacks)](/es/docs/Web/API/Web_components/Using_custom_elements#using_the_lifecycle_callbacks)
-  - : Llamadas de funciones especiales declaradas dentro de la clase de definición de los componentes personalizados, los que afectan su comportamiento:
-    - `connectedCallback`: Invocado cuando el componente personalizado se conecta por primera vez al DOM del documento.
-    - `disconnectedCallback`: Invocado cuando el componente personalizado se deconecta del DOM del documento.
-    - `adoptedCallback`: Invocado cuando el componente personalizado se mueve a un nuevo documento.
-    - `attributeChangedCallback`: Invocado cuando uno de los atributos del componente personalizado es añadido, removido o modificado.
+  - : Devuelve una referencia al objeto global `CustomElementRegistry`.
+- {{domxref("Document.customElementRegistry")}}
+  - : El {{domxref("CustomElementRegistry")}} asociado al documento.
+- {{domxref("Element.customElementRegistry")}}
+  - : El {{domxref("CustomElementRegistry")}} asociado al elemento.
+- [Callbacks del ciclo de vida](/es/docs/Web/API/Web_components/Using_custom_elements#callbacks_del_ciclo_de_vida_del_elemento_personalizado)
+  - : Funciones callback especiales definidas dentro de la definición de clase del elemento personalizado, que afectan a su comportamiento:
+    - `connectedCallback()`
+      - : Se invoca cuando el elemento personalizado se conecta por primera vez al DOM del documento.
+    - `disconnectedCallback()`
+      - : Se invoca cuando el elemento personalizado se desconecta del DOM del documento.
+    - `adoptedCallback()`
+      - : Se invoca cuando el elemento personalizado se mueve a un documento nuevo.
+    - `attributeChangedCallback()`
+      - : Se invoca cuando uno de los atributos del elemento personalizado se añade, se elimina o se modifica.
 
-<!---->
+- Extensiones para crear elementos integrados personalizados
+  - : Se definen las siguientes extensiones:
+    - El atributo HTML global [`is`](/es/docs/Web/HTML/Reference/Global_attributes/is)
+      - : Permite especificar que un elemento HTML estándar debe comportarse como un elemento integrado personalizado registrado.
+    - La opción "is" del método {{domxref("Document.createElement()")}}
+      - : Permite crear una instancia de un elemento HTML estándar que se comporta como un elemento integrado personalizado registrado concreto.
 
-- Extensiones para crear elementos incorporados personalizados
-  - : &#x20;
-    - El atributo global HTML [`is`](/es/docs/Web/HTML/Reference/Global_attributes#is): Permite especificar que un elemento estandar HTML debe comportarse como un elemento incorporado personalizado registrado.
-    - La opción "is" del método {{domxref("Document.createElement()")}}: Permite crear una instancia de un elemento HTML estandar que se comporta como un determinado elemento incorporado personalizado registrado.
+- Pseudoclases CSS
+  - : Pseudoclases relacionadas específicamente con los elementos personalizados:
+    - {{cssxref(":defined")}}
+      - : Coincide con cualquier elemento que esté definido, tanto los elementos integrados como los elementos personalizados definidos con `CustomElementRegistry.define()`.
+    - {{cssxref(":host")}}
+      - : Selecciona el shadow host del [shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM) que contiene el CSS en el que se usa.
+    - {{cssxref(":host", ":host()")}}
+      - : Selecciona el shadow host del [shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM) que contiene el CSS en el que se usa (para poder seleccionar un elemento personalizado desde dentro de su shadow DOM), pero solo si el selector que se pasa como parámetro de la función coincide con el shadow host.
+    - {{cssxref(":host-context", ":host-context()")}}
+      - : Selecciona el shadow host del [shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM) que contiene el CSS en el que se usa (para poder seleccionar un elemento personalizado desde dentro de su shadow DOM), pero solo si el selector que se pasa como parámetro de la función coincide con algún ancestro del shadow host en el lugar que este ocupa dentro de la jerarquía del DOM.
+    - {{CSSxRef(":state",":state()")}}
+      - : Coincide con los elementos personalizados que se encuentran en un estado personalizado especificado.
+        Más concretamente, coincide con los elementos personalizados anónimos en los que el estado especificado está presente en el {{domxref("CustomStateSet")}} del elemento.
 
-- Pseudo-clases CSS
-  - : Pseudo-clases relacionadas específicamente a elementos personalizados:
-    - {{cssxref(":defined")}}: Coincide con cualquier elemento declarado, incluyendo elementos incorporados y elementos personalizados definidos con `CustomElementRegistry.define()`).
-    - {{cssxref(":host")}}: Selecciona el _shadow host_ del [shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM) conteniendo el CSS que es usado.
-    - {{cssxref(":host()")}}: Selecciona el _shadow host_ del [shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM) conteniendo el CSS que es usado (para que se pueda seleccionar un elemento personalizado desde dentro de su _shadow DOM_) — pero solo si el selector determinado como el parámetro de la función coincide con el _shadow host_.
-    - {{cssxref(":host-context()")}}: Selecciona el _shadow host_ del [shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM) conteniendo el CSS que es usado (para que se pueda seleccionar un elemento personalizado desde dentro de su _shadow DOM_) — pero solo si el selector determinado como el parámetro de la función coincide con el shadow host de los ancestros del sitio desde el cual esta ubicado en la jerarquía del DOM.
-
-- Pseudo-elementos CSS
-  - : Pseudo-elementos relacionados especificamente a elementos personalizados:
-    - {{cssxref("::part")}}: Representa cualquier elemento dentro del [shadow tree](/es/docs/Web/API/Web_components/Using_shadow_DOM) que contiene un atributo [`part`](/es/docs/Web/HTML/Reference/Global_attributes#part) que coincida.
+- Pseudoelementos CSS
+  - : Pseudoelementos relacionados específicamente con los elementos personalizados:
+    - {{cssxref("::part")}}
+      - : Representa cualquier elemento dentro de un [shadow tree](/es/docs/Web/API/Web_components/Using_shadow_DOM) que tenga un atributo [`part`](/es/docs/Web/HTML/Reference/Global_attributes/part) coincidente.
 
 ### Shadow DOM
 
 - {{domxref("ShadowRoot")}}
-  - : Representa el nodo raíz de un subárbol de un _shadow DOM_.
-- {{domxref("DocumentOrShadowRoot")}}
-  - : Un mixin definiendo características que son disponibles a través de documentos y _shadow roots_.
-- Extensiones a {{domxref("Element")}}
-  - : Extensiones a la interfaz `Element` relacionada al _shadow DOM_:
-    - El método {{domxref("Element.attachShadow()")}} conecta un árbol _shadow DOM_ al elemento especificado.
-    - La propiedad {{domxref("Element.shadowRoot")}} retorna el _shadow root_ acoplado al elemento determinado, o `null` si no hay un _shadow root_ adjuntado.
+  - : Representa el nodo raíz de un subárbol del shadow DOM.
+- {{domxref("ShadowRoot.customElementRegistry")}}
+  - : El {{domxref("CustomElementRegistry")}} asociado al shadow root. Se puede establecer mediante la opción `customElementRegistry` de {{domxref("Element.attachShadow()")}} o, más adelante, con {{domxref("CustomElementRegistry.initialize()")}}.
+- Extensiones de {{domxref("Element")}}
+  - : Extensiones de la interfaz `Element` relacionadas con el shadow DOM:
+    - El método {{domxref("Element.attachShadow()")}} adjunta un árbol del shadow DOM al elemento especificado.
+    - La propiedad {{domxref("Element.shadowRoot")}} devuelve el shadow root asociado al elemento especificado, o `null` si no hay ningún shadow root asociado.
 
 - Adiciones relevantes a {{domxref("Node")}}
-  - : Adiciones a la interfaz `Node` relevantes al _shadow DOM_:
-    - El método {{domxref("Node.getRootNode()")}} retorna la raíz del objeto del contexto, que opcionalmente incluye el _shadow root_ si se encuentra disponible.
-    - La propiedad {{domxref("Node.isConnected")}} retorna un boleano indicando si el Nodo esta o no conectado (directamente o indirectamente) al objeto del contexto, es decir, el objeto {{domxref("Document")}} en el caso del DOM normal, o al {{domxref("ShadowRoot")}} en el caso del shadow DOM.
+  - : Adiciones a la interfaz `Node` relevantes para el shadow DOM:
+    - El método {{domxref("Node.getRootNode()")}} devuelve la raíz del objeto de contexto, que opcionalmente incluye el shadow root si está disponible.
+    - La propiedad {{domxref("Node.isConnected")}} devuelve un booleano que indica si el nodo está conectado (directa o indirectamente) al objeto de contexto, por ejemplo, el objeto {{domxref("Document")}} en el caso del DOM normal, o el {{domxref("ShadowRoot")}} en el caso de un shadow DOM.
 
-- Extensiones a {{domxref("Event")}}
-  - : Extensiones a la interfaz `Event` relacionada al shadow DOM:
-    - {{domxref("Event.composed")}}: Retorna un {{jsxref("Boolean")}} que indica si el evento se va a propagar a través de los límites del _shadow DOM_ hacia el DOM normal (`true`), o no (`false`).
-    - {{domxref("Event.composedPath")}}: Retorna la ruta del evento (objetos en los que oyentes serán invocados). Esto no incluye nodos en _shadow trees_ si el _shadow root_ fue creado con {{domxref("ShadowRoot.mode")}} cerrado.
+- Extensiones de {{domxref("Event")}}
+  - : Extensiones de la interfaz `Event` relacionadas con el shadow DOM:
+    - {{domxref("Event.composed")}}
+      - : Devuelve `true` si el evento se propagará a través del límite del shadow DOM hacia el DOM estándar y `false` en caso contrario.
+    - {{domxref("Event.composedPath")}}
+      - : Devuelve la ruta del evento (los objetos en los que se invocarán los detectores de eventos). No incluye los nodos de los shadow trees si el shadow root se creó con {{domxref("ShadowRoot.mode")}} cerrado.
 
 ### Plantillas HTML
 
 - {{htmlelement("template")}}
-  - : Contiene un fragmento de HTML que no es renderizado cuando se carga inicialmente un documento que lo contiene, pero puede ser desplegado en tiempo de ejecución usando JavaScript, principalmente usado como la base de la estructura de los elementos personalizados. La interfaz DOM asociada es {{domxref("HTMLTemplateElement")}}.
+  - : Contiene un fragmento de HTML que no se renderiza cuando se carga inicialmente el documento que lo contiene, pero que se puede mostrar en tiempo de ejecución con JavaScript; se usa principalmente como base de la estructura de los elementos personalizados. La interfaz DOM asociada es {{domxref("HTMLTemplateElement")}}.
 - {{htmlelement("slot")}}
-  - : Un espacio termporal dentro de un componente web que se puede llenar con una plantilla de marcado propia, lo que permite crear árboles DOM separados y presentarlos juntos. La interfaz DOM asociada es {{domxref("HTMLSlotElement")}}.
-- El atributo global HTML [`slot`](/es/docs/Web/HTML/Reference/Global_attributes/slot)
-  - : Asigna un slot en un _shadow tree_ de un _shadow DOM_ shadow tree a un elemento.
-- {{domxref("Slotable")}}
-  - : Un mixin implementado tanto por los nodos {{domxref("Element")}} y {{domxref("Text")}}, definiendo características que les permiten convertirse en el contenido de un elemento {{htmlelement("slot")}}. El mixin define un atributo, {{domxref("Slotable.assignedSlot")}}, el cual retorna una referencia al nodo del slot donde esta insertado.
+  - : Un marcador de posición dentro de un componente web que puedes rellenar con tu propio marcado, lo que te permite crear árboles DOM separados y presentarlos juntos. La interfaz DOM asociada es {{domxref("HTMLSlotElement")}}.
+- El atributo HTML global [`slot`](/es/docs/Web/HTML/Reference/Global_attributes/slot)
+  - : Asigna a un elemento un slot de un shadow tree del shadow DOM.
+- {{domxref("Element.assignedSlot")}}
+  - : Un atributo de solo lectura que devuelve una referencia al {{htmlelement("slot")}} en el que se inserta este elemento.
+- {{domxref("Text.assignedSlot")}}
+  - : Un atributo de solo lectura que devuelve una referencia al {{htmlelement("slot")}} en el que se inserta este nodo de texto.
+- Extensiones de {{domxref("Element")}}
+  - : Extensiones de la interfaz `Element` relacionadas con los slots:
+    - {{domxref("Element.slot")}}
+      - : Devuelve el nombre del slot del shadow DOM asociado al elemento.
 
-<!---->
+- Pseudoelementos CSS
+  - : Pseudoelementos relacionados específicamente con los slots:
+    - {{cssxref("::slotted")}}
+      - : Coincide con cualquier contenido que se inserta en un slot.
 
-- Extensiones a {{domxref("Element")}}
-  - : Extensiones a la interfaz `Element` relacionadas a slots:
-    - {{domxref("Element.slot")}}: Retorna el nombre del slot del _shadow DOM_ adjunto al elemento.
+- El evento {{domxref("HTMLSlotElement/slotchange_event", "slotchange")}}
+  - : Se dispara en una instancia de {{domxref("HTMLSlotElement")}} (un elemento {{htmlelement("slot")}}) cuando cambia el nodo o los nodos contenidos en ese slot.
 
-- Pseudo-elementos de CSS
-  - : Pseudo-elementos especificamente relacionados a slots:
-    - {{cssxref("::slotted")}}: Coincide cualquier contenido que es insertado dentro de un slot.
+## Guías
 
-- El evento [`slotchange`](/es/docs/Web/Reference/Events/slotchange)
-  - : Disparado en una instancia {{domxref("HTMLSlotElement")}} (elemento {{htmlelement("slot")}}) cuando el o los nodos contenidos es ese slot cambia.
+- [Usar elementos personalizados](/es/docs/Web/API/Web_components/Using_custom_elements)
+  - : Una guía que muestra cómo usar las funcionalidades de los elementos personalizados para crear componentes web sencillos y que también examina los callbacks del ciclo de vida y otras funcionalidades más avanzadas.
+- [Usar shadow DOM](/es/docs/Web/API/Web_components/Using_shadow_DOM)
+  - : Una guía que examina los fundamentos del shadow DOM y muestra cómo adjuntar un shadow DOM a un elemento, añadir contenido al árbol del shadow DOM, aplicarle estilos y más.
+- [Usar plantillas y slots](/es/docs/Web/API/Web_components/Using_templates_and_slots)
+  - : Una guía que muestra cómo definir una estructura HTML reutilizable mediante los elementos {{htmlelement("template")}} y {{htmlelement("slot")}} y cómo usar luego esa estructura dentro de tus componentes web.
 
 ## Ejemplos
 
-Se están construyendo varios ejemplos en nuestro repositorio de GitHub [web-components-examples](https://github.com/mdn/web-components-examples). Se añadirán más con el tiempo.
+Estamos creando una serie de ejemplos en nuestro repositorio de GitHub [web-components-examples](https://github.com/mdn/web-components-examples). Con el tiempo se irán añadiendo más.
 
 ## Especificaciones
 
 {{Specifications}}
 
-## Compatibilidad de los navegadores
+## Compatibilidad con navegadores
 
-[![Soporte de Componentes Web](https://pbs.twimg.com/media/EOW1l5dVAAADJuF?format=jpg&name=large)](https://twitter.com/polymer/status/1217578939456970754/photo/1)
-
-(Imagen tomada de [webcomponents.org](https://www.webcomponents.org/))
-
-Para revisar detalladamente el soporte para ciertas características (sobre todo en versiones anteriores o navegadores antiguos), se puede consultar las páginas de referencia listadas anteriormente
-
-## Ver también
-
-- [webcomponents.org](https://www.webcomponents.org/) — Sitio que presenta ejemplos, tutoriales y otra información site featuring web components examples, tutorials, and other information.
-- [open-wc](https://open-wc.org/)— Sitio que incluye recomendaciones para el desarrollo, linting, testeo, demos, publicación y automatización de componentes web
-- [webcomponents.dev](https://webcomponents.dev/features/)— Sitio que provee de una interfaz de desarrollo online para trabajar con componentes web, ya sea nativamente o con diferentes librerías
-- [Hybrids](https://github.com/hybridsjs/hybrids) — Librería para componentes web de código abierto, que favorece objetos simples y funciones puras sobre la sintasis `class` y this. Provee de una sencilla y funcional API para crear elementos personalizados.
-- [LitElement (Proyecto Polymer)](https://www.polymer-project.org/) — Marcos de trabajo para componentes web de Google — con un conjunto de polyfills, mejoras y ejemplos. Actualmente es la forma más sencilla de usar componentes web.
-- [Snuggsi](https://github.com/devpunks/snuggsi#readme) — Componentes web facilmente en \~1kB _incluyedo polyfill_ — Todo lo que se necesita es un navegador y conocimientos básicos de HTML, CSS y clases de JavaScript para ser productivo.
-- [Stencil](https://stenciljs.com/) — Conjunto de herramientas para construir componentes web de sistemas de diseño reusables y escalables.
-- [Slim.js](https://github.com/slimjs/slim.js) — Librería para componenetes web de código abierto — una librería con alto rendimiento para la autoría rápida y fácil de componentes; extensible y acoplable y compatible con otros marcos de trabajo
+{{Compat}}

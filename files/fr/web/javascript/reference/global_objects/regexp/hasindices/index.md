@@ -3,7 +3,7 @@ title: "RegExp : propriété hasIndices"
 short-title: hasIndices
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/hasIndices
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`hasIndices`** des instances de {{JSxRef("RegExp")}} retourne si l'indicateur `d` est utilisé pour cette expression rationnelle.
@@ -29,6 +29,8 @@ console.log(regex2.hasIndices);
 Cet indicateur affecte principalement la valeur de retour de {{JSxRef("RegExp/exec", "exec()")}}. Si l'indicateur `d` est présent, le tableau retourné par `exec()` possède une propriété supplémentaire `indices` comme décrit dans la [valeur de retour](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec#valeur_de_retour) de la méthode `exec()`. Comme toutes les autres méthodes liées aux expressions rationnelles (telles que {{JSxRef("String.prototype.match()")}}) appellent `exec()` en interne, elles retournent également les indices si l'expression rationnelle possède l'indicateur `d`.
 
 L'accesseur en écriture de `hasIndices` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.hasIndices === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 ## Exemples
 

@@ -3,7 +3,7 @@ title: Error() コンストラクター
 short-title: Error()
 slug: Web/JavaScript/Reference/Global_Objects/Error/Error
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Error()`** コンストラクターは {{jsxref("Error")}} オブジェクトを作成します。
@@ -44,7 +44,7 @@ Error(message, fileName, lineNumber)
 
 ### 関数呼び出しか new による構築か
 
-`Error` が関数のように使用された場合 — {{JSxRef("new")}} がなかった場合、 `Error` オブジェクトを返します。したがって、 `Error` を呼び出すだけで `Error` オブジェクトを `new` キーワードから構築した場合と同じものを出力します。
+`Error` が関数のように使用された場合（{{jsxref("new")}} がない場合）、`Error` オブジェクトを返します。したがって、`Error` を呼び出すだけで、`Error` オブジェクトを `new` キーワードで構築した場合と同じ出力になります。
 
 ```js
 const x = Error("関数呼び出しによって生成されました。");
@@ -96,7 +96,7 @@ console.log("cause" in error3); // false
 
 ## 関連情報
 
-- [`Error` の `cause` 対応のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-error)
+- [`Error` の `cause` 対応のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/error)
 - [es-shims による Error `cause` のポリフィル](https://www.npmjs.com/package/error-cause)
 - {{jsxref("Statements/throw", "throw")}}
 - {{jsxref("Statements/try...catch", "try...catch")}}

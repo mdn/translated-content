@@ -2,10 +2,10 @@
 title: HTMLGeolocationElement
 slug: Web/API/HTMLGeolocationElement
 l10n:
-  sourceCommit: fce59e0706ab0114d9968c23722dccfacaebf998
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
 **`HTMLGeolocationElement`** は [HTML DOM API](/ja/docs/Web/API/HTML_DOM_API) のインターフェイスで、{{htmlelement("geolocation")}} 要素を表し、そのプロパティとイベントへのアクセスを提供します。
 
@@ -29,12 +29,12 @@ _親インターフェイスである {{domxref("HTMLElement")}} から継承し
   - : 論理値で、`<geolocation>` 要素がレンダリングされた際に、ブラウザーが直ちに位置情報をリクエストすべきかどうかを示します（事前にその権限を得ている場合）。`<geolocation>` 要素の [`autolocate`](/ja/docs/Web/HTML/Reference/Elements/geolocation#autolocate) 属性の値を反映します。
 - {{domxref("HTMLGeolocationElement.error", "error")}} {{readonlyinline}} {{experimental_inline}}
   - : データ取得に失敗した場合のエラー情報を表す {{domxref("GeolocationPositionError")}} オブジェクトです。
-- {{domxref("HTMLGeolocationElement.initialPermissionStatus", "initialPermissionStatus")}} {{readonlyinline}} {{experimental_inline}}
+- {{domxref("HTMLGeolocationElement.initialPermissionStatus", "initialPermissionStatus")}} {{readonlyinline}} {{experimental_inline}} {{deprecated_inline}}
   - : ページが初めて読み込まれた際の `geolocation` 機能に対する権限の状態を表す列挙値。
 - {{domxref("HTMLGeolocationElement.invalidReason", "invalidReason")}} {{readonlyinline}} {{experimental_inline}}
-  - : `<geolocation>` 要素が無効である（[ブロックされている](/ja/docs/Web/HTML/Reference/Elements/geolocation#geolocation_blocking)）場合の理由を表す列挙値。
+  - : `<geolocation>` 要素が無効である場合の理由を表す列挙値。
 - {{domxref("HTMLGeolocationElement.isValid", "isValid")}} {{readonlyinline}} {{experimental_inline}}
-  - : `<geolocation>` 要素が有効か不正な状態（ブロックされている）かを示す論理値。
+  - : `<geolocation>` 要素が有効か無効かを示す論理値。
 - {{domxref("HTMLGeolocationElement.permissionStatus", "permissionStatus")}} {{readonlyinline}} {{experimental_inline}}
   - : `geolocation` 機能の現在の権限の状態を表す文字列。
 - {{domxref("HTMLGeolocationElement.position", "position")}} {{readonlyinline}} {{experimental_inline}}
@@ -57,7 +57,7 @@ _親インターフェイスである {{domxref("HTMLElement")}} から継承し
 - {{domxref("HTMLGeolocationElement.promptdismiss_event", "promptdismiss")}} {{experimental_inline}}
   - : ユーザーが `<geolocation>` 要素をアクティブ化し、結果として表示されるダイアログが「閉じる」ボタンまたは <kbd>Esc</kbd> キーの押下によって閉じられた際に発生します。
 - {{domxref("HTMLGeolocationElement.validationstatuschange_event", "validationstatuschange")}} {{experimental_inline}}
-  - : `<geolocation>`要素の {{domxref("HTMLGeolocationElement.isValid", "isValid")}} 値が変更されるたびに発生します。
+  - : {{htmlelement("geolocation")}} 要素の検証状態が変化するたびに発生します。この変化は、{{domxref("HTMLGeolocationElement.invalidReason", "invalidReason")}} プロパティの変化に反映されます。また、要素が有効または無効になった場合は、{{domxref("HTMLGeolocationElement.isValid", "isValid")}} プロパティの変化にも反映されます。
 
 ## 解説
 
@@ -74,7 +74,7 @@ _親インターフェイスである {{domxref("HTMLElement")}} から継承し
 
 {{domxref("HTMLGeolocationElement.promptaction_event", "promptaction")}} イベントと {{domxref("HTMLGeolocationElement.promptdismiss_event", "promptdismiss")}} イベントは、`<geolocation>` ダイアログボックスに対するユーザーの操作に対応することができます。例えば、データへのアクセス権限を拒否した場合に、別の選択を依頼するといった対応が可能です。
 
-[ブロッカー](/ja/docs/Web/HTML/Reference/Elements/geolocation#geolocation_blocking) が {{htmlelement("geolocation")}} 要素に対して有効になっている場合、その要素は機能しなくなり（無効）、理由に応じて、一時的または永続的になります。無効状態かどうかを調べるには、{{domxref("HTMLGeolocationElement.isValid")}} プロパティを問い合わせます。また、無効な理由を返すには {{domxref("HTMLGeolocationElement.invalidReason")}} プロパティを使用します。考えられる理由の完全な一覧については、該当ページを参照してください。
+{{htmlelement("geolocation")}} 要素が無効になった場合（[無効化とブロック](/ja/docs/Web/HTML/Guides/Permission_elements#検証とブロック)を参照）、その要素は機能しなくなります。無効状態かどうかを調べるには、{{domxref("HTMLGeolocationElement.isValid")}} プロパティを問い合わせます。また、無効な理由を知るには、{{domxref("HTMLGeolocationElement.invalidReason")}} プロパティを使用します。
 
 ## 例
 
@@ -82,7 +82,7 @@ _親インターフェイスである {{domxref("HTMLElement")}} から継承し
 
 `<geolocation>` 要素と関連付けられた `HTMLGeolocationElement` オブジェクトを使用して位置データを返す最小限の例については、[基本的な例](https://mdn.github.io/dom-examples/geolocation-element/basic-example/)（[ソースコード](https://github.com/mdn/dom-examples/tree/main/geolocation-element/basic-example)）および[基本的な監視の例](https://mdn.github.io/dom-examples/geolocation-element/basic-watch-example/)（[ソースコード](https://github.com/mdn/dom-examples/tree/main/geolocation-element/basic-watch-example)）を参照してください。
 
-詳しい手順については、[`<geolocation>`](/ja/docs/Web/HTML/Reference/Elements/geolocation#basic_usage_example) のリファレンスページを参照してください。
+詳しい手順については、[`<geolocation>`](/ja/docs/Web/HTML/Reference/Elements/geolocation#基本的な使い方の例) のリファレンスページを参照してください。
 
 ### 組み込み地図の例
 

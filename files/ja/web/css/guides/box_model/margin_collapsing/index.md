@@ -89,6 +89,6 @@ p {
     - [計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値)
     - [使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)
     - [実効値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#実効値)
-  - [値の定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
+  - [値定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
   - [一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)
   - {{glossary("Replaced elements", "置換要素")}}

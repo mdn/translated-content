@@ -3,7 +3,7 @@ title: "Intl.Locale : propriété numberingSystem"
 short-title: numberingSystem
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/numberingSystem
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 La propriété d'accesseur **`numberingSystem`** des instance de {{JSxRef("Intl.Locale")}} retourne le [système de numération <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Numeral_system) utilisé pour cette locale.
@@ -12,7 +12,7 @@ La propriété d'accesseur **`numberingSystem`** des instance de {{JSxRef("Intl.
 
 Un système de numération est un système pour exprimer les nombres. Pour une liste des types de systèmes de numération pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge).
 
-La valeur de la propriété `numberingSystem` est définie lors de la construction, soit par la clé `nu` de l'identifiant de locale, soit par l'option `numberingSystem` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; et si aucune n'est présente, la propriété a pour valeur `undefined`.
+La valeur de la propriété `numberingSystem` est définie lors de la construction, soit par la clé `nu` de l'identifiant de locale, soit par l'option `numberingSystem` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; si aucune n'est présente, la propriété a pour valeur `undefined`.
 
 Le mutateur d'accesseur de `numberingSystem` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
 
@@ -22,7 +22,7 @@ Comme pour les autres sous-balises de locale, le type de système de numération
 
 ### Ajouter un système de numération par le biais de la chaîne de caractères de la locale
 
-Dans la [spécification des chaînes de caractères de locale Unicode <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/), `numberingSystem` est une «&nbsp;sous-balise d'extension&nbsp;». Ces sous-balises ajoutent des informations supplémentaires sur la locale et sont ajoutées aux identifiants de locale en utilisant la clé d'extension `-u`. Pour ajouter le type de système de numération à l'identifiant de locale initial passé au constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}, ajoutez d'abord la clé d'extension `-u` si elle n'existe pas. Ensuite, ajoutez l'extension `-nu` pour indiquer que vous ajoutez un système de numération. Enfin, ajoutez le type de système de numération.
+Dans la [spécification des chaînes de caractères de locale Unicode <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/), `numberingSystem` est une «&nbsp;sous-balise d'extension&nbsp;». Ces sous-balises fournissent des informations supplémentaires sur la locale et sont ajoutées aux identifiants de locale en utilisant la clé d'extension `-u`. Pour ajouter le type de système de numération à l'identifiant de locale initial passé au constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}, ajoutez d'abord la clé d'extension `-u` si elle n'existe pas. Ensuite, ajoutez l'extension `-nu` pour indiquer que vous ajoutez un système de numération. Enfin, ajoutez le type de système de numération.
 
 ```js
 const locale = new Intl.Locale("fr-Latn-FR-u-nu-mong");

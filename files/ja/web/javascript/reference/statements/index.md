@@ -2,7 +2,7 @@
 title: 文と宣言
 slug: Web/JavaScript/Reference/Statements
 l10n:
-  sourceCommit: f693fdeb65be430fdf3b7fc5cdf44a10a13f2bbf
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 JavaScript のコードは、文と宣言から構成されており、これらには式が含まれることがあります。このリファレンスでは、実行を制御したり、バインディングを宣言したりするために使用される構文をまとめています。1 つの文は複数行にまたがることもあれば、1 行に複数の文が含まれることもあります。
@@ -61,11 +61,11 @@ JavaScript のコードは、文と宣言から構成されており、これら
 - {{jsxref("Statements/for", "for")}}
   - : 丸括弧で囲まれ、セミコロンで区切られた 3 つの式と、それに続くループ内で実行される文から構成されるループを作成します。
 - {{jsxref("Statements/for...in", "for...in")}}
-  - : オブジェクトの列挙可能なプロパティに対し任意の順番で反復処理を行います。それぞれ個別のプロパティに対し、文を実行できます。
+  - : オブジェクトの列挙可能なプロパティを反復処理します。個別のプロパティごとに文を実行できます。
 - {{jsxref("Statements/for...of", "for...of")}}
-  - : 反復可能オブジェクト ({{jsxref("Array","配列","",1)}}、配列風オブジェクト、[イテレーターとジェネレーター](/ja/docs/Web/JavaScript/Guide/Iterators_and_generators)を含む) を反復処理し、それぞれ個別のプロパティの値に対する実行文をともなった反復処理フックを呼び出します。
+  - : 反復可能オブジェクト ({{jsxref("Array","配列","",1)}}、[イテレーター](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator)、[ジェネレーター](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator)を含む) を反復処理し、それぞれの生成された値に対して実行する文を伴う独自の反復フックを呼び出します。
 - {{jsxref("Statements/for-await...of", "for await...of")}}
-  - : 非同期反復オブジェクト、配列風オブジェクト、[イテレーターとジェネレーター](/ja/docs/Web/JavaScript/Guide/Iterators_and_generators)を反復処理し、各固有のプロパティ値で実行する文を実行しつつ、カスタムイテレーションフックを実行する。
+  - : 非同期または同期の反復可能オブジェクトを反復処理し、それぞれの生成された値に対して実行する文を伴う独自の反復フックを呼び出します。
 - {{jsxref("Statements/while", "while")}}
   - : テスト条件が真と評価される間、指定した文を実行するループを作成します。この条件は文が実行される前に評価されます。
 

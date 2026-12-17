@@ -3,10 +3,10 @@ title: Reflect.construct()
 short-title: construct()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/construct
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Reflect.construct()`** は静的メソッドで、{{jsxref("new")}} 演算子のように、ただし関数として動作します。これは `new target(...args)` の呼び出しと同等です。さらに、別の　[`new.target`](/ja/docs/Web/JavaScript/Reference/Operators/new.target)　値を指定することもすることができます。
+**`Reflect.construct()`** は静的メソッドで、{{jsxref("new")}} 演算子に似ていますが、関数として動作します。これは `new target(...args)` を呼び出すことと等価です。また、別の [`new.target`](/ja/docs/Web/JavaScript/Reference/Operators/new.target) 値を指定できます。
 
 {{InteractiveExample("JavaScript デモ: Reflect.construct()", "taller")}}
 
@@ -53,7 +53,7 @@ Reflect.construct(target, argumentsList, newTarget)
 
 ## 解説
 
-`Reflect.construct()` はコンストラクター呼び出しの反射的意味づけを提供します。つまり、`Reflect.construct(target, argumentsList, newTarget)` は意味的に次のものと同等です。
+`Reflect.construct()` はコンストラクター呼び出しのリフレクション機能を提供します。つまり、`Reflect.construct(target, argumentsList, newTarget)` は意味的に次のものと等価です。
 
 ```js
 new target(...argumentsList);
@@ -187,7 +187,7 @@ console.log(obj1 instanceof OtherClass); // true
 console.log(obj2 instanceof OtherClass); // true
 ```
 
-この 2 つの手法の最終結果は同じですが、その過程に重要な違いがあります。 `Object.create()` と {{jsxref("Function.prototype.apply()")}} を使用する場合、 `new.target` 演算子はコンストラクター内で `undefined` を返します。これは、 `new` 演算子を用いないためです。（実際には、[`apply`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Reflect/apply) の意味づけを使用しており、`construct` ではありません。ただし、通常の関数はほぼ同じように動作します。）
+この 2 つの手法の最終結果は同じですが、その過程に重要な違いがあります。 `Object.create()` と {{jsxref("Function.prototype.apply()")}} を使用する場合、 `new.target` 演算子はコンストラクター内で `undefined` を返します。これは、 `new` 演算子を用いないためです。（実際には、[`apply`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Reflect/apply) の意味を使用しており、`construct` ではありません。ただし、通常の関数はほぼ同じように動作します。）
 
 一方、 `Reflect.construct()` を呼び出す場合は、 `new.target` 演算子は、提供されていれば `newTarget` を指し、そうでなければ `target` を指します。
 
@@ -228,7 +228,7 @@ OneClass.apply(obj3, args);
 
 ## 関連情報
 
-- `Reflect.construct` のポリフィルが [`core-js`](https://github.com/zloirock/core-js#ecmascript-reflect) にあります
+- [`Reflect.construct` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - {{jsxref("new")}}
 - [`new.target`](/ja/docs/Web/JavaScript/Reference/Operators/new.target)

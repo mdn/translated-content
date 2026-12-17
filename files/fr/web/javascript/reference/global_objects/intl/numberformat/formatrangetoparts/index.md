@@ -3,7 +3,7 @@ title: "Intl.NumberFormat : méthode formatRangeToParts()"
 short-title: formatRangeToParts()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/formatRangeToParts
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 La méthode **`formatRangeToParts()`** des instances de {{JSxRef("Intl.NumberFormat")}} retourne un tableau ({{JSxRef("Array")}}) d'objets contenant les jetons spécifiques à la locale à partir desquels il est possible de construire des chaînes de caractères personnalisées tout en préservant les parties spécifiques à la locale. Cela permet de fournir des intervalles de formatage personnalisés sensibles à la locale pour les chaînes de caractères représentant des nombres.
@@ -17,13 +17,13 @@ formatRangeToParts(startRange, endRange)
 ### Paramètres
 
 - `startRange`
-  - : Un nombre ({{JSxRef("Number")}}), un grand entier ({{JSxRef("BigInt")}}), ou une chaîne de caractères, à formater. Les chaînes de caractères sont analysées de la même manière que dans [la conversion de nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre), sauf que `formatRangeToParts()` utilisera la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
+  - : Un nombre ({{JSxRef("Number")}}), un grand entier ({{JSxRef("BigInt")}}), ou une chaîne de caractères, à formater. Les chaînes de caractères sont analysées de la même manière que dans [la conversion de nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre), sauf que `formatRangeToParts()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
 - `endRange`
   - : Un nombre ({{JSxRef("Number")}}), un grand entier ({{JSxRef("BigInt")}}), ou une chaîne de caractères, à formater.
 
 ### Valeur de retour
 
-Un tableau ({{JSxRef("Array")}}) d'objets contenant l'intervalle formaté en parties. Chaque objet possède trois propriétés, `type`, `value` et `source`, chacune contenant une chaîne de caractères. La concaténation des valeurs de `value`, dans l'ordre fourni, donnera la même chaîne de caractères que {{JSxRef("Intl/NumberFormat/formatRange", "formatRange()")}}. La propriété `type` peut avoir les mêmes valeurs que {{JSxRef("Intl/NumberFormat/formatToParts", "formatToParts()")}}, ou la valeur supplémentaire `"approximatelySign"` (voir ci-dessous). La propriété `source` peut être l'une des suivantes&nbsp;:
+Un tableau ({{JSxRef("Array")}}) d'objets contenant l'intervalle formaté en parties. Chaque objet possède trois propriétés, `type`, `value` et `source`, chacune contenant une chaîne de caractères. La concaténation des valeurs de `value`, dans l'ordre fourni, donne la même chaîne de caractères que {{JSxRef("Intl/NumberFormat/formatRange", "formatRange()")}}. La propriété `type` peut avoir les mêmes valeurs que {{JSxRef("Intl/NumberFormat/formatToParts", "formatToParts()")}}, ou la valeur supplémentaire `"approximatelySign"` (voir ci-dessous). La propriété `source` peut être l'une des suivantes&nbsp;:
 
 - `startRange`
   - : Le jeton fait partie du nombre de début.
@@ -60,7 +60,7 @@ console.log(formatter.formatRange(startRange, endRange));
 // "3.500,00—9.500,00 €"
 ```
 
-Cependant, dans de nombreuses interfaces utilisateur, vous pouvez vouloir personnaliser le formatage de cette chaîne, ou l'intercaler avec d'autres textes. La méthode `formatRangeToParts()` produit les mêmes informations en parties&nbsp;:
+Cependant, dans de nombreuses interfaces utilisateur, vous pouvez vouloir personnaliser le formatage de cette chaîne de caractères, ou l'intercaler avec d'autres textes. La méthode `formatRangeToParts()` produit les mêmes informations en parties&nbsp;:
 
 ```js
 console.log(formatter.formatRangeToParts(startRange, endRange));

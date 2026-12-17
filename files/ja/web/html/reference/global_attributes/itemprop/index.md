@@ -1,12 +1,139 @@
 ---
-title: HTML itemprop グローバル属性
+title: "`itemprop` グローバル属性"
 short-title: itemprop
 slug: Web/HTML/Reference/Global_attributes/itemprop
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: d16355b5ec024c990cff93dc36232c95d944bfce
 ---
 
 **`itemprop`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、アイテムにプロパティを追加するために使用します。すべての HTML 要素に `itemprop` 属性を設定することができ、 `itemprop` は名前と値の組み合わせで構成されます。名前と値の組み合わせは**プロパティ**と呼ばれ、 1 つまたは複数のプロパティで**アイテム**を構成します。プロパティ値は文字列又は URL のどちらかで、 {{HTMLElement("audio")}}, {{HTMLElement("embed")}}, {{HTMLElement("iframe")}}, {{HTMLElement("img")}}, {{HTMLElement("link")}}, {{HTMLElement("object")}}, {{HTMLElement("source")}}, {{HTMLElement("track")}}, {{HTMLElement("video")}} など、広範にわたる要素と関連付けすることができます。
+
+## 値
+
+名前と値の組のプロパティ値は、次の一覧で最初に該当する条件に従います。
+
+- 要素が `itemscope` 属性を持つ場合
+  - 値は要素によって作成された**アイテム**です。
+
+- 要素が `meta` 要素である場合
+  - 値は、要素の `content` 属性の値です。
+
+- 要素が `audio`、`embed`、`iframe`、`img`、`source`、`track`、`video` 要素である場合
+  - 値は、属性の設定時における要素のノード文書（[マイクロデータ DOM API](/ja/docs/Web/HTML/Guides/Microdata) の一部）を基準に、その要素の `src` 属性の値を解析して得られる URL 文字列です。
+
+- 要素が `a`、`area`、`link` 要素である場合
+  - 値は、属性の設定時における要素のノード文書を基準に、その要素の `href` 属性の値を解析して得られる URL 文字列です。
+
+- 要素が `object` 要素である場合
+  - 値は、属性の設定時における要素のノード文書を基準に、その要素の `data` 属性の値を解析して得られる URL 文字列です。
+
+- 要素が `data` 要素である場合
+  - 値は、要素の `value` 属性の値です。
+
+- 要素が `meter` 要素である場合
+  - 値は、要素の `value` 属性の値です。
+
+- 要素が `time` 要素である場合
+  - 値は、要素の `datetime` の値です。
+
+それ以外の場合
+
+- 値は、要素の _textContent_ です。
+
+プロパティの値が `URL` である場合、プロパティは URL プロパティ要素を使用して指定しなければなりません。URL プロパティ要素は、`a`、`area`、`audio`、`embed`、`iframe`、`img`、`link`、`object`、`source`、`track`、`video` 要素です。
+
+### 名前の順序
+
+名前同士の順序は決まっていませんが、同じ名前に複数の値がある場合、その値には順序があります。
+
+次の例では、"a" プロパティは値 "1" と "2" をその順序で持ちます。一方、"a" プロパティと "b" プロパティのどちらが先に現れるかは重要ではありません。
+
+```html
+<div itemscope>
+  <p itemprop="a">1</p>
+  <p itemprop="a">2</p>
+  <p itemprop="b">test</p>
+</div>
+```
+
+次に示す例もすべて同等です。
+
+```html
+<div itemscope>
+  <p itemprop="b">test</p>
+  <p itemprop="a">1</p>
+  <p itemprop="a">2</p>
+</div>
+```
+
+```html
+<div itemscope>
+  <p itemprop="a">1</p>
+  <p itemprop="b">test</p>
+  <p itemprop="a">2</p>
+</div>
+```
+
+```html
+<div id="x">
+  <p itemprop="a">1</p>
+</div>
+<div itemscope itemref="x">
+  <p itemprop="b">test</p>
+  <p itemprop="a">2</p>
+</div>
+```
+
+### 書籍の構造化データの表現
+
+この例では、マイクロデータ属性を使って、次の構造化データを表します。
+
+<table class="standard-table">
+  <tbody>
+    <tr>
+      <td rowspan="4">itemscope</td>
+      <td>itemtype: itemid</td>
+      <td colspan="2">https://schema.org/Book: urn:isbn:0-374-22848-5</td>
+    </tr>
+    <tr>
+      <td>itemprop</td>
+      <td>title</td>
+      <td>Owls of the Eastern Ice</td>
+    </tr>
+    <tr>
+      <td>itemprop</td>
+      <td>author</td>
+      <td>Jonathan C Slaght</td>
+    </tr>
+    <tr>
+      <td>itemprop</td>
+      <td>datePublished</td>
+      <td>2020-08-04</td>
+    </tr>
+  </tbody>
+</table>
+
+#### HTML
+
+```html
+<dl
+  itemscope
+  itemtype="https://schema.org/Book"
+  itemid="urn:isbn:0-374-22848-5<">
+  <dt>Title</dt>
+  <dd itemprop="title">Owls of the Eastern Ice</dd>
+  <dt>Author</dt>
+  <dd itemprop="author">Jonathan C Slaght</dd>
+  <dt>Publication date</dt>
+  <dd>
+    <time itemprop="datePublished" datetime="2020-08-04">August 4 2020</time>
+  </dd>
+</dl>
+```
+
+#### 結果
+
+{{EmbedLiveSample('Representing structured data for a book')}}
 
 ## 例
 
@@ -284,133 +411,6 @@ ID が人間にとって読みやすくない場合、 ID の代わりに製品�
 
 > [!NOTE]
 > 上記の規則では、URL ではない値では ":" が許可されていません。そうでなければ URL と区別できないからです。 "." 文字をもつ値は、将来の拡張のために予約されています。空白文字は複数のトークンとして解析されるために許可されません。
-
-## 値
-
-名前と値の組のプロパティ値は、次のリストで最初に一致するものに与えられます。
-
-- 要素が `itemscope` 属性を持つ場合
-  - 値は要素によって作成された**アイテム**を持つ
-
-- 要素が `meta` 要素である場合
-  - 値は、要素の `content` 属性の値である
-
-- 要素が `audio`, `embed`, `iframe`, `img`, `source`, `track`, `video` 要素である場合
-  - 値は、属性が設定される時に要素のノード文書（[マイクロデータ DOM API](/ja/docs/Web/HTML/Guides/Microdata) の一部）に関連する要素の src 属性の解析する値に由来する結果の URL 文字列である
-
-- 要素が `a`, `area`, `link` 要素である場合
-  - 値は、属性が設定される時に要素のノード文書に関連する要素の href 属性の解析する値に由来する結果の URL 文字列である
-
-- 要素が `object` 要素である場合
-  - 値は、属性が設定される時に要素のノード文書に関連する要素の data 属性の解析する値に由来する結果の URL 文字列である
-
-- 要素が `data` 要素である場合
-  - 値は、要素の value 属性の値である
-
-- 要素が `meter` 要素である場合
-  - 値は、要素の `value` 属性の値である
-
-- 要素が `time` 要素である場合
-  - 値は、要素の `datetime` 値である
-
-それ以外
-
-- 値は、要素の _textContent_ である。
-
-プロパティの値が `URL` である場合、プロパティは URL プロパティ要素を使用して指定されなければなりません。 URL プロパティ要素は、 `a`, `area`, `audio`, `embed`, `iframe`, `img`, `link`, `object`, `source`, `track`, `video` 要素です。
-
-### 名前の順序
-
-名前は互いに順不同ですが、特定の名前が複数の値を持つ場合、その値は相対的な順序を持ちます。
-
-以下の例では、 "a" プロパティは "1" 及び "2" の値を<em>その順番で</em>持ちますが、 "a" プロパティが "b" プロパティの前にくることは重要ではありません
-
-```html
-<div itemscope>
-  <p itemprop="a">1</p>
-  <p itemprop="a">2</p>
-  <p itemprop="b">test</p>
-</div>
-```
-
-以下のものは同等です。
-
-```html
-<div itemscope>
-  <p itemprop="b">test</p>
-  <p itemprop="a">1</p>
-  <p itemprop="a">2</p>
-</div>
-```
-
-```html
-<div itemscope>
-  <p itemprop="a">1</p>
-  <p itemprop="b">test</p>
-  <p itemprop="a">2</p>
-</div>
-```
-
-```html
-<div id="x">
-  <p itemprop="a">1</p>
-</div>
-<div itemscope itemref="x">
-  <p itemprop="b">test</p>
-  <p itemprop="a">2</p>
-</div>
-```
-
-### 本のための構造化データの表現
-
-この例では、マイクロデータ属性を用いて、以下の構造化データを表現しています。
-
-<table class="standard-table">
-  <tbody>
-    <tr>
-      <td rowspan="4">itemscope</td>
-      <td>itemtype: itemid</td>
-      <td colspan="2">https://schema.org/Book: urn:isbn:0-374-22848-5</td>
-    </tr>
-    <tr>
-      <td>itemprop</td>
-      <td>title</td>
-      <td>Owls of the Eastern Ice</td>
-    </tr>
-    <tr>
-      <td>itemprop</td>
-      <td>author</td>
-      <td>Jonathan C Slaght</td>
-    </tr>
-    <tr>
-      <td>itemprop</td>
-      <td>datePublished</td>
-      <td>2020-08-04</td>
-    </tr>
-  </tbody>
-</table>
-
-#### HTML
-
-```html
-<dl
-  itemscope
-  itemtype="https://schema.org/Book"
-  itemid="urn:isbn:0-374-22848-5<">
-  <dt>Title</dt>
-  <dd itemprop="title">Owls of the Eastern Ice</dd>
-  <dt>Author</dt>
-  <dd itemprop="author">Jonathan C Slaght</dd>
-  <dt>Publication date</dt>
-  <dd>
-    <time itemprop="datePublished" datetime="2020-08-04">August 4 2020</time>
-  </dd>
-</dl>
-```
-
-#### 結果
-
-{{EmbedLiveSample('Representing structured data for a book')}}
 
 ## 仕様書
 

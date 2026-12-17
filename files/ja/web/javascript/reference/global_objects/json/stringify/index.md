@@ -3,7 +3,7 @@ title: JSON.stringify()
 short-title: stringify()
 slug: Web/JavaScript/Reference/Global_Objects/JSON/stringify
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`JSON.stringify()`** メソッドは、ある JavaScript のオブジェクトや値を JSON 文字列に変換します。置き換え関数を指定して値を置き換えたり、置き換え配列を指定して指定されたプロパティのみを含むようにしたりすることもできます。
@@ -385,6 +385,6 @@ JSON.stringify("\uD800"); // '"\\ud800"'
 
 ## 関連情報
 
-- [現在の `JSON.stringify` の挙動 (シンボルおよび well-formed unicode) のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-json)
+- [現在の `JSON.stringify` の挙動（シンボル、整形式 Unicode、生の JSON）のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/json)
 - {{jsxref("JSON.parse()")}}
 - {{jsxref("JSON.rawJSON()")}}

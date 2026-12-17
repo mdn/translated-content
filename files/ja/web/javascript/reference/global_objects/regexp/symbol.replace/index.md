@@ -3,7 +3,7 @@ title: RegExp.prototype[Symbol.replace]()
 short-title: "[Symbol.replace]()"
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.replace
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`[Symbol.replace]()`** は {{jsxref("RegExp")}} インスタンスのメソッドで、正規表現がパターンとして渡されたときに [`String.prototype.replace()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/replace) および[`String.prototype.replaceAll()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll) がどのように動作するかを指定します。
@@ -44,7 +44,7 @@ regexp[Symbol.replace](str, replacement)
 
 ## 解説
 
-このメソッドは {{jsxref("String.prototype.replace()")}} の中で、 `pattern` 引数が {{jsxref("RegExp")}} オブジェクトであった場合に内部的に呼び出されます。たとえば、次の 2 つの例は同じ結果を返します。
+このメソッドは、`RegExp` サブクラス内で置換の動作をカスタマイズするために存在します。`pattern` 引数が {{jsxref("RegExp")}} オブジェクトであった場合、{{jsxref("String.prototype.replace()")}} および {{jsxref("String.prototype.replaceAll()")}} の中で内部的に呼び出されます。たとえば、次の 2 つの例は同じ結果を返します。
 
 ```js
 "abc".replace(/a/, "A");
@@ -52,9 +52,18 @@ regexp[Symbol.replace](str, replacement)
 /a/[Symbol.replace]("abc", "A");
 ```
 
-正規表現がグローバル（`g` フラグ付き）である場合、正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) メソッドは `exec()` が `null` を返すまで繰り返し呼び出されます。そうでない場合、`exec()` は一度だけ呼び出されます。それぞれの `exec()` の結果に対して、 [`String.prototype.replace()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/replace#解説) の解説に基づいて置き換える準備をします。
+正規表現がグローバル（`g` フラグ付き）である場合、まず [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 に設定するため、照合は常に文字列の先頭から開始されます。正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) メソッドは、`exec()` が `null` を返すまで繰り返し呼び出されます。現在の一致が空文字列である場合でも、`lastIndex` は進みます。正規表現が [Unicode 対応](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード)モードであれば Unicode コードポイント 1 つ分進み、そうでなければ UTF-16 コード単位 1 つ分進みます。
 
-`[Symbol.replace]()` は `exec()` が `null` を返すまで呼び続け、最後の照合に失敗すると自動的に正規表現の [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 にリセットするので、`[Symbol.replace]()` が終了しても通常は副作用がありません。しかし、正規表現が[粘着的](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky)かつグローバルではない場合、`lastIndex` はリセットされません。この場合、`replace()` を呼び出すたびに異なる結果を返す可能性があります。
+```js
+console.log("😄".replace(/(?:)/g, " ")); // " \ud83d \ude04 "
+console.log("😄".replace(/(?:)/gu, " ")); // " 😄 "
+```
+
+正規表現がグローバルでない場合、`exec()` は一度だけ呼び出されます。
+
+すべての一致部分が特定された後、置換を行います。成功したそれぞれの `exec()` の結果に対して、`replacement` 引数に基づいて置換文字列を作成します。その処理は [`String.prototype.replace()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/replace#解説)で説明されています。
+
+`exec()` は最後の照合に失敗すると、自動的に正規表現の [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 にリセットするため、グローバル正規表現では開始時の `lastIndex` が 0 であれば、`[Symbol.replace]()` に副作用が残ることは通常ありません。ただし、正規表現が[粘着的](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky)でグローバルではない場合、`exec()` は一度しか呼び出されないため、照合が成功すると `lastIndex` はリセットされません。この場合、`replace()` を呼び出すたびに異なる結果を返す可能性があります。
 
 ```js
 const re = /a/y;
@@ -70,20 +79,11 @@ for (let i = 0; i < 5; i++) {
 // baa 1
 ```
 
-正規表現が粘着的でグローバルな場合、粘着的に照合します。すなわち、 `lastIndex` 以降の出現には一致しません。
+正規表現が粘着的でグローバルな場合、粘着的に照合します。すなわち、`lastIndex` 以降の出現には一致しません。
 
 ```js
 console.log("aa-a".replace(/a/gy, "b")); // "bb-a"
 ```
-
-もし現在の一致が空文字列であったとしても、 `lastIndex` は進みます。正規表現が [Unicode 対応](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード)であれば、Unicode コードポイントが 1 つ進みます。そうでない場合は、 UTF-16 コード単位 1 つ分進みます。
-
-```js
-console.log("😄".replace(/(?:)/g, " ")); // " \ud83d \ude04 "
-console.log("😄".replace(/(?:)/gu, " ")); // " 😄 "
-```
-
-このメソッドは、 `RegExp` サブクラスの置換動作をカスタマイズするために存在しています。
 
 ## 例
 
@@ -134,7 +134,7 @@ console.log(newStr); // ###34567
 
 ## 関連情報
 
-- [`RegExp.prototype[Symbol.replace]` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`RegExp.prototype[Symbol.replace]` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - {{jsxref("String.prototype.replace()")}}
 - {{jsxref("String.prototype.replaceAll()")}}
 - [`RegExp.prototype[Symbol.match]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match)

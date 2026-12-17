@@ -56,7 +56,7 @@ new Proxy(target, {
 
 ### 返値
 
-`has()` メソッドは、プロパティが存在するかどうかの論理値 ({{jsxref("Boolean")}}) を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)。
+`has()` メソッドは、プロパティが存在するかどうかの論理値 ({{jsxref("Boolean")}}) を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)。
 
 ## 解説
 

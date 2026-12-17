@@ -3,11 +3,9 @@ title: CSSImageValue
 slug: Web/API/CSSImageValue
 ---
 
-{{SeeCompatTable}}{{APIRef("CSS Typed Object Model API")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-**`CSSImageValue`** は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Object_Model#css_typed_object_model) のインターフェイスで、 {{cssxref('background-image')}}, {{cssxref('list-style-image')}}, {{cssxref('border-image-source')}} のような画像を取るプロパティの値を表します。
-
-CSSImageValue オブジェクトは [`<image>`](/ja/docs/Web/CSS/Reference/Values/image) のうち URL に関わるもの、例えば [`url()`](/ja/docs/Web/CSS/Reference/Values/url_value) や [`image()`](/ja/docs/Web/CSS/Reference/Values/image) を表しますが、 [`linear-gradient()`](/ja/docs/Web/CSS/Reference/Values/gradient/linear-gradient) や [`element()`](/ja/docs/Web/CSS/Reference/Values/element) は表しません。
+**`CSSImageValue`** は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Typed_OM_API) のインターフェイスで、 {{cssxref('background-image')}}, {{cssxref('list-style-image')}}, {{cssxref('border-image-source')}} のような画像を取るプロパティの値を表します。
 
 {{InheritanceDiagram}}
 
@@ -18,6 +16,13 @@ CSSImageValue オブジェクトは [`<image>`](/ja/docs/Web/CSS/Reference/Value
 ## メソッド
 
 _{{domxref('CSSStyleValue')}} からメソッドを継承しています。_
+
+## 解説
+
+`CSSImageValue` は、{{cssxref("image")}} データ型が受け付けるあらゆる種類の値を保持できます。{{cssxref("url_function", "url()")}} で指定する URL を使った画像のほか、{{cssxref("gradient/linear-gradient", "linear-gradient()")}} などの{{cssxref("gradient", "グラデーション")}}、{{cssxref("image/image", "image()")}}、{{cssxref("image/image-set", "image-set()")}}、{{cssxref("cross-fade", "cross-fade()")}}、{{cssxref("element()")}} も含みます。
+
+> [!NOTE]
+> 訳注: 仕様ではこのように定められていますが、この記事の執筆時点では、どのブラウザーも `url()` を使った画像のみを `CSSImageValue` として返し、グラデーションなどは単なる {{domxref("CSSStyleValue")}} として返します（[web-platform-tests の結果](https://wpt.fyi/results/css/css-typed-om/stylevalue-normalization/normalize-image.html)）。
 
 ## 例
 

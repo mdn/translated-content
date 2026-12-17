@@ -2,7 +2,7 @@
 title: 交差オブザーバー API
 slug: Web/API/Intersection_Observer_API
 l10n:
-  sourceCommit: bc9f7bec1ab48f29d241e38a9f1598f783f6b60a
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
 {{DefaultAPISidebar("Intersection Observer API")}}
@@ -61,26 +61,26 @@ const observer = new IntersectionObserver(callback, options);
 `options` オブジェクトは {{domxref("IntersectionObserver.IntersectionObserver", "IntersectionObserver()")}} コンストラクターに渡され、オブザーバーのコールバックが呼び出される状況を制御します。以下のようなフィールドがあります。
 
 - `root`
-  - : 対象が見えるかどうかを確認するためのビューポートとして使用される要素です。指定されなかった場合、または `null` の場合は既定でブラウザーのビューポートが使用されます。
+  - : 対象が見えるかどうかを確認するためのビューポートとして使用される要素です。指定されなかった場合、または `null` の場合はデフォルトでブラウザーのビューポートが使用されます。
 - `rootMargin`
-  - : ルート要素の周囲のマージンです。 CSS の {{cssxref("margin")}} プロパティと同様に、 1 ～ 4 つの値からなる文字列であり、例えば `"10px 20px 30px 40px"`（上、右、下、左）のように指定します。値はピクセル単位 (`px`) またはパーセント単位 (`%`) のみ指定可能です。この値の設定する組み合わせは、交差計算前にルート要素の境界ボックスのそれぞれの辺を伸長または縮小させる役割を果たします。負の値は境界ボックスを縮小し、正の値は拡張します。未指定時の既定値は `"0px 0px 0px 0px"` です。
+  - : ルート要素の周囲のマージンです。 CSS の {{cssxref("margin")}} プロパティと同様に、 1 ～ 4 つの値からなる文字列であり、例えば `"10px 20px 30px 40px"`（上、右、下、左）のように指定します。値はピクセル単位 (`px`) またはパーセント単位 (`%`) のみ指定可能です。この値の設定する組み合わせは、交差計算前にルート要素の境界ボックスのそれぞれの辺を伸長または縮小させる役割を果たします。負の値は境界ボックスを縮小し、正の値は拡張します。未指定時のデフォルト値は `"0px 0px 0px 0px"` です。
 - `scrollMargin`
-  - : 入れ子になった{{glossary("scroll container","スクロールコンテナー")}}の周囲に設定されるマージンで、 `rootMargin` と同じ値/既定値を取ります。
+  - : 入れ子になった{{glossary("scroll container","スクロールコンテナー")}}の周囲に設定されるマージンで、 `rootMargin` と同じ値/デフォルト値を取ります。
     これらのマージンは、交差を計算する前に、入れ子になったスクロール可能なコンテナーに適用されます。
     正の値を指定すると、コンテナーのクリップ矩形を拡張し、対象が可視になる前に交差を検出することができます。一方、負の値はクリップ矩形を縮小します。
 - `threshold`
-  - : 単一の数値または数値の配列で、対象がどのくらいの割合で見えている場合にオブザーバーのコールバックを実行するかを示します。見える範囲が 50% を超えたときのみ検出する場合は値 0.5 を使用します。 25% を超える度にコールバックを実行する場合は、 \[0, 0.25, 0.5, 0.75, 1] という配列を指定します。既定値は 0 です（つまり、 1 ピクセルでも表示されるとコールバックが実行されます）。 1.0 の値は全てのピクセルが見えるようになるまで、しきい値を超えたとはみなされないことを意味します。
-- `delay` {{experimental_inline}}
+  - : 単一の数値または数値の配列で、対象がどのくらいの割合で見えている場合にオブザーバーのコールバックを実行するかを示します。見える範囲が 50% を超えたときのみ検出する場合は値 0.5 を使用します。 25% を超える度にコールバックを実行する場合は、 \[0, 0.25, 0.5, 0.75, 1] という配列を指定します。デフォルト値は 0 です（つまり、対象要素がルートの境界と交差または接触した時点ですぐにコールバックが実行されます。ピクセルがまだ表示されていなくても構いません）。 1.0 の値は全てのピクセルが見えるようになるまで、しきい値を超えたとはみなされないことを意味します。
+- `delay`
   - : 対象の可視性を追跡する場合（[trackVisibility](#trackvisibility) が `true` の場合）、これを用いてこのオブザーバーからの通知間の最小遅延（ミリ秒単位）を設定することができます。
     通知レートを制限することが望ましいのは、可視性の計算の負荷が大きいからである。
     可視性を追跡する場合、 100 未満の値はすべて 100 に設定されます。許容できる最大値を使用しましょう。
-    既定値は 0です。
+    デフォルト値は 0です。
 - `trackVisibility` {{experimental_inline}}
   - : 論理値で、この `IntersectionObserver` が対象とする可視性の変化を追跡するか否かを示します。
 
     `false` の場合、対象要素がルート要素のビューポート内にスクロールインした際に、ブラウザーは交差を報告します。
     `true` の場合、ブラウザーは対象とするが実際に表示されているか、他の要素に覆われていないか、フィルターや不透明度の縮小、座標変換によって歪んだり隠されたりしていないかを追加で調べます。
-    既定では値は `false` です。可視性の追跡は計算負荷が高いためです。
+    デフォルトでは値は `false` です。可視性の追跡は計算負荷が高いためです。
     これが設定される場合、 [`delay`](#delay) も設定するのが望ましいです。
 
 #### 交差変化コールバック
@@ -90,7 +90,8 @@ const observer = new IntersectionObserver(callback, options);
 ```js
 const callback = (entries, observer) => {
   entries.forEach((entry) => {
-    // それぞれの項目は、観測された 1 つの対象要素の交差状態の変化を示している
+    // それぞれの項目は、観測された 1 つの対象要素の交差状態の
+    // 変化を示している
     //   entry.boundingClientRect
     //   entry.intersectionRatio
     //   entry.intersectionRect
@@ -102,11 +103,11 @@ const callback = (entries, observer) => {
 };
 ```
 
-コールバックが受信する項目のリストには、しきい値の超過の発生それぞれについて 1 つの {{domxref("IntersectionObserverEntry")}} オブジェクトが記載されます。複数の対象から、あるいは単一の対象が短時間で複数のしきい値を超過した場合に、一度に複数の項目が受信される可能性があります。項目はキューを使用して配信されるため、生成された時刻順に並べられるはずですが、正確な順序付けにはできれば {{domxref("IntersectionObserverEntry.time")}} を使用しましょう。各項目は、指定された要素のどの部分がルート要素と交差しているか、その要素が交差しているとみなされるかどうかなどを説明します。項目にはその具体的な瞬間の情報のみが含まれます。スクロール方向や速度など、時間経過に伴う情報が求められる場合は、前回受信した項目の内容を記憶して、自身で計算する必要があるかもしれません。
+コールバックが受信する項目のリストには、しきい値の超過の発生それぞれについて 1 つの {{domxref("IntersectionObserverEntry")}} オブジェクトが記載されます。複数の対象から、あるいは単一の対象が短時間で複数のしきい値を超過した場合に、一度に複数の項目が受信される可能性があります。項目はキューを使用して配信されるため、生成された時刻順に並べられるはずですが、正確な順序付けにはできれば {{domxref("IntersectionObserverEntry.time")}} を使用しましょう。各項目は、指定された要素のどの部分がルート要素と交差しているか、その要素が交差しているとみなされるかどうかなどを説明します。項目にはその具体的な瞬間の情報のみが含まれます。スクロール方向や速度など、時間経過に伴う情報が求められる場合は、前回受信した項目の内容を保存して、自身で計算する必要があるかもしれません。
 
 コールバックはメインスレッドで実行される点に注意してください。可能な限り早く動作する必要があります。もし時間を要する処理であるなら、 {{domxref("Window.requestIdleCallback()")}} を使ったほうがいいでしょう。
 
-下記のコードスニペットは、要素がルートと交差していない状態から、 75% 以上交差している状態に遷移する回数を、カウンターで記録するコールバックを示しています。しきい値が 0.0 （既定）の場合、コールバックは {{domxref("IntersectionObserverEntry.isIntersecting", "isIntersecting")}} の論理値が変化するたびに呼び出されます。したがって、このスニペットはまず変化が正の方向であるか調べ、次に {{domxref("IntersectionObserverEntry.intersectionRatio", "intersectionRatio")}} が 75% 以上かどうかを判定します。そうであれば、カウンターを増加させます。
+下記のコードスニペットは、要素がルートと交差していない状態から、 75% 以上交差している状態に遷移する回数を、カウンターで記録するコールバックを示しています。しきい値が 0.0 （デフォルト）の場合、コールバックは {{domxref("IntersectionObserverEntry.isIntersecting", "isIntersecting")}} の論理値が変化するたびに呼び出されます。したがって、このスニペットはまず変化が正の方向であるか調べ、次に {{domxref("IntersectionObserverEntry.intersectionRatio", "intersectionRatio")}} が 75% 以上かどうかを判定します。そうであれば、カウンターを増加させます。
 
 ```js
 const intersectionCallback = (entries) => {
@@ -269,7 +270,7 @@ scrollAmount.addEventListener("input", () => {
 #### 交差ルートとスクロールマージン
 
 ルート要素が入れ子になった{{glossary("scroll container","スクロールコンテナー")}}を含んでおり、それらのスクロール可能なコンテナーのいずれかの内部にある対象との交差を監視したい場合 を考えてみましょう。
-既定では、対象要素との交差は、対象がルートで定義された領域内に可視化された時点で観測可能になります。
+デフォルトでは、対象要素との交差は、対象がルートで定義された領域内に可視化された時点で観測可能になります。
 言い換えれば、コンテナがルート内でスクロール表示され、かつ対象が自身のコンテナーのクリッピング矩形内でスクロール表示された時点です。
 
 スクロールマージンを使用すると、対象がスクロールコンテナー内で表示される前または後の交差を監視し始めることができます。
@@ -302,22 +303,33 @@ scrollAmount.addEventListener("input", () => {
   <div class="flex-container">
     <div class="carousel">
       <img
+        src=""
         data-src="ballon-portrait.jpg"
         class="lazy-carousel-img"
         alt="Balloon portrait" />
       <img
+        src=""
         data-src="balloon-small.jpg"
         class="lazy-carousel-img"
         alt="balloon-small" />
-      <img data-src="surfer.jpg" class="lazy-carousel-img" alt="surfer" />
       <img
+        src=""
+        data-src="surfer.jpg"
+        class="lazy-carousel-img"
+        alt="surfer" />
+      <img
+        src=""
         data-src="border-diamonds.png"
         class="lazy-carousel-img"
         alt="border-diamonds" />
-      <img data-src="fire.png" class="lazy-carousel-img" alt="fire" />
-      <img data-src="puppy-header.jpg" class="lazy-carousel-img" alt="puppy" />
-      <img data-src="moon.jpg" class="lazy-carousel-img" alt="moon" />
-      <img data-src="rhino.jpg" class="lazy-carousel-img" alt="rhino" />
+      <img src="" data-src="fire.png" class="lazy-carousel-img" alt="fire" />
+      <img
+        src=""
+        data-src="puppy-header.jpg"
+        class="lazy-carousel-img"
+        alt="puppy" />
+      <img src="" data-src="moon.jpg" class="lazy-carousel-img" alt="moon" />
+      <img src="" data-src="rhino.jpg" class="lazy-carousel-img" alt="rhino" />
     </div>
     <div id="margin-indicator"></div>
   </div>
@@ -383,7 +395,7 @@ p {
   min-width: 195px;
   min-height: 99px;
   margin-right: 10px;
-  background-color: #eeeeee; /* Placeholder background */
+  background-color: #eeeeee; /* プレースホルダーの背景 */
 }
 
 #log {
@@ -588,21 +600,22 @@ if ("IntersectionObserver" in window) {
 let observers = [];
 
 startup = () => {
-  let wrapper = document.querySelector(".wrapper");
+  const wrapper = document.querySelector(".wrapper");
+  const template = document.querySelector("#boxTemplate");
 
   // オブザーバーのオプション
 
-  let observerOptions = {
+  const observerOptions = {
     root: null,
     rootMargin: "0px",
     threshold: [],
   };
 
-  // それぞれのボックスに設定するしきい値の配列。最初のボックスの
-  // しきい値は、（各パーセント点対して）非常にたくさんあるため、
-  // プログラムで設定します。
+  // それぞれのボックスに設定するしきい値の配列。
+  // 最初のボックスのしきい値は、（各パーセント点に対して）
+  // 非常にたくさんあるため、プログラムで設定します。
 
-  let thresholdSets = [
+  const thresholdSets = [
     [],
     [0.5],
     [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
@@ -616,12 +629,10 @@ startup = () => {
   // それぞれのボックスを追加し、それぞれに新しいオブザーバーを生成
 
   for (let i = 0; i < 4; i++) {
-    let template = document
-      .querySelector("#boxTemplate")
-      .content.cloneNode(true);
-    let boxID = `box${i + 1}`;
-    template.querySelector(".sampleBox").id = boxID;
-    wrapper.appendChild(document.importNode(template, true));
+    const newBox = document.importNode(template.content, true);
+    const boxID = `box${i + 1}`;
+    newBox.querySelector(".sampleBox").id = boxID;
+    wrapper.appendChild(newBox);
 
     // このボックスのオブザーバーを設定
 
@@ -659,7 +670,7 @@ startup();
 
 #### 可視性の追跡と遅延
 
-既定では、オブザーバーは対象要素がルート要素のビューポート内にスクロールされた際に通知を提供します。
+デフォルトでは、オブザーバーは対象要素がルート要素のビューポート内にスクロールされた際に通知を提供します。
 多くの状況ではこれで十分ですが、対象が「視覚的に損なわれた」状態では交差を報告しないことが重要な場合もあります。
 例えば、アナリティクスや広告インプレッションを計測する際には、対象要素が全体または一部で隠れたり歪んだりしていないことが重要です。
 
@@ -749,21 +760,12 @@ startup();
 ```js
 const numSteps = 20.0;
 
-let boxElement;
+const boxElement = document.querySelector("#box");
 let prevRatio = 0.0;
 let increasingColor = "rgb(40 40 190 / ratio)";
 let decreasingColor = "rgb(190 40 40 / ratio)";
 
-// セットアップする
-window.addEventListener(
-  "load",
-  (event) => {
-    boxElement = document.querySelector("#box");
-
-    createObserver();
-  },
-  false,
-);
+createObserver();
 ```
 
 セットアップした定数と変数は下記の通りです。
@@ -777,7 +779,7 @@ window.addEventListener(
 - `decreasingColor`
   - : 同様に、可視率が減少していく時に適用する色を定義する文字列です。
 
-{{domxref("EventTarget.addEventListener", "Window.addEventListener()")}} を呼び出して {{domxref("Window/load_event", "load")}} イベントの待ち受けを開始します。ページの読み込みが完了すると、{{domxref("Document.querySelector", "querySelector()")}} を使用して ID が `"box"` 要素への参照を取得し、 `createObserver()` メソッドを呼び出して交差オブザーバーの設定とインストール処理を開始します。
+{{domxref("Document.querySelector", "querySelector()")}} を使用して ID が `"box"` の要素への参照を取得し、次に `createObserver()` メソッドを呼び出して交差オブザーバーの構築とインストールを処理します。
 
 #### 交差オブザーバーの作成
 
@@ -785,15 +787,13 @@ window.addEventListener(
 
 ```js
 function createObserver() {
-  let observer;
-
-  let options = {
+  const options = {
     root: null,
     rootMargin: "0px",
     threshold: buildThresholdList(),
   };
 
-  observer = new IntersectionObserver(handleIntersect, options);
+  const observer = new IntersectionObserver(handleIntersect, options);
   observer.observe(boxElement);
 }
 ```
@@ -812,11 +812,11 @@ function createObserver() {
 
 ```js
 function buildThresholdList() {
-  let thresholds = [];
-  let numSteps = 20;
+  const thresholds = [];
+  const numSteps = 20;
 
   for (let i = 1.0; i <= numSteps; i++) {
-    let ratio = i / numSteps;
+    const ratio = i / numSteps;
     thresholds.push(ratio);
   }
 
@@ -825,7 +825,7 @@ function buildThresholdList() {
 }
 ```
 
-これは 1 と `numSteps` の間の各整数 `i` に対して、値 `i/numSteps` をしきい値の配列に入れることで、それぞれが 0.0 と 1.0 の間の比率であるしきい値の配列を作成しています。また、0 を配列に含めます。既定の `numSteps` (20) が指定された結果、以下のしきい値のリストが表示されます。
+これは 1 と `numSteps` の間の各整数 `i` に対して、値 `i/numSteps` をしきい値の配列に入れることで、それぞれが 0.0 と 1.0 の間の比率であるしきい値の配列を作成しています。また、0 を配列に含めます。デフォルトの `numSteps` (20) が指定された結果、以下のしきい値のリストが表示されます。
 
 <table class="standard-table">
     <thead>

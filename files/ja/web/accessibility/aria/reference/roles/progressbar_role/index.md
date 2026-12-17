@@ -3,7 +3,7 @@ title: "ARIA: progressbar ロール"
 short-title: progressbar
 slug: Web/Accessibility/ARIA/Reference/Roles/progressbar_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `progressbar` ロールは、処理に時間がかかる課題の進行状況を表示させる要素を定義します。
@@ -21,10 +21,10 @@ l10n:
 
 HTML の {{HTMLElement('progress')}} 要素に `progressbar` ロールが適用されている場合、アクセシブル名は関連付けられた {{HTMLElement('label')}} から決まります。それ以外の場合は、表示されているラベルが存在する場合は [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を、表示されているラベルが存在しない場合は [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使用してください。
 
-### すべての子要素は表示用である
+### すべての子孫は表示用になる
 
 プラットフォームのアクセシビリティ API で表される際、テキストのみを含むことができるユーザーインターフェイス要素がいくつかあります。アクセシビリティ API は、`progressbar` に含まれる意味的要素を表す方法を持っていません。
-この制限に対処するため、ブラウザーは、`progressbar` 要素のすべての子孫要素に対して自動的にロール [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) を適用します。これは、意味的なな子要素に対応しないロールであるためです。
+この制限に対応するため、ブラウザーは任意の `progressbar` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む以下の `progressbar` 要素を考えてみましょう。
 
@@ -32,7 +32,7 @@ HTML の {{HTMLElement('progress')}} 要素に `progressbar` ロールが適用�
 <div role="progressbar"><h3>進捗バーのタイトル</h3></div>
 ```
 
-`progressbar` の子要素はプレゼンテーション要素であるため、次のコードは以下と同等です。
+`progressbar` の子要素は表示用であるため、次のコードは以下と同等です。
 
 ```html
 <div role="progressbar">
@@ -61,6 +61,14 @@ HTML の {{HTMLElement('progress')}} 要素に `progressbar` ロールが適用�
 
 ネイティブの {{HTMLElement("progress")}} または [`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range) 要素を使用し、`progressbar` ロールを使わないことを推奨します。ユーザーエージェントは、現在の `value` が `0`、最小値、および `max` 値に対してどの位置にあるかに基づいて、{{HTMLElement("progress")}} 要素用のスタイル設定されたウィジェットを指定します。意味を伴わない要素を使用する場合、ネイティブの意味を持つ要素のすべての機能を、ARIA 属性、JavaScript、CSS を使用して再現する必要があります。
 
+## ベストプラクティス
+
+進捗バーがページの特定の領域の読み込み進行状況を表している場合は、進捗バーの状態を参照するために [`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) 属性を指定し、読み込みが完了するまで、その領域の [`aria-busy`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) 属性を `true` に設定してください。
+
+### HTML を推奨
+
+ネイティブの {{HTMLElement("progress")}} または [`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range) 要素を使用し、`progressbar` ロールを使用しないことを推奨します。
+
 ## 例
 
 下記例では、進捗バーの `aria-valuemin` および `aria-valuemax` に、デフォルト値の 0 と 100 が設定されています。
@@ -83,14 +91,6 @@ HTML の {{HTMLElement('progress')}} 要素に `progressbar` ロールが適用�
 <label for="loadinglabel">読み込み中:</label>
 <progress id="loadinglabel" max="100" value="23"></progress>
 ```
-
-## ベストプラクティス
-
-進捗バーがページの具体的な領域の読み込み進行状況を表している場合は、進捗バーの状態を参照するために [`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) 属性を指定し、読み込みが完了するまで、その領域の [`aria-busy`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) 属性を `true` に設定してください。
-
-### 推奨される HTML
-
-ネイティブの {{HTMLElement("progress")}} または [`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range) 要素を使用し、`progressbar` ロールを使用しないことを推奨します。
 
 ## 仕様書
 

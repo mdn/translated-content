@@ -3,10 +3,10 @@ title: Reflect.deleteProperty()
 short-title: deleteProperty()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/deleteProperty
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Reflect.deleteProperty()`** は静的メソッドで、{{jsxref("delete")}} 演算子と同様に実装されていますが、関数として動作します。オブジェクトからプロパティを削除します。
+**`Reflect.deleteProperty()`** は静的メソッドで、{{jsxref("delete")}} 演算子に似ていますが、関数として動作します。オブジェクトからプロパティを削除します。
 
 {{InteractiveExample("JavaScript デモ: Reflect.deleteProperty()", "taller")}}
 
@@ -47,11 +47,11 @@ Reflect.deleteProperty(target, propertyKey)
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : `target` がオブジェクトではなかった場合。
+  - : `target` がオブジェクトでない場合に発生します。
 
 ## 解説
 
-`Reflect.deleteProperty()` は、`delete` 演算子の反射的意味づけを提供します。つまり、`Reflect.deleteProperty(target, propertyKey)` は意味的に以下と同等です。
+`Reflect.deleteProperty()` は、`delete` 演算子のリフレクション機能を提供します。つまり、`Reflect.deleteProperty(target, propertyKey)` は意味的に次と等価です。
 
 ```js
 delete target.propertyKey;
@@ -91,7 +91,7 @@ Reflect.deleteProperty(Object.freeze({ foo: 1 }), "foo"); // false
 
 ## 関連情報
 
-- [`Reflect.deleteProperty` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-reflect)
+- [`Reflect.deleteProperty` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - [`delete`](/ja/docs/Web/JavaScript/Reference/Operators/delete)
 - [`handler.deleteProperty()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/deleteProperty)

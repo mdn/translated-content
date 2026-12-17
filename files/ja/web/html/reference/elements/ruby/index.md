@@ -3,12 +3,12 @@ title: "`<ruby>` ルビ注釈要素"
 short-title: <ruby>
 slug: Web/HTML/Reference/Elements/ruby
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<ruby>`** は [HTML](/ja/docs/Web/HTML) の要素で、ベーステキストの上、下、隣に描画される小さな注釈であり、よく東アジアの文字の発音を表すのに使われます。他の種類の注釈にも使われることがありますが、この使い方はあまり一般的ではありません。
 
-*ルビ*という言葉は[写植者が使用した長さの単位](<https://en.wikipedia.org/wiki/Agate_(typography)>)に由来しており、読みやすさ保ったままテキストを新聞用紙に印刷できる最小のサイズを表します。
+*ルビ*という言葉は[写植者が使用した長さの単位](<https://en.wikipedia.org/wiki/Agate_(typography)>)に由来しており、読みやすさを保ったままテキストを新聞用紙に印刷できる最小のサイズを表します。
 
 {{InteractiveExample("HTML デモ: &lt;ruby&gt;", "tabbed-shorter")}}
 
@@ -48,7 +48,7 @@ ruby {
 
 #### 結果
 
-{{EmbedLiveSample('Example 1: Word')}}
+{{EmbedLiveSample('example_2_word')}}
 
 ## 技術的概要
 

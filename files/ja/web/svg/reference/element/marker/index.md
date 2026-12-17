@@ -2,7 +2,7 @@
 title: <marker>
 slug: Web/SVG/Reference/Element/marker
 l10n:
-  sourceCommit: 9944f7b12ef1a6aecd54d4b2f0c188a82fdeaaf0
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<marker>`** は [SVG](/ja/docs/Web/SVG) の要素で、指定された {{SVGElement("path")}}、{{SVGElement("line")}}、{{SVGElement("polyline")}}、{{SVGElement("polygon")}} のいずれかの要素上に矢印の先端やポリマーカーを描画するために使用されるグラフィックを定義します。
@@ -15,30 +15,37 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
+
 - {{SVGAttr("markerHeight")}}
   - : この属性は、マーカーのビューポートの高さを定義します。
-    値の型: **[\<length>](/ja/docs/Web/SVG/Guides/Content_type#length)**; 既定値: `3`; アニメーション: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length); _デフォルト値_: `3`; _アニメーション_: **可**
 - {{SVGAttr("markerUnits")}}
   - : この属性は、`markerWidth`、`markerHeight` 属性および `<marker>` のコンテンツの座標系を定義します。
-    値の型: `userSpaceOnUse` | `strokeWidth`; 既定値: `strokeWidth`; アニメーション: **可**
+    _値の型_: `userSpaceOnUse` | `strokeWidth`; _デフォルト値_: `strokeWidth`; _アニメーション_: **可**
 - {{SVGAttr("markerWidth")}}
   - : この属性は、マーカーのビューポートの幅を定義します。
-    値の型: **[\<length>](/ja/docs/Web/SVG/Guides/Content_type#length)**; 既定値: `3`; アニメーション: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length); _デフォルト値_: `3`; _アニメーション_: **可**
 - {{SVGAttr("orient")}}
   - : この属性は、マーカーが添付されている図形に対するマーカーの向きを、相対的に定義します。
-    値の型: `auto` | `auto-start-reverse` | **[\<angle>](/ja/docs/Web/SVG/Guides/Content_type#angle)**; 既定値: `0`; アニメーション: **可**
+    _値の型_: `auto` | `auto-start-reverse` | [**\<angle>**](/ja/docs/Web/SVG/Guides/Content_type#angle); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr("preserveAspectRatio")}}
-  - : この属性は、 SVG の断片が{{glossary("aspect ratio", "アスペクト比")}}異なるコンテナーに埋め込まれた場合、どのように変形するべきかを定義します。
-    値の型: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; 既定値: `xMidYMid meet`; アニメーション: **可**
+  - : この属性は、異なる{{glossary("aspect ratio", "アスペクト比")}}を持つコンテナーに SVG の断片が埋め込まれた場合、どのように変形するべきかを定義します。
+    _値の型_: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; _デフォルト値_: `xMidYMid meet`; _アニメーション_: **可**
 - {{SVGAttr("refX")}}
   - : この属性は、マーカーの参照する点の x 座標を定義します。
-    値の型: `left` | `center` | `right` | **[\<coordinate>](/ja/docs/Web/SVG/Guides/Content_type#coordinate)**; 既定値: `0`; アニメーション: **可**
+    _値の型_: `left` | `center` | `right` | [**\<coordinate>**](/ja/docs/Web/SVG/Guides/Content_type#coordinate); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr("refY")}}
   - : この属性は、マーカーの参照する点の y 座標を定義します。
-    値の型: `top` | `center` | `bottom` | **[\<coordinate>](/ja/docs/Web/SVG/Guides/Content_type#coordinate)**; 既定値: `0`; アニメーション: **可**
+    _値の型_: `top` | `center` | `bottom` | [**\<coordinate>**](/ja/docs/Web/SVG/Guides/Content_type#coordinate); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr("viewBox")}}
   - : この属性は、現在の SVG 断片の SVG ビューポートの境界を定義します。
-    値の型: **[\<list-of-numbers>](/ja/docs/Web/SVG/Guides/Content_type#list-of-ts)**; 既定値: none; アニメーション: **可**
+    _値の型_: [**\<list-of-numbers>**](/ja/docs/Web/SVG/Guides/Content_type#list-of-ts); _デフォルト値_: なし; _アニメーション_: **可**
 
 ## DOM インターフェイス
 

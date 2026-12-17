@@ -3,7 +3,7 @@ title: Error.prototype.toString()
 short-title: toString()
 slug: Web/JavaScript/Reference/Global_Objects/Error/toString
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`toString()`** メソッドは、指定した {{jsxref("Error")}} オブジェクトを表す文字列を返します。
@@ -24,7 +24,7 @@ toString()
 
 ## 解説
 
-{{jsxref("Error")}} オブジェクトは、すべてのオブジェクトに継承される {{jsxref("Object.prototype.toString()")}} メソッドを上書きします。その意味は、次のようなものです。
+{{jsxref("Error")}} オブジェクトは、すべてのオブジェクトに継承される {{jsxref("Object.prototype.toString()")}} メソッドを上書きします。その意味は次のようになります。
 
 ```js
 Error.prototype.toString = function () {
@@ -85,4 +85,4 @@ console.log(e5.toString()); // "hello"
 
 ## 関連情報
 
-- [`Error.prototype.toString` の多くのバグ修正を加えたポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-error)
+- [`Error.prototype.toString` の多くのバグ修正を加えたポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/error)
