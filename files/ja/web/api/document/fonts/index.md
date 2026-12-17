@@ -3,12 +3,12 @@ title: "Document: fonts プロパティ"
 short-title: fonts
 slug: Web/API/Document/fonts
 l10n:
-  sourceCommit: e20c5a4ac8437e6a4f66fb1b9992ce47510ba803
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-**`fonts`** は {{domxref("Document")}} インターフェイスのプロパティで、文書の {{domxref("FontFaceSet")}} インターフェイスを返します。
+**`fonts`** は {{domxref("Document")}} インターフェイスの読み取り専用プロパティで、文書の {{domxref("FontFaceSet")}} インターフェイスを返します。
 
 この機能は [CSS フォント読み込み API](/ja/docs/Web/API/CSS_Font_Loading_API) の一部です。
 

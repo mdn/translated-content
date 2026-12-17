@@ -3,12 +3,12 @@ title: "Element: attributes プロパティ"
 short-title: attributes
 slug: Web/API/Element/attributes
 l10n:
-  sourceCommit: bbf7f25f9cf95fb154e2740a9fdc9c02818981bf
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{ APIRef("DOM") }}
 
-**`Element.attributes`** プロパティは、そのノードに登録されたすべての属性ノードの生きたコレクションを返却します。返却される値は {{domxref("NamedNodeMap")}} であり、`Array` ではありません。つまり、{{jsxref("Array")}} のメソッドは持っておらず、{{domxref("Attr")}} ノードのインデックスはブラウザーによって変わる可能性があります。より正確に言うと、`attributes` はその属性に関するあらゆる情報を表す文字列のキーと値の組です。
+**`attributes`** は {{domxref("Element")}} インターフェイスの読み取り専用プロパティで、そのノードに登録されたすべての属性ノードの生きたコレクションを返します。返却される値は {{domxref("NamedNodeMap")}} であり、`Array` ではありません。つまり、{{jsxref("Array")}} のメソッドは持っておらず、{{domxref("Attr")}} ノードのインデックスはブラウザーによって変わる可能性があります。より正確に言うと、`attributes` はその属性に関するあらゆる情報を表す文字列のキーと値の組です。
 
 ## 値
 
@@ -30,40 +30,34 @@ const attributes = paragraph.attributes;
 次の例では、"paragraph" を id に持つ要素のすべての属性ノードを走査し、その属性の値を表示します。
 
 ```html
-<!DOCTYPE html>
-<html lang="ja">
-  <head>
-    <title>属性の例</title>
-    <script>
-    function listAttributes() {
-       const paragraph = document.getElementById("paragraph");
-       const result = document.getElementById("result");
+<p id="paragraph" class="green" contenteditable>サンプルの段落</p>
+<input type="button" value="段落の属性名と値を表示" />
+<pre id="result"></pre>
+```
 
-       // まず、段落に属性があるか確かめる
-       if (paragraph.hasAttributes()) {
-         let output = "最初の段落の属性:\n";
-         for (const attr of paragraph.attributes) {
-           output += `${attr.name} -> ${attr.value}\n`;
-         }
-         result.textContent = output;
-       } else {
-         result.textContent = "表示する属性はありません";
-       }
+```css
+.green {
+  color: green;
+}
+```
+
+```js
+const paragraph = document.getElementById("paragraph");
+const result = document.getElementById("result");
+const btn = document.querySelector("input[type='button']");
+
+btn.addEventListener("click", () => {
+  // まず、段落に属性があるか確かめる
+  if (paragraph.hasAttributes()) {
+    let output = "最初の段落の属性:\n";
+    for (const attr of paragraph.attributes) {
+      output += `${attr.name} -> ${attr.value}\n`;
     }
-    </script>
-  </head>
-
-  <body>
-    <p id="paragraph" style="color: green;">サンプルの段落</p>
-    <form action="">
-      <p>
-        <input type="button" value="最初の要素の属性の名前と値"
-          onclick="listAttributes();">
-        <pre id="result"></pre>
-      </p>
-    </form>
-  </body>
-</html>
+    result.textContent = output;
+  } else {
+    result.textContent = "表示する属性はありません";
+  }
+});
 ```
 
 {{EmbedLiveSample('enumerating_elements_attributes', 100, 300)}}
