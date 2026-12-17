@@ -3,14 +3,12 @@ title: "Touch: screenX プロパティ"
 short-title: screenX
 slug: Web/API/Touch/screenX
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{ APIRef("Touch Events") }}
 
-## 概要
-
-画面を基準としたタッチ点の X 座標を返します。スクロールオフセットは含まれません。
+**`screenX`** は {{domxref("Touch")}} インターフェイスの読み取り専用プロパティで、画面を基準としたタッチ点の X 座標を返します。スクロールオフセットは含まれません。
 
 ## 値
 
@@ -26,18 +24,14 @@ l10n:
 // 'source' 要素に touchstart リスナーを登録
 const src = document.getElementById("source");
 
-src.addEventListener(
-  "touchstart",
-  (e) => {
-    // タッチ点を反復処理し、それぞれの screenX/Y 座標をログ出力する
-    // 各座標は CSS ピクセル単位
-    for (let i = 0; i < e.touches.length; i++) {
-      console.log(`touchpoint[${i}].screenX = ${e.touches[i].screenX}`);
-      console.log(`touchpoint[${i}].screenY = ${e.touches[i].screenY}`);
-    }
-  },
-  false,
-);
+src.addEventListener("touchstart", (e) => {
+  // タッチ点を反復処理し、それぞれの screenX/Y 座標をログ出力する
+  // 各座標は CSS ピクセル単位
+  for (let i = 0; i < e.touches.length; i++) {
+    console.log(`touchpoint[${i}].screenX = ${e.touches[i].screenX}`);
+    console.log(`touchpoint[${i}].screenY = ${e.touches[i].screenY}`);
+  }
+});
 ```
 
 ## 仕様書

@@ -3,12 +3,12 @@ title: "Screen: pixelDepth プロパティ"
 short-title: pixelDepth
 slug: Web/API/Screen/pixelDepth
 l10n:
-  sourceCommit: f2f9346c0c0e9f6676f2df9f1850933e274401de
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef("CSSOM")}}
+{{APIRef("CSSOM view API")}}
 
-画面のビット深度を返します。 CSSOM により、互換性の理由から `24` を返す実装もあります。そうでないものについては、[ブラウザーの互換性](#ブラウザーの互換性)の節を参照してください。
+**`pixelDepth`** は {{domxref("Screen")}} インターフェイスの読み取り専用プロパティで、画面のビット深度を返します。CSSOM により、互換性の理由から `24` を返す実装もあります。そうでないものについては、[ブラウザーの互換性](#ブラウザーの互換性)の節を参照してください。
 
 ## 値
 
@@ -19,7 +19,7 @@ l10n:
 ```js
 // ビット深度が十分でない場合、
 // より簡単な色を選択します。
-document.style.color = window.screen.pixelDepth > 8 ? "#FAEBD7" : "#FFFFFF";
+document.style.color = window.screen.pixelDepth > 8 ? "#FAEBD7" : "white";
 ```
 
 ## 仕様書

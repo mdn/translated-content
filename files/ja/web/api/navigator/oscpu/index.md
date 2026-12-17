@@ -3,12 +3,12 @@ title: "Navigator: oscpu プロパティ"
 short-title: oscpu
 slug: Web/API/Navigator/oscpu
 l10n:
-  sourceCommit: ef75c1741b450c2331204be5563ee964ad5f4c48
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{ ApiRef("HTML DOM") }}
 
-**`Navigator.oscpu`** プロパティは、現在のオペレーティングシステムを識別する文字列を返します。
+**`oscpu`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、現在のオペレーティングシステムを識別する文字列を返します。
 
 ## 値
 
@@ -28,6 +28,10 @@ l10n:
 
 表中の `x.y` はオペレーティングシステムのバージョンを参照
 
+## 使用上の注意
+
+コードが特権を持つ (chrome または少なくとも UniversalBrowserRead 権限を持つ) 場合を除き、実際のプラットフォームではなく、`general.oscpu.override` 設定項目の値を取得することがあります。
+
 ## 例
 
 ```js
@@ -35,12 +39,8 @@ function osInfo() {
   alert(navigator.oscpu);
 }
 
-osInfo(); // alerts "Windows NT 6.0" for example
+osInfo(); // 例えば "Windows NT 6.0" を警告表示
 ```
-
-## 使用上の注意
-
-コードが権限（クロームであるか、少なくとも UniversalBrowserRead 権限）を持っていない場合は、実際のプラットフォームの代わりに `general.oscpu.override` 設定の値が得られる可能性があります。
 
 ## 仕様書
 

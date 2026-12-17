@@ -3,12 +3,12 @@ title: "VideoTrack: id プロパティ"
 short-title: id
 slug: Web/API/VideoTrack/id
 l10n:
-  sourceCommit: 532ecbca7b68e7defa4612bc7b00885a13163641
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`id`** プロパティは、**{{domxref("VideoTrack")}}** によって表されるトラックを一意に識別する文字列を保持します。
+**`id`** は {{domxref("VideoTrack")}} インターフェイスの読み取り専用プロパティで、**{{domxref("VideoTrack")}}** によって表されるトラックを一意に識別する文字列を保持します。
 
 この ID を {{domxref("VideoTrackList.getTrackById()")}} メソッドと共に使用して、メディア要素に関連付けられたメディア内の特定のトラックを見つけることができます。
 
