@@ -3,7 +3,7 @@ title: "`<summary>` 概要明示要素"
 short-title: <summary>
 slug: Web/HTML/Reference/Elements/summary
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`<summary>`** は [HTML](/ja/docs/Web/HTML) の要素で、 {{HTMLElement("details")}} 要素の折りたたみボックスの要約、キャプション、説明、凡例を表します。 `<summary>` 要素をクリックすると、親の `<details>` 要素の開閉状態を切り替えることができます。
@@ -138,6 +138,26 @@ Safari などの Webkit ベースのブラウザーでは、標準外の CSS 擬
 
 `<summary>` 要素のマーカーである展開の三角形は、 CSS でカスタマイズできます。マーカーは {{cssxref("::marker")}} 擬似要素を使用して指定することができます。この擬似要素は、 {{cssxref("list-style")}} 一括指定プロパティや、 {{cssxref("list-style-type")}} などの個別指定の成分プロパティを受け付けます。これにより、三角形を画像（通常は {{cssxref("list-style-image")}} を使用）または文字列（絵文字を含む）に変更することができます。この例では、生成コンテンツを介してカスタム開示アイコンを追加する前に、`list-style: none` を設定して、1 つの開示ウィジェットのコンテンツを置き換え、別のウィジェットからアイコンを削除しています。
 
+#### HTML
+
+```html-nolint
+<h1>ヘレン・ケラーの名言</h1>
+
+<details>
+  <summary>女性の権利について</summary>
+  <p>
+    <q>私たちは、騎士道精神から、男性が女性に平等な権利を与え、国家の事務に女性をパートナーとして迎えることを期待して、投票を祈願し、説得し、懇願してきました。私たちは、彼らの常識が偏見や愚かさを打ち負かすことを期待していました。彼らの自慢の正義感が、人間の精神をしばしば束縛する誤りを克服するだろうと考えていました。しかし、私たちは常に手ぶらで立ち去らざるを得ませんでした。私たちはもう懇願しません。</q>
+  </p>
+</details>
+
+<details>
+  <summary>楽観主義について</summary>
+  <p>
+    <q>楽観主義とは、達成につながる信念です。期待がなければ、何もできません。</q>
+  </p>
+</details>
+```
+
 #### CSS
 
 最初の開示ウィジェットでは、 `::marker` のスタイルを設定し、 {{cssxref("content")}} を `<details>`要素の `[open]` 属性に基づいて変更します。2 番目のウィジェットでは、 `list-style` プロパティを使用してマーカーを除去し、 {{cssxref("::after")}} 擬似要素を使用してスタイルを設定した生成コンテンツを追加しています。また、Safari をターゲットとする `::-webkit-details-marker` のスタイルも記載しています。ブラウザー固有の擬似要素のセレクターは、セレクターリストを不正にしないよう、 {{cssxref(":is()")}} 擬似クラスに含めています。
@@ -184,26 +204,6 @@ details:last-of-type summary::-webkit-details-marker {
 ```
 
 CSS には、 `[open]` [属性セレクター](/ja/docs/Web/CSS/Reference/Selectors/Attribute_selectors)が含まれており、 `open` 属性が存在する（`<details>` が開いている）場合にのみ一致します。 {{cssxref(":first-of-type")}} および {{cssxref(":last-of-type")}} 擬似クラスは、同じ型の最初の要素および兄弟要素をターゲットにします。`-webkit-` 接頭辞付き擬似要素を {{cssxref(":is()")}} 擬似クラスの中に含めて[寛容なセレクターリスト](/ja/docs/Web/CSS/Reference/Selectors/Selector_list#寛容なセレクターリスト)にし、接頭辞付き擬似要素がブラウザーにとって不正な場合でも、セレクターブロック全体が不正になることを防ぎます。また、CSS の[入れ子](/ja/docs/Web/CSS/Reference/Selectors/Nesting_selector)も使用しています。[CSS セレクター](/ja/docs/Web/CSS/Guides/Selectors)モジュールを参照してください。
-
-#### HTML
-
-```html-nolint
-<h1>ヘレン・ケラーの名言</h1>
-
-<details>
-  <summary>女性の権利について</summary>
-  <p>
-    <q>私たちは、騎士道精神から、男性が女性に平等な権利を与え、国家の事務に女性をパートナーとして迎えることを期待して、投票を祈願し、説得し、懇願してきました。私たちは、彼らの常識が偏見や愚かさを打ち負かすことを期待していました。彼らの自慢の正義感が、人間の精神をしばしば束縛する誤りを克服するだろうと考えていました。しかし、私たちは常に手ぶらで立ち去らざるを得ませんでした。私たちはもう懇願しません。</q>
-  </p>
-</details>
-
-<details>
-  <summary>楽観主義について</summary>
-  <p>
-    <q>楽観主義とは、達成につながる信念です。期待がなければ、何もできません。</q>
-  </p>
-</details>
-```
 
 #### 結果
 

@@ -3,7 +3,7 @@ title: Permissions-Policy ヘッダー
 short-title: Permissions-Policy
 slug: Web/HTTP/Reference/Headers/Permissions-Policy
 l10n:
-  sourceCommit: dd1e8282ab6621b62399d65cad46177d426d1d93
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
 {{SeeCompatTable}}
@@ -53,14 +53,15 @@ Permissions-Policy: <directive>=<allowlist>, <directive>=<allowlist>;report-to=<
     - `self`
       - : この機能は、この文書と、含まれるすべての閲覧コンテキスト (`<iframe>`) のうち、同じオリジンのもののみで許可されます。オリジンをまたいだ文書内の組み込まれた閲覧コンテキストでは、この機能は許可されていません。 `self` は `https://your-site.example.com` の省略形と考えることができます。 `<iframe>` の `allow` 属性の同等機能は `self` です。
     - `src`
-      - : この機能は、この `<iframe>` では許可されます。ただし、その {{HTMLElement('iframe','src','#属性')}} 属性に指定された URL と同じオリジンから読み込まれた文書であることが条件となります。この値は、 `<iframe>` の `allow` 属性でのみ使用され、 `<iframe>` のデフォルトの `allowlist` 値となります。
+      - : この機能は、この `<iframe>` では許可されます。ただし、その {{HTMLElement('iframe','src','#属性')}} 属性に指定された URL と同じオリジンから読み込まれた文書であることが条件となります。この値は、 `<iframe>` の `allow` 属性でのみ使用され、明示的な許可リスト値が指定されずに機能が記載された場合のデフォルト値です。例えば、 `allow="geolocation"` は `allow="geolocation 'src'"` と同等です。
     - `"<origin>"`
-      - : この機能は特定のオリジン（例えば、 `"https://a.example.com"`）で許可されます。オリジンは空白で区切ってください。ただし、 `<iframe>` の `allow` 属性には引き継がれないことに注意してください。
+      - : この機能は特定のオリジン（例えば、 `"https://a.example.com"`）で許可されます。オリジンは空白で区切ってください。なお、 `<iframe>` の `allow` 属性ではオリジンを引用符で囲みません。
 
     `*` の値 (すべてのオリジンで有効) または `()` (すべてのオリジンで無効) は単独でのみ使用できますが、 `self` と `src` は一つ以上のオリジンと一緒に使用することができます。
 
     > [!NOTE]
-    > ディレクティブにはデフォルトの許可リストがあり、 `Permissions-Policy` HTTP ヘッダーでは常に `*`、`self`、`none` のいずれかになります。これらは個々の[ディレクティブのリファレンスページ](#ディレクティブ)で指定されています。 `<iframe>` の `allow` 属性では、デフォルトの動作は常に `src` です。
+    > ディレクティブには、ポリシーで明示的に記載されていない場合に適用されるデフォルトの許可リストがあります。それぞれのディレクティブの具体的なデフォルトは、個々の[ディレクティブのリファレンスページ](#ディレクティブ)で確認できます。
+    > これが `Permissions-Policy` ヘッダーおよび `<iframe>` の `allow` 属性とどのように相互作用するかについては、[デフォルトの許可リスト](/ja/docs/Web/HTTP/Guides/Permissions_Policy#デフォルトの許可リスト)を参照してください。
 
 - `report-to=<endpoint>` {{optional_inline}}
   - : `report-to` 引数を使用すると、関連付けられたディレクティブのポリシー違反が発生した場合にレポートが送信されるレポート送信先エンドポイントの名前を示すことができます。
@@ -97,7 +98,7 @@ Permissions-Policy: <directive>=<allowlist>, <directive>=<allowlist>;report-to=<
 - {{httpheader("Permissions-Policy/aria-notify", "aria-notify")}} {{Experimental_Inline}}
   - : 現在の文書が、{{domxref("Document.ariaNotify", "ariaNotify()")}} メソッドを使用して{{glossary("screen reader", "スクリーンリーダー")}}への通知を発生することができるかどうかを制御します。
 
-- {{httpheader('Permissions-Policy/attribution-reporting','attribution-reporting')}} {{deprecated_inline}}
+- {{httpheader('Permissions-Policy/attribution-reporting','attribution-reporting')}} {{deprecated_inline}} {{non-standard_inline}}
   - : 現在の文書が[帰属レポート API](/ja/docs/Web/API/Attribution_Reporting_API) を使用することを許可するかどうかを制御します。
 
 - {{httpheader('Permissions-Policy/autoplay','autoplay')}} {{Experimental_Inline}}
@@ -120,6 +121,12 @@ Permissions-Policy: <directive>=<allowlist>, <directive>=<allowlist>;report-to=<
 - {{HTTPHeader('Permissions-Policy/ch-ua-high-entropy-values', 'ch-ua-high-entropy-values')}} {{experimental_inline}}
   - : この設定は、文書が {{domxref("NavigatorUAData.getHighEntropyValues()")}} メソッドを使用して、高エントロピーのユーザーエージェントデータを取得することができるかどうかを制御します。
     その権限が許可されていない場合、このメソッドは `brands`、`mobile`、`platform` の低エントロピーデータのみを返します。
+
+- {{httpheader("Permissions-Policy/clipboard-read", "clipboard-read")}} {{non-standard_inline}} {{experimental_inline}}
+  - : 現在の文書が、[クリップボード API](/ja/docs/Web/API/Clipboard_API) の {{domxref("Clipboard.read", "read()")}} および {{domxref("Clipboard.readText", "readText()")}} メソッドを使用して、さらにユーザーの許可を得ずにシステムクリップボードのデータを読み取ることを許可するかどうかを制御します。
+
+- {{httpheader("Permissions-Policy/clipboard-write", "clipboard-write")}} {{non-standard_inline}} {{experimental_inline}}
+  - : 現在の文書が、[クリップボード API](/ja/docs/Web/API/Clipboard_API) の {{domxref("Clipboard.write", "write()")}} および {{domxref("Clipboard.writeText", "writeText()")}} メソッドを使用して、さらにユーザーの許可を得ずにシステムクリップボードへデータを書き込むことを許可するかどうかを制御します。
 
 - {{httpheader('Permissions-Policy/compute-pressure','compute-pressure')}} {{Experimental_Inline}}
   - : [圧力計算 API](/ja/docs/Web/API/Compute_Pressure_API) へのアクセスを制御します。
@@ -164,8 +171,20 @@ Permissions-Policy: <directive>=<allowlist>, <directive>=<allowlist>;report-to=<
 - {{httpheader("Permissions-Policy/language-detector", "language-detector")}} {{Experimental_Inline}}
   - : [Translator and Language Detector API](/ja/docs/Web/API/Translator_and_Language_Detector_APIs) の言語検出機能へのアクセスを制御します。
 
+- {{httpheader("Permissions-Policy/language-model", "language-model")}} {{Experimental_Inline}}
+  - : [プロンプト API](/ja/docs/Web/API/Prompt_API) へのアクセスを制御します。
+
 - {{httpheader('Permissions-Policy/local-fonts','local-fonts')}} {{Experimental_Inline}}
   - : 現在の文書が、 {{DOMxRef("Window.queryLocalFonts()")}} メソッド（{{domxref("Local Font Access API", "ローカルフォントアクセス API", "", "nocode")}} も参照）を介して、ユーザーのローカルにインストールされたフォントに関するデータを収集することを許可するかどうかを制御します。
+
+- {{httpheader('Permissions-Policy/local-network','local-network')}} {{Experimental_Inline}}
+  - : 現在の文書がローカルアドレスへのネットワークリクエストを行うことを許可するかどうかを制御します。
+
+- {{httpheader('Permissions-Policy/local-network-access','local-network-access')}} {{Experimental_Inline}}
+  - : 現在の文書がローカルアドレスおよびループバックアドレスへのネットワークリクエストを行うことを許可するかどうかを制御します。このポリシーディレクティブは、より細分化された `local-network` および `loopback-network` ディレクティブの別名です。
+
+- {{httpheader('Permissions-Policy/loopback-network','loopback-network')}} {{Experimental_Inline}}
+  - : 現在の文書がループバックアドレスへのネットワークリクエストを行うことを許可するかどうかを制御します。
 
 - {{httpheader('Permissions-Policy/magnetometer','magnetometer')}} {{Experimental_Inline}}
   - : 現在の文書が {{DOMxRef("Magnetometer")}} インターフェイスを通じて、端末の方向に関する情報を収集することを許可するかどうかを制御します。
@@ -218,8 +237,14 @@ Permissions-Policy: <directive>=<allowlist>, <directive>=<allowlist>;report-to=<
 - {{httpheader("Permissions-Policy/summarizer", "summarizer")}} {{Experimental_Inline}}
   - : [要約 API](/ja/docs/Web/API/Summarizer_API) へのアクセスを制御します。
 
+- {{httpheader("Permissions-Policy/unload", "unload")}} {{Experimental_Inline}} {{non-standard_inline}}
+  - : 現在の文書が [`unload`](/ja/docs/Web/API/Window/unload_event) イベントハンドラーを実行することを許可するかどうかを制御します。
+
 - {{httpheader('Permissions-Policy/usb', 'usb')}} {{Experimental_Inline}}
   - : 現在の文書が [WebUSB API](https://wicg.github.io/webusb/) を使用することを許可するかどうかを制御します。
+
+- {{httpheader("Permissions-Policy/web-app-installation", "web-app-installation")}} {{experimental_inline}}
+  - : 現在の文書が、{{domxref("Navigator.install()")}} メソッドまたは {{htmlelement("install")}} 要素を介して、[プログレッシブウェブアプリ (PWA)](/ja/docs/Glossary/Progressive_web_apps) をインストールすることを許可するかどうかを制御します。
 
 - {{httpheader("Permissions-Policy/web-share", "web-share")}} {{experimental_inline}}
   - : 現在の文書が Web Share API の {{domxref("Navigator.share","Navigator.share()")}} を使用して、テキスト、リンク、画像、その他のコンテンツをモバイルアプリなどのユーザーが任意に選択した任意の場所に共有することを許可するかどうかを制御します。
@@ -262,7 +287,9 @@ Permissions-Policy: camera=*
 
 #### iframe
 
-`<iframe>` が機能を有効にするためには、その許可されたオリジンが親ページのにも含まれていなければなりません。 この[継承の動作](/ja/docs/Web/HTTP/Guides/Permissions_Policy#埋め込みコンテンツのポリシーの継承)のため、 HTTP ヘッダーで機能の最も受け入れられるサポートを指定し、その後、それぞれの `<iframe>` で必要なサポートのサブセットを指定するのが良い考えです。
+機能の `Permissions-Policy` ヘッダーの許可リストは、その機能にアクセスする可能性があるオリジンの上位集合を定義します。
+`<iframe>` の `allow` 属性は、その属性で指定したオリジンに機能へのアクセスを許可します。ただし、それらのオリジンが上位集合に含まれている場合に限ります。
+この[継承の動作](/ja/docs/Web/HTTP/Guides/Permissions_Policy#埋め込みコンテンツのポリシーの継承)のため、 HTTP ヘッダーで機能を可能な限り広い範囲で許可し、その後、個々の `<iframe>` で必要なサポートのサブセットを指定するのが良い考えです。
 
 すべてのオリジンが位置情報にアクセスできるようにするには、次のようにします。
 
@@ -288,7 +315,7 @@ Permissions-Policy: camera=*
   allow="geolocation 'self' https://a.example.com https://b.example.com; fullscreen 'none'"></iframe>
 ```
 
-`src` 値について特に言及する価値があります。上記で述べたように、この許可リスト値を使用すると、 {{HTMLElement('iframe','src','#属性')}} 属性の URL と同じオリジンから読み込まれた文書である限り、関連付けられた機能がこの `<iframe>` で許可されることになります。この値は、 `allow` に列挙された機能のデフォルトの `allowlist` 値であるため、次のものは同等です。
+`src` 値について特に言及する価値があります。上記で述べたように、この許可リスト値を使用すると、 {{HTMLElement('iframe','src','#属性')}} 属性の URL と同じオリジンから読み込まれた文書である限り、関連付けられた機能がこの `<iframe>` で許可されることになります。この値は、明示的な許可リスト値を指定せずに `allow` に列挙された機能のデフォルト値であるため、次のものは同等です。
 
 ```html
 <iframe src="https://example.com" allow="geolocation 'src'"></iframe>
@@ -376,7 +403,7 @@ navigator.geolocation.getCurrentPosition(
 ```
 
 > [!NOTE]
-> Chromeにおける違反レポートのサーバー側シリアライズでは、サーバーレポートの `body` 内の機能名として、[`featureId`](/ja/docs/Web/API/PermissionsPolicyViolationReport#featureid) ではなく `policyId` が使用されます。
+> Chrome における違反レポートのサーバー側シリアライズでは、サーバーレポートの `body` 内の機能名として、[`featureId`](/ja/docs/Web/API/PermissionsPolicyViolationReport#featureid) ではなく `policyId` が使用されます。
 > [`ReportingObserver`](/ja/docs/Web/API/ReportingObserver) によって返される {{domxref("PermissionsPolicyViolationReport")}} は、仕様に準拠しています。
 
 ## 仕様書

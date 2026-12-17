@@ -1,9 +1,9 @@
 ---
-title: HTML itemref グローバル属性
+title: "`itemref` グローバル属性"
 short-title: itemref
 slug: Web/HTML/Reference/Global_attributes/itemref
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 [`itemscope`](/ja/docs/Web/HTML/Reference/Global_attributes/itemscope) 属性を持つ要素の子孫でないプロパティは、[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes) **`itemref`** を使用してアイテムに関連付けることができます。

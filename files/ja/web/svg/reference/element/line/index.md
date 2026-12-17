@@ -2,10 +2,10 @@
 title: <line>
 slug: Web/SVG/Reference/Element/line
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<line>`** は [SVG](/ja/docs/Web/SVG) の要素で、 SVG の基本図形であり、2 つの点をつなぐ直線を作成するために使用します。
+**`<line>`** は [SVG](/ja/docs/Web/SVG) の要素で、2 つの点をつなぐ直線を作成するために使用する SVG の基本図形です。
 
 ## 使用コンテキスト
 
@@ -13,21 +13,32 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
+
 - {{SVGAttr('x1')}}
   - : 線の始点の X 座標を定義します。
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _既定値_: `0`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr('x2')}}
   - : 線の終点の X 座標を定義します。
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _既定値_: `0`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr('y1')}}
   - : 線の始点の Y 座標を定義します。
-    _Value type_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _既定値_: `0`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr('y2')}}
   - : 線の終点の Y 座標を定義します。
-    _Value type_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _既定値_: `0`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage) | [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr("pathLength")}}
   - : パス全体の長さをユーザーの単位で定義します。
-    _Value type_: [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _既定値_: _none_; _アニメーション_: **可**
+    _値の型_: [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: なし; _アニメーション_: **可**
 
 ## DOM インターフェイス
 

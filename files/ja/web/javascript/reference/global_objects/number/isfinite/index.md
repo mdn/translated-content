@@ -3,10 +3,10 @@ title: Number.isFinite()
 short-title: isFinite()
 slug: Web/JavaScript/Reference/Global_Objects/Number/isFinite
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Number.isFinite()`** は静的メソッドで、渡された値が有限数であるかどうかを判断します。すなわち、指定された値が数値型であり、その数値が正の無限大 ({{jsxref("Infinity")}})、負の無限大 (`Infinity`)、非数 ({{jsxref("NaN")}}) のどれでもないことをチェックします。
+**`Number.isFinite()`** は静的メソッドで、渡された値が有限数であるかどうかを判断します。すなわち、指定された値が数値型であり、その数値が正の無限大 ({{jsxref("Infinity")}})、負の `Infinity`、非数 ({{jsxref("NaN")}}) のいずれでもないことをチェックします。
 
 {{InteractiveExample("JavaScript デモ: Number.isFinite()")}}
 
@@ -70,7 +70,7 @@ Number.isFinite(null); // false
 
 ## 関連情報
 
-- [`Number.isFinite` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-number)
+- [`Number.isFinite` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims による `Number.isFinite` のポリフィル](https://www.npmjs.com/package/number.isfinite)
 - {{jsxref("Number")}}
 - {{jsxref("isFinite()")}}

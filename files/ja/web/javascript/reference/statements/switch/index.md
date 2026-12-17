@@ -2,7 +2,7 @@
 title: switch
 slug: Web/JavaScript/Reference/Statements/switch
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`switch`** 文は[式](/ja/docs/Web/JavaScript/Guide/Expressions_and_operators)を評価して、一連の `case` 節に対してその式の値を照合し、最初に値が一致した `case` 節の後の[文](/ja/docs/Web/JavaScript/Reference/Statements)を、`break` 文に出会うまで実行します。一致した `case` の後にある文も同様に実行します。`switch` 文の `default` 節には、 `case` が式の値と一致しない場合にジャンプします。
@@ -10,18 +10,18 @@ l10n:
 {{InteractiveExample("JavaScript デモ: switch 文", "taller")}}
 
 ```js interactive-example
-const expr = "Papayas";
+const expr = "パパイヤ";
 switch (expr) {
-  case "Oranges":
-    console.log("Oranges are $0.59 a pound.");
+  case "オレンジ":
+    console.log("オレンジは 1 ポンド 0.59 ドルです。");
     break;
-  case "Mangoes":
-  case "Papayas":
-    console.log("Mangoes and papayas are $2.79 a pound.");
-    // 予想される結果: "Mangoes and papayas are $2.79 a pound."
+  case "マンゴー":
+  case "パパイヤ":
+    console.log("マンゴーとパパイヤは 1 ポンド 2.79 ドルです。");
+    // 予想される結果: "マンゴーとパパイヤは 1 ポンド 2.79 ドルです。"
     break;
   default:
-    console.log(`Sorry, we are out of ${expr}.`);
+    console.log(`申し訳ありません。${expr}は在庫切れです。`);
 }
 ```
 
@@ -50,7 +50,7 @@ switch (expression) {
 
 ## 解説
 
-`switch` 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の `case` 節を（[厳密等価演算子](/ja/docs/Web/JavaScript/Reference/Operators/Strict_equality)を使用して）探し、その節の後の文をすべて実行します。
+`switch` 文はまず始めに式を評価します。次に、式が入力式の結果と評価される値が等しい最初の `case` 節を（[厳密等価演算子](/ja/docs/Web/JavaScript/Reference/Operators/Strict_equality)を使用して）探し、その句へ実行を移し、その句に続く文をすべて実行します。
 
 節の式は必要なときにしか評価されません。一致する `case` 節がすでに見つかっている場合、以降の `case` 節の式は評価されません。これは、[落下](#中断と落下)が発生した場合にも同様です。
 
@@ -76,7 +76,7 @@ switch (foo) {
   case -1:
     console.log("negative 1");
     break;
-  case 0: // foo の値はこの式に一致します。実行はここから始まります。
+  case 0: // foo の値はこの基準に一致します。実行はここから始まります。
     console.log(0);
   // break を忘れています。実行は落下します。
   case 1: // 'case 0:' に break 文がないので、同様に実行されます。
@@ -142,31 +142,31 @@ switch (action) {
 
 ### switch の使用
 
-次の例では、 `expr` が `Bananas` と評価された場合、プログラムは `case 'Bananas'` で値に一致し、関連付けられた文を実行します。 `break` と遭遇したとき、プログラムは `switch` から抜け出し、 `switch` に続く文を実行します。 `break` が省略された場合は、 `case 'Cherries'` に対する文も実行されます。
+次の例では、`expr` が `バナナ` と評価された場合、プログラムは `case 'バナナ'` で値に一致し、関連付けられた文を実行します。`break` に遭遇すると、プログラムは `switch` から抜け出し、`switch` に続く文を実行します。`break` が省略された場合は、`case 'さくらんぼ'` に対する文も実行されます。
 
 ```js
 switch (expr) {
-  case "Oranges":
-    console.log("Oranges are $0.59 a pound.");
+  case "オレンジ":
+    console.log("オレンジは 1 ポンド 0.59 ドルです。");
     break;
-  case "Apples":
-    console.log("Apples are $0.32 a pound.");
+  case "りんご":
+    console.log("りんごは 1 ポンド 0.32 ドルです。");
     break;
-  case "Bananas":
-    console.log("Bananas are $0.48 a pound.");
+  case "バナナ":
+    console.log("バナナは 1 ポンド 0.48 ドルです。");
     break;
-  case "Cherries":
-    console.log("Cherries are $3.00 a pound.");
+  case "さくらんぼ":
+    console.log("さくらんぼは 1 ポンド 3 ドルです。");
     break;
-  case "Mangoes":
-  case "Papayas":
-    console.log("Mangoes and papayas are $2.79 a pound.");
+  case "マンゴー":
+  case "パパイヤ":
+    console.log("マンゴーとパパイヤは 1 ポンド 2.79 ドルです。");
     break;
   default:
-    console.log(`Sorry, we are out of ${expr}.`);
+    console.log(`申し訳ありません。${expr}は在庫切れです。`);
 }
 
-console.log("Is there anything else you'd like?");
+console.log("ほかにご注文はありますか？");
 ```
 
 ### case の間に default を置いた場合

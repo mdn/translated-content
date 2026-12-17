@@ -3,7 +3,7 @@ title: "CSS: コンテンツのスタイル設定"
 short-title: コンテンツのスタイル設定
 slug: Learn_web_development/Getting_started/Your_first_website/Styling_the_content
 l10n:
-  sourceCommit: b5ee197a87ea18acbc4dd9544efa8c0e46253785
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/Creating_the_content", "Learn_web_development/Getting_started/Your_first_website/Adding_interactivity", "Learn_web_development/Getting_started/Your_first_website")}}
@@ -132,7 +132,7 @@ p,
 この CSS ルールには、特定の HTML 要素を選択する**要素**（または**要素型**）セレクターが含まれています。同時に、このチュートリアルの残りの部分とは関係のない、他の 2 種類のセレクターも記載されています。それらの機能について知りたい場合は、[基本的なセレクター](/ja/docs/Learn_web_development/Core/Styling_basics/Basic_selectors)のガイドをご覧ください。
 
 > [!NOTE]
-> Scrimba の [Write your first lines of CSS!](https://scrimba.com/the-frontend-developer-career-path-c0j/~015?via=mdn) <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup> は、CSS の構文について、有益な対話的な入門ガイドを提供しています。
+> Scrimba の [Write your first lines of CSS!](https://scrimba.com/frontend-path-c0j/~015?via=mdn) <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup> は、CSS の構文について、有益な対話的な入門ガイドを提供しています。
 
 ## テキストの改善
 

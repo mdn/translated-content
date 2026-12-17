@@ -1,13 +1,15 @@
 ---
-title: ServiceWorker.state
+title: "ServiceWorker: state プロパティ"
+short-title: state
 slug: Web/API/ServiceWorker/state
 l10n:
-  sourceCommit: 4ba12fec878a1f941492ada3edd467bfd76532cf
+  sourceCommit: c29cee3dcb0d0e66093dd0c18aa82e0eab9d6d14
 ---
 
-{{APIRef("Service Workers API")}}
+{{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
-**`state`** は {{domxref("ServiceWorker")}} インターフェイスの読み取り専用プロパティで、サービスワーカーの現在の状態を表す文字列を返します。読み込みプロパティである は service worker の現在の状態を表す文字列を返します。これは、`parsed`、`installing`、`installed`、`activating`、`activated`、`redundant` の何れかです。
+**`state`** は {{domxref("ServiceWorker")}} インターフェイスの読み取り専用プロパティで、サービスワーカーの現在の状態を表す文字列を返します。
+これは、`parsed`、`installing`、`installed`、`activating`、`activated`、`redundant` のいずれかです。
 
 ## 値
 
@@ -15,7 +17,7 @@ l10n:
 
 - `"parsed"`
   - : サービスワーカーがダウンロードされ、実行可能であることが確認された後の初期状態です。
-    サービスワーカーがこの状態に更新されることはないので、{{DOMxRef("ServiceWorker.statechange_event")}} の値になることはありません。
+    サービスワーカーがこの状態に更新されることはないので、{{DOMxRef("ServiceWorker.statechange_event", "statechange")}} イベントの値になることはありません。
 - `"installing"`
   - : この状態のサービスワーカーは、インストール中のワーカーとみなされます。この状態の間、{{DOMxRef("ExtendableEvent.waitUntil()")}} は `install` イベントハンドラーの中で呼び出され、渡されたプロミスが正常に解決されるまでインストール中のワーカーを延長することができます。これは主に、コアキャッシュがすべて投入されるまでサービスワーカーがアクティブにならないようにするために使用します。
 - `"installed"`
@@ -29,7 +31,7 @@ l10n:
 
 ## 例
 
-このコードスニペットは、[サービスワーカーの登録イベントサンプル](https://github.com/GoogleChrome/samples/blob/gh-pages/service-worker/registration-events/index.html)（[ライブデモ](https://googlechrome.github.io/samples/service-worker/registration-events/)）に掲載されています。このコードは、{{domxref("ServiceWorker.state")}} の変化を待ち受け、その値を返しています。
+このコードスニペットは、[サービスワーカーの登録イベントサンプル](https://github.com/GoogleChrome/samples/blob/gh-pages/service-worker/registration-events/index.html)（[ライブデモ](https://googlechrome.github.io/samples/service-worker/registration-events/)）に掲載されています。このコードは、`ServiceWorker.state` の変化を待ち受け、その値を返しています。
 
 ```js
 let serviceWorker;

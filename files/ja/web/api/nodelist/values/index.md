@@ -3,18 +3,23 @@ title: "NodeList: values() メソッド"
 short-title: values()
 slug: Web/API/NodeList/values
 l10n:
-  sourceCommit: 312081aabba3885b35a81107b3c2fc53428896c5
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("DOM")}}
 
-**`NodeList.values()`** メソッドは、このオブジェクトに含まれるすべての値を走査することができる{{jsxref("Iteration_protocols",'イテレーター')}}を返します。値は {{domxref("Node")}} です。
+**`NodeList.values()`** メソッドは、このオブジェクトに含まれるすべての値を走査することができる{{jsxref("Iteration_protocols",'イテレーター')}}を返します。
+値は {{domxref("Node")}} です。
 
 ## 構文
 
 ```js-nolint
 values()
 ```
+
+### 引数
+
+なし。
 
 ## 返値
 
@@ -48,12 +53,16 @@ for (const value of list.values()) {
 <span>
 ```
 
+## 仕様書
+
+{{Specifications}}
+
 ## ブラウザーの互換性
 
 {{Compat}}
 
 ## 関連情報
 
-- [Polyfill of `NodeList.prototype.values` in `core-js`](https://github.com/zloirock/core-js#iterable-dom-collections)
+- [`NodeList.prototype.values` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>
 - {{domxref("Node")}}
 - {{domxref("NodeList")}}

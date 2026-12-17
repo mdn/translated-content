@@ -3,7 +3,7 @@ title: RegExp.prototype[Symbol.matchAll]()
 short-title: "[Symbol.matchAll]()"
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.matchAll
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`[Symbol.matchAll]()`** は {{jsxref("RegExp")}} インスタンスのメソッドで、 [`String.prototype.matchAll`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) がどのように動作するのかを指定します。
@@ -39,11 +39,11 @@ regexp[Symbol.matchAll](str)
 
 ### 返値
 
-一致したものを表す[反復可能なイテレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator)（再起動不可）です。それぞれの一致部分は {{jsxref("RegExp.prototype.exec()")}} の返値と同じ形の配列です。
+一致したものを表す[反復可能なイテレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator)です。再起動はできません。それぞれの一致部分は {{jsxref("RegExp.prototype.exec()")}} の返値と同じ形の配列です。
 
 ## 解説
 
-このメソッドは内部的に {{jsxref("String.prototype.matchAll()")}} を呼び出します。例えば、以下の 2 つの例は同じ結果を返します。
+このメソッドは、`RegExp` サブクラス内で `matchAll()` の動作をカスタマイズするために存在します。{{jsxref("String.prototype.matchAll()")}} で内部的に呼び出されます。例えば、以下の 2 つの例は同じ結果を返します。
 
 ```js
 "abc".matchAll(/a/g);
@@ -51,7 +51,7 @@ regexp[Symbol.matchAll](str)
 /a/g[Symbol.matchAll]("abc");
 ```
 
-[`Symbol.split`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.split) と同様、 `[Symbol.matchAll]()` は [`Symbol.species`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.species) を使用して新しい正規表現を作成するところから始め、何があっても元の正規表現を変更することを避けます。 [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) は元の正規表現の値から始まります。
+[`Symbol.split`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.split) と同様、`[Symbol.matchAll]()` は [`Symbol.species`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.species) を使用して新しい正規表現を作成するところから始め、元の正規表現が変更されないようにします。コンストラクターには `this` と元のフラグが渡されます。[`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) は元の正規表現の値から始まります。
 
 ```js
 const regexp = /[a-c]/g;
@@ -61,16 +61,7 @@ Array.from(str.matchAll(regexp), (m) => `${regexp.lastIndex} ${m[0]}`);
 // [ "1 b", "1 c" ]
 ```
 
-入力がグローバル正規表現であるかどうかの検証は [`String.prototype.matchAll()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) で行われます。`[Symbol.matchAll]()` は入力を検証しません。正規表現がグローバルでない場合、返されたイテレーターは [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) の結果を一度返し、その後 `undefined` を返します。正規表現がグローバルである場合、返されたイテレーターの `next()` メソッドが呼び出されるたびに、正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) を呼び出し、結果を返します。
-
-正規表現が粘着的でグローバルな場合、粘着的な照合を行います。つまり `lastIndex` 以降は照合しません。
-
-```js
-console.log(Array.from("ab-c".matchAll(/[abc]/gy)));
-// [ [ "a" ], [ "b" ] ]
-```
-
-現在の照合が空文字列の場合、[`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) が進みます。正規表現に [`u`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) フラグがある場合、Unicode コードポイント 1 つ分進みます。
+正規表現がグローバル（`g` フラグ付き）である場合、返されたイテレーターの `next()` メソッドが呼び出されるたびに、正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) が呼び出され、結果が返されます。現在の照合が空文字列の場合、[`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) は進みます。正規表現に [`u`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) フラグがある場合、Unicode コードポイント 1 つ分進み、そうでなければ UTF-16 コード単位 1 つ分進みます。
 
 ```js
 console.log(Array.from("😄".matchAll(/(?:)/g)));
@@ -80,7 +71,14 @@ console.log(Array.from("😄".matchAll(/(?:)/gu)));
 // [ [ "" ], [ "" ] ]
 ```
 
-このメソッドは {{jsxref("RegExp")}} サブクラスで `matchAll()` の動作をカスタマイズするために存在します。
+正規表現がグローバルでない場合、返されたイテレーターは [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) の結果を一度返し、その後完了します（入力がグローバル正規表現であるかどうかの検証は [`String.prototype.matchAll()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/matchAll) で行われます。`[Symbol.matchAll]()` は `this` のフラグを検証しません）。
+
+正規表現が粘着的かつグローバルな場合、粘着的な照合を行います。つまり、`lastIndex` 以降の照合は行われません。
+
+```js
+console.log(Array.from("ab-c".matchAll(/[abc]/gy)));
+// [ [ "a" ], [ "b" ] ]
+```
 
 ## 例
 
@@ -132,7 +130,7 @@ console.log(result[1]);
 
 ## 関連情報
 
-- [`RegExp.prototype[Symbol.matchAll]` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`RegExp.prototype[Symbol.matchAll]` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `RegExp.prototype[Symbol.matchAll]` のポリフィル](https://www.npmjs.com/package/string.prototype.matchall)
 - {{jsxref("String.prototype.matchAll()")}}
 - [`RegExp.prototype[Symbol.match]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match)

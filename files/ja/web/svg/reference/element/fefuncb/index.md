@@ -2,14 +2,31 @@
 title: <feFuncB>
 slug: Web/SVG/Reference/Element/feFuncB
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<feFuncB>`** [SVG](/ja/docs/Web/SVG) フィルタープリミティブは、その親要素である {{SVGElement("feComponentTransfer")}} の入力グラフィックの青成分に対する変換関数を定義します。
+**`<feFuncB>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、その親要素である {{SVGElement("feComponentTransfer")}} の入力グラフィックの青成分に対する変換関数を定義します。
 
 ## 使用コンテキスト
 
 {{svginfo}}
+
+## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
+
+- {{SVGAttr("type")}}
+- {{SVGAttr("tableValues")}}
+- {{SVGAttr("slope")}}
+- {{SVGAttr("intercept")}}
+- {{SVGAttr("amplitude")}}
+- {{SVGAttr("exponent")}}
+- {{SVGAttr("offset")}}
 
 ## DOM インターフェイス
 

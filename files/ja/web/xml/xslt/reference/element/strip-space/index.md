@@ -2,7 +2,7 @@
 title: <xsl:strip-space>
 slug: Web/XML/XSLT/Reference/Element/strip-space
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:strip-space>` 要素は、空白を削除する必要があるソース文書内の要素を定義します。

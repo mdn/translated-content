@@ -3,7 +3,7 @@ title: Constructeur Intl.ListFormat()
 short-title: Intl.ListFormat()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/ListFormat/ListFormat
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 Le constructeur **`Intl.ListFormat()`** crée des objets {{JSxRef("Intl.ListFormat")}}.
@@ -46,7 +46,7 @@ new Intl.ListFormat(locales, options)
 ### Paramètres
 
 - `locales` {{Optional_Inline}}
-  - : A string with a {{Glossary("BCP 47 language tag")}} or an {{JSxRef("Intl.Locale")}} instance, or an array of such locale identifiers. The runtime's default locale is used when `undefined` is passed or when none of the specified locale identifiers is supported. For the general form and interpretation of the `locales` argument, see [the parameter description on the `Intl` main page](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument).
+  - : Une chaîne de caractères avec un {{Glossary("BCP 47 language tag")}} ou une instance de {{JSxRef("Intl.Locale")}}, ou un tableau de tels identifiants de locale. La locale par défaut du moteur d'exécution est utilisée lorsque `undefined` est passé ou lorsqu'aucun des identifiants de locale définis n'est pris en charge. Pour la forme générale et l'interprétation de l'argument `locales`, voir [la description du paramètre sur la page principale de `Intl`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument).
 - `options` {{Optional_Inline}}
   - : Un objet contenant les propriétés suivantes, dans l'ordre dans lequel elles sont récupérées (toutes sont optionnelles)&nbsp;:
     - `localeMatcher`
@@ -109,7 +109,7 @@ console.log(new Intl.ListFormat("en-US", { type: "conjunction" }).format(list));
 
 ### Formatage d'unités
 
-Utilisez `style: "unit"` pour formater les éléments de la liste comme une unité composée. En fait, {{JSxRef("Intl.DurationFormat")}} utilise le formatage de liste de type unité en interne pour formater les durées.
+Utilisez `type: "unit"` pour formater les éléments de la liste comme une unité composée. En fait, {{JSxRef("Intl.DurationFormat")}} utilise le formatage de liste de type unité en interne pour formater les durées.
 
 ```js
 const marathon = [
@@ -160,7 +160,7 @@ const marathon = [
 
 function formatDistance(locale, distance, style) {
   return new Intl.ListFormat(locale, { type: "unit", style }).format(
-    marathon.map((component) =>
+    distance.map((component) =>
       component[0].toLocaleString(locale, {
         style: "unit",
         unit: component[1],
@@ -192,7 +192,7 @@ console.log(formatter.format(words.toReversed()));
 // indomable y fuerte
 ```
 
-L'algorithme utilisé pour déterminer la conjonction n'est pas parfait (par exemple, il ne peut pas toujours déterminer la prononciation d'un mot à partir de son orthographe), mais il devrait fonctionner dans la plupart des cas.
+L'algorithme utilisé pour déterminer la conjonction n'est pas parfait (par exemple, il ne peut pas toujours déterminer la prononciation d'un mot à partir de son orthographe), mais il doit fonctionner dans la plupart des cas.
 
 ## Spécifications
 

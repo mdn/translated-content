@@ -1,13 +1,12 @@
 ---
-title: corner-top-shape
+title: "`corner-top-shape` プロパティ"
+short-title: corner-top-shape
 slug: Web/CSS/Reference/Properties/corner-top-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
 
-{{SeeCompatTable}}
-
-**`corner-top-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスの下端の両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
+**`corner-top-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスの上端の両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
 全体的な角の形状の解説と複数の例については、{{cssxref("corner-shape")}} 一括指定プロパティページを参照してください。
 

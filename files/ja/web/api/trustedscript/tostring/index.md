@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("Trusted Types API")}}{{AvailableInWorkers}}
 
-**`toString()`** は {{domxref("TrustedScript")}} インターフェイスのメソッドで、[注入先](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)へ安全に挿入できる文字列を返します。
+**`toString()`** は {{domxref("TrustedScript")}} インターフェイスのメソッドで、[インジェクションシンク](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)へ安全に挿入できる文字列を返します。
 
 ## 構文
 

@@ -2,7 +2,7 @@
 title: <stop>
 slug: Web/SVG/Reference/Element/stop
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<stop>`** は [SVG](/ja/docs/Web/SVG) の要素で、グラデーションで使用する色とその位置を定義します。この要素は常に {{SVGElement("linearGradient")}} または {{SVGElement("radialGradient")}} 要素の子要素です。
@@ -12,6 +12,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("offset")}}
   - : この属性は、グラデーションベクトルに沿って配置される色経由点の位置を定義します。

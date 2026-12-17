@@ -3,7 +3,7 @@ title: "Document : évènement pointerlockchange"
 short-title: pointerlockchange
 slug: Web/API/Document/pointerlockchange_event
 l10n:
-  sourceCommit: f5e710f5c620c8d3c8b179f3b062d6bbdc8389ec
+  sourceCommit: 1c322acc575d927494ecff49c04159ba34aec781
 ---
 
 {{APIRef("Pointer Lock API")}}
@@ -16,11 +16,15 @@ Cet évènement n'est pas annulable et ne se propage pas.
 
 ## Syntaxe
 
-Utiliser le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définir une propriété de gestionnaire d'évènement.
+Utiliser le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("pointerlockchange", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènement](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onpointerlockchange = (event) => { }
 ```
 
@@ -33,7 +37,7 @@ Un objet {{DOMxRef("Event")}} générique.
 Utilisation de `addEventListener()`&nbsp;:
 
 ```js
-addEventListener("pointerlockchange", (event) => {
+document.addEventListener("pointerlockchange", (event) => {
   if (document.pointerLockElement)
     console.log(
       "Le pointeur est verrouillé sur :",
@@ -45,7 +49,7 @@ addEventListener("pointerlockchange", (event) => {
 });
 ```
 
-Utilisation de la propriété de gestionnaire d'évènement `onpointerlockchange`&nbsp;:
+Utilisation de la propriété de gestionnaire d'évènement `onpointerlockchange` (mais notez que cela remplace les autres écouteurs d'évènements ajoutés en utilisant `onpointerlockchange`, le cas échéant)&nbsp;:
 
 ```js
 document.onpointerlockchange = (event) => {

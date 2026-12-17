@@ -3,10 +3,10 @@ title: Iterator.zipKeyed()
 short-title: zipKeyed()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/zipKeyed
 l10n:
-  sourceCommit: c534ba0cb925657de5e99ab8c540eae31afd9382
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{JSRef}}{{SeeCompatTable}}
+{{JSRef}}
 
 **`Iterator.zipKeyed()`** は静的メソッドで、複数の反復可能オブジェクトから要素を集約した新しい {{jsxref("Iterator")}} オブジェクトを生成します。これは本質的に入力反復可能オブジェクトを「まとめ」、それらを同時に反復処理できるようにします。
 
@@ -22,12 +22,12 @@ Iterator.zipKeyed(iterables, options)
 ### 引数
 
 - `iterables`
-  - : オブジェクト。それぞれのプロパティのキーは、結果オブジェクトのキーとして使用されます。プロパティの値は、[反復可能](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#反覆可能プロトコル)プロトコルを実装しているか、それが不可能な場合は[イテレーター](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#イテレータープロトコル)プロトコルを実装している必要があります。これらの反復可能オブジェクトは無限でも構いません。文字列は拒否されます。文字列をまとめるには、 {{jsxref("Iterator.from()")}} を使用して明示的に反復可能オブジェクトに変換してください。
+  - : オブジェクト。それぞれのプロパティのキーは、結果オブジェクトのキーとして使用されます。プロパティの値は、[反復可能プロトコル](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#反復可能プロトコル)を実装しているか、それが不可能な場合は[イテレータープロトコル](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#イテレータープロトコル)を実装している必要があります。これらの反復可能オブジェクトは無限でも構いません。文字列は拒否されます。文字列をまとめるには、{{jsxref("Iterator.from()")}} を使用して明示的に反復可能オブジェクトに変換してください。
 - `options` {{optional_inline}}
   - : 入力したものの長さが一致しない場合の挙動を指定するオブジェクト。以下のプロパティを持つことができます。
     - `mode` {{optional_inline}}
       - : 以下のいずれかです。
-        - `"shortest"` （デフォルト）: 結果として生成されるイテレーターは、いずれか一方の入力反復可能オブジェクトが枯渇した時点で停止します。
+        - `"shortest"`（デフォルト）: 結果として生成されるイテレーターは、いずれか一方の入力反復可能オブジェクトが枯渇した時点で停止します。
         - `"longest"`: 生成されたイテレーターは、すべての入力反復可能オブジェクトが枯渇した時点で停止します。短い反復可能オブジェクトからの欠落値は、`padding` オプションに従って埋められます。
         - `"strict"`: すべての反復可能オブジェクトが同時に終了しなければ {{jsxref("TypeError")}} が発生します。
     - `padding` {{optional_inline}}
@@ -59,7 +59,7 @@ Iterator.zipKeyed(iterables, options)
 ({ a: a3, b: b3, c: c3 });
 ```
 
-最初の 3 つのオブジェクトが反復処理された後、入力反復可能オブジェクト `b` は 4 回目の `next()` 呼び出しで終了します。つまり `{ done: true }` を返します。その後何が起こるかは `mode` オプションによって異なります。`mode`が `"shortest"` （デフォルト）の場合、結果のイテレーターはここで停止します。他の 2 つの入力イテレーターは[閉じられた状態](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#errors_during_iteration)になります。`mode` が `"strict"` の場合、2 番目のイテレータが結果 `{ done: true }` を生成した時点で他の 2 つの反復可能オブジェクトが完了していないため、エラーが発生します。`mode` が `"longest"` の場合、結果のイテレーターはオブジェクトの生成を続け、不足している値を埋めます。例えば、`padding` が指定されていない場合、デフォルトは `undefined` になります。
+最初の 3 つのオブジェクトが反復処理された後、入力反復可能オブジェクト `b` は 4 回目の `next()` 呼び出しで終了します。つまり `{ done: true }` を返します。その後何が起こるかは `mode` オプションによって異なります。`mode` が `"shortest"`（デフォルト）の場合、結果のイテレーターはここで停止します。他の 2 つの入力イテレーターは[閉じられた状態](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#反復処理中のエラー)になります。`mode` が `"strict"` の場合、一方の反復可能オブジェクトが結果 `{ done: true }` を生成した時点で他の 2 つの反復可能オブジェクトが完了していないため、エラーが発生します。`mode` が `"longest"` の場合、結果のイテレーターはオブジェクトの生成を続け、不足している値を埋めます。例えば、`padding` が指定されていない場合、デフォルトは `undefined` になります。
 
 ```js
 ({ a: a4, b: undefined, c: c4 });
@@ -108,7 +108,7 @@ for (const { name, age, city } of Iterator.zipKeyed(table)) {
 
 ## 関連情報
 
-- [`Iterator.zipKeyed` のポリフィル (`core-js`)](https://core-js.io/docs/features/proposals/joint-iteration)
+- [`Iterator.zipKeyed` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.zipKeyed` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.zip()")}}

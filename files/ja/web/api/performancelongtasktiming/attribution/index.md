@@ -3,7 +3,7 @@ title: PerformanceLongTaskTiming.attribution
 slug: Web/API/PerformanceLongTaskTiming/attribution
 ---
 
-{{SeeCompatTable}}{{APIRef("Long Tasks")}}
+{{SeeCompatTable}}{{APIRef("Performance API")}}
 
 {{domxref("PerformanceLongTaskTiming")}} インターフェイスの **`attribution`** 読み取り専用プロパティは、{{domxref('TaskAttributionTiming')}} インスタンスのシーケンスを返します。
 

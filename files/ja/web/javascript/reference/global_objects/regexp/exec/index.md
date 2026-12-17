@@ -3,7 +3,7 @@ title: RegExp.prototype.exec()
 short-title: exec()
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/exec
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`exec()`** は {{jsxref("RegExp")}} インスタンスのメソッドで、指定された文字列の中でこの正規表現と一致するものを検索し、その結果の配列、または [`null`](/ja/docs/Web/JavaScript/Reference/Operators/null) を返します。
@@ -48,13 +48,13 @@ exec(str)
 - `indices` {{optional_inline}}
   - : このプロパティは [`d`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/hasIndices) フラグが設定されている場合にのみ存在します。これは配列で、それぞれの要素は部分文字列の一致した境界を表します。この配列のそれぞれの要素のインデックスは `exec()` が返す配列の中の一致する部分文字列のインデックスに対応します。言い換えれば、最初の `indices` 項目は照合する文字列全体を表し、2 つ目の `indices` 項目は最初のキャプチャグループなどを表します。各項目自身は 2 要素の配列で、最初の数字は一致の開始インデックスを表し、2 つ目の数字はその終了インデックスを表します。
 
-    配列 `indices` にはさらに `groups` プロパティがあり、すべての名前付きキャプチャグループの [`null` プロトタイプオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object#null-prototype_objects)を保持します。キーはキャプチャグループの名前であり、それぞれの値は 2 つ要素の配列で、最初の数字はキャプチャグループの始めるインデックス、 2 つ目の数字は終わりのインデックスです。正規表現に名前付きキャプチャグループが含まれていない場合、 `groups` は `undefined` となります。
+    配列 `indices` にはさらに `groups` プロパティがあり、すべての名前付きキャプチャグループの [`null` プロトタイプオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object#null-prototype_objects)を保持します。キーはキャプチャグループの名前であり、それぞれの値は 2 つの要素を持つ配列で、最初の数字はキャプチャグループの先頭インデックス、2 つ目の数字は末尾インデックスです。正規表現に名前付きキャプチャグループが含まれていない場合、`groups` は `undefined` となります。
 
 ## 解説
 
-JavaScript の {{jsxref("RegExp")}} オブジェクトは、 [global](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/global) または [sticky](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky) フラグが設定されている場合（例えば `/foo/g` や `/foo/y`）は**ステートフル**になります。これは前回の一致位置を [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) に格納します。これを内部的に使用することで、 `exec()` はテキストの文字列内で（キャプチャグループのある）複数の一致を反復処理することができます。これは単なる文字列の一致を取得する {{jsxref("String.prototype.match()")}} とは対照的です。
+JavaScript の {{jsxref("RegExp")}} オブジェクトは、[global](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/global) または [sticky](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky) フラグが設定されている場合（例えば `/foo/g` や `/foo/y`）は**状態を持つ**ものになります。これは前回の一致位置を [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) に格納します。これを内部的に使用することで、`exec()` は文字列内の（キャプチャグループを持つ）複数の一致を反復処理できます。これは単に一致した文字列を取得する {{jsxref("String.prototype.match()")}} とは対照的です。
 
-`exec()` を使用する場合、グローバルフラグは sticky フラグが設定されているときには影響しません。照合は常に粘着的に行われます。
+`exec()` を使用する場合、sticky フラグが設定されているときはグローバルフラグは影響しません。照合は常に粘着的に行われます。
 
 `exec()` は正規表現のプリミティブメソッドです。他の多くの正規表現メソッドは、内部的に `exec()` を呼び出します。これは [`[Symbol.replace]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.replace) のような文字列のメソッドからも呼び出されます。`exec()` 自体は強力ですが（そして最も効率的です）、多くの場合、最も明確に意図を伝えるものではありません。
 
@@ -62,7 +62,7 @@ JavaScript の {{jsxref("RegExp")}} オブジェクトは、 [global](/ja/docs/W
 - グローバル正規表現のすべての出現を探す場合で、キャプチャグループのような情報が不要な場合は、代わりに {{jsxref("String.prototype.match()")}} を使用してください。さらに、 {{jsxref("String.prototype.matchAll()")}} は、一致した文字列を反復処理することで、（キャプチャグループを持つ）文字列の複数の部分の照合を簡略化するのに役立ちます。
 - 文字列内の位置のインデックスを知るため照合する場合は、代わりに{{jsxref("String.prototype.search()")}}メソッドを使用してください。
 
-`exec()`は、上記のいずれの方法でも容易に実現できない複雑な操作に有用です。特に、手動で [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を調整する必要がある場合に頻繁に使用されます。（{{jsxref("String.prototype.matchAll()")}} は正規表現をコピーするため、`matchAll` の反復処理中に `lastIndex` を変更しても反復処理には影響しません。）その一例については、[`lastIndex` の巻き戻し](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex#lastindex_の巻き戻し) を参照してください。
+`exec()` は、上記のいずれの方法でも簡単には実現できない複雑な操作に有用です。特に、手動で [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を調整する必要がある場合に頻繁に使用されます。（{{jsxref("String.prototype.matchAll()")}} は正規表現をコピーするため、`matchAll` の反復処理中に `lastIndex` を変更しても反復処理には影響しません。）その一例については、[`lastIndex` の巻き戻し](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex#lastindex_の巻き戻し)を参照してください。
 
 ## 例
 
@@ -146,5 +146,6 @@ console.log(matches[1]);
 
 ## 関連情報
 
+- [`RegExp.prototype.exec` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)ガイド
 - {{jsxref("RegExp")}}

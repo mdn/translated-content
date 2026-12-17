@@ -3,10 +3,10 @@ title: "Window: self プロパティ"
 short-title: self
 slug: Web/API/Window/self
 l10n:
-  sourceCommit: cc070123f72376faec06e36622c4fc723a75325f
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
 **`Window.self`** 読み取り専用プロパティは、{{glossary("WindowProxy")}} のように、ウィンドウ自身を返します。`window` オブジェクトでドット表記法 (つまり、`window.self`) を使用して使うことも、単独 (`self`) で使うこともできます。単独表記法を使用する利点は、{{domxref("Worker", "ウェブワーカー")}}のようなウィンドウコンテキスト以外にも同様の表記法が存在することです。`self` を使用することで、ウィンドウコンテキスト (`self` は `window.self` として解決されます) だけでなく、ワーカーコンテキスト (`self` は {{domxref("WorkerGlobalScope.self")}} として解決されます) でも機能するようにグローバルスコープを参照できます。
 
@@ -42,6 +42,7 @@ const w4 = window.self;
 
 {{Compat}}
 
-## 関連
+## 関連情報
 
+- [`self` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/self)
 - この `Worker` は {{domxref("WorkerGlobalScope.self")}} と同等

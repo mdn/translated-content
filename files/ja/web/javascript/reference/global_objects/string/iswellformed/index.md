@@ -3,7 +3,7 @@ title: String.prototype.isWellFormed()
 short-title: isWellFormed()
 slug: Web/JavaScript/Reference/Global_Objects/String/isWellFormed
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`isWellFormed()`** は {{jsxref("String")}} 値のメソッドで、この文字列に[孤立サロゲート](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_文字、unicode_コードポイント、書記素クラスター)があるかどうかを示す論理値を返します。
@@ -26,7 +26,7 @@ isWellFormed()
 
 JavaScript の文字列は UTF-16 エンコードです。UTF-16 エンコーディングには「サロゲートペア」の概念があり、[UTF-16 文字、Unicode コードポイント、書記素クラスター](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_文字、unicode_コードポイント、書記素クラスター)の節で詳しく紹介されています。
 
-`isWellFormed()` を使うと、文字列が整形式であるかどうか（つまり、孤立サロゲートを含まないかどうか）をテストすることができます。 カスタム実装と比べると、`isWellFormed()` は、エンジンが文字列の内部表現に直接アクセスできるので、より効率的です。 文字列を整形式文字列に変換する必要がある場合は、{{jsxref("String/toWellFormed", "toWellFormed()")}} メソッドを使ってください。 `isWellFormed()` を使うと、整形式でない文字列を整形式文字列とは異なる形で扱うことができ、例えば、エラーを発生させたり、無効としたりすることができます。
+`isWellFormed()` を使うと、文字列が整形式であるかどうか（つまり、孤立サロゲートを含まないかどうか）をテストすることができます。カスタム実装と比べると、`isWellFormed()` は、エンジンが文字列の内部表現に直接アクセスできるので、より効率的です。文字列を整形式文字列に変換する必要がある場合は、{{jsxref("String/toWellFormed", "toWellFormed()")}} メソッドを使ってください。`isWellFormed()` を使うと、整形式でない文字列を整形式文字列とは異なる形で扱うことができ、例えば、エラーを発生させたり、無効としたりすることができます。
 
 ## 例
 
@@ -48,7 +48,7 @@ const strings = [
 for (const str of strings) {
   console.log(str.isWellFormed());
 }
-// Logs:
+// 出力:
 // false
 // false
 // false
@@ -87,7 +87,7 @@ if (illFormed.isWellFormed()) {
 
 ## 関連情報
 
-- [`String.prototype.isWellFormed` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#well-formed-unicode-strings)
+- [`String.prototype.isWellFormed` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.isWellFormed` のポリフィル](https://www.npmjs.com/package/string.prototype.iswellformed)
 - {{jsxref("String.prototype.toWellFormed()")}}
 - {{jsxref("String.prototype.normalize()")}}

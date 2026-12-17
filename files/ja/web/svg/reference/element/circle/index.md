@@ -2,7 +2,7 @@
 title: <circle>
 slug: Web/SVG/Reference/Element/circle
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<circle>`** は [SVG](/ja/docs/Web/SVG) の要素で、[SVG 基本図形](/ja/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes)の一つであり、中心座標と半径を指定して円を描画します。
@@ -12,6 +12,17 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_属性)
+
+### 特有の属性
 
 - {{SVGAttr("cx")}}
   - : 円の中心の X 軸座標です。
