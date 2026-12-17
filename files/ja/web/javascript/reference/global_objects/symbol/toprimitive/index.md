@@ -3,7 +3,7 @@ title: Symbol.toPrimitive
 short-title: toPrimitive
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Symbol.toPrimitive`** は静的データプロパティで、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.toPrimitive` を表します。すべての[強制型変換](/ja/docs/Web/JavaScript/Guide/Data_structures#型の強制変換)アルゴリズムにおいて、オブジェクト上でこのシンボルを使って、その `valueOf()` や `toString()` メソッドを使用する前に、望ましい型を受け入れ、オブジェクトのプリミティブ表現を返すメソッドを調べます。
@@ -78,7 +78,7 @@ console.log(obj2 + ""); // "true"    — hint は "default"
 
 ## 関連情報
 
-- [`Symbol.toPrimitive` (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
+- [`Symbol.toPrimitive` (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - [`Date.prototype[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive)
 - [`Symbol.prototype[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol.toPrimitive)
 - {{jsxref("Object.prototype.toString()")}}

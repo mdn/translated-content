@@ -2,16 +2,16 @@
 title: DisposableStack
 slug: Web/JavaScript/Reference/Global_Objects/DisposableStack
 l10n:
-  sourceCommit: b6a36de3428f4b42c7707c8f190a349db13bf531
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`DisposableStack`** オブジェクトは、[ディスポーザー](/ja/docs/Web/JavaScript/Reference/Statements/using)のスタックを表します。スタックに登録したディスポーザーは、スタック自体が破棄される時に実行されます。ディスポーザーの関数は、強力なエラーハンドリングによる保証の元、登録した順番とは逆の順番で実行されます。ディスポーザーの `move()` メソッドを呼び出すと、現在登録しているディスポーザーを新しい `DisposableStack` に呼び出す責任を移譲し、追加のディスポーザーの登録を防止します。
+**`DisposableStack`** オブジェクトは、[ディスポーザー](/ja/docs/Web/JavaScript/Reference/Statements/using)のスタックを表します。スタックに登録したディスポーザーは、スタック自体が破棄されるときに実行されます。ディスポーザー関数は、強力なエラー処理が保証されたうえで、登録した順番とは逆の順番で実行されます。`move()` メソッドを呼び出すと、現在登録しているディスポーザーを呼び出す責任が新しい `DisposableStack` に移り、追加のディスポーザーは登録できなくなります。
 
 ## 解説
 
 `DisposableStack` は、そのインターフェイスの観点から見ると、厳密には「スタック」ではありません。ディスポーザーをスタックにプッシュするためのメソッドはいくつかありますが、ディスポーザーを一つポップする方法はありません。それどころか、スタックが破棄されるときに _すべての_ ディスポーザーが一つずつポップされて実行されます。
 
-`DisposableStack`に[破棄可能なリソース](/ja/docs/Web/JavaScript/Guide/Resource_management)を登録するには、{{jsxref("DisposableStack/use", "use()")}}、{{jsxref("DisposableStack/adopt", "adopt()")}}、または{{jsxref("DisposableStack/defer", "defer()")}}メソッドを使用します。
+`DisposableStack` に[破棄可能なリソース](/ja/docs/Web/JavaScript/Guide/Resource_management)を登録するには、{{jsxref("DisposableStack/use", "use()")}}、{{jsxref("DisposableStack/adopt", "adopt()")}}、または {{jsxref("DisposableStack/defer", "defer()")}} メソッドを使用します。
 
 ```js
 using disposer = new DisposableStack();
@@ -28,7 +28,7 @@ const reader = stream.getReader();
 disposer.use(reader);
 ```
 
-これら二つのコードスニペットは機能的には同等です。しかし、最初の方がリソースが一行で宣言され登録されるため、エラーが起こりにくいです。もし誰かが二番目のスニペットにおいて二行目と三行目の間にさらにコードを追加した場合、エラーが発生しリソースがリークする可能性があります。
+これら 2 つのコードスニペットは機能的には同等です。しかし、最初の方がリソースを一行で宣言して登録できるため、エラーが起こりにくいです。もし誰かが 2 番目のスニペットにおいて 2 行目と 3 行目の間にさらにコードを追加した場合、エラーが発生してリソースがリークする可能性があります。
 
 ## コンストラクター
 
@@ -37,7 +37,7 @@ disposer.use(reader);
 
 ## インスタンスプロパティ
 
-これらのプロパティは DisposableStack.prototype で定義されており、すべての DisposableStack インスタンスで共有されます。
+これらのプロパティは `DisposableStack.prototype` で定義されており、すべての `DisposableStack` インスタンスで共有されます。
 
 - {{jsxref("Object/constructor", "DisposableStack.prototype.constructor")}}
   - : インスタンスオブジェクトを作成したコンストラクター関数。`DisposableStack` インスタンスの場合、初期値は {{jsxref("DisposableStack/DisposableStack", "DisposableStack")}} コンストラクターです。
@@ -71,8 +71,8 @@ disposer.use(reader);
 
 ## 関連情報
 
-- [Polyfill of `DisposableStack` in `core-js`](https://github.com/zloirock/core-js#explicit-resource-management)
-- [JavaScript resource management](/ja/docs/Web/JavaScript/Guide/Resource_management)
+- [`DisposableStack` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
+- [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("Symbol.dispose")}}
 - {{jsxref("Statements/using", "using")}}
 - {{jsxref("AsyncDisposableStack")}}

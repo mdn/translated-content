@@ -2,7 +2,7 @@
 title: Plantilla de página ARIA
 slug: MDN/Writing_guidelines/Page_structures/Page_types/ARIA_Page_Template
 l10n:
-  sourceCommit: da12dd76d4c9863ce4f9c436f5e2373fe541e1c7
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 ## Front matter de la página
@@ -87,6 +87,25 @@ Incluye una descripción completa del atributo o rol.
 > [!NOTE]
 > Incluye una nota sobre alternativas semánticas al uso de este rol o atributo. La primera regla de uso de ARIA es que, si puedes usar una característica nativa que ya incorpora la semántica y el comportamiento que necesitas, en lugar de reutilizar un elemento y **añadir** un rol, estado o propiedad de ARIA para hacerlo accesible, hazlo. Luego publica todos los detalles en la sección de mejores prácticas más abajo.
 
+## Orden de precedencia
+
+¿Cuáles son las propiedades relacionadas y en qué orden se leerán este atributo o propiedad (qué propiedad tendrá prioridad sobre esta y cuál se sobrescribirá)?
+
+## Problemas de accesibilidad
+
+Opcionalmente, advierte sobre cualquier posible problema de accesibilidad que exista con el uso de esta propiedad, y cómo solucionarlo. Elimina esta sección si no hay ninguno que enumerar.
+
+## Mejores prácticas
+
+Opcionalmente, enumera las mejores prácticas que existan para este rol. Elimina la sección si no existe ninguna.
+
+### Beneficios añadidos
+
+- Rol asociado
+  - : Si ese rol es un padre, hijo o hermano requerido, y qué hace.
+
+Cualquier beneficio adicional que esta característica aporte a usuarios de lectores de pantalla no habituales, como el reconocimiento de voz de Google o el de dispositivos móviles.
+
 ## Ejemplos
 
 Ten en cuenta que usamos el plural "Ejemplos" incluso si la página solo contiene un ejemplo.
@@ -126,30 +145,11 @@ Consulta nuestra guía sobre cómo añadir [ejemplos de código](/es/docs/MDN/Wr
 > Para ver ejemplos de esta API, consulta [la página en fetch()](https://example.org/).
 > ```
 
-## Problemas de accesibilidad
-
-Opcionalmente, advierte sobre cualquier posible problema de accesibilidad que exista con el uso de esta propiedad, y cómo solucionarlo. Elimina esta sección si no hay ninguno que enumerar.
-
-## Mejores prácticas
-
-Opcionalmente, enumera las mejores prácticas que existan para este rol. Elimina la sección si no existe ninguna.
-
-### Beneficios añadidos
-
-- Rol asociado
-  - : Si ese rol es un padre, hijo o hermano requerido, y qué hace.
-
-Cualquier beneficio adicional que esta característica aporte a usuarios de lectores de pantalla no habituales, como el reconocimiento de voz de Google o el de dispositivos móviles.
-
 ## Especificaciones
 
 `\{{Specifications}}`
 
 _Recuerda eliminar las comillas invertidas y la barra invertida para usar esta macro._
-
-## Orden de precedencia
-
-¿Cuáles son las propiedades relacionadas y en qué orden se leerá este atributo o propiedad (qué propiedad tendrá prioridad sobre esta y qué propiedad se sobrescribirá)?
 
 ## Compatibilidad con lectores de pantalla
 

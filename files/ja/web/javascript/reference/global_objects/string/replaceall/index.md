@@ -3,7 +3,7 @@ title: String.prototype.replaceAll()
 short-title: replaceAll()
 slug: Web/JavaScript/Reference/Global_Objects/String/replaceAll
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`replaceAll()`** は {{jsxref("String")}} 値のメソッドで、`pattern` に一致したすべての文字列を `replacement` で置き換えた新しい文字列を返します。`pattern` には文字列または {{jsxref("RegExp")}} を指定することができ、`replacement` は文字列または各一致に対して呼び出される関数を指定することができます。元の文字列は変更されません。
@@ -11,15 +11,13 @@ l10n:
 {{InteractiveExample("JavaScript デモ: String.prototype.replaceAll()")}}
 
 ```js interactive-example
-const paragraph = "I think Ruth's dog is cuter than your dog!";
+const paragraph = "This dog's name is just Dog! Yes, that is the name.";
 
-console.log(paragraph.replaceAll("dog", "monkey"));
-// 予想される結果: "I think Ruth's monkey is cuter than your monkey!"
+console.log(paragraph.replaceAll("name", "nickname"));
+// 予想される結果: "This dog's nickname is just Dog! Yes, that is the nickname."
 
-// Global flag required when calling replaceAll with regex
-const regex = /Dog/gi;
-console.log(paragraph.replaceAll(regex, "ferret"));
-// 予想される結果: "I think Ruth's ferret is cuter than your ferret!"
+console.log(paragraph.replaceAll(/\bis\b/g, "was"));
+// 予想される結果: "This dog's name was just Dog! Yes, that was the name."
 ```
 
 ## 構文
@@ -63,7 +61,7 @@ function semiSafeRedactName(text, name) {
   return text.replaceAll(name, "[REDACTED]");
 }
 function superSafeRedactName(text, name) {
-  // only match at word boundaries
+  // 単語境界にのみ一致
   return text.replaceAll(
     new RegExp(`\\b${RegExp.escape(name)}\\b`, "g"),
     "[REDACTED]",
@@ -126,7 +124,7 @@ console.log(superSafeRedactName(report, "acke")); // "A hacker called [REDACTED]
 
 ## 関連情報
 
-- [`String.prototype.replaceAll` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.replaceAll` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.replaceAll` のポリフィル](https://www.npmjs.com/package/string.prototype.replaceall)
 - [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)ガイド
 - {{jsxref("String.prototype.replace()")}}

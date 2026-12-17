@@ -3,7 +3,7 @@ title: String.prototype.endsWith()
 short-title: endsWith()
 slug: Web/JavaScript/Reference/Global_Objects/String/endsWith
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`endsWith()`** は {{jsxref("String")}} 値のメソッドで、文字列が引数で指定された文字列で終わるかを判定して `true` か `false` を返します。
@@ -74,7 +74,7 @@ console.log(str.endsWith("to be", 19)); // true
 
 ## 関連情報
 
-- [`String.prototype.endsWith` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.endsWith` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.endsWith` のポリフィル](https://www.npmjs.com/package/string.prototype.endswith)
 - {{jsxref("String.prototype.startsWith()")}}
 - {{jsxref("String.prototype.includes()")}}

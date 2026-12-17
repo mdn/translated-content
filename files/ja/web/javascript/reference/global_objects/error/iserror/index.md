@@ -3,7 +3,7 @@ title: Error.isError()
 short-title: isError()
 slug: Web/JavaScript/Reference/Global_Objects/Error/isError
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Error.isError()`** は静的メソッドで、渡された値が {{jsxref("Error")}} であるかどうかを判定します。
@@ -28,12 +28,12 @@ Error.isError(value)
 `Error.isError()` は、渡された値が {{jsxref("Error")}} であるかどうかを確認します。これは、{{jsxref("Error/Error", "Error()")}} コンストラクターによって初期化されたプライベートフィールドに対する「ブランドチェック」を実行することで行われます。
 これは {{jsxref("Array.isArray()")}} で使用されているのと同じ仕組みであり、さらに [`in`](/ja/docs/Web/JavaScript/Reference/Operators/in) 演算子で使用されている仕組みと類似しています。
 
-これは、[`instanceof Error`](/ja/docs/Web/JavaScript/Reference/Operators/instanceof) よりも堅牢な代替手段あり、誤検知や誤否認を回避することができます。
+これは、[`instanceof Error`](/ja/docs/Web/JavaScript/Reference/Operators/instanceof) よりも堅牢な代替手段であり、誤検知や誤否認を回避することができます。
 
 - `Error.isError()` は、プロトタイプチェーンに `Error.prototype` が存在する場合でも、実際の `Error` インスタンスではない値を拒否します。`instanceof Error` はプロトタイプチェーンをチェックするため、これらの値を受け入れます。
-- `Error.isError()` は別の領域で構築された `Error` オブジェクトを受け入れます。 この場合、`instanceof Error` は `false` を返します。これは、`Error` コンストラクターの同一性が領域間で異なるためです。
+- `Error.isError()` は別の領域で構築された `Error` オブジェクトを受け入れます。この場合、`instanceof Error` は `false` を返します。これは、`Error` コンストラクターの同一性が領域間で異なるためです。
 
-`Error.isError()` は、{{domxref("DOMException")}} インスタンスに対して `true` を返します。これは、`DOMException` が `Error` の真のサブクラスとして指定されていないにもかかわらず（`Error` コンストラクタは `DOMException` コンストラクターのプロトタイプではない）、`DOMException` はすべてのブランドチェックの目的において `Error` と同様の振る舞いをするためです。
+`Error.isError()` は、{{domxref("DOMException")}} インスタンスに対して `true` を返します。これは、`DOMException` が `Error` の真のサブクラスとして指定されていないにもかかわらず（`Error` コンストラクターは `DOMException` コンストラクターのプロトタイプではない）、`DOMException` はすべてのブランドチェックの目的において `Error` と同様の振る舞いをするためです。
 
 ## 例
 
@@ -47,7 +47,7 @@ Error.isError(new DOMException());
 try {
   1 + 1n;
 } catch (e) {
-  console.log(Error.isError(e)); // この操作は TypeError を発生するので、true を返す
+  console.log(Error.isError(e)); // この操作は TypeError が発生するので、true を返す
 }
 
 // 以下のものはすべて false を返す
@@ -106,6 +106,6 @@ try {
 
 ## 関連情報
 
-- [`Error.isError` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#erroriserror)
+- [`Error.isError` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/error)
 - [es-shims による `Error.isError` のポリフィル](https://www.npmjs.com/package/error.iserror)
 - {{jsxref("Error")}}

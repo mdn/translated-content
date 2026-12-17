@@ -2,12 +2,12 @@
 title: AsyncDisposableStack
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack
 l10n:
-  sourceCommit: b6a36de3428f4b42c7707c8f190a349db13bf531
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`AsyncDisposableStack`** オブジェクトは、スタック自体が破棄される際に実行される[非同期ディスポーザー](/ja/docs/Web/JavaScript/Reference/Statements/await_using)のスタックを表します。ディスポーザー関数は登録された順序とは逆の順序で実行され、強力なエラー処理が保証されます。`move()` メソッドを呼び出すと、現在登録されているディスポーザーを実行する責任が新しい `AsyncDisposableStack` に移され、新たなディスポーザーは登録できなくなります。
 
-使い捨てスタックの使用方法に関する一般的な情報については、{{jsxref("DisposableStack")}} を参照してください。
+破棄可能なスタックの使用方法に関する一般的な情報については、{{jsxref("DisposableStack")}} を参照してください。
 
 ## コンストラクター
 
@@ -19,11 +19,11 @@ l10n:
 これらのプロパティは `AsyncDisposableStack.prototype` で定義され、すべての `AsyncDisposableStack` インスタンスで共有されます。
 
 - {{jsxref("Object/constructor", "AsyncDisposableStack.prototype.constructor")}}
-  - : インスタンスオブジェクトを作成したコンストラクタ関数。`AsyncDisposableStack` インスタンスの場合、初期値は {{jsxref("AsyncDisposableStack/AsyncDisposableStack", "AsyncDisposableStack")}} コンストラクタです。
+  - : インスタンスオブジェクトを作成したコンストラクター関数。`AsyncDisposableStack` インスタンスの場合、初期値は {{jsxref("AsyncDisposableStack/AsyncDisposableStack", "AsyncDisposableStack")}} コンストラクターです。
 - {{jsxref("AsyncDisposableStack.prototype.disposed")}}
   - : 読み取り専用。`AsyncDisposableStack` が破棄されている場合は `true`、そうでない場合は `false` を返します。
 - `AsyncDisposableStack.prototype[Symbol.toStringTag]`
-  - : [`[Symbol.toStringTag]`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag) プロパティの初期値は文字列`"AsyncDisposableStack"` です。このプロパティは {{jsxref("Object.prototype.toString()")}} で使用されます。
+  - : [`[Symbol.toStringTag]`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag) プロパティの初期値は文字列 `"AsyncDisposableStack"` です。このプロパティは {{jsxref("Object.prototype.toString()")}} で使用されます。
 
 ## インスタンスメソッド
 
@@ -50,7 +50,7 @@ l10n:
 
 ## 関連情報
 
-- [`AsyncDisposableStack` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#explicit-resource-management)
+- [`AsyncDisposableStack` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("Symbol.asyncDispose")}}
 - {{jsxref("Statements/await_using", "await using")}}

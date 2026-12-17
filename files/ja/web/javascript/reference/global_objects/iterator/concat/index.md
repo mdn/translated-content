@@ -3,7 +3,7 @@ title: Iterator.concat()
 short-title: concat()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/concat
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Iterator.concat()`** は静的メソッドで、新しい {{jsxref("Iterator")}} オブジェクトを反復可能オブジェクトのリストから作成します。新しいイテレーターは、入力した反復可能オブジェクトそれぞれの値を順番に返します。
@@ -19,7 +19,7 @@ Iterator.concat(it1, it2, /* …, */ itN)
 ### 引数
 
 - `it1`, `it2`, …, `itN`
-  - : [反復可能](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#反覆可能プロトコル)プロトコルを実装するオブジェクト。[イテレーター](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#イテレータープロトコル)で反復可能オブジェクトでないものは、このメソッドに直接渡すことはできません。まず {{jsxref("Iterator.from()")}} を使用してラップしなければなりません。
+  - : [反復可能](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#反復可能プロトコル)プロトコルを実装するオブジェクト。[イテレーター](/ja/docs/Web/JavaScript/Reference/Iteration_protocols#イテレータープロトコル)であると同時に反復可能でないものは、このメソッドに直接渡すことはできません。まず {{jsxref("Iterator.from()")}} を使用してラップしなければなりません。
 
 ### 返値
 
@@ -199,7 +199,7 @@ const it = [nonIterable].values().flatMap((x) => x); // No error
 
 ## 関連情報
 
-- [`Iterator.concat` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-sequencing)
+- [`Iterator.concat` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.concat` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.from()")}}

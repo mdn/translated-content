@@ -3,10 +3,10 @@ title: Object.getPrototypeOf()
 short-title: getPrototypeOf()
 slug: Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Object.getPrototypeOf()`** メソッドは、指定されたオブジェクトのプロトタイプ (つまり、内部プロパティ `[[Prototype]]` の値) を返します。
+**`Object.getPrototypeOf()`** メソッドは、指定されたオブジェクトのプロトタイプ（つまり、内部プロパティ `[[Prototype]]` の値）を返します。
 
 {{InteractiveExample("JavaScript デモ: Object.getPrototypeOf()", "shorter")}}
 
@@ -64,7 +64,7 @@ Object.getPrototypeOf("foo");
 
 ## 関連情報
 
-- [`Object.getPrototypeOf` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.getPrototypeOf` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [es-shims による `Object.getPrototypeOf` のポリフィル](https://www.npmjs.com/package/object.getprototypeof)
 - {{jsxref("Object.prototype.isPrototypeOf()")}}
 - {{jsxref("Object.setPrototypeOf()")}}
