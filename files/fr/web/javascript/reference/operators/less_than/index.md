@@ -58,7 +58,7 @@ Les opérandes sont comparées avec plusieurs étapes de coercition, qui peuvent
 
 Les autres opérateurs, y compris [`>`](/fr/docs/Web/JavaScript/Reference/Operators/Greater_than), [`>=`](/fr/docs/Web/JavaScript/Reference/Operators/Greater_than_or_equal), et [`<=`](/fr/docs/Web/JavaScript/Reference/Operators/Less_than_or_equal), utilisent le même algorithme que `<`. Il y a deux cas où les quatre opérateurs retournent `false`&nbsp;:
 
-- Si l'une des valeurs est convertie en grand entier, tandis que l'autre est convertie en une chaîne de caractères qui ne peut pas être convertie en valeur de grand entier (cela génère une [erreur de syntaxe](/fr/docs/Web/JavaScript/Reference/Errors/Invalid_BigInt_syntax) lorsqu'elle est passée à {{JSxRef("BigInt/BigInt", "BigInt()")}}).
+- Si l'une des valeurs est convertie en grand entier, tandis que l'autre est convertie en une chaîne de caractères qui ne peut pas être convertie en valeur de grand entier (cela lève une [erreur de syntaxe](/fr/docs/Web/JavaScript/Reference/Errors/Invalid_BigInt_syntax) lorsqu'elle est passée à {{JSxRef("BigInt/BigInt", "BigInt()")}}).
 - Si l'une des valeurs est convertie en `NaN`. (Par exemple, des chaînes de caractères qui ne peuvent pas être converties en nombres, ou `undefined`.)
 
 Pour tous les autres cas, les quatre opérateurs ont les relations suivantes&nbsp;:

@@ -104,7 +104,7 @@ function encodeRFC3986URIComponent(str) {
 }
 ```
 
-### Encoder un codet suppléant isolé génère une exception
+### Encoder un codet suppléant isolé lève une exception
 
 Une {{JSxRef("URIError")}} est levée si vous tentez d'encoder un codet suppléant qui ne fait pas partie d'une paire haut-bas. Par exemple&nbsp;:
 
@@ -112,10 +112,10 @@ Une {{JSxRef("URIError")}} est levée si vous tentez d'encoder un codet suppléa
 // Paire haut-bas OK
 encodeURIComponent("\uD800\uDFFF"); // "%F0%90%8F%BF"
 
-// Codet suppléant haut isolé génère "URIError: malformed URI sequence"
+// Codet suppléant haut isolé lève "URIError: malformed URI sequence"
 encodeURIComponent("\uD800");
 
-// Codet suppléant bas isolé génère "URIError: malformed URI sequence"
+// Codet suppléant bas isolé lève "URIError: malformed URI sequence"
 encodeURIComponent("\uDFFF");
 ```
 

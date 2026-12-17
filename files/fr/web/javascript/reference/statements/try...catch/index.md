@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 203acfabc8a27b2a64757df33586b3c29abb730f
 ---
 
-L'instruction **`try...catch`** est composée d'une clause `try` et soit d'une clause `catch`, soit d'une clause `finally`, soit des deux. Le code dans la clause `try` est exécuté en premier, et s'il génère une exception, le code dans la clause `catch` est exécuté. Le code dans la clause `finally` est toujours exécuté avant que le flux de contrôle ne quitte l'ensemble de la construction.
+L'instruction **`try...catch`** est composée d'une clause `try` et soit d'une clause `catch`, soit d'une clause `finally`, soit des deux. Le code dans la clause `try` est exécuté en premier, et s'il lève une exception, le code dans la clause `catch` est exécuté. Le code dans la clause `finally` est toujours exécuté avant que le flux de contrôle ne quitte l'ensemble de la construction.
 
 {{InteractiveExample("Démonstration JavaScript&nbsp;: instruction try...catch")}}
 
@@ -135,7 +135,7 @@ Lorsqu'une clause `catch` est utilisée, la clause `catch` est exécutée lorsqu
 
 ```js
 try {
-  throw new Error("Mon exception"); // génère une exception
+  throw new Error("Mon exception"); // lève une exception
 } catch (e) {
   // les instructions pour gérer toutes les exceptions
   journaliserMesErreurs(e); // passe l'objet exception au gestionnaire d'erreurs
