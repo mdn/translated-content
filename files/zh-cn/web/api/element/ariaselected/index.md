@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("DOM")}}
 
-{{domxref("Element")}} 接口的 **`ariaSelected`** 属性反映了 [`aria-selected`](/zh-CN/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected) 属性的值。对于支持选中状态的元素，该值表示元素当前是否被选中。
+{{domxref("Element")}} 接口的 **`ariaSelected`** 属性反映了 [`aria-selected`](/zh-CN/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected) 属性的值。对于具有选中状态的元素，该值表示元素当前的“选中”状态。
 
 ## 值
 
