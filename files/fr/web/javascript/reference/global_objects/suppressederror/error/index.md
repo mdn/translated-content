@@ -16,7 +16,7 @@ N'importe quelle valeur. Comme pour {{JSxRef("Error/cause", "cause")}}, vous ne 
 
 ## Exemples
 
-### Utiliser error
+### Utiliser la propriété `error`
 
 ```js
 try {
@@ -40,7 +40,7 @@ try {
 
 ## Voir aussi
 
-- [Prothèse d'émulation de `SuppressedError` dans `core-js`](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
+- [La prothèse d'émulation (<i lang="en">polyfill</i> en anglais) de `SuppressedError` dans `core-js` <sup>(angl.)</sup>](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - Le guide [Contrôle du flux et gestion des erreurs](/fr/docs/Web/JavaScript/Guide/Control_flow_and_error_handling)
-- {{JSxRef("SuppressedError")}}
+- L'objet natif {{JSxRef("SuppressedError")}}
 - [`Error`&nbsp;: `cause`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Error/cause)
