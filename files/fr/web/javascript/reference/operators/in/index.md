@@ -134,7 +134,7 @@ const couleur1 = new String("green");
 "length" in couleur1; // retourne true
 
 const couleur2 = "coral";
-// génère une erreur (couleur2 n'est pas un objet String)
+// lève une erreur (couleur2 n'est pas un objet String)
 "length" in couleur2;
 ```
 

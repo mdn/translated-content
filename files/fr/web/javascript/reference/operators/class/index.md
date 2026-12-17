@@ -53,7 +53,7 @@ La fonction constructeur de la classe.
 
 ## Description
 
-Un expression `class` est très similaire à, et a presque la même syntaxe qu'une [déclaration `class`](/fr/docs/Web/JavaScript/Reference/Statements/class). Comme pour les déclarations `class`, le corps d'une expression `class` est exécuté en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode). La principale différence entre une expression `class` et une déclaration `class` est le _nom de la classe_, qui peut être omis dans les expressions `class` pour créer des classes _anonymes_. Les expressions `class` permettent de redéfinir des classes, tandis que redéclarer une classe avec des déclarations `class` génère une {{JSxRef("SyntaxError")}}. Voir également le chapitre sur les [classes](/fr/docs/Web/JavaScript/Reference/Classes) pour plus d'informations.
+Un expression `class` est très similaire à, et a presque la même syntaxe qu'une [déclaration `class`](/fr/docs/Web/JavaScript/Reference/Statements/class). Comme pour les déclarations `class`, le corps d'une expression `class` est exécuté en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode). La principale différence entre une expression `class` et une déclaration `class` est le _nom de la classe_, qui peut être omis dans les expressions `class` pour créer des classes _anonymes_. Les expressions `class` permettent de redéfinir des classes, tandis que redéclarer une classe avec des déclarations `class` lève une {{JSxRef("SyntaxError")}}. Voir également le chapitre sur les [classes](/fr/docs/Web/JavaScript/Reference/Classes) pour plus d'informations.
 
 ## Exemples
 
