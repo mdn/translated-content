@@ -97,7 +97,7 @@ const math = {
 math.factorial(3); // 3;2;1;
 ```
 
-Si une expression de fonction est nommée, la propriété [`name`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/name) de la fonction est définie sur ce nom, au lieu du nom implicite déduit de la syntaxe (comme la variable à laquelle la fonction est affectée).
+Si une expression de fonction est nommée, la propriété {{JSxRef("Function/name", "name")}} de la fonction est définie sur ce nom, au lieu du nom implicite déduit de la syntaxe (comme la variable à laquelle la fonction est affectée).
 
 Contrairement aux déclarations, le nom des expressions de fonction est en lecture seule.
 
