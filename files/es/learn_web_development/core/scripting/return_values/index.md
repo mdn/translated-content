@@ -216,11 +216,11 @@ function factorial(num) {
 input.addEventListener("change", () => {
   const num = parseFloat(input.value);
   if (isNaN(num)) {
-    para.textContent = "You need to enter a number!";
+    para.textContent = "¡Tienes que ingresar un número!";
   } else {
-    para.textContent = `${num} squared is ${squared(num)}. `;
-    para.textContent += `${num} cubed is ${cubed(num)}. `;
-    para.textContent += `${num} factorial is ${factorial(num)}. `;
+    para.textContent = `${num} al cuadrado es ${squared(num)}. `;
+    para.textContent += `${num} al cubo es ${cubed(num)}. `;
+    para.textContent += `El factorial de ${num} es ${factorial(num)}. `;
   }
 });
 ```
