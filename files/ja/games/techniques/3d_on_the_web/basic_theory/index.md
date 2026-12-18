@@ -52,7 +52,7 @@ WebGL は右手系座標系を利用します。上記の図のように `x` 軸
 
 ![Camera](mdn-games-3d-camera.png)
 
-**投影変換** (Projection transformation) (または透視変換 (perspective transformation) とも呼ばれます) はカメラの設定を定義します。これはカメラから何が見えるのかを設定します - 設定には <em>field of view(視野)</em>、<em>aspect ratio(アスペクト比)</em> そして任意の <em>近く(near)</em> と <em>遠くの平面(far planes)</em> を含みます。これらを学ぶには Three.js の [Camera の段落](/ja/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Three.js#camera)の記事を読んでください。
+**投影変換** (Projection transformation) (または透視変換 (perspective transformation) とも呼ばれます) はカメラの設定を定義します。これはカメラから何が見えるのかを設定します - 設定には <em>field of view(視野)</em>、<em>aspect ratio(アスペクト比)</em> そして任意の <em>近く(near)</em> と <em>遠くの平面(far planes)</em> を含みます。これらを学ぶには Three.js の [Camera の段落](/ja/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Three.js#カメラ)の記事を読んでください。
 
 ![Camera settings](mdn-games-3d-camera-settings.png)
 
