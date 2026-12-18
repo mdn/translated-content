@@ -38,7 +38,7 @@ La valeur de `x` si `x` est {{Glossary("falsy", "équivalent à faux")}}, sinon 
 
 ## Description
 
-Le ET logique (`&&`) évalue les opérandes de gauche à droite, retournant immédiatement la valeur du premier opérande {{Glossary("falsy", "équivalent à faux")}} rencontré&nbsp;; si toutes les valeurs sont {{Glossary("truthy", "équivalent à vrai")}}, la valeur du dernier opérande est retournée.
+Le ET logique (`&&`) évalue les opérandes de gauche à droite, retournant immédiatement la valeur du premier opérande {{Glossary("falsy", "équivalent à faux")}} rencontré&nbsp;; si toutes les valeurs sont {{Glossary("truthy", "équivalente à vrai")}}, la valeur du dernier opérande est retournée.
 
 Si une valeur peut être convertie en `true`, la valeur est dite {{Glossary("truthy", "équivalente à vrai")}}. Si une valeur peut être convertie en `false`, la valeur est dite {{Glossary("falsy", "équivalente à faux")}}.
 
