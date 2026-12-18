@@ -1,142 +1,154 @@
 ---
 title: OU logique (||)
 slug: Web/JavaScript/Reference/Operators/Logical_OR
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur OU logique (`||`) (disjonction logique) renvoie vrai si et seulement si au moins un de ses opérandes est vrai. Cet opérateur est généralement utilisé avec des valeurs booléennes et, lorsque c'est le cas, il renvoie une valeur booléenne. Toutefois, `||` peut aussi être utilisé avec des valeurs non-booléennes et, dans ce cas, renverra une valeur non-booléenne.
+L'opérateur de **OU logique (`||`)** (disjonction logique) retourne vrai si et seulement si au moins un de ses opérandes est vrai. Il est généralement utilisé avec des valeurs booléennes (logiques). Lorsqu'il est utilisé avec des valeurs booléennes, il retourne une valeur booléenne. Cependant, l'opérateur `||` retourne en réalité la valeur de l'un des opérandes définie, donc si cet opérateur est utilisé avec des valeurs qui ne sont pas booléennes, il retourne une valeur qui n'est pas booléenne.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Logical OR", "shorter")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur OU logique (||)", "shorter")}}
 
 ```js interactive-example
 const a = 3;
 const b = -2;
 
 console.log(a > 0 || b > 0);
-// Expected output: true
+// Résultat attendu : true
 ```
 
 ## Syntaxe
 
-```js
-expr1 || expr2;
+```js-nolint
+x || y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 3 (OU logique) ou plus. Mettez entre parenthèses une expression de coalescence nulle (`??`) utilisée ici.
+- `y`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 4 (ET logique) ou plus. Évaluée uniquement si `x` est {{Glossary("falsy", "équivalent à faux")}}.
+
+### Valeur de retour
+
+La valeur de `x` si `x` est {{Glossary("truthy", "équivalent à vrai")}}, sinon la valeur de `y`.
 
 ## Description
 
-Si `expr1` peut être converti en `true`, c'est `expr1` qui sera renvoyé, sinon ce sera `expr2`.
+Si `x` peut être converti en `true`, retourne `x`&nbsp;; sinon, retourne `y`.
 
-Si une valeur peut être convertie en `true`, elle peut être qualifiée de [_truthy_](/fr/docs/Glossary/Truthy). Si une valeur peut être convertie en `false`, on la qualifiera alors de [_falsy_](/fr/docs/Glossary/Falsy).
+Si une valeur peut être convertie en `true`, la valeur est ce qu'on appelle {{Glossary("truthy", "équivalente à vrai")}}. Si une valeur peut être convertie en `false`, la valeur est ce qu'on appelle {{Glossary("falsy", "équivalente à faux")}}.
 
-Parmi les expressions qui peuvent être converties en `false`, on a :
+Les exemples d'expressions qui peuvent être converties en faux sont&nbsp;:
 
-- `null` ;
-- `NaN` ;
-- `0` ;
-- la chaîne de caractères vide (`""` ou `''` ou ` `` `) ;
+- `null`&nbsp;;
+- `NaN`&nbsp;;
+- `0`&nbsp;;
+- chaîne de caractères vide (`""` ou `''` ou ` `` `)&nbsp;;
 - `undefined`.
 
-Bien que l'opérateur `||` puisse être utilisé avec des opérandes qui ne soient pas des valeurs booléennes, il reste un opérateur booléen, car sa valeur de retour peut toujours être convertie en [une valeur primitive booléenne](/fr/docs/Web/JavaScript/Guide/Data_structures#boolean_type). Pour convertir explicitement la valeur de retour (ou tout expression de façon plus générale) dans sa valeur booléenne correspondante, on pourra utiliser un double [opérateur NON (`!`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_NOT) ou le constructeur [`Boolean()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean/Boolean).
+Même si l'opérateur `||` peut être utilisé avec des opérandes qui ne sont pas des valeurs booléennes, il peut toujours être considéré comme un opérateur booléen puisque sa valeur de retour peut toujours être convertie en [primitif booléen](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_booléen).
+Pour convertir explicitement sa valeur de retour (ou toute expression en général) en la valeur booléenne correspondante, utilisez un double {{JSxRef("Operators/Logical_NOT", "opérateur NON", "", 1)}} ou le constructeur {{JSxRef("Boolean/Boolean", "Boolean()")}}.
 
-### Évaluation en court-circuit
+### Évaluation à court-circuit
 
-L'expression utilisant un OU logique est évaluée de gauche à droite. Le moteur cherche s'il est possible d'utiliser un court-circuit de la façon suivante :
+L'expression OU logique est évaluée de gauche à droite, elle est testée pour une éventuelle évaluation «&nbsp;à court-circuit&nbsp;» en utilisant la règle suivante&nbsp;:
 
-`(une expression équivalente à vrai) || expr` sera court-circuité pour fournir directement le résultat de l'expression équivalente à vrai.
+`(une expression équivalente à vrai) || expr` est évaluée à court-circuit sur l'expression équivalente à vrai.
 
-Cette notion de court-circuit indique que la partie `expr` ci-avant **n'est pas évaluée**, tout effet de bord lié à cette évaluation n'aura pas lieu (par exemple, si `expr` est un appel de fonction, la fonction n'est pas appelée). Ce fonctionnement a lieu, car la valeur du résultat peut d'office être déterminée par l'évaluation du premier opérande. Par exemple :
+L'évaluation à court-circuit signifie que la partie `expr` ci-dessus **n'est pas évaluée**, donc tout effet secondaire de son évaluation ne se produit pas (par exemple, si `expr` est un appel de fonction, l'appel n'a jamais lieu). Cela se produit parce que la valeur de l'opérateur est déjà déterminée après l'évaluation du premier opérande. Voir l'exemple&nbsp;:
 
 ```js
 function A() {
-  console.log("A a été appelée");
+  console.log("appel de A");
   return false;
 }
-
 function B() {
-  console.log("B a été appelée");
+  console.log("appel de B");
   return true;
 }
 
 console.log(B() || A());
-// affichera "B a été appelée" dans la console via l'appel de la fonction
-// puis affichera true (la valeur du résultat de l'expression avec l'opérateur)
-// on voit que la fonction A n'est pas du tout appelée
+// Affiche "appel de B" en raison de l'appel de fonction,
+// puis affiche true (qui est la valeur résultante de l'opérateur)
 ```
 
 ### Précédence des opérateurs
 
-Les expressions suivantes peuvent sembler équivalentes mais ne le sont pas. En effet, l'opérateur `&&` est exécuté avant l'opérateur `||` (voir [l'article sur la précédence des opérateurs](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence)).
+Les expressions suivantes peuvent sembler équivalentes, mais elles ne le sont pas, car l'opérateur `&&` se regroupe plus fortement que l'opérateur `||` (voir [précédence des opérateurs](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence)).
 
 ```js-nolint
-true || false && false; // renvoie true, car && est exécuté en premier
-(true || false) && false; // renvoie false, car la précédence par défaut ne s'applique pas avec les parenthèses
+true || false && false; // retourne true ; équivalent à true || (false && false)
+(true || false) && false; // retourne false, car le regroupement a la plus haute priorité
 ```
 
 ## Exemples
 
 ### Utiliser le OU logique
 
-Le code suivant illustre quelques usages de l'opérateur OU logique `||`.
+Le code suivant montre des exemples de l'opérateur `||` (OU logique).
 
 ```js
-o1 = true || true; // t || t renvoie true
-o2 = false || true; // f || t renvoie true
-o3 = true || false; // t || f renvoie true
-o4 = false || 3 == 4; // f || f renvoie false
-o5 = "Chat" || "Chien"; // t || t renvoie "Chat"
-o6 = false || "Chat"; // f || t renvoie "Chat"
-o7 = "Chat" || false; // t || f renvoie "Chat"
-o8 = "" || false; // f || f renvoie false
-o9 = false || ""; // f || f renvoie ""
-o10 = false || varObject; // f || object renvoie varObject
+true || true; // t || t retourne true
+false || true; // f || t retourne true
+true || false; // t || f retourne true
+false || 3 === 4; // f || f retourne false
+"Chat" || "Chien"; // t || t retourne "Chat"
+false || "Chat"; // f || t retourne "Chat"
+"Chat" || false; // t || f retourne "Chat"
+"" || false; // f || f retourne false
+false || ""; // f || f retourne ""
+false || varObject; // f || object retourne varObject
 ```
 
 > [!NOTE]
-> Si vous utilisez cet opérateur afin de fournir une valeur par défaut à une variable. Soyez conscient⋅e qu'une valeur équivalente à `false` ne pourra pas être utilisée ainsi. Si vous souhaitez uniquement écarter [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) ou [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined), privilégiez l'utilisation de [l'opérateur de coalescence des nuls](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing).
+> Si vous utilisez cet opérateur pour fournir une valeur par défaut à une variable, sachez que toute valeur _équivalente à faux_ n'est pas utilisée. Si vous avez seulement besoin de filtrer {{JSxRef("null")}} ou {{JSxRef("undefined")}}, envisagez d'utiliser [l'opérateur de coalescence des nuls](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing).
 
-### Règles de conversion booléennes
+### Règles de conversion pour les booléens
 
 #### Convertir ET en OU
 
-L'opération suivante, utilisant des **booléens** :
+L'opération suivante, utilisant des **booléens**&nbsp;:
 
-```js
-bCondition1 && bCondition2;
+```js-nolint
+bCondition1 && bCondition2
 ```
 
-sera toujours équivalente à :
+est toujours équivalente à&nbsp;:
 
-```js
-!(!bCondition1 || !bCondition2);
+```js-nolint
+!(!bCondition1 || !bCondition2)
 ```
 
 #### Convertir OU en ET
 
-L'opération suivante, utilisant des **booléens** :
+L'opération suivante, utilisant des **booléens**&nbsp;:
 
-```js
-bCondition1 || bCondition2;
+```js-nolint
+bCondition1 || bCondition2
 ```
 
-sera toujours équivalente à :
+est toujours équivalente à&nbsp;:
 
-```js
-!(!bCondition1 && !bCondition2);
+```js-nolint
+!(!bCondition1 && !bCondition2)
 ```
 
 ### Retrait des parenthèses imbriquées
 
 Les expressions logiques sont évaluées de gauche à droite, il est donc possible de retirer les parenthèses d'une expression complexe en suivant quelques règles.
 
-L'opération composite suivante, utilisant des **booléens** :
+L'opération composite suivante, utilisant des **booléens**&nbsp;:
 
-```js
-bCondition1 && (bCondition2 || bCondition3);
+```js-nolint
+bCondition1 && (bCondition2 || bCondition3)
 ```
 
-sera toujours équivalente à :
+est toujours équivalente à&nbsp;:
 
-```js
-!(!bCondition1 || (!bCondition2 && !bCondition3));
+```js-nolint
+!(!bCondition1 || !bCondition2 && !bCondition3)
 ```
 
 ## Spécifications
@@ -150,6 +162,6 @@ sera toujours équivalente à :
 ## Voir aussi
 
 - [L'opérateur de coalescence des nuls (`??`)](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
-- [`Boolean`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
-- [_Truthy_](/fr/docs/Glossary/Truthy)
-- [_Falsy_](/fr/docs/Glossary/Falsy)
+- L'objet natif {{JSxRef("Boolean")}}
+- L'entrée de glossaire {{Glossary("Truthy", "Équivalent à vrai")}}
+- L'entrée de glossaire {{Glossary("Falsy", "Équivalent à faux")}}
