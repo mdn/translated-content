@@ -3,7 +3,7 @@ title: Uint8Array.fromBase64()
 short-title: fromBase64()
 slug: Web/JavaScript/Reference/Global_Objects/Uint8Array/fromBase64
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Uint8Array.fromBase64()`** は静的メソッドで、新しい {{jsxref("Uint8Array")}} オブジェクトを [base64](/ja/docs/Glossary/Base64) でエンコードされた文字列から作成します。
@@ -145,7 +145,7 @@ const array5 = Uint8Array.fromBase64("PGI+ TURO PC9i P=", {
 
 ## 関連情報
 
-- [`Uint8Array.fromBase64` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#uint8array-to--from-base64-and-hex)
+- [`Uint8Array.fromBase64` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [es-shims による `Uint8Array.fromBase64` のポリフィル](https://www.npmjs.com/package/es-arraybuffer-base64)
 - {{jsxref("Uint8Array")}}
 - {{jsxref("Uint8Array.prototype.setFromBase64()")}}

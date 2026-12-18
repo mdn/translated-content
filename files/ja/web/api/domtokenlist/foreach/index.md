@@ -3,7 +3,7 @@ title: "DOMTokenList: forEach() メソッド"
 short-title: forEach()
 slug: Web/API/DOMTokenList/forEach
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: c6a4f163003ff1a236ebd22d6d0dda79bbad0e3f
 ---
 
 {{APIRef("DOM")}}
@@ -71,4 +71,5 @@ classes.forEach(function (value, key, listObj) {
 
 ## 関連情報
 
-- {{domxref("DOMTokenList.entries()")}}, {{domxref("DOMTokenList.keys")}}, {{domxref("DOMTokenList.values")}}
+- [`DOMTokenList.prototype.forEach` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>
+- {{domxref("DOMTokenList.entries()")}}、{{domxref("DOMTokenList.keys")}}、{{domxref("DOMTokenList.values")}}

@@ -3,10 +3,10 @@ title: "`<dialog>` ダイアログ要素"
 short-title: <dialog>
 slug: Web/HTML/Reference/Elements/dialog
 l10n:
-  sourceCommit: 31e1fcaa50ff25bb27d7093758fa7a7088fff1e0
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
-**`<dialog>`** は [HTML](/ja/docs/Web/HTML) の要素で、モーダルまたは非モーダルダイアログボックスや、それ以外の消すことができるアラート、インスペクター、サブウィンドウなどのような対話的コンポーネントを表します。
+**`<dialog>`** は [HTML](/ja/docs/Web/HTML) の要素で、モーダルまたは非モーダルのダイアログボックスや、閉じることができるアラート、インスペクター、サブウィンドウなど、その他の対話的コンポーネントを表します。
 
 ## 属性
 
@@ -43,12 +43,12 @@ l10n:
 ## 解説
 
 HTML の `<dialog>` 要素は、モーダルダイアログボックスと非モーダルダイアログボックスのどちらを作成する時にも使用します。
-モーダルダイアログボックスは他のUIの要素の操作をブロックし、ページの他の部分を[不活性](/ja/docs/Web/HTML/Reference/Global_attributes/inert#:~:text=要素が不活性,無効化されます。)にしますが、非モーダルダイアログボックスでは引き続き、ページの他の部分を操作することができます。
+モーダルダイアログボックスは他の UI 要素の操作をブロックし、ページの他の部分を[不活性](/ja/docs/Web/HTML/Reference/Global_attributes/inert#:~:text=要素が不活性,無効化されます。)にしますが、非モーダルダイアログボックスでは引き続き、ページの他の部分を操作することができます。
 
 ### ダイアログを JavaScript で制御
 
 JavaScript で `<dialog>` 要素を表示させたり閉じたりすることができます。
-{{domxref("HTMLDialogElement.showModal()", "showModal()")}} メソッドを使用するとモーダルダイアログを表示され、{{domxref("HTMLDialogElement.show()", "show()")}} メソッドを使用すると非モーダルダイアログを表示させることができます。ダイアログボックスは、{{domxref("HTMLDialogElement.close()", "close()")}} メソッドを使用するか、[`dialog`](/ja/docs/Web/HTML/Reference/Elements/form#method) の method を使用して、`<dialog>` 要素内にある `<form>` を送信する際に閉じることができます。
+{{domxref("HTMLDialogElement.showModal()", "showModal()")}} メソッドを使用するとモーダルダイアログが表示され、{{domxref("HTMLDialogElement.show()", "show()")}} メソッドを使用すると非モーダルダイアログが表示されます。ダイアログボックスは、{{domxref("HTMLDialogElement.close()", "close()")}} メソッドを使用するか、[`dialog`](/ja/docs/Web/HTML/Reference/Elements/form#method) メソッドを使用して、`<dialog>` 要素内にある `<form>` を送信する際に閉じることができます。
 モーダルダイアログは、<kbd>Esc</kbd> キーを押して閉じることもできます。
 
 ### 呼び出しコマンドを使用して作成されたモーダルダイアログ
@@ -149,7 +149,7 @@ CSS の {{cssxref('::backdrop')}} 擬似要素を使用することで、{{domxr
 ［ダイアログを開く］ボタンをクリックして、ダイアログを開いてください。
 ［閉じる］ボタンを選択するか、<kbd>Esc</kbd> キーを押すと、ダイアログを閉じることができます。
 
-{{EmbedLiveSample("Open and close a dialog using Invoker Command API HTML attributes", "100%", 200)}}
+{{EmbedLiveSample("invoker_command_api_html_attributes", "100%", 200)}}
 
 ### ポップオーバー API の HTML 属性
 
@@ -184,7 +184,7 @@ CSS の {{cssxref('::backdrop')}} 擬似要素を使用することで、{{domxr
 
 この例では、ページが読み込まれた時点で既に開いている、HTML のみの非モーダルダイアログを生成するために、`<dialog>` 要素に論理値の `open` 属性を設定する方法を示しています。
 
-`<form>` 要素の `method ` 属性が `"dialog"` に設定されているため、［OK］ボタンをクリックすることでダイアログを閉じることができます。
+`<form>` 要素の `method` 属性が `"dialog"` に設定されているため、［OK］ボタンをクリックすることでダイアログを閉じることができます。
 この場合、フォームを閉じるために JavaScript は必要ありません。
 
 ```html
@@ -201,7 +201,7 @@ CSS の {{cssxref('::backdrop')}} 擬似要素を使用することで、{{domxr
 このダイアログは、`open` 属性が設定されているため、初期状態では開いており、非モーダルです。
 「OK」をクリックした後、ダイアログが閉じられ、Result フレームは空の状態になります。
 
-{{EmbedLiveSample("HTML-only non-modal dialog", "100%", 200)}}
+{{EmbedLiveSample("using_the_dialog_open_attribute", "100%", 200)}}
 
 > [!NOTE]
 > 出力結果をリセットするには、このページを再読み込みしてください。
@@ -519,7 +519,7 @@ closeBtns.forEach((btn) => {
 
 レンダリング結果は次のとおりです。
 
-{{EmbedLiveSample("closedby-values", "100%", 300)}}
+{{EmbedLiveSample("closedbyvalues", "100%", 300)}}
 
 各ボタンをクリックしてダイアログを開いてみてください。最初のダイアログは［閉じる］ボタンをクリックすることでのみ閉じられます。2 つ目のダイアログは、<kbd>Esc</kbd> キーを押すなど、端末固有のユーザー操作でも閉じられます。3つ目のダイアログは完全な[「簡単な解除」動作](/ja/docs/Web/API/Popover_API/Using#自動状態と「簡単な解除」)を備えているため、ダイアログの外側をクリックまたはタップしても閉じられます。
 

@@ -77,7 +77,7 @@ console.log(arrIter.next().value); // 50
 ## 関連情報
 
 - [`TypedArray.prototype[Symbol.iterator]` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
-- [JavaScript 型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
+- [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("TypedArray")}}
 - {{jsxref("TypedArray.prototype.entries()")}}
 - {{jsxref("TypedArray.prototype.keys()")}}

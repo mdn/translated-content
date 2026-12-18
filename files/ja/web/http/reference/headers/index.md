@@ -3,7 +3,7 @@ title: HTTP ヘッダー
 short-title: ヘッダー
 slug: Web/HTTP/Reference/Headers
 l10n:
-  sourceCommit: bd5271a96d814ed6876e974186c465f1b3959e07
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
 **HTTP ヘッダー**を使用すると、クライアントとサーバーは、リクエストまたはレスポンスのメッセージに追加情報を渡すことができます。
@@ -55,6 +55,18 @@ IANA レジストリーでは、[ステータスに関する情報](https://gith
   - : レスポンスが古くなると考えられる日時を表します。
 - {{HTTPHeader("No-Vary-Search")}} {{experimental_inline}}
   - : URL のクエリー引数がキャッシュ照合にどのように影響するかを定義する一連のルールを指定します。これらのルールは、URL 引数が異なる同じ URL を別個のブラウザーキャッシュ項目として保存するかどうかを決定します。
+
+## 圧縮辞書転送
+
+[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)は、{{glossary("Brotli compression", "Brotli 圧縮")}}または {{glossary("Zstandard compression", "Zstandard 圧縮")}}の標準の静的辞書を使用する代わりに、共有圧縮辞書を使用して HTTP レスポンスの転送サイズを縮小する方法です。
+
+- {{HTTPHeader("Available-Dictionary")}}
+  - : ブラウザーは、このリクエストヘッダーを使用して、サーバーが圧縮に使用できる、最適な辞書を示すことができます。
+- {{HTTPHeader("Dictionary-ID")}}
+  - : ブラウザーがリソースに対してすでに利用できる辞書を持っており、サーバーが `Use-As-Dictionary` ヘッダーで辞書の `id` を指定した場合に使用されます。
+    辞書を使用できるリソースのリクエストには、`Available-Dictionary` ヘッダーと、サーバーが提供する辞書 `id` が `Dictionary-ID` ヘッダーに含まれます。
+- {{HTTPHeader("Use-As-Dictionary")}}
+  - : 辞書が今後のリクエストで使用できるマッチ基準を一覧表示します。
 
 ## 条件付き
 
@@ -469,18 +481,6 @@ HTTP [クライアントヒント](/ja/docs/Web/HTTP/Guides/Client_hints)は一�
   - : アプリケーション層のラウンドトリップ時間 (RTT)。ミリ秒単位で、サーバーの処理時間を記載します。これは[ネットワーク情報 API](/ja/docs/Web/API/Network_Information_API) の一部です。
 - {{HTTPHeader("Save-Data")}} {{experimental_inline}}
   - : 文字列 `on` で、ユーザーエージェントがデータ使用量を縮小することを推奨することを示します。
-
-### 圧縮辞書転送
-
-[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)は、{{glossary("Brotli compression", "Brotli 圧縮")}} または {{glossary("Zstandard compression", "Zstandard 圧縮")}} の標準の静的辞書を使用する代わりに、共有圧縮辞書を使用して HTTP レスポンスの転送サイズを縮小する方法です。
-
-- {{HTTPHeader("Available-Dictionary")}} {{experimental_inline}}
-  - : ブラウザーは、このリクエストヘッダーを使用して、サーバーが圧縮に使用できる、最も適切な辞書を示すことができます。
-- {{HTTPHeader("Dictionary-ID")}} {{experimental_inline}}
-  - : ブラウザーがリソースに対してすでに利用できる辞書を持っており、サーバーが `Use-As-Dictionary` ヘッダーでその辞書の `id` を指定した場合に使用されます。
-    辞書を使用できるリソースのリクエストには、`Available-Dictionary` ヘッダーと、サーバーが提供する辞書 `id` が `Dictionary-ID` ヘッダーに含まれます。
-- {{HTTPHeader("Use-As-Dictionary")}} {{experimental_inline}}
-  - : 辞書が今後のリクエストで使用できる照合基準を一覧表示します。
 
 ### プライバシー
 

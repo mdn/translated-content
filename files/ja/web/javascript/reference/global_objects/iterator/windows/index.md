@@ -3,12 +3,10 @@ title: Iterator.prototype.windows()
 short-title: windows()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/windows
 l10n:
-  sourceCommit: e316526e520d8163e9151dca8973eb777b5285e0
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
 
-{{SeeCompatTable}}
-
-**`windows()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、要素の移動ウィンドウを生成する新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)を返します。このヘルパーが反復処理されるたびに、前回の反復処理で除去された最初の要素を除去し、元のイテレーターから次の要素を追加した配列を生成します。
+**`windows()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、要素の移動ウィンドウを生成する新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)を返します。このヘルパーが反復処理されるたびに、前回の反復処理で生成された配列から先頭の要素を除去し、元のイテレーターから次の要素を末尾に追加した配列を生成します。
 
 チャンク単位で取得するには、{{jsxref("Iterator.prototype.chunks()")}} を参照してください。
 
@@ -25,7 +23,7 @@ windows(windowSize, underSized)
   - : 移動ウィンドウに含まれる要素の数。2<sup>32</sup>（配列の最大長）未満の正の整数でなければなりません。
 - `underSized` {{optional_inline}}
   - : イテレーター内の要素数が `windowSize` 未満だが 0 より大きい場合にどう処理するのが最適かを指定する文字列。次のいずれかを指定できます。
-    - `"only-full"` (default)
+    - `"only-full"` (デフォルト)
       - : 部分的なウィンドウは無視します。返されるイテレーターは、入力データが空であるかのように、直ちに処理を完了します。
     - `"allow-partial"`
       - : 部分ウィンドウ内のすべての要素を配列として返します（長さは `windowSize` 未満です）。
@@ -41,9 +39,9 @@ windows(windowSize, underSized)
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : `limit` が整数でない場合、または `underSized` が許可された値のいずれでもない場合に発生します。
+  - : `windowSize` が整数でない場合、または `underSized` が許可された値のいずれでもない場合に発生します。
 - {{jsxref("RangeError")}}
-  - : `limit` が 1 未満、または 2<sup>32</sup>－1 を超える場合に発生します。
+  - : `windowSize` が 1 未満、または 2<sup>32</sup>－1 を超える場合に発生します。
 
 ## 例
 
@@ -104,7 +102,7 @@ for (const substring of substrings) {
 
 ## 関連情報
 
-- [`Iterator.prototype.windows` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-chunking)
+- [`Iterator.prototype.windows` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.windows` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.prototype.chunks()")}}

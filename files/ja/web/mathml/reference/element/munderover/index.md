@@ -2,7 +2,7 @@
 title: <munderover>
 slug: Web/MathML/Reference/Element/munderover
 l10n:
-  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<munderover>`** は [MathML](/ja/docs/Web/MathML) の要素で、数式の上下両方にアクセントや制限を添付するために使用されます。
@@ -37,7 +37,7 @@ l10n:
 </math>
 ```
 
-{{ EmbedLiveSample('munderover_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
 
 ## 技術的概要
 

@@ -2,7 +2,7 @@
 title: "Groupe capturant nommé : (?<name>...)"
 slug: Web/JavaScript/Reference/Regular_expressions/Named_capturing_group
 l10n:
-  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Un **groupe capturant nommé** (<i lang="en">named capturing group</i> en anglais) est un type particulier de [groupe capturant](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group) qui vous permet de donner un nom au groupe. Le résultat de la correspondance du groupe peut ensuite être identifié par ce nom plutôt que par son index dans le motif.
@@ -24,7 +24,8 @@ Un **groupe capturant nommé** (<i lang="en">named capturing group</i> en anglai
 
 Les groupes capturant nommés peuvent être utilisés de la même manière que les groupes capturant — ils ont également leur index de correspondance dans le tableau de résultats, et ils peuvent être référencés par `\1`, `\2`, etc. La seule différence est qu'ils peuvent être _en plus_ référencés par leur nom. Les informations sur la correspondance du groupe capturant peuvent être accessibles avec&nbsp;:
 
-- La propriété `groups` de la valeur retournée par {{JSxRef("RegExp.prototype.exec()")}}, {{JSxRef("String.prototype.match()")}} et {{JSxRef("String.prototype.matchAll()")}}
+- La propriété `groups` de la valeur retournée par {{JSxRef("RegExp.prototype.exec()")}}, ou par {{JSxRef("String.prototype.match()")}} lorsque l'expression rationnelle n'a pas l'indicateur `g`
+- La propriété `groups` de chaque tableau de correspondance produit par l'itérateur retourné par {{JSxRef("String.prototype.matchAll()")}}
 - Le paramètre `groups` de la fonction de rappel `replacement` des méthodes {{JSxRef("String.prototype.replace()")}} et {{JSxRef("String.prototype.replaceAll()")}}
 - Les [rétro-références nommées](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Named_backreference) dans le même motif
 
@@ -84,7 +85,7 @@ analyserJournaux("1560979912,Caroline"); // "Caroline committed on 6/19/2019, 5:
 
 ## Voir aussi
 
-- [La prothèse d'émulation des groupes capturant nommés dans `core-js` <sup>(angl.)</sup>](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [La prothèse d'émulation des groupes capturant nommés dans `core-js` <sup>(angl.)</sup>](https://core-js.io/docs/features/ecmascript/string-regexp)
 - Le guide [des groupes et rétro-références](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
 - [Expressions rationnelles](/fr/docs/Web/JavaScript/Reference/Regular_expressions)
 - [Groupe capturant&nbsp;: `(...)`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group)

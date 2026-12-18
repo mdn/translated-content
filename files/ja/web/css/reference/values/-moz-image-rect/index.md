@@ -3,7 +3,7 @@ title: "`-moz-image-rect()` 関数 (CSS)"
 short-title: -moz-image-rect()
 slug: Web/CSS/Reference/Values/-moz-image-rect
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{Non-standard_Header}}
@@ -35,13 +35,26 @@ l10n:
 
 矩形の構文は、CSS の {{CSSxRef("&lt;shape&gt;")}} 型を生成する [`rect()`](/ja/docs/Web/CSS/Reference/Values/shape#syntax) 関数に似ています。4 つの値はすべて、画像の左上隅に対する相対値です。
 
-## Examples
+## 例
 
-この例では、画像を読み込み、それを 4 分割して 4 つの {{HTMLElement("div")}} ブロックに Firefox ロゴを描画しています。コンテナーをクリックすると、4 つの {{CSSxRef("background-image")}} プロパティの値が 4 つの {{HTMLElement("div")}} ブロック間で入れ替わることで、4 つの区域が回転します。
+この例では、画像を読み込み、それを 4 分割して 4 つの {{HTMLElement("div")}} ブロックに Firefox ロゴを描画しています。コンテナーをクリックすると、4 つの {{CSSxRef("background-image")}} プロパティの値が 4 つの {{HTMLElement("div")}} ブロック間で入れ替わることで、4 つの区間が回転します。
+
+### HTML
+
+4 つのボックスを含むコンテナーを用意します。
+
+```html
+<div id="container">
+  <div id="box1">左上</div>
+  <div id="box2">右上</div>
+  <div id="box3">左下</div>
+  <div id="box4">右下</div>
+</div>
+```
 
 ### CSS
 
-CSS では、1 つのコンテナーのスタイルを定義した後、画像全体を構成する 4 つのボックスのスタイルを定義しています。
+CSS では、コンテナーと、画像全体を構成する 4 つのボックスのスタイルを定義します。これによって画像の 4 つの区間を 2 × 2 のボックスグリッドに配置します。これらの区間はすべて、クリックイベントを受信して JavaScript コードに渡すことを主な目的とする、大きな {{HTMLElement("div")}} ブロック内にあります。
 
 コンテナーは次のようになります。
 
@@ -58,7 +71,7 @@ CSS では、1 つのコンテナーのスタイルを定義した後、画像�
 }
 ```
 
-次に、画像の区域を定義する 4 つのボックスを定義します。1 つずつ見ていきましょう。
+次に、画像の区間を定義する 4 つのボックスを定義します。1 つずつ見ていきましょう。
 
 ```css
 #box1 {
@@ -107,21 +120,6 @@ CSS では、1 つのコンテナーのスタイルを定義した後、画像�
 }
 ```
 
-### HTML
-
-HTML はとてもシンプルです。
-
-```html
-<div id="container">
-  <div id="box1">Top left</div>
-  <div id="box2">Top right</div>
-  <div id="box3">Bottom left</div>
-  <div id="box4">Bottom right</div>
-</div>
-```
-
-これにより、画像の 4 つの区域が 2 × 2 のボックスグリッドに配置されます。これらの 4 つの区域は、大きな {{HTMLElement("div")}} ブロックの中に含まれており、クリックイベントを受信して JavaScript コードに配信することを主な目的としています。
-
 ### JavaScript コード
 
 このコードは、コンテナーがマウスでクリックされたときのクリックイベントを処理します。
@@ -132,7 +130,7 @@ function rotate() {
     .getComputedStyle(document.getElementById("box4"), null)
     .getPropertyValue("background-image");
 
-  // 最後の 1 枚を保存したところで、回転を開始します。
+  // 最後の値を保存してから回転開始
   for (let i = 1; i <= 4; i++) {
     const curId = `box${i}`;
 
@@ -148,7 +146,7 @@ function rotate() {
 document.getElementById("container").addEventListener("click", rotate);
 ```
 
-これは {{DOMxRef("window.getComputedStyle()")}} を使って各要素のスタイルを取得し、それを次の要素にシフトしています。この処理を開始する前に、最後のボックスのスタイルのコピーを保存していることに注目してください。3 つ目の要素のスタイルによって上書きされるからです。{{CSSxRef("background-image")}} プロパティの値を、マウスをクリックするたびに 1 つの要素から次の要素にコピーすることで、目的の効果を得ることができます。
+これは {{DOMxRef("window.getComputedStyle()")}} を使って各要素のスタイルを取得し、それを次の要素にずらします。この処理を開始する前に、最後のボックスのスタイルのコピーを保存していることに注目してください。3 つ目の要素のスタイルによって上書きされるからです。{{CSSxRef("background-image")}} プロパティの値を、マウスをクリックするたびに 1 つの要素から次の要素にコピーすることで、目的の効果を得ることができます。
 
 ### どのように見えるか
 

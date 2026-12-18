@@ -3,7 +3,7 @@ title: "Document : méthode statique parseHTMLUnsafe()"
 short-title: parseHTMLUnsafe()
 slug: Web/API/Document/parseHTMLUnsafe_static
 l10n:
-  sourceCommit: cda9415220ba812ba2ee24e0af1c8e8001ab9924
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{APIRef("DOM")}}
@@ -46,7 +46,7 @@ Un objet {{DOMxRef("Document")}}.
 
 ### Exceptions
 
-- `TypeError`
+- {{JSxRef("TypeError")}}
   - : Ceci est levé si&nbsp;:
     - `html` reçoit une chaîne de caractères lorsque [Trusted Types](/fr/docs/Web/API/Trusted_Types_API) sont [appliqués par une CSP](/fr/docs/Web/API/Trusted_Types_API#utiliser_une_csp_pour_appliquer_des_types_de_confiances) et qu'aucune politique par défaut n'est définie.
     - `options.sanitizer` reçoit&nbsp;:
@@ -61,7 +61,7 @@ La méthode statique **`parseHTMLUnsafe()`** peut être utilisée pour créer un
 Le `Document` résultant a un [type de contenu](/fr/docs/Web/API/Document/contentType) de `"text/html"`, un [encodage de caractères](/fr/docs/Web/API/Document/characterSet) UTF-8 et une URL «&nbsp;about:blank&nbsp;».
 
 Le HTML d'entrée peut inclure des [racines d'ombre déclaratives](/fr/docs/Web/HTML/Reference/Elements/template#dom_dombre_déclaratif).
-Si la chaîne HTML définit plus d'une [racine d'ombre déclarative](/fr/docs/Web/HTML/Reference/Elements/template#dom_dombre_déclaratif) dans un hôte d'ombre donné, seule la première {{DOMxRef("ShadowRoot")}} est créée — les déclarations suivantes sont analysées comme des éléments {{HTMLElement("template")}} à l'intérieur de cette racine d'ombre.
+Si la chaîne de caractères HTML définit plus d'une [racine d'ombre déclarative](/fr/docs/Web/HTML/Reference/Elements/template#dom_dombre_déclaratif) dans un hôte d'ombre donné, seule la première {{DOMxRef("ShadowRoot")}} est créée — les déclarations suivantes sont analysées comme des éléments {{HTMLElement("template")}} à l'intérieur de cette racine d'ombre.
 
 `parseHTMLUnsafe()` n'effectue aucun assainissement par défaut.
 Si aucun assainisseur n'est passé en paramètre, toutes les entités HTML de l'entrée sont injectées.
@@ -70,7 +70,7 @@ Si aucun assainisseur n'est passé en paramètre, toutes les entités HTML de l'
 
 Le suffixe «&nbsp;Unsafe&nbsp;» dans le nom de la méthode indique qu'elle ne supprime pas toutes les entités HTML non sécurisées contre les XSS (contrairement à {{DOMxRef("Document/parseHTML_static", "Document.parseHTML()")}}).
 Elle peut le faire si elle est utilisée avec un assainisseur adapté, mais elle n'est pas obligée d'utiliser un assainisseur efficace, ni même d'en utiliser un&nbsp;!
-La méthode constitue donc un vecteur possible pour des attaques de [script inter-sites (XSS)](/fr/docs/Web/Security/Attacks/XSS), où des chaînes potentiellement non sécurisées fournies par un·e utilisateur·ice sont injectées dans le DOM sans être assainies au préalable.
+La méthode constitue donc un vecteur possible pour des attaques de [script inter-sites (XSS)](/fr/docs/Web/Security/Attacks/XSS), où des chaînes de caractères potentiellement non sécurisées fournies par un·e utilisateur·ice sont injectées dans le DOM sans être assainies au préalable.
 
 Vous pouvez atténuer ce risque en passant toujours des objets {{DOMxRef("TrustedHTML")}} au lieu de chaînes de caractères et en [appliquant des types de confiance](/fr/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types) à l'aide de la directive CSP [`require-trusted-types-for`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for).
 Cela garantit que l'entrée passe par une fonction de transformation, qui a la possibilité de [assainir](/fr/docs/Web/Security/Attacks/XSS#assainissement) l'entrée pour supprimer les balises potentiellement dangereuses (comme les éléments {{HTMLElement("script")}} et les attributs de gestionnaire d'évènements), avant qu'elle ne soit injectée.

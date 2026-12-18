@@ -2,10 +2,10 @@
 title: <munder>
 slug: Web/MathML/Reference/Element/munder
 l10n:
-  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
-[MathML](/ja/docs/Web/MathML) の **`<munder>`** 要素は式の下にアクセントや範囲を付けるために使用します。これは `<munder> base underscript </munder>` のように使用します。
+[MathML](/ja/docs/Web/MathML) の **`<munder>`** 要素は式の下にアクセントや範囲を付けるために使用します。これは `<munder> 基底 真下付き文字 </munder>` のように使用します。
 
 ## 属性
 
@@ -31,7 +31,7 @@ l10n:
 </math>
 ```
 
-{{ EmbedLiveSample('munder_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
 
 ## 技術的概要
 

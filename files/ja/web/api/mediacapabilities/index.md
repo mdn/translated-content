@@ -2,10 +2,10 @@
 title: MediaCapabilities
 slug: Web/API/MediaCapabilities
 l10n:
-  sourceCommit: 7b565c5f4610bea19c844f35532853624d87cde3
+  sourceCommit: 49f6e40b12be0d6d897d3dab09caafbc093f7677
 ---
 
-{{APIRef("Media Capabilities API")}}
+{{APIRef("Media Capabilities API")}}{{AvailableInWorkers}}
 
 **`MediaCapabilities`** は[メディア能力 API](/ja/docs/Web/API/Media_Capabilities_API) のインターフェイスで、機器、システム、ブラウザーのデコード能力に関する情報を提供します。この API を使用すると、コーデック、プロファイル、解像度、ビットレートに基づいて、機器のデコード能力についてブラウザーに問い合わせることができます。 この情報は、ユーザーに最適なメディアストリームを提供したり、再生をスムーズかつ電力効率的に行うべきかどうかを判断したりするために使用できます。
 

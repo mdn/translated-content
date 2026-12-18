@@ -3,10 +3,10 @@ title: "ARIA: heading ロール"
 short-title: heading
 slug: Web/Accessibility/ARIA/Reference/Roles/heading_role
 l10n:
-  sourceCommit: 4550055f1afc5fb084d33f6e5a7910b7066e20c7
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-見出し (`heading`) ロールは、この要素をページやセクションの見出しとして定義します。 [`aria-level`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) 属性はさらなる構造を提供します。
+`heading` ロールは、この要素をページやセクションの見出しとして定義します。 [`aria-level`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) 属性はさらなる構造を提供します。
 
 ## 解説
 
@@ -41,6 +41,36 @@ l10n:
 > [!NOTE]
 > `<div>` や `<span>` に `heading` ロールや `aria-level` を指定する代わりに、ネイティブの {{HTMLElement("Heading_Elements", "h1")}} から {{HTMLElement("Heading_Elements", "h6")}} までの要素を使用することを検討してください。これにより、このテキストが見出しであることを示し、構造のどの部分を表しているかを明確にできます。
 
+## 優先順位
+
+見出しロールは、それを使用している要素のネイティブな意味的意味を上書きします。加えて、`aria-level` 属性は、どのレベルの見出しが公開されるかを決定します。
+
+## アクセシビリティの注意事項
+
+> [!WARNING]
+> [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) または [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用すると、見出しのコンテンツが支援技術から非表示になり、見出しの代わりにラベルが読み上げられます。
+
+`heading` ロールと [`aria-level`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) 属性を使用する必要がある場合は、HTML との整合性を保つために、レベル 6 を超えないようにしてください。 理論的にはもっと大きくすることができ、一部のスクリーンリーダーはそれを対応しているかもしれませんが、他のブラウザーとスクリーンリーダーの組み合わせでは結果が予測できない場合があります。
+
+## ベストプラクティス
+
+このロールを使用する最善の方法は、このロールを**まったく使用せず**に、代わりに以下の例に示すように、ネイティブの見出しタグ {{HTMLElement("Heading_Elements", "h1")}} から {{HTMLElement("Heading_Elements", "h6")}} を使用することです。`heading` ロールと `aria-level` 属性は、大きな変更を加えることができない古いコードのアクセシビリティを改良するためにのみ使用するべきです。
+
+ARIA の `heading` ロールを使用する代わりに、意味的な HTML 要素を使用してください。
+
+| HTML 要素                                 | `heading` ロール                      |
+| ----------------------------------------- | ------------------------------------- |
+| {{HTMLElement("Heading_Elements", "h1")}} | `<div role="heading" aria-level="1">` |
+| {{HTMLElement("Heading_Elements", "h2")}} | `<div role="heading" aria-level="2">` |
+| {{HTMLElement("Heading_Elements", "h3")}} | `<div role="heading" aria-level="3">` |
+| {{HTMLElement("Heading_Elements", "h4")}} | `<div role="heading" aria-level="4">` |
+| {{HTMLElement("Heading_Elements", "h5")}} | `<div role="heading" aria-level="5">` |
+| {{HTMLElement("Heading_Elements", "h6")}} | `<div role="heading" aria-level="6">` |
+
+### 追加の利点
+
+なし。
+
 ## 例
 
 以下は典型的なページ構造を示しています。
@@ -68,44 +98,14 @@ l10n:
   <p>導入テキスト。</p>
   <h2>第 1 章</h2>
   <p>テキスト</p>
-  <h3>第 1.1 章</h3>
+  <h3>第 1.1 節</h3>
   <p>サブセクションにさらにテキストがあります。</p>
 </div>
 ```
 
-## アクセシビリティの考慮
-
-> [!WARNING]
-> [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) または [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用すると、見出しのコンテンツが支援技術から非表示になり、見出しの代わりにラベルが読み上げられます。
-
-`heading` ロールと [`aria-level`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) 属性を使用する必要がある場合は、HTML との整合性を保つために、レベル 6 を超えないようにしてください。 理論的にはもっと大きくすることができ、一部のスクリーンリーダーはそれをサポートしているかもしれませんが、他のブラウザーとスクリーンリーダーの組み合わせでは結果が予測できない場合があります。
-
-## ベストプラクティス
-
-このロールを使用する最善の方法は、このロールを**まったく使用せず**に、代わりに上記の例に示すように、ネイティブの見出しタグ `<h1>` から `<h6>` を使用することです。`heading` ロールと `aria-level` 属性は、大きな変更を加えることができないレガシーコードのアクセシビリティを改良するためにのみ使用するべきです。
-
-ARIA の `heading` ロールを使用する代わりに、意味的 HTML 要素を使用してください。
-
-| HTML 要素                                 | `heading` ロール                      |
-| ----------------------------------------- | ------------------------------------- |
-| {{HTMLElement("Heading_Elements", "h1")}} | `<div role="heading" aria-level="1">` |
-| {{HTMLElement("Heading_Elements", "h2")}} | `<div role="heading" aria-level="2">` |
-| {{HTMLElement("Heading_Elements", "h3")}} | `<div role="heading" aria-level="3">` |
-| {{HTMLElement("Heading_Elements", "h4")}} | `<div role="heading" aria-level="4">` |
-| {{HTMLElement("Heading_Elements", "h5")}} | `<div role="heading" aria-level="5">` |
-| {{HTMLElement("Heading_Elements", "h6")}} | `<div role="heading" aria-level="6">` |
-
-### 追加の利点
-
-なし。
-
 ## 仕様書
 
 {{Specifications}}
-
-## 優先順位
-
-見出しロールは、それを使用している要素のネイティブな意味論的意味を上書きします。 さらに、`aria-level` 属性は、どのレベルの見出しが公開されているかを決定します。
 
 ## 関連情報
 

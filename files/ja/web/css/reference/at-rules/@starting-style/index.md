@@ -1,9 +1,9 @@
 ---
-title: CSS `@starting-style` アットルール
+title: "`@starting-style` アットルール"
 short-title: "@starting-style"
 slug: Web/CSS/Reference/At-rules/@starting-style
 l10n:
-  sourceCommit: e328268bb418551ab451881845881b5837c9da83
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`@starting-style`** は [CSS](/ja/docs/Web/CSS) の[アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)で、トランジションさせる要素に設定されるプロパティ群の開始値を定義するために使用します。これらのプロパティは、最初に要素のスタイルが更新されたとき、つまり要素が前回読み込まれたページに最初に表示されたときに設定されるものです。
@@ -310,7 +310,7 @@ html {
 
 ### DOM に追加・除去される要素のトランジション
 
-この例には、押されると新しい要素を {{htmlelement("section")}} コンテナーに追加するボタンがあります。各要素の中には、押されたときにその要素を除去するボタンがあります。この例は、要素を DOM に追加したり、除去したりするときに、トランジションを使用してアニメーションを行う使用する方法を示しています。
+この例には、押すと新しい要素を {{htmlelement("section")}} コンテナーに追加するボタンがあります。各要素には、その要素を除去するボタンも含まれています。この例では、要素を DOM に追加または除去するときに、トランジションでアニメーションする方法を示します。
 
 #### HTML
 
@@ -318,52 +318,6 @@ html {
 <button>新しい列を作成</button>
 <section></section>
 ```
-
-#### JavaScript
-
-JavaScript により、要素の追加や削除ができるようにします。
-
-```js
-const btn = document.querySelector("button");
-const sectionElem = document.querySelector("section");
-
-btn.addEventListener("click", createColumn);
-
-function randomBackground() {
-  function randomNum() {
-    return Math.floor(Math.random() * 255);
-  }
-  const baseColor = `${randomNum()} ${randomNum()} ${randomNum()}`;
-
-  return `linear-gradient(to right, rgb(${baseColor} / 0), rgb(${baseColor} / 0.5))`;
-}
-
-function createColumn() {
-  const divElem = document.createElement("div");
-  divElem.style.background = randomBackground();
-
-  const closeBtn = document.createElement("button");
-  closeBtn.textContent = "✖";
-  closeBtn.setAttribute("aria-label", "close");
-  divElem.append(closeBtn);
-  sectionElem.append(divElem);
-
-  closeBtn.addEventListener("click", () => {
-    divElem.classList.add("fade-out");
-
-    setTimeout(() => {
-      divElem.remove();
-    }, 1000);
-  });
-}
-```
-
-「新しい列を作成」ボタンをクリックすると、 `createColumn()` 関数が呼び出されます。これは、ランダムに生成された背景色を持つ {{htmlelement("div")}} 要素と、その `<div>` を閉じるための {{htmlelement("button")}} 要素を作成します。そして、`<button>` を `<div>` に、`<div>` を `<section>` コンテナーに追加します。
-
-そして、 {{domxref("EventTarget.addEventListener", "addEventListener()")}} によって閉じるボタンにイベントリスナーを追加します。閉じるボタンをクリックすると、 2 つのことが行われます。
-
-- `<div>` に `fade-out` クラスを追加します。クラスを追加すると、そのクラスに設定した消滅アニメーションが起動します。
-- 1000 ミリ秒遅れて `<div>` を取り除きます。アニメーションが終わるまで、 {{domxref("Window.setTimeout", "setTimeout()")}} は `<div>` の DOM からの除去を遅らせます（{{domxref("Element.remove()")}} 経由）。
 
 #### CSS
 
@@ -445,6 +399,52 @@ div > button {
 - `@starting-style` ブロック内のプロパティでトランジションの開始状態を指定します。
 - `.fade-out` ルールの中で消滅アニメーションを指定します。これは、閉じるボタンが押されたときに JavaScript が `<div>` 要素に割り当てるクラスです。透明度と変倍の終了状態を設定するほかに、 `<div>` 要素に [`display: none`](/ja/docs/Web/CSS/Reference/Properties/display) を設定します。 UI から除去されたときにすぐに利用できなくなるようにします。
 - {{cssxref("transition")}} のリストを `div { ... }` ルールの中で指定し、 `opacity`、`scale`、`display` をアニメーションさせます。 `display` については、アニメーションするように一括指定によって {{cssxref("transition-behavior", "transition-behavior: allow-discrete")}} の値も設定されることに注意してください。
+
+#### JavaScript
+
+JavaScript を使って、要素を追加および除去します。
+
+```js
+const btn = document.querySelector("button");
+const sectionElem = document.querySelector("section");
+
+btn.addEventListener("click", createColumn);
+
+function randomBackground() {
+  function randomNum() {
+    return Math.floor(Math.random() * 255);
+  }
+  const baseColor = `${randomNum()} ${randomNum()} ${randomNum()}`;
+
+  return `linear-gradient(to right, rgb(${baseColor} / 0), rgb(${baseColor} / 0.5))`;
+}
+
+function createColumn() {
+  const divElem = document.createElement("div");
+  divElem.style.background = randomBackground();
+
+  const closeBtn = document.createElement("button");
+  closeBtn.textContent = "✖";
+  closeBtn.setAttribute("aria-label", "閉じる");
+  divElem.append(closeBtn);
+  sectionElem.append(divElem);
+
+  closeBtn.addEventListener("click", () => {
+    divElem.classList.add("fade-out");
+
+    setTimeout(() => {
+      divElem.remove();
+    }, 1000);
+  });
+}
+```
+
+「新しい列を作成」ボタンをクリックすると、`createColumn()` 関数が呼び出されます。この関数は、ランダムに生成した背景色を持つ {{htmlelement("div")}} 要素と、その `<div>` を閉じるための {{htmlelement("button")}} 要素を作成します。続いて、`<button>` を `<div>` に、`<div>` を `<section>` コンテナーに追加します。
+
+次に、{{domxref("EventTarget.addEventListener", "addEventListener()")}} で閉じるボタンにイベントリスナーを追加します。閉じるボタンをクリックすると、次の 2 つの処理を行います。
+
+- `<div>` に `fade-out` クラスを追加します。このクラスを追加すると、クラスに設定された消滅アニメーションが始まります。
+- 1000 ミリ秒後に `<div>` を除去します。{{domxref("Window.setTimeout", "setTimeout()")}} はアニメーションが終わるまで、{{domxref("Element.remove()")}} による `<div>` の DOM からの除去を遅らせます。
 
 #### 結果
 

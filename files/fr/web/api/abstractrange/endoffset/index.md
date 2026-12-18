@@ -3,7 +3,7 @@ title: "AbstractRange : propriété endOffset"
 short-title: endOffset
 slug: Web/API/AbstractRange/endOffset
 l10n:
-  sourceCommit: f314991b236fce81b712a6df59e4643de0f98449
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}

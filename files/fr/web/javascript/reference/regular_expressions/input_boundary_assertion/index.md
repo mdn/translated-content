@@ -2,13 +2,13 @@
 title: "Assertion de limite d'entrée : ^, $"
 slug: Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion
 l10n:
-  sourceCommit: 8f53af45fae665627a95ac50e177b15d0228b920
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Une **assertion de limite d'entrée** (<i lang="en">input boundary assertion</i> en anglais) vérifie si la position actuelle dans la chaîne de caractères est une limite d'entrée. Une limite d'entrée est le début ou la fin de la chaîne de caractères&nbsp;; ou, si l'indicateur `m` est défini, le début ou la fin d'une ligne.
 
 > [!NOTE]
-> Pour faire correspondre le début et la fin de l'ensemble de la chaîne de caractères en mode `m`, utilisez les [assertions de limite de tampon](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) `\A`, `\z` et `\Z`.
+> Pour faire correspondre le début et la fin de l'ensemble de la chaîne de caractères en mode `m`, utilisez les [assertions de limite de tampon](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) `\A` et `\z`.
 
 ## Syntaxe
 

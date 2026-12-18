@@ -1,12 +1,10 @@
 ---
-title: "`corner-shape` プロパティ (CSS)"
+title: "`corner-shape` プロパティ"
 short-title: corner-shape
 slug: Web/CSS/Reference/Properties/corner-shape
 l10n:
-  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`corner-shape`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、{{cssxref("border-radius")}} プロパティ値で指定された領域内のボックスの角を指定します。
 

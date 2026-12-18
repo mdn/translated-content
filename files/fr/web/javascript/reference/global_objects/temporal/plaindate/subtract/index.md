@@ -3,7 +3,7 @@ title: "Temporal.PlainDate : méthode subtract()"
 short-title: subtract()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/subtract
 l10n:
-  sourceCommit: 7e14795a6ef2bf5e760c315ce64800dd1cd98c29
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 La méthode **`subtract()`** des instances de {{JSxRef("Temporal.PlainDate")}} retourne un nouvel objet {{JSxRef("Temporal.PlainDate")}} représentant cette date reculée d'une durée donnée (sous une forme convertible par {{JSxRef("Temporal/Duration/from", "Temporal.Duration.from()")}}).
@@ -24,7 +24,7 @@ subtract(duration, options)
 - `options` {{Optional_Inline}}
   - : Un objet contenant la propriété suivante&nbsp;:
     - `overflow` {{Optional_Inline}}
-      - : Une chaîne de caractères spécifiant le comportement lorsque un composant de date est hors de portée. Les valeurs possibles sont&nbsp;:
+      - : Une chaîne de caractères définissant le comportement lorsque un composant de date est hors de portée. Les valeurs possibles sont&nbsp;:
         - `"constrain"` (par défaut)
           - : Le composant de date est [limité](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate#fixer_les_dates_invalides) à la plage valide.
         - `"reject"`
@@ -32,16 +32,16 @@ subtract(duration, options)
 
 ### Valeur de retour
 
-Un nouvel objet `Temporal.PlainDate` représentant la date spécifiée par le `PlainDate` d'origine, moins la durée.
-
-## Description
-
-Soustraire une durée équivaut à [ajouter](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/add) sa [négation](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration/negated), donc toutes les mêmes considérations s'appliquent.
+Un nouvel objet `Temporal.PlainDate` représentant la date définie par le `PlainDate` d'origine, moins la durée.
 
 ### Exceptions
 
 - {{JSxRef("RangeError")}}
   - : Levée si le résultat n'est pas dans la [plage représentable](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal#dates_représentables), qui est ±(10<sup>8</sup> + 1) jours, soit environ ±273 972,6 ans, à partir de l'époque Unix.
+
+## Description
+
+Soustraire une durée équivaut à [ajouter](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/add) sa [négation](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration/negated), donc toutes les mêmes considérations s'appliquent.
 
 ## Exemples
 

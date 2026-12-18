@@ -1,9 +1,9 @@
 ---
-title: HTML autocapitalize グローバル属性
+title: "`autocapitalize` グローバル属性"
 short-title: autocapitalize
 slug: Web/HTML/Reference/Global_attributes/autocapitalize
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`autocapitalize`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)は[列挙型](/ja/docs/Glossary/Enumerated)の属性で、ユーザーによって入力／編集されたとき、入力文字列の先頭大文字化が自動的に行われるかどうか、どのように行われるかを制御します。これは次のものに関連します。
@@ -20,19 +20,19 @@ l10n:
 - `none` または `off`
   - : 自動的な大文字化は適用されません。
 - `sentences` または `on`
-  - : 各文の最初の文字を既定で大文字にします。
+  - : 各文の最初の文字をデフォルトで大文字にします。
 - `words`
-  - : 各語の最初の文字を既定で大文字にします。
+  - : 各語の最初の文字をデフォルトで大文字にします。
 - `characters`
-  - : すべての文字が既定で大文字になります。
+  - : すべての文字がデフォルトで大文字になります。
 
 ## 使用上のメモ
 
 - `autocapitalize` は、`<input>` と `<textarea>` 要素、およびそれらを含む {{htmlelement("form")}} 要素に設定できます。 `autocapitalize` が `<form>` 要素に設定されている場合、その要素に含まれるすべての `<input>` および `<textarea>` 要素の自動大文字化動作が設定され、含まれている要素に設定されている `autocapitalize` の値は上書きされます。
 - `autocapitalize` は、自動大文字化が決して有効にならない `url`、`email`、`password` `<input>` 型には効果はありません。
-- `autocapitalize` が指定されていない場合、採用される既定の動作はブラウザーによって異なります。例を示します。
-  - Chrome および Safari の既定値は `on`/`sentences`です。
-  - Firefox の既定値は `off`/`none` です。
+- `autocapitalize` が指定されていない場合、採用されるデフォルトの動作はブラウザーによって異なります。例を示します。
+  - Chrome および Safari のデフォルト値は `on`/`sentences`です。
+  - Firefox のデフォルト値は `off`/`none` です。
 
 ## 例
 
@@ -43,7 +43,7 @@ l10n:
 
 <form>
   <div>
-    <label for="default">既定: 自動大文字化の設定なし</label>
+    <label for="default">デフォルト: 自動大文字化の設定なし</label>
     <input type="text" id="default" name="default" />
   </div>
   <div>

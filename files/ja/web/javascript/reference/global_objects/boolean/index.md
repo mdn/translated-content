@@ -80,7 +80,7 @@ const s = Boolean(myString); // s は true
 > 古い動作により、 [`document.all`](/ja/docs/Web/API/Document/all) はオブジェクトであるにもかかわらず、論理値に強制変換されると `false` になります。このプロパティは古く標準外であるため、使用しないでください。
 
 > [!NOTE]
-> [文字列への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)や[数値への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number#数値への強制変換)などの他の型強制変換とは異なり、論理値への強制変換は[オブジェクトをプリミティブに強制変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブ変換)しようとするわけではありません。
+> [文字列への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)や[数値への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number#数値への強制変換)などの他の型強制変換とは異なり、論理値への強制変換は、ユーザー定義のメソッドを呼び出して[オブジェクトをプリミティブに強制変換](/ja/docs/Web/JavaScript/Guide/Data_structures#プリミティブへの強制変換)しようとはしません。
 
 言い換えれば、 `false` に強制される値はほんの一握りで、これらは[偽値 (falsy)](/ja/docs/Glossary/Falsy) と呼ばれる値です。それ以外の値は[真値 (truthy)](/ja/docs/Glossary/Truthy) と呼ばれます。値が真値であるかどうかは、論理演算子や条件文と共に使われるとき、あるいはあらゆる論理型の文脈で使われるときに重要です。
 

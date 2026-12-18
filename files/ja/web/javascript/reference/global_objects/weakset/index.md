@@ -2,7 +2,7 @@
 title: WeakSet
 slug: Web/JavaScript/Reference/Global_Objects/WeakSet
 l10n:
-  sourceCommit: 7b63b90d24ad8945977bb9dc2735d75f72829bc1
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`WeakSet`** は、オブジェクトや[未登録シンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#グローバルシンボルレジストリー内の共有シンボル)など、ガベージコレクションの対象となる値の集合です。`WeakSet` 内の値は 1 回しか出現できません。つまり、`WeakSet` の集合内では固有の値である必要があります。
@@ -117,7 +117,7 @@ execRecursively((obj) => console.log(obj), foo);
 
 ## 関連情報
 
-- [`WeakSet` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#weakset)
+- [`WeakSet` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-weakset)
 - {{jsxref("Map")}}
 - {{jsxref("Set")}}
 - {{jsxref("WeakMap")}}

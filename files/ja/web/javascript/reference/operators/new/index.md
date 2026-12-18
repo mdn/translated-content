@@ -35,9 +35,9 @@ new constructor(arg1, arg2, /* …, */ argN)
 ### 引数
 
 - `constructor`
-  - : [優先順位](/ja/docs/Web/JavaScript/Reference/Operators/Operator_precedence#表)が 17 （アクセスと呼び出し）以上の式です。引数リストを省略する場合は、優先順位 16 （引数リストなしの `new`）の式も使用できます。結果はコンストラクターでなければなりません。通常は識別子、[プロパティアクセス](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)、または関数式やクラス式（{{glossary("IIFE")}} パターン）です。[オプショナルチェーン](/ja/docs/Web/JavaScript/Reference/Operators/Optional_chaining)式や関数呼び出しをコンストラクターとしてそのまま指定することはできません。例えば、`new x?.y()` は構文エラーになりますが、`new x()()` は `(new x())()` と解釈されます。回避するには、それぞれ `new (x?.y)()`、`new (x())()` のように明示的に括弧で囲みます。
+  - : [優先順位](/ja/docs/Web/JavaScript/Reference/Operators/Operator_precedence#一覧表)が 17 （アクセスと呼び出し）以上の式です。引数リストを省略する場合は、優先順位 16 （引数リストなしの `new`）の式も使用できます。結果はコンストラクターでなければなりません。通常は識別子、[プロパティアクセス](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)、または関数式やクラス式（{{glossary("IIFE")}} パターン）です。[オプショナルチェーン](/ja/docs/Web/JavaScript/Reference/Operators/Optional_chaining)式や関数呼び出しをコンストラクターとしてそのまま指定することはできません。例えば、`new x?.y()` は構文エラーになりますが、`new x()()` は `(new x())()` と解釈されます。回避するには、それぞれ `new (x?.y)()`、`new (x())()` のように明示的に括弧で囲みます。
 - `arg1`, `arg2`, …, `argN`
-  - : 各引数には、[スプレッド構文](/ja/docs/Web/JavaScript/Reference/Operators/Spread_syntax)を使用するか、[優先順位](/ja/docs/Web/JavaScript/Reference/Operators/Operator_precedence#表)が 2 （代入）以上の式を指定できます。`new Foo` は `new Foo()` と同等です。つまり、引数リストを指定しない場合、`Foo` は引数なしで呼び出されます。
+  - : 各引数には、[スプレッド構文](/ja/docs/Web/JavaScript/Reference/Operators/Spread_syntax)を使用するか、[優先順位](/ja/docs/Web/JavaScript/Reference/Operators/Operator_precedence#一覧表)が 2 （代入）以上の式を指定できます。`new Foo` は `new Foo()` と同等です。つまり、引数リストを指定しない場合、`Foo` は引数なしで呼び出されます。
 
 ### 返値
 

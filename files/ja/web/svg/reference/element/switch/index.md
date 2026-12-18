@@ -2,7 +2,7 @@
 title: <switch>
 slug: Web/SVG/Reference/Element/switch
 l10n:
-  sourceCommit: 1ea9b498e0af377455459fbbe33164091fb75f61
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<switch>`** は [SVG](/ja/docs/Web/SVG) の要素で、その直接の子要素の {{SVGAttr("requiredExtensions")}} および {{SVGAttr("systemLanguage")}} 属性を順に評価し、これらの属性が true と評価された最初の子要素を描画します。
@@ -17,6 +17,19 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+この要素では `role` 属性を使用できません。
+
+### 特有の属性
 
 - {{SVGAttr("requiredExtensions")}}
   - : 要素を描画するためにユーザーエージェントが対応していなければならない言語拡張を参照する URL 値を、空白区切りで並べたリストです。
@@ -49,7 +62,7 @@ l10n:
 </svg>
 ```
 
-{{ EmbedLiveSample('examples') }}
+{{EmbedLiveSample('examples')}}
 
 ## 仕様書
 

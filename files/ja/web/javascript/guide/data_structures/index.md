@@ -256,7 +256,7 @@ console.log({} + []); // "[object Object]"
 
 ### その他の強制変換
 
-Null、Undefined、シンボルを除くすべてのデータ型には、それぞれの強制変換処理があります。詳しくは、[文字列への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)、[論理値への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)、[オブジェクトへの強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object#オブジェクト変換)を参照してください。
+Null、Undefined、シンボルを除くすべてのデータ型には、それぞれの強制変換処理があります。詳しくは、[文字列への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)、[論理値への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)、[オブジェクトへの強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object#オブジェクト変換)を参照してください。
 
 お気づきかもしれませんが、オブジェクトをプリミティブに変換する経路は 3 つあります。
 

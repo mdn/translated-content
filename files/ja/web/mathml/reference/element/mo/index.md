@@ -2,7 +2,7 @@
 title: <mo>
 slug: Web/MathML/Reference/Element/mo
 l10n:
-  sourceCommit: 6b01bafc68dffb3a50f70882d2ba24cd6f9d886f
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<mo>`** は [MathML](/ja/docs/Web/MathML) の要素で、広い意味の**演算子**を表します。厳密に数学的な意味の演算子のほかに、括弧類やカンマ、セミコロンといった区切り記号、「絶対値」の縦棒などの「演算子」も含みます。
@@ -40,7 +40,7 @@ l10n:
   - : [`<boolean>`](/ja/docs/Web/MathML/Reference/Values#mathml_固有の型) で、伸縮する演算子が仮想数式軸（中央の分数線）を中心に上下対称であるべきであるかどうかを示します。
 
 > [!NOTE]
-> `lspace`、`maxsize`、`minsize`、`rspace` 属性については、一部のブラウザーは[古い MathML における長さ](/ja/docs/Web/MathML/Reference/Values#古い_mathml_における長さ)も受け入れることがあります。
+> `lspace`、`maxsize`、`minsize`、`rspace` 属性については、一部のブラウザーは[古い MathML における長さ](/ja/docs/Web/MathML/Reference/Values#mathml_における古い長さ)も受け入れることがあります。
 
 ## 例
 
@@ -66,7 +66,7 @@ l10n:
 </math>
 ```
 
-{{ EmbedLiveSample('mo_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
 
 ## 技術的概要
 
