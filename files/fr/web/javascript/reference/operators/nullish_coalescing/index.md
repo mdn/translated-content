@@ -1,35 +1,65 @@
 ---
-title: Opérateur de coalescence des nuls (Nullish coalescing operator)
+title: Opérateur de coalescence des nuls (??)
 slug: Web/JavaScript/Reference/Operators/Nullish_coalescing
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'**opérateur de coalescence des nuls** (`??`), est un opérateur logique qui renvoie son opérande de droite lorsque son opérande de gauche vaut {{jsxref("null")}} ou {{jsxref("undefined")}} et qui renvoie son opérande de gauche sinon.
+L'opérateur de **coalescence des nuls** (`??`) est un opérateur logique qui retourne son opérande de droite lorsque son opérande de gauche vaut {{JSxRef("null")}} ou {{JSxRef("undefined")}}, sinon il retourne son opérande de gauche.
 
-Contrairement à [l'opérateur logique OU (`||`)](/fr/docs/Web/JavaScript/Reference/Operators), l'opérande de gauche sera renvoyé s'il s'agit d'une [valeur équivalente à `false`](/fr/docs/Glossary/Falsy) qui n'est ni `null`, ni `undefined`. En d'autres termes, si vous utilisez `||` pour fournir une valeur par défaut à une variable `foo`, vous pourriez rencontrer des comportements inattendus si vous considérez certaines valeurs _falsy_ comme utilisables (par exemple une chaine vide `''` ou `0`). Voir ci-dessous pour plus d'exemples.
-
-{{InteractiveExample("JavaScript Demo: Expressions - Nullish coalescing operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur de coalescence des nuls (??)")}}
 
 ```js interactive-example
-const foo = null ?? "default string";
-console.log(foo);
-// Expected output: "default string"
+const toto = null ?? "chaîne de caractères par défaut";
+console.log(toto);
+// Résultat attendu : "chaîne de caractères par défaut"
 
-const baz = 0 ?? 42;
-console.log(baz);
-// Expected output: 0
+const truc = 0 ?? 42;
+console.log(truc);
+// Résultat attendu : 0
 ```
 
 ## Syntaxe
 
-```js
-leftExpr ?? rightExpr;
+```js-nolint
+x ?? y
+```
+
+### Paramètres
+
+- `x`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 5 (OU binaire) ou plus, ou une autre expression de coalescence des nuls.
+- `y`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 5 (OU binaire) ou plus. Évaluée uniquement si `x` vaut `null` ou `undefined`.
+
+### Valeur de retour
+
+La valeur de `y` si `x` vaut `null` ou `undefined`, sinon la valeur de `x`.
+
+## Description
+
+L'opérateur de coalescence des nuls peut être considéré comme un cas particulier de [l'opérateur de OU logique (`||`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_OR). Ce dernier retourne l'opérande de droite si l'opérande de gauche est _n'importe quelle_ valeur {{Glossary("falsy", "équivalente à faux")}}, pas seulement `null` ou `undefined`. En d'autres termes, si vous utilisez `||` pour fournir une valeur par défaut à une autre variable `foo`, vous pouvez rencontrer des comportements inattendus si vous considérez certaines valeurs falsy comme utilisables (par exemple, `''` ou `0`). Voir [ci-dessous](#affecter_une_valeur_par_défaut_à_une_variable) pour plus d'exemples.
+
+L'opérateur de coalescence des nuls a la cinquième plus basse [précédence des opérateurs](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence), directement inférieure à `||` et directement supérieure à [l'opérateur conditionnel (ternaire)](/fr/docs/Web/JavaScript/Reference/Operators/Conditional_operator).
+
+Il n'est pas possible de combiner directement les opérateurs ET (`&&`) ou OU (`||`) avec `??`. Une [erreur de syntaxe](/fr/docs/Web/JavaScript/Reference/Errors/Cant_use_nullish_coalescing_unparenthesized) est levée dans de tels cas.
+
+```js-nolint example-bad
+null || undefined ?? "toto"; // lève une SyntaxError
+true && undefined ?? "toto"; // lève une SyntaxError
+```
+
+Au lieu de cela, utilisez des parenthèses pour indiquer explicitement la priorité&nbsp;:
+
+```js example-good
+(null || undefined) ?? "toto"; // retourne "toto"
 ```
 
 ## Exemples
 
-### Utilisation de l'opérateur de coalescence des nuls
+### Utiliser l'opérateur de coalescence des nuls
 
-Dans cet exemple, nous fournirons des valeurs par défaut mais conserverons des valeurs autres que `null` ou `undefined`.
+Dans cet exemple, nous fournissons des valeurs par défaut mais conservons des valeurs autres que `null` ou `undefined`.
 
 ```js
 const valeurNulle = null;
@@ -41,97 +71,82 @@ const valB = texteVide ?? "valeur par défaut pour B";
 const valC = unNombre ?? 0;
 
 console.log(valA); // "valeur par défaut pour A"
-console.log(valB); // "" (car la chaine vide n'est ni `null` ni `undefined`)
+console.log(valB); // "" (car la chaîne de caractères vide n'est ni `null` ni `undefined`)
 console.log(valC); // 42
 ```
 
-### Affectation d'une valeur par défaut à une variable
+### Affecter une valeur par défaut à une variable
 
-Auparavant, lorsque l'on voulait attribuer une valeur par défaut à une variable, une solution fréquente consistait à utiliser l'opérateur logique OU (`||`) :
+Auparavant, lorsque l'on voulait attribuer une valeur par défaut à une variable, une solution fréquente consistait à utiliser l'opérateur logique OU ([`||`](/fr/docs/Web/JavaScript/Reference/Operators/Logical_OR))&nbsp;:
 
 ```js
 let toto;
 
 // toto ne se voit jamais attribuer de valeur, il vaut donc undefined
-let unTexteBateau = toto || "Coucou !";
+const unTexteBateau = toto || "Coucou !";
 ```
 
-Cependant, parce que `||` est un opérateur logique booléen, l'opérande de gauche a été converti en un booléen pour l'évaluation et aucune valeur _falsy_ (`0`, `''`, `NaN`, `null`, `undefined`) n'a été renvoyée. Ce comportement peut entraîner des conséquences inattendues si on souhaite considérer `0`, `''` ou `NaN` comme des valeurs valides.
+Cependant, parce que `||` est un opérateur logique booléen, l'opérande de gauche a été converti en un booléen pour l'évaluation et aucune valeur _équivalente à faux_ (y compris `0`, `''`, `NaN`, `false`, etc.) n'est retournée. Ce comportement peut entraîner des conséquences inattendues si vous considérez `0`, `''` ou `NaN` comme des valeurs valides.
 
 ```js
-let compteur = 0;
-let texte = "";
+const compteur = 0;
+const texte = "";
 
-let qté = compteur || 42;
-let message = texte || "Coucou !";
-console.log(qté); // 42 et non 0
+const quantite = compteur || 42;
+const message = texte || "Coucou !";
+console.log(quantite); // 42 et non 0
 console.log(message); // "Coucou !" et non ""
 ```
 
-L'opérateur de coalescence des nuls évite ce risque en ne renvoyant le deuxième opérande que lorsque le premier vaut `null` ou `undefined` (mais pas d'autres valeurs _falsy_) :
+L'opérateur de coalescence des nuls évite ce piège en ne retournant le deuxième opérande que lorsque le premier vaut `null` ou `undefined` (mais pas d'autres valeurs _équivalentes à faux_)&nbsp;:
 
 ```js
-let monTexte = ""; // Un chaine vide (qui est donc une valeur falsy)
+const monTexte = ""; // Une chaîne de caractères vide (qui est aussi une valeur équivalente à faux)
 
-let notFalsyText = monTexte || "Hello world";
-console.log(notFalsyText); // Hello world
+const texteNonEquivalentFaux = monTexte || "Bonjour, le monde";
+console.log(texteNonEquivalentFaux); // Bonjour, le monde
 
-let preservingFalsy = monTexte ?? "Salut le voisin";
-console.log(preservingFalsy); // '' (car monTexte n'est ni null ni undefined)
+const preservantEquivalentFaux = monTexte ?? "Bonjour voisin";
+console.log(preservantEquivalentFaux); // '' (car monTexte n'est ni undefined ni null)
 ```
 
-### Court-circuitage
+### Court-circuiter
 
-À l'instar des opérateurs logiques OR (`||`) et AND (`&&`), l'expression de droite n'est pas évaluée si celle de gauche ne vaut ni `null` ni `undefined`.
+Comme les opérateurs logiques «&nbsp;OU&nbsp;» et «&nbsp;ET&nbsp;», l'expression de droite n'est pas évaluée si celle de gauche ne vaut ni `null` ni `undefined`.
 
 ```js
-function A() {
-  console.log("A a été appelée");
+function a() {
+  console.log("A est appelée");
   return undefined;
 }
-function B() {
-  console.log("B a été appelée");
+function b() {
+  console.log("B est appelée");
   return false;
 }
-function C() {
-  console.log("C a été appelée");
+function c() {
+  console.log("C est appelée");
   return "toto";
 }
 
-console.log(A() ?? C());
-// Inscrit "A a été appelée" puis "C a été appelée" et enfin "toto"
-// puisque : A() retourne undefined, les deux expressions sont donc évaluées
+console.log(a() ?? c());
+// Journalise "a est appelée" puis "c est appelée" et enfin "toto"
+// comme a() retourne undefined, les deux expressions sont évaluées
 
-console.log(B() ?? C());
-// Inscrit "B a été appelée" puis false
-// puisque : B() retourne false (et non null ou undefined) et
-// l'opérande de droite n'est pas évaluée
-```
-
-### Pas de chaînage possible avec les opérateurs AND ou OR
-
-Il n'est pas possible de combiner les opérateurs AND (`&&`) ou OR (`||`) directement avec l'opérateur de coalescence des nuls (`??`). Un tel cas lèverait une exception [`SyntaxError`](/fr/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError).
-
-```js example-bad
-null || undefined ?? "toto"; // soulève une SyntaxError
-true || undefined ?? "toto"; // soulève une SyntaxError
-```
-
-Cependant, fournir des parenthèses pour indiquer explicitement la priorité est correct :
-
-```js example-good
-(null || undefined) ?? "toto"; // Renvoie "toto"
+console.log(b() ?? c());
+// Journalise "b est appelée" puis "false"
+// comme b() retourne false (et non null ou undefined), l'expression de
+// droite n'est pas évaluée
 ```
 
 ### Relation avec l'opérateur de chaînage optionnel (`?.`)
 
-Tout comme l'opérateur de coalescence des nuls, l'[opérateur de chaînage optionnel (?.)](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining) traite les valeurs `null` et `undefined` comme des valeurs spécifiques. Ce qui permet d'accéder à une propriété d'un objet qui peut être `null` ou `undefined`.
+L'opérateur de coalescence des nuls traite `undefined` et `null` comme des valeurs spécifiques. Il en va de même pour [l'opérateur de chaînage optionnel (`?.`)](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining), qui est utile pour accéder à une propriété d'un objet qui peut être `null` ou `undefined`. En les combinant, vous pouvez accéder en toute sécurité à une propriété d'un objet qui peut être nulle et fournir une valeur par défaut si c'est le cas.
 
 ```js
-let toto = { uneProprieteToto: "coucou" };
+const toto = { unePropToto: "salut" };
 
-console.log(toto.uneProprieteToto?.toUpperCase()); // "COUCOU"
-console.log(toto.uneProprieteTiti?.toUpperCase()); // undefined
+console.log(toto.unePropToto?.toUpperCase() ?? "indisponible"); // "SALUT"
+console.log(toto.unePropTruc?.toUpperCase() ?? "indisponible"); // "indisponible"
 ```
 
 ## Spécifications
@@ -144,7 +159,7 @@ console.log(toto.uneProprieteTiti?.toUpperCase()); // undefined
 
 ## Voir aussi
 
-- [_Falsy values_ (Valeurs équivalentes à `false` dans un contexte booléen)](/fr/docs/Glossary/Falsy)
-- [Opérateur de chaînage optionnel (_optional chaining_)](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining)
-- [Opérateur logique OU (`||`)](/fr/docs/Web/JavaScript/Reference/Operators#logical_or)
-- [Valeurs par défaut des arguments](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters)
+- [Affectation après coalescence des nuls (`??=`)](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment)
+- [Le chaînage optionnel (`?.`)](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining)
+- [OU logique (`||`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_OR)
+- [Paramètres par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters)
