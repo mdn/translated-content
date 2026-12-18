@@ -19,14 +19,14 @@ new NotificationEvent(type, options)
 ### 引数
 
 - `type`
-  - : イベントの名前の文字列。
-    大文字と小文字が区別され、ブラウザーでは `notificationclick` または `notificationclose` に設定します。
+  - : イベント名を表す文字列です。
+    大文字と小文字が区別され、ブラウザーは `type` を `notificationclick` または `notificationclose` に設定します。
 - `options`
   - : オブジェクトで、_{{domxref("ExtendableEvent/ExtendableEvent", "ExtendableEvent()")}} で定義されているプロパティに加え_、以下のプロパティを持つことができます。
     - `notification`
-      - : イベントが配信される際に通知として使用する {{domxref("Notification")}} オブジェクト。
+      - : イベントの配信対象となる通知として使用する {{domxref("Notification")}} オブジェクト。
     - `action` {{optional_inline}}
-      - : 通知に関連付けられたアクション。既定では `""` です。
+      - : 通知に関連付けられたアクション。デフォルトでは `""` です。
 
 ### 返値
 
@@ -35,7 +35,7 @@ new NotificationEvent(type, options)
 ## 例
 
 ```js
-const n = new Notification("Hello");
+const n = new Notification("こんにちは");
 const myNotificationEvent = new NotificationEvent(type, { notification: n });
 ```
 

@@ -2,7 +2,7 @@
 title: SVG 要素ページのテンプレート
 slug: MDN/Writing_guidelines/Page_structures/Page_types/SVG_element_page_template
 l10n:
-  sourceCommit: 8f0171397993605739530a8d32f24a804d06f882
+  sourceCommit: c13b00883ebc9fdb2984999eefb6622357cd4795
 ---
 
 > [!NOTE]
@@ -69,22 +69,32 @@ _このマクロを使用するには、Markdown ファイルから逆引用符�
 
 ## 属性
 
+要素が `<desc>` のように固有の属性を持たない場合、このセクションの H3 見出しは省略します。
+代わりに、「この要素には次のグローバル属性のみが含まれます:」と記述した後、コア属性とイベント属性のリンクを記載します。
+
 ### グローバル属性
 
 - [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
 - [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
-- [プレゼンテーション属性](/ja/docs/Web/SVG/Reference/Attribute#プレゼンテーション属性)
-- {{SVGAttr("class")}}
-- {{SVGAttr("style")}}
-- {{SVGAttr("transform")}}
+
+### ARIA 属性
+
+仕様の要素の定義で属性として「ARIA 属性」が挙げられている場合のみ、このセクションを含めます。
+それ以外の要素では省略します。
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_属性)
+
+仕様の[暗黙的および許可された ARIA の意味](https://svgwg.org/svg2-draft/struct.html#implicit-aria-semantics)<sup>(英語)</sup>の表で要素に「no role may be applied」と記載されている場合は、リンクの後に「この要素には `role` 属性を使用できません。」を追加します。
 
 ### 特有の属性
 
-- この要素が使用できるすべての SVG 属性を箇条書きで列挙します。
+- この要素固有の SVG 属性を箇条書きで列挙します。
+- 該当する場合は、[プレゼンテーション属性](/ja/docs/Web/SVG/Reference/Attribute#プレゼンテーション属性)へのリンクを記載します。
+- 該当する場合は、[条件処理属性](/ja/docs/Web/SVG/Reference/Attribute#条件処理属性)へのリンクを記載します。
 
 ## DOM インターフェイス
 
-この要素は `\{{domxref("NameOfSVGDOMElement")}}` インターフェイスを実装しています。
+この要素は `\{{domxref("NameOfSVGElement")}}` インターフェイスを実装しています。
 
 ## 例
 

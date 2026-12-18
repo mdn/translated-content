@@ -1,73 +1,78 @@
 ---
-title: 'TypeError: invalid ''in'' operand "x"'
+title: "TypeError: cannot use 'in' operator to search for 'x' in 'y'"
 slug: Web/JavaScript/Reference/Errors/in_operator_no_object
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;right-hand side of 'in' should be an object&nbsp;» se produit lorsque [l'opérateur `in`](/fr/docs/Web/JavaScript/Reference/Operators/in) est utilisé pour rechercher dans des chaînes de caractères, des nombres ou d'autres types primitifs. Il ne peut être utilisé que pour vérifier si une propriété appartient à un objet.
 
 ## Message
 
-```
-TypeError: Invalid operand to 'in' (Edge)
-TypeError: right-hand side of 'in' should be an object, got 'x' (Firefox)
-TypeError: cannot use 'in' operator to search for 'x' in 'y' (Firefox, Chrome)
+```plain
+TypeError: Cannot use 'in' operator to search for 'x' in 'y' (basé sur le moteur V8 & Firefox)
+TypeError: right-hand side of 'in' should be an object, got null (Firefox)
+TypeError: "y" is not an Object. (evaluating '"x" in "y"') (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-L'[opérateur `in`](/fr/docs/Web/JavaScript/Reference/Operators/in) peut uniquement être utilisé pour vérifier qu'une propriété appartient à un objet. Il ne peut pas être utilisé pour rechercher des caractères dans des chaînes de caractères, des nombres ou dans d'autres types de données en dehors des objets.
+[L'opérateur `in`](/fr/docs/Web/JavaScript/Reference/Operators/in) ne peut être utilisé que pour vérifier si une propriété appartient à un objet.
+Vous ne pouvez pas rechercher dans des chaînes de caractères, des nombres ou d'autres types primitifs.
 
 ## Exemples
 
-### Rechercher un texte dans une chaîne de caractères
+### Rechercher dans les chaînes de caractères
 
-À la différence de certains langages de programmation (Python par exemple), JavaScript ne permet pas de chercher des textes dans une chaîne de caractères grâce à l'opérateur [`in`](/fr/docs/Web/JavaScript/Reference/Operators/in).
+Comme dans d'autres langages de programmation (par exemple, Python), vous ne pouvez pas rechercher dans des chaînes de caractères en utilisant [l'opérateur `in`](/fr/docs/Web/JavaScript/Reference/Operators/in).
 
 ```js example-bad
-"Coucou" in "Coucou monde";
-// TypeError: cannot use 'in' operator to search for 'Coucou' in 'Coucou monde'
+"Bonjour" in "Bonjour, le monde";
+// TypeError: cannot use 'in' operator to search for 'Bonjour' in 'Bonjour, le monde'
 ```
 
-On utilisera plutôt la méthode {{jsxref("String.prototype.indexOf()")}} :
+Au lieu de cela, vous devez utiliser {{JSxRef("String.prototype.includes()")}}, par exemple.
 
 ```js example-good
-"Coucou monde".indexOf("Coucou") !== -1;
+"Bonjour, le monde".includes("Bonjour");
 // true
 ```
 
-### `null` ou `undefined` ne fonctionnent pas
+### L'opérande ne peut pas être `null` ou `undefined`
 
-Avant d'utiliser `in`, il faut s'assurer que la valeur qu'on inspecte n'est pas {{jsxref("null")}} ou {{jsxref("undefined")}}.
+Assurez-vous que l'objet que vous inspectez n'est pas en réalité {{JSxRef("null")}} ou {{JSxRef("undefined")}}.
 
 ```js example-bad
-var toto = null;
+const toto = null;
 "truc" in toto;
-// TypeError: cannot use 'in' operator to search for 'truc' in 'toto" (Chrome)
+// TypeError: cannot use 'in' operator to search for 'truc' in 'toto' (Chrome)
 // TypeError: right-hand side of 'in' should be an object, got null (Firefox)
 ```
 
-L'opérateur `in` doit être utilisé avec un objet.
+L'opérateur `in` attend toujours un objet.
 
 ```js example-good
-var toto = { machin: "bidule" };
+const toto = { machin: "truc" };
 "truc" in toto; // false
 
 "PI" in Math; // true
 "pi" in Math; // false
 ```
 
-### Rechercher dans un tableau
+### Rechercher dans les tableaux
 
-Attention lorsqu'on utilise l'opérateur `in` quand on recherche une valeur dans un objet {{jsxref("Array")}}. L'opérateur `in` vérifie la présence de l'index mais pas la valeur présente à cet index.
+Faites attention lorsque vous utilisez l'opérateur `in` pour rechercher dans des objets {{JSxRef("Array")}}. L'opérateur `in` vérifie le numéro d'indice, et non la valeur à cet indice.
 
 ```js
-var arbres = ["cèdre", "bouleau", "pin", "sapin", "érable"];
+const arbres = ["bouleau", "chêne", "cèdre", "chêne", "érable"];
 3 in arbres; // true
-"pin" in arbres; // false
+"chêne" in arbres; // false
 ```
 
 ## Voir aussi
 
-- [L'opérateur `in`](/fr/docs/Web/JavaScript/Reference/Operators/in)
+- L'opérateur {{JSxRef("in")}}

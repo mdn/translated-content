@@ -3,20 +3,22 @@ title: RegExp.prototype.test()
 short-title: test()
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/test
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`test()`** は {{jsxref("RegExp")}} インスタンスのメソッドで、正規表現と指定された文字列を照合するための検索を実行します。一致があった場合は `true` を、それ以外の場合は `false` を返します。
 
-JavaScript の {{jsxref("RegExp")}} オブジェクトは {{jsxref("RegExp/global", "global")}} または {{jsxref("RegExp/sticky", "sticky")}} フラグ（`/foo/g` や `/foo/y` など）を設定すると**ステートフル**になります。これらは前回一致したときの {{jsxref("RegExp/lastIndex", "lastIndex")}} を格納します。これを内部的に使用することで、 `test()` を使用して文字列の複数の照合を反復処理することができます（キャプチャグループを使用）。
+JavaScript の {{jsxref("RegExp")}} オブジェクトは、{{jsxref("RegExp/global", "global")}} または {{jsxref("RegExp/sticky", "sticky")}} フラグ（`/foo/g` や `/foo/y` など）が設定されている場合、**状態を持つ**ものになります。
+前回一致したときの {{jsxref("RegExp/lastIndex", "lastIndex")}} を格納します。
+これを内部的に使用することで、`test()` を使用して文字列の複数の照合を反復処理できます（キャプチャグループを使用）。
 
 {{InteractiveExample("JavaScript デモ: RegExp.prototype.test", "taller")}}
 
 ```js interactive-example
 const str = "table football";
 
-const regex = new RegExp("foo*");
-const globalRegex = new RegExp("foo*", "g");
+const regex = /fo+/;
+const globalRegex = /fo+/g;
 
 console.log(regex.test(str));
 // 予想される結果: true
@@ -43,11 +45,12 @@ test(str)
 ### 引数
 
 - `str`
-  - : 正規表現と照合する文字列。すべての値は[文字列に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)ので、これを省略したり `undefined` を渡したりすると `test()` は文字列 `"undefined"` を検索するようになります。
+  - : 正規表現と照合する文字列。すべての値は文字列に[強制変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)ので、これを省略したり `undefined` を渡したりすると `test()` は文字列 `"undefined"` を検索するようになります。
 
 ### 返値
 
-正規表現と指定した文字列 `str` の間に一致するものがあった場合は、`true`。そうでない場合は、`false`。
+正規表現と指定した文字列 `str` の間に一致するものがあった場合は、`true`。
+そうでない場合は、`false`。
 
 ## 解説
 
@@ -83,10 +86,11 @@ function testInput(re, str) {
 
 正規表現に[グローバルフラグ](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/global)が設定されている場合、 `test()` は正規表現が所有する {{jsxref("RegExp.lastIndex", "lastIndex")}} の値を加算します。（{{jsxref("RegExp.prototype.exec()")}} も同様に `lastIndex` プロパティの値を加算します。）
 
-その後にさらに `test(str)` を呼び出すと、 `str` を `lastIndex` から検索します。 `lastIndex` プロパティは `test()` が `true` を返すたびに増え続けます。
+その後にさらに `test(str)` を呼び出すと、 `str` を `lastIndex` から検索します。
+`lastIndex` プロパティは `test()` が `true` を返すたびに増え続けます。
 
 > [!NOTE]
-> `test()` が `true` を返す限り、 `lastIndex` は別な文字列をテストした場合であっても、リセット*されません*。
+> `test()` が `true` を返す限り、別の文字列をテストした場合であっても、`lastIndex` はリセット*されません*。
 
 `test()` が `false` を返した場合、正規表現の `lastIndex` プロパティを呼び出すと `0` にリセットされます。
 
@@ -130,5 +134,6 @@ regex.test("foobarfoo"); // false
 
 ## 関連情報
 
+- [`RegExp.prototype.test` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)ガイド
 - {{jsxref("RegExp")}}

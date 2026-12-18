@@ -3,7 +3,7 @@ title: "RegExp : propriété dotAll"
 short-title: dotAll
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/dotAll
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`dotAll`** des instances de {{JSxRef("RegExp")}} indique si le marqueur "`s`" est utilisé pour cette expression rationnelle.
@@ -55,6 +55,8 @@ Notez qu'un motif tel que `.*` est toujours capable de _consommer_ des caractèr
 L'utilisation conjointe des indicateurs `s` et `u` permet au point de correspondre à n'importe quel caractère Unicode de manière plus intuitive.
 
 L'accesseur en écriture de `dotAll` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.dotAll === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 ## Exemples
 

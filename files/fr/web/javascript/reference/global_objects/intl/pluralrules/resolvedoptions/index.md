@@ -3,7 +3,7 @@ title: "Intl.PluralRules : méthode resolvedOptions()"
 short-title: resolvedOptions()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/resolvedOptions
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: 42d98fed2b93ad7f7efd643a2965c61e913dbe06
 ---
 
 La méthode **`resolvedOptions()`** des instances de {{JSxRef("Intl.PluralRules")}} retourne un nouvel objet dont les propriétés reflètent les options calculées lors de l'initialisation de cet objet `PluralRules`.
@@ -18,7 +18,7 @@ const pluralRules2 = new Intl.PluralRules("bn");
 const options2 = pluralRules2.resolvedOptions();
 
 console.log(options1.pluralCategories);
-// Résultat attendu : Array ["few", "many", "one", "other"]
+// Résultat attendu : Array ["one", "few", "many", "other"]
 
 console.log(options2.pluralCategories);
 // Résultat attendu : Array ["one", "other"]
@@ -36,16 +36,22 @@ Aucun.
 
 ### Valeur de retour
 
-Un nouvel objet dont les propriétés reflètent les options calculées lors de l'initialisation de cet objet `PluralRules`. L'objet possède les propriétés suivantes, dans l'ordre dans lequel elles sont listées&nbsp;:
+Un nouvel objet dont les propriétés reflètent les options calculées en fonction des arguments passés au constructeur {{JSxRef("Intl/PluralRules/PluralRules", "Intl.PluralRules()")}}. L'objet possède les propriétés suivantes, dans l'ordre dans lequel elles sont listées&nbsp;:
 
 - `locale`
-  - : La {{Glossary("BCP 47 language tag", "balise de langue BCP 47")}} pour la locale réellement utilisée, déterminée par le processus de [négociation de la locale](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#identification_et_négociation_de_locale). Aucune clé d'extension Unicode ne sera incluse dans la sortie.
+  - : La {{Glossary("BCP 47 language tag", "balise de langue BCP 47")}} pour la locale réellement utilisée, déterminée par le processus de [négociation de la locale](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#identification_et_négociation_de_locale). Aucune clé d'extension Unicode n'est incluse dans la sortie.
 - `type`
   - : La valeur fournie pour cette propriété dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire. Il s'agit soit de `"cardinal"`, soit de `"ordinal"`. La valeur par défaut est `"cardinal"`.
-- `minimumIntegerDigits`, `minimumFractionDigits`, `maximumFractionDigits` {{Optional_Inline}}
-  - : La valeur fournie pour ces propriétés dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire. Ces propriétés sont présentes uniquement si ni `minimumSignificantDigits` ni `maximumSignificantDigits` n'ont été fournis dans l'argument `options`.
+- `notation`
+  - : La valeur fournie pour cette propriété dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire. Il s'agit de l'une des valeurs `"standard"`, `"scientific"`, `"engineering"` et `"compact"`. La valeur par défaut est `"standard"`.
+- `compactDisplay` {{Optional_Inline}}
+  - : Présente uniquement si `notation` est `"compact"`. La valeur fournie pour cette propriété dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire. Il s'agit de l'une des valeurs `"short"` ou `"long"`. La valeur par défaut est `"short"`.
+- `minimumIntegerDigits`
+  - : La valeur fournie pour cette propriété dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire.
+- `minimumFractionDigits`, `maximumFractionDigits` {{Optional_Inline}}
+  - : La valeur fournie pour ces propriétés dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire. Elles ne sont présentes que si nécessaire&nbsp;; voir [options de chiffres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options_de_chiffres).
 - `minimumSignificantDigits`, `maximumSignificantDigits` {{Optional_Inline}}
-  - : La valeur fournie pour ces propriétés dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire. Ces propriétés sont présentes uniquement si au moins l'une d'entre elles a été fournie dans l'argument `options`.
+  - : La valeur fournie pour ces propriétés dans l'argument `options`, avec les valeurs par défaut remplies si nécessaire. Elles ne sont présentes que si nécessaire&nbsp;; voir [options de chiffres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options_de_chiffres).
 - `pluralCategories`
   - : Un tableau ({{JSxRef("Array")}}) de catégories de pluriel utilisées par la locale donnée, sélectionnées parmi la liste `"zero"`, `"one"`, `"two"`, `"few"`, `"many"` et `"other"`.
 - `roundingIncrement`
@@ -75,6 +81,8 @@ const usedOptions = de.resolvedOptions();
 console.log(usedOptions.locale); // "de-DE"
 console.log(usedOptions.pluralCategories); // Array ["one", "other"]
 console.log(usedOptions.type); // "cardinal"
+console.log(usedOptions.notation); // "standard"
+console.log(usedOptions.compactDisplay); // undefined (la notation n'est pas "compact")
 console.log(usedOptions.minimumIntegerDigits); // 1
 console.log(usedOptions.minimumFractionDigits); // undefined (maximumSignificantDigits est défini)
 console.log(usedOptions.maximumFractionDigits); // undefined (maximumSignificantDigits est défini)

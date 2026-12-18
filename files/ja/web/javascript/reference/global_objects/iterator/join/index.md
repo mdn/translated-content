@@ -3,10 +3,8 @@ title: Iterator.prototype.join()
 short-title: join()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/join
 l10n:
-  sourceCommit: e57e3fdd4ab6fb372ddc3d78e5b428f318202426
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
-
-{{SeeCompatTable}}
 
 **`join()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、{{jsxref("Array.prototype.join()")}} と似ています。このメソッドは、イテレーターによって生成されたすべての要素を、カンマまたは指定された区切り文字列で区切って連結した文字列を返します。イテレーターに要素が 1 つしかない場合は、区切り文字を使用せずに、その要素を文字列化したものが返されます。
 
@@ -58,7 +56,7 @@ console.log(fibonacci().take(5).join(" - ")); // "1 - 1 - 2 - 3 - 5"
 
 ## 関連情報
 
-- [`Iterator.prototype.join` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-join)
+- [`Iterator.prototype.join` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.join` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.prototype.reduce()")}}

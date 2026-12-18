@@ -1,88 +1,100 @@
 ---
 title: "SyntaxError: missing variable name"
 slug: Web/JavaScript/Reference/Errors/No_variable_name
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;missing variable name&nbsp;» est une erreur courante.
+Elle est généralement causée par l'omission d'un nom de variable ou par une erreur typographique.
 
 ## Message
 
-```
+```plain
 SyntaxError: missing variable name (Firefox)
-SyntaxError: Unexpected token = (Chrome)
+SyntaxError: Unexpected token '='. Expected a parameter pattern or a ')' in parameter list. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-Il manque un nom pour une variable. Cela est probablement dû à une erreur de syntaxe dans le code. Peut-être qu'une variable est placée au mauvais endroit ou peut-être qu'il manque un nom car on n'a pas trouvé de nom pertinent… (ce qui est souvent assez difficile).
+Une variable n'a pas de nom. La cause est très probablement une faute de frappe ou un nom de variable oublié.
+Assurez-vous d'avoir fourni le nom de la variable avant le signe `=`.
+
+Lors de la déclaration de plusieurs variables en même temps, assurez-vous que les lignes/déclarations précédentes ne se terminent pas par une virgule au lieu d'un point-virgule.
 
 ## Exemples
 
-### Absence d'un nom pour une variable
+### Nom de variable manquant
 
-```js example-bad
-var = "toto";
+```js-nolint example-bad
+const = "toto";
 ```
 
-Il est souvent compliqué de trouver le bon nom pour une variable…
+Il est facile d'oublier d'assigner un nom à votre variable&nbsp;!
 
 ```js example-good
-var àDéfautDeMieux = "toto";
+const description = "toto";
 ```
 
-### Les mots-clés réservés ne peuvent pas être utilisés comme noms de variables
+### Les mots-clés réservés ne peuvent pas être des noms de variables
 
-Quelques mots-clés sont [réservés](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#mots-clés) et ne peuvent pas être utilisés comme noms de variable :
+Il existe quelques noms de variables qui sont des [mots-clés réservés](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#mots-clés).
+Vous ne pouvez pas les utiliser. Désolé :(
 
-```js example-bad
-var debugger = "zuuuuut";
+```js-nolint example-bad
+const deboguer = "oups";
 // SyntaxError: missing variable name
 ```
 
 ### Déclarer plusieurs variables
 
-Attention aux virgules lorsqu'on déclare plusieurs variables… Y a-t-il plus de virgules que nécessairee ? Une virgule est-elle utilisée à la place d'un point-virgule ?
+Accordez une attention particulière aux virgules lorsque vous déclarez plusieurs variables.
+Y a-t-il une virgule en trop, ou avez-vous utilisé des virgules au lieu de points-virgules&nbsp;?
+Vous souvenez-vous d'assigner des valeurs à toutes vos variables `const`&nbsp;?
 
-```js example-bad
-var x, y = "toto",
-var x, = "toto"
+```js-nolint example-bad
+let x, y = "toto",
+const z, = "toto"
 
-var un = document.getElementById('un'),
-var deux = document.getElementById('deux'),
+const premier = document.getElementById("un"),
+const second = document.getElementById("deux"),
 
 // SyntaxError: missing variable name
 ```
 
-Voici une version corrigée :
+La version corrigée&nbsp;:
 
 ```js example-good
-var x,
+let x,
   y = "toto";
-var x = "toto";
+const z = "toto";
 
-var un = document.getElementById("un");
-var deux = document.getElementById("deux");
+const premier = document.getElementById("un");
+const second = document.getElementById("deux");
 ```
 
 ### Tableaux
 
-Pour former un littéral de tableau ({{jsxref("Array")}}), il est nécessaire d'ajouter des crochets autour des valeurs des éléments. Le fragment de code suivant ne fonctionnera pas :
+Les littéraux {{JSxRef("Array")}} en JavaScript nécessitent des crochets autour des valeurs.
+Cela ne fonctionne pas&nbsp;:
 
-```js example-bad
-var arr = 1,2,3,4,5;
+```js-nolint example-bad
+const tableau = 1,2,3,4,5;
 // SyntaxError: missing variable name
 ```
 
-Voici la forme équivalente correcte :
+Ceci est correct&nbsp;:
 
 ```js example-good
-var arr = [1, 2, 3, 4, 5];
+const tableau = [1, 2, 3, 4, 5];
 ```
 
 ## Voir aussi
 
-- [Choisir de bons noms de variable (en anglais)](https://wiki.c2.com/?GoodVariableNames)
-- [`var`](/fr/docs/Web/JavaScript/Reference/Statements/var)
-- [Guide JavaScript : Les déclarations de variable](/fr/docs/Web/JavaScript/Guide/Grammar_and_types#déclarations)
+- [La grammaire lexicale](/fr/docs/Web/JavaScript/Reference/Lexical_grammar)
+- La déclaration {{JSxRef("Statements/var", "var")}}
+- Le guide [de la grammaire et des types](/fr/docs/Web/JavaScript/Guide/Grammar_and_types)

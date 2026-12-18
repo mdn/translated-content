@@ -3,7 +3,7 @@ title: "`column-rule-inset-cap` プロパティ"
 short-title: column-rule-inset-cap
 slug: Web/CSS/Reference/Properties/column-rule-inset-cap
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -141,7 +141,7 @@ column-rule-inset-cap: unset;
 
 - CSS グリッドレイアウトにおける隣接する列。
 - フレックスボックスレイアウトにおけるフレックスアイテムまたはフレックス行（`flex-direction` の設定次第）。
-- 段組みレイアウトにおける段。
+- 段組みレイアウトにおける段の間（段間罫）。
 
 列間罫が複数の行にまたがるか、複数の区間に分割されるかは、{{cssxref("column-rule-break")}} プロパティによって定義され、列間罫の区間同士の間隔は {{cssxref("row-gap")}} のサイズとなります。
 
@@ -501,4 +501,5 @@ inset.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets) ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

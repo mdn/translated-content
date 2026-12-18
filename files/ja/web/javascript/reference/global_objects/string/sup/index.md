@@ -3,7 +3,7 @@ title: String.prototype.sup()
 short-title: sup()
 slug: Web/JavaScript/Reference/Global_Objects/String/sup
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`sup()`** は {{jsxref("String")}} 値のメソッドで、この文字列を {{HTMLElement("sup")}} 要素に埋め込んだ文字列 (`<sup>str</sup>`) を生成し、この文字列が上付き文字として表示されるようにします。
@@ -43,7 +43,7 @@ document.body.innerHTML = contentString.sup();
 <sup>Hello, world</sup>
 ```
 
-`sup()` を使用して HTML テキストを直接作成する代わりに、[document.createElement()](/ja/docs/Web/API/Document/createElement) などの DOM API を使用しましょう。例を示します。
+`sup()` を使用して HTML テキストを直接作成する代わりに、[`document.createElement()`](/ja/docs/Web/API/Document/createElement) などの DOM API を使用しましょう。例を示します。
 
 ```js
 const contentString = "Hello, world";
@@ -62,7 +62,7 @@ document.body.appendChild(elem);
 
 ## 関連情報
 
-- [`String.prototype.sup` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.sup` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.sup` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
 - [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
 - {{HTMLElement("sup")}}

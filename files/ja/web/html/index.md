@@ -94,5 +94,5 @@ HTML は**要素**の集まりで、それぞれの要素がいくつかの**属
 
 ## 関連トピック
 
-- [CSS を使って HTML の要素に色をつける](/ja/docs/Web/CSS/Guides/Colors/Applying_color)
+- [CSS を使った HTML の要素への色の適用](/ja/docs/Web/CSS/Guides/Colors/Applying_color)
   - : この記事では、 CSS を使用して HTML コンテンツに色をつける方法、 HTML 文書のどの部分に色付けできるかの一覧、使用する CSS プロパティについて説明します。

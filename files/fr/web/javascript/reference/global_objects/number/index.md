@@ -2,7 +2,7 @@
 title: Number
 slug: Web/JavaScript/Reference/Global_Objects/Number
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 Les valeurs **`Number`** représentent les nombres décimaux comme `37` ou `-9.25`.
@@ -109,6 +109,15 @@ new Uint8Array([257, -257]); // Uint8Array(2) [ 1, 255 ]
 // -257 = 1110 1111 1111
 //      =      1111 1111 (mod 2^8)
 //      = 255 (comme entier non-signé)
+```
+
+### L'objet `Number.prototype`
+
+Pour des raisons de compatibilité, `Number.prototype` est un objet `Number` qui encapsule la valeur `0`.
+
+```js
+console.log(Number.prototype.valueOf()); // 0 (doit lever une erreur)
+console.log(Number(Number.prototype)); // 0 (NaN attendu pour les objets simples)
 ```
 
 ## Constructeur

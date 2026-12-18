@@ -1,11 +1,13 @@
 ---
-title: L'opérateur get
+title: get
 slug: Web/JavaScript/Reference/Functions/get
+l10n:
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
-La syntaxe **`get`** permet de lier une propriété d'un objet à une fonction qui sera appelée lorsqu'on accédera à la propriété.
+La syntaxe **`get`** permet de lier une propriété d'un objet à une fonction qui s'appelle lorsqu'on accède à cette propriété. Elle peut également être utilisée dans les [classes](/fr/docs/Web/JavaScript/Reference/Classes).
 
-{{InteractiveExample("JavaScript Demo: Functions Getter")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: Fonctions accesseur")}}
 
 ```js interactive-example
 const obj = {
@@ -16,85 +18,118 @@ const obj = {
 };
 
 console.log(obj.latest);
-// Expected output: "c"
+// Résultat attendu : "c"
 ```
 
 ## Syntaxe
 
-```js
-{get prop() { ... } }
-{get [expression]() { ... } }
+```js-nolint
+{ get prop() { /* … */ } }
+{ get [expression]() { /* … */ } }
 ```
+
+Il existe quelques restrictions supplémentaires concernant la syntaxe&nbsp;:
+
+- Un accesseur doit avoir exactement zéro paramètre.
 
 ### Paramètres
 
 - `prop`
-  - : Le nom de la propriété à lier à la fonction.
+  - : Le nom de la propriété à lier à la fonction donnée. De la même manière que pour les autres propriétés dans les [initialisations d'objet](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer), il peut s'agir d'une chaîne de caractères littérale, d'un nombre littéral ou d'un identifiant.
 - `expression`
-  - : Avec ECMAScript 2015, il est également possible d'utiliser des expressions renvoyant un nom de propriété calculé pour le lier à une fonction.
+  - : Vous pouvez également utiliser des expressions renvoyant un nom de propriété calculé pour le lier à la fonction donnée.
 
 ## Description
 
-Il est parfois utile de créer une propriété qui renvoie une valeur dynamique calculée, ou de ne pas avoir recours à l'appel explicite d'une méthode pour renvoyer le statut d'une variable interne. En JavaScript, il est possible de faire cela en utilisant un _accesseur_. Il n'est pas possible d'avoir simultanément un _accesseur_ assimilé à une propriété et d'avoir cette propriété initialisée à une valeur, mais il est possible d'utiliser un _accesseur_ et un {{jsxref("Functions/set","mutateur","",1)}} pour créer une sorte de pseudo-propriété.
+Parfois, il est souhaitable de permettre l'accès à une propriété qui retourne une valeur calculée dynamiquement, ou vous pouvez vouloir refléter l'état d'une variable interne sans nécessiter l'utilisation d'appels de méthode explicites. En JavaScript, cela peut être réalisé à l'aide d'un _accesseur_.
 
-On notera que l'opérateur `get` :
+Une propriété d'objet est soit une propriété de données, soit une propriété d'accesseur, mais elle ne peut pas être les deux à la fois. Consultez {{JSxRef("Object.defineProperty()")}} pour plus d'informations. La syntaxe de l'accesseur permet de définir la fonction accesseur dans une initialisation d'objet.
 
-- peut être identifié par un nombre ou une chaîne de caractères
-- ne doit pas posséder de paramètre (lire la page [Changement ES5 : les fonctions _d'accession_ et _de mutation_ littérales doivent avoir maintenant zéro ou un paramètre.](https://whereswalden.com/2010/08/22/incompatible-es5-change-literal-getter-and-setter-functions-must-now-have-exactly-zero-or-one-arguments/) _(en anglais)_ pour plus d'informations)
-- ne doit pas apparaître dans un littéral objet avec un autre `get` ou une autre propriété avec le même identifiant (les codes suivants : `{ get x() { }, get x() { } }` et `{ x: ..., get x() { } }` sont interdits).
+```js
+const obj = {
+  get prop() {
+    // l'accesseur, le code exécuté lors de la lecture de obj.prop
+    return uneValeur;
+  },
+};
+```
 
-Un _accesseur_ peut être supprimé grâce à l'opérateur {{jsxref("delete")}}.
+Les propriétés définies en utilisant cette syntaxe sont des propriétés propres de l'objet créé, et elles sont configurables et énumérables.
 
 ## Exemples
 
-### Définir un accesseur avec l'opérateur `get`
+### Définir un accesseur sur de nouveaux objets dans les initialisations d'objet
 
-Ce code va créer une pseudo-propriété `dernier` de l'objet `o` qui va retourner la dernière entrée du tableau `o.journal`&nbsp;:
+Cela va créer une pseudo-propriété `dernier` pour l'objet `obj`, qui retourne le dernier élément du tableau `journal`.
 
 ```js
-var o = {
+const obj = {
+  journal: ["exemple", "test"],
   get dernier() {
-    if (this.journal.length > 0) {
-      return this.journal[this.journal.length - 1];
-    } else {
-      return null;
-    }
+    return this.journal.at(-1);
   },
-  journal: ["toto", "actu"],
 };
-console.log(o.dernier); // "actu"
+console.log(obj.dernier); // "test"
 ```
 
-Notez qu'essayer d'assigner à `dernier` une valeur ne le modifiera pas.
+Notez que tenter d'assigner une valeur à `dernier` ne la change pas.
 
-### Supprimer un accesseur avec l'opérateur `delete`
+### Utiliser les accesseurs dans les classes
+
+Vous pouvez utiliser exactement la même syntaxe pour définir des accesseurs d'instance publics disponibles sur les instances de classe. Dans les classes, vous n'avez pas besoin du séparateur de virgule entre les méthodes.
 
 ```js
-delete o.dernier;
+class ClasseAvecGetSet {
+  #msg = "bonjour le monde";
+  get msg() {
+    return this.#msg;
+  }
+  set msg(x) {
+    this.#msg = `bonjour ${x}`;
+  }
+}
+
+const instance = new ClasseAvecGetSet();
+console.log(instance.msg); // "bonjour le monde"
+
+instance.msg = "petit biscuit";
+console.log(instance.msg); // "bonjour petit biscuit"
 ```
 
-### Définir un accesseur sur des objets existants grâce à `defineProperty`
+Les propriétés accesseurs sont définies sur la propriété `prototype` de la classe et sont donc partagées par toutes les instances de la classe. Contrairement aux propriétés accesseurs dans les littéraux d'objet, les propriétés accesseurs dans les classes ne sont pas énumérables.
 
-Afin d'ajouter un accesseur à un objet qui existe déjà, on peut utiliser la méthode {{jsxref("Object.defineProperty()")}}.
+Les accesseurs statiques et les accesseurs privés utilisent des syntaxes similaires, qui sont décrites dans les pages [`static`](/fr/docs/Web/JavaScript/Reference/Classes/static) et [éléments privés](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements).
+
+### Supprimer un accesseur en utilisant l'opérateur `delete`
+
+Si vous voulez supprimer l'accesseur, vous pouvez simplement utiliser {{JSxRef("delete")}}&nbsp;:
 
 ```js
-var o = { a: 0 };
+delete obj.dernier;
+```
+
+### Définir un accesseur sur des objets existants en utilisant `defineProperty`
+
+Pour ajouter un accesseur à un objet existant ultérieurement à tout moment, utilisez {{JSxRef("Object.defineProperty()")}}.
+
+```js
+const o = { a: 0 };
 
 Object.defineProperty(o, "b", {
-  get: function () {
+  get() {
     return this.a + 1;
   },
 });
 
-console.log(o.b); // Utilise l'accesseur qui génère a + 1 (qui correspond à 1)
+console.log(o.b); // Exécute l'accesseur, ce qui donne a + 1 (qui est 1)
 ```
 
 ### Utiliser un nom de propriété calculé
 
 ```js
-var expr = "toto";
+const expr = "toto";
 
-var obj = {
+const obj = {
   get [expr]() {
     return "truc";
   },
@@ -103,51 +138,87 @@ var obj = {
 console.log(obj.toto); // "truc"
 ```
 
-### Accesseurs mémoïsés
-
-Les accesseurs permettent de définir des propriétés sur un objet mais ils ne calculent pas la valeur de la propriété tant qu'il n'y a pas d'accès envers celle-ci. Un accesseur délègue le coût de calcul jusqu'au moment où la valeur est vraiment nécessaire (si cette dernière n'est jamais utilisée, cela ne coûte alors rien).
-
-Une technique supplémentaire pour optimiser ou retarder le calcul d'une valeur d'une propriété et de la mettre en cache pour les accès ultérieurs consiste à utiliser **des accesseurs intelligents « [mémoïsés](https://fr.wikipedia.org/wiki/Mémoïsation) »**. La valeur est calculée lors du premier appel de l'accesseur puis est mise en cache afin que les appels ultérieurs renvoient la valeur en cache sans la recalculer. Cette méthode peut s'avérer utile dans plusieurs situations :
-
-- Si le calcul de la valeur est coûteux (il consomme beaucoup de RAM ou de temps CPU, il crée de nouveaux _threads_, il utilise des fichiers distants, etc.).
-- Si la valeur est utilisée plus tard ou, dans certains cas, n'est pas utilisée du tout.
-- Si elle est utilisée plusieurs fois, il n'est pas nécessaire de la recalculer car sa valeur ne changera pas.
-
-Cela signifie qu'un tel accesseur ne doit pas être utilisé si la valeur peut être modifiée au cours du temps. En effet, avec la définition qu'on vient de lui donner, un tel accesseur ne recalculera pas la valeur.
-
-Dans l'exemple suivant, l'objet possède un accesseur en propriété propre. Lors de l'accès à la propriété, la propriété est retirée de l'objet puis réajoutée mais sous forme d'une propriété de donnée (et non d'un accesseur). Enfin, la valeur est renvoyée :
+### Définir des accesseurs statiques
 
 ```js
-get notifier() {
-  delete this.notifier;
-  return this.notifier = document.getElementById("bookmarked-notification-anchor");
-},
+class MaConstante {
+  static get toto() {
+    return "toto";
+  }
+}
+
+console.log(MaConstante.toto); // 'toto'
+MaConstante.toto = "truc";
+console.log(MaConstante.toto); // 'toto', la valeur d'un accesseur statique ne peut pas être modifiée
 ```
 
-Cet exemple est utilisé dans le code de Firefox, notamment dans le code du module XPCOMUtils.jsm qui définit la fonction [`defineLazyGetter()`](</fr/docs/Mozilla/JavaScript_code_modules/XPCOMUtils.jsm#defineLazyGetter()>).
+### Accesseurs intelligents / auto-remplaçants / paresseux
 
-### `get` ou `defineProperty` ?
+Les accesseurs vous permettent de _définir_ une propriété d'un objet, mais ils ne _calculent_ pas la valeur de la propriété tant qu'elle n'est pas accédée. Un accesseur reporte le coût du calcul de la valeur jusqu'à ce que la valeur soit nécessaire. Si elle n'est jamais nécessaire, vous ne payez jamais ce coût.
 
-Bien que le mot-clé `get` et la méthode {{jsxref("Object.defineProperty()")}} aient des résultats similaires, il subsiste une différence lorsqu'on utilise [les classes](/fr/docs/Web/JavaScript/Reference/Statements/class).
+Une technique d'optimisation supplémentaire pour rendre paresseux ou retarder le calcul d'une valeur de propriété et la mettre en cache pour un accès ultérieur consiste à utiliser des accesseurs _intelligents_ (ou _{{Glossary("Memoization", "mémoïsés")}}_). La valeur est calculée la première fois que l'accesseur est appelé, puis mise en cache afin que les accès suivants retournent la valeur mise en cache sans la recalculer. C'est utile dans les situations suivantes&nbsp;:
 
-Lorsqu'on utilise `get`, la propriété sera définie sur le prototype de l'objet. Avec {{jsxref("Object.defineProperty()")}}, la propriété sera définie sur l'instance à laquelle la méthode s'applique.
+- Si le calcul de la valeur d'une propriété est coûteux (prend beaucoup de RAM ou de temps CPU, lance des fils d'exécution de travail, récupère un fichier distant, etc.).
+- Si la valeur n'est pas nécessaire pour le moment. Elle est utilisée plus tard, ou dans certains cas, elle n'est pas utilisée du tout.
+- Si elle est utilisée, elle est accédée plusieurs fois, et il n'est pas nécessaire de recalculer cette valeur, car elle ne change jamais ou ne doit pas être recalculée.
+
+> [!NOTE]
+> Cela signifie que vous ne devez pas écrire un accesseur paresseux pour une propriété dont vous vous attendez à ce que la valeur change, car si l'accesseur est paresseux, il ne recalcule pas la valeur.
+>
+> Notez que les accesseurs ne sont pas «&nbsp;paresseux&nbsp;» ou «&nbsp;{{Glossary("Memoization", "mémoïsés")}}&nbsp;» par nature&nbsp;; vous devez implémenter cette technique si vous souhaitez ce comportement.
+
+Dans l'exemple suivant, l'objet possède un accesseur comme propriété propre. Lors de l'accès à la propriété, celle-ci est supprimée de l'objet et rajoutée, mais implicitement comme propriété de données cette fois. Enfin, la valeur est retournée.
+
+```js
+const obj = {
+  get notifier() {
+    delete this.notifier;
+    this.notifier = document.getElementById("bookmarked-notification-anchor");
+    return this.notifier;
+  },
+};
+```
+
+### Détection de fonctionnalités
+
+De nombreuses fonctions acceptent un objet et récupèrent ses propriétés individuelles comme paramètres distincts (cet objet passé en paramètre est appelé un _objet d'options_). Vous pouvez détecter si une option précise est prise en charge en utilisant un accesseur pour suivre si la propriété a été récupérée. Cet exemple vérifie si l'option `colorType` est prise en charge par la méthode {{DOMxRef("HTMLCanvasElement.getContext()")}}.
+
+```js
+function estTypeCouleurPrisEnCharge() {
+  let prisEnCharge = false;
+  const obj = {
+    get typeCouleur() {
+      prisEnCharge = true;
+      return undefined;
+    },
+  };
+  document.createElement("canvas").getContext("2d", obj);
+  return prisEnCharge;
+}
+```
+
+### `get` et `defineProperty`
+
+Bien que l'utilisation du mot-clé `get` et de {{JSxRef("Object.defineProperty()")}} produise des résultats similaires, une différence subtile les distingue lorsqu'ils sont utilisés sur des [classes](/fr/docs/Web/JavaScript/Reference/Classes). La syntaxe `get` définit la propriété sur le prototype de l'instance, tandis que {{JSxRef("Object.defineProperty()")}} définit la propriété sur l'instance à laquelle elle s'applique.
 
 ```js
 class Exemple {
-  get coucou() {
-    return "monde";
+  get bonjour() {
+    return "le monde";
   }
 }
 
 const obj = new Exemple();
-console.log(obj.coucou);
-// "monde"
-console.log(Object.getOwnPropertyDescriptor(obj, "coucou"));
+console.log(obj.bonjour);
+// "le monde"
+
+console.log(Object.getOwnPropertyDescriptor(obj, "bonjour"));
 // undefined
+
 console.log(
-  Object.getOwnPropertyDescriptor(Object.getPrototypeOf(obj), "coucou"),
+  Object.getOwnPropertyDescriptor(Object.getPrototypeOf(obj), "bonjour"),
 );
-// { configurable: true, enumerable: false, get: function get coucou() { return 'monde'; }, set: undefined }
+// { configurable: true, enumerable: false, get: function get bonjour() { return 'le monde'; }, set: undefined }
 ```
 
 ## Spécifications
@@ -160,9 +231,12 @@ console.log(
 
 ## Voir aussi
 
-- [`set`](/fr/docs/Web/JavaScript/Reference/Functions/set)
-- {{jsxref("delete")}}
-- {{jsxref("Object.defineProperty()")}}
-- [`Object.prototype.__defineGetter__()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineGetter__)
-- [`Object.prototype.__defineSetter__()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/__defineSetter__)
-- [Définir des accesseurs et mutateurs](/fr/docs/Web/JavaScript/Guide/Working_with_objects#définir_des_getters_et_setters), un chapitre du Guide JavaScript
+- Le guide [de travail avec les objets](/fr/docs/Web/JavaScript/Guide/Working_with_objects)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
+- L'opérateur {{JSxRef("Functions/set", "set")}}
+- La méthode statique {{JSxRef("Object.defineProperty()")}}
+- [L'initialisation d'objet](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer)
+- La déclaration {{JSxRef("Statements/class", "class")}}
+- [Les accesseurs de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors)
+- [Changement incompatible ES5&nbsp;: les fonctions littérales d'accesseur et mutateur doivent maintenant avoir exactement zéro ou un argument <sup>(angl.)</sup>](https://whereswalden.com/2010/08/22/incompatible-es5-change-literal-getter-and-setter-functions-must-now-have-exactly-zero-or-one-arguments/) par Jeff Walden (2010)
+- [Changements supplémentaires de SpiderMonkey&nbsp;: la syntaxe ancienne, ésotérique et très rarement utilisée pour créer des accesseurs et mutateurs est en cours de suppression](https://whereswalden.com/2010/04/16/more-spidermonkey-changes-ancient-esoteric-very-rarely-used-syntax-for-creating-getters-and-setters-is-being-removed/) par Jeff Walden (2010)

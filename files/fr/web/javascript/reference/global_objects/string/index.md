@@ -2,7 +2,7 @@
 title: String
 slug: Web/JavaScript/Reference/Global_Objects/String
 l10n:
-  sourceCommit: 1ddd95504b4507beeda0f08bd772eb167922b86a
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 Un objet **`String`** est utilisé afin de représenter et de manipuler une séquence de caractères.
@@ -100,7 +100,7 @@ La méthode `localeCompare()` permet de comparer des chaînes de caractères de 
 
 Notez que JavaScript distingue entre les objets `String` et les valeurs {{Glossary("Primitive", "de chaîne de caractères primitive")}}. (Il en va de même pour {{JSxRef("Boolean")}} et {{JSxRef("Number")}}.)
 
-Les littéraux de chaînes de caractères (délimités par des quotes doubles ou simples) et les chaînes de caractères retournées par les appels à `String` dans un contexte non constructeur (c'est-à-dire appelés sans utiliser le mot-clé {{JSxRef("new")}}) sont des chaînes de caractères primitives. Dans les contextes où une méthode doit être invoquée sur une chaîne de caractères primitive ou qu'une recherche de propriété se produit, JavaScript enveloppe automatiquement la chaîne de caractères primitive et appelle la méthode ou effectue la recherche de propriété sur l'objet enveloppant à la place.
+Les littéraux de chaînes de caractères (délimités par des guillemets doubles ou simples) et les chaînes de caractères retournées par les appels à `String` dans un contexte non constructeur (c'est-à-dire appelés sans utiliser le mot-clé {{JSxRef("new")}}) sont des chaînes de caractères primitives. Dans les contextes où une méthode doit être invoquée sur une chaîne de caractères primitive ou qu'une recherche de propriété se produit, JavaScript enveloppe automatiquement la chaîne de caractères primitive et appelle la méthode ou effectue la recherche de propriété sur l'objet enveloppant à la place.
 
 ```js
 const strPrim = "toto"; // Un littéral est une chaîne de caractères primitive
@@ -190,6 +190,16 @@ Vous devez faire attention au niveau des caractères sur lequel vous effectuez l
 // Tous les emojis de drapeau sont formés en joignant deux lettres « indicateur de région »
 ```
 
+### L'objet `String.prototype`
+
+Pour des raisons de compatibilité, `String.prototype` est un objet `String` qui enveloppe la valeur `""`. Il possède une propriété {{JSxRef("String/length", "length")}} de valeur `0`.
+
+```js
+console.log(String.prototype.valueOf()); // "" (doit lever une erreur)
+console.log(String(String.prototype)); // "" (attendu [object Object] pour les objets simples)
+console.log(String.prototype.length); // 0
+```
+
 ## Constructeur
 
 - {{JSxRef("String/String", "String()")}}
@@ -241,7 +251,7 @@ Ces propriétés sont des propriétés propres à chaque instance de `String`.
 - {{JSxRef("String.prototype.localeCompare()")}}
   - : Retourne un nombre indiquant si la chaîne de caractères de référence `compareString` précède, suit ou est équivalente à la chaîne de caractères donnée dans l'ordre de tri.
 - {{JSxRef("String.prototype.match()")}}
-  - : Permet de comparer l'expression régulière `regexp` à une chaîne de caractères.
+  - : Permet de comparer l'expression rationnelle `regexp` à une chaîne de caractères.
 - {{JSxRef("String.prototype.matchAll()")}}
   - : Retourne un itérateur contenant toutes les occurrences de `regexp`.
 - {{JSxRef("String.prototype.normalize()")}}
@@ -253,11 +263,11 @@ Ces propriétés sont des propriétés propres à chaque instance de `String`.
 - {{JSxRef("String.prototype.repeat()")}}
   - : Retourne une chaîne de caractères composée des éléments de l'objet répétés `count` fois.
 - {{JSxRef("String.prototype.replace()")}}
-  - : Utilisé pour remplacer les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression régulière, et `replaceWith` peut être une chaîne de caractères ou une fonction.
+  - : Utilisé pour remplacer les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression rationnelle, et `replaceWith` peut être une chaîne de caractères ou une fonction.
 - {{JSxRef("String.prototype.replaceAll()")}}
-  - : Utilisé pour remplacer toutes les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression régulière, et `replaceWith` peut être une chaîne de caractères ou une fonction.
+  - : Utilisé pour remplacer toutes les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression rationnelle, et `replaceWith` peut être une chaîne de caractères ou une fonction.
 - {{JSxRef("String.prototype.search()")}}
-  - : Recherche une correspondance entre une expression régulière `regexp` et la chaîne de caractères appelante.
+  - : Recherche une correspondance entre une expression rationnelle `regexp` et la chaîne de caractères appelante.
 - {{JSxRef("String.prototype.slice()")}}
   - : Extrait une section d'une chaîne de caractères et retourne une nouvelle chaîne de caractères.
 - {{JSxRef("String.prototype.split()")}}

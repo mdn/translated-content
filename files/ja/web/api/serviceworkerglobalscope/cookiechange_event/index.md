@@ -3,10 +3,10 @@ title: "ServiceWorkerGlobalScope: cookiechange イベント"
 short-title: cookiechange
 slug: Web/API/ServiceWorkerGlobalScope/cookiechange_event
 l10n:
-  sourceCommit: 60c3843f55839380e0c0cdc293ea694fe9943158
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
-{{APIRef("Cookie Store API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
+{{APIRef("Cookie Store API")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
 
 **`cookiechange`** は {{domxref("ServiceWorkerGlobalScope")}} インターフェイスのイベントで、サービスワーカーのクッキー変更購読リストで一致するクッキー変更が発生したときに発行されます。
 
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("cookiechange", (event) => {});
+```js-nolint
+addEventListener("cookiechange", (event) => { })
+```
 
-oncookiechange = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+oncookiechange = (event) => { }
 ```
 
 ## イベント型

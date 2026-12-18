@@ -2,7 +2,7 @@
 title: var
 slug: Web/JavaScript/Reference/Statements/var
 l10n:
-  sourceCommit: 1ddd95504b4507beeda0f08bd772eb167922b86a
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`var`** 文は関数スコープまたはグローバルスコープの変数を宣言し、任意でそれをある値に初期化します。
@@ -73,7 +73,7 @@ for (var a of [1, 2, 3]);
 console.log(a); // 3
 ```
 
-スクリプト内で、`var` を使用して宣言された変数は、グローバルオブジェクトの構成不可能なプロパティとして追加されます。これは、プロパティ記述子を変更することができず、{{jsxref("delete")}} を使用して削除することができないことを意味します。JavaScript には自動メモリー管理機能があるため、グローバル変数に `delete` 演算子を使えるようにしても意味がありません。
+スクリプト内で、`var` を使用して宣言された変数は、グローバルオブジェクトの構成不可なプロパティとして追加されます。これは、`configurable` 属性と `enumerable` 属性を変更できず、{{jsxref("delete")}} を使用して削除できないことを意味します。その値は変更でき、`writable` 属性は `true` から `false` に変更できます。JavaScript には自動メモリー管理機能があるため、グローバル変数に `delete` 演算子を使えるようにしても意味がありません。
 
 ```js-nolint example-bad
 "use strict";
@@ -83,7 +83,7 @@ delete globalThis.x; // TypeError in strict mode. Fails silently otherwise.
 delete x; // SyntaxError in strict mode. Fails silently otherwise.
 ```
 
-NodeJS の [CommonJS](https://wiki.commonjs.org/wiki/CommonJS) モジュールとネイティブの [ECMAScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules)のどちらも、最上位の変数宣言はそのモジュールのスコープとなるので、グローバルオブジェクトのプロパティとしては追加されません。
+Node.js の [CommonJS](https://wiki.commonjs.org/wiki/CommonJS) モジュールとネイティブの [ECMAScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules)のどちらも、最上位の変数宣言はそのモジュールのスコープとなるので、グローバルオブジェクトのプロパティとしては追加されません。
 
 `var` キーワードに続くリストは{{Glossary("binding", "バインディング")}}リストと呼ばれ、カンマで区切られます。ここでカンマは[カンマ演算子](/ja/docs/Web/JavaScript/Reference/Operators/Comma_operator) ではなく、`=` 記号も[代入演算子](/ja/docs/Web/JavaScript/Reference/Operators/Assignment)ではありません。後続の変数の初期化子は、リスト内の先行する変数を参照し、初期化された値を取得できます。
 
@@ -141,7 +141,14 @@ var a;
 console.log(a); // 2; not undefined
 ```
 
-`var` 宣言は `function` 宣言と同時に、同じスコープ内に置くことも可能です。この場合、`var` 宣言の初期化子は、両者の相対的な位置に関係なく、常に関数の値を上書きします。これは、関数宣言が初期化子の評価より先に巻き上げられるためであり、初期化子が後から実行されることで値を上書きするからです。
+`var` 宣言は `function` 宣言と同時に、同じスコープ内に置くことも可能です。関数宣言と `var` 宣言の両方が巻き上げられるため、ソースコード内での両宣言の相対的な位置に関係なく、関数の値は変数の初期化子または最初の代入よりも前からスコープ内でアクセスできます。
+
+```js
+console.log(typeof a); // "function"
+function a() {}
+var a;
+console.log(typeof a); // "function"
+```
 
 ```js
 var a = 1;

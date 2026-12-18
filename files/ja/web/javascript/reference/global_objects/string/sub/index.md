@@ -3,7 +3,7 @@ title: String.prototype.sub()
 short-title: sub()
 slug: Web/JavaScript/Reference/Global_Objects/String/sub
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`sub()`** は {{jsxref("String")}} 値のメソッドで、文字列を {{HTMLElement("sub")}} 要素に埋め込んだ文字列 (`<sub>str</sub>`) を生成し、文字列が下付き文字として表示されるようにします。
@@ -43,7 +43,7 @@ document.body.innerHTML = contentString.sub();
 <sub>Hello, world</sub>
 ```
 
-`sub()` を使用して HTML テキストを直接作成する代わりに、[document.createElement()](/ja/docs/Web/API/Document/createElement) などの DOM API を使用しましょう。例を示します。
+`sub()` を使用して HTML テキストを直接作成する代わりに、[`document.createElement()`](/ja/docs/Web/API/Document/createElement) などの DOM API を使用しましょう。例を示します。
 
 ```js
 const contentString = "Hello, world";
@@ -62,7 +62,7 @@ document.body.appendChild(elem);
 
 ## 関連情報
 
-- [`String.prototype.sub` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.sub` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.sub` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
 - [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
 - {{HTMLElement("sub")}}

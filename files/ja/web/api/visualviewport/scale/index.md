@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 04b91d4a12bec8c3adad0de48a030f6b6c4e4d1e
 ---
 
-{{APIRef("Visual Viewport")}}
+{{APIRef("CSSOM view API")}}
 
 **`scale`** は {{domxref("VisualViewport")}} インターフェイスの読み取り専用プロパティで、視覚的ビューポートに適用されたピンチズームの拡大縮小係数を返します。現在の文書が完全にアクティブでない場合は `0`、出力端末がない場合は `1` を返します。
 

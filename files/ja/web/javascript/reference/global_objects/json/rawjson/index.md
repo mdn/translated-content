@@ -3,7 +3,7 @@ title: JSON.rawJSON()
 short-title: rawJSON()
 slug: Web/JavaScript/Reference/Global_Objects/JSON/rawJSON
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`JSON.rawJSON()`** 静的メソッドは、 JSON テキストの一部を含む「生の JSON」オブジェクトを生成します。 JSON にシリアライズされた場合、生の JSON オブジェクトは既に JSON の一部であるかのように扱われます。このテキストは有効な JSON であることが求められます。
@@ -129,7 +129,7 @@ console.log(JSON.parse(objStr).value); // 😄
 
 ## 関連情報
 
-- [`JSON.rawJSON` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#jsonparse-source-text-access)
+- [`JSON.rawJSON` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/json)
 - {{jsxref("JSON")}}
 - {{jsxref("JSON.isRawJSON()")}}
 - {{jsxref("JSON.stringify()")}}

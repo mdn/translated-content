@@ -1,8 +1,9 @@
 ---
-title: flex-grow
+title: "`flex-grow` プロパティ"
+short-title: flex-grow
 slug: Web/CSS/Reference/Properties/flex-grow
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 **`flex-grow`** は [CSS](/ja/docs/Web/CSS) のプロパティで、フレックスコンテナー内の[**正の余白**](/ja/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios)のうち、フレックスアイテムの[主軸長](/ja/docs/Learn_web_development/Core/CSS_layout/Flexbox#フレックスモデル)に割り当てる量を指定するフレックス伸長係数を設定します。
@@ -67,12 +68,12 @@ flex-grow: revert-layer;
 flex-grow: unset;
 ```
 
-`flex-grow` プロパティは単一の `<number>` として指定します。
-
 ### 値
 
+このプロパティは、次の値として指定します。
+
 - `<number>`
-  - : {{cssxref("&lt;number&gt;")}} をご覧ください。負の値は無効です。既定値は 0 あり、フレックスアイテムは伸長しません。
+  - : {{cssxref("&lt;number&gt;")}} をご覧ください。負の値は無効です。デフォルト値は `0` で、フレックスアイテムは伸長しません。
 
 ## 解説
 

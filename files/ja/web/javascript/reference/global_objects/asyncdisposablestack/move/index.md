@@ -3,10 +3,10 @@ title: AsyncDisposableStack.prototype.move()
 short-title: move()
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/move
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("AsyncDisposableStack")}} インスタンスの **`move()`** メソッドは、このスタックと同じディスポーザーを含む新しい `AsyncDisposableStack` インスタンスを作成し、その後ディスポーザーを呼び出すことなく、このスタックを破棄済みとしてマークします。
+**`move()`** は {{jsxref("AsyncDisposableStack")}} インスタンスのメソッドで、このスタックと同じディスポーザーを含む新しい `AsyncDisposableStack` インスタンスを作成し、その後ディスポーザーを呼び出すことなく、このスタックを破棄済みとしてマークします。
 
 ## 構文
 
@@ -80,7 +80,7 @@ class PluginHost {
     this.#disposables = disposables;
   }
 
-  [Symbol.asyncDispose]() {
+  async [Symbol.asyncDispose]() {
     if (this.#disposed) {
       return;
     }
@@ -112,6 +112,7 @@ class PluginHost {
 
 ## 関連情報
 
+- [`AsyncDisposableStack.prototype.move` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("AsyncDisposableStack")}}
 - {{jsxref("AsyncDisposableStack.prototype.disposeAsync()")}}

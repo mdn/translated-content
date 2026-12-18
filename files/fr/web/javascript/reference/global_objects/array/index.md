@@ -2,7 +2,7 @@
 title: Array
 slug: Web/JavaScript/Reference/Global_Objects/Array
 l10n:
-  sourceCommit: 7c2fdcaace1ab622a1055b7cc710297c452ce9ee
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 L'objet **`Array`**, comme les tableaux dans d'autres langages de programmation, permet [de stocker une collection de plusieurs éléments sous un même nom de variable](/fr/docs/Learn_web_development/Core/Scripting/Arrays) et possède des membres pour [effectuer des opérations courantes sur les tableaux](#exemples).
@@ -196,7 +196,7 @@ function methode(foncRappel, argumentThis) {
   for (let i = 0; i < longueur; i++) {
     if (i in this) {
       const resultat = foncRappel.call(argumentThis, this[i], i, this);
-      // Faire quelque chose avec resultat&nbsp;; peut-être retourner tôt
+      // Faire quelque chose avec resultat ; peut-être retourner tôt
     }
   }
 }
@@ -223,7 +223,7 @@ const objetRessemblantATableau = {
 console.log(Array.prototype.join.call(objetRessemblantATableau, "+")); // 'a+b'
 ```
 
-#### Normalisation de la propriété length
+#### Normalisation de la propriété `length`
 
 La propriété `length` est [convertie en entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_entier) puis bornée entre 0 et 2<sup>53</sup> - 1. `NaN` devient `0`, donc même si `length` n'est pas présente ou vaut `undefined`, elle se comporte comme si elle valait `0`.
 
@@ -253,6 +253,20 @@ function f() {
 }
 
 f("a", "b"); // 'a+b'
+```
+
+### L'objet `Array.prototype`
+
+Pour des raisons de compatibilité, `Array.prototype` est un objet `Array` qui est initialement vide. Vous pouvez le passer à {{JSxRef("Array.isArray()")}}, lui assigner des indices, lire sa {{JSxRef("Array/length", "length")}}, et appeler des méthodes comme `Array.prototype.push(1)`.
+
+```js
+console.log(Array.prototype.length); // 0
+console.log(Array.isArray(Array.prototype)); // true
+Array.prototype.push(67);
+console.log(Array.prototype.length); // 1
+console.log(Array.prototype[0]); // 67
+Array.prototype[1] = 69;
+console.log(Array.prototype.map((x) => x * 10)); // [670, 690]
 ```
 
 ## Constructeur

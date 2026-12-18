@@ -3,7 +3,7 @@ title: "ARIA: table ロール"
 short-title: table
 slug: Web/Accessibility/ARIA/Reference/Roles/table_role
 l10n:
-  sourceCommit: 705109e85b6c5a9142260c58a617ef295b3b1316
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `table` は ARIA の `role` 属性の値で、このロールを含む要素を、ネイティブの HTML {{HTMLElement('table')}} 要素と同様に、行と列に配置されたデータを含む非対話的な表構造を持つものとして識別します。
@@ -11,24 +11,24 @@ l10n:
 ```html
 <div
   role="table"
-  aria-label="意味論的な表の要素"
+  aria-label="意味を持つ表の要素"
   aria-describedby="semantic_elements_table_desc">
   <div id="semantic_elements_table_desc">
-    ARIA の table ロールの代わりに使用する意味論的な要素
+    ARIA の table ロールの代わりに使用する意味を持つ要素
   </div>
   <div role="rowgroup">
     <div role="row">
       <span role="columnheader" aria-sort="none">ARIA の table ロール</span>
-      <span role="columnheader" aria-sort="none">意味論的な要素</span>
+      <span role="columnheader" aria-sort="none">意味を持つ要素</span>
     </div>
   </div>
   <div role="rowgroup">
     <div role="row" aria-rowindex="11">
-      <span role="cell">header</span>
+      <span role="cell">ヘッダー</span>
       <span role="cell">h1</span>
     </div>
     <div role="row" aria-rowindex="16">
-      <span role="cell">header</span>
+      <span role="cell">ヘッダー</span>
       <span role="cell">h6</span>
     </div>
     <div role="row" aria-rowindex="18">
@@ -36,7 +36,7 @@ l10n:
       <span role="cell">thead</span>
     </div>
     <div role="row" aria-rowindex="24">
-      <span role="cell">term</span>
+      <span role="cell">用語</span>
       <span role="cell">dt</span>
     </div>
   </div>
@@ -52,7 +52,7 @@ l10n:
 
 ARIA の表を作成するには、`role="table"` をコンテナー要素に追加します。 そのコンテナー内では、各行に `role="row"` を設定し、子セルを含ませます。各セルには、`columnheader`、`rowheader`、`cell` のいずれかのロールを設定します。行は、表の子になることも、`rowgroup` の中になることもあります。
 
-ARIA では必須ではありませんが、`table` ロールにはアクセシブル名を設定することを強く推奨します。アクセシブル名は、[`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) または [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使用して定義してください。目に見えるキャプションが存在する場合は、`aria-labelledby` を使用してそれを参照してください。その他の意味論的な票要素、例えば {{HTMLElement('tbody')}}、 {{HTMLElement('thead')}}、{{HTMLElement('tr')}}、{{HTMLElement('th')}}、{{HTMLElement('td')}} などについては、関連付けられたロール（`rowgroup`、`row`、`columnheader`、`cell` など）を介して追加する必要があります。
+ARIA では必須ではありませんが、`table` ロールにはアクセシブル名を設定することを強く推奨します。アクセシブル名は、[`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) または [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使用して定義してください。目に見えるキャプションが存在する場合は、`aria-labelledby` を使用してそれを参照してください。その他の意味を持つ表要素、例えば {{HTMLElement("tbody")}}、{{HTMLElement("thead")}}、{{HTMLElement("tr")}}、{{HTMLElement("th")}}、{{HTMLElement("td")}} などについては、関連付けられたロール（`rowgroup`、`row`、`columnheader`、`cell` など）を介して追加する必要があります。
 
 表にソート可能な列または行が含まれる場合は、[`aria-sort`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-sort) 属性をヘッダーのセル要素に追加する必要があります（表自体ではありません）。ある行または列が隠されている場合は、それぞれ列または行の総数を示す [`aria-colcount`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colcount) または [`aria-rowcount`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowcount) を含め、それぞれのセルに [`aria-colindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindex) または [`aria-rowindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex) を設定する必要があります。 [`aria-colindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindex) または [`aria-rowindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex) は、それぞれ行または列内のセルの位置に設定します。 表に複数行または複数列にわたるセルが含まれる場合は、[`aria-rowspan`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowspan) または [`aria-colspan`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colspan) も含める必要があります。{{HTMLElement("table")}} 要素を使用するほうが、はるかに簡単であることにご留意ください。この要素には、すべての支援技術で対応している関連する意味的要素や属性がすべて含まれています。
 
@@ -85,32 +85,36 @@ ARIA では必須ではありませんが、`table` ロールにはアクセシ�
 ない。 ソート可能な列については、 [`columnheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/columnheader_role) ロールを参照してください。
 
 > [!NOTE]
-> ARIA の最初のルールは、要素を再定義し、ARIA のロール、ステート、プロパティを**追加して**アクセス可能にするのではなく、すでに組み込まれている意味論と挙動を持つネイティブな機能を使用できることです。 可能な限り、ARIA の `table` ロールの代わりに HTML の {{htmlelement("table")}} 要素を使用してください。
+> ARIA 使用の第一のルールは、必要な意味と振る舞いがネイティブ機能に組み込まれている場合、要素の用途を再定義して ARIA のロール、ステート、プロパティを**追加**してアクセシブルにするのではなく、そのネイティブ機能を使用できることです。可能な限り、ARIA の `table` ロールの代わりに HTML の {{HTMLElement("table")}} 要素を使用してください。
+
+## ベストプラクティス
+
+データ表構造には、{{HTMLElement("table")}}、{{HTMLElement("tbody")}}、{{HTMLElement("thead")}}、{{HTMLElement("tr")}}、{{HTMLElement("th")}}、{{HTMLElement("td")}} などのみを使用してください。CSS などによって表のネイティブな意味が失われた場合でも、これらに ARIA ロールを追加してアクセシビリティを確保できます。ARIA の table ロールが関係するユースケースは、CSS の display プロパティ（例: `display: grid`）によって表のネイティブな意味が上書きされた場合です。この場合、ARIA の table ロールを使用して意味を再追加できます。
 
 ## 例
 
 ```html
 <div
   role="table"
-  aria-label="意味論的な要素"
+  aria-label="意味を持つ要素"
   aria-describedby="semantic_elements_table_desc"
   aria-rowcount="81">
   <div id="semantic_elements_table_desc">
-    ARIA のロールの代わりに使用する意味論的な要素
+    ARIA のロールの代わりに使用する意味を持つ要素
   </div>
   <div role="rowgroup">
     <div role="row">
       <span role="columnheader" aria-sort="none">ARIA のロール</span>
-      <span role="columnheader" aria-sort="none">意味論的な要素</span>
+      <span role="columnheader" aria-sort="none">意味を持つ要素</span>
     </div>
   </div>
   <div role="rowgroup">
     <div role="row" aria-rowindex="11">
-      <span role="cell">header</span>
+      <span role="cell">ヘッダー</span>
       <span role="cell">h1</span>
     </div>
     <div role="row" aria-rowindex="16">
-      <span role="cell">header</span>
+      <span role="cell">ヘッダー</span>
       <span role="cell">h6</span>
     </div>
     <div role="row" aria-rowindex="18">
@@ -118,7 +122,7 @@ ARIA では必須ではありませんが、`table` ロールにはアクセシ�
       <span role="cell">thead</span>
     </div>
     <div role="row" aria-rowindex="24">
-      <span role="cell">term</span>
+      <span role="cell">用語</span>
       <span role="cell">dt</span>
     </div>
   </div>
@@ -126,10 +130,6 @@ ARIA では必須ではありませんが、`table` ロールにはアクセシ�
 ```
 
 上記は表の一部です。[`aria-rowcount`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowcount) プロパティで示されるように、全表には 81 のエントリーがありますが、現在表示されているのは 4 つだけです。 列ヘッダーの [`aria-sort`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-sort) プロパティで示されるように、列はソート可能ですが、現在はソートされていません。
-
-## ベストプラクティス
-
-データ表構造には、{{HTMLElement('table')}}、{{HTMLElement('tbody')}}、{{HTMLElement('thead')}}、{{HTMLElement('tr')}}、{{HTMLElement('th')}}、{{HTMLElement('td')}} などのみを使用します。 アクセシビリティを確保するために ARIA のロールを追加し、例えば CSS で表のネイティブな意味論を削除するべきです。 ARIA の `table` ロールの関連するユースケースは、`display: grid` など、CSS の display プロパティによって表のネイティブな意味論がオーバーライドされる場合です。 この場合、ARIA の `table` ロールを使用して意味論を戻すことができます。
 
 ## 仕様書
 

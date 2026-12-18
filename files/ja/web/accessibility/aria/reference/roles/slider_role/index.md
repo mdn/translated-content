@@ -3,7 +3,7 @@ title: "ARIA: slider ロール"
 short-title: slider
 slug: Web/Accessibility/ARIA/Reference/Roles/slider_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `slider` ロールは、ユーザーが指定された範囲の中から値を選択する入力フィールドを定義します。
@@ -40,7 +40,7 @@ ARIA は、開発者に対して、6 種類の[ウィジェットロール](/ja/
 
 オプションの [`aria-valuetext`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuetext) 属性は、`aria-valuenow` の数値がスライダーの意図した値を反映していない場合に指定します。最小値、最大値、および現在の値はすべて数値であるため、それらの数値が表す値が数値でない場合は、数値を定義する文字列値を `aria-valuetext` 属性に記載する必要があります。例えば、Tシャツのサイズ設定にスライダーを使用する場合、`aria-valuetext` 属性の値は `aria-valuenow` の値が増加するにつれて、xx-small から XX-large へと変化するように設定する必要があります。
 
-`aria-valuetext` の値は、`value` または `aria-valuenow` が更新されるたびに更新しなければならない。`<input type="range">` に対応する HTML 属性はないが、任意の {{htmlelement('input')}} 型に `aria-valuetext` を記載することができます。ARIA 属性は、意味論的な HTML 要素で対応しています。
+`aria-valuetext` の値は、`value` または `aria-valuenow` が更新されるたびに更新しなければなりません。`<input type="range">` に対応する HTML 属性はありませんが、任意の {{HTMLElement("input")}} 型に `aria-valuetext` を含めることができます。ARIA 属性は意味を持つ HTML 要素で対応しています。
 
 スライダーにおいて `aria-valuetext` が重要な機能である場合は、代わりに {{HTMLElement('select')}} と {{HTMLElement('option')}} 要素を使用することを考えてみてください。視覚的には範囲として表示されませんが、各オプションの値は、支援技術を利用するユーザーだけでなく、すべての人にとってよりアクセスしやすくなります。
 
@@ -67,10 +67,10 @@ HTML の {{HTMLElement('input')}} 要素を使用してスライダーを生成�
 
 複数のつまみを備えたスライダーにおいて、それぞれのつまみの値を他のつまみの値に依存させることは必須ではありませんが、直感的な使い勝手が要求されるため、このアンチパターンは避けることができます。
 
-### すべての子要素は表示用である
+### すべての子孫は表示用になる
 
 プラットフォームのアクセシビリティ API で表される際、テキストのみを含むことができるユーザーインターフェイス要素がいくつかあります。アクセシビリティ API は、`slider` に含まれる意味的要素を表す方法を持っていません。
-この制限に対処するため、ブラウザーは、`slider` 要素のすべての子孫要素に対して自動的にロール [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) を適用します。これは、意味的なな子要素に対応しないロールであるためです。
+この制限に対応するため、ブラウザーは任意の `slider` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む以下の `slider` 要素を考えてみましょう。
 
@@ -118,6 +118,16 @@ HTML の {{HTMLElement('input')}} 要素を使用してスライダーを生成�
 
 オプションの <kbd>Page Up</kbd> および <kbd>Page Down</kbd> キーについては、スライダーの値の変化量は、上矢印キーおよび下矢印キーによる段階的な変化量よりも大きくする必要があります。
 
+## ベストプラクティス
+
+スライダーがページの特定の領域の読み込み進行状況を表している場合は、スライダーの状態を参照するために [`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) 属性を指定し、読み込みが完了するまで、その領域の [`aria-busy`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) 属性を `true` に設定してください。
+
+HTML の `<input type="range">` には暗黙的に `slider` ロールがあります。`<input type="range">` 要素には `aria-valuemax` 属性や `aria-valuemin` 属性を使用しないでください。代わりに `min` 属性と `max` 属性を使用してください。それ以外のグローバル `aria-*` 属性と、スライダーロールに適用可能なその他の `aria-*` 属性は使用できます。
+
+### HTML を推奨
+
+`slider` ロールの代わりに、ネイティブの {{HTMLElement("input")}} の `range` 型である [`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range) を使用することを推奨します。
+
 ## 例
 
 下記の例では、ユーザーが室温を設定可能な縦型の温度計を作成します。
@@ -162,9 +172,9 @@ HTML の {{HTMLElement('input')}} 要素を使用してスライダーを生成�
 }
 ```
 
-この例を動作させるには、`pointermove`、`pointerup`、`focus`、`blur`、`keydown` などのイベントリスナーを記載し、すべてのキーボードおよびポインタイベントを処理するスクリプトを作成し、デフォルトの状態や、つまみおよびスライダーがフォーカスを受け取ったときのスタイルを指定する必要があります。つまみの位置、`aria-valuenow` および `aria-valuetext` の値、[`id`](/ja/docs/Web/HTML/Reference/Global_attributes/id) が ""temperatureValue" である要素の内部テキストは、<kbd>ArrowLeft</kbd>、<kbd>ArrowDown</kbd>、 <kbd>ArrowRight</kbd>、<kbd>ArrowUp</kbd>、<kbd>Home</kbd>、<kbd>End</kbd>、およびオプションで <kbd>PageDown</kbd> と <kbd>PageUp</kbd> キーが離されたとき、あるいはユーザーがスライダーのつまみをドラッグしたり、温度スライダーをクリックしたりした際に更新する必要があります。
+この例を動作させるには、`pointermove`、`pointerup`、`focus`、`blur`、`keydown` などのイベントリスナーを含め、すべてのキーボードおよびポインターイベントを処理するスクリプトを作成し、デフォルトの状態と、つまみおよびスライダーがフォーカスを受け取ったときのスタイルを指定する必要があります。つまみの位置、`aria-valuenow` および `aria-valuetext` の値、[`id`](/ja/docs/Web/HTML/Reference/Global_attributes/id) が `"temperatureValue"` の要素の内部テキストは、<kbd>ArrowLeft</kbd>、<kbd>ArrowDown</kbd>、<kbd>ArrowRight</kbd>、<kbd>ArrowUp</kbd>、<kbd>Home</kbd>、<kbd>End</kbd>、およびオプションで <kbd>PageDown</kbd> と <kbd>PageUp</kbd> キーを離したとき、またはユーザーがスライダーのつまみをドラッグしたり、温度スライダーをクリックしたりしたときに更新する必要があります。
 
-意味論的な HTML を使用すれば、次のように記述できるはずです。
+意味を持つ HTML 要素を使用すると、次のように記述できます。
 
 ```html
 <label for="temperature"> 温度 </label>
@@ -187,17 +197,7 @@ HTML の {{HTMLElement('input')}} 要素を使用してスライダーを生成�
 
 {{HTMLElement('input')}} を使用することで、スタイルが適用済みで、キーボードフォーカス、フォーカス時のスタイル設定、キーボード操作に対応し、ユーザーの操作に応じて `value` が自動的に更新される範囲入力ウィジェットを、追加の手間なく取得できます。ただし、`aria-valuetext` および {{HTMLElement('output')}} 要素の値を変更するには、JavaScript を使用する必要があります。
 
-範囲入力を縦方向に配置するには、いくつか方法があります。この例では、[CSS 座標変換](/ja/docs/Web/CSS/Reference/Properties/transform)を使用しました。
-
-## ベストプラクティス
-
-スライダーがページの具体的な領域の読み込み進行状況を表している場合は、スライダーの状態を参照するために [`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) 属性を指定し、読み込みが完了するまで、その領域の [`aria-busy`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) 属性を `true` に設定してください。
-
-HTML's `<input type="range">` implicitly has the `role` of `slider`. Do not use `aria-valuemax` or `aria-valuemin` attributes on `<input type="range">` elements; use `min` and `max` instead. Otherwise, any global `aria-*` attributes and any other `aria-*` attributes applicable to the slider role.
-
-### 推奨される HTML
-
-ネイティブの {{HTMLElement("input")}} の `range` 型、[`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range)を使用し、`slider` ロールを使用しないことを推奨します。
+範囲入力を縦方向に配置するには、いくつかの方法があります。この例では、[CSS 変換](/ja/docs/Web/CSS/Reference/Properties/transform)を使用しました。
 
 ## 仕様書
 

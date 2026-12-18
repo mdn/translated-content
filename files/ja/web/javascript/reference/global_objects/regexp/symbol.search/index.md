@@ -3,7 +3,7 @@ title: RegExp.prototype[Symbol.search]()
 short-title: "[Symbol.search]()"
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.search
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`[Symbol.search]()`** は {{jsxref("RegExp")}} インスタンスのメソッドで、 [`String.prototype.search`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/search) がどのように動作するのかを指定します。
@@ -42,7 +42,7 @@ regexp[Symbol.search](str)
 
 ## 解説
 
-このメソッドは、 {{jsxref("String.prototype.search()")}} の内部で呼び出されます。たとえば、次の 2 つの例は同じ結果を返します。
+このメソッドは、`RegExp` サブクラス内で検索の動作をカスタマイズするために存在します。{{jsxref("String.prototype.search()")}} の内部で呼び出されます。たとえば、次の 2 つの例は同じ結果を返します。
 
 ```js
 "abc".search(/a/);
@@ -50,7 +50,9 @@ regexp[Symbol.search](str)
 /a/[Symbol.search]("abc");
 ```
 
-このメソッドは [`Symbol.split`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.split) や [`[Symbol.matchAll]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.matchAll) とは異なり、正規表現をコピーしません。しかし、[`[Symbol.match]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match) や [`[Symbol.replace]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.replace) とは異なり、実行を始めるときには [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 に設定し、終了するときには前回の値に戻すので、一般的に副作用を避けることができます。つまり、このメソッドでは `g` フラグは効果がなく、 `lastIndex` が 0 でない場合でも常に文字列の最初に一致した部分を返します。これは、粘着的正規表現が常に文字列の先頭を厳密に検索することも意味しています。
+`[Symbol.search]()` は常に正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) を一度だけ呼び出し、結果の `index` プロパティを返します。結果が `null` の場合は `-1` を返します。`g` フラグは、このメソッドでは効果がありません。
+
+このメソッドは [`[Symbol.split]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.split) や [`[Symbol.matchAll]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.matchAll) とは異なり、正規表現をコピーしません。しかし、[`[Symbol.match]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match) や [`[Symbol.replace]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.replace) とは異なり、実行を開始するときは常に [`lastIndex`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex) を 0 に設定し、終了するときは元の値に戻すため、副作用を避けることができます。つまり、`lastIndex` が 0 でない場合でも常に文字列で最初に一致した部分を返します。粘着的正規表現は常に文字列の先頭を厳密に検索します。
 
 ```js
 const re = /[abc]/g;
@@ -62,10 +64,6 @@ re2.lastIndex = 1;
 console.log("abc".search(re2)); // -1
 console.log("abc".match(re2)); // [ 'b' ]
 ```
-
-`[Symbol.search]()` は常に正規表現の [`exec()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec) を 1 回だけ呼び出し、結果の `index` プロパティを返すか、結果が `null` の場合は `-1` を返します。
-
-このメソッドは、`RegExp` サブクラスで検索動作をカスタマイズするために存在しています。
 
 ## 例
 
@@ -111,7 +109,7 @@ console.log(result); // 3
 
 ## 関連情報
 
-- [`RegExp.prototype[Symbol.search]` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`RegExp.prototype[Symbol.search]` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - {{jsxref("String.prototype.search()")}}
 - [`RegExp.prototype[Symbol.match]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match)
 - [`RegExp.prototype[Symbol.matchAll]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.matchAll)

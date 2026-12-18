@@ -2,7 +2,7 @@
 title: Document
 slug: Web/API/Document
 l10n:
-  sourceCommit: 9cf3002bd29376c15d49df6fab2e6a264285abf6
+  sourceCommit: f74ea09f0510e670be74f76dc86d6e17e063d063
 ---
 
 {{APIRef("DOM")}}
@@ -57,7 +57,7 @@ _Cette interface hérite également des interfaces {{DOMxRef("Node")}} et {{DOMx
   - : Retourne l'interface {{DOMxRef("FeaturePolicy")}} avec les politiques de fonctionnalités appliquées au document.
 - {{DOMxRef("Document.firstElementChild")}} {{ReadOnlyInline}}
   - : Retourne le premier élément enfant du document courant.
-- {{DOMxRef("Document.fonts")}}
+- {{DOMxRef("Document.fonts")}} {{ReadOnlyInline}}
   - : Retourne l'interface {{DOMxRef("FontFaceSet")}} pour le document courant.
 - {{DOMxRef("Document.forms")}} {{ReadOnlyInline}}
   - : Retourne un objet {{DOMxRef("HTMLCollection")}} des éléments {{HTMLElement("form")}} du document.
@@ -142,7 +142,7 @@ _L'interface `Document` pour les documents HTML hérite de l'interface {{DOMxRef
 - {{DOMxRef("Document.anchors")}} {{Deprecated_Inline}} {{ReadOnlyInline}}
   - : Retourne la liste de toutes les ancres du document.
 - {{DOMxRef("Document.applets")}} {{Deprecated_Inline}} {{ReadOnlyInline}}
-  - : Retourne un objet {{DOMxRef("HTMLCollection")}} vide. Propriété héritée qui retournait la liste des applets du document.
+  - : Retourne un objet {{DOMxRef("HTMLCollection")}} vide. Propriété héritée qui retourne la liste des applets du document.
 - {{DOMxRef("Document.bgColor")}} {{Deprecated_Inline}}
   - : Obtient ou définit la couleur d'arrière-plan du document courant.
 - {{DOMxRef("Document.characterSet","Document.charset")}} {{Deprecated_Inline}} {{ReadOnlyInline}}
@@ -175,6 +175,16 @@ _L'interface `Document` pour les documents HTML hérite de l'interface {{DOMxRef
   - : Retourne `true` si la déclaration XML définit que le document est autonome (_par exemple, une partie externe de la DTD affecte le contenu du document_), sinon `false`.
 - {{DOMxRef("Document.xmlVersion")}} {{Deprecated_Inline}}
   - : Retourne le numéro de version tel que défini dans la déclaration XML ou `"1.0"` si la déclaration est absente.
+
+## Méthodes statiques
+
+_Cette interface hérite également des interfaces {{DOMxRef("Node")}} et {{DOMxRef("EventTarget")}}._
+
+- {{DOMxRef("Document/parseHTML_static", "Document.parseHTML()")}}
+  - : Crée un nouvel objet `Document` à partir d'une chaîne de caractères HTML, de façon sécurisée contre les attaques XSS, avec une étape d'assainissement.
+- {{DOMxRef("Document/parseHTMLUnsafe_static", "Document.parseHTMLUnsafe()")}}
+  - : Crée un nouvel objet `Document` à partir d'une chaîne de caractères HTML sans effectuer d'assainissement.
+    La chaîne de caractères peut contenir des racines d'ombre déclaratives.
 
 ## Méthodes d'instance
 
@@ -247,7 +257,7 @@ _Cette interface hérite également des interfaces {{DOMxRef("Node")}} et {{DOMx
 - {{DOMxRef("Document.getElementsByTagNameNS()")}}
   - : Retourne une liste d'éléments avec le nom de balise et pour l'espace de noms indiqués.
 - {{DOMxRef("Document.getSelection()")}}
-  - : Retourne un objet {{DOMxRef("Selection")}} qui représente la portion de texte sélectionnée par l'utilisatrice ou l'utilisateur, ou la position du curseur.
+  - : Retourne un objet {{DOMxRef("Selection")}} qui représente la portion de texte sélectionnée par l'utilisateur·ice, ou la position du curseur.
 - {{DOMxRef("Document.hasStorageAccess()")}}
   - : Retourne un objet {{JSxRef("Promise")}} qui est résolu avec une valeur booléenne selon que le document a accès à du stockage de premier rang.
 - {{DOMxRef("Document.importNode()")}}
@@ -314,16 +324,6 @@ Pour les documents HTML, l'interface `Document` hérite de l'interface {{DOMxRef
   - : Écrit du texte dans un document.
 - {{DOMxRef("Document.writeln()")}} {{Deprecated_Inline}}
   - : Écrit une ligne de texte dans un document.
-
-## Méthodes statiques
-
-_Cette interface hérite également des interfaces {{DOMxRef("Node")}} et {{DOMxRef("EventTarget")}}._
-
-- {{DOMxRef("Document/parseHTML_static", "Document.parseHTML()")}}
-  - : Crée un nouvel objet `Document` à partir d'une chaîne de caractères HTML, de façon sécurisée contre les attaques XSS, avec une étape d'assainissement.
-- {{DOMxRef("Document/parseHTMLUnsafe_static", "Document.parseHTMLUnsafe()")}}
-  - : Crée un nouvel objet `Document` à partir d'une chaîne de caractères HTML sans effectuer d'assainissement.
-    La chaîne de caractères peut contenir des racines d'ombre déclaratives.
 
 ## Évènements
 

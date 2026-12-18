@@ -3,13 +3,12 @@ title: "Navigator: mediaCapabilities プロパティ"
 short-title: mediaCapabilities
 slug: Web/API/Navigator/mediaCapabilities
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: 49f6e40b12be0d6d897d3dab09caafbc093f7677
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("Media Capabilities API")}}
 
-**`Navigator.mediaCapabilities`** プロパティは読み取り専用で、[メディア能力 API](/ja/docs/Web/API/Media_Capabilities_API) で定義されています。
-指定された形式のエンコードとデコードおよび出力能力についての情報が取得できる {{domxref("MediaCapabilities")}} オブジェクトを返します。
+**`mediaCapabilities`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、{{domxref("MediaCapabilities")}} オブジェクトを参照します。このオブジェクトは、指定されたメディア形式のデコードとエンコードの能力、および出力能力に関する情報を公開できます。
 
 ## 値
 
@@ -30,10 +29,12 @@ navigator.mediaCapabilities
   })
   .then((result) => {
     console.log(
-      `This configuration is ${result.supported ? "" : "not "}supported,`,
+      `この構成には対応して${result.supported ? "おり" : "おらず"}、`,
     );
-    console.log(`${result.smooth ? "" : "not "}smooth, and`);
-    console.log(`${result.powerEfficient ? "" : "not "}power efficient.`);
+    console.log(`円滑で${result.smooth ? "あり" : "なく"}、`);
+    console.log(
+      `電力効率に優れて${result.powerEfficient ? "います" : "いません"}。`,
+    );
   });
 ```
 

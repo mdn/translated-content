@@ -1,47 +1,58 @@
 ---
 title: "SyntaxError: missing ) after argument list"
 slug: Web/JavaScript/Reference/Errors/Missing_parenthesis_after_argument_list
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;missing ) after argument list&nbsp;» se produit lorsqu'il y a une erreur dans la manière dont une fonction est appelée. Cela peut être une faute de frappe, un opérateur manquant ou une chaîne de caractères qui n'est pas échappée.
 
 ## Message
 
-```
-SyntaxError: Expected ')' (Edge)
-SyntaxError: missing ) after argument list (Firefox)
+```plain
+SyntaxError: missing ) after argument list (basé sur le moteur V8 & Firefox)
+SyntaxError: Unexpected identifier 'x'. Expected ')' to end an argument list. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}.
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-Il y a une erreur avec la façon dont une fonction est appelée . Cela peut être une faute de frappe, un opérateur manquant, ou une chaîne non-échappée, par exemple .
+Il y a une erreur dans la manière dont une fonction est appelée. Cela peut être une faute de frappe, un opérateur manquant ou une chaîne de caractères qui n'est pas échappée, par exemple.
 
 ## Exemple
 
-Parce qu'il n'y a pas d'opérateur "+" pour concaténer la chaîne de caractères, JavaScript s'attend à trouver une parenthèse après "PI : ", qu'il considère comme l'argument de la fonction `log`.
+Comme il n'y a pas d'opérateur «&nbsp;+&nbsp;» pour concaténer la chaîne de caractères, JavaScript s'attend à ce que l'argument de la fonction `log` soit simplement `"PI : "`. Dans ce cas, l'argument se termine par une parenthèse fermante.
 
-```js example-bad
-console.log("PI: " Math.PI);
+```js-nolint example-bad
+console.log("PI : " Math.PI);
 // SyntaxError: missing ) after argument list
 ```
 
-La fonction `log` peut être corrigée en ajoutant un opérateur "+".
+Vous pouvez corriger l'appel à `log` en ajoutant l'opérateur `+`&nbsp;:
 
 ```js example-good
-console.log("PI: " + Math.PI);
-// "PI: 3.141592653589793"
+console.log("PI : " + Math.PI);
+// "PI : 3.141592653589793"
 ```
 
-### Chaînes non terminées
+Vous pouvez également envisager d'utiliser un [littéral de gabarit](/fr/docs/Web/JavaScript/Reference/Template_literals), ou tirer parti du fait que [`console.log`](/fr/docs/Web/API/console/log_static) accepte plusieurs paramètres&nbsp;:
 
-```js example-bad
-console.log('"Java" + "Script" = \"' + 'Java' + 'Script\");
+```js example-good
+console.log(`PI : ${Math.PI}`);
+console.log("PI :", Math.PI);
+```
+
+### Chaînes de caractères non terminées
+
+```js-nolint example-bad
+console.log('"Java" + "Script" = \"' + "Java" + 'Script\");
 // SyntaxError: missing ) after argument list
 ```
 
-Dans cet exemple, le moteur JavaScript considère qu'on souhaitait avoir `);` dans la chaîne de caractères et l'ignore. Aussi, le moteur considère que l'appelle à `console.log` n'est pas terminé et qu'il manque une parenthèse fermante. Pour corriger ce problème, on peut rajouter une quote `'` après la chaîne de caractères `"Script"` :
+Ici, JavaScript pense que vous voulez placer `);` dans la chaîne de caractères et l'ignore, et finit par ne pas savoir que vous voulez que `);` termine la fonction `console.log`. Pour corriger cela, vous pouvez placer un `'` après la chaîne de caractères «&nbsp;Script&nbsp;»&nbsp;:
 
 ```js example-good
 console.log('"Java" + "Script" = "' + "Java" + 'Script"');
@@ -50,4 +61,4 @@ console.log('"Java" + "Script" = "' + "Java" + 'Script"');
 
 ## Voir aussi
 
-- [Functions](/fr/docs/Web/JavaScript/Guide/Functions)
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
