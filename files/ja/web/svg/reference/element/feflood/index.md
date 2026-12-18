@@ -2,16 +2,23 @@
 title: <feFlood>
 slug: Web/SVG/Reference/Element/feFlood
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<feFlood>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、 {{SVGAttr("flood-color")}} および {{SVGAttr("flood-opacity")}} で定義された色と不透過度で、フィルターのサブ領域に色を付けます。
+**`<feFlood>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、{{SVGAttr("flood-color")}} および {{SVGAttr("flood-opacity")}} で定義された色と不透過度で、フィルターのサブ領域に色を付けます。
 
 ## 使用コンテキスト
 
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("flood-color")}}
 - {{SVGAttr("flood-opacity")}}

@@ -2,10 +2,10 @@
 title: Tipos de input de HTML5
 slug: Learn_web_development/Extensions/Forms/HTML5_input_types
 l10n:
-  sourceCommit: 5f677b960051016819ecb3b1f40bc3d36a43156d
+  sourceCommit: 2066cc916dfdcbb782340bf0ce562b230e947cba
 ---
 
-{{LearnSidebar}}{{PreviousMenuNext("Learn_web_development/Extensions/Forms/Basic_native_form_controls", "Learn_web_development/Extensions/Forms/Other_form_controls", "Learn_web_development/Extensions/Forms")}}
+{{PreviousMenuNext("Learn_web_development/Extensions/Forms/Basic_native_form_controls", "Learn_web_development/Extensions/Forms/Other_form_controls", "Learn_web_development/Extensions/Forms")}}
 
 En el [artículo anterior](/es/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls) vimos el elemento {{htmlelement("input")}}, donde cubrimos los valores originales del atributo `type` disponibles desde los primeros días de HTML. Ahora veremos en detalle la funcionalidad de algunos tipos de input que se añadieron más tarde.
 
@@ -61,14 +61,11 @@ En algunos dispositivos —especialmente los dispositivos táctiles con teclados
 
 ![Teclado de Firefox para Android para correo electrónico, con el signo arroba mostrado por defecto.](fx-android-email-type-keyboard.jpg)
 
-> [!NOTE]
-> Puedes encontrar ejemplos de los tipos de input de texto básicos en [ejemplos de input básicos](https://mdn.github.io/learning-area/html/forms/basic-input-examples/) (consulta también el [código fuente](https://github.com/mdn/learning-area/blob/main/html/forms/basic-input-examples/index.html)).
-
 Esta es otra buena razón para usar estos tipos de input más recientes, mejorando la experiencia de usuario para quienes utilizan estos dispositivos.
 
 ### Validación del lado del cliente
 
-Como puedes ver arriba, `email` —junto con otros tipos de `input` más recientes— proporciona validación de errores integrada del _lado del cliente_, realizada por el navegador antes de que los datos se envíen al servidor. _Es_ una ayuda útil para guiar a los usuarios a completar un formulario correctamente, y puede ahorrar tiempo: es útil saber de inmediato que tus datos no son correctos, en lugar de tener que esperar un viaje de ida y vuelta al servidor.
+`email` —junto con otros tipos de `input` más recientes— proporciona validación de errores integrada del _lado del cliente_, realizada por el navegador antes de que los datos se envíen al servidor. _Es_ una ayuda útil para guiar a los usuarios a completar un formulario correctamente, y puede ahorrar tiempo: es útil saber de inmediato que tus datos no son correctos, en lugar de tener que esperar un viaje de ida y vuelta al servidor.
 
 Pero _no debería considerarse_ una medida de seguridad exhaustiva. Tus aplicaciones siempre deben realizar comprobaciones de seguridad sobre cualquier dato enviado por un formulario, tanto en el _lado del servidor_ como en el lado del cliente, porque la validación del lado del cliente es demasiado fácil de desactivar, por lo que los usuarios malintencionados aún pueden enviar fácilmente datos incorrectos a tu servidor. Lee [Seguridad en sitios web](/es/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security) para hacerte una idea de lo que _podría_ ocurrir; implementar la validación del lado del servidor está algo fuera del alcance de este módulo, pero deberías tenerlo en cuenta.
 
@@ -186,7 +183,7 @@ El tipo de input `number` tiene sentido cuando el rango de valores válidos es l
 
 Otra forma de elegir un número es usando un **control deslizante**. Los ves con bastante frecuencia en sitios como los de compras, donde quieres establecer un precio máximo de propiedad para filtrar. Veamos un ejemplo en vivo para ilustrar esto:
 
-{{EmbedLiveSample('Controles deslizantes','100%','50')}}
+{{EmbedLiveSample('Controles deslizantes','100%','80')}}
 
 En cuanto al uso, los controles deslizantes son menos precisos que los campos de texto. Por eso se utilizan para elegir un número cuyo valor _preciso_ no es necesariamente importante.
 
@@ -326,7 +323,7 @@ Veamos brevemente los distintos tipos disponibles. Ten en cuenta que el uso de e
 
 [`<input type="week">`](/es/docs/Web/HTML/Reference/Elements/input/week) crea un widget para mostrar y elegir un número de semana junto con su año.
 
-Las semanas comienzan el lunes y terminan el domingo. Además, la primera semana del año contiene el primer jueves de ese año, lo cual puede no incluir el primer día del año, o puede incluir los últimos días del año anterior.
+Las semanas comienzan el lunes y terminan el domingo. Además, la semana 1 de cada año contiene el primer jueves de ese año, lo cual puede no incluir el primer día del año, o puede incluir los últimos días del año anterior.
 
 ```html hidden
 <label for="week">Introduce la semana:</label><br />

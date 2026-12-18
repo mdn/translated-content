@@ -3,7 +3,7 @@ title: WeakMap() コンストラクター
 short-title: WeakMap()
 slug: Web/JavaScript/Reference/Global_Objects/WeakMap/WeakMap
 l10n:
-  sourceCommit: 30c9f71e6a6cac4d894688cabf7e4b50af87cfe5
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`WeakMap()`** コンストラクターは、{{jsxref("WeakMap")}} オブジェクトを生成します。
@@ -67,7 +67,7 @@ wm1.has(o1); // false
 
 ## 関連情報
 
-- [`WeakMap` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#weakmap)
+- [`WeakMap` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-weakmap)
 - [`WeakMap` （JavaScript ガイド）](/ja/docs/Web/JavaScript/Guide/Keyed_collections#weakmap_object)
 - {{jsxref("Map")}}
 - {{jsxref("Set")}}

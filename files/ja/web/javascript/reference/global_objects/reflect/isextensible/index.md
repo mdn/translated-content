@@ -3,10 +3,10 @@ title: Reflect.isExtensible()
 short-title: isExtensible()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/isExtensible
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Reflect.isExtensible()`** は静的メソッドで、これは {{jsxref("Object.isExtensible()")}} に似ています。これはオブジェクトが拡張可能であるか（オブジェクトに追加された新しいプロパティを持てるかどうか）を判断します。
+**`Reflect.isExtensible()`** は静的メソッドで、これは {{jsxref("Object.isExtensible()")}} に似ています。これはオブジェクトが拡張可能であるか（オブジェクトに新しいプロパティを追加できるかどうか）を判断します。
 
 {{InteractiveExample("JavaScript デモ: Reflect.isExtensible()", "taller")}}
 
@@ -49,7 +49,7 @@ Reflect.isExtensible(target)
 
 ## 解説
 
-`Reflect.isExtensible()` は、オブジェクトが拡張可能かどうかを調べる反射的な意味づけを提供します。{{jsxref("Object.isExtensible()")}} との唯一の違いは、オブジェクト以外の対象の処理方法です。`Reflect.isExtensible()` は対象がオブジェクトでない場合に {{jsxref("TypeError")}} を発生しますが、`Object.isExtensible()` はオブジェクト以外の対象に対して常に `false` を返します。
+`Reflect.isExtensible()` は、オブジェクトが拡張可能かどうかを調べるリフレクション機能を提供します。{{jsxref("Object.isExtensible()")}} との唯一の違いは、オブジェクト以外の対象の処理方法です。`Reflect.isExtensible()` は対象がオブジェクトでない場合に {{jsxref("TypeError")}} を発生させますが、`Object.isExtensible()` はオブジェクト以外の対象に対して常に `false` を返します。
 
 `Reflect.isExtensible()` は、`target` の `[[IsExtensible]]` [オブジェクト内部メソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy#object_internal_methods) を呼び出します。
 
@@ -79,7 +79,7 @@ Reflect.isExtensible(frozen); // false
 
 ### Object.isExtensible() との違い
 
-このメソッドへの最初の引数がオブジェクトではなかった (プリミティブであった) 場合、これは {{jsxref("TypeError")}} を引き起こします。{{jsxref("Object.isExtensible()")}} だと、オブジェクトではない最初の引数はオブジェクトに強制的に変換されます。
+このメソッドへの最初の引数がオブジェクトでない（プリミティブ）場合、{{jsxref("TypeError")}} が発生します。{{jsxref("Object.isExtensible()")}} の場合、オブジェクトでない最初の引数はエラーなく `false` を返します。
 
 ```js
 Reflect.isExtensible(1);
@@ -99,7 +99,7 @@ Object.isExtensible(1);
 
 ## 関連情報
 
-- [`Reflect.isExtensible` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-reflect)
+- [`Reflect.isExtensible` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - {{jsxref("Object.isExtensible()")}}
 - [`handler.isExtensible()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/isExtensible)

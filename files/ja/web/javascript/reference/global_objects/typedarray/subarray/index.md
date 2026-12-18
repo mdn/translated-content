@@ -72,6 +72,6 @@ console.log(sub); // Uint8Array [ 1, 2, 3, 0 ]
 ## 関連情報
 
 - [`TypedArray.prototype.subarray` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
-- [JavaScript 型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
+- [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("TypedArray")}}
 - {{jsxref("ArrayBuffer")}}

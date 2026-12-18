@@ -60,7 +60,7 @@ new Proxy(target, {
 
 ### 返値
 
-`isExtensible()` メソッドは、対象オブジェクトが拡張可能かどうかを示す論理値 ({{jsxref("Boolean")}}) を返す必要があります。それ以外の値は[論理型に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)。
+`isExtensible()` メソッドは、対象オブジェクトが拡張可能かどうかを示す論理値 ({{jsxref("Boolean")}}) を返す必要があります。それ以外の値は[論理型に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)。
 `isExtensible` メソッドは論理値を返さなければなりません。
 
 ## 解説

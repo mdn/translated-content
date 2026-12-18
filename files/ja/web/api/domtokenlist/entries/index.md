@@ -3,18 +3,23 @@ title: "DOMTokenList: entries() メソッド"
 short-title: entries()
 slug: Web/API/DOMTokenList/entries
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: c6a4f163003ff1a236ebd22d6d0dda79bbad0e3f
 ---
 
 {{APIRef("DOM")}}
 
-**`entries()`** は {{domxref("DOMTokenList")}} インターフェイスのメソッドで、このオブジェクトに含まれるすべてのキー/値の組を処理することができる{{jsxref("Iteration_protocols","イテレーター","",1)}}を返します。値は [キー, 値] の組を持つ配列 ({{jsxref("Array")}}) であり、それぞれが単一のトークンを表します。
+**`entries()`** は {{domxref("DOMTokenList")}} インターフェイスのメソッドで、このオブジェクトに含まれるすべてのキー/値の組を処理することができる{{jsxref("Iteration_protocols","イテレーター","",1)}}を返します。
+値は [キー, 値] の組を持つ配列 ({{jsxref("Array")}}) であり、それぞれが単一のトークンを表します。
 
 ## 構文
 
 ```js-nolint
 entries()
 ```
+
+### 引数
+
+なし。
 
 ### 返値
 
@@ -56,4 +61,5 @@ for (const value of iterator) {
 
 ## 関連情報
 
-- {{domxref("DOMTokenList.foreach()")}}, {{domxref("DOMTokenList.keys")}}, {{domxref("DOMTokenList.values")}}
+- [`DOMTokenList.prototype.entries` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>
+- {{domxref("DOMTokenList.foreach()")}}、{{domxref("DOMTokenList.keys")}}、{{domxref("DOMTokenList.values")}}

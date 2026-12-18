@@ -1,36 +1,55 @@
 ---
 title: Affectation après ET binaire (&=)
 slug: Web/JavaScript/Reference/Operators/Bitwise_AND_assignment
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur d'affectation après ET binaire (`&=`) utilise la représentation binaire des deux opérandes, applique un ET logique entre chaque puis affecte le résultat de l'opération à la variable représentée par l'opérande gauche.
+L'opérateur **d'affectation après ET binaire (`&=`)** effectue un [ET binaire](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_AND) sur les deux opérandes et assigne le résultat à l'opérande de gauche.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Bitwise AND assignment")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: opérateur d'affectation après ET binaire (&=)", "shorter")}}
 
 ```js interactive-example
 let a = 5; // 00000000000000000000000000000101
 a &= 3; // 00000000000000000000000000000011
 
 console.log(a); // 00000000000000000000000000000001
-// Expected output: 1
+// Résultat attendu : 1
 ```
 
 ## Syntaxe
 
-```js
-Opérateur: x &= y;
-Signification: x = x & y;
+```js-nolint
+x &= y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une cible d'affectation valide, telle qu'un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accès à une propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors). Sa valeur actuelle est convertie en [entier signé sur 32 bits](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre_à_longueur_fixe) ou en [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt#conversion_en_grand_entier).
+- `y`
+  - : Une expression avec [la précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus. Sa valeur est convertie en [entier signé sur 32 bits](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre_à_longueur_fixe) ou en [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt#conversion_en_grand_entier).
+
+### Valeur de retour
+
+Le nombre ou grand entier produit par [`x & y`](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_AND) en utilisant la valeur originale de `x`.
+
+## Description
+
+`x &= y` est équivalent à `x = x & y`, sauf que l'expression `x` n'est évaluée qu'une seule fois.
 
 ## Exemples
 
-### Utiliser l'affectation après ET binaire
+### Utiliser l'opérateur d'affectation après ET binaire
 
 ```js
 let a = 5;
 // 5:     00000000000000000000000000000101
 // 2:     00000000000000000000000000000010
 a &= 2; // 0
+
+let b = 5n;
+b &= 2n; // 0n
 ```
 
 ## Spécifications
@@ -43,5 +62,5 @@ a &= 2; // 0
 
 ## Voir aussi
 
-- [Les opérateurs d'affectation dans le guide JavaScript](/fr/docs/Web/JavaScript/Guide/Expressions_and_operators#assignment)
-- [L'opérateur ET binaire](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_AND)
+- [Les opérateurs d'affectation dans le guide JavaScript](/fr/docs/Web/JavaScript/Guide/Expressions_and_operators#opérateurs_daffectation)
+- [ET binaire (`&`)](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_AND)

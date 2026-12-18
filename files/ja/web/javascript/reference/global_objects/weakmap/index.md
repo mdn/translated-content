@@ -2,7 +2,7 @@
 title: WeakMap
 slug: Web/JavaScript/Reference/Global_Objects/WeakMap
 l10n:
-  sourceCommit: 7e14795a6ef2bf5e760c315ce64800dd1cd98c29
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`WeakMap`** はキーと値の組の集合ですが、キーはオブジェクトまたは[非登録シンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#グローバルシンボルレジストリー内の共有シンボル)でなければならず、値は任意の [JavaScript 型](/ja/docs/Web/JavaScript/Guide/Data_structures)で、キーへの強い参照を生成しません。つまり、`WeakMap` 内のキーとしてのオブジェクトが存在しても、そのオブジェクトがガベージコレクションされる可能性があります。キーとして使用されたオブジェクトが回収されると、そのオブジェクトに対応する値は、他の場所で強く参照されていない限り、どの `WeakMap` においても同様にガベージコレクションの対象となります。`WeakMap` のキーとして使用することができる唯一のプリミティブ型はシンボル（正確に言えば、[非登録シンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#グローバルシンボルレジストリー内の共有シンボル)）です。非登録シンボルは一意性が保証され、再生成されないためです。
@@ -192,6 +192,8 @@ class Thing {
   }
 }
 
+const thing = new Thing();
+
 console.log(thing);
 // Thing {someProperty: "foo"}
 
@@ -274,7 +276,7 @@ function handleObjectValues(obj) {
 
 ## 関連情報
 
-- [`WeakMap` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#weakmap)
+- [`WeakMap` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-weakmap)
 - [JavaScript ガイド内の `WeakMap`](/ja/docs/Web/JavaScript/Guide/Keyed_collections#weakmap_object)
 - {{jsxref("Map")}}
 - {{jsxref("Set")}}

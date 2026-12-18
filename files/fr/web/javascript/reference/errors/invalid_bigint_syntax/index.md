@@ -2,30 +2,30 @@
 title: "SyntaxError: invalid BigInt syntax"
 slug: Web/JavaScript/Reference/Errors/Invalid_BigInt_syntax
 l10n:
-  sourceCommit: ac4ad443e29371b7c807051e8d10cac4d53d00c4
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
 
-L'exception JavaScript <i lang="en">"invalid BigInt syntax"</i> se produit lors d'une tentative de conversion d'une chaîne de caractères en [`BigInt`](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt) qui échoue, parce que la chaîne de caractères ne peut pas être analysée comme un nombre entier.
+L'exception JavaScript «&nbsp;invalid BigInt syntax&nbsp;» se produit lorsqu'une valeur de type chaîne de caractères est convertie en {{JSxRef("BigInt")}} mais qu'elle n'a pas pu être analysée comme un entier.
 
 ## Message
 
-```
-SyntaxError: Cannot convert x to a BigInt (moteur JavaScript basé sur V8)
+```plain
+SyntaxError: Cannot convert x to a BigInt (basé sur le moteur V8)
 SyntaxError: invalid BigInt syntax (Firefox)
 SyntaxError: Failed to parse String to BigInt (Safari)
 ```
 
 ## Type d'erreur
 
-[`SyntaxError`](/fr/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError).
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème&nbsp;?
 
-Lorsqu'on utilise la fonction [`BigInt()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt/BigInt) afin de convertir une chaîne de caractères en grand entier, la chaîne de caractères sera analysée comme du code source et la valeur résultante doit être un nombre entier.
+Lorsque vous utilisez la fonction {{JSxRef("BigInt/BigInt", "BigInt()")}} afin de convertir une chaîne de caractères en grand entier, la chaîne de caractères est analysée de la même manière que le code source, et la valeur résultante doit être un nombre entier.
 
 ## Exemples
 
-### Exemples invalides
+### Cas invalides
 
 ```js example-bad
 const a = BigInt("1.5");
@@ -34,7 +34,7 @@ const c = BigInt.asIntN(4, "8n");
 // SyntaxError: invalid BigInt syntax
 ```
 
-### Exemples valides
+### Cas valides
 
 ```js example-good
 const a = BigInt("1");
@@ -44,4 +44,4 @@ const c = BigInt.asIntN(4, "8");
 
 ## Voir aussi
 
-- [`BigInt`](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
+- L'objet natif {{JSxRef("BigInt")}}

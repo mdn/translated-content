@@ -3,14 +3,14 @@ title: "`rule-break` プロパティ (CSS)"
 short-title: rule-break
 slug: Web/CSS/Reference/Properties/rule-break
 l10n:
-  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-**`rule-break`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、行と列のギャップ（隙間）が交差する箇所で、列間罫や行間罫を区間に分割する動作を設定し、{{cssxref("column-rule-break")}} および {{cssxref("row-rule-break")}} を同じ値に設定します。
+**`rule-break`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、行と列の隙間が交差する箇所で、列間罫や行間罫を区間に分割する動作を設定し、{{cssxref("column-rule-break")}} および {{cssxref("row-rule-break")}} を同じ値に設定します。
 
-{{InteractiveExample("CSS デモ: rule")}}
+{{InteractiveExample("CSS デモ: rule-break")}}
 
 ```css interactive-example-choice
 rule-break: none;
@@ -80,7 +80,7 @@ rule-break: intersection;
 ## 構文
 
 ```css
-/* キーワード */
+/* キーワード値 */
 rule-break: none;
 rule-break: normal;
 rule-break: intersection;
@@ -163,6 +163,18 @@ h2 {
   border: 1px solid green;
   background-color: lime;
   height: 30px;
+}
+
+@layer no-support {
+  @supports not (rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
 }
 ```
 
@@ -252,6 +264,18 @@ section {
   flex: 1 1 auto;
   height: 30px;
 }
+
+@layer no-support {
+  @supports not (rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
+}
 ```
 
 {{EmbedLiveSample("Flex containers", "", "300")}}
@@ -338,6 +362,18 @@ li {
 }
 label {
   margin-right: 20px;
+}
+
+@layer no-support {
+  @supports not (rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
 }
 ```
 
@@ -457,6 +493,17 @@ li {
   font-family: sans-serif;
   line-height: 50px;
 }
+@layer no-support {
+  @supports not (rule-break: intersection) {
+    body::before {
+      content: "このブラウザーは rule-break プロパティに対応していません";
+      background-color: wheat;
+      display: block;
+      text-align: center;
+      padding: 1rem 0;
+    }
+  }
+}
 ```
 
 #### 結果
@@ -477,4 +524,5 @@ li {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

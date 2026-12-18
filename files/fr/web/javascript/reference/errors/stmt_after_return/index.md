@@ -1,7 +1,11 @@
 ---
 title: "Warning: unreachable code after return statement"
 slug: Web/JavaScript/Reference/Errors/Stmt_after_return
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'avertissement JavaScript «&nbsp;unreachable code after return statement&nbsp;» se produit lorsqu'une expression est utilisée après une instruction {{JSxRef("return")}}, ou lorsqu'une instruction `return` sans point-virgule est utilisée mais qu'une expression suit directement.
 
 ## Message
 
@@ -11,61 +15,59 @@ Warning: unreachable code after return statement (Firefox)
 
 ## Type d'erreur
 
-Avertissement
+Avertissement.
 
 ## Quel est le problème ?
 
-Ce problème peut avoir deux origines :
+Du code inaccessible après une instruction de retour peut se produire dans les situations suivantes&nbsp;:
 
-- Une expression a été utilisée après l'instruction {{jsxref("Statements/return", "return")}}
-- Une instruction `return` a été utilisée sans point virgule mais une expression suivait cette instruction.
+- Lorsqu'une expression est utilisée après une instruction {{JSxRef("return")}}, ou
+- lorsqu'une instruction de retour sans point-virgule est utilisée mais qu'une expression suit directement.
 
-Lorsqu'une expression existe après une instruction `return` valide, un avertissement est produit pour alerter qu'une portion du code ne peut pas être atteinte et ne sera donc jamais lue et exécutée.
+Lorsqu'une expression existe après une instruction `return` valide, un avertissement est donné pour indiquer que le code après l'instruction `return` est inaccessible, ce qui signifie qu'il ne peut jamais être exécuté.
 
-Pourquoi est-il préférable d'ajouter des points-virgules après les instructions `return` ? Si on utilise une instruction `return` sans point-virgule, cela peut créer une ambiguïté : est-ce que le développeur souhaite que le code qui suit sur la ligne d'après soit exécuté ou non ? L'avertissement relève cette ambiguïté afin de mieux la percevoir pour la lever.
+Pourquoi dois-je mettre des points-virgules après les instructions `return`&nbsp;? Dans le cas des instructions `return` sans point-virgule, il peut être difficile de savoir si le·la développeur·euse a l'intention de retourner l'expression sur la ligne suivante, ou d'arrêter l'exécution et de retourner. L'avertissement indique qu'il y a une ambiguïté dans la façon dont l'instruction `return` est écrite.
 
-Les avertissements ne seront pas affichés pour les `return` sans point-virgule si ces instructions suivent :
+Les avertissements ne sont pas affichés pour les instructions `return` sans point-virgule si ces instructions les suivent&nbsp;:
 
-- {{jsxref("Statements/throw", "throw")}}
-- {{jsxref("Statements/break", "break")}}
-- {{jsxref("Statements/var", "var")}}
-- {{jsxref("Statements/function", "function")}}
+- {{JSxRef("throw")}}
+- {{JSxRef("break")}}
+- {{JSxRef("var")}}
+- {{JSxRef("Statements/function", "function")}}
 
 ## Exemples
 
-### Exemples invalides
+### Cas invalides
 
-```js example-bad
+```js-nolint example-bad
 function f() {
-  var x = 3;
+  let x = 3;
   x += 4;
-  return x; // return permet de finir la fonction sur le champ
-  x -= 3; // Cette ligne ne sera jamais lue donc exécutée
+  return x;   // return sort immédiatement de la fonction
+  x -= 3;     // alors cette ligne n'est jamais exécutée ; elle est inaccessible
 }
 
-function f() {
-  return; // Cette instruction est traitée `return;`
-  3 + 4; // La fonction termine et cette ligne n'est jamais traitée
+function g() {
+  return     // ceci est traité comme `return;`
+    3 + 4;   // donc la fonction retourne, et cette ligne n'est jamais atteinte
 }
 ```
 
-### Exemples valides
+### Cas valides
 
-```js example-good
+```js-nolint example-good
 function f() {
-  var x = 3;
+  let x = 3;
   x += 4;
   x -= 3;
-  return x; // OK : return est après
-  // toutes les autres instructions
+  return x; // OK : le return est après toutes les autres instructions
 }
 
-function f() {
-  return 3 + 4; // OK : un return sans point-virgule
-  // avec une expression sur la même ligne
+function g() {
+  return 3 + 4 // OK : un return sans point-virgule avec une expression sur la même ligne
 }
 ```
 
 ## Voir aussi
 
-- {{jsxref("Statements/return", "L'ajout automatique de point-virgule", "#Ajout_automatique_de_point-virgule", 1)}}
+- [Insertion automatique de point-virgule](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#insertion_automatique_de_points-virgule)

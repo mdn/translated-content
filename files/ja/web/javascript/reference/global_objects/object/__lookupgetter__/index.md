@@ -3,7 +3,7 @@ title: Object.prototype.__lookupGetter__()
 short-title: __lookupGetter__()
 slug: Web/JavaScript/Reference/Global_Objects/Object/__lookupGetter__
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 > [!NOTE]
@@ -96,7 +96,7 @@ console.log(findGetter(obj2, "foo")); // [Function: get foo]
 
 ## 関連情報
 
-- [`Object.prototype.__lookupGetter__` のポリフィルは (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.prototype.__lookupGetter__` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [`Object.prototype.__lookupSetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__lookupSetter__)
 - {{jsxref("Functions/get", "get")}}
 - {{jsxref("Object.getOwnPropertyDescriptor()")}}

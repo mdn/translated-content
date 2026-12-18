@@ -2,7 +2,7 @@
 title: Estilos fundamentales de texto y fuentes
 slug: Learn_web_development/Core/Text_styling/Fundamentals
 l10n:
-  sourceCommit: 87adaa5384b1015690f3435ce0ba64ac097764eb
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
@@ -311,7 +311,7 @@ En el artículo [Valores y unidades de CSS](/es/docs/Learn_web_development/Core/
 
 El `font-size` de un elemento se hereda del elemento padre de ese elemento. Todo esto comienza con el elemento raíz de todo el documento — {{htmlelement("html")}} — cuyo `font-size` estándar está establecido en `16px` en todos los navegadores. Cualquier párrafo (u otro elemento que no tenga un tamaño diferente establecido por el navegador) dentro del elemento raíz tendrá un tamaño final de `16px`. Otros elementos pueden tener tamaños predeterminados diferentes. Por ejemplo, un elemento {{htmlelement("Heading_Elements", "h1")}} tiene un tamaño de `2em` establecido por defecto, por lo que tendrá un tamaño final de `32px`.
 
-Las cosas se vuelven más complicadas cuando empiezas a alterar el tamaño de fuente de elementos anidados. Por ejemplo, si tuvieras un elemento {{htmlelement("article")}} en tu página, y establecieras su `font-size` en 1.5 `em` (lo cual se computaría a un tamaño final de 24 `px`), y luego quisieras que los párrafos dentro de los elementos `<article>` tuvieran un tamaño de fuente computado de 20 `px`, ¿qué valor de `em` usarías?
+Las cosas se vuelven más complicadas cuando empiezas a alterar el tamaño de fuente de elementos anidados. Por ejemplo, si tuvieras un elemento {{htmlelement("article")}} en tu página, y establecieras su `font-size` en `1.5em` (lo cual se computaría a un tamaño final de `24px`), y luego quisieras que los párrafos dentro del elemento `<article>` tuvieran un tamaño de fuente computado de 20 `px`, ¿qué valor de `em` usarías?
 
 ```html
 <!-- El tamaño de letra base del documento es 16px -->
@@ -388,7 +388,7 @@ Puedes aplicar sombras a tu texto usando la propiedad {{cssxref("text-shadow")}}
 text-shadow: 4px 4px 5px red;
 ```
 
-Las cuatro propiedades son las siguientes:
+Los cuatro valores son los siguientes:
 
 1. El desplazamiento horizontal de la sombra respecto al texto original: puede tomar la mayoría de las [unidades de longitud y tamaño](/es/docs/Learn_web_development/Core/Styling_basics/Values_and_units#longitudes) de CSS disponibles, pero lo más común es que uses `px`; los valores positivos mueven la sombra hacia la derecha, y los negativos hacia la izquierda. Este valor debe incluirse.
 2. El desplazamiento vertical de la sombra respecto al texto original. Se comporta de forma similar al desplazamiento horizontal, excepto que mueve la sombra hacia arriba/abajo, no hacia la izquierda/derecha. Este valor debe incluirse.
@@ -439,7 +439,7 @@ h1 {
 
 ### Altura de línea
 
-La propiedad {{cssxref("line-height")}} establece la altura de cada línea de texto. Esta propiedad no solo puede tomar la mayoría de las [unidades de longitud y tamaño](/es/docs/Learn_web_development/Core/Styling_basics/Values_and_units#longitudes), sino que también puede tomar un valor sin unidad, que actúa como un multiplicador y generalmente se considera la mejor opción. Con un valor sin unidad, el {{cssxref("font-size")}} se multiplica y da como resultado el `line-height`. El texto del cuerpo generalmente se ve mejor y es más fácil de leer cuando las líneas están espaciadas. La altura de línea recomendada es de alrededor de 1.5 a 2 (doble espacio). Para establecer nuestras líneas de texto a 1.6 veces la altura de la fuente, usaríamos:
+La propiedad {{cssxref("line-height")}} establece la altura de cada línea de texto. Esta propiedad no solo puede tomar la mayoría de las [unidades de longitud y tamaño](/es/docs/Learn_web_development/Core/Styling_basics/Values_and_units#longitudes), sino que también puede tomar un valor sin unidad, que actúa como un multiplicador y generalmente se considera la mejor opción. Con un valor sin unidad, el {{cssxref("font-size")}} se multiplica y da como resultado el `line-height`. El texto del cuerpo generalmente se ve mejor y es más fácil de leer cuando las líneas están espaciadas. La altura de línea recomendada es de alrededor de 1.5–2 (doble espacio). Para establecer nuestras líneas de texto a 1.6 veces la altura de la fuente, usaríamos:
 
 ```css live-sample___6line-height live-sample___7letter-word-spacing
 p {
@@ -547,6 +547,6 @@ p {
 ## Véase también
 
 - [All about the CSS font-family property](https://explainers.dev/font-family/), explainers.dev
-- [Web-safe fonts](https://scrimba.com/the-frontend-developer-career-path-c0j/~02b?via=mdn), Scrimba <sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup>
+- [Web-safe fonts](https://scrimba.com/frontend-path-c0j/~02b?via=mdn), Scrimba <sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup>
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}

@@ -3,7 +3,7 @@ title: "`<progress>` 進捗インジケーター要素"
 short-title: <progress>
 slug: Web/HTML/Reference/Elements/progress
 l10n:
-  sourceCommit: 11a5944cd0a3bf015b2ee9c7ee4c55025dd878ca
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<progress>`** は [HTML](/ja/docs/Web/HTML) の要素で、タスクの進捗状況を表示します。ふつうはプログレスバーとして表示されます。
@@ -28,7 +28,7 @@ label {
 この要素には[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)があります。
 
 - [`max`](/ja/docs/Web/HTML/Reference/Attributes/max)
-  - : この属性は、`progress` 要素で示すタスクで必要とする総作業量を設定します。`max` 属性を指定する場合は、値を `0` より大きい有効な浮動小数点数値にしなければなりません。既定値は `1` です。
+  - : この属性は、`progress` 要素で示すタスクで必要とする総作業量を設定します。`max` 属性を指定する場合は、値を `0` より大きい有効な浮動小数点数値にしなければなりません。デフォルト値は `1` です。
 - `value`
   - : この属性は、タスクの進捗状況を設定します。値は `0` から `max` までの間、または `max` を省略する場合は `0` から `1` までの間の、有効な浮動小数点数値であることが必要です。`value` 属性がない場合は、プログレスバーは不定、タスクは処理中であるものの完了までが予想できない状態になります。
 
@@ -63,7 +63,7 @@ label {
 
 #### 結果
 
-{{EmbedLiveSample('Labelling')}}
+{{EmbedLiveSample('Labeling')}}
 
 ### 特定の領域を説明
 
@@ -87,13 +87,13 @@ label {
 
 ## 例
 
-```html
+```html live-sample___basic-progress
 <progress value="70" max="100">70 %</progress>
 ```
 
 ### 結果
 
-{{ EmbedLiveSample("Examples", 200, 50) }}
+{{ EmbedLiveSample("basic-progress", 200, 50) }}
 
 ## 技術的概要
 

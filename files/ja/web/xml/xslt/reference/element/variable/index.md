@@ -2,12 +2,12 @@
 title: <xsl:variable>
 slug: Web/XML/XSLT/Reference/Element/variable
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:variable>` 要素はスタイルシートにグローバル変数またはローカル変数を宣言し、値を与えます。XSLT は副作用を許さないため、変数の値が設定されると、変数がスコープから外れるまでは変わりません。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:variable name=NAME select=EXPRESSION >

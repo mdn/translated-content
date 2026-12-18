@@ -2,7 +2,7 @@
 title: IntersectionObserver
 slug: Web/API/IntersectionObserver
 l10n:
-  sourceCommit: 1b61fe3aa68b972468514d5ab13ed93497b13a96
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
 {{APIRef("Intersection Observer API")}}
@@ -18,7 +18,7 @@ l10n:
 
 ## インスタンスプロパティ
 
-- {{domxref("IntersectionObserver.delay")}} {{ReadOnlyInline}} {{experimental_inline}}
+- {{domxref("IntersectionObserver.delay")}} {{ReadOnlyInline}}
   - : 整数で、オブザーバーからの通知間の最小遅延時間を示します。
 - {{domxref("IntersectionObserver.root")}} {{ReadOnlyInline}}
   - : {{domxref("Element")}} または {{domxref("Document")}} であり、この外接矩形が交差を検査するときに外接ボックスとして使用されます。 `root` の値がコンストラクターに渡されなかったり、 `null` が渡されたりした場合は、最上位の文書のビューポートが使用されます。

@@ -1,33 +1,36 @@
 ---
 title: "console : méthode statique time()"
+short-title: time()
 slug: Web/API/console/time_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: e61741cfd9f4758eb36694246364ad58e1e8dc56
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.time()`** démarre un chronomètre qui permet de mesurer la durée d'une opération. Chaque chronomètre peut être identifié avec un nom donné et on peut avoir jusqu'à 10&nbsp;000 chronomètres simultanés sur une même page. Lorsqu'on appelle [`console.timeEnd()`](/fr/docs/Web/API/console/timeEnd_static) avec le même nom, la durée associée depuis le démarrage du chronomètre correspondant s'affichera dans la console (exprimée en millisecondes).
+La méthode statique **`console.time()`** démarre un chronomètre qui permet de mesurer la durée d'une opération. Chaque chronomètre peut être identifié avec un nom donné et on peut avoir jusqu'à 10 000 chronomètres simultanés sur une même page. Lorsqu'on appelle {{DOMxRef("console/timeEnd_static", "console.timeEnd()")}} avec le même nom, la durée associée depuis le démarrage du chronomètre correspondant s'affiche dans la console (exprimée en millisecondes).
 
-Voir [la section sur les chronomètres de la documentation de `console`](/fr/docs/Web/API/console#chronomètres) pour plus de détails et d'exemples.
-
-{{AvailableInWorkers}}
+Voir [Chronomètres](/fr/docs/Web/API/console#chronomètres) dans la documentation {{DOMxRef("console")}} pour plus de détails et d'exemples.
 
 ## Syntaxe
 
 ```js-nolint
-time()
-time(libelle)
+console.time()
+console.time(label)
 ```
 
 ### Paramètres
 
-- `libelle` {{optional_inline}}
-  - : Une chaîne de caractères qui représente le nom à donner au chronomètre. Ce nom servira d'identifiant, qu'il faudra passer à [`console.timeEnd()`](/fr/docs/Web/API/console/timeEnd_static) pour arrêter le chronomètre correspondant. Si cet argument est omis, le libellé `"default"` sera utilisé.
+- `label` {{Optional_Inline}}
+  - : Une chaîne de caractères représentant le nom à donner au nouveau chronomètre. Cela permet d'identifier le chronomètre&nbsp;; utilisez le même nom lors de l'appel à {{DOMxRef("console/timeEnd_static", "console.timeEnd()")}} pour arrêter le chronomètre et obtenir le temps écoulé affiché dans la console. Si omis, le libellé «&nbsp;default&nbsp;» est utilisé.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
+
+## Description
+
+Les outils de développement peuvent également inclure l'intervalle entre `console.time()` et `console.timeEnd()` dans un enregistrement de performance. Ce comportement de profilage est séparé de la sortie de la console et n'est pas défini par l'API Console. Pour des entrées de chronométrage standard accessibles à JavaScript, utilisez {{DOMxRef("Performance.mark", "performance.mark()")}} et {{DOMxRef("Performance.measure", "performance.measure()")}}.
 
 ## Spécifications
 
@@ -39,5 +42,10 @@ Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined
 
 ## Voir aussi
 
-- [`console.timeEnd()`](/fr/docs/Web/API/console/timeEnd_static)
-- [`console.timeLog()`](/fr/docs/Web/API/console/timeLog_static)
+- Voir {{DOMxRef("console/timeLog_static", "console.timeLog()")}} et {{DOMxRef("console/timeEnd_static", "console.timeEnd()")}} pour des exemples
+- La méthode statique {{DOMxRef("console/timeStamp_static", "console.timeStamp()")}}
+- La méthode statique {{DOMxRef("Performance.mark", "performance.mark()")}}
+- La méthode statique {{DOMxRef("Performance.measure", "performance.measure()")}}
+- [La documentation de Microsoft Edge pour `console.time()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#time)
+- [La documentation de Node.js pour `console.time()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consoletimelabel)
+- [La documentation de Google Chrome pour `console.time()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#time)

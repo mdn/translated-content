@@ -149,7 +149,7 @@ class SousClasse extends ClasseAvecChampPrive {
   }
 }
 
-new SousClasse(); // Dans certains outils de développement, cela affichera SousClasse {#champPrive: 42, #champPriveSousClasse: 23}
+new SousClasse(); // Dans certains outils de développement, cela affiche SousClasse {#champPrive: 42, #champPriveSousClasse: 23}
 ```
 
 > [!NOTE]
@@ -396,7 +396,7 @@ ConstructeurPrive.create(); // ConstructeurPrive {}
 - Le guide pour [Utiliser les classes](/fr/docs/Web/JavaScript/Guide/Using_classes)
 - [Les classes](/fr/docs/Web/JavaScript/Reference/Classes)
 - [Les champs de classe publics](/fr/docs/Web/JavaScript/Reference/Classes/Public_class_fields)
-- L'instruction {{JSxRef("Statements/class", "class")}}
+- La déclaration {{JSxRef("Statements/class", "class")}}
 - [La FAQ sur la syntaxe des champs privés <sup>(angl.)</sup>](https://github.com/tc39/proposal-class-fields/blob/main/PRIVATE_SYNTAX_FAQ.md) dans la proposition TC39 relative aux champs de classe
 - [La sémantique des différents éléments de classe JavaScript <sup>(angl.)</sup>](https://rfrn.org/~shu/2018/05/02/the-semantics-of-all-js-class-elements.html), par Shu-yu Guo (2018)
 - [Champs de classe publics et privés <sup>(angl.)</sup>](https://v8.dev/features/class-fields) sur v8.dev (2018)

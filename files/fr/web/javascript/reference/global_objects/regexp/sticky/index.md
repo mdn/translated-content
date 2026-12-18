@@ -3,7 +3,7 @@ title: "RegExp : propriété sticky"
 short-title: sticky
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/sticky
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`sticky`** des instances de {{JSxRef("RegExp")}} retourne que l'indicateur `y` est utilisé ou non avec cette expression rationnelle.
@@ -31,6 +31,8 @@ console.log(regex.test(str));
 `RegExp.prototype.sticky` a pour valeur `true` si l'indicateur `y` a été utilisé&nbsp;; sinon, `false`. L'indicateur `y` indique que l'expression rationnelle tente de correspondre à la chaîne de caractères cible uniquement à partir de l'index indiqué par la propriété {{JSxRef("RegExp/lastIndex", "lastIndex")}} (et contrairement à une expression rationnelle globale, elle ne tente pas de correspondre à partir d'index ultérieurs).
 
 L'accesseur de définition de `sticky` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.sticky === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 Pour les expressions rationnelles à la fois adhérentes et [globales](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/global)&nbsp;:
 

@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 0c13af55e869cbc54830fd1a601fd05f60717375
 ---
 
-{{APIRef("CSS Typed OM")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`toString()`** は {{domxref("CSSTransformComponent")}} インターフェイスのメソッドで、{{Glossary("stringifier", "文字列化子")}}であり、 [CSS 座標変換](/ja/docs/Web/CSS/Guides/Transforms)関数を返します。
 

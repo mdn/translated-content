@@ -273,7 +273,7 @@ MDN で、上記の標準システムを使用しないサイドバーがいく�
 - `\{{APIRef("<API>")}}`
   - : [API リファレンスページ](/ja/docs/Web/API#インターフェイス)に表示される API サイドバー。それぞれのインターフェイスに対して、マクロはインターフェイスで定義されたメンバー（プロパティ、メソッド、イベントなど）へのリンクを自動生成します。単一の引数は、 [`GroupData.json`](https://github.com/mdn/content/blob/main/files/jsondata/GroupData.json) ファイルで定義された関連する API グループの名前です。サイドバーの下部に表示される関連ページを編集するには、その API の GroupData 項目を編集します。
 - `\{{DefaultAPISidebar("<API>")}}`
-  - : [API ランディングページ](/ja/docs/Web/API#仕様書)に表示される API サイドバー。単一の引数は、 [`GroupData.json`](https://github.com/mdn/content/blob/main/files/jsondata/GroupData.json) ファイルで定義された関連する API グループの名前です。具体的な API のサイドバーにリンクされたガイド、インターフェイスなどを編集するには、その API の GroupData 項目を編集します。
+  - : [API ランディングページ](/ja/docs/Web/API#api_仕様書日本語索引)に表示される API サイドバー。単一の引数は、 [`GroupData.json`](https://github.com/mdn/content/blob/main/files/jsondata/GroupData.json) ファイルで定義された関連する API グループの名前です。具体的な API のサイドバーにリンクされたガイド、インターフェイスなどを編集するには、その API の GroupData 項目を編集します。
 - `sidebar: jsref`
   - : フロントマターに含まれる [JavaScript リファレンスページ](/ja/docs/Web/JavaScript/Reference)のサイドバーです。
     `jsref` の内容は、rari の [`jsref.rs`](https://github.com/mdn/rari/blob/main/crates/rari-doc/src/sidebars/jsref.rs) で定義されています。

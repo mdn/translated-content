@@ -480,7 +480,7 @@ input[type="password"]:required {
 - [学習: カスケードレイヤー](/ja/docs/Learn_web_development/Core/Styling_basics/Cascade_layers)
 - [CSS 構文](/ja/docs/Web/CSS/Guides/Syntax) モジュール
 - [CSS 構文入門: 宣言、ルールセット、文](/ja/docs/Web/CSS/Guides/Syntax/Introduction)
-- [CSS のエラーの扱い](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)
+- [CSS エラー処理](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)
 - [アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)
 - [継承](/ja/docs/Web/CSS/Guides/Cascade/Inheritance)
 - 値: [初期値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#初期値)、[計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値)、[使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)、[実効値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#実効値)

@@ -3,22 +3,26 @@ title: "Document : évènement readystatechange"
 short-title: readystatechange
 slug: Web/API/Document/readystatechange_event
 l10n:
-  sourceCommit: a7265fc3effa7c25b9997135104370c057a65293
+  sourceCommit: 9a0e5c1cfa8d5079e22c410de757707706f1cc75
 ---
 
 {{APIRef("DOM")}}
 
 L'évènement **`readystatechange`** de l'interface {{DOMxRef("Document")}} est déclenché lorsque l'attribut {{DOMxRef("Document.readyState", "readyState")}} d'un document a changé.
 
-Cet événement n'est pas annulable et ne se propage pas.
+Cet évènement n'est pas annulable et ne se propage pas.
 
 ## Syntaxe
 
-Utilisez le nom de l'événement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'événements.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("readystatechange", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onreadystatechange = (event) => { }
 ```
 

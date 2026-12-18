@@ -1,12 +1,16 @@
 ---
 title: "Warning: -file- is being assigned a //# sourceMappingURL, but already has one"
 slug: Web/JavaScript/Reference/Errors/Already_has_pragma
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'avertissement JavaScript «&nbsp;-file- is being assigned a //# sourceMappingURL, but already has one.&nbsp;» se produit lorsqu'une carte source a été définie plus d'une fois pour un fichier JavaScript donné.
 
 ## Message
 
-```
-Warning: -fichier- is being assigned a //# sourceMappingURL, but already has one.
+```plain
+Warning: -file- is being assigned a //# sourceMappingURL, but already has one.
 ```
 
 ## Type d'erreur
@@ -15,25 +19,27 @@ Un avertissement. L'exécution du script JavaScript n'est pas interrompue.
 
 ## Quel est le problème ?
 
-Un fichier _source map_ a été défini plus d'une fois pour un fichier source JavaScript donné.
+Une correspondance de source est définie plus d'une fois pour un fichier source JavaScript donné.
 
-La plupart du temps, les fichiers sources des scripts JavaScript sont fusionnés et minifiés afin que les transferts de fichiers du serveur vers le navigateur soient plus efficaces. Grâce [aux fichiers de correspondance des sources (_source maps_)](https://www.html5rocks.com/en/tutorials/developertools/sourcemaps/), il est possible d'indiquer au débogueur le code original correspondant. Il existe deux méthodes pour déclarer une correspondance de sources : en utilisant un commentaire ou définissant un en-tête pour le fichier JavaScript.
+Les sources JavaScript sont souvent combinées et minifiées afin de rendre leur livraison depuis le serveur plus efficace. Avec les [correspondances de sources <sup>(angl.)</sup>](https://developer.chrome.com/blog/sourcemaps/), le débogueur peut faire correspondre le code exécuté aux fichiers sources originaux. Il existe deux manières d'assigner une correspondance de sources, soit en utilisant un commentaire, soit en définissant un en-tête pour le fichier JavaScript.
 
 ## Exemples
 
-Voici une correspondance de source déclarée via un commentaire dans le fichier :
+### Définir des correspondances de sources
+
+Définir une correspondance de sources en utilisant un commentaire dans le fichier&nbsp;:
 
 ```js example-good
 //# sourceMappingURL=http://example.com/chemin/vers/la/sourcemap.map
 ```
 
-Une autre méthode consiste à indiquer la source originale dans l'en-tête du fichier JavaScript :
+Ou, alternativement, vous pouvez définir un en-tête pour votre fichier JavaScript&nbsp;:
 
-```js example-good
+```http example-good
 X-SourceMap: /chemin/vers/le/fichier.js.map
 ```
 
 ## Voir aussi
 
-- [Comment utiliser une correspondance de source - Les outils de développement Firefox](https://firefox-source-docs.mozilla.org/devtools-user/debugger/how_to/use_a_source_map/index.html)
-- [Une introduction aux correspondances de sources – HTML5 Rocks (en anglais)](https://www.html5rocks.com/en/tutorials/developertools/sourcemaps/)
+- [Utiliser une correspondance de source <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/debugger/how_to/use_a_source_map/index.html) dans la documentation source de Firefox
+- [Introduction aux correspondances de sources JavaScript <sup>(angl.)</sup>](https://developer.chrome.com/blog/sourcemaps/) sur developer.chrome.com (2012)

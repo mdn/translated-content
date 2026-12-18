@@ -2,12 +2,12 @@
 title: "WorkerNavigator: mediaCapabilities プロパティ"
 slug: Web/API/WorkerNavigator/mediaCapabilities
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: 49f6e40b12be0d6d897d3dab09caafbc093f7677
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("Media Capabilities API")}}{{AvailableInWorkers("worker")}}
 
-読み取り専用プロパティ **`WorkerNavigator.mediaCapabilities`** は、[Media Capabilities API](/ja/docs/Web/API/Media_Capabilities_API) における定義に沿って、指定の形式のデコードやエンコードの能力、および出力の能力に関する情報へのアクセスを可能にする {{domxref("MediaCapabilities")}} オブジェクトを返します。
+**`mediaCapabilities`** は {{domxref("WorkerNavigator")}} インターフェイスの読み取り専用プロパティで、{{domxref("MediaCapabilities")}} オブジェクトを参照します。このオブジェクトは、指定された形式のデコードとエンコードの能力、および出力能力に関する情報を公開できます（[メディア能力 API](/ja/docs/Web/API/Media_Capabilities_API) で定義されています）。
 
 ## 値
 
@@ -27,9 +27,13 @@ navigator.mediaCapabilities
     },
   })
   .then((result) => {
-    console.log(`この構成に対応していま${result.supported ? "す" : "せん"}。`);
-    console.log(`スムーズ${result.smooth ? "" : "じゃない"}です。`);
-    console.log(`電力効率がよ${result.powerEfficient ? "" : "くな"}いです。`);
+    console.log(
+      `この構成には対応して${result.supported ? "おり" : "おらず"}、`,
+    );
+    console.log(`円滑で${result.smooth ? "あり" : "なく"}、`);
+    console.log(
+      `電力効率に優れて${result.powerEfficient ? "います" : "いません"}。`,
+    );
   });
 ```
 
@@ -43,5 +47,5 @@ navigator.mediaCapabilities
 
 ## 関連情報
 
-- [Media Capabilities API](/ja/docs/Web/API/Media_Capabilities_API)
+- [メディア能力 API](/ja/docs/Web/API/Media_Capabilities_API)
 - {{domxref("WorkerNavigator")}}

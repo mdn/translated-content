@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 53b1989260054e651bcf001bacee9b843b8ca9c8
 ---
 
-{{APIRef("CSS Typed OM")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`toMatrix()`** は {{domxref("CSSTransformValue")}} インターフェイスのメソッドで、 {{domxref('DOMMatrix')}} オブジェクトを返します。
 

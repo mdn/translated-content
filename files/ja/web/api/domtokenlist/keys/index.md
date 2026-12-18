@@ -3,7 +3,7 @@ title: "DOMTokenList: keys() メソッド"
 short-title: keys()
 slug: Web/API/DOMTokenList/keys
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("DOM")}}
@@ -61,4 +61,5 @@ for (let value of iterator) {
 
 ## 関連情報
 
-- {{domxref("DOMTokenList.entries()")}}, {{domxref("DOMTokenList.forEach()")}}, {{domxref("DOMTokenList.values")}}
+- [`DOMTokenList.prototype.keys` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>
+- {{domxref("DOMTokenList.entries()")}}、{{domxref("DOMTokenList.forEach()")}}、{{domxref("DOMTokenList.values")}}

@@ -1,9 +1,9 @@
 ---
-title: HTML accesskey グローバル属性
+title: "`accesskey` グローバル属性"
 short-title: accesskey
 slug: Web/HTML/Reference/Global_attributes/accesskey
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`accesskey`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)は、現在の要素のショートカットキーを生成するためのヒントを与えます。この属性は空白で区切った表示可能な文字（キーボードから生成できるアクセント付き文字やその他の文字を含む）から成ります。
@@ -59,15 +59,16 @@ b {
     </tr>
     <tr>
       <th>Opera</th>
-      <td colspan="2"><kbd>Alt</kbd> + <kbd><em>key</em></kbd></td>
+      <td><kbd>Alt</kbd> + <kbd><em>key</em></kbd></td>
+      <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd><em>key</em></kbd></td>
       <td><kbd>Control</kbd> + <kbd>Alt</kbd> + <kbd><em>key</em></kbd></td>
     </tr>
   </tbody>
 </table>
 
-## アクセシビリティの考慮
+## アクセシビリティの注意事項
 
-`accesskey` 属性は、ブラウザーの対応が貧弱であることに加え、数々の考慮事項があります。
+`accesskey` 属性は、ブラウザーの対応が貧弱であることに加え、数々の注意事項があります。
 
 - `accesskey` の値はシステムやブラウザーのショートカットキーや支援技術の機能と競合する可能性があります。あるオペレーティングシステム、支援技術、ブラウザーの組み合わせで動作しても、他の組み合わせでは動作しない可能性があります。
 - 特に国際化を考慮している場合、特定の `accesskey` の値が特定のキーボードに存在しないことがあります。そのため、特定の言語において更なる問題が発生する可能性があります。

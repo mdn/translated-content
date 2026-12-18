@@ -3,7 +3,7 @@ title: "Document : évènement securitypolicyviolation"
 short-title: securitypolicyviolation
 slug: Web/API/Document/securitypolicyviolation_event
 l10n:
-  sourceCommit: f37e438c6dece2b381d2b9f35dc53af21a916a75
+  sourceCommit: 1c322acc575d927494ecff49c04159ba34aec781
 ---
 
 {{APIRef("Reporting API")}}
@@ -15,16 +15,20 @@ L'évènement est déclenché sur le document lorsqu'il y a une violation de la 
 Cet évènement [se propage](/fr/docs/Learn_web_development/Core/Scripting/Event_bubbling) vers l'objet {{DOMxRef("Window")}} et est [composé](/fr/docs/Web/API/Event/composed).
 
 > [!NOTE]
-> Vous devriez généralement ajouter le gestionnaire pour cet évènement à un objet de niveau supérieur (c'est-à-dire {{DOMxRef("Window")}} ou {{DOMxRef("Document")}}).
+> Vous devez généralement ajouter le gestionnaire pour cet évènement à un objet de niveau supérieur (c'est-à-dire {{DOMxRef("Window")}} ou {{DOMxRef("Document")}}).
 > Bien que les éléments HTML puissent techniquement être la cible de l'évènement `securitypolicyviolation`, en réalité cet évènement ne se déclenche pas sur eux — par exemple, une source `<img>` bloquée déclenche directement cet évènement sur `document` en tant que cible, au lieu de se propager à partir de l'élément `<img>`.
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènements.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("securitypolicyviolation", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onsecuritypolicyviolation = (event) => { }
 ```
 
@@ -36,7 +40,7 @@ Un objet {{DOMxRef("SecurityPolicyViolationEvent")}}. Hérite de {{DOMxRef("Even
 
 ## Exemples
 
-Le code ci-dessous montre comment vous pouvez ajouter une fonction de gestionnaire d'évènements en utilisant la propriété de gestionnaire d'évènements `onsecuritypolicyviolation` ou `addEventListener()` sur le `Document`.
+Le code ci-dessous montre comment vous pouvez ajouter une fonction de gestionnaire d'évènements en utilisant la propriété de gestionnaire d'évènements `onsecuritypolicyviolation` (mais notez que cela remplace les autres écouteurs d'évènements ajoutés en utilisant `onsecuritypolicyviolation`, le cas échéant) ou `addEventListener()` sur le `Document`.
 
 ```js
 document.onsecuritypolicyviolation = (e) => {
