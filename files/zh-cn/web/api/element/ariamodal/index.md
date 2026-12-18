@@ -21,7 +21,7 @@ l10n:
 
 ## 示例
 
-在此示例中，ID 为 `address-modal` 的对话框用于编辑地址。`aria-modal` 属性设为 `"true"`，向辅助技术表明对话框外的内容不可交互。我们通过 `ariaModal` 将其值更新为 `"false"`，此时该对话框不再标记为模态对话框。
+在此示例中，ID 为 `address-modal` 的元素的 `aria-modal` 属性设为 `"true"`，表示这是一个模态对话框。我们通过 `ariaModal` 将其值更新为 `"false"`。
 
 ```html
 <div
