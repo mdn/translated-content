@@ -1,11 +1,13 @@
 ---
 title: Affectation après ET logique (&&=)
 slug: Web/JavaScript/Reference/Operators/Logical_AND_assignment
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur d'affectation après ET logique (`x &&= y`) n'affecte la valeur de l'opérande droit uniquement si l'opérande gauche est [équivalent à vrai (_truthy_)](/fr/docs/Glossary/Truthy).
+L'opérateur **d'affectation après ET logique (`&&=`)** n'affecte la valeur de l'opérande droit uniquement si l'opérande gauche est {{Glossary("truthy", "équivalent à vrai")}}.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Logical AND assignment")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur d'affectation après ET logique (&&=)")}}
 
 ```js interactive-example
 let a = 1;
@@ -13,39 +15,62 @@ let b = 0;
 
 a &&= 2;
 console.log(a);
-// Expected output: 2
+// Résultat attendu : 2
 
 b &&= 2;
 console.log(b);
-// Expected output: 0
+// Résultat attendu : 0
 ```
 
 ## Syntaxe
 
-```js
-expr1 &&= expr2;
+```js-nolint
+x &&= y
 ```
+
+### Parameters
+
+- `x`
+  - : Une cible d'affectation valide, telle qu'un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accesseur de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors).
+- `y`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus. Évaluée et affectée à `x` uniquement si la valeur originale de `x` est {{Glossary("truthy", "équivalent à vrai")}}.
+
+### Valeur de retour
+
+La valeur de `y` si la valeur originale de `x` est équivalente à vrai, sinon la valeur originale de `x`.
 
 ## Description
 
-### Évaluation en court-circuit
+L'affectation après ET logique [_court-circuite_](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#court-circuiter), ce qui signifie que `x &&= y` est équivalent à `x && (x = y)`, sauf que l'expression `x` n'est évaluée qu'une seule fois.
 
-L'opérateur [ET logique](/fr/docs/Web/JavaScript/Reference/Operators/Logical_AND) est évalué de gauche à droite et le moteur vérifie s'il peut utiliser un court-circuit avec la régle suivante :
-
-`(une expression équivalente à faux) && expr` sera court-circuitée pour fournir directement l'expression équivalente à faux.
-
-Ce « court-circuit » indique que `expr` **n'est pas évaluée**. Tout effet de bord lié à cette évaluation n'aura pas lieu (par exemple si `expr` est un appel de fonction, la fonction n'est pas exécutée).
-
-L'opérateur d'affectation après ET logique utilise également ce court-circuit et `x &&= y` est donc équivalent à :
+Aucune affectation n'est effectuée si l'opérande gauche n'est pas équivalente à vrai, en raison du court-circuit de l'opérateur [ET logique](/fr/docs/Web/JavaScript/Reference/Operators/Logical_AND). Par exemple, ce qui suit ne lève pas d'erreur, même si `x` est `const`&nbsp;:
 
 ```js
-x && (x = y);
+const x = 0;
+x &&= 2;
 ```
 
-En revanche, **il n'est pas équivalent** à ce qui suit, et qui effectue quoi qu'il arrive une affectation :
+De même, ce qui suit ne déclenche pas le mutateur&nbsp;:
 
-```js example-bad
-x = x && y;
+```js
+const x = {
+  get value() {
+    return 0;
+  },
+  set value(v) {
+    console.log("Mutateur appelé");
+  },
+};
+
+x.value &&= 2;
+```
+
+En fait, si `x` n'est pas équivalente à vrai, `y` n'est pas évaluée du tout.
+
+```js
+const x = 0;
+x &&= console.log("y est évaluée");
+// Ne journalise rien
 ```
 
 ## Exemples
@@ -72,9 +97,8 @@ y &&= 0; // 0
 
 ## Voir aussi
 
-- [L'opérateur ET logique (&&)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_AND)
+- [ET logique (`&&`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_AND)
 - [L'opérateur de coalescence des nuls (`??`)](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
-- [L'opérateur d'affectation après ET binaire (`&=`)](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_AND_assignment)
-- [Le type `Boolean`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
-- [_Truthy_](/fr/docs/Glossary/Truthy)
-- [_Falsy_](/fr/docs/Glossary/Falsy)
+- [Affectation après ET binaire (`&=`)](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_AND_assignment)
+- L'entrée de glossaire {{Glossary("Truthy", "Équivalent à vrai")}}
+- L'entrée de glossaire {{Glossary("Falsy", "Équivalent à faux")}}
