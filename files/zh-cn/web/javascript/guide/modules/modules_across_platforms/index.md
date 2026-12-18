@@ -38,7 +38,7 @@ module.exports = {
 };
 ```
 
-ESM 把[说明符解析](/zh-CN/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#web_上的模块说明符)完全交给宿主定义，而 CommonJS 为模块 ID 定义了[一些语义](https://wiki.commonjs.org/wiki/Modules/1.1.1#Module_Identifiers)。它规定以 `.` 或 `..` 开头的相对 ID 应相对于当前模块解析，而不以它们开头的顶层 ID 应相对于某个“模块命名空间根”解析。Node.js 接着 CommonJS 规范未完成的地方，定义了[正式的解析算法](https://nodejs.org/api/modules.html#all-together)，许多识别 CJS 的工具（包括打包器和 TypeScript）都以它作为解析的基础。其中最值得注意的是，Node.js 的解析逻辑定义了 `node_modules` 文件夹，以及如何导入指向目录的路径（它使用目录的 `package.json` 或 `index.js`）。
+ESM 把[标识符解析](/zh-CN/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#web_上的模块标识符)完全交给宿主定义，而 CommonJS 为模块 ID 定义了[一些语义](https://wiki.commonjs.org/wiki/Modules/1.1.1#Module_Identifiers)。它规定以 `.` 或 `..` 开头的相对 ID 应相对于当前模块解析，而不以它们开头的顶层 ID 应相对于某个“模块命名空间根”解析。Node.js 接着 CommonJS 规范未完成的地方，定义了[正式的解析算法](https://nodejs.org/api/modules.html#all-together)，许多识别 CJS 的工具（包括打包器和 TypeScript）都以它作为解析的基础。其中最值得注意的是，Node.js 的解析逻辑定义了 `node_modules` 文件夹，以及如何导入指向目录的路径（它使用目录的 `package.json` 或 `index.js`）。
 
 ### AMD
 
@@ -137,7 +137,7 @@ console.log(area(4)); // 16
 
 Node ESM 不暴露 CJS 的模块作用域变量：`__dirname`、`__filename`、`exports`、`module`、`require`。你可能有 `export` 声明，所以大概不需要 `exports` 和 `module`，但 `__dirname` 和 `__filename` 对获取当前模块的路径可能很有用，`require` 则在非顶层位置同步加载依赖时很有用。[`import.meta`](https://nodejs.org/api/esm.html#importmeta) 在很大程度上取代了 `__dirname` 和 `__filename`，并提供了 `import.meta.dirname` 和 `import.meta.filename` 等 Node 特有的属性。如果你想同步加载依赖，Node 还提供了 [`createRequire`](https://nodejs.org/api/module.html#modulecreaterequirefilename) 函数，用于在该模块的上下文中恢复 `require` 函数。
 
-Node 对 ESM 和 CJS 模块说明符有不同的解析逻辑。其 ESM 实现与[浏览器](/zh-CN/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#web_上的模块说明符)更一致，这意味着你必须保留文件扩展名，例如写成 `"./square.js"` 而不是 `"./square"`。为了与现有生态兼容，Node.js 仍会把裸名称解析为 `node_modules` 中已安装的包。它通过 `node:` 协议提供内置模块。
+Node 对 ESM 和 CJS 模块标识符有不同的解析逻辑。其 ESM 实现与[浏览器](/zh-CN/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#web_上的模块标识符)更一致，这意味着你必须保留文件扩展名，例如写成 `"./square.js"` 而不是 `"./square"`。为了与现有生态兼容，Node.js 仍会把裸名称解析为 `node_modules` 中已安装的包。它通过 `node:` 协议提供内置模块。
 
 ```js
 import { readFile } from "node:fs/promises"; // 从内置模块导入
@@ -147,9 +147,9 @@ const text = await readFile(new URL("./data.txt", import.meta.url), "utf8");
 const wordCounts = _.countBy(_.words(text));
 ```
 
-使用 ESM 还是 CJS 的说明符解析规则，取决于导入方式，而不是目标模块。`require`（包括在 ES 模块中由 `createRequire` 创建的那些）使用 CJS 模块说明符，而 `import`（包括 CJS 模块中的动态导入）使用 ESM 说明符。
+使用 ESM 还是 CJS 的标识符解析规则，取决于导入方式，而不是目标模块。`require`（包括在 ES 模块中由 `createRequire` 创建的那些）使用 CJS 模块标识符，而 `import`（包括 CJS 模块中的动态导入）使用 ESM 标识符。
 
-Node 的说明符解析还提供了一些额外特性，例如通过 `package.json` 中的 `"imports"` 实现导入别名。加载规则和 API 请参阅 [Node.js 的 ES 模块文档](https://nodejs.org/api/esm.html)。
+Node 的标识符解析还提供了一些额外特性，例如通过 `package.json` 中的 `"imports"` 实现导入别名。加载规则和 API 请参阅 [Node.js 的 ES 模块文档](https://nodejs.org/api/esm.html)。
 
 ### ESM/CJS 互操作
 
@@ -292,7 +292,7 @@ function area(side) {
 }
 ```
 
-因此，虽然你可能因为写了 `import` 和 `export` 声明而感觉自己是在编写 ESM，但除非你配置转译器输出原生 ESM，否则你实际上可能仍在编写 CJS 代码（或某种其他模块格式）。转译器通常只处理单个文件，并原样保留模块说明符。这就是为什么像 `import * as rectangle from "./rectangle"` 这样缺少扩展名的代码仍然可用；它最终会被编译为 `require("./rectangle")`，这是有效的 CJS。
+因此，虽然你可能因为写了 `import` 和 `export` 声明而感觉自己是在编写 ESM，但除非你配置转译器输出原生 ESM，否则你实际上可能仍在编写 CJS 代码（或某种其他模块格式）。转译器通常只处理单个文件，并原样保留模块标识符。这就是为什么像 `import * as rectangle from "./rectangle"` 这样缺少扩展名的代码仍然可用；它最终会被编译为 `require("./rectangle")`，这是有效的 CJS。
 
 转译器的目标是：如果目标模块和导入模块都经过转译，就让你尽可能感觉像是在编写原生 ESM。具体来说，大多数转译器不会总是把 `import rectangle from "./rectangle";` 转换为加载整个 `module.exports` 对象。在上面的输出代码中，注意 `__esModule` 标记。该标记表明这个 CJS 模块是通过转译 ESM 语法产生的。大多数转译器会把默认导入编译为：如果存在该标记，则读取 `module.exports.default`（即转译后的 `export default` 声明所导出的值），否则读取 `module.exports`。
 
@@ -310,7 +310,7 @@ function area(side) {
 
 ### 模块解析
 
-与保留模块说明符的转译器不同，打包器需要定位它所包含的依赖。
+与保留模块标识符的转译器不同，打包器需要定位它所包含的依赖。
 
 大多数前端包也通过包管理器放在 `node_modules` 文件夹中管理，因此打包器默认能理解 Node 风格的包导入。它们往往还同时支持 ESM 风格和 CJS 风格的解析（即目录导入和无扩展名导入），不过在某些情况下可能更倾向于其中一种，例如模块带有明确的 `.mjs`/`.cjs` 扩展名时。
 
@@ -399,7 +399,7 @@ button.addEventListener("click", async () => {
 
 你必须同时部署这些额外文件和入口文件。
 
-打包器必须能够在构建期间发现要包含的模块。原生 `import()` 在运行时可接受任意字符串，但如果你写 `import(someVariable)`，而打包器无法静态确定 `someVariable` 可能取哪些值，它可能无法打包必要的文件。各工具对[变量模块说明符](https://vite.dev/guide/features.html#dynamic-import)的支持程度不同。对于已知的一组模块，显式列出导入可以让依赖关系更清晰：
+打包器必须能够在构建期间发现要包含的模块。原生 `import()` 在运行时可接受任意字符串，但如果你写 `import(someVariable)`，而打包器无法静态确定 `someVariable` 可能取哪些值，它可能无法打包必要的文件。各工具对[变量模块标识符](https://vite.dev/guide/features.html#dynamic-import)的支持程度不同。对于已知的一组模块，显式列出导入可以让依赖关系更清晰：
 
 ```js example-bad
 // 打包器可能需要打包 shapes/ 下的所有内容
@@ -416,7 +416,7 @@ const loaders = {
 const shape = await loaders[shapeName]();
 ```
 
-打包器还可以把依赖保持为*外部*依赖，即其代码不包含在包体中。Vite 的[库模式](https://vite.dev/guide/build.html#library-mode)在发布需要使用者自行提供依赖的库时支持这一点。如果输出中仍包含对这些依赖的 `import` 或 `require()` 调用，运行时必须能够解析它们。即使打包器在构建时能够定位该包，留在浏览器 ESM 输出中的裸说明符仍然需要导入映射。
+打包器还可以把依赖保持为*外部*依赖，即其代码不包含在包体中。Vite 的[库模式](https://vite.dev/guide/build.html#library-mode)在发布需要使用者自行提供依赖的库时支持这一点。如果输出中仍包含对这些依赖的 `import` 或 `require()` 调用，运行时必须能够解析它们。即使打包器在构建时能够定位该包，留在浏览器 ESM 输出中的裸标识符仍然需要导入映射。
 
 ### 非 JavaScript 资源
 
@@ -427,7 +427,7 @@ import "./styles.css";
 import logoURL from "./logo.svg";
 ```
 
-Vite 在开发期间把 CSS 插入页面，在生产构建时通常将其提取为单独的样式表。SVG 导入返回一个资源 URL，它可能指向输出的图片，也可能是内联的 data URL。这些含义来自构建工具（你还可以用自定义加载器创建自定义的 `模块说明符 → 模块对象` 映射逻辑）。它们不等同于原生的[非 JavaScript 模块导入](/zh-CN/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#加载非_javascript_资源)，后者使用导入属性并遵循运行时的模块类型规则。
+Vite 在开发期间把 CSS 插入页面，在生产构建时通常将其提取为单独的样式表。SVG 导入返回一个资源 URL，它可能指向输出的图片，也可能是内联的 data URL。这些含义来自构建工具（你还可以用自定义加载器创建自定义的 `模块标识符 → 模块对象` 映射逻辑）。它们不等同于原生的[非 JavaScript 模块导入](/zh-CN/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#加载非_javascript_资源)，后者使用导入属性并遵循运行时的模块类型规则。
 
 在依赖打包器的模块解析或资源处理时，请查阅其文档。通过打包器可用的导入，在由运行时直接加载时可能需要不同的配置。对于打算直接在浏览器中运行的代码，请参阅[在 web 上使用模块](/zh-CN/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web)。
 
@@ -463,18 +463,18 @@ export = x;
 
 `module` 选项还决定你能否访问 `import.meta`、能否使用顶层 `await`、能否导入其他 ES 模块等。在典型环境中，仅设置这个选项大概就能让其他大多数选项获得合理的默认值。
 
-### 说明符解析
+### 标识符解析
 
-TypeScript 会重新实现生成的 JavaScript 代码所面向环境的说明符解析逻辑，因此你需要用 [`moduleResolution`](https://www.typescriptlang.org/tsconfig/#moduleResolution) 声明使用哪个解析器。目前唯一推荐的值是：
+TypeScript 会重新实现生成的 JavaScript 代码所面向环境的标识符解析逻辑，因此你需要用 [`moduleResolution`](https://www.typescriptlang.org/tsconfig/#moduleResolution) 声明使用哪个解析器。目前唯一推荐的值是：
 
 - `"nodenext"`：如果你要输出在 Node.js 兼容运行时中运行的代码。它使用 [Node.js 的解析算法](#在_node.js_中使用模块)；也有 `"node16"` 这样的带版本的值，但只有在你想特意避免新行为时才使用它们。
 - `"bundler"`：如果你要输出在打包器或 Bun 中运行的代码。它使用[大多数打包器都认可的解析算法](#模块解析)，本质上就是不要求显式扩展名的 Node 解析。
 
 对于打算直接在浏览器中运行的代码，TypeScript 没有专门的浏览器解析器。其[推荐的近似方案](https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html#im-writing-es-modules-for-the-browser-with-no-bundler-or-module-compiler)对 `moduleResolution` 使用 `"nodenext"`，这同时要求 `module: "nodenext"`。但 `"nodenext"` 和 `"bundler"` 都是浏览器能力的超集，因此你务必小心，不要使用浏览器无法原生理解的 Node 特有功能，例如包导入或导入 CommonJS。
 
-TypeScript 不会读取你的打包器配置或导入映射来复现你可能拥有的自定义说明符解析规则。你可以使用 [`paths`](https://www.typescriptlang.org/tsconfig/#paths) 选项；对于上面展示的 Vite 别名，请确保 TypeScript 和 Vite 都把 `@shapes/square` 解析到同一个模块。它还有其他[配置选项](https://www.typescriptlang.org/tsconfig/#Modules_6244)，目的都是确保 TypeScript 能够复现说明符在运行时的解析方式。
+TypeScript 不会读取你的打包器配置或导入映射来复现你可能拥有的自定义标识符解析规则。你可以使用 [`paths`](https://www.typescriptlang.org/tsconfig/#paths) 选项；对于上面展示的 Vite 别名，请确保 TypeScript 和 Vite 都把 `@shapes/square` 解析到同一个模块。它还有其他[配置选项](https://www.typescriptlang.org/tsconfig/#Modules_6244)，目的都是确保 TypeScript 能够复现标识符在运行时的解析方式。
 
-与转译器一样，默认情况下说明符按字面处理，不做任何重写——使用 `paths` 的路径别名不会被重写（因此只有在你的路径别名能被下游使用者原生理解时才使用该选项），而且你仍然用 `.js` 来引用 `.ts` 文件，因为那才是你在运行时实际导入的文件。
+与转译器一样，默认情况下标识符按字面处理，不做任何重写——使用 `paths` 的路径别名不会被重写（因此只有在你的路径别名能被下游使用者原生理解时才使用该选项），而且你仍然用 `.js` 来引用 `.ts` 文件，因为那才是你在运行时实际导入的文件。
 
 ```ts
 // -- src/main.ts --
