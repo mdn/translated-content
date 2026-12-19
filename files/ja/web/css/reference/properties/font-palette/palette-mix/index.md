@@ -1,9 +1,9 @@
 ---
-title: CSS `palette-mix()` 関数
+title: "`palette-mix()` 関数"
 short-title: palette-mix()
 slug: Web/CSS/Reference/Properties/font-palette/palette-mix
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
 {{SeeCompatTable}}
@@ -14,20 +14,19 @@ l10n:
 
 ```css
 /* フォント定義のパレットを混合 */
-font-palette: palette-mix(in lch, normal, dark)
+font-palette: palette-mix(in lch, normal, dark);
 
 /* 作者定義のパレットを混合 */
-font-palette: palette-mix(in lch, --blues, --yellows)
+font-palette: palette-mix(in lch, --blues, --yellows);
 
 /* 混合するそれぞれのパレットの様々なパーセント値 */
-font-palette: palette-mix(in lch, --blues 50%, --yellows 50%)
-font-palette: palette-mix(in lch, --blues 70%, --yellows 30%)
+font-palette: palette-mix(in lch, --blues 50%, --yellows 50%);
+font-palette: palette-mix(in lch, --blues 70%, --yellows 30%);
 
 /* さまざまな色混合方式 */
-font-palette: palette-mix(in srgb, --blues, --yellows)
-font-palette: palette-mix(in hsl, --blues, --yellows)
-font-palette: palette-mix(in hsl shorter hue, --blues, --yellows)
-
+font-palette: palette-mix(in srgb, --blues, --yellows);
+font-palette: palette-mix(in hsl, --blues, --yellows);
+font-palette: palette-mix(in hsl shorter hue, --blues, --yellows);
 ```
 
 ### 値
@@ -111,7 +110,7 @@ p {
 
 出力結果は次のようになります。
 
-{{EmbedLiveSample("Using `palette-mix()` to blend two palettes", "100%", 350)}}
+{{EmbedLiveSample("`palette-mix()` を使用して 2 つのパレットを混合", "100%", 350)}}
 
 ## 仕様書
 
