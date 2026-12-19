@@ -1,12 +1,12 @@
 ---
-title: CSS `inset()` 関数
+title: "`inset()` 関数"
 short-title: inset()
 slug: Web/CSS/Reference/Values/basic-shape/inset
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: cd0970bc03cf30a9a8089954cc542a17dbe9eba3
 ---
 
-**`inset()`** は [CSS](/ja/docs/Web/CSS) の関数は、参照ボックスの各辺から指定された内側への距離で矩形を定義します。これは、 {{cssxref("basic-shape")}} [データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)の一つを定義するために使用される基本シェイプ関数です。
+**`inset()`** は、参照ボックスの各辺から内側へ測った距離を指定して矩形を定義する [CSS](/ja/docs/Web/CSS) の関数です。これは {{cssxref("basic-shape")}} [データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)の一つを定義する基本シェイプ関数です。
 
 {{InteractiveExample("CSS デモ: inset()")}}
 
@@ -48,17 +48,18 @@ clip-path: inset(4rem 20% round 1rem 2rem 3rem 4rem);
 
 ```css
 shape-outside: inset(20px 50px 10px 0 round 50px);
+border-shape: inset(10px 20px 10px 20px round 20px);
 ```
 
 ### 値
 
 - `<length-percentage>{1,4}`
-  - : 4 つの引数がすべて与えられた場合、参照ボックスの内側に向けた上、右、下、左のオフセットを表し、内部の矩形の辺の位置を定義します。これらの引数は margin 一括指定の構文に従っており、4 つの内側の位置すべてに 1 つ、2 つ、または 4 つの値を設定することができます。
+  - : 4 つの引数をすべて指定した場合、それらは参照ボックスの上、右、下、左の各辺から内側へ測ったオフセットで、内側にできる矩形の辺の位置を定義します。これらの引数は {{cssxref("margin")}} 一括指定の構文に従い、4 つのインセットすべてに 1 つ、2 つ、または 4 つの値を設定できます。
 
     ある寸法に対する辺からの距離のペアの合計がその寸法の 100% を超える場合、両方の値は比例して縮小され、その合計が 100% になるように調整されます。例えば、`inset(90% 10% 60% 10%)` の値では、上部の辺からの距離が `90%`、下部の辺からの距離が `60%` となります。これらの値は `inset(60% 10% 40% 10%)` に比例して縮小されます。領域を囲まず、{{cssxref("shape-margin")}} を持たないこのようなシェイプは、折り返しに影響を与えません。
 
 - `<border-radius>`
-  - : オプションの [`<border-radius>`](/ja/docs/Web/CSS/Reference/Properties/border-radius) 引数は、 border-radius 一括指定の構文を使用して内部の矩形の角の丸みを定義します。
+  - : オプションの [`<border-radius>`](/ja/docs/Web/CSS/Reference/Properties/border-radius) 引数は、{{cssxref("border-radius")}} 一括指定と同じ構文を使用して、内側にできる矩形の角を丸めます。
 
 ## 形式文法
 
@@ -74,7 +75,7 @@ shape-outside: inset(20px 50px 10px 0 round 50px);
 <div class="box">
   <div class="shape"></div>
   <p>
-    1782 年 11 月のある夜、伝えられるところによれば、フランスの小さな町アノネーで 2 人の兄弟が冬の暖炉のそばに座り、炉から立ち上る灰色の煙の渦が広い煙突をくねくねと登っていくのを見ていた。 2 人の名前はステファンおよびジョセフ・モンゴルフィエ、職業は紙漉き職人で、思慮深く、あらゆる科学的知識や新しい発見に深い関心を持っていた。それが記念すべき夜であったことを証明するように、その夜以前にも、何億人もの人々が、その事実から特別なインスピレーションを得ることなく、焚き火の煙が立ち昇るのを眺めていた。
+    1782 年 11 月のある夜、伝えられるところによれば、フランスの小さな町アノネーで 2 人の兄弟が冬の暖炉のそばに座り、炉から立ち上る灰色の煙の渦が広い煙突をくねくねと登っていくのを見ていた。2 人の名前はステファンおよびジョセフ・モンゴルフィエ、職業は紙漉き職人で、思慮深く、あらゆる科学的知識や新しい発見に深い関心を持っていた。それが記念すべき夜であったことを証明するように、その夜以前にも、何億人もの人々が、その事実から特別なインスピレーションを得ることなく、焚き火の煙が立ち昇るのを眺めていた。
   </p>
 </div>
 ```
@@ -110,6 +111,6 @@ shape-outside: inset(20px 50px 10px 0 round 50px);
 
 ## 関連情報
 
-- このデータ型を使用するプロパティ: {{cssxref("clip-path")}}, {{cssxref("shape-outside")}}
+- このデータ型を使用するプロパティ: {{cssxref("border-shape")}}, {{cssxref("clip-path")}}, {{cssxref("shape-outside")}}
 - [CSS シェイプ](/ja/docs/Web/CSS/Guides/Shapes)モジュール
 - [基本シェイプのガイド](/ja/docs/Web/CSS/Guides/Shapes/Using_shape-outside)
