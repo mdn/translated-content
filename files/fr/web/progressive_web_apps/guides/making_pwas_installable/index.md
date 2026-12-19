@@ -1,8 +1,6 @@
 ---
 title: Rendre les PWA installables
 slug: Web/Progressive_web_apps/Guides/Making_PWAs_installable
-page-type: guide
-sidebar: pwasidebar
 ---
 
 L'un des aspects caractéristiques d'une PWA est que le navigateur peut proposer son installation et qu'elle peut être traitée comme une application propre à la plateforme. Une fois installée, une PWA apparaît sur l'appareil avec sa propre icône sur l'écran d'accueil. Il est possible de la lancer directement depuis le système d'exploitation, dans une fenêtre distincte (plutôt que dans un onglet du navigateur), comme n'importe quelle application autonome. Pour rendre une application web [installable](#installabilité), il faut suivre quelques étapes. Elle pourra ensuite être [installée depuis l'interface du site](#installation-depuis-linterface-du-site) et [depuis celle du navigateur](#installation-depuis-linterface-du-navigateur), ou empaquetée et [proposée dans une boutique d'applications](#installation-depuis-une-boutique-dapplications).
