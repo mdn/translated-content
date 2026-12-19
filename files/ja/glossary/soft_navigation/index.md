@@ -13,7 +13,7 @@ l10n:
 
 実質的な効果としては、ユーザーへのナビゲーション（ただし、ハードナビゲーションよりは高速であることが望ましい）が行われ、ブラウザー側では同一ページとして認識されるようです。
 
-The {{domxref("PerformanceSoftNavigation")}} and {{domxref("InteractionContentfulPaint")}} APIs allow measurement of soft navigations outside of a framework for performance metrics.
+{{domxref("PerformanceSoftNavigation")}} および {{domxref("InteractionContentfulPaint")}} API を使用すると、パフォーマンス指標の計測において、フレームワーク外でのソフトナビゲーションを測定できます。
 
 ## See also
 
