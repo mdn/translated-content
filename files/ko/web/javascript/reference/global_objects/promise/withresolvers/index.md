@@ -1,11 +1,10 @@
 ---
 title: Promise.withResolvers()
+short-title: withResolvers()
 slug: Web/JavaScript/Reference/Global_Objects/Promise/withResolvers
 l10n:
-  sourceCommit: 6af0c0d0b640e756765976ad854f4cc64c2f911c
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
-
-{{JSRef}}
 
 **`Promise.withResolvers()`** 정적 메서드는 새로운 {{jsxref("Promise")}} 객체와, 그 객체를 이행하거나 거부할 수 있는 두 함수를 포함하는 객체를 반환합니다. 이 두 함수들은 {{jsxref("Promise/Promise", "Promise()")}} 생성자의 실행자 함수에 전달되는 매개변수에 해당합니다.
 
@@ -86,9 +85,11 @@ class NotPromise {
       (reason) => console.log("Rejected", reason),
     );
   }
+
+  static withResolvers = Promise.withResolvers;
 }
 
-const { promise, resolve, reject } = Promise.withResolvers.call(NotPromise);
+const { promise, resolve, reject } = NotPromise.withResolvers();
 resolve("hello");
 // 로그 출력: Resolved hello
 ```
@@ -103,7 +104,8 @@ resolve("hello");
 
 ## 같이 보기
 
-- [`core-js`에서의 `Promise.withResolvers` Polyfill](https://github.com/zloirock/core-js#promisewithresolvers)
+- [`core-js`에서의 `Promise.withResolvers` 폴리필](https://core-js.io/docs/features/ecmascript/promise)
+- [`Promise.withResolvers` es-shims 폴리필](https://www.npmjs.com/package/promise.withresolvers)
 - [promises 사용](/ko/docs/Web/JavaScript/Guide/Using_promises) 안내서
 - {{jsxref("Promise")}}
 - [`Promise()` 생성자](/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise)
