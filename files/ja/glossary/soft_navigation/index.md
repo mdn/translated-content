@@ -9,7 +9,7 @@ l10n:
 
 通常、ウェブページ上のリンクをクリックすると全く新しいページが読み込まれ（"ハードナビゲーション"）、その結果、相当な不要な処理が発生したり、サイト内の類似ページ間を遷移する際に状態が失われたりすることがあります。
 
-Modern JavaScript frameworks use client-side routing to intercept link clicks, update the content on the current page (perhaps after making [Fetch](/en-US/docs/Web/API/Fetch_API) calls), and then update the URL in the address bar while pushing a history state entry for the resulting navigation.
+モダンな JavaScript フレームワークでは、クライアントサイドルーティングを用いてリンクのクリックをインターセプトし、現在のページのコンテンツを更新し（場合によっては [Fetch](/ja/docs/Web/API/Fetch_API) 呼び出しを行った後）、アドレスバーの URL を更新するとともに、その結果としてのナビゲーションの履歴エントリをプッシュします。
 
 The net effect appears to be a navigation to the user (but hopefully faster than a hard navigation), which the browser will see as the same page.
 
