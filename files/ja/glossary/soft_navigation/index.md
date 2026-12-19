@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 3f058f207a00078456c19b9de46218af3f084420
 ---
 
-A soft navigation is a client-side routing navigation used by {{Glossary("SPA", "Single Page Applications (SPAs)")}} to load new content.
+ソフトナビゲーションとは、{{Glossary("SPA", "単一ページアプリケーション (SPAs)")}} が新しいコンテンツを読み込む際に使用する、クライアントサイドのルーティングナビゲーションのことです。
 
 Typically, clicking a link on a webpage loads a completely new page (a "hard navigation"), which can result in considerable unnecessary work, and loss of state when navigating between similar pages on a site.
 
