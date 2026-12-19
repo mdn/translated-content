@@ -1,11 +1,14 @@
 ---
-title: :focus-within
+title: "`:focus-within` 擬似クラス"
+short-title: :focus-within
 slug: Web/CSS/Reference/Selectors/:focus-within
 l10n:
-  sourceCommit: c52ed787442db9d65b21f5c2874fa6bfd08a253a
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:focus-within`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、その要素または子孫要素にフォーカスがある場合に一致します。言い換えれば、それ自身が {{CSSxRef(":focus")}} 擬似クラスに該当するか、子孫に `:focus` に該当する要素がある要素を表します。（これは[シャドウツリー](/ja/docs/Web/API/Web_components/Using_shadow_DOM)における子孫も含みます。）
+
+このセレクターは、よくある例のように、 {{HTMLElement("input")}} 欄の一つにユーザーがフォーカスを置いたときに、それを含む {{HTMLElement("form")}} 全体を強調する場合に便利です。
 
 {{InteractiveExample("CSS デモ: :focus-within", "tabbed-shorter")}}
 
@@ -21,22 +24,18 @@ label:focus-within {
 ```
 
 ```html interactive-example
-<form>
-  <p>どの風味をご注文されますか？</p>
-  <label>氏名: <input name="firstName" type="text" /></label>
-  <label
-    >風味:
-    <select name="flavor">
-      <option>さくらんぼ</option>
-      <option>緑茶</option>
-      <option>ムーストラック</option>
-      <option>ミントチップ</option>
-    </select>
-  </label>
-</form>
+<p>どの風味をご注文されますか？</p>
+<label>氏名: <input name="firstName" type="text" /></label>
+<label
+  >風味:
+  <select name="flavor">
+    <option>さくらんぼ</option>
+    <option>緑茶</option>
+    <option>ムーストラック</option>
+    <option>ミントチップ</option>
+  </select>
+</label>
 ```
-
-このセレクターは、よくある例のように、 {{HTMLElement("input")}} 欄の一つにユーザーがフォーカスを置いたときに、それを含む {{HTMLElement("form")}} 全体を強調する場合に便利です。
 
 ## 構文
 
@@ -48,32 +47,34 @@ label:focus-within {
 
 ## 例
 
-この例では、何れかの入力欄にフォーカスが当たった時、特殊な色のスタイルにします。
+この例では、どちらかのテキスト入力欄にフォーカスがあると、コンテナーに特別な色のスタイルが適用されます。
 
 ### HTML
 
 ```html
-<p>このフォームに入力してみてください。</p>
-
-<form>
-  <label for="given_name">名前:</label>
-  <input id="given_name" type="text" />
-  <br />
-  <label for="family_name">苗字:</label>
-  <input id="family_name" type="text" />
-</form>
+<ul class="group">
+  <li>
+    <label for="given-name">名:</label>
+    <input id="given-name" type="text" />
+  </li>
+  <li>
+    <label for="family-name">姓:</label>
+    <input id="family-name" type="text" />
+  </li>
+</ul>
 ```
 
 ### CSS
 
 ```css
-form {
+.group {
+  list-style: none;
   border: 1px solid;
   color: gray;
   padding: 4px;
 }
 
-form:focus-within {
+.group:focus-within {
   background: #ffff88;
   color: black;
 }
@@ -86,6 +87,8 @@ input {
 ### 結果
 
 {{EmbedLiveSample("Examples", 500, 150)}}
+
+テキスト欄に入力してみてください。
 
 ## 仕様書
 
