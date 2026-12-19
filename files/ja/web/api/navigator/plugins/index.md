@@ -3,12 +3,12 @@ title: "Navigator: plugins プロパティ"
 short-title: plugins
 slug: Web/API/Navigator/plugins
 l10n:
-  sourceCommit: cfb7587e3e3122630ad6cbd94d834ecadbe0a746
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-アプリケーションにインストールされているプラグインを記述した {{DOMxRef("Plugin")}} オブジェクトが含まれている {{DOMxRef("PluginArray")}} オブジェクトを返します。
+**`plugins`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、アプリケーションにインストールされているプラグインを記述した {{DOMxRef("Plugin")}} オブジェクトのリストを含む {{DOMxRef("PluginArray")}} オブジェクトを返します。
 返されたオブジェクトの名前付きプロパティは列挙できません（非常に古いバージョンのブラウザーを除く）。
 
 最近のバージョンの仕様では、返されるリストがハードコードされています。

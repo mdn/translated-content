@@ -3,19 +3,19 @@ title: "Navigator: appCodeName プロパティ"
 short-title: appCodeName
 slug: Web/API/Navigator/appCodeName
 l10n:
-  sourceCommit: ef75c1741b450c2331204be5563ee964ad5f4c48
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`Navigator.appCodeName`** プロパティの値は、どのブラウザーでも常に "`Mozilla`" です。このプロパティは互換性のためだけに維持されています。
+**`appCodeName`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、どのブラウザーでも常に `"Mozilla"` です。このプロパティは互換性のためだけに維持されています。
 
 > [!NOTE]
-> このプロパティが実際の製品名を返すことを期待しないでください。どのブラウザーもこのプロパティの値として "`Mozilla`" を返します。
+> このプロパティが実際の製品名を返すことを期待しないでください。どのブラウザーもこのプロパティの値として `"Mozilla"` を返します。
 
 ## 値
 
-"`Mozilla`" という文字列です。
+`"Mozilla"` という文字列です。
 
 ## 仕様書
 
