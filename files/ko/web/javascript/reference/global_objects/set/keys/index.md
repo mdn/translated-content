@@ -1,11 +1,10 @@
 ---
 title: Set.prototype.keys()
+short-title: keys()
 slug: Web/JavaScript/Reference/Global_Objects/Set/keys
 l10n:
-  sourceCommit: ffd57ae4eaab6cdd12560f60f0dadc119a22303e
+  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
 ---
-
-{{JSRef}}
 
 {{jsxref("Set")}} 인스턴스의 **`keys()`** 메서드는 [`values()`](/ko/docs/Web/JavaScript/Reference/Global_Objects/Set/values) 메서드의 별칭입니다.
 
