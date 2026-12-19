@@ -3,7 +3,7 @@ title: "Élément HTML `<details>` : l'élément de divulgation des détails"
 short-title: <details>
 slug: Web/HTML/Reference/Elements/details
 l10n:
-  sourceCommit: 44a1a0348720bbd1b1085c7d92b93b4fd311a3dd
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<details>`** crée un composant de divulgation dans lequel l'information n'est visible que lorsque le composant est ouvert. Un résumé ou une étiquette doit être fourni·e à l'aide de l'élément HTML {{HTMLElement("summary")}}.
@@ -174,7 +174,20 @@ Essayez d'ouvrir tous les composants de divulgation. Lorsque vous en ouvrez un, 
 
 ### Personnaliser l'apparence
 
-Appliquons maintenant un peu de CSS pour personnaliser l'apparence de la boîte de divulgation.
+Dans cet exemple, nous utilisons le CSS pour personnaliser l'apparence de la boîte de divulgation.
+
+#### HTML
+
+```html
+<details>
+  <summary>Configuration requise</summary>
+  <p>
+    Nécessite un ordinateur équipé d'un système d'exploitation. L'ordinateur
+    doit disposer d'une mémoire et, idéalement, d'un stockage à long terme. Un
+    dispositif d'entrée ainsi qu'un dispositif de sortie sont recommandés.
+  </p>
+</details>
+```
 
 #### CSS
 
@@ -213,19 +226,6 @@ Ce CSS crée une apparence similaire à une interface à onglets, où cliquer su
 
 > [!NOTE]
 > Dans les navigateurs qui ne prennent pas en charge la pseudo-classe {{CSSxRef(":open")}}, vous pouvez utiliser le sélecteur d'attributs `details[open]` pour mettre en forme l'élément `<details>` lorsqu'il est ouvert.
-
-#### HTML
-
-```html
-<details>
-  <summary>Configuration requise</summary>
-  <p>
-    Nécessite un ordinateur équipé d'un système d'exploitation. L'ordinateur
-    doit disposer d'une mémoire et, idéalement, d'un stockage à long terme. Un
-    dispositif d'entrée ainsi qu'un dispositif de sortie sont recommandés.
-  </p>
-</details>
-```
 
 #### Résultat
 

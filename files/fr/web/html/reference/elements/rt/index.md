@@ -3,7 +3,7 @@ title: "Élément HTML `<rt>` : l'élément de texte Ruby"
 short-title: <rt>
 slug: Web/HTML/Reference/Elements/rt
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 100cf25d92d3953f3c70ecaa2af637d5e42179d8
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<rt>`** indique la composante texte d'une annotation Ruby, il est notamment utilisé pour la prononciation, la traduction ou la translittération des caractères d'Asie orientale. Cet élément est toujours contenu dans un élément {{HTMLElement("ruby")}}.
@@ -21,8 +21,6 @@ ruby {
   font-size: 2em;
 }
 ```
-
-Voir l'article sur l'élément {{HTMLElement("ruby")}} pour plus d'exemples.
 
 ## Attributs
 
@@ -49,6 +47,8 @@ body {
 #### Résultat
 
 {{EmbedLiveSample("Utiliser les annotations ruby", 600, 60)}}
+
+Voir l'article sur l'élément {{HTMLElement("ruby")}} pour plus d'exemples.
 
 ## Résumé technique
 

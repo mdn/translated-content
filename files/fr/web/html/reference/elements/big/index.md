@@ -3,7 +3,7 @@ title: "Élément HTML `<big>` : l'élément d'agrandissement de texte"
 short-title: <big>
 slug: Web/HTML/Reference/Elements/big
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) obsolète **`<big>`** affiche le texte qu'il contient avec une taille de police supérieure d'un niveau à celle du texte environnant (par exemple, `medium` devient `large`). La taille est limitée à la valeur maximale autorisée par le navigateur.
@@ -40,23 +40,23 @@ Dans cet exemple, on utilise l'élément obsolète `<big>` afin d'augmenter la t
 
 Cet exemple utilise la propriété CSS {{CSSxRef("font-size")}} pour augmenter la taille de la police d'un niveau.
 
-#### CSS
-
-```css
-.bigger {
-  font-size: larger;
-}
-```
-
 #### HTML
 
 ```html
 <p>
   C'est la première phrase.
-  <span class="bigger"
+  <span class="plus-large"
     >Cette phrase entière est écrite en plus grosses lettres.</span
   >
 </p>
+```
+
+#### CSS
+
+```css
+.plus-large {
+  font-size: larger;
+}
 ```
 
 #### Résultat

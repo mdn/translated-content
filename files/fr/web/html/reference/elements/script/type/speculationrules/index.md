@@ -3,10 +3,8 @@ title: Valeur d'attribut HTML `<script type="speculationrules">`
 short-title: speculationrules
 slug: Web/HTML/Reference/Elements/script/type/speculationrules
 l10n:
-  sourceCommit: 87ca9db1ebe56eb20c1f20b91fca43955d8f0e26
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
-
-{{SeeCompatTable}}
 
 La valeur **`speculationrules`** de l'attribut [`type`](/fr/docs/Web/HTML/Reference/Elements/script/type) de l'élément {{HTMLElement("script")}} indique que le contenu de l'élément contient des règles de spéculation.
 
@@ -28,7 +26,7 @@ Les règles de spéculation prennent la forme d'une structure JSON qui détermin
 
 ### Exceptions
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : La définition des règles de spéculation n'est pas un objet JSON valide.
 
 ## Description
@@ -121,6 +119,27 @@ Chaque objet peut contenir les propriétés suivantes&nbsp;:
       - : L'auteur·ice souhaite bénéficier du chargement spéculatif avec un compromis de ressources limité. Le préchargement/pré-rendu ne doit commencer que lorsque l'utilisateur·ice commence à cliquer sur le lien, par exemple lors de {{DOMxRef("Element.mousedown_event", "mousedown")}} ou {{DOMxRef("Element.pointerdown_event", "pointerdown")}}.
 
     Si `"eagerness"` n'est pas explicitement défini, les règles de type liste (`"urls"`) utilisent la valeur `immediate` par défaut et les règles de type document (`"where"`) utilisent `conservative` par défaut. Le navigateur prend cette indication en compte avec ses propres heuristiques, il peut donc choisir un lien moins prioritaire si c'est jugé préférable.
+
+- `"form_submission"` {{Experimental_Inline}} {{Non-standard_Inline}}
+  - : Une valeur booléenne.
+    Lorsque `true`, les URL correspondantes sont pré-rendues pour une navigation par envoi de formulaire.
+    Par défaut, la valeur est `false`, auquel cas un envoi de formulaire ne peut pas activer le pré-rendu.
+    Notez qu'une navigation ordinaire vers la même URL, comme un clic sur un lien, n'affiche pas la page pré-rendue.
+
+    Un cas d'utilisation typique consiste à pré-rendre les pages de résultats pour les recherches provenant d'un formulaire de recherche `GET`, tel que `/search.html?q=chats`. Voir [Pré-rendu des envois de formulaires de recherche](#pré-rendre_les_résultats_des_formulaires_de_recherche) pour des exemples.
+
+    Préparer le pré-rendu comme un envoi de formulaire signifie que les vérifications d'envoi de formulaire du navigateur s'appliquent également.
+    Par exemple, si la directive CSP [`form-action`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/form-action) de la page bloque l'URL cible du formulaire, le navigateur ne gaspille pas de ressources à pré-rendre une page vers laquelle le formulaire ne peut jamais naviguer.
+
+    Il existe certaines limitations à l'utilisation de `"form_submission"`&nbsp;:
+
+    - Le champ `form_submission` n'est pertinent que pour les actions `"prerender"`. Si une règle dans le tableau `"prefetch"` inclut `"form_submission"`, le navigateur ignore cette règle.
+    - Les pré-rendus sont toujours récupérés avec {{HTTPMethod("GET")}}, donc un envoi de formulaire {{HTTPMethod("POST")}} vers une URL correspondante se charge normalement.
+
+    Les règles [`"document"`](#document) ne correspondent qu'aux liens, et l'URL d'envoi d'un formulaire n'est pas connue tant que l'utilisateur·ice n'a pas rempli le formulaire, donc les spéculations sur l'envoi de formulaire utilisent normalement les règles [`"list"`](#list), qui donnent chaque URL explicitement.
+    Vous pouvez inclure la règle dans le HTML de la page pour des valeurs prévisibles, telles que des termes de recherche populaires.
+    Vous pouvez également l'ajouter avec JavaScript lorsqu'un envoi semble probable, par exemple lorsque l'utilisateur·ice fait une pause en tapant dans une zone de recherche ou survole le bouton d'envoi.
+    Le navigateur n'a aucun moyen intégré de savoir quand un formulaire est sur le point d'être envoyé, donc la page décide quand appliquer la règle.
 
 - `"expects_no_vary_search"` {{Experimental_Inline}}
   - : Une chaîne de caractères fournissant une indication au navigateur sur la valeur de l'en-tête {{HTTPHeader("No-Vary-Search")}} qui est définie sur les réponses des documents pour lesquels il reçoit des requêtes de préchargement/pré-rendu. Le navigateur peut ainsi déterminer à l'avance s'il est plus utile d'attendre la fin d'un préchargement/pré-rendu existant ou de lancer une nouvelle requête lorsque la règle de spéculation est satisfaite. Voir [l'exemple `"expects_no_vary_search"`](#exemple_de_expects_no_vary_search) pour plus d'explications.
@@ -249,7 +268,7 @@ Et plusieurs règles dans un même ensemble de résultats&nbsp;:
 
 ### Insertion dynamique de règles
 
-Voici un exemple qui détecte la prise en charge des règles de spéculation et, si elle est disponible, ajoute dynamiquement une règle de pré-rendu avec JavaScript&nbsp;:
+Ci-dessous est un exemple qui détecte la prise en charge des règles de spéculation&nbsp;; si elles sont prises en charge, il ajoute dynamiquement une règle de pré-rendu avec JavaScript&nbsp;:
 
 ```js
 if (
@@ -273,7 +292,7 @@ if (
 
 ### Exemples de syntaxe pour `where`
 
-Une règle de type document contient une propriété `"where"`, qui est un objet contenant les critères définissant quels liens du document sont concernés. Concrètement, l'objet `"where"` représente un test effectué sur chaque lien de la page pour déterminer si la règle de spéculation s'applique.
+Une règle de type document contient une propriété `"where"`, qui est un objet contenant les critères définissant quels liens du document sont concernés. Concrètement, `"where"` représente un test effectué sur chaque lien de la page pour déterminer si la règle de spéculation s'applique.
 
 La version la plus simple correspond à un motif d'URL ou à un sélecteur CSS unique&nbsp;:
 
@@ -380,7 +399,7 @@ Pour les règles de type document, `"relative_to"` peut être associé directeme
 
 Dans l'exemple ci-dessus, seul le premier `"href_matches"` est évalué relativement à l'URL de base du document.
 
-`relative_to` est surtout pertinent si le fichier JSON des règles de spéculation est sur une origine différente de celle du document auquel on souhaite les appliquer&nbsp;:
+`relative_to` est principalement pertinent si le fichier JSON des règles de spéculation se trouve sur une origine différente de celle du document auquel vous souhaitez l'appliquer&nbsp;:
 
 1. Si le document se trouve à `https://example.com/un-dossier/sous-page.html` et les règles à `https://example.com/resources/rules.json`, alors `/accueil` correspond toujours à `https://example.com/accueil` que `relative_to` soit défini à `document` ou `ruleset`.
 
@@ -443,7 +462,7 @@ Les règles de type document peuvent aussi être utilisées avec `"expects_no_va
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\")"
       }
     ]
@@ -468,7 +487,7 @@ Plusieurs paramètres peuvent être fournis dans un tableau séparé par des esp
   {
     "prefetch": [
       {
-        { "where": { "href_matches": "/users?id=*" } },
+        "where": { "href_matches": "/users?id=*" },
         "expects_no_vary_search": "params=(\"id\" \"order\" \"lang\")"
       }
     ]
@@ -532,18 +551,94 @@ Ou pour identifier des règles individuelles&nbsp;:
 <script type="speculationrules">
   {
     "prefetch": [
-      "tag": "ma-regle-prefetch",
-      "urls": ["next.html"]
+      {
+        "tag": "ma-regle-prefetch",
+        "urls": ["next.html"]
+      }
     ],
     "prerender": [
-      "tag": "ma-regle-prerender",
-      "urls": ["next2.html"]
-    ],
+      {
+        "tag": "ma-regle-prerender",
+        "urls": ["next2.html"]
+      }
+    ]
   }
 </script>
 ```
 
 Voir {{HTTPHeader("Sec-Speculation-Tags")}} pour plus d'exemples.
+
+### Pré-rendre les résultats des formulaires de recherche
+
+Cet exemple montre comment pré-rendre une page de résultats pour un formulaire de recherche pour des termes populaires, réduisant potentiellement le temps d'attente pour les résultats.
+
+On commence avec un formulaire de recherche typique&nbsp;:
+
+```html
+<form action="/search.html" method="get">
+  <label for="site-search">Rechercher sur le site :</label>
+  <input type="search" id="site-search" name="q" />
+  <button>Rechercher</button>
+</form>
+```
+
+Pour pré-rendre les pages de résultats pour des termes de recherche populaires, listez une URL par terme et définissez `"form_submission"` sur `true`&nbsp;:
+
+```html
+<script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "urls": [
+          "/search.html?q=chats",
+          "/search.html?q=chiens",
+          "/search.html?q=blaireaux"
+        ],
+        "form_submission": true
+      }
+    ]
+  }
+</script>
+```
+
+Si l'utilisateur·ice recherche «&nbsp;chats&nbsp;», le navigateur active la page pré-rendue `/search.html?q=chats`, qui apparaît presque instantanément.
+
+#### Règles dynamiques pour l'envoi de formulaires
+
+Une liste statique n'aide qu'avec les termes que vous prévoyez à l'avance. À la place, vous pouvez utiliser un gestionnaire d'évènement `input` pour ajouter une règle pour ce que l'utilisateur·ice est en train de taper&nbsp;:
+
+```js
+const input = document.getElementById("site-search");
+let timer;
+let rulesScript;
+
+input.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    // Supprime la règle précédente, y compris lorsque le champ de saisie a été vidé
+    rulesScript?.remove();
+    rulesScript = undefined;
+
+    // Ne pas tronquer : l'URL pré-rendue doit correspondre exactement à l'URL envoyée
+    const term = input.value;
+    if (!term.trim()) return;
+
+    const rules = {
+      prerender: [
+        {
+          urls: [`/search.html?${new URLSearchParams({ q: term })}`],
+          form_submission: true,
+        },
+      ],
+    };
+
+    rulesScript = document.createElement("script");
+    rulesScript.type = "speculationrules";
+    rulesScript.textContent = JSON.stringify(rules);
+    document.head.append(rulesScript);
+  }, 500);
+});
+```
 
 ### Exemple de `target_hint`
 

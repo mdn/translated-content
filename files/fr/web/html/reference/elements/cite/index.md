@@ -3,7 +3,7 @@ title: "Élément HTML `<cite>` : l'élément de citation"
 short-title: <cite>
 slug: Web/HTML/Reference/Elements/cite
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<cite>`** est utilisé pour baliser le titre d'une œuvre créative. La référence peut être sous forme abrégée selon les conventions appropriées au contexte liées aux métadonnées de citation.
