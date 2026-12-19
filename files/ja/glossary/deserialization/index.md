@@ -1,16 +1,14 @@
 ---
 title: Deserialization (デシリアライズ)
 slug: Glossary/Deserialization
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**デシリアライズ**は、下位レベルの形式（例えば、ネットワーク経由で転送されたり、データストアに格納されたりした形式）を、読み取り可能なオブジェクトやその他のデータ構造に変換するプロセスです。
 
-下位レベルのフォーマット（例えば、ネットワークを介して転送された、またはデータストアに格納された）が、読み取り可能なオブジェクトまたは他のデータ構造に変換されるプロセス。
+{{Glossary("JavaScript")}} では、たとえば、{{Glossary("JSON")}} の {{Glossary("string", "文字列")}} をオブジェクトにデシリアライズするには、{{Glossary("function", "関数")}} {{jsxref("JSON.parse()")}} を呼び出します。
 
-たとえば、{{Glossary("JavaScript")}} では、{{jsxref("JSON.parse()")}} {{Glossary("function","関数")}}を呼び出すことで、{{Glossary("JSON")}} {{Glossary("string","文字列")}}をオブジェクトにデシリアライズすることができます。
+## 関連情報
 
-## より詳しく知る
-
-### 一般知識
-
-- Wikipedia 上の [シリアライズ](https://ja.wikipedia.org/wiki/シリアライズ)
+- [シリアライズ](https://ja.wikipedia.org/wiki/シリアライズ) - ウィキペディア
