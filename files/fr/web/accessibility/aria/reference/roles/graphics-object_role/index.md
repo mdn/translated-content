@@ -3,7 +3,7 @@ title: "ARIA : rôle graphics-object"
 short-title: graphics-object
 slug: Web/Accessibility/ARIA/Reference/Roles/graphics-object_role
 l10n:
-  sourceCommit: 370f1912b54d24bd7da541f8f2dd98c26d377121
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `graphics-object` identifie une section d'un [`graphics-document`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-document_role) qui représente un objet ou un sous-composant distinct ayant une signification sémantique.
@@ -20,6 +20,12 @@ Le rôle `graphics-object` identifie une partie distincte d'un graphique plus va
 
 - [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
   - : Un nom accessible est facultatif et peut aussi être déduit du contenu de l'élément. Utilisez `aria-labelledby` pour référencer un libellé ou `aria-label` pour le fournir directement.
+
+## Bonnes pratiques
+
+Lorsque vous traitez des éléments conteneurs qui représentent un ensemble d'objets disjoints, utilisez plutôt les rôles [`group`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/group_role) ou [`list`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/list_role).
+
+Évitez d'attribuer ce rôle aux éléments de regroupement utilisés uniquement à des fins de mise en forme ou de mise en page. Dans ce cas, omettez le rôle ou utilisez plutôt `none` ou `presentation`.
 
 ## Exemples
 
@@ -62,12 +68,6 @@ Sur cette carte simplifiée, chaque continent est un objet distinct qui contient
 ```
 
 {{EmbedLiveSample("Exemples", 600, 360)}}
-
-## Bonnes pratiques
-
-Lorsque vous traitez des éléments conteneurs qui représentent un ensemble d'objets disjoints, utilisez plutôt les rôles [`group`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/group_role) ou [`list`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/list_role).
-
-Évitez d'attribuer ce rôle aux éléments de regroupement utilisés uniquement à des fins de mise en forme ou de mise en page. Dans ce cas, omettez le rôle ou utilisez plutôt `none` ou `presentation`.
 
 ## Spécifications
 

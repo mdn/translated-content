@@ -3,10 +3,8 @@ title: En-tête Use-As-Dictionary
 short-title: Use-As-Dictionary
 slug: Web/HTTP/Reference/Headers/Use-As-Dictionary
 l10n:
-  sourceCommit: 57d3803b2ba01a8ac6cf51e796d6871e4e411ff1
+  sourceCommit: 11449f5f9b7c64af49c2a1c54e3332e473ace92b
 ---
-
-{{SeeCompatTable}}
 
 L'en-tête de réponse HTTP **`Use-As-Dictionary`** liste les critères de correspondance pour lesquels le dictionnaire {{Glossary("Compression Dictionary Transport", "de transport de dictionnaire de compression")}} peut être utilisé, pour les requêtes futures.
 
@@ -35,7 +33,7 @@ Use-As-Dictionary: match="<url-pattern>", match-dest=("<destination1>")
 - `id`
   - : Une valeur de type chaîne de caractères qui définit un identifiant de serveur pour le dictionnaire. Cette valeur d'identifiant est ensuite ajoutée dans l'en-tête de requête {{HTTPHeader("Dictionary-ID")}} lorsque le navigateur demande une ressource pouvant utiliser ce dictionnaire.
 - `type`
-  - : Une valeur de type chaîne de caractères qui décrit le format de fichier du dictionnaire fourni. Actuellement, seul `raw` est pris en charge (ce qui est la valeur par défaut), donc cela est davantage destiné à la compatibilité future.
+  - : Une valeur de type chaîne de caractères qui décrit le format de fichier du dictionnaire fourni. Actuellement, seul `raw` est pris en charge (ce qui est la valeur par défaut), donc c'est davantage destiné à la compatibilité future.
 
 ## Exemples
 

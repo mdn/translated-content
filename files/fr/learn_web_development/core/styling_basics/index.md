@@ -2,12 +2,12 @@
 title: Bases de la mise en forme CSS
 slug: Learn_web_development/Core/Styling_basics
 l10n:
-  sourceCommit: cdf7db9ffe08cb952243d7e20b9beee4e9c9451b
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{NextMenu("Learn_web_development/Core/Styling_basics/What_is_CSS", "Learn_web_development/Core")}}
 
-Le CSS (Cascading Style Sheets) est utilisé pour mettre en forme et mettre en page les pages web — par exemple, pour modifier la police, la couleur, la taille et l'espacement de votre contenu, le diviser en plusieurs colonnes, ou ajouter des animations et d'autres fonctionnalités décoratives. Ce module fournit tous les fondamentaux du CSS dont vous avez besoin pour l'instant, y compris la syntaxe, les fonctionnalités et les techniques.
+Le CSS (<i lang="en">Cascading Style Sheets</i>) est utilisé pour mettre en forme et mettre en page les pages web — par exemple, pour modifier la police, la couleur, la taille et l'espacement de votre contenu, le diviser en plusieurs colonnes, ou ajouter des animations et d'autres fonctionnalités décoratives. Ce module fournit tous les fondamentaux du CSS dont vous avez besoin pour l'instant, y compris la syntaxe, les fonctionnalités et les techniques.
 
 ## Prérequis
 
@@ -33,19 +33,19 @@ Avant de commencer ce module, vous devez avoir un environnement de travail de ba
 - [Sélecteurs combinés](/fr/docs/Learn_web_development/Core/Styling_basics/Combinators)
   - : Les derniers sélecteurs que nous allons examiner sont appelés sélecteurs combinés. Les sélecteurs combinés sont utilisés pour combiner d'autres sélecteurs d'une manière qui nous permet de sélectionner des éléments en fonction de leur emplacement dans le DOM par rapport à d'autres éléments (par exemple, enfant ou voisin).
 - [Le modèle de boîte](/fr/docs/Learn_web_development/Core/Styling_basics/Box_model)
-  - : Tout en CSS a une boîte autour de lui, et comprendre ces boîtes est essentiel pour pouvoir créer des mises en page plus complexes avec CSS, ou pour aligner des éléments avec d'autres éléments. Dans cette leçon, nous allons examiner le _modèle de boîte_ CSS. Vous comprendrez comment il fonctionne et la terminologie qui s'y rapporte.
+  - : Tout en CSS a une boîte autour de lui, et comprendre ces boîtes est essentiel pour pouvoir créer des mises en page plus complexes avec CSS, ou pour aligner des éléments avec d'autres éléments. Dans cette leçon, nous allons examiner le _modèle de boîte_ CSS. Vous comprenez comment il fonctionne et la terminologie qui s'y rapporte.
 - [Gérer les conflits](/fr/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts)
   - : L'objectif de cette leçon est de développer votre compréhension de certains des concepts les plus fondamentaux du CSS — la cascade, la spécificité et l'héritage — qui contrôlent la manière dont le CSS est appliqué au HTML et comment les conflits entre les déclarations de style sont résolus.
 - [Corriger les styles de la page de blog](/fr/docs/Learn_web_development/Core/Styling_basics/Fixing_blog_styles) <sup>Défi</sup>
-  - : Dans ce défi, nous vous donnons un exemple de page de blog de base partiellement stylée. Nous avons besoin que vous corrigiez certains problèmes avec le CSS existant et ajoutiez des styles pour le terminer. En cours de route, nous testons vos connaissances des sélecteurs, du modèle de boîte et des conflits/cascade.
+  - : Dans ce défi, nous vous donnons un exemple de page de blog de base partiellement mis en forme. Nous avons besoin que vous corrigiez certains problèmes avec le CSS existant et ajoutiez des styles pour le terminer. En cours de route, nous testons vos connaissances des sélecteurs, du modèle de boîte et des conflits/cascade.
 - [Valeurs et unités](/fr/docs/Learn_web_development/Core/Styling_basics/Values_and_units)
   - : Les règles CSS contiennent des [déclarations](/fr/docs/Web/CSS/Guides/Syntax/Introduction#déclarations_css), qui sont à leur tour composées de propriétés et de valeurs. Chaque propriété utilisée en CSS a un **type de valeur** qui décrit quel type de valeurs elle est autorisée à avoir. Dans cette leçon, nous y examinons certains des types de valeurs les plus fréquemment utilisés, ce qu'ils sont et comment ils fonctionnent.
 - [Dimensionner les éléments en CSS](/fr/docs/Learn_web_development/Core/Styling_basics/Sizing)
-  - : Comprendre la taille des différentes fonctionnalités de votre conception est important. Dans cette leçon, nous résumons les différentes façons dont les éléments obtiennent une taille avec CSS et définissons quelques termes sur la dimension qui vous aideront à l'avenir.
+  - : Comprendre la taille des différentes fonctionnalités de votre conception est important. Dans cette leçon, nous résumons les différentes façons dont les éléments obtiennent une taille avec CSS et définissons quelques termes sur la dimension qui vous aident à l'avenir.
 - [Arrière-plans et bordures](/fr/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders)
   - : Dans cette leçon, nous allons examiner certaines des choses créatives que vous pouvez faire avec les arrière-plans et les bordures CSS. De l'ajout de dégradés, d'images de fond et de coins arrondis, les arrière-plans et les bordures sont la réponse à de nombreuses questions de style en CSS.
 - [Défi&nbsp;: Dimensionner et décorer un panneau de contenu](/fr/docs/Learn_web_development/Core/Styling_basics/Size_decorate_content_panel) <sup>Défi</sup>
-  - : Dans ce défi, vous disposez d'une structure de page légèrement stylisée qui rend un panneau de contenu, avec un en-tête en haut et une barre de boutons en bas. Nous voulons que vous suiviez les instructions pour le dimensionner et le décorer, produisant ainsi une mise en page intéressante. En cours de route, nous testons vos connaissances des valeurs et unités CSS, du dimensionnement et des arrière-plans et bordures.
+  - : Dans ce défi, vous disposez d'une structure de page légèrement mise en forme qui rend un panneau de contenu, avec un en-tête en haut et une barre de boutons en bas. Nous voulons que vous suiviez les instructions pour le dimensionner et le décorer, produisant ainsi une mise en page intéressante. En cours de route, nous testons vos connaissances des valeurs et unités CSS, du dimensionnement et des arrière-plans et bordures.
 - [Contenu débordant](/fr/docs/Learn_web_development/Core/Styling_basics/Overflow)
   - : Le débordement se produit lorsqu'il y a trop de contenu pour tenir à l'intérieur d'une boîte d'élément. Dans cette leçon, vous apprenez à gérer le débordement à l'aide de CSS.
 - [Images, médias et éléments de formulaire](/fr/docs/Learn_web_development/Core/Styling_basics/Images_media_forms)
@@ -70,11 +70,11 @@ Ces tutoriels ne font pas partie du parcours d'apprentissage principal, mais ils
 - [Gérer les différentes directions de texte](/fr/docs/Learn_web_development/Core/Styling_basics/Handling_different_text_directions)
   - : Ces dernières années, CSS a évolué pour mieux prendre en charge les différentes directions de contenu, y compris de droite à gauche mais aussi de haut en bas (comme le japonais) — ces différentes directions sont appelées modes d'écriture. Au fur et à mesure de votre progression dans l'étude et que vous commencez à travailler avec la mise en page, une compréhension des modes d'écriture vous est très utile, c'est pourquoi nous les introduisons dans cet article.
 - [Organisation du CSS](/fr/docs/Learn_web_development/Core/Styling_basics/Organizing)
-  - : Lorsque vous commencez à travailler sur de grandes feuilles de style et de gros projets, vous découvrirez que maintenir un fichier CSS énorme peut être un défi. Dans cet article, nous y examinons brièvement certaines bonnes pratiques pour écrire votre CSS afin de le rendre facilement maintenable, ainsi que certaines des solutions utilisées par d'autres pour améliorer la maintenabilité.
+  - : Lorsque vous commencez à travailler sur de grandes feuilles de style et de gros projets, vous découvrez que maintenir un fichier CSS énorme peut être un défi. Dans cet article, nous y examinons brièvement certaines bonnes pratiques pour écrire votre CSS afin de le rendre facilement maintenable, ainsi que certaines des solutions utilisées par d'autres pour améliorer la maintenabilité.
 
 ## Voir aussi
 
-- [Apprendre le HTML et le CSS <sup>(angl.)</sup>](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>
+- [Apprendre le HTML et le CSS <sup>(angl.)</sup>](https://scrimba.com/frontend-path-c0j/~015?via=mdn), Scrimba <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>
   - : Le cours [Scrimba <sup>(angl.)</sup>](https://scrimba.com/?via=mdn) _Apprendre le HTML et le CSS_ enseigne le HTML et le CSS à travers la création et le déploiement de cinq projets impressionnants, avec des leçons interactives amusantes et des défis enseignés par des enseignants compétents.
 - [Écrivez vos premières lignes de CSS&nbsp;! <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j/~015?via=mdn), Scrimba <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>
   - : Cette leçon interactive fournit une introduction utile à la syntaxe CSS.

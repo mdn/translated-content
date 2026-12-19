@@ -3,7 +3,7 @@ title: "Élément HTML `<ul>` : l'élément de liste non ordonnée"
 short-title: <ul>
 slug: Web/HTML/Reference/Elements/ul
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 51c7af056884cf4b990052e492c21cc8508eef5c
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<ul>`** représente une liste d'éléments sans ordre particulier. Il est souvent représenté par une liste à puces.
@@ -55,7 +55,7 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 ## Notes d'utilisation
 
 - L'élément `<ul>` sert à regrouper une collection d'éléments qui n'ont pas d'ordre numérique, et leur ordre dans la liste n'a pas de signification. Typiquement, les éléments d'une liste non ordonnée sont affichés avec une puce, qui peut prendre plusieurs formes, comme un point, un cercle ou un carré. Le style de la puce n'est pas défini dans la description HTML de la page, mais dans sa CSS associée, avec la propriété {{CSSxRef("list-style-type")}}.
-- Les éléments `<ul>` et {{HTMLElement("ol")}} peuvent être imbriqués aussi profondément que souhaité. De plus, les listes imbriquées peuvent alterner entre `<ol>` et `<ul>` sans restriction.
+- Les éléments `<ul>` et {{HTMLElement("ol")}} peuvent être imbriqués aussi profondément que souhaité. De plus, les listes imbriquées peuvent alterner entre `<ol>` et `<ul>` sans restriction. Pour imbriquer une liste, placez-la à l'intérieur d'un élément {{HTMLElement("li")}} de la liste parente&nbsp;; un `<ul>` ou `<ol>` ne peut pas être un enfant direct d'un autre `<ul>` ou `<ol>`.
 - Les éléments {{HTMLElement("ol")}} et `<ul>` représentent tous deux une liste d'éléments. Ils diffèrent en ce que, pour {{HTMLElement("ol")}}, l'ordre a une signification. Pour déterminer lequel utiliser, essayez de changer l'ordre des éléments de la liste&nbsp;; si le sens change, il faut utiliser {{HTMLElement("ol")}}, sinon vous pouvez utiliser `<ul>`.
 
 ## Exemples
@@ -84,16 +84,16 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 <ul>
   <li>1 artichaut</li>
   <li>
-    Les trucs pour le gateau
+    Les trucs pour le gâteau
     <!-- On voit que </li> n'est pas là -->
     <ul>
-      <li>3 oeufs</li>
+      <li>3 œufs</li>
       <li>
         La génoise
         <!-- Là on ouvre une autre liste -->
         <ul>
           <li>100g de sucre</li>
-          <li>1 oeuf</li>
+          <li>1 œuf</li>
           <li>150g de farine</li>
         </ul>
       </li>

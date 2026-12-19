@@ -2,15 +2,13 @@
 title: 423 Locked
 slug: Web/HTTP/Reference/Status/423
 l10n:
-  sourceCommit: 87ca9db1ebe56eb20c1f20b91fca43955d8f0e26
+  sourceCommit: fd83713d75ce357d3f75067180ab79f017bbc2f2
 ---
 
-Le code de statut de [réponse d'erreur client](/fr/docs/Web/HTTP/Reference/Status#réponses_derreur_côté_client) HTTP **`423 Locked`** indique qu'une ressource est _verrouillée_, ce qui signifie qu'elle ne peut pas être accédée.
-Le corps de la réponse doit contenir des informations au format XML de {{Glossary("WebDAV")}}.
+Le code de statut de [réponse d'erreur client](/fr/docs/Web/HTTP/Reference/Status#réponses_derreur_côté_client) HTTP **`423 Locked`** indique qu'une requête n'a pas réussi parce qu'une ressource sur laquelle elle agit est verrouillée.
 
-> [!NOTE]
-> La capacité de _verrouiller_ une ressource pour éviter les conflits est propre à certains serveurs {{Glossary("WebDAV")}}.
-> Les navigateurs accédant à des pages web ne rencontrent jamais ce code d'état&nbsp;; dans les cas erronés où cela se produit, ils le traitent comme un code d'état générique {{HTTPStatus(400)}}.
+Pour les requêtes {{Glossary("WebDAV")}}, le corps de la réponse XML doit inclure un code de précondition ou de postcondition qui explique l'erreur de verrouillage, tel que `lock-token-submitted`.
+D'autres API web l'utilisent également pour indiquer qu'une ressource est verrouillée, et leur réponse peut contenir des informations supplémentaires sur l'état du verrouillage.
 
 ## Statut
 

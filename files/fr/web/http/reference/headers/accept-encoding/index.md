@@ -3,7 +3,7 @@ title: En-tête Accept-Encoding
 short-title: Accept-Encoding
 slug: Web/HTTP/Reference/Headers/Accept-Encoding
 l10n:
-  sourceCommit: a4c63d2855b2f557e7d1ee821dee65011d569a41
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
 {{Glossary("request header", "L'en-tête de requête")}} et {{Glossary("response header", "réponse")}} HTTP **`Accept-Encoding`** indique le codage du contenu (généralement un algorithme de compression) que l'émetteur peut comprendre.
@@ -65,10 +65,10 @@ Accept-Encoding: deflate, gzip;q=1.0, *;q=0.5
   - : Un format de compression utilisant l'algorithme [Brotli](https://fr.wikipedia.org/wiki/Brotli).
 - `zstd`
   - : Un format de compression utilisant l'algorithme [Zstandard](https://fr.wikipedia.org/wiki/Zstandard).
-- `dcb` {{Experimental_Inline}}
-  - : Un format utilisant l'algorithme [Dictionary-Compressed Brotli <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-brotl). Voir [Compression Dictionary Transport](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
-- `dcz` {{Experimental_Inline}}
-  - : Un format utilisant l'algorithme [Dictionary-Compressed Zstandard <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-zstan). Voir [Compression Dictionary Transport](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+- `dcb`
+  - : Un format utilisant l'algorithme [Dictionary-Compressed Brotli <sup>(angl.)</sup>](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-brotli). Voir [Compression Dictionary Transport](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+- `dcz`
+  - : Un format utilisant l'algorithme [Dictionary-Compressed Zstandard <sup>(angl.)</sup>](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-zstandard). Voir [Compression Dictionary Transport](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 - `identity`
   - : Indique la fonction identité (c'est-à-dire sans modification ni compression). Cette valeur est toujours considérée comme acceptable, même si elle est omise.
 - `*` (joker)

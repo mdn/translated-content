@@ -3,14 +3,14 @@ title: En-tête Content-Encoding
 short-title: Content-Encoding
 slug: Web/HTTP/Reference/Headers/Content-Encoding
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
 {{Glossary("representation header", "L'en-tête de représentation")}} HTTP **`Content-Encoding`** liste les encodages et l'ordre dans lequel ils ont été appliqués à une ressource.
 Ceci permet au·à la destinataire de savoir comment décoder les données afin d'obtenir le format de contenu d'origine décrit dans l'en-tête {{HTTPHeader("Content-Type")}}.
 L'encodage du contenu est principalement utilisé pour compresser le contenu sans perdre d'information sur le type de média d'origine.
 
-Les serveurs doivent compresser les données autant que possible, et utiliser l'encodage de contenu lorsque cela est approprié.
+Les serveurs doivent compresser les données autant que possible, et utiliser l'encodage de contenu lorsque c'est approprié.
 Compresser des types de médias déjà compressés, comme `.zip` ou `.jpeg`, n'est généralement pas approprié, car cela peut augmenter la taille du fichier.
 Si le média d'origine est déjà encodé (par exemple, sous forme de fichier `.zip`), cette information n'est pas incluse dans l'en-tête `Content-Encoding`.
 
@@ -61,11 +61,11 @@ Content-Encoding: deflate, gzip
   - : Un format utilisant la structure d'algorithme {{Glossary("Brotli compression","Brotli")}} (définie dans la {{RFC(7932)}}).
 - `zstd`
   - : Un format utilisant la structure d'algorithme {{Glossary("Zstandard compression","Zstandard")}} (définie dans la {{RFC(8878)}}).
-- `dcb` {{Experimental_Inline}}
-  - : Un format qui utilise [l'algorithme Brotli compressé par dictionnaire <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-brotl). Voir [Transport de dictionnaire de compression](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+- `dcb`
+  - : Un format qui utilise [l'algorithme Brotli compressé par dictionnaire <sup>(angl.)</sup>](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-brotli). Voir [Transport de dictionnaire de compression](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 
-- `dcz` {{Experimental_Inline}}
-  - : Un format qui utilise [l'algorithme Zstandard compressé par dictionnaire <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-zstan). Voir [Transport de dictionnaire de compression](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+- `dcz`
+  - : Un format qui utilise [l'algorithme Zstandard compressé par dictionnaire <sup>(angl.)</sup>](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-zstandard). Voir [Transport de dictionnaire de compression](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 
 ## Exemples
 

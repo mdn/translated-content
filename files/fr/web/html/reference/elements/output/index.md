@@ -3,7 +3,7 @@ title: "Élément HTML `<output>` : l'élément de sortie"
 short-title: <output>
 slug: Web/HTML/Reference/Elements/output
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 46afd57950146568819d0bf98175a2ffdbe079d7
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<output>`** est un élément conteneur dans lequel un site ou une application peut injecter les résultats d'un calcul ou le résultat d'une action utilisateur·ice.
@@ -28,33 +28,33 @@ La valeur, le nom et le contenu de l'élément `<output>` ne sont PAS envoyés l
 
 De nombreux navigateurs implémentent cet élément comme une région [`aria-live`](/fr/docs/Web/Accessibility/ARIA/Guides/Live_regions). Les technologies d'assistance annoncent ainsi les résultats des interactions de l'utilisateur·ice affichés dans cet élément sans exiger que la sélection soit déplacée depuis les contrôles qui produisent ces résultats.
 
+Les mises à jour de la région dynamique sont généralement annoncées sous forme de texte brut, donc les liens, boutons et autres éléments sémantiques imbriqués dans `<output>` peuvent ne pas être transmis dans l'annonce.
+
 ## Exemples
 
-Le formulaire qui suit fournit un curseur dont la valeur peut aller de `0` à `100` ainsi qu'un élément HTML {{HTMLElement("input")}} dans lequel on peut saisir un deuxième nombre. Les deux nombres sont additionnés et le résultat est affiché dans l'élément `<output>` et est actualisé lorsqu'une des deux valeurs est modifiée.
+Dans l'exemple suivant, nous fournissons un curseur dont la valeur peut aller de `0` à `100` ainsi qu'un élément HTML {{HTMLElement("input")}} dans lequel on peut saisir un deuxième nombre. Les deux nombres sont additionnés et le résultat est affiché dans l'élément `<output>` et est actualisé lorsqu'une des deux valeurs est modifiée.
 
 ```html
-<form id="formulaire-exemple">
-  <input type="range" name="b" value="50" /> +
-  <input type="number" name="a" value="10" /> =
-  <output name="resultat" for="a b">60</output>
-</form>
+<input type="range" name="b" value="50" /> +
+<input type="number" name="a" value="10" /> =
+<output id="resultat" for="a b">60</output>
 ```
 
 ```js
-const form = document.getElementById("formulaire-exemple");
-const a = form.elements["a"];
-const b = form.elements["b"];
-const result = form.elements["resultat"];
+const a = document.getElementById("a");
+const b = document.getElementById("b");
+const resultat = document.getElementById("resultat");
 
-function updateResult() {
+function mettreAJourResultat() {
   const aValue = a.valueAsNumber;
   const bValue = b.valueAsNumber;
-  result.value = aValue + bValue;
+  resultat.value = aValue + bValue;
 }
 
-form.addEventListener("input", updateResult);
+a.addEventListener("input", mettreAJourResultat);
+b.addEventListener("input", mettreAJourResultat);
 
-updateResult();
+mettreAJourResultat();
 ```
 
 ### Résultat

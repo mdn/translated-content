@@ -3,7 +3,7 @@ title: Valeur d'attribut HTML `<input type="radio">`
 short-title: <input type="radio">
 slug: Web/HTML/Reference/Elements/input/radio
 l10n:
-  sourceCommit: 46afd57950146568819d0bf98175a2ffdbe079d7
+  sourceCommit: 29f7a9f90986462f6b3df9ee8e25cf4ecf3a12f7
 ---
 
 Les éléments {{HTMLElement("input")}} de type **`radio`** sont généralement utilisés dans des **groupes de boutons radio** — des ensembles de boutons radio décrivant un ensemble d'options liées.

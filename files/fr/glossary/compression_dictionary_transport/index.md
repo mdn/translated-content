@@ -2,7 +2,7 @@
 title: Compression par dictionnaire pour le transport
 slug: Glossary/Compression_dictionary_transport
 l10n:
-  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
 Le **compression par dictionnaire pour le transport** (<i lang="en">Compression Dictionary Transport</i> en anglais) est une méthode qui consiste à utiliser un dictionnaire de compression partagé, plutôt que le dictionnaire statique standard de la {{Glossary("Brotli compression", "compression Brotli")}} ou de la {{Glossary("Zstandard compression", "compression Zstandard")}}, afin de réduire considérablement la taille des réponses HTTP à transporter.
@@ -23,4 +23,4 @@ Voir le [guide Compression Dictionary Transport](/fr/docs/Web/HTTP/Guides/Compre
 - {{HTTPHeader("Available-Dictionary")}}
 - {{HTTPHeader("Dictionary-ID")}}
 - {{HTTPHeader("Use-As-Dictionary")}}
-- [Brouillon de spécification <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/draft-ietf-httpbis-compression-dictionary/)
+- [RFC 9842&nbsp;: Compression Dictionary Transport <sup>(angl.)</sup>](https://httpwg.org/specs/rfc9842.html)

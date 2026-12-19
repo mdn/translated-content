@@ -3,7 +3,7 @@ title: Valeur d'attribut HTML `<script type="importmap">`
 short-title: importmap
 slug: Web/HTML/Reference/Elements/script/type/importmap
 l10n:
-  sourceCommit: bf5017c389132af39b50106cf1763fa7106e87b4
+  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
 ---
 
 La valeur **`importmap`** de l'attribut [`type`](/fr/docs/Web/HTML/Reference/Elements/script/type) pour l'élément HTML {{HTMLElement("script")}} indique que le contenu de l'élément contient un tableau associatif d'import (<i lang="en">import map</i>).
@@ -15,7 +15,7 @@ L'objet JSON doit respecter [le format de représentation JSON des tableaux asso
 Un tableau associatif d'import est utilisé pour la résolution des spécificateurs de module, tant pour les imports statiques que pour les imports dynamiques. Il doit donc être déclaré et traité avant tout élément `<script>` important des modules utilisant des spécificateurs présents dans le tableau.
 Notez que le tableau associatif d'import s'applique uniquement aux spécificateurs de module présents dans [l'instruction `import`](/fr/docs/Web/JavaScript/Reference/Statements/import) ou [l'opérateur `import()`](/fr/docs/Web/JavaScript/Reference/Operators/import)&nbsp;; il ne s'applique pas au chemin fourni avec l'attribut `src` d'un élément `<script>`.
 
-Pour plus d'informations, voir [la section sur l'import de modules à l'aide des tableaux associatifs d'import](/fr/docs/Web/JavaScript/Guide/Modules#importer_des_modules_avec_des_tableaux_associatifs_dimport) dans le guide sur les modules JavaScript.
+Pour plus d'informations, voir [la section sur l'import de modules à l'aide des tableaux associatifs d'import](/fr/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#importer_des_modules_avec_les_tableaux_associatifs_dimport) dans le guide Utiliser les modules sur le web.
 
 ## Syntaxe
 
@@ -29,7 +29,7 @@ Les attributs `src`, `async`, `nomodule`, `defer`, `crossorigin`, `integrity`, e
 
 ### Exceptions
 
-- `TypeError`
+- {{JSxRef("TypeError")}}
   - : La définition de le tableau associatif d'import n'est pas un objet JSON ou la clé `importmap` est définie mais n'est pas un objet JSON, ou la clé `scopes` est définie mais n'est pas un objet JSON.
 
 Les navigateurs génèrent des avertissements dans la console au cas où le tableau associatif d'import JSON ne respecte pas [le schéma de représentation des tableaux associatifs d'import](#représentation_json_des_tableaux_associatifs_dimport).

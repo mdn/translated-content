@@ -3,7 +3,7 @@ title: "ARIA : rôle tab"
 short-title: tab
 slug: Web/Accessibility/ARIA/Reference/Roles/tab_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `tab` indique un élément interactif à l'intérieur d'un `tablist` qui, lorsqu'il est activé, affiche son `tabpanel` associé.
@@ -18,7 +18,7 @@ Le rôle `tab` indique un élément interactif à l'intérieur d'un `tablist` qu
 
 Un élément avec le rôle `tab` contrôle la visibilité d'un élément associé avec le rôle [`tabpanel`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role). Le schéma d'expérience utilisateur·ice courant est un groupe d'onglets visuels au‑dessus ou sur le côté d'une zone de contenu, et la sélection d'un autre onglet modifie le contenu et rend l'onglet sélectionné plus visible que les autres.
 
-Les éléments avec le rôle `tab` _doivent_ soit être enfants d'un élément avec le rôle `tablist`, soit avoir leur `id` inclus dans la propriété [`aria-owns`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-owns) d'un `tablist`. Cette combinaison indique aux technologies d'assistance que l'élément fait partie d'un groupe d'éléments liés. Certaines technologies d'assistance fournit le nombre d'éléments avec le rôle `tab` dans un `tablist`, et indiquent à l'utilisateur·ice quel onglet est actuellement ciblé. De plus, un élément avec le rôle `tab` _devrait_ contenir la propriété [`aria-controls`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-controls) identifiant un `tabpanel` correspondant (qui possède le rôle `tabpanel`) par l'`id` de cet élément. Lorsqu'un élément avec le rôle `tabpanel` a la sélection, ou qu'un de ses enfants l'a, cela indique que l'élément connecté avec le rôle `tab` est l'onglet actif dans un `tablist`.
+Les éléments avec le rôle `tab` _doivent_ soit être enfants d'un élément avec le rôle `tablist`, soit avoir leur `id` inclus dans la propriété [`aria-owns`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-owns) d'un `tablist`. Cette combinaison indique aux technologies d'assistance que l'élément fait partie d'un groupe d'éléments liés. Certaines technologies d'assistance fournit le nombre d'éléments avec le rôle `tab` dans un `tablist`, et indiquent à l'utilisateur·ice quel onglet est actuellement ciblé. De plus, un élément avec le rôle `tab` _devrait_ contenir la propriété [`aria-controls`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-controls) identifiant un `tabpanel` correspondant (qui possède le rôle `tabpanel`) par un `id` de cet élément. Lorsqu'un élément avec le rôle `tabpanel` a la sélection, ou qu'un de ses enfants l'a, cela indique que l'élément connecté avec le rôle `tab` est l'onglet actif dans un `tablist`.
 
 Lorsque des éléments avec le rôle `tab` sont sélectionnés ou actifs, ils doivent avoir leur attribut [`aria-selected`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected) défini sur `true`. Sinon, leur attribut `aria-selected` doit être défini sur `false`. Lorsqu'un `tablist` à sélection unique est sélectionné ou actif, l'attribut `hidden` des autres tabpanels doit être défini sur true jusqu'à ce que l'utilisateur·ice sélectionne l'onglet associé à ce tabpanel. Lorsqu'un `tablist` à sélection multiple est sélectionné ou actif, son `tabpanel` contrôlé correspondant doit avoir son attribut [`aria-expanded`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) défini sur `true` et son attribut `hidden` défini sur `false`, sinon l'inverse.
 
@@ -66,6 +66,14 @@ Du point de vue de l'utilisateur·ice de technologie d'assistance, le titre n'ex
 
 > [!NOTE]
 > Il existe des moyens de créer des onglets sans JavaScript, mais aucune combinaison utilisant uniquement HTML et CSS ne permet d'obtenir toutes les fonctionnalités requises ci‑dessus pour des onglets accessibles avec contenu.
+
+## Bonnes pratiques
+
+Il est recommandé d'utiliser un élément {{HTMLElement("button")}} avec le rôle `tab` pour bénéficier de ses fonctionnalités natives et accessibles, plutôt que d'avoir à les ajouter soi‑même. Pour contrôler la fonctionnalité de la touche Tab pour les éléments avec le rôle `tab`, il est recommandé de définir tous les éléments non actifs sur `tabindex="-1"`, et de définir l'élément actif sur `tabindex="0"`.
+
+## Ordre de précédence
+
+Quelles sont les propriétés associées, et dans quel ordre cet attribut ou cette propriété est lue, quelle propriété a la précédence sur celle‑ci, et quelle propriété est écrasée.
 
 ## Exemples
 
@@ -221,14 +229,6 @@ function changeTabs(e) {
 ```
 
 {{EmbedLiveSample("Exemples", 600, 130)}}
-
-## Bonnes pratiques
-
-Il est recommandé d'utiliser un élément {{HTMLElement("button")}} avec le rôle `tab` pour bénéficier de ses fonctionnalités natives et accessibles, plutôt que d'avoir à les ajouter soi‑même. Pour contrôler la fonctionnalité de la touche Tab pour les éléments avec le rôle `tab`, il est recommandé de définir tous les éléments non actifs sur `tabindex="-1"`, et de définir l'élément actif sur `tabindex="0"`.
-
-## Ordre de priorité
-
-Quelles sont les propriétés associées, et dans quel ordre cet attribut ou cette propriété est lue, quelle propriété a priorité sur celle‑ci, et quelle propriété est écrasée.
 
 ## Spécifications
 

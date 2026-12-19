@@ -3,7 +3,7 @@ title: "Élément HTML `<code>` : l'élément de code en incise"
 short-title: <code>
 slug: Web/HTML/Reference/Elements/code
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<code>`** affiche son contenu avec une mise en forme destinée à indiquer qu'il s'agit d'un court fragment de code informatique. Par défaut, le texte est affiché avec la police monospace par défaut de {{Glossary("user agent", "l'agent utilisateur")}}.

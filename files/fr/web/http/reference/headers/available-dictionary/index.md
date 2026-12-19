@@ -3,10 +3,8 @@ title: En-tête Available-Dictionary
 short-title: Available-Dictionary
 slug: Web/HTTP/Reference/Headers/Available-Dictionary
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
-
-{{SeeCompatTable}}
 
 L'en-tête de requête HTTP **`Available-Dictionary`** permet au navigateur de définir le dictionnaire le plus adapté qu'il possède afin d'autoriser le serveur à utiliser le {{Glossary("Compression Dictionary Transport", "transport de dictionnaire de compression")}} pour une requête de ressource.
 

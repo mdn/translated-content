@@ -3,7 +3,7 @@ title: "ARIA : rôle document"
 short-title: document
 slug: Web/Accessibility/ARIA/Reference/Roles/document_role
 l10n:
-  sourceCommit: 370f1912b54d24bd7da541f8f2dd98c26d377121
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `document` est destiné au contenu sélectionnable au sein des [composants](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/widget_role) ou [applications](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/application_role) composites complexes pour lesquels les technologies d'assistance peuvent revenir à un mode de lecture.
@@ -43,10 +43,6 @@ L'élément doit être rendu sélectionnable afin que les technologies d'assista
 
 Aucune.
 
-## Exemples
-
-Un exemple est Gmail et la vue de conversation unique. GMail est une application Web. Lorsqu'il est dans GMail, la plupart des interactions de l'agent utilisateur sont usurpées par l'application. Cependant, lorsque la sélection du clavier est placé sur le titre de départ d'une conversation unique contenant le sujet de la conversation, l'utilisateur·ice de lecteur d'écran peut utiliser les commandes de mode de lecture pour lire les messages, les développer ou les réduire, et les manipuler. Une fois la sélection revenue à la liste des messages, soit en activant le bouton Retour, soit en appuyant sur une combinaison de touches associée, le mode d'interaction directe de l'application est à nouveau invoqué, et l'utilisateur·ice peut se déplacer vers une autre conversation de la liste avec les touches <kbd>flèche</kbd>.
-
 ## Bonnes pratiques
 
 Assurez-vous toujours qu'un élément avec le rôle `document` est sélectionnable. Définir `tabindex="0"` est le moyen le plus courant de le faire, mais cela ajoute également l'élément à l'ordre de tabulation, ce qui peut ne pas correspondre à la façon dont les utilisateur·ice·s naviguent dans le reste du composant. Si le composant contenant gère la sélection avec les touches fléchées, par exemple avec un [tabindex itinérant](/fr/docs/Web/Accessibility/Guides/Keyboard-navigable_JavaScript_widgets#technique_1_roving_tabindex), assurez-vous que les utilisateur·ice·s peuvent découvrir comment atteindre le contenu du document et comment revenir au composant par la suite.
@@ -54,6 +50,10 @@ Assurez-vous toujours qu'un élément avec le rôle `document` est sélectionnab
 ### Avantages supplémentaires
 
 Le rôle de document est un moyen simple de contrôler indirectement le comportement des technologies d'assistance en déclarant sans ambiguïté qu'il s'agit de contenu que l'utilisateur·ice doit lire avec des commandes standard de lecteur d'écran.
+
+## Exemples
+
+Un exemple est Gmail et la vue de conversation unique. GMail est une application Web. Lorsqu'il est dans GMail, la plupart des interactions de l'agent utilisateur sont usurpées par l'application. Cependant, lorsque la sélection du clavier est placé sur le titre de départ d'une conversation unique contenant le sujet de la conversation, l'utilisateur·ice de lecteur d'écran peut utiliser les commandes de mode de lecture pour lire les messages, les développer ou les réduire, et les manipuler. Une fois la sélection revenue à la liste des messages, soit en activant le bouton Retour, soit en appuyant sur une combinaison de touches associée, le mode d'interaction directe de l'application est à nouveau invoqué, et l'utilisateur·ice peut se déplacer vers une autre conversation de la liste avec les touches <kbd>flèche</kbd>.
 
 ## Spécifications
 

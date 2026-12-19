@@ -3,7 +3,7 @@ title: "Élément HTML `<kbd>` : l'élément de saisie clavier"
 short-title: <kbd>
 slug: Web/HTML/Reference/Elements/kbd
 l10n:
-  sourceCommit: f201fb25d8aeda059065686c180e161c995369d2
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<kbd>`** représente une saisie de l'utilisateur·ice (typiquement au clavier). Par défaut, le texte contenu est affiché en utilisant la police monospace par défaut de {{Glossary("user agent", "l'agent utilisateur")}}.
@@ -103,19 +103,7 @@ Sans mise en forme particulière, voici le résultat obtenu&nbsp;:
 
 #### Avec mise en forme
 
-On peut alors ajouter un peu de CSS&nbsp;:
-
-##### CSS
-
-On ajoute un règle pour les les éléments `<kbd>` avec la classe `"key"` afin de représenter les touches d'un clavier&nbsp;:
-
-```css
-kbd > kbd {
-  border-radius: 3px;
-  padding: 1px 2px 0;
-  border: 1px solid black;
-}
-```
+On peut alors ajouter un peu de CSS.
 
 ##### HTML
 
@@ -127,6 +115,18 @@ On met à jour le code HTML afin d'utiliser cette classe&nbsp;:
   clavier <kbd><kbd>Ctrl</kbd>+<kbd>N</kbd></kbd
   >.
 </p>
+```
+
+##### CSS
+
+On ajoute un règle pour les les éléments `<kbd>` avec la classe `"key"` afin de représenter les touches d'un clavier&nbsp;:
+
+```css
+kbd > kbd {
+  border-radius: 3px;
+  padding: 1px 2px 0;
+  border: 1px solid black;
+}
 ```
 
 ##### Résultat

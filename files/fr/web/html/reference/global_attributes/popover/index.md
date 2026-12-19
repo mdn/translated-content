@@ -3,7 +3,7 @@ title: "Attribut HTML universel : `popover`"
 short-title: popover
 slug: Web/HTML/Reference/Global_attributes/popover
 l10n:
-  sourceCommit: d16355b5ec024c990cff93dc36232c95d944bfce
+  sourceCommit: 37eba6a9979b52d21f6874f11b72488916a5eff8
 ---
 
 [L'attribut universel](/fr/docs/Web/HTML/Reference/Global_attributes) **`popover`** permet de désigner un élément qui est affiché par-dessus le contenu actuel.
@@ -186,6 +186,12 @@ Cliquez sur le bouton _Ouvrir le menu_, puis cliquez sur les icônes d'informati
 
 > [!NOTE]
 > Voir [la page listant des exemples d'utilisation de l'API <i lang="en">Popover</i> <sup>(angl.)</sup>](https://mdn.github.io/dom-examples/popover-api/) pour accéder à l'ensemble des exemples MDN sur ce sujet.
+
+## Accessibilité
+
+Ajouter l'attribut `popover` ne donne pas à un élément un rôle de composant spécifique, que son état soit `"auto"`, `"hint"` ou `"manual"`. Sur les éléments ayant un rôle implicite générique (comme {{HTMLElement("div")}} ou {{HTMLElement("span")}}), le navigateur mappe le rôle de l'élément sur [`group`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/group_role).
+
+Vous êtes toujours responsable de fournir une sémantique appropriée pour l'objectif de la fenêtre contextuelle — par exemple, en utilisant un élément HTML sémantique comme {{HTMLElement("dialog")}} ou {{HTMLElement("output")}}, ou en appliquant un `role` ARIA explicite lorsque c'est approprié — et de placer la fenêtre contextuelle près de son déclencheur dans le DOM afin que l'ordre de lecture corresponde à l'ordre de sélection au clavier. Voir [Accessibilité des fenêtres contextuelles](/fr/docs/Web/API/Popover_API/Using#accessibilité_des_fenêtres_contextuelles) pour plus de détails sur la manière dont `popover` et `popovertarget` sont exposés aux technologies d'assistance.
 
 ## Spécifications
 

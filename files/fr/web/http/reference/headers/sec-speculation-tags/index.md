@@ -3,10 +3,8 @@ title: En-tête Sec-Speculation-Tags
 short-title: Sec-Speculation-Tags
 slug: Web/HTTP/Reference/Headers/Sec-Speculation-Tags
 l10n:
-  sourceCommit: 11e09e7c584658fbfbecd2f00ae66e546cd54cc0
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 {{Glossary("request header", "L'en-tête de requête")}} HTTP **`Sec-Speculation-Tags`** contient une ou plusieurs valeurs `tag` provenant des [règles de spéculation](/fr/docs/Web/API/Speculation_Rules_API) qui ont entraîné la spéculation. Cela permet à un serveur d'identifier quelle(s) règle(s) a(ont) causé une spéculation et de potentiellement les bloquer.
 

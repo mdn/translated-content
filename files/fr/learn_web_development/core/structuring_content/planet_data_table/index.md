@@ -3,7 +3,7 @@ title: "Défi : Structurer un tableau de données des planètes"
 short-title: "Défi : Tableau des données des planètes"
 slug: Learn_web_development/Core/Structuring_content/Planet_data_table
 l10n:
-  sourceCommit: ee677b2c4d4a226fe4aedf05b2b156cae8a2bb95
+  sourceCommit: 928f6ca23b37b81925f1282b521bdf2be20e32c3
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Table_accessibility", "Learn_web_development/Core/Structuring_content/HTML_forms", "Learn_web_development/Core/Structuring_content")}}
@@ -75,7 +75,7 @@ Dans ce défi, nous vous fournissons des données sur les planètes de notre sys
    }
    ```
 
-4. Gardez les données suivantes à portée de main&nbsp;; vous devrez les transformer en un tableau de données HTML dans votre fichier HTML.
+4. Gardez les données suivantes à portée de main&nbsp;; vous devez les transformer en un tableau de données HTML dans votre fichier HTML.
 
    ```plain
    Lignes

@@ -2,7 +2,7 @@
 title: Partage des ressources entre origines (CORS)
 slug: Web/HTTP/Guides/CORS
 l10n:
-  sourceCommit: f4c14731a1a157fc8d8f7357ac4d74d14a7d7fb5
+  sourceCommit: 210eb1d964922bbae94774dc6676ce92056e0423
 ---
 
 Le **partage des ressources inter-origines** ({{Glossary("CORS")}}, <i lang="en">Cross-Origin Resource Sharing</i> en anglais) (ou «&nbsp;partage des ressources entre origines multiples&nbsp;» en français, moins usité) est un mécanisme basé sur les en-têtes {{Glossary("HTTP")}} qui permet à un serveur d'indiquer toute {{Glossary("origin", "origine")}} (domaine, schéma ou port) autre que la sienne à partir de laquelle un navigateur doit autoriser le chargement des ressources. CORS repose également sur un mécanisme par lequel les navigateurs effectuent une requête «&nbsp;préliminaire&nbsp;» (<i lang="en">preflight</i> en anglais) au serveur hébergeant la ressource inter-origine, afin de vérifier que le serveur autorise la requête réelle. Dans cette pré-requête, le navigateur envoie des en-têtes indiquant la méthode HTTP et les en-têtes qui sont utilisés dans la requête réelle.
@@ -17,13 +17,20 @@ Le mécanisme CORS prend en charge des requêtes inter-origine sécurisées et d
 
 ## Quelles requêtes utilisent le CORS ?
 
-Ce [standard de partage inter-origine <sup>(angl.)</sup>](https://fetch.spec.whatwg.org/#http-cors-protocol) peut activer les requêtes HTTP inter-origine pour&nbsp;:
+Le [standard de partage inter-origine <sup>(angl.)</sup>](https://fetch.spec.whatwg.org/#http-cors-protocol) peut activer les requêtes HTTP inter-origine pour des cas tels que&nbsp;:
 
-- Les appels à `fetch()` ou `XMLHttpRequest`, comme mentionné ci-dessus.
-- Les polices web (pour l'utilisation de polices entre domaines dans `@font-face` en CSS), comme décrit dans les [exigences de chargement des polices <sup>(angl.)</sup>](https://drafts.csswg.org/css-fonts/#font-fetching-requirements), afin que les serveurs puissent déployer des polices TrueType qui ne peuvent être chargées qu'en inter-origine et utilisées par les sites web autorisés.
-- [Textures WebGL](/fr/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL).
-- Images ou images vidéo dessinées sur un canevas avec {{DOMxRef("CanvasRenderingContext2D.drawImage()", "drawImage()")}}.
-- [Formes CSS à partir d'images.](/fr/docs/Web/CSS/Guides/Shapes/From_images)
+- HTML&nbsp;:
+  - Les ressources récupérées par des éléments HTML avec l'attribut [`crossorigin`](/fr/docs/Web/HTML/Reference/Attributes/crossorigin), comme `<img crossorigin="anonymous">`
+  - Les [modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules) chargés avec `<script type="module">` et leurs imports, même lorsque l'attribut `crossorigin` est omis
+- CSS&nbsp;:
+  - Les polices Web avec [`@font-face`](/fr/docs/Web/CSS/Reference/At-rules/@font-face)
+  - [Les formes CSS à partir d'images](/fr/docs/Web/CSS/Guides/Shapes/From_images)
+- JavaScript&nbsp;:
+  - Les invocations de `fetch()` ou `XMLHttpRequest`, comme discuté ci-dessus
+  - [Textures WebGL](/fr/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL)
+  - Images/vidéos dessinées sur un canevas en utilisant {{DOMxRef("CanvasRenderingContext2D.drawImage()", "drawImage()")}} sans [contaminer le canevas](/fr/docs/Web/HTML/How_to/CORS_enabled_image#security_and_tainted_canvases), permettant à ses données de pixels d'être lues ou exportées
+
+Si un site se contente _d'intégrer_ une ressource sans moyen de lire ses données, ou se contente _d'écrire_ sur la ressource externe, alors les données utilisateur·ice·s sur l'origine externe sont moins susceptibles de fuir, et de telles fonctionnalités peuvent ne pas nécessiter CORS. Cependant, les navigateurs sont de plus en plus prudents concernant les requêtes inter-origine en général, donc les nouvelles fonctionnalités web qui initient des requêtes nécessitent généralement CORS quelle que soit leur nature.
 
 Ceci est un article général sur le partage des ressources entre origines multiples et inclut une discussion des en-têtes HTTP nécessaires.
 
