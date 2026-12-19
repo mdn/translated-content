@@ -3,7 +3,7 @@ title: "ARIA : rôle checkbox"
 short-title: checkbox
 slug: Web/Accessibility/ARIA/Reference/Roles/checkbox_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `checkbox` est destiné aux contrôles interactifs pouvant être cochés. Les éléments contenant `role="checkbox"` doivent également inclure l'attribut [`aria-checked`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-checked) afin d'exposer l'état de la case à cocher aux technologies d'assistance.
@@ -84,6 +84,30 @@ Du point de vue de l'utilisateur·ice d'une technologie d'assistance, le titre n
 - `onKeyDown`
   - : Gère le cas où l'utilisateur·ice appuie sur la touche <kbd>Space</kbd>, en modifiant la valeur de `aria-checked` et l'apparence de la case pour qu'elle paraisse cochée ou non aux utilisateur·ice·s voyant·e·s.
 
+## Problèmes d'accessibilité
+
+Quand le rôle `checkbox` est ajouté à un élément, l'agent utilisateur doit&nbsp;:
+
+- Exposer l'élément avec un rôle `checkbox` dans l'API d'accessibilité du système d'exploitation.
+- Lorsqu'une valeur `aria-checked` change, envoyer un évènement d'état accessible modifié.
+
+Les technologies d'assistance doivent&nbsp;:
+
+- Annoncer l'élément comme une case à cocher et, facultativement, indiquer comment l'activer.
+
+Les personnes qui implémentent des cases à cocher doivent&nbsp;:
+
+- S'assurer que la case peut être atteinte et utilisée à la fois au clavier et à la souris.
+- Maintenir l'attribut `aria-checked` à jour après les interactions.
+- Fournir des styles indiquant quand la case est ciblée.
+
+> [!NOTE]
+> Les avis peuvent diverger quant à la manière dont les technologies d'assistance doivent gérer cette technique. Les informations ci-dessus représentent l'un de ces avis et peuvent évoluer.
+
+## Bonnes pratiques
+
+La première règle d'ARIA&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le plutôt que de réinventer un composant avec des rôles, états ou propriétés ARIA. Il est donc recommandé d'utiliser la [case à cocher HTML](/fr/docs/Web/HTML/Reference/Elements/input/checkbox) native plutôt que de recréer sa fonctionnalité avec JavaScript et ARIA.
+
 ## Exemples
 
 L'exemple suivant crée une case à cocher non sémantique en utilisant CSS et JavaScript pour gérer son état coché/non coché.
@@ -154,30 +178,6 @@ label.addEventListener("click", changeCheckbox);
 ```
 
 {{EmbedLiveSample("exemples", 230, 250)}}
-
-## Problèmes d'accessibilité
-
-Quand le rôle `checkbox` est ajouté à un élément, l'agent utilisateur doit&nbsp;:
-
-- Exposer l'élément avec un rôle `checkbox` dans l'API d'accessibilité du système d'exploitation.
-- Lorsqu'une valeur `aria-checked` change, envoyer un évènement d'état accessible modifié.
-
-Les technologies d'assistance doivent&nbsp;:
-
-- Annoncer l'élément comme une case à cocher et, facultativement, indiquer comment l'activer.
-
-Les personnes qui implémentent des cases à cocher doivent&nbsp;:
-
-- S'assurer que la case peut être atteinte et utilisée à la fois au clavier et à la souris.
-- Maintenir l'attribut `aria-checked` à jour après les interactions.
-- Fournir des styles indiquant quand la case est ciblée.
-
-> [!NOTE]
-> Les avis peuvent diverger quant à la manière dont les technologies d'assistance doivent gérer cette technique. Les informations ci-dessus représentent l'un de ces avis et peuvent évoluer.
-
-## Bonnes pratiques
-
-La première règle d'ARIA&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le plutôt que de réinventer un composant avec des rôles, états ou propriétés ARIA. Il est donc recommandé d'utiliser la [case à cocher HTML](/fr/docs/Web/HTML/Reference/Elements/input/checkbox) native plutôt que de recréer sa fonctionnalité avec JavaScript et ARIA.
 
 ## Voir aussi
 

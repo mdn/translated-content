@@ -3,7 +3,7 @@ title: En-tête Cache-Control
 short-title: Cache-Control
 slug: Web/HTTP/Reference/Headers/Cache-Control
 l10n:
-  sourceCommit: d15e4dc0a813a9accd0e36b818bdadc8ac3ab413
+  sourceCommit: 5594ad425195a36bf2d0eafcedaedc0cb08f54d3
 ---
 
 {{Glossary("request header", "L'en-tête de requête")}} et {{Glossary("response header", "de réponse")}} HTTP **`Cache-Control`** contient des _directives_ (c'est-à-dire des instructions), dans les requêtes et dans les réponses, pour contrôler [la mise en cache](/fr/docs/Web/HTTP/Guides/Caching) dans les navigateurs et caches partagés (par exemple les mandataires (<i lang="en">proxies</i> en anglais), CDN).
@@ -184,6 +184,8 @@ Cache-Control: private
 La directive `private` doit être ajoutée pour le contenu personnalisé, notamment pour les réponses reçues après une authentification et pour les sessions gérées avec des <i lang="en">cookies</i>.
 
 Si `private` est oubliée pour une réponse avec du contenu personnalisé, cette réponse peut être enregistrée dans un cache partagé et finir par être réutilisée pour plusieurs personnes, causant ainsi une fuite d'informations personnelles.
+
+Vous devez également définir `private` sur les réponses qui incluent un [nombre unique de Content Security Policy (CSP)](/fr/docs/Web/HTTP/Guides/CSP#nonces). Comme les caches partagés n'évitent pas automatiquement la mise en cache des réponses avec des nonces, omettre `private` peut entraîner la diffusion du même nombre unique à plusieurs utilisateur·ice·s, contournant ainsi la protection XSS.
 
 #### `public`
 

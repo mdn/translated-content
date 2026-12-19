@@ -3,7 +3,7 @@ title: "ARIA : rôle toolbar"
 short-title: toolbar
 slug: Web/Accessibility/ARIA/Reference/Roles/toolbar_role
 l10n:
-  sourceCommit: c833741444aba4d524992813eda1cd8d64563aed
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `toolbar` définit l'élément conteneur comme un ensemble de boutons ou de contrôles fréquemment utilisés, regroupés sous une forme visuelle compacte.
@@ -69,21 +69,21 @@ Si la barre d'outils est verticale, assurez-vous que `aria-orientation="vertical
 
 Gérez la sélection pour que la séquence de tabulation inclue un seul arrêt pour la barre d'outils, et que les touches fléchées déplacent la sélection entre les contrôles. Lorsqu'on tabule dans la barre d'outils, la sélection revient sur le contrôle qui avait la sélection précédemment.
 
-L'élément toolbar lui-même ne reçoit pas la sélection, mais il faut gérer la sélection lors des déplacements dans, hors et à l'intérieur de la barre. Au chargement, le premier élément de la séquence de tabulation dans la barre d'outils a `tabindex="0"` et tous les autres éléments sélectionnables ont `tabindex="-1"`. Selon l'interaction clavier, l'élément recevant la sélection passe à `tabindex="0"` et celui qui la perd repasse à `tabindex="-1"`. Placez la sélection avec `element.focus()` sur l'élément ayant `tabindex="0"`. On appelle cela le «&nbsp;tabindex itinérant&nbsp;». Un avantage de cette gestion est que le navigateur fait défiler l'élément sélectionné dans la vue.
+L'élément toolbar lui-même ne reçoit pas la sélection, mais il faut gérer la sélection lors des déplacements dans, hors et à l'intérieur de la barre. Au chargement, le premier élément sélectionnable dans la séquence de tabulation de la barre d'outils a `tabindex="0"` et tous les autres ont `tabindex="-1"`. Selon l'interaction clavier, l'élément recevant la sélection passe à `tabindex="0"` et celui qui la perd repasse à `tabindex="-1"`. Placez la sélection avec `element.focus()` sur l'élément ayant `tabindex="0"`. On appelle cela le **tabindex itinérant**. Un avantage de cette gestion est que le navigateur fait défiler l'élément sélectionné dans la vue.
 
 Si la conception prévoit qu'un élément précis soit sélectionné la prochaine fois que l'utilisateur·ice entre dans la barre d'outils avec <kbd>Tab</kbd> ou <kbd>Maj + Tab</kbd>, vérifiez que cet élément cible a bien `tabindex="0"` lorsque la barre d'outils perd la sélection.
 
 Quand la barre d'outils contient la sélection, fournissez des indices visuels. Lorsqu'un élément de la barre a la sélection, un indice visuel doit être présent à la fois sur la barre d'outils (pour indiquer la navigation directionnelle avec les flèches) et sur le contrôle sélectionné. Les pseudo-classes CSS `:focus` et `:focus-within` peuvent cibler ces deux éléments.
-
-## Exemples
-
-[Exemple de barre d'outils dans le guide des pratiques d'auteur ARIA <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
 
 ## Problèmes d'accessibilité
 
 Évitez d'inclure des contrôles dont l'utilisation nécessite les touches fléchées utilisées pour la navigation dans la barre d'outils (flèches droite et gauche, ou haut et bas pour les barres verticales). Si c'est nécessaire, placez ce contrôle en dernier dans la barre. Par exemple, dans une barre d'outils horizontale, une zone de saisie peut être placée en dernier.
 
 Si certains éléments interactifs de la barre d'outils sont désactivés, il peut être utile de les laisser sélectionnables afin que les utilisateur·ice·s de lecteurs d'écran soient informé·e·s de leur présence.
+
+## Exemples
+
+[Exemple de barre d'outils dans le guide des pratiques d'auteur ARIA <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
 
 ## Spécifications
 

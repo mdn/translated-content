@@ -2,7 +2,7 @@
 title: Content Security Policy (CSP)
 slug: Web/HTTP/Guides/CSP
 l10n:
-  sourceCommit: 6720d579bd658f02c56363805e97e69f93dc79f1
+  sourceCommit: 5594ad425195a36bf2d0eafcedaedc0cb08f54d3
 ---
 
 Une **Content Security Policy** (<abbr>CSP</abbr>) (ou Stratégie de Sécurité du Contenu en français) est une fonctionnalité qui aide à prévenir ou à minimiser le risque de certains types de menaces de sécurité. Elle consiste en une série d'instructions d'un site web à un navigateur, qui indique au navigateur de placer des restrictions sur ce que le code composant le site est autorisé à faire.
@@ -185,6 +185,8 @@ Pour que cette approche fonctionne, il ne doit pas être possible pour un·e att
 
 Cela signifie également que le serveur ne peut pas servir du HTML statique, car il doit insérer un nouveau nombre unique à chaque fois. En général, le serveur utilise un moteur de modèles pour insérer le nombre unique.
 
+Vous devez également empêcher les [caches HTTP partagés](/fr/docs/Web/HTTP/Guides/Caching) (tels que les CDN ou les mandataires inverses) de stocker et de réutiliser les réponses contenant un nombre unique. Comme les spécifications de mise en cache HTTP n'exigent pas que les caches partagés considèrent les réponses avec un nombre unique CSP comme non mises en cache, une réponse mise en cache peut être servie avec le même nombre unique à plusieurs utilisateur·ice·s, permettant à un·e attaquant·e de connaître le nombre unique et de contourner la politique. Définir l'en-tête {{HTTPHeader("Cache-Control")}} avec la directive [`private`](/fr/docs/Web/HTTP/Reference/Headers/Cache-Control#private) (`Cache-Control: private`) sur les réponses utilisant des nombres uniques pour empêcher la mise en cache partagée. Ce paramètre permet toujours la mise en cache par le navigateur, contrairement à `no-store`, qui désactive complètement la mise en cache.
+
 Voici un extrait de code [Express](/fr/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs) pour illustrer&nbsp;:
 
 ```js
@@ -198,6 +200,7 @@ function content(nombre_unique) {
 
 app.get("/", (req, res) => {
   const nombre_unique = crypto.randomUUID();
+  res.setHeader("Cache-Control", "private");
   res.setHeader(
     "Content-Security-Policy",
     `script-src 'nonce-${nombre_unique}'`,
@@ -211,8 +214,9 @@ app.get("/", (req, res) => {
 - génère un nouveau nombre unique pour chaque requête
 - peut utiliser les nombres uniques avec des scripts externes et des scripts embarqués
 - utilise le même nombre unique pour toutes les balises `<script>` du document
+- définit `Cache-Control: private` sur la réponse
 
-Il est important que le serveur utilise un moteur de templates pour insérer les nombres uniques, et qu'il ne les ajoute pas simplement à toutes les balises `<script>`&nbsp;: sinon, le serveur peut insérer involontairement des nombres uniques dans des scripts qui auraient été injectés par un·e attaquant·e.
+Il est important que le serveur utilise un moteur de modèles pour insérer les nombres uniques, et qu'il ne les ajoute pas simplement à toutes les balises `<script>`&nbsp;: sinon, le serveur peut insérer involontairement des nombres uniques dans des scripts qui ont été injectés par un·e attaquant·e.
 
 Notez que les nombres uniques ne peuvent être utilisés que pour les éléments qui ont un attribut `nonce`&nbsp;: c'est-à-dire uniquement les éléments `<script>` et `<style>`.
 
@@ -326,9 +330,9 @@ Content-Security-Policy: default-src 'self' 'unsafe-inline'
 > [!WARNING]
 > Les développeur·euse·s doivent éviter `'unsafe-inline'`, car cela annule une grande partie de l'objectif d'avoir une CSP. Le JavaScript embarqué est l'un des vecteurs XSS les plus courants, et l'un des objectifs les plus fondamentaux d'une CSP est d'empêcher son utilisation incontrôlée.
 
-Les éléments `<script>` embarqués sont autorisés s'ils sont protégés par un nonce ou un hash, comme décrit ci-dessus.
+Les éléments `<script>` embarqués sont autorisés s'ils sont protégés par un nombre unique ou un hash, comme décrit ci-dessus.
 
-Si une directive contient des expressions de nonce ou de hash, alors le mot-clé `unsafe-inline` est ignoré par les navigateurs.
+Si une directive contient des expressions de nombre unique ou de hash, alors le mot-clé `unsafe-inline` est ignoré par les navigateurs.
 
 #### `eval()` et API similaires
 
@@ -446,7 +450,7 @@ Le mot-clé `'strict-dynamic'` facilite grandement la création et la maintenanc
 
 #### Refactoriser le JavaScript embarqué et `eval()`
 
-Nous avons vu ci-dessus que le JavaScript embarqué est interdit par défaut dans une CSP. Avec des nonces ou des hachages, un·e développeur·euse peut utiliser des balises `<script>` embarquées, mais il doit quand même refactoriser le code pour supprimer d'autres modèles interdits, y compris les gestionnaires d'évènements embarqués, les URL `javascript:` et les utilisations de `eval()`. Par exemple, les gestionnaires d'évènements embarqués devraient généralement être remplacés par des appels à {{DOMxRef("EventTarget.addEventListener()", "addEventListener()")}}&nbsp;:
+Nous avons vu ci-dessus que le JavaScript embarqué est interdit par défaut dans une CSP. Avec des nombres uniques ou des hachages, un·e développeur·euse peut utiliser des balises `<script>` embarquées, mais il doit quand même refactoriser le code pour supprimer d'autres modèles interdits, y compris les gestionnaires d'évènements embarqués, les URL `javascript:` et les utilisations de `eval()`. Par exemple, les gestionnaires d'évènements embarqués doivent généralement être remplacés par des appels à {{DOMxRef("EventTarget.addEventListener()", "addEventListener()")}}&nbsp;:
 
 ```html example-bad
 <p
@@ -474,7 +478,7 @@ La directive [`frame-ancestors`](/fr/docs/Web/HTTP/Reference/Headers/Content-Sec
 
 La syntaxe de `frame-ancestors` est un sous-ensemble de la syntaxe des directives de récupération&nbsp;: vous pouvez fournir la valeur de mot-clé unique `'none'` ou une ou plusieurs expressions de source. Cependant, les seules expressions de source que vous pouvez utiliser sont les schémas, les noms d'hôtes ou la valeur de mot-clé `'self'`.
 
-Sauf si vous avez besoin que votre site soit intégrable, vous devriez définir `frame-ancestors` sur `'none'`&nbsp;:
+Sauf si vous avez besoin que votre site soit intégrable, vous devez définir `frame-ancestors` sur `'none'`&nbsp;:
 
 ```http
 Content-Security-Policy: frame-ancestors 'none'
@@ -505,7 +509,7 @@ Si cette directive est définie sur un document, alors le navigateur met automat
 - requêtes pour charger des ressources (comme des images, des scripts ou des polices)
 - requêtes de navigation (comme les cibles de liens) qui sont de la même origine que le document
 - requêtes de navigation dans des contextes de navigation imbriqués, tels que les iframes
-- soumissions de formulaires
+- envois de formulaires
 
 Cependant, les requêtes de navigation de niveau supérieur dont la cible est une origine différente ne sont pas mises à niveau.
 
@@ -533,9 +537,9 @@ Cette directive ne remplace pas l'en-tête {{HTTPHeader("Strict-Transport-Securi
 
 ## Exiger des types de confiance
 
-Les directives [`require-trusted-types-for`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) et [`trusted-types`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) permettent de se défendre contre les attaques côté client de type [cross-site scripting (XSS)](/fr/docs/Web/Security/Attacks/XSS), en s'assurant que toute entrée a été passée par une transformation pour la rendre sûre avant d'être transmise à une API de la plateforme web qui peut autrement l'exécuter en tant que code.
+Les directives [`require-trusted-types-for`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) et [`trusted-types`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) permettent de se défendre contre les attaques côté client de type [script inter-site (XSS)](/fr/docs/Web/Security/Attacks/XSS), en s'assurant que toute entrée a été passée par une transformation pour la rendre sûre avant d'être transmise à une API de la plateforme web qui peut autrement l'exécuter en tant que code.
 Les directives [`require-trusted-types-for`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) et [`trusted-types`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) peuvent être utilisées pour appliquer [l'API Trusted Types](/fr/docs/Web/API/Trusted_Types_API).
-Cela permet de se défendre contre les attaques côté client de type [cross-site scripting (XSS)](/fr/docs/Web/Security/Attacks/XSS) en exigeant que toute entrée soit passée par une fonction de transformation, offrant ainsi la possibilité de la rendre sûre avant de l'envoyer à une API de la plateforme web qui peut autrement l'exécuter en tant que code.
+Cela permet de se défendre contre les attaques côté client de type [script inter-site (XSS)](/fr/docs/Web/Security/Attacks/XSS) en exigeant que toute entrée soit passée par une fonction de transformation, offrant ainsi la possibilité de la rendre sûre avant de l'envoyer à une API de la plateforme web qui peut autrement l'exécuter en tant que code.
 
 ### Puits d'injection et assainissement
 
@@ -582,7 +586,7 @@ La méthode recommandée pour signaler les violations de la CSP consiste à util
 > [!WARNING]
 > Vous pouvez aussi utiliser la directive CSP {{CSP("report-uri")}} pour définir une URL cible pour les rapports de violation CSP.
 > Cette directive envoie un format JSON légèrement différent par une opération `POST` avec un en‑tête {{HTTPHeader("Content-Type")}} de `application/csp-report`.
-> Cette approche est obsolète, mais vous devriez déclarer les deux mécanismes tant que {{CSP("report-to")}} n'est pas pris en charge par tous les navigateurs.
+> Cette approche est obsolète, mais vous devez déclarer les deux mécanismes tant que {{CSP("report-to")}} n'est pas pris en charge par tous les navigateurs.
 > Pour plus d'informations sur cette approche, consultez le sujet {{CSP("report-uri")}}.
 
 Un serveur peut informer les clients d'où envoyer les rapports en utilisant l'en‑tête de réponse HTTP {{HTTPHeader("Reporting-Endpoints")}}. Cet en‑tête définit une ou plusieurs URL de point de terminaison sous la forme d'une liste séparée par des virgules.
@@ -600,7 +604,7 @@ Reporting-Endpoints: csp-endpoint="https://example.com/csp-reports",
 ```
 
 Vous pouvez ensuite utiliser la directive {{CSP("report-to")}} de l'en‑tête `Content-Security-Policy` pour indiquer qu'un point de terminaison particulier précédemment défini doit être utilisé pour le signalement.
-Par exemple, pour envoyer les rapports de violation CSP vers `https://example.com/csp-reports` pour la directive `default-src`, vous pourriez envoyer les en‑têtes de réponse suivants&nbsp;:
+Par exemple, pour envoyer les rapports de violation CSP vers `https://example.com/csp-reports` pour la directive `default-src`, vous pouvez envoyer les en‑têtes de réponse suivants&nbsp;:
 
 ```http
 Reporting-Endpoints: csp-endpoint="https://example.com/csp-reports"
@@ -639,7 +643,7 @@ Vous devez mettre en place un serveur capable de recevoir les rapports au format
 ## Voir aussi
 
 - [Les erreurs et avertissements CSP](/fr/docs/Web/HTTP/Guides/CSP/Errors)
-- [Atténuer les scripts intersites avec une politique de sécurité de contenu stricte <sup>(angl.)</sup>](https://web.dev/articles/strict-csp) sur web.dev (2024)
+- [Atténuer les scripts inter-sites avec une politique de sécurité de contenu stricte <sup>(angl.)</sup>](https://web.dev/articles/strict-csp) sur web.dev (2024)
 - [Politique de sécurité de contenu&nbsp;: un succès entre durcissement et atténuation <sup>(angl.)</sup>](https://infocondb.org/con/locomocosec/locomocosec-2019/content-security-policy-a-successful-mess-between-hardening-and-mitigation)
 - [Fiche de triche sur la politique de sécurité de contenu <sup>(angl.)</sup>](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) sur owasp.org
 - [Évaluateur CSP <sup>(angl.)</sup>](https://csp-evaluator.withgoogle.com/)

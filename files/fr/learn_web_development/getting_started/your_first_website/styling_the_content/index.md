@@ -3,7 +3,7 @@ title: "CSS : Mettre en forme le contenu"
 short-title: Mettre en forme le contenu
 slug: Learn_web_development/Getting_started/Your_first_website/Styling_the_content
 l10n:
-  sourceCommit: b5ee197a87ea18acbc4dd9544efa8c0e46253785
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/Creating_the_content", "Learn_web_development/Getting_started/Your_first_website/Adding_interactivity", "Learn_web_development/Getting_started/Your_first_website")}}
@@ -49,7 +49,7 @@ Reprenons l'exemple HTML de base de l'article [Créer le contenu](/fr/docs/Learn
 
 Cela s'affiche ainsi tout seul&nbsp;:
 
-{{EmbedLiveSample("basic-html", "100%", "140px")}}
+{{EmbedLiveSample("basic-html", "100%", 140)}}
 
 Si on ajoute un peu de CSS, on peut changer l'apparence du HTML. L'extrait suivant sélectionne l'élément {{HTMLElement("p")}} et lui donne une [police](/fr/docs/Web/CSS/Reference/Properties/font-family) différente et un texte de couleur ({{CSSxRef("color")}}) rouge. Il sélectionne ensuite tous les éléments {{HTMLElement("li")}} et leur donne une couleur de remplissage ({{CSSxRef("background-color")}}) vert-jaune, une bordure ({{CSSxRef("border")}}) noire pleine de 1 pixel, et une [marge inférieure](/fr/docs/Web/CSS/Reference/Properties/margin-bottom) de 5 pixels&nbsp;:
 
@@ -68,7 +68,7 @@ li {
 
 Avec le CSS appliqué au HTML, la démonstration ressemble maintenant ainsi&nbsp;:
 
-{{EmbedLiveSample("basic-css", "100%", "160px")}}
+{{EmbedLiveSample("basic-css", "100%", 160)}}
 
 Comme vous pouvez le voir, avec juste un peu de CSS, on a pu changer l'apparence d'une liste très simple.
 
@@ -131,7 +131,7 @@ p,
 Dans cette règle CSS, on a inclus un **sélecteur d'élément** (ou **sélecteur de type**), qui sélectionne un élément HTML spécifique. On a aussi inclus deux autres types de sélecteurs, qui ne sont pas abordés dans le reste de ce tutoriel. Si vous êtes curieux·se de leur fonctionnement, consultez notre [guide sur les sélecteurs de base](/fr/docs/Learn_web_development/Core/Styling_basics/Basic_selectors).
 
 > [!NOTE]
-> Le parcours Scrimba [Écrivez vos premières lignes de CSS&nbsp;!](https://scrimba.com/the-frontend-developer-career-path-c0j/~015?via=mdn) <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> propose une introduction interactive utile à la syntaxe CSS.
+> Le parcours Scrimba [Écrivez vos premières lignes de CSS&nbsp;!](https://scrimba.com/frontend-path-c0j/~015?via=mdn) <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> propose une introduction interactive utile à la syntaxe CSS.
 
 ## Améliorer le texte
 
@@ -311,12 +311,12 @@ img {
 
 Ensuite, on centre l'image pour qu'elle soit plus jolie. On peut utiliser la même astuce `margin: 0 auto` que pour le corps, mais il y a des différences qui nécessitent un réglage supplémentaire pour que le CSS fonctionne.
 
-L'élément {{HTMLElement("body")}} est un **élément de type bloc**, ce qui signifie qu'il occupe de l'espace sur la page et peut accepter des marges extérieures (<i lang="en">margin</i>), intérieures (<i lang="en">padding</i>) et d'autres propriétés de boîte. Les éléments {{HTMLElement("img")}} (image), en revanche, sont des éléments **en ligne**&nbsp;: par défaut, ils n'acceptent pas les marges de la même manière que les éléments de bloc. Pour que l'astuce de la marge automatique fonctionne sur cette image, il faut lui donner un comportement de bloc avec `display: block;`.
+L'élément {{HTMLElement("body")}} est un **élément de type bloc**, ce qui signifie qu'il occupe de l'espace sur la page et peut accepter des marges extérieures (<i lang="en">margin</i>), intérieures (<i lang="en">padding</i>) et d'autres propriétés de boîte. Les éléments {{HTMLElement("img")}} (image), en revanche, sont des éléments **en incise**&nbsp;: par défaut, ils n'acceptent pas les marges de la même manière que les éléments de bloc. Pour que l'astuce de la marge automatique fonctionne sur cette image, il faut lui donner un comportement de bloc avec `display: block;`.
 
 Enfin, on définit la propriété {{CSSxRef("max-width")}} à `100%` pour s'assurer que si l'image est plus large que la largeur définie sur le corps (600 pixels), elle est limitée à `600px` et ne s'étire pas au-delà.
 
 > [!NOTE]
-> Ne vous inquiétez pas si vous ne comprenez pas complètement `display: block;` et la différence entre un élément de bloc et un élément en ligne, ou `max-width: 100%;`. Cela devient plus clair au fur et à mesure que vous étudiez le CSS.
+> Ne vous inquiétez pas si vous ne comprenez pas complètement `display: block;` et la différence entre un élément de bloc et un élément en incise, ou `max-width: 100%;`. Cela devient plus clair au fur et à mesure que vous étudiez le CSS.
 
 ## Conclusion
 

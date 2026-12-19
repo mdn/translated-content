@@ -3,14 +3,14 @@ title: "ARIA : rôle heading"
 short-title: heading
 slug: Web/Accessibility/ARIA/Reference/Roles/heading_role
 l10n:
-  sourceCommit: 4550055f1afc5fb084d33f6e5a7910b7066e20c7
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `heading` définit cet élément comme un en-tête d'une page ou d'une section, avec l'attribut [`aria-level`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) fournissant une structure supplémentaire.
 
 ## Description
 
-Le rôle `heading` indique aux technologies d'assistance que cet élément doit être traité comme un en-tête. Les lecteurs d'écran liraient le texte et indiqueraient qu'il est formaté comme un en-tête. De plus, le niveau indique aux technologies d'assistance quelle partie de la structure de la page cet en-tête représente. Un en-tête de niveau 1, indiqué par `aria-level="1"`, indique généralement l'en-tête principal d'une page, un en-tête de niveau 2, défini par `aria-level="2"`, la première sous-section, un niveau 3 est une sous-section de cela, et ainsi de suite.
+Le rôle `heading` indique aux technologies d'assistance que cet élément doit être traité comme un en-tête. Les lecteurs d'écran lisent le texte et indiquent qu'il est formaté comme un en-tête. De plus, le niveau indique aux technologies d'assistance quelle partie de la structure de la page cet en-tête représente. Un en-tête de niveau 1, indiqué par `aria-level="1"`, indique généralement l'en-tête principal d'une page, un en-tête de niveau 2, défini par `aria-level="2"`, la première sous-section, un niveau 3 est une sous-section de cela, et ainsi de suite.
 
 ```html
 <div role="heading" aria-level="1">Ceci est un en-tête principal de page</div>
@@ -40,6 +40,36 @@ Ce rôle ne nécessite pas de navigation au clavier spéciale. Comme pour tout e
 
 > [!NOTE]
 > Au lieu d'utiliser un `<div>` ou un `<span>` avec un rôle `heading` et `aria-level`, envisagez d'utiliser des éléments natifs {{HTMLElement("Heading_Elements", "h1")}} à travers {{HTMLElement("Heading_Elements", "h6")}} à la place pour indiquer que ce texte est un en-tête, et quelle partie de la structure il représente.
+
+## Ordre de précédence
+
+Le rôle d'en-tête remplace la signification sémantique native de l'élément pour lequel il est utilisé. L'attribut `aria-level`, en plus, détermine quel niveau d'en-tête est exposé.
+
+## Problèmes d'accessibilité
+
+> [!WARNING]
+> Utiliser [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) ou [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) masque le contenu de votre en-tête pour les technologies d'assistance, lisant l'étiquette au lieu de l'en-tête.
+
+Si vous devez utiliser le rôle `heading` et l'attribut [`aria-level`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level), ne dépassez pas le niveau 6 afin de rester cohérent avec HTML. Bien qu'en théorie vous puissiez aller plus haut, et que certains lecteurs d'écran puissent le prendre en charge, les résultats peuvent être imprévisibles avec d'autres combinaisons de navigateurs et de lecteurs d'écran.
+
+## Bonnes pratiques
+
+La meilleure façon d'utiliser ce rôle est de **ne pas l'utiliser du tout**, et d'utiliser plutôt les balises d'en-tête natives {{HTMLElement("Heading_Elements", "h1")}} à travers {{HTMLElement("Heading_Elements", "h6")}} comme montré dans l'exemple ci-dessus. Le rôle `heading` et l'attribut `aria-level` ne doivent être utilisés que pour adapter l'accessibilité sur du code hérité que vous ne pouvez pas modifier en profondeur.
+
+Au lieu d'utiliser le rôle ARIA `heading`, utilisez l'élément HTML sémantique&nbsp;:
+
+| Élément HTML                              | rôle `heading`                        |
+| ----------------------------------------- | ------------------------------------- |
+| {{HTMLElement("Heading_Elements", "h1")}} | `<div role="heading" aria-level="1">` |
+| {{HTMLElement("Heading_Elements", "h2")}} | `<div role="heading" aria-level="2">` |
+| {{HTMLElement("Heading_Elements", "h3")}} | `<div role="heading" aria-level="3">` |
+| {{HTMLElement("Heading_Elements", "h4")}} | `<div role="heading" aria-level="4">` |
+| {{HTMLElement("Heading_Elements", "h5")}} | `<div role="heading" aria-level="5">` |
+| {{HTMLElement("Heading_Elements", "h6")}} | `<div role="heading" aria-level="6">` |
+
+### Avantages supplémentaires
+
+Aucun.
 
 ## Exemples
 
@@ -73,39 +103,9 @@ Cependant, vous devez plutôt faire&nbsp;:
 </div>
 ```
 
-## Problèmes d'accessibilité
-
-> [!WARNING]
-> Utiliser [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) ou [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) masque le contenu de votre en-tête pour les technologies d'assistance, lisant l'étiquette au lieu de l'en-tête.
-
-Si vous devez utiliser le rôle `heading` et l'attribut [`aria-level`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level), ne dépassez pas le niveau 6 afin de rester cohérent avec HTML. Bien qu'en théorie vous puissiez aller plus haut, et que certains lecteurs d'écran puissent le prendre en charge, les résultats peuvent être imprévisibles avec d'autres combinaisons de navigateurs et de lecteurs d'écran.
-
-## Bonnes pratiques
-
-La meilleure façon d'utiliser ce rôle est de **ne pas l'utiliser du tout**, et d'utiliser plutôt les balises d'en-tête natives {{HTMLElement("Heading_Elements", "h1")}} à travers {{HTMLElement("Heading_Elements", "h6")}} comme montré dans l'exemple ci-dessus. Le rôle `heading` et l'attribut `aria-level` ne devraient être utilisés que pour adapter l'accessibilité sur du code hérité que vous ne pouvez pas modifier en profondeur.
-
-Au lieu d'utiliser le rôle ARIA `heading`, utilisez l'élément HTML sémantique&nbsp;:
-
-| Élément HTML                              | rôle `heading`                        |
-| ----------------------------------------- | ------------------------------------- |
-| {{HTMLElement("Heading_Elements", "h1")}} | `<div role="heading" aria-level="1">` |
-| {{HTMLElement("Heading_Elements", "h2")}} | `<div role="heading" aria-level="2">` |
-| {{HTMLElement("Heading_Elements", "h3")}} | `<div role="heading" aria-level="3">` |
-| {{HTMLElement("Heading_Elements", "h4")}} | `<div role="heading" aria-level="4">` |
-| {{HTMLElement("Heading_Elements", "h5")}} | `<div role="heading" aria-level="5">` |
-| {{HTMLElement("Heading_Elements", "h6")}} | `<div role="heading" aria-level="6">` |
-
-### Avantages supplémentaires
-
-Aucun.
-
 ## Spécifications
 
 {{Specifications}}
-
-## Ordre de priorité
-
-Le rôle d'en-tête remplace la signification sémantique native de l'élément pour lequel il est utilisé. L'attribut `aria-level`, en plus, détermine quel niveau d'en-tête est exposé.
 
 ## Voir aussi
 

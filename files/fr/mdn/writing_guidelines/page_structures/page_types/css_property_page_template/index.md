@@ -2,7 +2,7 @@
 title: Modèle de page de propriété CSS
 slug: MDN/Writing_guidelines/Page_structures/Page_types/CSS_property_page_template
 l10n:
-  sourceCommit: 3809980a1bb9fb83d0442dd4bf1600c4f0aa184b
+  sourceCommit: 941d0926a5a5ff24fc422f394539c8a011ed5af8
 ---
 
 > [!NOTE]
@@ -124,6 +124,8 @@ Incluez les cas d'utilisation courants sous forme de bloc de code et décrivez l
 Incluez une phrase, comme l'une des suivantes, pour indiquer comment la valeur de la propriété est construite&nbsp;:
 
 ```md
+Cette propriété est définie comme une seule valeur&nbsp;:
+
 Cette propriété est définie comme l'un des mots clés suivants&nbsp;:
 
 Cette propriété est définie comme une seule valeur parmi la liste suivante&nbsp;:

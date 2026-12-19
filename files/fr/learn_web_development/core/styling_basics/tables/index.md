@@ -2,7 +2,7 @@
 title: Mise en forme des tableaux
 slug: Learn_web_development/Core/Styling_basics/Tables
 l10n:
-  sourceCommit: 1b7c3c1e03f14c3878e4d8518b0f1a89bedfdc9c
+  sourceCommit: 369d5bee61f35000c07a81bcd8aa3c4c202a1fcc
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Test_your_skills/Images", "Learn_web_development/Core/Styling_basics/Home_color_scheme_search", "Learn_web_development/Core/Styling_basics")}}
@@ -309,7 +309,7 @@ tfoot tr :nth-child(2) {
 }
 ```
 
-Nous avons utilisé la pseudo-classe {{CSSxRef(":nth-child")}} ici&nbsp;; un sélecteur utile qui vous permet de sélectionner un enfant numéroté spécifique d'un élément, ou une séquence spécifique. Ici, nous l'utilisons pour sélectionner des éléments `<td>` spécifiques à l'intérieur des éléments `<th>`.
+Nous utilisons la pseudo-classe {{CSSxRef(":nth-child")}} pour sélectionner les éléments en fonction de leur position parmi leurs voisins. Par exemple, `tr :nth-child(2)` est équivalent à `tr *:nth-child(2)`. L'espace est un [combinateur descendant](/fr/docs/Web/CSS/Reference/Selectors/Descendant_combinator), donc le sélecteur correspond à tout descendant d'un `<tr>` qui est le deuxième enfant de son parent. Dans la première déclaration de l'extrait précédent, il correspond à la deuxième cellule de chaque ligne.
 
 Notez également que nous avons défini des largeurs spécifiques sur les lignes du tableau, les lignes contenant du texte étant beaucoup plus larges que celles contenant des nombres. C'est une bonne idée — les lignes contenant plus de contenu ont besoin de plus d'espace pour donner à leur contenu autant de chances que possible de tenir sur une seule ligne. Les lignes contenant moins de contenu n'ont pas besoin d'autant d'espace pour afficher leurs données, et en fait, si vous leur donnez beaucoup d'espace, les données se perdent un peu dans l'espace et sont donc plus difficiles à lire.
 
@@ -319,7 +319,7 @@ Nous devons également nous assurer que nos éléments de données sont alignés
 th,
 td {
   vertical-align: top;
-  padding: 0.3em;
+  padding: 0.6em;
 }
 ```
 
@@ -352,7 +352,7 @@ Encore une fois, enregistrez et actualisez pour voir l'effet de vos dernières m
 
 ## Les zébras
 
-Nous voulions consacrer une section distincte pour vous montrer comment implémenter des **zébras** (ou rayures de zèbre) — des lignes de couleur alternées qui facilitent la lecture et l'analyse des différentes lignes de données de votre tableau. Ajoutez le CSS suivant à la fin de votre fichier `style.css`&nbsp;:
+Nous voulons consacrer une section distincte pour vous montrer comment implémenter des **zébras** (ou rayures de zèbre) — des lignes de couleur alternées qui facilitent la lecture et l'analyse des différentes lignes de données de votre tableau. Ajoutez le CSS suivant à la fin de votre fichier `style.css`&nbsp;:
 
 ```css
 tbody tr:nth-child(odd) {
@@ -360,7 +360,9 @@ tbody tr:nth-child(odd) {
 }
 ```
 
-Plus tôt, vous avez vu le sélecteur {{CSSxRef(":nth-child")}} être utilisé pour sélectionner des éléments enfants spécifiques. Il peut également recevoir une formule en paramètre, ce qui lui permet de sélectionner une séquence d'éléments. La formule `2n+1` sélectionne tous les enfants numérotés impairs (1, 3, 5, etc.) et la formule `2n` sélectionne tous les enfants numérotés pairs (2, 4, 6, etc.). Nous avons utilisé le mot-clé `odd` dans notre code, qui est un raccourci pour la formule `2n+1` (`even` est un raccourci pour `2n`).
+Les [sélecteurs d'alignement](#alignment) appliquent `:nth-child()` aux éléments à l'intérieur d'un `<tr>`. Dans `tbody tr:nth-child(odd)`, la pseudo-classe est attachée à `tr`, donc elle correspond aux lignes à l'intérieur d'un `<tbody>` qui sont en position impaire parmi leurs voisins.
+
+Le mot-clé `odd` est un raccourci pour la formule `2n+1`, qui correspond aux positions 1, 3, 5, etc. Le mot-clé `even` est un raccourci pour `2n`, qui correspond aux positions 2, 4, 6, etc.
 
 Encore une fois, n'oubliez pas d'enregistrer et d'actualiser pour voir le résultat.
 

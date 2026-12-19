@@ -2,9 +2,8 @@
 title: "ARIA : rôle dialog"
 short-title: dialog
 slug: Web/Accessibility/ARIA/Reference/Roles/dialog_role
-original_slug: Web/Accessibility/ARIA/Roles/dialog_role
 l10n:
-  sourceCommit: 705109e85b6c5a9142260c58a617ef295b3b1316
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `dialog` est utilisé pour marquer un dialogue ou une fenêtre d'application basée sur HTML qui sépare le contenu ou l'interface utilisateur du reste de l'application ou de la page web. Les dialogues sont généralement placés au-dessus du reste du contenu de la page à l'aide d'un superposition. Les boîtes de dialogue peuvent être soit non bloquantes (il est toujours possible d'interagir avec le contenu en dehors du dialogue) ou bloquantes (seul le contenu dans le dialogue peut être interagi avec).
@@ -61,6 +60,13 @@ Si un dialogue a déjà une barre de titre visible, le texte à l'intérieur de 
 > [!NOTE]
 > Gardez à l'esprit qu'un titre de dialogue et un texte descriptif n'ont pas besoin d'être sélectionnables pour être perçus par les lecteurs d'écran fonctionnant en mode non virtuel. La combinaison du rôle de dialogue ARIA et des techniques d'étiquetage doit permettre au lecteur d'écran d'annoncer les informations du dialogue lorsque la sélection est déplacée à l'intérieur.
 
+### Propriétés, états et rôles ARIA associés
+
+- [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
+  - : Utilisez cet attribut pour étiqueter le dialogue. Souvent, la valeur de l'attribut `aria-labelledby` est l'identifiant de l'élément utilisé pour titrer le dialogue.
+- [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby)
+  - : Utilisez cet attribut pour décrire le contenu du dialogue.
+
 ### Fonctionnalités JavaScript requises
 
 #### Gestion de la sélection
@@ -73,13 +79,6 @@ Un dialogue a des exigences particulières concernant la gestion de la sélectio
 - Pour la plupart des dialogues, le comportement attendu est que l'ordre de tabulation du dialogue _s'enroule_, ce qui signifie que lorsque l'utilisateur·ice passe d'un élément sélectionnable à l'autre dans le dialogue, le premier élément sélectionnable est sélectionné après que le dernier ait été atteint. En d'autres termes, l'ordre de tabulation doit être contenu dans le dialogue et par celui-ci.
 - Si le dialogue peut être déplacé ou redimensionné, assurez-vous que ces actions doivent être réalisables par les utilisateur·ice·s de clavier ainsi que par les utilisateur·ice·s de souris. De même, si un dialogue fournit des fonctionnalités spéciales comme des barres d'outils ou des menus contextuels, ceux-ci doivent être accessibles et utilisables par les utilisateur·ice·s de clavier.
 - Les dialogues peuvent être bloquants ou non bloquants. Lorsqu'un dialogue _bloquant_ apparaît à l'écran, il n'est pas possible d'interagir avec le contenu de la page en dehors du dialogue. En d'autres termes, l'interface utilisateur principale de l'application ou le contenu de la page est considéré comme temporairement désactivé tant que le dialogue bloquant est affiché. Pour les dialogues _non bloquants_, il est toujours possible d'interagir avec le contenu en dehors du dialogue pendant que celui-ci est affiché. Notez que pour les dialogues non bloquants, il doit y avoir un raccourci clavier global qui permet de déplacer la sélection entre les dialogues ouverts et la page principale.
-
-### Propriétés, états et rôles ARIA associés
-
-- [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
-  - : Utilisez cet attribut pour étiqueter le dialogue. Souvent, la valeur de l'attribut `aria-labelledby` est l'identifiant de l'élément utilisé pour titrer le dialogue.
-- [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby)
-  - : Utilisez cet attribut pour décrire le contenu du dialogue.
 
 ### Possible effets sur les agents utilisateurs et la technologie d'assistance
 

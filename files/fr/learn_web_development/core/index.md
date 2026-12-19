@@ -3,7 +3,7 @@ title: Modules d'apprentissage fondamentaux
 short-title: Modules fondamentaux
 slug: Learn_web_development/Core
 l10n:
-  sourceCommit: 57bc2729e3963907c0b54158ae1a31318a2ebbd1
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 Nos **modules fondamentaux** couvrent des sujets que nous estimons essentiels pour tout·e développeur·euse web. Cela inclut toutes les informations nécessaires pour concevoir et créer une application web basique et accessible, respectant les bonnes pratiques modernes, ainsi que pour gérer et déployer leur code à l'aide d'outils appropriés.
@@ -26,8 +26,8 @@ En particulier, si vous n'avez jamais codé auparavant, nous vous recommandons l
   - : Dans les modules précédents, nous avons vu comment mettre en forme et manipuler les boîtes qui contiennent votre contenu. Il est maintenant temps de voir comment disposer correctement ces boîtes les unes par rapport aux autres et par rapport à la zone d'affichage (<i lang="en">viewport</i> en anglais) du navigateur. Ce module aborde les flottants, le positionnement, d'autres outils de mise en page modernes, et la création de designs adaptatifs qui s'ajustent à différents appareils, tailles et résolutions d'écran.
 - [Scripts dynamiques avec JavaScript](/fr/docs/Learn_web_development/Core/Scripting)
   - : JavaScript est un vaste sujet, avec de nombreuses fonctionnalités, styles et techniques à apprendre, ainsi que de nombreuses API et outils construits dessus. Ce module se concentre principalement sur l'essentiel du langage de base, ainsi que sur quelques sujets clés autour — apprendre ces notions vous donne une base solide.
-- [Frameworks et bibliothèques JavaScript](/fr/docs/Learn_web_development/Core/Frameworks_libraries)
-  - : Les frameworks JavaScript sont une composante essentielle du développement web moderne côté client, fournissant aux développeur·euse·s des outils éprouvés pour créer des applications web interactives et évolutives. De nombreuses entreprises modernes utilisent les frameworks comme standard, et de nombreux emplois en développement exigent désormais une expérience avec ces outils. Cette série d'articles vise à vous donner un point de départ confortable pour débuter avec les frameworks.
+- [Cadriciels et bibliothèques JavaScript](/fr/docs/Learn_web_development/Core/Frameworks_libraries)
+  - : Les cadriciels JavaScript sont une composante essentielle du développement web moderne côté client, fournissant aux développeur·euse·s des outils éprouvés pour créer des applications web interactives et évolutives. De nombreuses entreprises modernes utilisent les cadriciels comme standard, et de nombreux emplois en développement exigent désormais une expérience avec ces outils. Cette série d'articles vise à vous donner un point de départ confortable pour débuter avec les cadriciels.
 - [Accessibilité](/fr/docs/Learn_web_development/Core/Accessibility)
   - : L'accès au contenu web, comme les services publics, l'éducation, le commerce en ligne et le divertissement, est un droit humain. Personne ne doit être exclu en raison d'un handicap, d'une origine, d'une localisation géographique ou d'autres caractéristiques humaines. Ce module présente les bonnes pratiques et techniques à connaître pour rendre vos sites aussi accessibles que possible.
 - [Design pour les développeur·euse·s](/fr/docs/Learn_web_development/Core/Design_for_developers)
@@ -39,6 +39,6 @@ En particulier, si vous n'avez jamais codé auparavant, nous vous recommandons l
 >
 > ### Essayez nos cours vidéo partenaires
 >
-> Vous souhaitez un cours vidéo interactif pour compléter nos articles&nbsp;? Le [parcours de développeur·euse front-end <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) de Scrimba<sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> enseigne également les sujets contenus dans les modules fondamentaux de MDN et bien plus encore&nbsp;!
+> Vous souhaitez un cours vidéo interactif pour compléter nos articles&nbsp;? Le [parcours de développeur·euse front-end <sup>(angl.)</sup>](https://scrimba.com/frontend-path-c0j?via=mdn) de Scrimba<sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> enseigne également les sujets contenus dans les modules fondamentaux de MDN et bien plus encore&nbsp;!
 >
 > <mdn-scrim-inline url="https://scrimba.com/s06icdv" scrimtitle="Scrimba + MDN"></mdn-scrim-inline>

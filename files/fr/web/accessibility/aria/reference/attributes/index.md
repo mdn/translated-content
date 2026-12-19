@@ -2,7 +2,6 @@
 title: États et propriétés ARIA (attributs)
 short-title: Attributs
 slug: Web/Accessibility/ARIA/Reference/Attributes
-original_slug: Web/Accessibility/ARIA/Attributes
 l10n:
   sourceCommit: f65f7f6e4fda2cb1bd0e7db17777e2cb20be7d27
 ---
@@ -12,13 +11,13 @@ Cette page constitue un index des pages de référence couvrant l'ensemble des a
 Les attributs <abbr>ARIA</abbr> permettent de modifier les états et les propriétés d'un élément dans l'arbre d'accessibilité.
 
 > [!NOTE]
-> ARIA modifie uniquement l'arbre d'accessibilité, modifiant ainsi la façon dont les outils d'assistance présentent le contenu aux personnes qui les utilisent. ARIA ne modifie en rien les fonctionnalités ou le comportement d'un élément. Lorsqu'on utilise des éléments HTML en dehors de leur sémantique et de leurs fonctionnalités prévues, il faudra utiliser JavaScript pour gérer le comportement, le focus et les états ARIA.
+> ARIA modifie uniquement l'arbre d'accessibilité, modifiant ainsi la façon dont les outils d'assistance présentent le contenu aux personnes qui les utilisent. ARIA ne modifie en rien les fonctionnalités ou le comportement d'un élément. Lorsqu'on utilise des éléments HTML en dehors de leur sémantique et de leurs fonctionnalités prévues, il faut utiliser JavaScript pour gérer le comportement, la sélection et les états ARIA.
 
 ## Types d'attribut ARIA
 
 Il existe 4 catégories d'états et de propriétés ARIA&nbsp;:
 
-### Attributs de widgets
+### Attributs de composants
 
 - [`aria-autocomplete`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-autocomplete)
 - [`aria-checked`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-checked)
@@ -79,7 +78,7 @@ Il existe 4 catégories d'états et de propriétés ARIA&nbsp;:
 
 ## Attributs ARIA universels
 
-Certains états et propriétés s'appliquent à l'ensemble des éléments HTML, qu'un rôle AIRA soit appliqué ou non. Ils sont définis comme des attributs «&nbsp;universels&nbsp;». Les états et propriétés universels sont pris en charge par tous les rôles et tous les éléments de balisage de base.
+Certains états et propriétés s'appliquent à l'ensemble des éléments HTML, qu'un rôle ARIA soit appliqué ou non. Ils sont définis comme des attributs «&nbsp;universels&nbsp;». Les états et propriétés universels sont pris en charge par tous les rôles et tous les éléments de balisage de base.
 
 La plupart des attributs listés avant sont universels, ce qui signifie qu'on peut les inclure sur n'importe quel élément, à moins qu'ils soient explicitement interdits&nbsp;:
 
