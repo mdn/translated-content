@@ -1,19 +1,14 @@
 ---
 title: Event (イベント)
 slug: Glossary/Event
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+イベントは {{Glossary("DOM")}} 要素が生成するもので、JavaScript コードから操作できます。
 
-Events は [DOM](/ja/docs/Glossary/DOM) 要素によって生成される資産であり、Javascript コードから操作できます。
+## 関連情報
 
-## 関連項目
-
-### 技術リファレンス
-
-- [MDN の Event 文書](/ja/docs/Web/API/Event)
-
-### 一般知識
-
-- [Official website](https://www.w3.org/TR/DOM-Level-2-Events/events.html)
-- Wikipedia の [DOM events](https://en.wikipedia.org/wiki/DOM_events)
+- [Event の MDN ドキュメント](/ja/docs/Web/API/Event)
+- [Events](https://dom.spec.whatwg.org/#events)<sup>(英語)</sup> の節（DOM 仕様書）
+- [DOM Events](https://en.wikipedia.org/wiki/DOM_Events)<sup>(英語)</sup> - Wikipedia
