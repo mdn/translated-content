@@ -15,7 +15,7 @@ l10n:
 
 {{domxref("PerformanceSoftNavigation")}} および {{domxref("InteractionContentfulPaint")}} API を使用すると、パフォーマンス指標の計測において、フレームワーク外でのソフトナビゲーションを測定できます。
 
-## See also
+## 関連情報
 
 - [Single-page application](https://en.wikipedia.org/wiki/Single-page_application) (Wikipedia)
 - [Understanding client-side JavaScript frameworks](/en-US/docs/Learn_web_development/Core/Frameworks_libraries)
