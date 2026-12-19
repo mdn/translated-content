@@ -7,7 +7,7 @@ l10n:
 
 ソフトナビゲーションとは、{{Glossary("SPA", "単一ページアプリケーション (SPAs)")}} が新しいコンテンツを読み込む際に使用する、クライアントサイドのルーティングナビゲーションのことです。
 
-Typically, clicking a link on a webpage loads a completely new page (a "hard navigation"), which can result in considerable unnecessary work, and loss of state when navigating between similar pages on a site.
+通常、ウェブページ上のリンクをクリックすると全く新しいページが読み込まれ（"ハードナビゲーション"）、その結果、相当な不要な処理が発生したり、サイト内の類似ページ間を遷移する際に状態が失われたりすることがあります。
 
 Modern JavaScript frameworks use client-side routing to intercept link clicks, update the content on the current page (perhaps after making [Fetch](/en-US/docs/Web/API/Fetch_API) calls), and then update the URL in the address bar while pushing a history state entry for the resulting navigation.
 
