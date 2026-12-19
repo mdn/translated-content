@@ -1,8 +1,8 @@
 ---
-title: Soft navigation
+title: Soft navigation (ソフト ナビゲーション)
 slug: Glossary/Soft_navigation
-page-type: glossary-definition
-sidebar: glossarysidebar
+l10n:
+  sourceCommit: 3f058f207a00078456c19b9de46218af3f084420
 ---
 
 A soft navigation is a client-side routing navigation used by {{Glossary("SPA", "Single Page Applications (SPAs)")}} to load new content.
