@@ -257,10 +257,14 @@ Todos os sites que você usar nos dias atuais empregarão o {{glossary("CSS")}} 
   <link rel="stylesheet" href="meu-arquivo-css.css" />
   ```
 
-- O elemento {{htmlelement("script")}} não precisa ir no cabeçalho; na verdade, muitas vezes é melhor colocá-lo na parte inferior do corpo do documento (antes da tag `</body>` de fechamento), para garantir que todo o conteúdo HTML tenha sido lido pelo navegador antes de tentar aplicar o JavaScript nele (se o JavaScript tentar acessar um elemento que ainda não existe, o navegador gerará um erro.)
+- Para carregar um script clássico externo, insira o elemento {{htmlelement("script")}} no cabeçalho do documento (`<head>`). Use o atributo `src` para indicar o caminho do arquivo JavaScript e inclua o atributo booleano [`defer`](/pt-BR/docs/Web/HTML/Reference/Elements/script#defer).
+
+  O atributo `defer` permite que o navegador carregue o script sem interromper a análise do HTML, adiando sua execução até que o documento tenha sido completamente analisado. Isso evita erros causados por tentativas de acessar elementos HTML que ainda não existem na página.
+
+  Existem várias [estratégias para o carregamento de scripts](/pt-BR/docs/Learn_web_development/Core/Scripting/What_is_JavaScript#estrat%C3%A9gias_para_o_carregamento_de_scripts), mas essa é uma das abordagens mais confiáveis para navegadores modernos.
 
   ```html
-  <script src="meu-arquivo-js.js"></script>
+  <script src="meu-arquivo-js.js" defer></script>
   ```
 
   > [!NOTE]
