@@ -1,9 +1,9 @@
 ---
-title: "`column-wrap` プロパティ (CSS)"
+title: "`column-wrap` プロパティ"
 short-title: column-wrap
 slug: Web/CSS/Reference/Properties/column-wrap
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
 {{SeeCompatTable}}
@@ -13,7 +13,7 @@ l10n:
 ## 構文
 
 ```css
-/* キーワード */
+/* キーワード値 */
 column-wrap: auto;
 column-wrap: nowrap;
 column-wrap: wrap;
@@ -27,6 +27,8 @@ column-wrap: unset;
 ```
 
 ### 値
+
+このプロパティは、以下のキーワード値のいずれかとして指定します。
 
 - `auto`
   - : 初期値です。コンテンツコンテナーの {{cssxref("column-height")}} が {{cssxref("&lt;length>")}} に設定されている場合、`auto` は `wrap` として解釈されます。それ以外の場合は、`nowrap` として解釈されます。
@@ -144,7 +146,7 @@ ol {
   <strong>HTML</strong> (HyperText Markup Language) はウェブのもっとも基本的な構成要素です。 HTML はウェブページの基本レイアウトに従ってウェブページの*コンテンツ*を記述し定義するものです。HTML に隣接する他の技術としては、ウェブページの表示や表現を記述するもの (CSS) または機能や振る舞いを記述するもの (JavaScript) があります。
 </p>
 <p>
-  「ハイパーテキスト」はウェブページから別なページに、ウェブサイト内でもウェブサイト間でも、接続するリンクを示します。リンクはウェブの基礎的な特徴です。コンテンツをインターネットにアップロードして他の人々が作成したページにリンクすれば、 World Wide Web の活発な参加者になれます。
+  「ハイパーテキスト」とは、1 つのウェブサイト内またはウェブサイト間でウェブページ同士をつなぐリンクを含むテキストを指します。リンクはウェブの基礎的な特徴です。コンテンツをインターネットにアップロードして他の人々が作成したページにリンクすれば、 World Wide Web の活発な参加者になれます。
 </p>
 <p>
   HTML ではウェブブラウザーのテキスト、画像、その他のコンテンツを記述するために「マークアップ」を使用します。 HTML のマークアップには、

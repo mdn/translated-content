@@ -1,11 +1,12 @@
 ---
-title: translate
+title: "`translate` プロパティ"
+short-title: translate
 slug: Web/CSS/Reference/Properties/translate
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-**`translate`** は [CSS](/ja/docs/Web/CSS) のプロパティで、平行移動の座標変換を独自に、 {{CSSxRef("transform")}} プロパティから独立して指定することができます。これは一般的なユーザーインターフェイスの用途に適しており、 `transform` の値で指定する変換関数を正確に思い出す必要がなくなります。
+**`translate`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{CSSxRef("transform")}} プロパティとは独立して、平行移動の座標変換を個別に指定できます。これは一般的なユーザーインターフェイスの用途に適しており、`transform` の値に指定する変換関数の正確な順序を覚えておく必要もありません。
 
 {{InteractiveExample("CSS デモ: translate")}}
 
@@ -155,9 +156,9 @@ translate: unset;
 
 ```html
 <div class="wrapper">
-  <div id="box1">translate X</div>
-  <div id="box2">translate X,Y</div>
-  <div id="box3">translate X,Y,Z</div>
+  <div id="box1">X 軸に平行移動</div>
+  <div id="box2">X 軸、Y 軸に平行移動</div>
+  <div id="box3">X 軸、Y 軸、Z 軸に平行移動</div>
 </div>
 ```
 
