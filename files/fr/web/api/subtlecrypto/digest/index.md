@@ -3,99 +3,166 @@ title: SubtleCrypto.digest()
 slug: Web/API/SubtleCrypto/digest
 ---
 
-{{APIRef("Web Crypto API")}}{{SecureContext_header}}
+{{APIRef("Web Crypto API")}}{{SecureContext_header}}{{AvailableInWorkers}}
 
-La méthode **`digest()`** de l'interface {{domxref("SubtleCrypto")}} génère un {{Glossary("hash function", "digest")}} de la donnée fournie. Un condensé est une petite valeur de taille fixe issue d'une donnée de taille variable. Les condensés cryptographiques doivent résister à la collision, ce qui signifie qu'il doit être très difficile d'obtenir le même condensé à partir de deux entrés différentes.
+La méthode **`digest()`** de l'interface {{domxref("SubtleCrypto")}} génère un _condensat_ des données fournies à l'aide de la {{Glossary("Hash function", "fonction de hachage")}} spécifiée.
+Un condensat est une valeur courte de longueur fixe dérivée d'une entrée de longueur variable.
+Les condensats cryptographiques doivent présenter une résistance aux collisions, c'est-à-dire qu'il doit être difficile de trouver deux entrées différentes produisant la même valeur de condensat.
 
-Il prend en argument un identifiant pour l'algorithme de condensé et les données à traiter. Il retourne une {{jsxref("Promise")}} qui contiendra le condensé.
+La méthode prend en arguments un identifiant de l'algorithme de condensat à utiliser et les données à traiter.
+Elle retourne une {{jsxref("Promise")}} qui est satisfaite avec le condensat.
+
+Notez que cette API ne prend pas en charge le traitement des données en continu : vous devez lire l'intégralité des données en mémoire avant de les transmettre à la fonction de condensat.
 
 ## Syntaxe
 
-```js
-const digest = crypto.subtle.digest(algorithm, data);
+```js-nolint
+digest(algorithm, data)
 ```
 
 ### Paramètres
 
-- _`algorithm`_ est une {{jsxref("String")}} indiquant la fonction de condensé à utiliser. Les valeurs possibles sont:
-  - `SHA-1` (ne pas utiliser pour des applications cryptographiques)
-  - `SHA-256`
-  - `SHA-384`
-  - `SHA-512`.
+- `algorithm`
+  - : Il peut s'agir d'une chaîne de caractères ou d'un objet doté d'une unique propriété `name` dont la valeur est une chaîne de caractères. Cette chaîne indique la fonction de hachage à utiliser. Les valeurs prises en charge sont :
+    - `"SHA-1"` (à ne pas utiliser pour des applications cryptographiques)
+    - `"SHA-256"`
+    - `"SHA-384"`
+    - `"SHA-512"`.
+- `data`
+  - : Un objet {{jsxref("ArrayBuffer")}}, {{jsxref("TypedArray")}} ou {{jsxref("DataView")}} contenant les données à traiter.
 
-- _`data`_ est un {{jsxref("ArrayBuffer")}} ou un {{jsxref("TypedArray")}} contenant les données à traiter.
+### Valeur de retour
 
-### Valeur retournée
+Une {{jsxref("Promise")}} qui est satisfaite avec un {{jsxref("ArrayBuffer")}} contenant le condensat.
 
-- `digest` est une {{jsxref("Promise")}} pour accéder {{jsxref("ArrayBuffer")}} au condensé.
+## Algorithmes pris en charge
 
-## Algorithmes supportés
+Les algorithmes de condensat, également appelés {{Glossary("Hash function", "fonctions de hachage")}}, transforment un bloc de données de taille arbitraire en une sortie de taille fixe, généralement bien plus courte que l'entrée.
+Ils ont de nombreuses applications en cryptographie.
 
-Les algorithmes de condensé, aussi connue sous le nom de [fonctions de hachage cryptographique](/fr/docs/Glossary/Hash_function), transforme un bloque de données de longueur arbitraire dans un résultat de taille fixe, souvent plus petit que l'entré. Ils ont de nombreuses utilisations en cryptographie.
-
-### SHA-1
-
-Cet algorithme est spécifié dans [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), section 6.1, et produit un résultat de 160 bits de long.
+<table class="standard-table">
+  <tbody>
+    <tr>
+      <th scope="col">Algorithme</th>
+      <th scope="col">Longueur de sortie (bits)</th>
+      <th scope="col">Taille de bloc (bits)</th>
+      <th scope="col">Spécification</th>
+    </tr>
+    <tr>
+      <th scope="row">SHA-1</th>
+      <td>160</td>
+      <td>512</td>
+      <td>
+        <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+          >FIPS 180-4</a
+        >, section 6.1
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">SHA-256</th>
+      <td>256</td>
+      <td>512</td>
+      <td>
+        <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+          >FIPS 180-4</a
+        >, section 6.2
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">SHA-384</th>
+      <td>384</td>
+      <td>1024</td>
+      <td>
+        <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+          >FIPS 180-4</a
+        >, section 6.5
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">SHA-512</th>
+      <td>512</td>
+      <td>1024</td>
+      <td>
+        <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+          >FIPS 180-4</a
+        >, section 6.4
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 > [!WARNING]
-> Cet algorithme est maintenant considéré comme vulnérable et ne doit pas être utilisé pour des applications cryptographiques.
-
-### SHA-256
-
-Cet algorithme est spécifié dans [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), section 6.2, et produit un résultat de 256 bits de long.
-
-### SHA-384
-
-Cet algorithme est spécifié dans [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), section 6.5, et produit un résultat de 384 bits de long.
-
-### SHA-512
-
-Cet algorithme est spécifié dans [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), section 6.4, et produit un résultat de 512 bits de long.
+> SHA-1 est désormais considéré comme vulnérable et ne doit pas être utilisé pour des applications cryptographiques.
 
 > [!NOTE]
-> Si vous cherchez à créer un condensé pour authentifié un message ([HMAC](/fr/docs/Glossary/HMAC)), vous aurez plutôt besoin de [SubtleCrypto.sign()](/fr/docs/Web/API/SubtleCrypto/sign#HMAC).
+> Si vous cherchez à créer un code d'authentification de message à clé ([HMAC](/fr/docs/Glossary/HMAC)), vous devez utiliser {{domxref("SubtleCrypto.sign()", "SubtleCrypto.sign()")}}.
 
 ## Exemples
 
-### Exemple basique
+Pour découvrir d'autres exemples d'utilisation de l'API `digest()`, consultez [Utiliser SubtleCrypto à des fins non cryptographiques](/fr/docs/Web/API/Web_Crypto_API/Non-cryptographic_uses_of_subtle_crypto).
 
-Cet exemple encode un message, puis calcule le condensé avec SHA-256, enfin affiche la longueur du résultat.
+### Exemple simple
+
+Cet exemple encode un message, calcule son condensat SHA-256, puis affiche la longueur du condensat :
 
 ```js
 const text =
-  "Un obscur message venant du le système S-K, votre majesté. Ses habitants le nomment la planète Terre.";
+  "An obscure body in the S-K System, your majesty. The inhabitants refer to it as the planet Earth.";
 
 async function digestMessage(message) {
   const encoder = new TextEncoder();
   const data = encoder.encode(message);
-  const hash = await crypto.subtle.digest("SHA-256", data);
+  const hash = await window.crypto.subtle.digest("SHA-256", data);
   return hash;
 }
 
-const digestBuffer = await digestMessage(text);
-console.log(digestBuffer.byteLength);
+digestMessage(text).then((digestBuffer) =>
+  console.log(digestBuffer.byteLength),
+);
 ```
 
-### Convertir un condensé vers une chaîne hexadécimale
+### Convertir un condensat en chaîne hexadécimale
 
-Le condensé est retourné sous forme d'un `ArrayBuffer`, mais la comparaison et l'affichage se fait souvent avec des chaînes hexadécimales. Cet exemple calcule un condensé puis converti l'`ArrayBuffer` vers une chaîne hexadécimale.
+Le condensat est retourné sous forme d'`ArrayBuffer`, mais on le représente souvent sous forme de chaîne hexadécimale pour le comparer ou l'afficher.
+Cet exemple calcule un condensat, puis convertit l'`ArrayBuffer` en chaîne hexadécimale :
 
 ```js
 const text =
-  "Un obscur message venant du le système S-K, votre majesté. Ses habitants le nomment la planète Terre.";
+  "An obscure body in the S-K System, your majesty. The inhabitants refer to it as the planet Earth.";
 
 async function digestMessage(message) {
-  const msgUint8 = new TextEncoder().encode(message); // encode comme (utf-8) Uint8Array
-  const hashBuffer = await crypto.subtle.digest("SHA-256", msgUint8); // fait le condensé
-  const hashArray = Array.from(new Uint8Array(hashBuffer)); // convertit le buffer en tableau d'octet
-  const hashHex = hashArray
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join(""); // convertit le tableau en chaîne hexadélimale
+  const msgUint8 = new TextEncoder().encode(message); // encoder en Uint8Array (UTF-8)
+  const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgUint8); // calculer le condensat du message
+  const hashHex = new Uint8Array(hashBuffer).toHex(); // convertir l’ArrayBuffer en chaîne hexadécimale
   return hashHex;
 }
 
-const digestHex = await digestMessage(text);
-console.log(digestHex);
+digestMessage(text).then((digestHex) => console.log(digestHex));
+```
+
+L'exemple ci-dessus utilise {{jsxref("Uint8Array.toHex()")}}, disponible depuis 2025.
+Pour prendre en charge les navigateurs plus anciens, vous pouvez utiliser l'alternative suivante :
+
+```js
+const text =
+  "An obscure body in the S-K System, your majesty. The inhabitants refer to it as the planet Earth.";
+
+async function digestMessage(message) {
+  const msgUint8 = new TextEncoder().encode(message); // encoder en Uint8Array (UTF-8)
+  const hashBuffer = await window.crypto.subtle.digest("SHA-256", msgUint8); // calculer le condensat du message
+  if (Uint8Array.prototype.toHex) {
+    // Utiliser toHex si cette méthode est prise en charge.
+    return new Uint8Array(hashBuffer).toHex(); // convertir l’ArrayBuffer en chaîne hexadécimale
+  }
+  // Si toHex() n’est pas prise en charge, utiliser une autre implémentation.
+  const hashArray = Array.from(new Uint8Array(hashBuffer)); // convertir le buffer en tableau d’octets
+  const hashHex = hashArray
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join(""); // convertir les octets en chaîne hexadécimale
+  return hashHex;
+}
+
+digestMessage(text).then((digestHex) => console.log(digestHex));
 ```
 
 ## Spécifications
@@ -108,5 +175,7 @@ console.log(digestHex);
 
 ## Voir aussi
 
-- [(en) Chromium secure origins specification](https://www.chromium.org/Home/chromium-security/prefer-secure-origins-for-powerful-new-features)
-- [(en) FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) spécifie les algorithmes de condensé de la famille SHA.
+- [Utiliser SubtleCrypto à des fins non cryptographiques](/fr/docs/Web/API/Web_Crypto_API/Non-cryptographic_uses_of_subtle_crypto)
+- [Spécification Chromium sur les origines sécurisées](https://www.chromium.org/Home/chromium-security/prefer-secure-origins-for-powerful-new-features/)
+- [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) définit la famille des algorithmes de condensat SHA.
+- {{jsxref("Uint8Array.toHex()")}}
