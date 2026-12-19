@@ -3,30 +3,37 @@ title: "Window: devicePixelRatio プロパティ"
 short-title: devicePixelRatio
 slug: Web/API/Window/devicePixelRatio
 l10n:
-  sourceCommit: ca9bb43c4a253d0bba3d355a7d243e1f2b6fe8ef
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef}}
+{{APIRef("CSSOM view API")}}
 
-**`devicePixelRatio`** は {{domxref("Window")}} インターフェイスのプロパティで、現在のディスプレイ機器における CSS ピクセルの解像度と物理ピクセルの解像度の比を返します。
+**`devicePixelRatio`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、現在のディスプレイ機器における CSS ピクセルの解像度と物理ピクセルの解像度の比を返します。
 
-これは 1 物理ピクセルの大きさに対する 1 CSS ピクセルの大きさの比率と考えることもできます。もっと簡単に言うと、 1 つの CSS ピクセルが実際にはいくつの物理ピクセルで表示されるかという値です。
+これは 1 物理ピクセルの大きさに対する 1 CSS ピクセルの大きさの比率と考えることもできます。
+もっと簡単に言うと、 1 つの CSS ピクセルが実際にはいくつの物理ピクセルで表示されるかという値です。
+
+ページのズームは `devicePixelRatio` の値に影響します。ページをズームイン（拡大）すると CSS ピクセルのサイズが大きくなるため、`devicePixelRatio` の値も大きくなります。
+ピンチズームは CSS ピクセルのサイズを変えずにページを拡大するため、`devicePixelRatio` に影響しません。
 
 これは一般的なディスプレイと、HiDPI (高 DPI) や Retina のように同じ大きさのオブジェクトを描画するのにより多くのピクセルを使って鮮明さを得ているディスプレイとの差異を扱うのに便利です。
 
-{{domxref("Window.matchMedia", "window.matchMedia()")}} を使うと、`devicePixelRatio` の値の変化（例えば、ユーザーが異なるピクセル解像度の画面へウィンドウをドラッグした時など）を検知することができます。[後述の例](#画面解像度や拡大率の変化の監視)を参照して下さい。
+{{domxref("Window.matchMedia", "window.matchMedia()")}} を使うと、`devicePixelRatio` の値の変化（例えば、ユーザーが異なるピクセル解像度の画面へウィンドウをドラッグした時など）を検知することができます。
+[後述の例](#画面解像度や拡大率の変化の監視)を参照して下さい。
 
-### 値
+## 値
 
-倍精度浮動小数点の値であり、 CSS ピクセル解像度に対するディスプレイの物理的なピクセル解像度の比率を表します。この値が 1 であることは、それが伝統的な 96 DPI (プラットフォームによっては 76 DPI) であることを意味し、2 であることは、HiDPI や Retina のディスプレイであると考えられます。
+倍精度浮動小数点の値であり、CSS ピクセル解像度に対するディスプレイの物理的なピクセル解像度の比率を表します。この値が 1 であることは、それが伝統的な 96 DPI であることを意味し、2 であることは、HiDPI や Retina のディスプレイであると考えられます。
 
-他の値が返される場合もあります。解像度が異常に低い画面の場合もあるし、標準である 96DPI の 2 倍よりも高いピクセル密度を持つ画面の場合に返される値が多いかもしれません。現行のモバイル端末の画面は、物理的なサイズが小さくても解像度が高いため、多くの場合 `devicePixelRatio` の値は 2 より大きくなります。
+他の値が返される場合もあります。解像度が異常に低い画面の場合もあれば、標準である 96 DPI の 2 倍よりも高いピクセル密度を持つ画面の場合もあります。
+現行のモバイル端末の画面は、物理的なサイズが小さくても解像度が高いため、多くの場合 `devicePixelRatio` の値は 2 より大きくなります。
 
 ## 例
 
 ### `<canvas>` の解像度の補正
 
-Retina 画面では {{htmlelement("canvas")}} がぼやけて見えることがあるでしょう。 `window.devicePixelRatio` を使うことで、鮮明に表示するために必要なピクセル密度を調べます。
+Retina 画面では {{htmlelement("canvas")}} がぼやけて見えることがあるでしょう。
+`window.devicePixelRatio` を使うことで、鮮明に表示するために必要なピクセル密度を調べます。
 
 #### HTML
 
@@ -55,7 +62,7 @@ ctx.scale(scale, scale);
 
 ctx.fillStyle = "#bada55";
 ctx.fillRect(10, 10, 300, 300);
-ctx.fillStyle = "#ffffff";
+ctx.fillStyle = "white";
 ctx.font = "18px Arial";
 ctx.textAlign = "center";
 ctx.textBaseline = "middle";
@@ -67,7 +74,7 @@ const textString = "I love MDN";
 ctx.fillText(textString, x, y);
 ```
 
-[![この画像は、Retina ディスプレイにおける異なる値の影響を表すものです。](devicepixelratio_diff.png)](devicepixelratio_diff.png)
+![この画像は、Retina ディスプレイにおける異なる値の影響を表すものです。](devicepixelratio_diff.png)
 
 ### 画面解像度や拡大率の変化の監視
 
@@ -81,8 +88,8 @@ ctx.fillText(textString, x, y);
     この例により、ページをズームインまたはズームアウトすること
     (または異なる表示倍率の画面にページを移動させること) の
     <code>devicePixelRatio</code> プロパティに与える影響がわかります。
-    どのようなことが起こるか、試してみましょう！
   </p>
+  <p>どのようなことが起こるか、試してみましょう！</p>
 </div>
 <div id="output"></div>
 ```
@@ -92,15 +99,15 @@ ctx.fillText(textString, x, y);
 ```css
 body {
   font:
-    22px arial,
+    22px "Arial",
     sans-serif;
 }
 
 #container {
-  border: 2px solid #22d;
+  border: 2px solid #2222dd;
   margin: 1rem auto;
   padding: 1rem;
-  background-color: #a9f;
+  background-color: #aa99ff;
 }
 ```
 
@@ -110,16 +117,14 @@ body {
 
 `media` 変数は {{domxref("MediaQueryList")}} オブジェクトで、メディアクエリー文字列で初期化されます。文書に対して `mqString` を実行した結果が変更されると、`media` オブジェクトの `change` イベントが発生し、新しい解像度がログ出力されます。
 
-解決方法が変更されるたびに、例えば新しい解決方法に基づいて新しいメディアクエリーを作成し、新しい `MediaQueryList` インスタンスを作成しなければならないことに注意してください。
+解像度が変わるたびに、例えば新しい解像度に基づいて新しいメディアクエリーを作成し、新しい `MediaQueryList` インスタンスを作成しなければならないことに注意してください。
 
 ```js
 let remove = null;
 const output = document.querySelector("#output");
 
 const updatePixelRatio = () => {
-  if (remove != null) {
-    remove();
-  }
+  remove?.();
   const mqString = `(resolution: ${window.devicePixelRatio}dppx)`;
   const media = matchMedia(mqString);
   media.addEventListener("change", updatePixelRatio);
@@ -151,5 +156,5 @@ updatePixelRatio();
 
 - [メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries)
 - [メディアクエリーの使用](/ja/docs/Web/CSS/Guides/Media_queries/Using)
-- [CSS の `resolution` メディア特性](/ja/docs/Web/CSS/Reference/At-rules/@media/resolution)
+- {{cssxref("@media/resolution")}}
 - {{cssxref("image-resolution")}} プロパティ

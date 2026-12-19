@@ -3,19 +3,20 @@ title: "Window: frameElement プロパティ"
 short-title: frameElement
 slug: Web/API/Window/frameElement
 l10n:
-  sourceCommit: 44c4ec928281dc2d7c5ea42b7d2c74a2013f16ac
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{ApiRef}}
+{{ApiRef("HTML DOM")}}
 
-**`Window.frameElement`** プロパティは、（{{HTMLElement("iframe")}} や {{HTMLElement("object")}} のような）ウィンドウが埋め込まれた要素を返します。
+**`frameElement`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、（{{HTMLElement("iframe")}} や {{HTMLElement("object")}} のような）ウィンドウが埋め込まれた要素を返します。
 
 > [!NOTE]
-> このプロパティの名前にもかかわらず、これは{{HTMLElement("object")}}、{{HTMLElement("iframe")}}、または [\<embed>](/ja/docs/Web/HTML/Reference/Elements/embed)を含むすべての埋め込みポイント内に埋め込まれた文書の役に立ちます。
+> プロパティは名前にかかわらず、これは {{HTMLElement("object")}}、{{HTMLElement("iframe")}}、{{HTMLElement("embed")}} を含むすべての埋め込みポイント内に埋め込まれた文書を対象に動作します。
 
 ## 値
 
-ウィンドウが埋め込まれている要素。ウィンドウが別の文書に埋め込まれていない場合、または埋め込まれている文書の{{glossary("origin", "オリジン")}}が異なる場合、値は [`null`](/ja/docs/Web/JavaScript/Reference/Operators/null) になります。
+ウィンドウが埋め込まれている要素。
+ウィンドウが別の文書に埋め込まれていない場合、または埋め込まれている文書の{{glossary("origin", "オリジン")}}が異なる場合、値は [`null`](/ja/docs/Web/JavaScript/Reference/Operators/null) になります。
 
 ## 例
 
