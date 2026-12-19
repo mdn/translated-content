@@ -1,8 +1,9 @@
 ---
-title: <display-box>
+title: "`<display-box>` データ型"
+short-title: <display-box>
 slug: Web/CSS/Reference/Values/display-box
 l10n:
-  sourceCommit: f69b6693212029ce4b9fa0c753729044577af548
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
 これらのキーワードは、要素が表示ボックスを作るかどうかを定義します。
@@ -12,9 +13,9 @@ l10n:
 有効な `<display-box>` の値は以下のとおりです。
 
 - `contents`
-  - : これらの要素は自身のために特定のボックスを生成しません。擬似ボックスやその子ボックスで置き換えられます。なお、 CSS Display Level 3 仕様書では、 `contents` の値が「普通ではない要素」 — 置換要素のように、 CSS ボックスの純粋な概念に従って表示されない要素に影響する方法を定義しています。詳しくは [Appendix B: Effects of display: contents on Unusual Elements](https://drafts.csswg.org/css-display/#unbox) を参照してください。
+  - : これらの要素は自身のために特定のボックスを生成しません。擬似ボックスや子ボックスで置き換えられます。なお、CSS Display Level 3 仕様書では、`contents` の値が「通常とは異なる要素」—置換要素のように、CSS ボックスモデルの概念だけでは描画されない要素—にどう影響するかを定義しています。詳しくは [Appendix B: Effects of display: contents on Unusual Elements](https://drafts.csswg.org/css-display/#unbox) を参照してください。
 
-    _ブラウザーのバグにより、現在のところ、この値を使用するとアクセシビリティツリーから要素を削除します。 — 読み上げソフトは中に何があるかを見ません。詳しくは後述の[アクセシビリティ](#アクセシビリティ)の節をご覧ください。_
+    _現在のブラウザーのバグにより、この値を指定した要素がアクセシビリティツリーから削除されることがあります。そのため、スクリーンリーダーはその要素の内容を読み上げません。詳しくは後述の[アクセシビリティ](#アクセシビリティ)の節をご覧ください。_
 
 - `none`
   - : 要素の表示を無くし、レイアウトに影響を与えなくなります (文書は要素が存在しないかのように表示されます)。すべての子孫要素も表示がなくなります。
@@ -22,10 +23,10 @@ l10n:
 
 ## アクセシビリティ
 
-多くのブラウザーの現在の実装では、[アクセシビリティツリー](/ja/docs/Learn_web_development/Core/Accessibility/What_is_accessibility#accessibility_apis)から `display` の値が `contents` である要素を削除します。これにより、その要素は — また、一部の版のブラウザーではその子孫要素も — 読み上げ技術で読み上げられなくなります。これは [CSSWG 仕様書](https://drafts.csswg.org/css-display/#the-display-properties)によれば、正しくない動作です。
+現在、多くのブラウザーでは、`display` の値が `contents` の要素を[アクセシビリティツリー](/ja/docs/Learn_web_development/Core/Accessibility/What_is_accessibility#accessibility_apis)から削除します。これにより、その要素と、一部のブラウザーのバージョンではその子孫要素も、読み上げ技術で読み上げられなくなります。[CSSWG 仕様書](https://drafts.csswg.org/css-display/#the-display-properties)によれば、これは正しくない動作です。
 
-- [More accessible markup with display: contents | Hidde de Vries](https://hidde.blog/more-accessible-markup-with-display-contents/)
-- [Display: Contents Is Not a CSS Reset | Adrian Roselli](https://adrianroselli.com/2018/05/display-contents-is-not-a-css-reset.html)
+- [More accessible markup with display: contents | Hidde de Vries](https://hidde.blog/more-accessible-markup-with-display-contents/)<sup>(英語)</sup>
+- [Display: Contents Is Not a CSS Reset | Adrian Roselli](https://adrianroselli.com/2018/05/display-contents-is-not-a-css-reset.html)<sup>(英語)</sup>
 
 ## 形式文法
 
@@ -33,15 +34,15 @@ l10n:
 
 ## 例
 
-最初の例では、 secret クラスの段落に `display: none` を設定します。ボックスとその内容は表示されなくなります。
+最初の例では、`secret` クラスの段落に `display: none` を設定します。ボックスとその内容は表示されなくなります。
 
 ### display: none
 
 #### HTML
 
 ```html
-<p>Visible text</p>
-<p class="secret">Invisible text</p>
+<p>表示されるテキスト</p>
+<p class="secret">表示されないテキスト</p>
 ```
 
 #### CSS
@@ -58,13 +59,13 @@ p.secret {
 
 ### display: contents
 
-この例では、外側の {{htmlelement("div")}} が 2 ピクセルの赤い境界線と 300px の幅を持っています。しかし、 `display: contents` も指定されているので、この `<div>` は表示されず、境界線や幅は適用されなくなり、子要素は親要素が存在しなかったかのように表示されます。
+この例では、外側の {{htmlelement("div")}} に 2 ピクセルの赤い境界線と 300px の幅を指定しています。しかし、`display: contents` も指定されているため、この `<div>` のボックスは生成されず、境界線や幅も適用されません。子要素は、親要素が存在しなかったかのように表示されます。
 
 #### HTML
 
 ```html
 <div class="outer">
-  <div>Inner div.</div>
+  <div>内部の div 要素</div>
 </div>
 ```
 
@@ -103,5 +104,5 @@ p.secret {
   - {{CSSxRef("&lt;display-internal&gt;")}}
   - {{CSSxRef("&lt;display-legacy&gt;")}}
 
-- [Display: Contents Is Not a CSS Reset | Adrian Roselli](https://adrianroselli.com/2018/05/display-contents-is-not-a-css-reset.html)
-- [More accessible markup with display: contents](https://hidde.blog/more-accessible-markup-with-display-contents/) (Hidde de Vries, 2018)
+- [Display: Contents Is Not a CSS Reset | Adrian Roselli](https://adrianroselli.com/2018/05/display-contents-is-not-a-css-reset.html)<sup>(英語)</sup>
+- [More accessible markup with display: contents](https://hidde.blog/more-accessible-markup-with-display-contents/)<sup>(英語)</sup> (Hidde de Vries, 2018)
