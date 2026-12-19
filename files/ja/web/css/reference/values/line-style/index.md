@@ -1,12 +1,12 @@
 ---
-title: CSS `<line-style>` データ型
+title: "`<line-style>` データ型"
 short-title: <line-style>
 slug: Web/CSS/Reference/Values/line-style
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: e9c03ba87f9ff4123150d8f7dc457bd546bdab83
 ---
 
-**`<line-style>`** {{glossary("enumerated", "列挙値")}}型は、線のスタイル、または線がないことを定義するキーワード値を表します。 `<line-style>` キーワード値は、[境界](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders)や[段組み](/ja/docs/Web/CSS/Guides/Multicol_layout)の以下の個別指定プロパティで用いられます。
+**`<line-style>`** {{glossary("enumerated", "列挙値")}}型は、線のスタイルまたは線がないことを定義するキーワード値を表します。これらの値は、[境界](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders)および[隙間装飾](/ja/docs/Web/CSS/Guides/Gaps)の以下の個別指定プロパティと一括指定プロパティで使用されます。
 
 - {{cssxref("border")}}, {{cssxref("border-style")}}
 - {{cssxref("border-block")}}, {{cssxref("border-block-style")}}
@@ -20,6 +20,7 @@ l10n:
 - {{cssxref("border-right")}}, {{cssxref("border-right-style")}}
 - {{cssxref("border-top")}}, {{cssxref("border-top-style")}}
 - {{cssxref("column-rule")}}, {{cssxref("column-rule-style")}}
+- {{cssxref("row-rule")}}, {{cssxref("row-rule-style")}}
 
 ## 構文
 
@@ -28,9 +29,9 @@ l10n:
 `<line-style>` 列挙型は、以下に挙げた値のうちの一つを使用して指定します。
 
 - `none`
-  - : 線を表示しません。幅の値を指定しても、線の幅の計算値は `0` です。表のセルと境界線が折りたたまれている場合、 `none` の値の優先順位が最も低くなります。他にも競合する境界線が設定されている場合は、それが表示されます。 `none` 値は `hidden` に似ています。
+  - : 線を表示しません。幅の値を指定しても、線幅の[使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)は `0` です。表のセルと境界線が折りたたまれている場合、`none` の優先順位が最も低くなります。他にも競合する境界線が設定されている場合は、それが表示されます。`none` 値は `hidden` に似ています。
 - `hidden`
-  - : 線を表示しません。幅の値を指定しても、線の幅の計算値は `0` です。表のセルと境界線が折りたたまれている場合、 `hidden` 値が最も優先されます。他にも競合する境界線が設定されている場合、その境界線は表示されません。 `hidden` 値は `none` と似ていますが、 `hidden` は輪郭線スタイルには有効な値ではありません。
+  - : 線を表示しません。幅の値を指定しても、線幅の[使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)は `0` です。表のセルと境界線が折りたたまれている場合、`hidden` の優先順位が最も高くなります。他にも競合する境界線が設定されている場合、その境界線は表示されません。`hidden` 値は `none` に似ていますが、輪郭線スタイルには使用できません。
 - `dotted`
   - : 連続した丸い点を表示します。ドットの半径は、線の幅の計算値の半分です。ドットの間隔は仕様では定義されておらず、実装によって異なります。
 - `dashed`
@@ -49,7 +50,7 @@ l10n:
   - : 要素がエンボス加工されて現れるように境界線を表示します。この値は `inset` の反対です。 {{cssxref("border-collapse")}} を `collapsed` に設定した表セルに適用すると、この値は `ridge` のように動作します。
 
 > [!NOTE]
-> `<outline-style>` は {{cssxref("outline")}} および {{cssxref("outline-style")}} プロパティの値の型として使用されます。`<line-style>` と似ていますが、 `hidden` に対応しておらず、`auto` 値を使用しません。 `auto` を設定すると、ユーザーエージェントが定義した `<line-style>` の値が使用されます。
+> `<outline-style>` は {{cssxref("outline")}} および {{cssxref("outline-style")}} プロパティの値の型として使用されます。`<line-style>` と似ていますが、`hidden` に対応しておらず、`auto` 値を含みます。`auto` を指定すると、ユーザーエージェントが定義した `<line-style>` 値が使用されます。
 
 ## 形式文法
 
@@ -61,7 +62,7 @@ l10n:
 
 ### 線スタイルの定義
 
-この例では、すべての `<line-style>` 値を CSS の {{cssxref("border-style")}} と {{cssxref("column-rule-style")}} プロパティの値として表示させます。
+この例では、すべての `<line-style>` 値を CSS の {{cssxref("border-style")}} と {{cssxref("column-rule-style")}} プロパティの値として表示します。
 
 #### HTML
 
@@ -267,6 +268,8 @@ for (const c of colors) {
 
 ## 関連情報
 
+- {{cssxref("line-width")}} データ型
 - [CSS 背景と境界](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders)モジュール
 - [CSS 基本ユーザーインターフェイス](/ja/docs/Web/CSS/Guides/Basic_user_interface)モジュール
+- [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール
 - [CSS 段組みレイアウト](/ja/docs/Web/CSS/Guides/Multicol_layout)モジュール
