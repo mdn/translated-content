@@ -1,11 +1,14 @@
 ---
-title: text-decoration-skip-ink
+title: "`text-decoration-skip-ink` プロパティ"
+short-title: text-decoration-skip-ink
 slug: Web/CSS/Reference/Properties/text-decoration-skip-ink
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`text-decoration-skip-ink`** は [CSS](/ja/docs/Web/CSS) のプロパティで、上線や下線が文字のアセンダーやディセンダーを通過するときにどのように引くのかを指定します。
+
+`text-decoration-skip-ink` は {{cssxref("text-decoration")}} 一括指定の一部ではありません。
 
 {{InteractiveExample("CSS デモ: text-decoration-skip-ink")}}
 
@@ -34,8 +37,6 @@ p {
 }
 ```
 
-`text-decoration-skip-ink` は {{cssxref("text-decoration")}} 一括指定の一部ではありません。
-
 ## 構文
 
 ```css
@@ -53,6 +54,8 @@ text-decoration-skip-ink: unset;
 ```
 
 ### 値
+
+このプロパティは、次のキーワード値のいずれかで指定します。
 
 - `none`
   - : 下線と上線は、アセンダーとディセンダーの部分を含め、テキストコンテンツの全体に渡って引かれます。

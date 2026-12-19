@@ -1,11 +1,14 @@
 ---
-title: outline-width
+title: "`outline-width` プロパティ"
+short-title: outline-width
 slug: Web/CSS/Reference/Properties/outline-width
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 [CSS](/ja/docs/Web/CSS) の **`outline-width`** プロパティは、要素の輪郭線の太さを設定します。輪郭線とは要素の周りに描かれる線のことで、 {{cssxref("border")}} よりも外側です。
+
+輪郭線の見た目を定義する場合は、たいてい一括指定プロパティの {{cssxref("outline")}} を使用したほうが便利です。
 
 {{InteractiveExample("CSS デモ: outline-width")}}
 
@@ -42,8 +45,6 @@ outline-width: thick;
 }
 ```
 
-たいていの場合、輪郭線の見た目を定義するときは一括指定プロパティ {{cssxref("outline")}} を使ったほうが便利です。
-
 ## 構文
 
 ```css
@@ -64,18 +65,12 @@ outline-width: revert-layer;
 outline-width: unset;
 ```
 
-`outline-width` プロパティは、以下に挙げた値のうちの一つで指定します。
-
 ### 値
 
-- {{cssxref("&lt;length&gt;")}}
-  - : 輪郭線の太さを `<length>` で指定します。
-- `thin`
-  - : ユーザーエージェントに依存します。Firefox のようなデスクトップブラウザーでは、通常は `1px` です。
-- `medium`
-  - : ユーザーエージェントに依存します。Firefox のようなデスクトップブラウザーでは、通常は `3px` です。
-- `thick`
-  - : ユーザーエージェントに依存します。Firefox のようなデスクトップブラウザーでは、通常は `5px` です。
+このプロパティは、1 個の `<line-width>` 値で指定します。
+
+- {{cssxref("&lt;line-width&gt;")}}
+  - : 輪郭線の幅を、負でない具体的な {{cssxref("&lt;length&gt;")}} または `thin`、`medium`、`thick` のキーワードで定義します。デフォルト値は `medium` です。
 
 ## 公式定義
 
