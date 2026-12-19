@@ -141,7 +141,7 @@ Notez que `no-cache` ne signifie pas «&nbsp;ne pas mettre en cache&nbsp;». `no
 > La directive `no-cache` ne garantit pas la revalidation pour les navigations dans l'historique — telles que celles effectuées à l'aide du bouton <kbd>Retour</kbd>.
 > Si le cache arrière/avant ({{Glossary("bfcache")}}) est utilisé, le navigateur restaure un instantané de la page sans revalidation.
 > Même lorsque le cache arrière/avant n'est pas utilisé, le navigateur peut quand même servir la réponse mise en cache sans revalidation.
-> Cela est [autorisé par la spécification <sup>(angl.)</sup>](https://httpwg.org/specs/rfc7234.html#history.lists), car les navigations dans l'historique sont généralement considérées comme la restauration d'un instantané d'une session historique et non comme une nouvelle requête pour une page précédemment visitée.
+> C'est [autorisé par la spécification <sup>(angl.)</sup>](https://httpwg.org/specs/rfc7234.html#history.lists), car les navigations dans l'historique sont généralement considérées comme la restauration d'un instantané d'une session historique et non comme une nouvelle requête pour une page précédemment visitée.
 
 #### `must-revalidate`
 
@@ -185,7 +185,7 @@ La directive `private` doit être ajoutée pour le contenu personnalisé, notamm
 
 Si `private` est oubliée pour une réponse avec du contenu personnalisé, cette réponse peut être enregistrée dans un cache partagé et finir par être réutilisée pour plusieurs personnes, causant ainsi une fuite d'informations personnelles.
 
-Vous devez également définir `private` sur les réponses qui incluent un [nombre unique de Content Security Policy (CSP)](/fr/docs/Web/HTTP/Guides/CSP#nonces). Comme les caches partagés n'évitent pas automatiquement la mise en cache des réponses avec des nonces, omettre `private` peut entraîner la diffusion du même nombre unique à plusieurs utilisateur·ice·s, contournant ainsi la protection XSS.
+Vous devez également définir `private` sur les réponses qui incluent un [nombre unique de Content Security Policy (CSP)](/fr/docs/Web/HTTP/Guides/CSP#nombres_uniques). Comme les caches partagés n'évitent pas automatiquement la mise en cache des réponses avec des nombres uniques, omettre `private` peut entraîner la diffusion du même nombre unique à plusieurs utilisateur·ice·s, contournant ainsi la protection XSS.
 
 #### `public`
 
