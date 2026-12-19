@@ -21,7 +21,7 @@ l10n:
 - [JavaScript フレームワークとライブラリー](/ja/docs/Learn_web_development/Core/Frameworks_libraries)
 - 関連用語集
   - {{Glossary("SPA")}}
-- Popular SPA frameworks:
+- 代表的な SPA フレームワーク
   - [React](https://react.dev/)
   - [Angular](https://angular.dev/)
   - [Vue.JS](https://vuejs.org/)
