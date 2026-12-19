@@ -1,8 +1,9 @@
 ---
-title: <frequency>
+title: "`<frequency>` データ型"
+short-title: <frequency>
 slug: Web/CSS/Reference/Values/frequency
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
 **`<frequency>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、話し声の高さなどの周波数の値を表します。今のところ、どの CSS プロパティでも使われていません。
