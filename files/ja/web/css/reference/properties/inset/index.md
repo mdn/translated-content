@@ -1,13 +1,16 @@
 ---
-title: inset
+title: "`inset` プロパティ"
+short-title: inset
 slug: Web/CSS/Reference/Properties/inset
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
-**`inset`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 {{cssxref("top")}}, {{cssxref("right")}}, {{cssxref("bottom")}}, {{cssxref("left")}} に対応する一括指定です。これは {{cssxref("margin")}} の一括指定における複数値の場合と同じ構文です。
+**`inset`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、{{cssxref("top")}}、{{cssxref("right")}}、{{cssxref("bottom")}}、{{cssxref("left")}} の各プロパティに対応します。{{cssxref("margin")}} の一括指定と同じ複数値の構文です。
 
-この{{glossary("inset properties", "インセットプロパティ")}}は、 `inset` を含め、位置指定されていない要素には効果がありません。
+これらの{{glossary("inset properties", "インセットプロパティ")}}は、`inset` を含め、位置指定されていない要素には効果がありません。
+
+このプロパティは [CSS 論理的プロパティと値](/ja/docs/Web/CSS/Guides/Logical_properties_and_values)モジュールの一部ですが、論理的なオフセットを定義するものではありません。要素の書字方向、方向性、テキストの向きに関係なく、物理的なオフセットを定義します。
 
 {{InteractiveExample("CSS デモ: inset")}}
 
@@ -61,8 +64,6 @@ inset: 0;
 }
 ```
 
-これは [CSS 論理的プロパティと値](/ja/docs/Web/CSS/Guides/Logical_properties_and_values)の仕様書で定義されているものですが、論理的なオフセットを定義するものではありません。これは物理的なオフセットであり、要素の書字方向やテキストの向きには関係がありません。
-
 ## 構成要素のプロパティ
 
 このプロパティは、以下の CSS プロパティの一括指定です。
@@ -100,7 +101,7 @@ inset: unset;
 
 ### 値
 
-`inset` プロパティは {{cssxref("left")}} プロパティと同じ値を取ります。
+`inset` プロパティは {{cssxref("top")}} プロパティと同じ値を取ります。
 
 ## 公式定義
 

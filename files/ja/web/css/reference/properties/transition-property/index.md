@@ -1,11 +1,14 @@
 ---
-title: transition-property
+title: "`transition-property` プロパティ"
+short-title: transition-property
 slug: Web/CSS/Reference/Properties/transition-property
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`transition-property`** は [CSS](/ja/docs/Web/CSS) のプロパティで、[トランジション効果](/ja/docs/Web/CSS/Guides/Transitions/Using)を適用する CSS プロパティを指定します。
+
+一括指定プロパティ（例えば {{cssxref("background")}}）を指定すると、アニメーション可能な個別指定サブプロパティすべてにもトランジションが適用されます。
 
 {{InteractiveExample("CSS デモ: transition-property")}}
 
@@ -48,8 +51,6 @@ transition-property: none;
   margin-right: 40%;
 }
 ```
-
-一括指定プロパティ（例えば {{cssxref("background")}}）を指定すると、その個別指定のサブプロパティすべてをアニメーションさせることができます。
 
 ## 構文
 
