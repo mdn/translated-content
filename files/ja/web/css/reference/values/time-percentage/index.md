@@ -1,11 +1,12 @@
 ---
-title: <time-percentage>
+title: "`<time-percentage>` データ型"
+short-title: <time-percentage>
 slug: Web/CSS/Reference/Values/time-percentage
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-**`<time-percentage>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、 {{Cssxref("time")}} または {{Cssxref("percentage")}} が取りうる値を表します。
+**`<time-percentage>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、{{Cssxref("time")}} または {{Cssxref("percentage")}} のいずれかの値を表します。
 
 ## 構文
 

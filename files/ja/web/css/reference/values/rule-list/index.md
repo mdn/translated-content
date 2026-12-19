@@ -1,5 +1,5 @@
 ---
-title: CSS `<rule-list>` データ型
+title: "`<rule-list>` データ型"
 short-title: <rule-list>
 slug: Web/CSS/Reference/Values/rule-list
 l10n:
@@ -12,7 +12,7 @@ l10n:
 
 ## 構文
 
-`<rule-list>` は、**0個以上**の要素の並びとして定義されます。
+`<rule-list>` は、**0 個以上**の要素の並びとして定義されます。
 
 - **スタイルルール** （例: `p { color: red; }`）
 - **修飾アットルール** （例: `@media (width < 600px) { ... }`）
@@ -73,7 +73,7 @@ h1 {
 
 ### `<rule-list>` 内の無効なルール
 
-不正なトークンの並び（`!invalid-rule`）は、パーサーによって無視されます。残りのルールは、有効な `<rule-list>` を形成しています。
+不正なトークンの並び (`!invalid-rule`) は、パーサーによって無視されます。残りのルールは、有効な `<rule-list>` を形成しています。
 
 ```plain
 body {
