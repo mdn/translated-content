@@ -1,11 +1,14 @@
 ---
-title: grid-auto-rows
+title: "`grid-auto-rows` プロパティ"
+short-title: grid-auto-rows
 slug: Web/CSS/Reference/Properties/grid-auto-rows
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`grid-auto-rows`** は [CSS](/ja/docs/Web/CSS) のプロパティで、暗黙的に生成されたグリッドの行{{glossary("grid tracks", "トラック")}}またはトラックのパターンの大きさを指定します。
+
+グリッドアイテムが {{cssxref("grid-template-rows")}} で明示的に大きさが指定されていない行に配置された場合、暗黙的に{{glossary("grid", "グリッド")}}トラックが作成され、そのアイテムを保持します。これは、範囲外の行に明示的に配置した場合や、自動配置アルゴリズムによって追加の行が作成された場合に発生します。
 
 {{InteractiveExample("CSS デモ: grid-auto-rows")}}
 
@@ -59,8 +62,6 @@ grid-auto-rows: minmax(30px, auto);
   font-size: 13px;
 }
 ```
-
-グリッドアイテムが {{cssxref("grid-template-rows")}} で明示的に大きさが指定されていない行に配置された場合、暗黙的に{{glossary("grid", "グリッド")}}トラックが作成され、そのアイテムを保持します。これには、範囲外の行に明示的に配置する場合と、自動配置アルゴリズムによって追加の行が作成される場合があります。
 
 ## 構文
 

@@ -1,12 +1,14 @@
 ---
-title: CSS `:not()` 擬似クラス
+title: "`:not()` 擬似クラス"
 short-title: :not()
 slug: Web/CSS/Reference/Selectors/:not
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`:not()`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、列挙されたセレクターに一致しない要素を表します。特定の項目が選択されることを防ぐため、否定擬似クラス (_negation pseudo-class_) と呼ばれています。
+
+`:not()` 擬似クラスには、使用する前に知っておいた方が良い[クセやコツ、予想外の結果](#解説)がいくつかあります。
 
 {{InteractiveExample("CSS デモ: :not", "tabbed-shorter")}}
 
@@ -35,8 +37,6 @@ p > :not(strong, b.important) {
 </p>
 ```
 
-`:not()` 擬似クラスには、使用する前に知っておいた方が良い[クセやコツ、予想外の結果](#解説)がいくつかあります。
-
 ## 構文
 
 ```css-nolint
@@ -47,7 +47,7 @@ p > :not(strong, b.important) {
 
 ### 引数
 
-`:not()` 擬似クラスは引数として、 1 つ以上のセレクターをカンマで区切った[セレクターリスト](/ja/docs/Web/CSS/Guides/Selectors/Selector_structure#selector_list)を必要とします。このリストには[擬似要素](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-elements)を含めることはできませんが、その他の単純、複合、複雑セレクターは利用できます。
+`:not()` 擬似クラスは引数として、 1 つ以上のセレクターをカンマで区切った[セレクターリスト](/ja/docs/Web/CSS/Guides/Selectors/Selector_structure#セレクターリスト)を必要とします。このリストには[擬似要素](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-elements)を含めることはできませんが、その他の単純、複合、複雑セレクターは利用できます。
 
 ## 解説
 

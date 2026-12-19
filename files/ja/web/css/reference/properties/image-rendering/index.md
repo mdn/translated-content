@@ -1,11 +1,14 @@
 ---
-title: image-rendering
+title: "`image-rendering` プロパティ"
+short-title: image-rendering
 slug: Web/CSS/Reference/Properties/image-rendering
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`image-rendering`** は [CSS](/ja/docs/Web/CSS) のプロパティで、画像を変倍するアルゴリズムを設定します。このプロパティは要素自身に適用され、他のプロパティで設定されるあらゆる画像、子孫要素に適用されます。
+
+{{Glossary("user agent", "ユーザーエージェント")}}は、ページの作者が自然なサイズとは異なる寸法を指定したとき、画像を変倍します。変倍は、ユーザー操作（ズーム）によって発生することもあります。例えば、画像の自然なサイズが `100×100px` であって、実際の寸法が `200×200px`（または `50×50px`）であるとき、画像は `image-rendering` で指定されたアルゴリズムを使用して拡大（または縮小）されます。このプロパティは拡大/縮小されない画像には効果がありません。
 
 {{InteractiveExample("CSS デモ: image-rendering")}}
 
@@ -41,8 +44,6 @@ image-rendering: pixelated;
 }
 ```
 
-{{Glossary("user agent", "ユーザーエージェント")}}は、ページの作者が自然なサイズとは異なる寸法を指定したとき、画像を変倍します。変倍は、ユーザー操作 (ズーム) によって発生することもあります。例えば、画像の自然なサイズが `100×100px` であって、実際の寸法が `200×200px` (または `50×50px`) であるとき、画像は `image-rendering` で指定されたアルゴリズムを使用して拡大 (または縮小) されます。このプロパティは拡大/縮小されない画像には効果がありません。
-
 ## 構文
 
 ```css
@@ -61,6 +62,8 @@ image-rendering: unset;
 ```
 
 ### 値
+
+このプロパティは、次のキーワード値のいずれかを指定します。
 
 - `auto`
   - : 変倍のアルゴリズムはユーザーエージェントに依存します。バージョン 1.9 (Firefox 3.0) 以降では、Gecko は「バイリニア法」(bilinear) による再サンプリングを使用します（高品質）。
@@ -89,25 +92,25 @@ image-rendering: unset;
 
 ### 画像の変倍アルゴリズムの設定
 
-この例では、画像が 3 回繰り返され、それぞれに異なる `image-rendering` 値が適用されています。
+この例では、画像を 4 回繰り返しており、それぞれに異なる `image-rendering` 値を適用しています。
 
 ```html hidden
 <div>
   <img
     class="auto"
-    alt="緑の葉を背景にした白と黄色の花の小さな写真。画像は表示されるサイズより約 33% 縮小されています。この拡大処理が発生し、画像がぼやけて現れ、オブジェクト間の輪郭が明らかに柔らかくなっています。"
+    alt="緑の葉を背景にした白と黄色の花の小さな写真。画像は表示されるサイズより約 33% 縮小されています。この拡大処理により画像がぼやけて表示され、オブジェクト間の輪郭が明瞭に柔らかくなっています。"
     src="blumen.jpg" />
   <img
     class="smooth"
-    alt="前回の画像と同じ写真で、同時に同じだけ拡大処理されています。image-rendering プロパティの smooth 値に対応するブラウザーは、画像を最大化表示で display させます。"
+    alt="前の画像と同じ写真で、同じだけ拡大処理されています。image-rendering プロパティの smooth 値に対応するブラウザーは、画像を最大限に見栄えを高めた形で表示します。"
     src="blumen.jpg" />
   <img
     class="pixelated"
-    alt="前回の画像と同じ写真で、同時に同じだけ拡大処理されています。 image-rendering プロパティの pixelated 値に対応しているブラウザーは、画像をとてもピクセル化された状態で表示させます。個々のピクセルがはっきりと現れ、縁がはるかに鮮明になって現れます。"
+    alt="前の画像と同じ写真で、同じだけ拡大処理されています。image-rendering プロパティの pixelated 値に対応するブラウザーは、画像を非常にピクセル化された状態で表示します。個々のピクセルがはっきり見え、縁がはるかに鮮明になります。"
     src="blumen.jpg" />
   <img
     class="crisp-edges"
-    alt="前回の画像と同じ写真で、同時に同じだけ拡大処理されています。 image-rendering プロパティの crisp-edges 値に対応しているブラウザーは、画像をとてもピクセル化された状態で表示させます。この例では、 pixelated バージョンと crisp-edges バージョンでは、ほとんど認識できる差がほとんどありません。"
+    alt="前の画像と同じ写真で、同じだけ拡大処理されています。image-rendering プロパティの crisp-edges 値に対応するブラウザーは、画像を非常にピクセル化された状態で表示します。この例では、pixelated バージョンと crisp-edges バージョンの差はほとんど認識できません。"
     src="blumen.jpg" />
 </div>
 ```
@@ -140,7 +143,7 @@ img {
 
 #### 結果
 
-{{EmbedLiveSample('Setting_image_scaling_algorithms', 260, 260)}}
+{{EmbedLiveSample('画像の変倍アルゴリズムの設定', 260, 260)}}
 
 ## 仕様書
 

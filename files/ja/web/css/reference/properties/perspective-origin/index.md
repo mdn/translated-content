@@ -1,11 +1,14 @@
 ---
-title: perspective-origin
+title: "`perspective-origin` プロパティ"
+short-title: perspective-origin
 slug: Web/CSS/Reference/Properties/perspective-origin
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`perspective-origin`** は [CSS](/ja/docs/Web/CSS) のプロパティで、閲覧者の視点の位置を決めます。これは {{cssxref("perspective")}} プロパティによって「消点」として使われます。
+
+**`perspective-origin`** および {{cssxref("perspective")}} の各プロパティは、三次元空間で座標変換される子要素の親に設定します。これは、座標変換される要素自体に設定する [`perspective()`](/ja/docs/Web/CSS/Reference/Values/transform-function/perspective) 変換関数とは異なります。
 
 {{InteractiveExample("CSS デモ: perspective-origin")}}
 
@@ -97,8 +100,6 @@ perspective-origin: 500% 200%;
   transform: rotateX(-90deg) translateZ(50px);
 }
 ```
-
-**`perspective-origin`** および {{cssxref('perspective')}} の各プロパティは、三次元空間で座標変換される子の親に設定するものであり、座標変換される要素に設定される [`perspective()`](/ja/docs/Web/CSS/Reference/Values/transform-function/perspective) 変換関数とは異なります。
 
 ## 構文
 
