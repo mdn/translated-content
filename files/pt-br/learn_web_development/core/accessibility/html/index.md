@@ -274,7 +274,7 @@ Um aspecto chave da acessibilidade de controles Ui é que, por padrão, os naveg
 
 ![](button-focused-unfocused.png)
 
-Você pode apertar Enter/Return para seguir um link que está focado ou apertar um botão (nós incluimos um pouco de JavaScript para fazer os botões chamarem uma mensagem), ou começar a escrever para inserir um texto em um formulário de texto (outros elementos possuem controles diferentes, por exemplo o elemento {{htmlelement("select")}} pode ter suas opções visíveis e selecionáveis utilizando as teclas de flecha para cima e para baixo.
+Você pode apertar Enter/Return para seguir um link que está focado ou apertar um botão (nós incluímos um pouco de JavaScript para fazer os botões chamarem uma mensagem), ou começar a escrever para inserir um texto em um formulário de texto (outros elementos possuem controles diferentes, por exemplo o elemento {{htmlelement("select")}} pode ter suas opções visíveis e selecionáveis utilizando as teclas de flecha para cima e para baixo.
 
 > [!NOTE]
 > Navegadores diferentes podem ter mais opções de controle pelo teclado. Veja [Using native keyboard accessibility](/pt-BR/docs/Learn/Tools_and_testing/Cross_browser_testing/Accessibility#Using_native_keyboard_accessibility) para mais detalhes.
