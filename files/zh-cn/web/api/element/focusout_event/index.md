@@ -5,12 +5,12 @@ slug: Web/API/Element/focusout_event
 
 {{APIRef}}
 
-当元素即将失去焦点时，focusout 事件被触发。focusout 事件和 [blur](/zh-CN/docs/Web/API/Element/blur_event) 事件之间的主要区别在于后者不会冒泡。
+当焦点从一个元素移到另一个元素时，原先获得焦点的元素会先收到 [`blur`](/zh-CN/docs/Web/API/Element/blur_event) 事件，随后收到 **`focusout`** 事件。`focusout` 会冒泡，因此可以在祖先元素上监听此事件。`focusout` 事件不可取消。
 
 ## 基本信息
 
 - Specification
-  - : [DOM L3](https://www.w3.org/TR/DOM-Level-3-Events/#event-type-focusout)
+  - : [UI Events](https://w3c.github.io/uievents/#event-type-focusout)
 - Interface
   - : {{domxref("FocusEvent")}}
 - Bubbles
