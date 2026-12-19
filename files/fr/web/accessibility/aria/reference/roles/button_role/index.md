@@ -3,7 +3,7 @@ title: "ARIA : rôle button"
 short-title: button
 slug: Web/Accessibility/ARIA/Reference/Roles/button_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `button` est destiné aux éléments cliquables qui déclenchent une réponse lorsqu'ils sont activés par l'utilisateur·ice. Ajouter `role="button"` indique au lecteur d'écran que l'élément est un bouton, mais ne fournit pas les autres fonctionnalités typiques d'un bouton, telles que les évènements de clic et la gestion du clavier. Vous pouvez les ajouter vous-même, mais vous devez généralement utiliser {{HTMLElement("button")}} ou {{HTMLElement("input")}} avec `type="button"` à la place.
@@ -76,6 +76,19 @@ Les boutons doivent pouvoir être utilisés par souris, tactile et clavier. Pour
   - : Gère l'évènement levé quand le bouton est activé avec un clic souris ou un évènement tactile.
 - `onKeyDown`
   - : Gère l'évènement levé quand le bouton est activé avec les touches Entrer ou Espace du clavier. (À noter et non [l'évènement obsolète onKeyPress](/fr/docs/Web/API/Element/keypress_event))
+
+## Problèmes d'accessibilité
+
+Les boutons sont des contrôles interactifs et sont donc sélectionnables. Si le rôle `button` est ajouté à un élément qui n'est pas sélectionnable par lui‑même (comme `<span>`, `<div>` ou `<p>`), alors l'attribut `tabindex` doit être utilisé pour rendre le bouton sélectionnable.
+
+> [!WARNING]
+> Soyez prudent·e lors de l'annotation de liens avec le rôle button. Les boutons doivent pouvoir être déclenchés avec les touches <kbd>Espace</kbd> ou <kbd>Entrer</kbd>, alors que les liens doivent être déclenchés avec la touche <kbd>Entrer</kbd>. En d'autres termes, lorsque des liens sont utilisés pour se comporter comme des boutons, ajouter seulement `role="button"` n'est pas suffisant. Il faut aussi ajouter un gestionnaire d'évènement clavier qui écoute la touche <kbd>Espace</kbd> afin d'être cohérent avec les boutons natifs.
+
+Lorsque le rôle `button` est utilisé, les lecteurs d'écran annoncent l'élément comme un bouton, disant généralement «&nbsp;clic&nbsp;» suivi du nom accessible du bouton. Le nom accessible est soit le contenu de l'élément, soit la valeur d'un `aria-label` ou de l'élément référencé par un attribut `aria-labelledby`, ou une description si elle est incluse.
+
+## Bonnes pratiques
+
+Si un lien effectue l'action d'un bouton, donner à l'élément `role="button"` aide les utilisateur·ice·s de technologies d'assistance à comprendre la fonction de l'élément. Toutefois, une meilleure solution consiste à ajuster la conception visuelle pour qu'elle corresponde à la fonction et au rôle ARIA. Lorsque c'est possible, il est recommandé d'utiliser les boutons HTML natifs (`<button>`, `<input type="button">`, `<input type="submit">`, `<input type="reset">` et `<input type="image">`) plutôt que le rôle `button`, car les boutons HTML natifs sont pris en charge par tou·tes les agents utilisateurs et technologies d'assistance et fournissent par défaut le clavier et la gestion de la sélection, sans personnalisation supplémentaire.
 
 ## Exemples
 
@@ -239,19 +252,6 @@ spanButton.addEventListener("keydown", handleBtnKeyDown);
 #### Résultat
 
 {{EmbedLiveSample("Exemple de bouton à bascule")}}
-
-## Problèmes d'accessibilité
-
-Les boutons sont des contrôles interactifs et sont donc sélectionnables. Si le rôle `button` est ajouté à un élément qui n'est pas sélectionnable par lui‑même (comme `<span>`, `<div>` ou `<p>`), alors l'attribut `tabindex` doit être utilisé pour rendre le bouton sélectionnable.
-
-> [!WARNING]
-> Soyez prudent·e lors de l'annotation de liens avec le rôle button. Les boutons doivent pouvoir être déclenchés avec les touches <kbd>Espace</kbd> ou <kbd>Entrer</kbd>, alors que les liens doivent être déclenchés avec la touche <kbd>Entrer</kbd>. En d'autres termes, lorsque des liens sont utilisés pour se comporter comme des boutons, ajouter seulement `role="button"` n'est pas suffisant. Il faut aussi ajouter un gestionnaire d'évènement clavier qui écoute la touche <kbd>Espace</kbd> afin d'être cohérent avec les boutons natifs.
-
-Lorsque le rôle `button` est utilisé, les lecteurs d'écran annoncent l'élément comme un bouton, disant généralement «&nbsp;clic&nbsp;» suivi du nom accessible du bouton. Le nom accessible est soit le contenu de l'élément, soit la valeur d'un `aria-label` ou de l'élément référencé par un attribut `aria-labelledby`, ou une description si elle est incluse.
-
-## Bonnes pratiques
-
-Si un lien effectue l'action d'un bouton, donner à l'élément `role="button"` aide les utilisateur·ice·s de technologies d'assistance à comprendre la fonction de l'élément. Toutefois, une meilleure solution consiste à ajuster la conception visuelle pour qu'elle corresponde à la fonction et au rôle ARIA. Lorsque c'est possible, il est recommandé d'utiliser les boutons HTML natifs (`<button>`, `<input type="button">`, `<input type="submit">`, `<input type="reset">` et `<input type="image">`) plutôt que le rôle `button`, car les boutons HTML natifs sont pris en charge par tou·tes les agents utilisateurs et technologies d'assistance et fournissent par défaut le clavier et la gestion de la sélection, sans personnalisation supplémentaire.
 
 ## Spécifications
 

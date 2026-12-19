@@ -3,7 +3,7 @@ title: "ARIA : rôle navigation"
 short-title: navigation
 slug: Web/Accessibility/ARIA/Reference/Roles/navigation_role
 l10n:
-  sourceCommit: b126460df717d910e92f311f0603800987ecebee
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `navigation` sert à identifier les principaux groupes de liens utilisés pour naviguer dans le contenu d'un site web ou d'une page.
@@ -18,7 +18,7 @@ Il s'agit de la navigation principale d'un site web.
 
 ## Description
 
-Le rôle `navigation` est un [rôle de repère](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#3._rôles_de_repères). Les rôles de repère permettent d'identifier l'organisation et la structure d'une page web. En classant et en étiquetant les sections d'une page, l'information structurelle transmise visuellement par la mise en page est aussi représentée de façon programmatique. Les lecteurs d'écran utilisent les rôles de repère pour permettre la navigation au clavier vers les sections importantes d'une page. Comme l'élément HTML {{HTMLElement("nav")}}, les repères de navigation permettent d'identifier des groupes (par exemple des listes) de liens destinés à la navigation dans le contenu d'un site ou d'une page. Si une page comporte plusieurs repères de navigation, chacun doit avoir un label unique. Si deux repères de navigation sur une même page contiennent le même ensemble de liens, utilisez le même label pour chacun.
+Le rôle `navigation` est un [rôle de repère](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#3._rôles_de_repères). Les rôles de repère permettent d'identifier l'organisation et la structure d'une page web. En classant et en étiquetant les sections d'une page, l'information structurelle transmise visuellement par la mise en page est aussi représentée de façon programmatique. Les lecteurs d'écran utilisent les rôles de repère pour permettre la navigation au clavier vers les sections importantes d'une page. Comme l'élément HTML {{HTMLElement("nav")}}, les repères de navigation permettent d'identifier des groupes (par exemple des listes) de liens destinés à la navigation dans le contenu d'un site ou d'une page. Si une page comporte plusieurs repères de navigation, chacun doit avoir une étiquette unique. Si deux repères de navigation sur une même page contiennent le même ensemble de liens, utilisez la même étiquette pour chacun.
 
 Il est préférable d'utiliser l'élément HTML {{HTMLElement("nav")}} pour définir un repère de navigation. Si l'élément nav n'est pas utilisé, ajoutez l'attribut `role="navigation"` pour définir un repère de navigation.
 
@@ -28,7 +28,7 @@ Il est préférable d'utiliser l'élément HTML {{HTMLElement("nav")}} pour déf
 ### Propriétés et rôles WAI-ARIA associés
 
 - [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
-  - : Brève description de la fonction de la navigation, sans inclure le terme «&nbsp;navigation&nbsp;», car le lecteur d'écran annonce à la fois le rôle et le contenu du label.
+  - : Brève description de la fonction de la navigation, sans inclure le terme «&nbsp;navigation&nbsp;», car le lecteur d'écran annonce à la fois le rôle et le contenu de l'étiquette.
 
 ### Interactions au clavier
 
@@ -38,28 +38,13 @@ Aucune.
 
 Aucune.
 
-## Exemples
-
-```html
-<div role="navigation" aria-label="Service client">
-  <ul>
-    <li><a href="#">Aide</a></li>
-    <li><a href="#">Suivi de commande</a></li>
-    <li><a href="#">Expédition &amp; Livraison</a></li>
-    <li><a href="#">Retours</a></li>
-    <li><a href="#">Contactez-nous</a></li>
-    <li><a href="#">Trouver un magasin</a></li>
-  </ul>
-</div>
-```
-
 ## Problèmes d'accessibilité
 
 Les [rôles de repère](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#3._rôles_de_repères) doivent être utilisés avec parcimonie, pour identifier les grandes sections du document. Utiliser trop de rôles de repère peut créer du «&nbsp;bruit&nbsp;» pour les lecteurs d'écran, rendant la compréhension de la structure globale de la page plus difficile.
 
 ## Bonnes pratiques
 
-### Préférez HTML
+### Privilégier le HTML
 
 L'utilisation de l'élément {{HTMLElement("nav")}} indique automatiquement que l'élément a le rôle `navigation`. Si possible, préférez utiliser l'élément sémantique `<nav>` à la place du rôle `navigation`.
 
@@ -67,7 +52,7 @@ L'utilisation de l'élément {{HTMLElement("nav")}} indique automatiquement que 
 
 #### Repères multiples
 
-S'il y a plusieurs repères de navigation (`role="navigation"` ou {{HTMLElement("nav")}}) dans un document, fournissez un label pour chaque repère. Ce label permet à l'utilisateur·ice de technologies d'assistance de comprendre rapidement la fonction de chaque repère.
+S'il y a plusieurs repères de navigation (`role="navigation"` ou {{HTMLElement("nav")}}) dans un document, fournissez une étiquette pour chaque repère. Cette étiquette permet à l'utilisateur·ice de technologies d'assistance de comprendre rapidement la fonction de chaque repère.
 
 ```html
 <div id="main-nav" role="navigation" aria-label="Principal">
@@ -83,7 +68,7 @@ S'il y a plusieurs repères de navigation (`role="navigation"` ou {{HTMLElement(
 
 #### Repères répétés
 
-Si un repère de navigation (`role="navigation"` ou {{HTMLElement("nav")}}) est répété dans un document et que les deux repères ont un contenu identique, utilisez le même label pour chaque repère. Par exemple, la navigation principale répétée en haut et en bas de la page.
+Si un repère de navigation (`role="navigation"` ou {{HTMLElement("nav")}}) est répété dans un document et que les deux repères ont un contenu identique, utilisez la même étiquette pour chaque repère. Par exemple, la navigation principale répétée en haut et en bas de la page.
 
 ```html
 <header>
@@ -103,7 +88,22 @@ Si un repère de navigation (`role="navigation"` ou {{HTMLElement("nav")}}) est 
 
 #### Descriptions redondantes
 
-Les lecteurs d'écran annoncent le type de rôle du repère. Il n'est donc pas nécessaire de décrire le type de repère dans le label. Par exemple, une déclaration `role="navigation"` avec `aria-label="Navigation principale"` peut être annoncée de façon redondante comme «&nbsp;navigation principale navigation&nbsp;».
+Les lecteurs d'écran annoncent le type de rôle du repère. Il n'est donc pas nécessaire de décrire le type de repère dans l'étiquette. Par exemple, une déclaration `role="navigation"` avec `aria-label="Navigation principale"` peut être annoncée de façon redondante comme «&nbsp;navigation principale navigation&nbsp;».
+
+## Exemples
+
+```html
+<div role="navigation" aria-label="Service client">
+  <ul>
+    <li><a href="#">Aide</a></li>
+    <li><a href="#">Suivi de commande</a></li>
+    <li><a href="#">Expédition &amp; Livraison</a></li>
+    <li><a href="#">Retours</a></li>
+    <li><a href="#">Contactez-nous</a></li>
+    <li><a href="#">Trouver un magasin</a></li>
+  </ul>
+</div>
+```
 
 ## Spécifications
 

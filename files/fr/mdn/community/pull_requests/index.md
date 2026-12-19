@@ -2,14 +2,14 @@
 title: Requêtes de tirage propositions et révisions
 slug: MDN/Community/Pull_requests
 l10n:
-  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
+  sourceCommit: 98e7116b463d915a006f9e7211f56b1a29b66fb0
 ---
 
 Ce document explique comment les contributeur·ice·s apportent des modifications à MDN Web Docs, comment ces changements sont relus et publiés sur le site.
 Les modifications de contenu sur MDN Web Docs incluent&nbsp;:
 
 - **Améliorations quotidiennes** de la documentation des API, des propriétés CSS, des mises à jour de la plateforme et des ajouts de contenu.
-  Cela est généralement réalisé par l'équipe MDN Web Docs travaillant pour Mozilla, Google, Open Web Docs, Samsung, mais aussi par des bénévoles de la communauté.
+  C'est généralement réalisé par l'équipe MDN Web Docs travaillant pour Mozilla, Google, Open Web Docs, Samsung, mais aussi par des bénévoles de la communauté.
 - **Corrections mineures** et petites mises à jour du site pour corriger des fautes de frappe, des problèmes grammaticaux ou des inexactitudes techniques.
   Ces problèmes sont souvent signalés par les lecteur·ice·s de MDN Web Docs.
 - **Corrections de bogues de contenu**, généralement effectuées par des bénévoles pour clore les [problèmes du dépôt anglais `mdn/content`](https://github.com/mdn/content/issues) et les [problèmes du dépôt de traduction `mdn/translated-content`](https://github.com/mdn/translated-content/issues).
@@ -130,10 +130,10 @@ Lors de la relecture d'une requête de tirage, vous devez&nbsp;:
 - **Fermer les requêtes contenant des changements non liés** si elles sont trop complexes ou comportent plusieurs modifications sans rapport.
   Dans ce cas, demandez à l'auteur·ice de proposer ses changements en plusieurs requêtes distinctes.
 - **Demander un équilibrage de charge** si vous êtes surchargé·e et n'avez pas le temps de relire.
-  Mentionnez l'équipe `@core-yari-content` pour voir si quelqu'un peut prendre le relais.
+  Mentionnez l'équipe `@content-reviewers` (ou `@fr-content` si vous modifiez une page traduite) pour voir si quelqu'un peut prendre le relais.
 - **Ne fusionnez pas tant que les dépendances** (requêtes «&nbsp;depends on&nbsp;») ne sont pas fusionnées.
 - **Ne fusionnez pas de requêtes avec des tests échoués.**
-  Il est important, par [éthique open source](/fr/docs/MDN/Community/Open_source_etiquette), de garder la branche `main` stable pour éviter de perturber les contributeur·ice·s, les mainteneur·euse·s et les processus automatisés.
+  Il est important, par [étiquette open source](/fr/docs/MDN/Community/Open_source_etiquette), de garder la branche `main` stable pour éviter de perturber les contributeur·ice·s, les mainteneur·euse·s et les processus automatisés.
   Une branche instable bloque toutes les autres requêtes et complique la relecture et la fusion des contributions.
   De plus, les contributeur·ice·s qui suivent les dépôts reçoivent beaucoup de notifications et le bruit causé par des tests échoués peut être frustrant.
   Si vous ne savez pas comment corriger les tests, [demandez de l'aide](/fr/docs/MDN/Community/Communication_channels) ou assignez la requête à quelqu'un d'autre.
@@ -143,7 +143,7 @@ Ceci est possible si la requête [autorise les modifications](https://docs.githu
 
 Il est recommandé d'utiliser les [commentaires avec suggestions](https://docs.github.com/fr/pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request#adding-comments-to-a-pull-request) pour corriger les détails mineurs, car ils peuvent être appliqués en une seule fois.
 
-Lorsque vous soumettez votre relecture, vous avez trois options&nbsp;: **approuver**, **commenter** ou **demander des modifications**.
+Lorsque vous envoyez votre relecture, vous avez trois options&nbsp;: **approuver**, **commenter** ou **demander des modifications**.
 Les sections suivantes expliquent quand utiliser chaque option.
 
 ### Demander des modifications

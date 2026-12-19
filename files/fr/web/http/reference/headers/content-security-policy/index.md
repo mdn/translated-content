@@ -3,7 +3,7 @@ title: En-tête Content-Security-Policy (CSP)
 short-title: Content-Security-Policy
 slug: Web/HTTP/Reference/Headers/Content-Security-Policy
 l10n:
-  sourceCommit: 6720d579bd658f02c56363805e97e69f93dc79f1
+  sourceCommit: 4e0d95b83d6cb560aeabb5b8d3b5d457deb26748
 ---
 
 {{Glossary("response header", "L'en-tête de réponse")}} HTTP **`Content-Security-Policy`** permet aux administrateur·ice·s d'un site web de contrôler les ressources que l'agent utilisateur est autorisé à charger pour une page donnée.
@@ -118,7 +118,7 @@ Les directives de document permettent de paramétrer les propriétés d'un docum
 
 ### Directives de navigation
 
-Les directives de navigation permettent de paramétrer les emplacements vers lesquels l'utilisateur peut naviguer ou envoyer un formulaire, par exemple.
+Les directives de navigation permettent de paramétrer les emplacements vers lesquels l'utilisateur·ice peut naviguer ou envoyer un formulaire, par exemple.
 
 - {{CSP("form-action")}}
   - : Restreint les URL qui peuvent être utilisées comme cibles pour envoyer des formulaires depuis un contexte donné.
@@ -133,8 +133,9 @@ Les directives de rapport contrôlent l'URL de destination pour les rapports d'e
   - : Fournit au navigateur un jeton identifiant le point de terminaison de rapport ou le groupe de points de terminaison auquel envoyer les informations d'enfreinte CSP. Les points de terminaison représentés par le jeton sont fournis par d'autres en-têtes HTTP, tels que {{HTTPHeader("Reporting-Endpoints")}} et {{HTTPHeader("Report-To")}} {{Deprecated_Inline}}.
 
     > [!WARNING]
-    > Cette directive est destinée à remplacer [`report-uri`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri)&nbsp;; dans les navigateurs qui prennent en charge `report-to`, la directive `report-uri` est ignorée.
-    > Cependant, tant que `report-to` n'est pas largement supportée, il est recommandé de définir les deux en-têtes comme illustré (où `nom_point_de_terminaison` est le nom d'un point de terminaison fourni séparément)&nbsp;:
+    > Cette directive est destinée à remplacer [`report-uri`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri).
+    > Si une politique contient les deux directives, les navigateurs qui prennent en charge `report-to` ignorent `report-uri`.
+    > Vous pouvez définir les deux directives comme illustré (où `nom_point_de_terminaison` est le nom d'un point de terminaison fourni séparément)&nbsp;:
     >
     > ```http
     > Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to nom_point_de_terminaison
@@ -424,7 +425,7 @@ Un point de terminaison particulier est ensuite sélectionné comme cible de rap
 Content-Security-Policy-Report-Only: default-src https:; report-uri /csp-violation-report-url/; report-to csp-endpoint
 ```
 
-Notez que la directive {{CSP("report-uri")}} {{Deprecated_Inline}} est également définie ci-dessus car `report-to` n'est pas encore largement pris en charge par les navigateurs.
+Notez que la directive {{CSP("report-uri")}} {{Deprecated_Inline}} est également définie ci-dessus, afin que les navigateurs qui ne prennent pas en charge `report-to` envoient toujours des rapports.
 
 Voir [Mise en œuvre de la Content Security Policy (CSP)](/fr/docs/Web/Security/Practical_implementation_guides/CSP) pour plus d'exemples.
 

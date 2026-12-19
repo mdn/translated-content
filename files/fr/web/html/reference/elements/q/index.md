@@ -3,7 +3,7 @@ title: "Élément HTML `<q>` : l'élément de citation en incise"
 short-title: <q>
 slug: Web/HTML/Reference/Elements/q
 l10n:
-  sourceCommit: b0a05c1384211e0eff34e9917c84086eedf9e909
+  sourceCommit: bdd7e8cebc90c7350d2ccbe488b59f16889224b3
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<q>`** indique que le texte qu'il contient est une citation en incise. La plupart des navigateurs modernes entoure le texte de cet élément avec des marques de citation. Cet élément est destiné aux citations courtes qui ne nécessitent pas de sauts de paragraphe. Pour les plus grandes citations, on utilise l'élément {{HTMLElement("blockquote")}}.
@@ -127,3 +127,4 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 
 - L'élément {{HTMLElement("blockquote")}} pour les citations longues.
 - L'élément {{HTMLElement("cite")}} pour les citations de sources.
+- La propriété CSS {{CSSxRef("quotes")}} pour définir les guillemets.

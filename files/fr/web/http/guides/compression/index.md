@@ -2,7 +2,7 @@
 title: Compression dans HTTP
 slug: Web/HTTP/Guides/Compression
 l10n:
-  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
+  sourceCommit: 27483a45834696d16c25960abf2035f5a451b297
 ---
 
 La **compression** est une méthode importante pour accroître les performances d'un site web. Pour certains documents, une réduction de la taille peut atteindre 70% ce qui permet de diminuer les besoins en bande passante. Au fil des ans, les algorithmes ont gagné en efficacité, et de nouveaux sont désormais pris en charge par les clients et les serveurs.

@@ -44,7 +44,7 @@ Cette directive vise à rendre le contenu aussi compatible que possible, non seu
           Le nom et le rôle des composants d'interface utilisateur (par exemple, champs de formulaire, boutons, liens, etc.) doivent être déterminables par programme.
         </p>
         <p>
-          Si vous utilisez correctement les éléments sémantiques pour leur usage prévu, ce critère sera satisfait automatiquement. Si vous créez des composants personnalisés avec du script, vous devrez utiliser les rôles WAI-ARIA et d'autres attributs pour que vos contrôles soient interprétés et utilisables comme prévu, par exemple non seulement par les utilisateur·ice·s voyant·e·s à la souris, mais aussi par les lecteur·ice·s d'écran, les utilisateur·ice·s au clavier, etc.
+          Si vous utilisez correctement les éléments sémantiques pour leur usage prévu, ce critère sera satisfait automatiquement. Si vous créez des composants personnalisés avec du script, vous devrez utiliser les rôles WAI-ARIA et d'autres attributs pour que vos contrôles soient interprétés et utilisables comme prévu, par exemple non seulement par les utilisateur·ice·s voyant·e·s à la souris, mais aussi par les lecteurs d'écran, les utilisateur·ice·s au clavier, etc.
         </p>
       </td>
       <td>

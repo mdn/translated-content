@@ -3,7 +3,7 @@ title: "ARIA : rôle separator"
 short-title: separator
 slug: Web/Accessibility/ARIA/Reference/Roles/separator_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 9a211854aefbe716aabfcebb0b2f0de2c1a52b23
 ---
 
 Le rôle `separator` indique que l'élément est un diviseur qui sépare et distingue les sections de contenu ou les groupes d'éléments de menu. Le rôle ARIA implicite de l'élément de rupture thématique natif {{HTMLElement("hr")}} est `separator`.

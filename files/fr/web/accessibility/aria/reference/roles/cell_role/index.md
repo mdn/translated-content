@@ -3,7 +3,7 @@ title: "ARIA : rôle cell"
 short-title: cell
 slug: Web/Accessibility/ARIA/Reference/Roles/cell_role
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 La valeur `cell` de l'attribut ARIA `role` identifie un élément comme étant une cellule dans un conteneur tabulaire qui ne contient pas d'informations d'en-tête de colonne ou de ligne. Pour être prise en charge, la cellule doit être imbriquée dans un élément avec le rôle `row`.
@@ -44,9 +44,9 @@ Une cellule peut contenir un certain nombre d'attributs de propriété précisan
 - [role="rowgroup"](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role)
   - : `row` est un parent requis pour `cell`. `rowgroup` est un parent contextuel optionnel de lignes. Il établit une relation entre les lignes descendantes. C'est l'équivalent structurel des éléments {{HTMLElement("thead")}}, {{HTMLElement("tfoot")}} et {{HTMLElement("tbody")}} d'un élément [HTML `table`](/fr/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics).
 - [role="table"](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/table_role)
-  - : L'un des trois contextes possibles (avec `grid` et `treegrid`) dans lesquels on trouve une ligne contenant des cellules. `table` identifie la cellule comme faisant partie d'une structure de tableau non interactive contenant des données disposées en lignes et colonnes, similaire à l'élément HTML natif {{HTMLElement("table")}}.
+  - : L'un des trois contextes possibles (avec `grid` et `treegrid`) dans lesquels on trouve une ligne contenant des cellules. `table` identifie la cellule comme faisant partie d'une structure de tableau non interactive contenant des données disposées en rangées et colonnes, similaire à l'élément HTML natif {{HTMLElement("table")}}.
 - [role="grid"](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role)
-  - : L'un des trois contextes possibles (avec `table` et `treegrid`) dans lesquels on trouve une ligne contenant des `cells` et des `gridcells`. `grid` identifie une cellule comme faisant partie d'une structure de tableau potentiellement interactive contenant des données disposées en lignes et colonnes, similaire à l'élément HTML natif {{HTMLElement("table")}}.
+  - : L'un des trois contextes possibles (avec `table` et `treegrid`) dans lesquels on trouve une ligne contenant des `cells` et des `gridcells`. `grid` identifie une cellule comme faisant partie d'une structure de tableau potentiellement interactive contenant des données disposées en rangées et colonnes, similaire à l'élément HTML natif {{HTMLElement("table")}}.
 - [role="treegrid"](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/treegrid_role)
   - : Similaire à une grille, mais avec des lignes qui peuvent être développées et réduites comme dans un arbre.
 
@@ -68,7 +68,7 @@ Une cellule peut contenir un certain nombre d'attributs de propriété précisan
 - [`aria-colindex`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindex)
   - : L'attribut `aria-colindex` n'est nécessaire que si des colonnes sont absentes du DOM. Sa valeur est un entier compris entre 1 et le nombre total de colonnes du `table`, `grid` ou `treegrid`. `aria-colindex` définit l'index de colonne d'un élément ou sa position par rapport au nombre total de colonnes dans une ligne. Si toutes les colonnes sont présentes dans le DOM, cet attribut n'est pas nécessaire.
 - [`aria-rowindex`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex)
-  - : L'attribut `aria-rowindex` n'est nécessaire que si des lignes sont absentes du DOM, afin d'indiquer dans quelle ligne, parmi le total, se trouve la cellule courante. Sa valeur est un entier compris entre 1 et le nombre total de lignes du tableau, de la grille ou de la grille arborescente, indiquant la position de la cellule. Par exemple, une cellule de la première ligne de l'en-tête a probablement `aria-rowindex="1"`, et des cellules de la ligne 47 auraient `aria-rowindex="47"`, si `aria-rowindex` était nécessaire parce que toutes les lignes ne sont pas dans le DOM. Si les lignes visibles sont contiguës et qu'aucune cellule n'a de `colspan` ou `rowspan` supérieur à un, cette propriété peut être ajoutée aux lignes parentes plutôt qu'à toutes les cellules des lignes.
+  - : L'attribut `aria-rowindex` n'est nécessaire que si des lignes sont absentes du DOM, afin d'indiquer dans quelle ligne, parmi le total, se trouve la cellule courante. Sa valeur est un entier compris entre 1 et le nombre total de lignes du tableau, de la grille ou de la grille arborescente, indiquant la position de la cellule. Par exemple, une cellule de la première ligne de l'en-tête a probablement `aria-rowindex="1"`, et des cellules de la ligne 47 ont `aria-rowindex="47"`, si `aria-rowindex` est nécessaire parce que toutes les lignes ne sont pas dans le DOM. Si les lignes visibles sont contiguës et qu'aucune cellule n'a de `colspan` ou `rowspan` supérieur à un, cette propriété peut être ajoutée aux lignes parentes plutôt qu'à toutes les cellules des lignes.
 
 ### Interactions clavier
 
@@ -77,50 +77,6 @@ Aucune.
 ### Fonctionnalités JavaScript requises
 
 La première règle d'utilisation d'ARIA est la suivante&nbsp;: si vous pouvez utiliser une fonctionnalité native avec la sémantique et le comportement requis déjà intégrés, au lieu de détourner un élément et **d'ajouter** un rôle, un état ou une propriété ARIA pour le rendre accessible, faites-le. Employez l'élément HTML {{HTMLElement("td")}} plutôt que le rôle ARIA `cell` dès que possible.
-
-## Exemples
-
-```html
-<div
-  role="table"
-  aria-label="Éléments sémantiques"
-  aria-describedby="semantic_elements_table_desc"
-  aria-rowcount="81">
-  <div id="semantic_elements_table_desc">
-    Éléments sémantiques à utiliser à la place des rôles ARIA
-  </div>
-  <div role="rowgroup">
-    <div role="row">
-      <span role="columnheader" aria-sort="none" aria-rowindex="1"
-        >Rôle ARIA</span
-      >
-      <span role="columnheader" aria-sort="none" aria-rowindex="1"
-        >Élément sémantique</span
-      >
-    </div>
-  </div>
-  <div role="rowgroup">
-    <div role="row">
-      <span role="cell" aria-rowindex="11">en-tête</span>
-      <span role="cell" aria-rowindex="11">h1</span>
-    </div>
-    <div role="row">
-      <span role="cell" aria-rowindex="16">en-tête</span>
-      <span role="cell" aria-rowindex="16">h6</span>
-    </div>
-    <div role="row">
-      <span role="cell" aria-rowindex="18">groupe de lignes</span>
-      <span role="cell" aria-rowindex="18">thead</span>
-    </div>
-    <div role="row">
-      <span role="cell" aria-rowindex="24">terme</span>
-      <span role="cell" aria-rowindex="24">dt</span>
-    </div>
-  </div>
-</div>
-```
-
-L'exemple ci-dessus est un tableau ARIA non sémantique avec cinq des 81 lignes présentes dans le DOM&nbsp;: une dans l'en-tête du tableau et quatre lignes dans le corps du tableau. Comme toutes les lignes ne sont pas dans le DOM, nous avons inclus la propriété `aria-rowindex` sur chaque cellule. Si aucune cellule ne s'étend sur plus d'une ligne ou colonne, `aria-rowindex` a pu être placé sur la ligne plutôt que sur les cellules individuelles de la ligne.
 
 ## Bonnes pratiques
 
@@ -169,6 +125,50 @@ Ci-dessus se trouve la manière sémantique d'écrire un tableau. Les rôles ARI
 ### Bénéfices supplémentaires
 
 Lorsqu'il est appliqué à un {{HTMLElement("td")}}, cela redonne une sémantique de cellule à l'élément dans le cas où la sémantique a été supprimée, par exemple avec `display: grid;`.
+
+## Exemples
+
+```html
+<div
+  role="table"
+  aria-label="Éléments sémantiques"
+  aria-describedby="semantic_elements_table_desc"
+  aria-rowcount="81">
+  <div id="semantic_elements_table_desc">
+    Éléments sémantiques à utiliser à la place des rôles ARIA
+  </div>
+  <div role="rowgroup">
+    <div role="row">
+      <span role="columnheader" aria-sort="none" aria-rowindex="1"
+        >Rôle ARIA</span
+      >
+      <span role="columnheader" aria-sort="none" aria-rowindex="1"
+        >Élément sémantique</span
+      >
+    </div>
+  </div>
+  <div role="rowgroup">
+    <div role="row">
+      <span role="cell" aria-rowindex="11">en-tête</span>
+      <span role="cell" aria-rowindex="11">h1</span>
+    </div>
+    <div role="row">
+      <span role="cell" aria-rowindex="16">en-tête</span>
+      <span role="cell" aria-rowindex="16">h6</span>
+    </div>
+    <div role="row">
+      <span role="cell" aria-rowindex="18">groupe de lignes</span>
+      <span role="cell" aria-rowindex="18">thead</span>
+    </div>
+    <div role="row">
+      <span role="cell" aria-rowindex="24">terme</span>
+      <span role="cell" aria-rowindex="24">dt</span>
+    </div>
+  </div>
+</div>
+```
+
+L'exemple ci-dessus est un tableau ARIA non sémantique avec cinq des 81 lignes présentes dans le DOM&nbsp;: une dans l'en-tête du tableau et quatre lignes dans le corps du tableau. Comme toutes les lignes ne sont pas dans le DOM, nous avons inclus la propriété `aria-rowindex` sur chaque cellule. Si aucune cellule ne s'étend sur plus d'une ligne ou colonne, `aria-rowindex` a pu être placé sur la ligne plutôt que sur les cellules individuelles de la ligne.
 
 ## Spécifications
 

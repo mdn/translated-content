@@ -1,5 +1,5 @@
 ---
-title: 422 Unprocessable Entity
+title: 422 Unprocessable Content
 slug: Web/HTTP/Reference/Status/422
 l10n:
   sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15

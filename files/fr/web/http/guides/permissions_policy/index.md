@@ -2,7 +2,7 @@
 title: Politique de permission
 slug: Web/HTTP/Guides/Permissions_Policy
 l10n:
-  sourceCommit: aff319cd81d10cfda31b13adb3263deafb284b20
+  sourceCommit: 87e588faeb456dec535666429793188b2883637d
 ---
 
 {{SeeCompatTable}}
@@ -74,13 +74,10 @@ Une liste de permissions est une liste d'origines qui prend une ou plusieurs des
 - `*`&nbsp;: La fonctionnalité est autorisée dans ce document et dans tous les contextes de navigation imbriqués (`<iframe>`) quelle que soit leur origine.
 - `()` (liste de permissions vide)&nbsp;: La fonctionnalité est désactivée dans les contextes de navigation de premier niveau et imbriqués. L'équivalent pour l'attribut `allow` de `<iframe>` est `'none'`.
 - `self`&nbsp;: La fonctionnalité est autorisée dans ce document, et dans tous les contextes de navigation imbriqués (`<iframe>`) de la même origine uniquement. La fonctionnalité n'est pas autorisée dans les documents inter-origines dans les contextes de navigation imbriqués. `self` peut être considéré comme un raccourci pour `https://votre-site.example.com`. L'équivalent pour l'attribut `allow` de `<iframe>` est `'self'`.
-- `'src'`&nbsp;: La fonctionnalité est autorisée dans cet `<iframe>`, tant que le document chargé dans celui-ci provient de la même origine que l'URL de son attribut `{{HTMLElement("iframe#attributs", "src")}}`. Cette valeur n'est utilisée que dans l'attribut `allow` de `<iframe>`, et est la valeur de la liste de permissions _par défaut_ dans les `<iframe>`.
+- `'src'`&nbsp;: La fonctionnalité est autorisée dans cet `<iframe>`, tant que le document chargé dans celui-ci provient de la même origine que l'URL de son attribut `{{HTMLElement("iframe#attributs", "src")}}`. Cette valeur n'est utilisée que dans l'attribut `allow` de `<iframe>`, et est la valeur _par défaut_ pour une fonctionnalité listée sans valeur de liste de permissions explicite — par exemple, `allow="geolocation"` est équivalent à `allow="geolocation 'src'"`.
 - `"<origin>"`&nbsp;: La fonctionnalité est autorisée pour des origines spécifiques (par exemple, `"https://a.example.com"`). Les origines doivent être séparées par des espaces. Notez que les origines dans les attributs `allow` de `<iframe>` ne sont pas entre guillemets.
 
 Les valeurs `*` et `()` ne peuvent être utilisées que seules, tandis que `self` et `src` peuvent être utilisées en combinaison avec une ou plusieurs origines.
-
-> [!NOTE]
-> Les directives ont une liste de permissions par défaut, qui est toujours l'une des valeurs `*`, `self` ou `none` pour l'en-tête HTTP `Permissions-Policy`, et qui régit le comportement par défaut si elles ne sont pas explicitement listées dans une politique. Celles-ci sont définies sur les [pages de référence des directives](/fr/docs/Web/HTTP/Reference/Headers/Permissions-Policy#directives). Pour les attributs `allow` de `<iframe>`, le comportement par défaut est toujours `src`.
 
 Lorsque c'est pris en charge, vous pouvez inclure des jokers dans les origines de la politique de permissions. Cela signifie qu'au lieu de devoir définir explicitement plusieurs sous-domaines différents dans une liste de permissions, vous pouvez tous les définir dans une seule origine avec un joker.
 
@@ -110,6 +107,16 @@ exemples de listes de permissions&nbsp;:
 - `(self "https://a.example.com" "https://b.example.com")`
 - `(src "https://a.example.com" "https://b.example.com")`
 - `("https://*.example.com")`
+
+### Listes d'autorisations par défaut
+
+Les directives de l'en-tête HTTP `Permissions-Policy` ont une liste d'autorisations par défaut, qui est soit `*`, soit `self`. La valeur par défaut spécifique pour chaque directive est indiquée sur sa [page de référence des directives](/fr/docs/Web/HTTP/Reference/Headers/Permissions-Policy#directives).
+
+Pour le document de niveau supérieur, une valeur par défaut de `self` ou `*` active la fonctionnalité, car l'origine du document correspond toujours aux deux.
+La seule exception est la directive non standard [`unload`](/fr/docs/Web/HTTP/Reference/Headers/Permissions-Policy/unload) de Chrome, qui a pour valeur par défaut `()`, donc la fonctionnalité est désactivée sauf si une politique l'active.
+
+La liste d'autorisations par défaut s'applique également à un `<iframe>` dont l'attribut `allow` ne mentionne pas la fonctionnalité, que l'en-tête du parent le fasse ou non&nbsp;: `self` accorde la fonctionnalité à un `<iframe>` de même origine, `*` l'accorde indépendamment de l'origine, et `()` ne l'accorde pas.
+Voir [Héritage des politiques pour le contenu embarqué](#héritage_des_politiques_pour_le_contenu_embarqué) pour savoir comment l'en-tête, l'attribut `allow` et la liste de permissions par défaut se combinent pour déterminer si un `<iframe>` obtient une fonctionnalité.
 
 ## Syntaxe de l'en-tête `Permissions-Policy`
 
@@ -145,7 +152,9 @@ Permissions-Policy: camera=*
 
 ## Syntaxe des cadres embarqués
 
-Pour qu'un {{HTMLElement("iframe")}} ait une fonctionnalité activée, son origine autorisée doit également figurer dans la liste de permissions de la page parente. En raison de ce [comportement d'héritage](#héritage_des_politiques_pour_le_contenu_embarqué), il est conseillé de définir le support le plus large acceptable pour une fonctionnalité dans l'en-tête HTTP, puis de définir le sous-ensemble de support dont vous avez besoin dans chaque `<iframe>`.
+L'autorisation de la liste de l'en-tête `Permissions-Policy` pour une fonctionnalité définit le sur-ensemble des origines qui sont potentiellement autorisées à accéder à la fonctionnalité.
+L'attribut `allow` d'un {{HTMLElement("iframe")}} accorde une fonctionnalité aux origines qu'il nomme, à condition qu'elles soient présentes dans ce sur-ensemble.
+En raison de ce [comportement d'héritage](#héritage_des_politiques_pour_le_contenu_embarqué), il est conseillé de définir le support le plus large acceptable pour une fonctionnalité dans l'en-tête HTTP, puis de définir le sous-ensemble de support dont vous avez besoin dans chaque `<iframe>`.
 
 La syntaxe générale se présente comme suit&nbsp;:
 
@@ -197,7 +206,15 @@ Voir [Politiques de permissions disponibles pour les cadres protégés](/fr/docs
 
 Les scripts héritent de la politique de leur contexte de navigation, quelle que soit leur origine. Cela signifie que les scripts de niveau supérieur héritent de la politique du document principal.
 
-Tous les éléments `<iframe>` héritent de la politique de leur page parente. Si l'élément `<iframe>` possède un attribut `allow` et que la page parente comporte une {{HTTPHeader("Permissions-Policy")}}, les politiques de la page parente et de l'attribut `allow` sont combinées, en retenant le sous-ensemble le plus restrictif. Pour qu'une fonctionnalité soit activée dans un `<iframe>`, l'origine doit figurer dans la liste blanche à la fois de la page parente et de l'attribut `allow`.
+Un `<iframe>` hérite de la politique en combinant la politique de sa page parente avec l'attribut `allow` défini sur l'élément `<iframe>` lui-même.
+
+Si l'en-tête {{HTTPHeader("Permissions-Policy")}} de la page parente nomme une fonctionnalité, sa liste d'autorisation définit le sur-ensemble des origines qui sont potentiellement autorisées à hériter de la fonctionnalité.
+Pour qu'un `<iframe>` hérite effectivement de la fonctionnalité, son origine doit être couverte par cette liste d'autorisation, et l'origine doit également se voir accorder la fonctionnalité.
+La fonctionnalité peut être accordée explicitement, en la listant dans l'attribut `allow` avec une liste d'autorisation correspondant à l'origine, ou automatiquement si l'attribut `allow` ne liste pas la fonctionnalité et que l'origine est couverte par la [liste d'autorisation par défaut](#listes_dautorisations_par_défaut).
+
+Si aucune politique `Permissions-Policy` n'est fournie pour une fonctionnalité, _aucune restriction n'est imposée aux origines auxquelles la fonctionnalité peut être déléguée_.
+Par conséquent, l'attribut `allow` peut être utilisé pour déléguer explicitement la fonctionnalité à n'importe quelle origine&nbsp;; si l'attribut `allow` ne liste pas la fonctionnalité, elle est déléguée aux origines figurant dans la liste d'autorisation par défaut de la fonctionnalité.
+Notez que le document parent ne peut toujours déléguer que les fonctionnalités qui y sont activées.
 
 La désactivation d'une fonctionnalité dans une politique est irréversible. Si une fonctionnalité a été désactivée pour un cadre enfant par son cadre parent, l'enfant ne peut pas la réactiver, pas plus que ses descendants.
 

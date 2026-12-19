@@ -3,7 +3,7 @@ title: "Élément HTML `<body>` : l'élément pour le corps du document"
 short-title: <body>
 slug: Web/HTML/Reference/Elements/body
 l10n:
-  sourceCommit: f44f946c49273a558b97e342e22a100780d224c8
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<body>`** représente le contenu principal du document HTML. Il ne peut y avoir qu'un élément `<body>` par document.

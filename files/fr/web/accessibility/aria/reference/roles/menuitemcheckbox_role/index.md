@@ -3,7 +3,7 @@ title: "ARIA : rôle menuitemcheckbox"
 short-title: menuitemcheckbox
 slug: Web/Accessibility/ARIA/Reference/Roles/menuitemcheckbox_role
 l10n:
-  sourceCommit: c9f3d85f24d7839c9fe36a68d8042d088d906147
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `menuitemcheckbox` est un `menuitem` avec un état vérifiable dont les valeurs possibles sont `true`, `false` ou `mixed`.
@@ -20,7 +20,7 @@ Les éléments de menu contenant le rôle de `menuitemcheckbox` doivent inclure 
 
 Similaire à l'attribut `checked` des {{HTMLElement("input")}} de type `checkbox`, l'attribut `aria-checked` d'un `menuitemcheckbox` indique si l'élément de menu est coché (`true`), non coché (`false`), ou représente un sous-niveau de menu d'autres éléments de menu qui ont un mélange de valeurs cochées et non cochées (`mixed`). La valeur `mixed` est similaire à l'attribut [`indeterminate`](/fr/docs/Web/HTML/Reference/Elements/input/checkbox#indeterminate_state_checkboxes) de la case à cocher, qui donne l'apparence d'un troisième état, ni coché ni non coché.
 
-Un nom accessible est requis. Idéalement, le nom accessible doit provenir d'un élément {{HTMLElement("label")}} associé s'il utilise `<input type="checkbox">` ou d'un contenu descendant visible. Réalisez si le label ou le contenu descendant n'est pas suffisant et, de préférence, utilisez [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) faisant référence à un contenu non descendant ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) est utilisé, ces deux propriétés ARIA masquent d'autres contenus descendants des technologies d'assistance.
+Un nom accessible est requis. Idéalement, le nom accessible doit provenir d'un élément {{HTMLElement("label")}} associé s'il utilise `<input type="checkbox">` ou d'un contenu descendant visible. Réalisez si l'étiquette ou le contenu descendant n'est pas suffisant et, de préférence, utilisez [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) faisant référence à un contenu non descendant ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) est utilisé, ces deux propriétés ARIA masquent d'autres contenus descendants des technologies d'assistance.
 
 Si tous les éléments de l'ensemble ne sont pas présents dans le DOM, incluez les propriétés [`aria-setsize`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-setsize) et [`aria-posinset`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-posinset). Lors de la spécification de `aria-setsize` et `aria-posinset` sur un `menuitemcheckbox`, définissez la valeur par rapport au nombre total d'éléments dans le menu, en excluant les séparateurs.
 
@@ -97,6 +97,10 @@ Si le `menuitemcheckbox` se trouve dans un sous-menu dans une `menubar` ou un me
 - `onKeyDown`
   - : Gérer le cas où l'utilisateur·ice appuie sur la touche <kbd>Espace</kbd> pour changer l'état de la case à cocher en modifiant la valeur de l'attribut `aria-checked` et l'apparence de la case à cocher afin qu'elle apparaisse cochée ou décochée pour l'utilisateur·ice voyant·e. Gère également toutes les touches énumérées dans la section de navigation au clavier ci-dessus.
 
+### Privilégier le HTML
+
+La première règle de l'ARIA est la suivante&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le plutôt que de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. En tant que tel, il est recommandé d'utiliser le contrôle de formulaire natif [HTML checkbox](/fr/docs/Web/HTML/Reference/Elements/input/checkbox) au lieu de recréer la fonctionnalité d'une case à cocher avec JavaScript et ARIA.
+
 ## Exemples
 
 ```html
@@ -123,10 +127,6 @@ L'apparence visuelle de l'état sélectionné est une case à cocher cochée que
   content: "X";
 }
 ```
-
-### Préférer HTML
-
-La première règle de l'ARIA est la suivante&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le plutôt que de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. En tant que tel, il est recommandé d'utiliser le contrôle de formulaire natif [HTML checkbox](/fr/docs/Web/HTML/Reference/Elements/input/checkbox) au lieu de recréer la fonctionnalité d'une case à cocher avec JavaScript et ARIA.
 
 ## Spécifications
 

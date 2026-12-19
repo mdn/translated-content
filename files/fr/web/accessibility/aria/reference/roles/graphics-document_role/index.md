@@ -3,7 +3,7 @@ title: "ARIA : rôle graphics-document"
 short-title: graphics-document
 slug: Web/Accessibility/ARIA/Reference/Roles/graphics-document_role
 l10n:
-  sourceCommit: 370f1912b54d24bd7da541f8f2dd98c26d377121
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `graphics-document` identifie un type de [`document`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/document_role) dans lequel l'apparence visuelle ou la disposition du contenu transmet un sens.
@@ -32,6 +32,12 @@ Lorsqu'on traite un graphique unique et volumineux avec des régions distinctes 
 
 - [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
   - : Un `graphics-document` doit avoir un nom accessible. Utilisez `aria-labelledby` si une étiquette visible est présente, sinon utilisez `aria-label`. Pour SVG, un élément {{SVGElement("title")}} peut également fournir le nom.
+
+## Bonnes pratiques
+
+Ne pas ajouter de rôle `graphics-document` explicite lorsque l'élément fournit déjà ce rôle par sa sémantique native, comme le fait {{SVGElement("svg")}}.
+
+Pour les graphiques SVG décoratifs, utilisez `aria-hidden="true"`. Pour les graphiques sans structure interne significative, utilisez le rôle [`img`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/img_role) avec un nom accessible. Pour les images HTML, utilisez l'élément natif {{HTMLElement("img")}} avec un attribut `alt`.
 
 ## Exemples
 
@@ -191,12 +197,6 @@ Si ce graphique est implémenté à l'aide de {{SVGElement("svg")}} à la place,
 ```
 
 {{EmbedLiveSample("Exemples", 600, 350)}}
-
-## Bonnes pratiques
-
-Ne pas ajouter de rôle `graphics-document` explicite lorsque l'élément fournit déjà ce rôle par sa sémantique native, comme le fait {{SVGElement("svg")}}.
-
-Pour les graphiques SVG décoratifs, utilisez `aria-hidden="true"`. Pour les graphiques sans structure interne significative, utilisez le rôle [`img`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/img_role) avec un nom accessible. Pour les images HTML, utilisez l'élément natif {{HTMLElement("img")}} avec un attribut `alt`.
 
 ## Spécifications
 

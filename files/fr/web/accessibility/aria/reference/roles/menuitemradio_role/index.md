@@ -3,7 +3,7 @@ title: "ARIA : rôle menuitemradio"
 short-title: menuitemradio
 slug: Web/Accessibility/ARIA/Reference/Roles/menuitemradio_role
 l10n:
-  sourceCommit: b126460df717d910e92f311f0603800987ecebee
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `menuitemradio` est un élément de menu sélectionnable dans un ensemble d'éléments ayant le même rôle, dont un seul peut être sélectionné à la fois.
@@ -28,7 +28,7 @@ Si vous souhaitez que plusieurs éléments d'un groupe soient sélectionnés, ou
 
 Si un `menu` ou une `menubar` contient plusieurs groupes d'éléments `menuitemradio`, ou si le `menu` contient un groupe d'éléments `menuitemradio` ainsi que d'autres éléments `menuitem` non liés et/ou des éléments `menuitemcheckbox`, regroupez chaque ensemble d'éléments `menuitemradio` liés dans un élément `group` ou séparez le groupe des autres éléments de menu avec un élément `separator` (ou un élément HTML ayant un rôle équivalent comme un regroupement {{HTMLElement("fieldset")}} ou une séparation thématique {{HTMLElement("hr")}}).
 
-Un nom accessible est requis. Idéalement, le nom accessible doit provenir d'un élément {{HTMLElement("label")}} associé si vous utilisez `<input type="radio">` ou d'un contenu visible descendant. Sachez que si le label ou le contenu descendant n'est pas suffisant et que, de préférence, [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) est utilisé en référant un contenu non descendant ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) est utilisé, ces deux propriétés ARIA masquent les autres contenus descendants aux technologies d'assistance.
+Un nom accessible est requis. Idéalement, le nom accessible doit provenir d'un élément {{HTMLElement("label")}} associé si vous utilisez `<input type="radio">` ou d'un contenu visible descendant. Sachez que si l'étiquette ou le contenu descendant n'est pas suffisant et que, de préférence, [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) est utilisé en référant un contenu non descendant ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) est utilisé, ces deux propriétés ARIA masquent les autres contenus descendants aux technologies d'assistance.
 
 Si tous les éléments de l'ensemble ne sont pas présents dans le DOM, incluez les propriétés [`aria-setsize`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-setsize) et [`aria-posinset`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-posinset). Lors de la spécification de `aria-setsize` et `aria-posinset` sur un `menuitemradio`, définissez la valeur en fonction du nombre total d'éléments dans le menu, en excluant les séparateurs.
 
@@ -101,9 +101,13 @@ Si le `menuitemradio` se trouve dans un sous-menu d'une `menubar` ou d'un menu o
 #### Gestionnaires d'évènements requis
 
 - `onclick`
-  - : Gère les clics de souris sur le bouton radio et le label associé, ce qui modifie l'état du bouton radio en changeant la valeur de l'attribut `aria-checked` et l'apparence du bouton radio pour qu'il apparaisse comme sélectionné ou non sélectionné pour l'utilisateur·ice voyant·e.
+  - : Gère les clics de souris sur le bouton radio et l'étiquette associée, ce qui modifie l'état du bouton radio en changeant la valeur de l'attribut `aria-checked` et l'apparence du bouton radio pour qu'il apparaisse comme sélectionné ou non sélectionné pour l'utilisateur·ice voyant·e.
 - `onKeyDown`
   - : Gère le cas où l'utilisateur·ice appuie sur la touche <kbd>Espace</kbd> pour changer l'état du bouton radio en modifiant la valeur de l'attribut `aria-checked` et l'apparence du bouton radio pour qu'il apparaisse comme sélectionné ou non sélectionné pour l'utilisateur·ice voyant·e. Gère également toutes les touches listées dans la section navigation au clavier ci-dessus.
+
+### Privilégier le HTML
+
+La première règle d'ARIA est&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le plutôt que de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. Il est donc recommandé d'utiliser le contrôle natif [bouton radio HTML](/fr/docs/Web/HTML/Reference/Elements/input/radio) plutôt que de recréer la fonctionnalité d'un bouton radio avec JavaScript et ARIA.
 
 ## Exemples
 
@@ -134,10 +138,6 @@ L'apparence visuelle de l'état sélectionné est celle d'un bouton radio coché
 ```
 
 N'utilisez pas la propriété CSS raccourcie {{CSSxRef("background")}}, car cela écrase la propriété CSS {{CSSxRef("background-clip")}} utilisée pour créer l'effet bouton radio.
-
-### Préférez HTML
-
-La première règle d'ARIA est&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le plutôt que de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. Il est donc recommandé d'utiliser le contrôle natif [bouton radio HTML](/fr/docs/Web/HTML/Reference/Elements/input/radio) plutôt que de recréer la fonctionnalité d'un bouton radio avec JavaScript et ARIA.
 
 ## Spécifications
 

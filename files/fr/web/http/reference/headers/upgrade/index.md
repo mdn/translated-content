@@ -3,7 +3,7 @@ title: En-tête Upgrade
 short-title: Upgrade
 slug: Web/HTTP/Reference/Headers/Upgrade
 l10n:
-  sourceCommit: 44a853a7fce4ef042b6eeddc96f0a587f25704d3
+  sourceCommit: dd65cba1d9aafa2efd4432ab52bb1c034ef5a3b6
 ---
 
 {{Glossary("request header", "L'en-tête de requête")}} et {{Glossary("response header", "de réponse")}} HTTP **`Upgrade`** peuvent être utilisés pour basculer une connexion client/serveur déjà établie sur un autre protocole (en conservant le même protocole de transport). Par exemple, un client peut utiliser cet en-tête pour mettre à niveau une connexion HTTP/1.1 vers HTTP/2, ou une connexion HTTP(S) vers une connexion WebSocket.

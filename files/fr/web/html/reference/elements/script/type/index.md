@@ -3,7 +3,7 @@ title: "Attribut HTML : `<script type>`"
 short-title: <script type>
 slug: Web/HTML/Reference/Elements/script/type
 l10n:
-  sourceCommit: b50ed7ac1c2ca21b4b5cfb594474a17da3f2e6c2
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
 
 L'attribut **`type`** de l'élément {{HTMLElement("script")}} indique le _type_ de script représenté par l'élément&nbsp;: un script classique, un module JavaScript, une carte (<i lang="en">map</i>) d'import, ou un bloc de données.
@@ -15,10 +15,10 @@ La valeur de cet attribut indique le type de données représenté par le script
 - **Aucune valeur (l'attribut n'est pas défini), c'est le comportement par défaut. Ou une chaîne de caractères vide ou un type MIME JavaScript**
   - : La valeur indique que le script est un script «&nbsp;classique&nbsp;» qui contient du code JavaScript. Il est recommandé d'omettre l'attribut plutôt que de préciser un type MIME JavaScript si le script est un script JavaScript classique. Les types MIME JavaScript sont [listés dans la spécification des types de média IANA](/fr/docs/Web/HTTP/Guides/MIME_types#textjavascript).
 - [`importmap`](/fr/docs/Web/HTML/Reference/Elements/script/type/importmap)
-  - : La valeur indique que le contenu de l'élément contient une carte d'import (<i lang="en">import map</i>). Cette carte est un objet JSON que les développeur·euse·s peuvent utiliser pour contrôler la façon dont le navigateur résout les spécificateurs de modules lors de l'import de [modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules#importer_des_modules_avec_des_cartes_dimport)
+  - : La valeur indique que le contenu de l'élément contient une carte d'import (<i lang="en">import map</i>). Cette carte est un objet JSON que les développeur·euse·s peuvent utiliser pour contrôler la façon dont le navigateur résout les spécificateurs de modules lors de l'import de [modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#importer_des_modules_avec_les_tableaux_associatifs_dimport).
 - `module`
   - : La valeur indique que le code doit être traité comme un module JavaScript. Le traitement du contenu du script est différé et les attributs `charset` et `defer` n'ont pas d'effet. Pour plus d'informations sur l'utilisation de `module`, voir [le guide sur les modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules). À la différence des scripts classiques, les scripts des modules doivent implémenter et respecter les règles [CORS](/fr/docs/Web/HTTP/Guides/CORS) s'ils sont récupérés depuis une origine tierce.
-- [`speculationrules`](/fr/docs/Web/HTML/Reference/Elements/script/type/speculationrules) {{Experimental_Inline}}
+- [`speculationrules`](/fr/docs/Web/HTML/Reference/Elements/script/type/speculationrules)
   - : Cette valeur indique que le contenu de l'élément contient des règles de spéculation.
     Les règles de spéculation prennent la forme d'un objet JSON qui détermine quelles ressources doivent être préchargées ou pré-rendues par le navigateur. Cela fait partie de {{DOMxRef("Speculation Rules API", "l'API Speculation Rules", "", "nocode")}}.
 - **Toute autre valeur**

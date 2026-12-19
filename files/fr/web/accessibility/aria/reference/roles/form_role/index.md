@@ -3,7 +3,7 @@ title: "ARIA : rôle form"
 short-title: form
 slug: Web/Accessibility/ARIA/Reference/Roles/form_role
 l10n:
-  sourceCommit: b126460df717d910e92f311f0603800987ecebee
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `form` peut être utilisé pour identifier un groupe d'éléments sur une page qui fournissent une fonctionnalité équivalente à celle d'un formulaire HTML. Le formulaire n'est pas exposé en tant que région de repère à moins qu'il n'ait un [nom accessible](/fr/docs/Glossary/Accessible_name).
@@ -44,41 +44,6 @@ Aucune interaction au clavier spécifique à ce rôle.
 - `onsubmit`
   - : Le gestionnaire d'évènements onSubmit gère l'évènement déclenché lorsque le formulaire est envoyé. Tout ce qui n'est pas un `<form>` ne peut pas être envoyé, vous devez donc utiliser JavaScript pour créer un mécanisme d'envoi de données alternatif, par exemple avec {{DOMxRef("Window/fetch", "fetch()")}}.
 
-## Exemples
-
-```html
-<div role="form" id="send-comment" aria-label="Ajouter un commentaire">
-  <label for="username">Nom d'utilisateur·ice</label>
-  <input
-    id="username"
-    name="username"
-    autocomplete="nickname"
-    autocorrect="off"
-    type="text" />
-
-  <label for="email">Courriel</label>
-  <input
-    id="email"
-    name="email"
-    autocomplete="email"
-    autocapitalize="off"
-    autocorrect="off"
-    spellcheck="false"
-    type="text" />
-
-  <label for="comment">Commentaire</label>
-  <textarea id="comment" name="comment"></textarea>
-
-  <input value="Commenter" type="submit" />
-</div>
-```
-
-Il est recommandé d'utiliser `<form>` à la place.
-
-```html
-<form id="send-comment" aria-label="Ajouter un commentaire">…</form>
-```
-
 ## Problèmes d'accessibilité
 
 ### Utiliser avec parcimonie
@@ -115,9 +80,44 @@ Les lecteurs d'écran annoncent le type de rôle que le repère a. De ce fait, v
 
 ## Bonnes pratiques
 
-### Préférer HTML
+### Privilégier le HTML
 
 L'utilisation de l'élément {{HTMLElement("form")}} communique automatiquement que l'élément a un rôle de formulaire (`form`). Si possible, privilégiez l'utilisation de l'élément sémantique `<form>` plutôt que le rôle `form`.
+
+## Exemples
+
+```html
+<div role="form" id="send-comment" aria-label="Ajouter un commentaire">
+  <label for="username">Nom d'utilisateur·ice</label>
+  <input
+    id="username"
+    name="username"
+    autocomplete="nickname"
+    autocorrect="off"
+    type="text" />
+
+  <label for="email">Courriel</label>
+  <input
+    id="email"
+    name="email"
+    autocomplete="email"
+    autocapitalize="off"
+    autocorrect="off"
+    spellcheck="false"
+    type="text" />
+
+  <label for="comment">Commentaire</label>
+  <textarea id="comment" name="comment"></textarea>
+
+  <input value="Commenter" type="submit" />
+</div>
+```
+
+Il est recommandé d'utiliser `<form>` à la place.
+
+```html
+<form id="send-comment" aria-label="Ajouter un commentaire">…</form>
+```
 
 ## Spécifications
 

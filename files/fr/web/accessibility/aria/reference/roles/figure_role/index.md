@@ -3,7 +3,7 @@ title: "ARIA : rôle figure"
 short-title: figure
 slug: Web/Accessibility/ARIA/Reference/Roles/figure_role
 l10n:
-  sourceCommit: 8d9cda4e9080e9c324a521f40c7e0704ef94ce07
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `figure` peut être utilisé pour identifier une figure à l'intérieur du contenu de la page lorsque des sémantiques appropriées n'existent pas déjà. Une figure est généralement considérée comme une ou plusieurs images, extraits de code ou autres contenus qui transmettent des informations d'une manière différente de celle d'un flux de texte régulier.
@@ -64,24 +64,6 @@ Aucune interaction au clavier spécifique à ce rôle.
 
 Aucune exigence JavaScript spécifique au rôle. Si vous n'avez pas le contrôle sur la sémantique HTML, vous pouvez améliorer l'accessibilité de HTML en ajoutant ces rôles et propriétés avec JavaScript.
 
-## Exemples
-
-Nous pourrions étendre l'exemple initial sur la page pour identifier également un paragraphe qui fournit une étiquette descriptive pour la figure en faisant référence à son ID dans `aria-labelledby`&nbsp;:
-
-```html
-<div role="figure" aria-labelledby="figure-1">
-  <img
-    src="diagram.png"
-    alt="diagramme illustrant les quatre niveaux d'excellence et leur ordre de
-         priorité relatif — musique, chats, nature et crème glacée" />
-  <pre>
-`
-        let awesome = ['music', 'cats', 'nature', 'ice cream'];
-      `</pre>
-  <p id="figure-1">Figure 1&nbsp;: Les quatre niveaux d'excellence.</p>
-</div>
-```
-
 ## Bonnes pratiques
 
 N'utilisez `role="figure"` que si vous devez le faire — par exemple, si vous n'avez pas le contrôle sur votre HTML mais que vous êtes en mesure d'améliorer l'accessibilité de manière dynamique après coup avec JavaScript.
@@ -100,6 +82,24 @@ Si possible, vous devez utiliser les éléments HTML sémantiques appropriés po
   `</pre>
   <figcaption>Figure 1&nbsp;: Les quatre niveaux d'excellence.</figcaption>
 </figure>
+```
+
+## Exemples
+
+Nous pourrions étendre l'exemple initial sur la page pour identifier également un paragraphe qui fournit une étiquette descriptive pour la figure en faisant référence à son ID dans `aria-labelledby`&nbsp;:
+
+```html
+<div role="figure" aria-labelledby="figure-1">
+  <img
+    src="diagram.png"
+    alt="diagramme illustrant les quatre niveaux d'excellence et leur ordre de
+         priorité relatif — musique, chats, nature et crème glacée" />
+  <pre>
+`
+        let awesome = ['music', 'cats', 'nature', 'ice cream'];
+      `</pre>
+  <p id="figure-1">Figure 1&nbsp;: Les quatre niveaux d'excellence.</p>
+</div>
 ```
 
 ## Spécifications

@@ -3,7 +3,7 @@ title: "Élément HTML `<style>` : l'élément d'information de style"
 short-title: <style>
 slug: Web/HTML/Reference/Elements/style
 l10n:
-  sourceCommit: c655f38c10ba17b853b0e66b43cf4cf2b176e424
+  sourceCommit: b58d84c261b9cfa66d46a070ba205c53e18ee3e0
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<style>`** contient des informations de mise en forme pour un document ou une partie d'un document. Il contient du CSS, qui est appliqué au contenu du document contenant l'élément `<style>`.
@@ -36,12 +36,6 @@ p {
 }
 ```
 
-L'élément `<style>` est généralement inclus dans l'élément {{htmlelement("head")}} du document. Il peut également être utilisé partout où le contenu des métadonnées est autorisé, par exemple à l'intérieur d'un élément {{htmlelement("template")}}.
-
-Si vous incluez plusieurs éléments `<style>` et `<link>` dans votre document, ils sont appliqués au DOM dans l'ordre dans lequel ils sont inclus dans le document — assurez-vous de les inclure dans le bon ordre, pour éviter des problèmes de cascade inattendus.
-
-De la même manière que les éléments `<link>`, les éléments `<style>` peuvent inclure des attributs `media` qui contiennent des [requêtes média](/fr/docs/Web/CSS/Guides/Media_queries), ce qui vous permet d'appliquer sélectivement des feuilles de style internes à votre document selon des caractéristiques du média comme la largeur de la zone d'affichage (<i lang="en">viewport</i> en anglais).
-
 ## Attributs
 
 Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
@@ -64,6 +58,26 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 
 - `type` {{Deprecated_Inline}}
   - : Cet attribut définit le langage de la feuille de style sous la forme d'un type MIME (le jeu de caractères ne doit pas être indiqué). Cet attribut est optionnel, la valeur par défaut est `text/css`.
+
+## Notes d'utilisation
+
+L'élément `<style>` est généralement inclus dans l'élément {{HTMLElement("head")}} du document. Il peut également être utilisé dans le [contenu des modèles](/fr/docs/Web/API/HTMLTemplateElement/content) d'un élément {{HTMLElement("template")}}, qui peut inclure n'importe quel élément. Dans le {{HTMLElement("body")}}, il peut être utilisé comme premier enfant de son élément parent (voir [Utiliser `<style>` dans le corps](#utiliser_style_dans_le_corps)).
+
+Si vous incluez plusieurs éléments `<style>` et `<link>` dans votre document, ils sont appliqués au DOM dans l'ordre dans lequel ils sont inclus dans le document — assurez-vous de les inclure dans le bon ordre, pour éviter des problèmes de cascade inattendus.
+
+De la même manière que les éléments `<link>`, les éléments `<style>` peuvent inclure des attributs `media` qui contiennent des [requêtes média](/fr/docs/Web/CSS/Guides/Media_queries), ce qui vous permet d'appliquer sélectivement des feuilles de style internes à votre document selon des caractéristiques du média comme la largeur de la zone d'affichage (<i lang="en">viewport</i> en anglais).
+
+### Utiliser `<style>` dans le corps
+
+Un élément `<style>` peut être utilisé là où un contenu de flux est attendu, comme dans le {{HTMLElement("body")}}, tant qu'il est le premier enfant de son élément parent et que sa feuille de style ne s'applique qu'à cet élément parent et à ses descendants&nbsp;:
+
+- Chaque règle de style doit être à l'intérieur d'une règle {{CSSxRef("@scope")}} sans sélecteur racine de portée, comme `@scope { ... }` ou `@scope to (.x) { ... }`. Une telle règle `@scope` est limitée à l'élément parent de l'élément `<style>`. Elle peut elle-même être imbriquée à l'intérieur de règles telles que {{CSSxRef("@media")}}, {{CSSxRef("@supports")}}, {{CSSxRef("@container")}}, {{CSSxRef("@starting-style")}}, ou {{CSSxRef("@layer")}}.
+- Une règle `@scope` avec un sélecteur racine de portée, comme `@scope (.card) { ... }`, doit également être imbriquée à l'intérieur d'une règle `@scope` sans sélecteur racine de portée.
+- La feuille de style ne doit pas contenir de règles {{CSSxRef("@import")}}.
+
+Les navigateurs appliquent tout élément `<style>` dans le corps, mais un élément qui ne suit pas ces règles est un HTML invalide. Les règles garantissent qu'un élément `<style>` dans le corps ne peut pas restyler le contenu que le navigateur peut déjà avoir rendu, autre que son élément parent.
+
+Les règles @ telles que {{CSSxRef("@font-face")}}, {{CSSxRef("@keyframes")}}, et {{CSSxRef("@property")}} définissent des noms pour l'ensemble du document. Pour éviter de restyler du contenu qui peut déjà avoir été rendu, n'utilisez ces noms que dans l'élément parent de l'élément `<style>`, et choisissez des noms qui ne sont pas utilisés ailleurs dans le document.
 
 ## Exemples
 
@@ -176,6 +190,34 @@ Dans cet exemple (basé sur le précédent), on ajoute un attribut `media` sur l
 
 {{EmbedLiveSample("Utiliser une requête média", "100%", 100)}}
 
+### Styles à portée limitée dans le corps
+
+Dans cet exemple, un élément `<style>` est le premier enfant d'un élément {{HTMLElement("aside")}}. Ses règles sont à l'intérieur d'une règle `@scope` sans sélecteur racine de portée, elles ne s'appliquent donc qu'au `<aside>` et à ses descendants.
+
+```html
+<aside>
+  <style>
+    @scope {
+      :scope {
+        background-color: lightyellow;
+        padding: 0 1rem;
+      }
+      p {
+        font-weight: bold;
+      }
+    }
+  </style>
+  <p>Saviez-vous ? Les pieuvres ont trois cœurs.</p>
+</aside>
+<p>Ce paragraphe n'est pas mis en forme, car il est en dehors de l'aparté.</p>
+```
+
+Ajouter une règle telle que `p { margin: 0; }` en dehors de la règle `@scope` rend le HTML invalide, car elle n'est pas limitée au `<aside>`.
+
+#### Résultat
+
+{{EmbedLiveSample("Styles à portée limitée dans le corps", "100%", 150)}}
+
 ## Résumé technique
 
 <table class="properties">
@@ -188,7 +230,10 @@ Dans cet exemple (basé sur le précédent), on ajoute un attribut `media` sur l
       </th>
       <td>
         <a href="/fr/docs/Web/HTML/Guides/Content_categories#contenu_de_méta-données"
-          >Contenu de métadonnées</a
+          >contenu de métadonnées</a
+        >,
+        <a href="/fr/docs/Web/HTML/Guides/Content_categories#contenu_de_flux"
+          >contenu de flux</a
         >.
       </td>
     </tr>
@@ -209,7 +254,10 @@ Dans cet exemple (basé sur le précédent), on ajoute un attribut `media` sur l
         Tout élément qui accepte du
         <a href="/fr/docs/Web/HTML/Guides/Content_categories#contenu_de_méta-données"
           >contenu de métadonnées</a
-        >.
+        >. Tout élément qui accepte du
+        <a href="/fr/docs/Web/HTML/Guides/Content_categories#contenu_de_flux"
+          >contenu de flux</a
+        >, comme premier enfant.
       </td>
     </tr>
     <tr>
