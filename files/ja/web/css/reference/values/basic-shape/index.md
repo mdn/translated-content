@@ -3,10 +3,10 @@ title: "`<basic-shape>` データ型 (CSS)"
 short-title: <basic-shape>
 slug: Web/CSS/Reference/Values/basic-shape
 l10n:
-  sourceCommit: 2e0b9415ed31484a4830e214eff9e06e408c7261
+  sourceCommit: c0a8c118b7568a1287ae9ded602032d602d2359e
 ---
 
-**`<basic-shape>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、{{cssxref("border-shape")}}, {{cssxref("clip-path")}}, {{cssxref("offset-path")}}, {{cssxref("shape-outside")}} の各プロパティで使用されるシェイプを表します。
+**`<basic-shape>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、シェイプを表します。
 
 {{InteractiveExample("CSS デモ: &lt;basic-shape&gt;")}}
 
@@ -59,9 +59,49 @@ clip-path: path("M 50,245 A 160,160 0,0,1 360,120 z");
 }
 ```
 
+## 関連するプロパティ
+
+このデータ型は、次の CSS プロパティの値として使用できます。
+
+- {{cssxref("border-shape")}}
+- {{cssxref("clip-path")}}
+- {{cssxref("offset")}}
+- {{cssxref("offset-path")}}
+- {{cssxref("shape-outside")}}
+
 ## 構文
 
-`<basic-shape>` データ型は、[コンテナーの辺からの距離](#コンテナーの辺からの距離による矩形の構文)、[座標距離](#座標による矩形の構文)、[一連の寸法](#寸法による矩形の構文)によって生成する矩形、[円](#円の構文)、[楕円](#楕円の構文)、[多角形](#多角形の構文)、[パス](#パスの構文)、それに[作成者が生成したシェイプ](#シェイプの構文)などを生成します。これらの基本シェイプは、1 つの `<basic_shape>` CSS 関数を使用して定義され、それぞれの値にはシェイプ固有の構文に従う引数が必要です。
+```plain
+<basic-shape> = <basic-shape-rect> | <circle()> | <ellipse()> |  <polygon()> | <path()> | <shape()>
+```
+
+### 値
+
+`<basic-shape>` データ型は、次のリストから選択したデータ型または関数で定義されます。
+
+- `<basic-shape-rect>`
+  - : 矩形を作る 3 つの関数のいずれかです: {{cssxref("basic-shape/inset","inset()")}}、{{cssxref("basic-shape/rect","rect()")}}、{{cssxref("basic-shape/xywh","xywh()")}}。
+
+- {{cssxref("basic-shape/circle","circle()")}}
+  - : 半径を定義する `<radial-size>` と、円の中心を定義するオプションの `<position>` で指定する円です。
+
+- {{cssxref("basic-shape/ellipse","ellipse()")}}
+  - : 水平および垂直方向の半径を定義する 2 つの `<radial-size>` 値と、楕円の中心を定義するオプションの `<position>` で指定する楕円です。
+
+- {{cssxref("basic-shape/polygon","polygon()")}}
+  - : カンマ区切りの座標ペアの集合で指定する多角形です。前に {{SVGAttr("fill-rule")}}、角を丸める引数、またはその両方を指定できます。
+
+- {{cssxref("basic-shape/path","path()")}}
+  - : 引用符で囲んだ SVG パス定義で指定するカスタムシェイプです。前に {{SVGAttr("fill-rule")}} を指定することもできます。
+
+- {{cssxref("basic-shape/shape","shape()")}}
+  - : `from` に続く座標ペアから始まり、一連のシェイプコマンドが続くカスタムシェイプです。前に {{SVGAttr("fill-rule")}} を指定することもできます。
+
+## 解説
+
+`<basic-shape>` データ型を使用すると、矩形（[コンテナーの辺からの距離](#コンテナーの辺からの距離による矩形の構文)、[座標距離](#座標による矩形の構文)、[寸法指定](#寸法による矩形の構文)によるもの）、[円](#円の構文)、[楕円](#楕円の構文)、[多角形](#多角形の構文)、[パス](#パスの構文)、[作成者が生成したシェイプ](#シェイプの構文)などの基本シェイプを作成します。基本シェイプは `<basic-shape>` CSS 関数で定義され、それぞれの関数はシェイプ固有の構文に従う引数を必要とします。
+
+このデータ型でシェイプを定義するとき、参照ボックスは `<basic-shape>` の値を使用するプロパティによって定義されます。シェイプの座標系の原点は参照ボックスの左上角で、x 軸は右方向、y 軸は下方向に向かいます。パーセント値で表される長さは、参照ボックスの使用時の寸法に基づいて解決されます。
 
 ### 共通の引数
 
@@ -93,13 +133,13 @@ clip-path: path("M 50,245 A 160,160 0,0,1 360,120 z");
 
 #### コンテナーの辺からの距離による矩形の構文
 
-{{cssxref("basic-shape/inset","inset()")}} 関数は、変からの距離で矩形を生成します。そのサイズは、コンテナーの 4 つの辺それぞれからの距離によって定義され、オプションで角を丸めることもできます。
+{{cssxref("basic-shape/inset","inset()")}} 関数は、辺からの距離で矩形を生成します。そのサイズは、コンテナーの 4 つの辺それぞれからの距離によって定義され、オプションで角を丸めることもできます。
 
 ```plain
 inset( <length-percentage>{1,4} [ round <'border-radius'> ]? )
 ```
 
-最初の 4 つの引数が与えられたときは、参照ボックス内部のそれぞれ上、右、下、左からみた、内部の矩形における各辺の位置を定義するオフセットを表します。これらの引数は {{cssxref("margin")}} 一括指定の構文に従い、1 つ、2 つ、3 つ、4 つの値で全四辺を設定することができます。
+最初の 4 つの引数をすべて指定した場合、それらは参照ボックスの上、右、下、左の各辺から内側へ測ったオフセットで、内側にできる矩形の各辺の位置を定義します。これらの引数は {{cssxref("margin")}} 一括指定の構文に従い、1 つ、2 つ、3 つ、4 つの値で四辺すべてを設定することができます。
 
 ある寸法に対する辺からの距離のペアの合計がその寸法の 100% を超える場合、両方の値は比例して縮小され、その合計が 100% になるように調整されます。例えば、`inset(90% 10% 60% 10%)` の値では、上部の辺からの距離が `90%`、下部の辺からの距離が `60%` となります。これらの値は `inset(60% 10% 40% 10%)` に比例して縮小されます。領域を囲まず、{{cssxref("shape-margin")}} を持たないこのようなシェイプは、折り返しに影響を与えません。
 
@@ -111,7 +151,7 @@ inset( <length-percentage>{1,4} [ round <'border-radius'> ]? )
 rect( [ <length-percentage> | auto ]{4} [ round <'border-radius'> ]? )
 ```
 
-`rect()`関数を使用する場合、矩形の幅と高さを定義しません。代わりに、参照ボックスのサイズと 4 つのオフセット値によって決定される矩形を作成するために、4 つの値を指定します。それぞれの値は {{cssxref("length")}}、{{cssxref("percentage")}}、キーワード値 `auto` のいずれかです。`auto` キーワードは、上辺と左辺の値では `0%`、下辺と右辺の値では `100%` として解釈されます。
+`rect()` 関数を使用する場合、矩形の幅と高さは定義しません。代わりに、参照ボックスのサイズと 4 つのオフセット値によって寸法が決まる矩形を作成するため、4 つの値を指定します。それぞれの値は {{cssxref("length")}}、{{cssxref("percentage")}}、キーワード値 `auto` のいずれかです。`auto` キーワードは、上辺と左辺の値では `0%`、下辺と右辺の値では `100%` として解釈されます。
 
 #### 寸法による矩形の構文
 
@@ -164,7 +204,7 @@ polygon( <'fill-rule'>? [ round <length> ]? , [ <length-percentage> <length-perc
 path( <'fill-rule'>? , <string> )
 ```
 
-必須の `<string>` は、引用符で囲まれた文字列として指定される [SVG パス] (/ja/docs/Web/SVG/Reference/Attribute/d) です。`path()` 関数は {{cssxref("shape-outside")}} プロパティの値としては有効ではありません。
+必須の `<string>` は、引用符で囲まれた文字列として指定される [SVG パス](/ja/docs/Web/SVG/Reference/Attribute/d) です。`path()` 関数は {{cssxref("shape-outside")}} プロパティの値としては有効ではありません。
 
 ### シェイプの構文
 
@@ -176,9 +216,9 @@ shape( <'fill-rule'>? from <coordinate-pair> , <shape-command># )
 
 `from <coordinate-pair>` 引数は最初のシェイプコマンドの始点を表し、`<shape-command>` は 1 つ以上のシェイプコマンドを定義します。これらは [SVG パスコマンド](/ja/docs/Web/SVG/Reference/Attribute/d#パスコマンド) に類似しています。`shape()` 関数は {{cssxref("shape-outside")}} プロパティの値としては有効ではありません。
 
-## 解説
+### 参照ボックス
 
-シェイプを定義する際、参照ボックスは `<basic-shape>` の値を使用するプロパティによって規定されます。シェイプの座標系は、デフォルトで要素のマージンボックスの左上角を原点とし、x軸は右方向、y軸は下方向に向かいます。パーセント値で表現されるすべての長さは、参照ボックスのサイズから解決されます。
+シェイプを定義する際、参照ボックスは `<basic-shape>` の値を使用するプロパティによって規定されます。シェイプの座標系は、デフォルトで要素のマージンボックスの左上角を原点とし、x 軸は右方向、y 軸は下方向に向かいます。パーセント値で表現されるすべての長さは、参照ボックスのサイズから解決されます。
 
 デフォルトの参照ボックスは [`margin-box`](/ja/docs/Web/CSS/Reference/Values/box-edge#margin-box) であり、下記画像に示した通りです。この画像は `shape-outside: circle(50%)` を使用して生成された円を示し、ブラウザーの開発者ツールで確認できるボックスモデルの異なる部分を強調しています。ここで定義されているシェイプはマージンボックスを参照して定義されています。
 
@@ -186,10 +226,10 @@ shape( <'fill-rule'>? from <coordinate-pair> , <shape-command># )
 
 ### 基本シェイプの計算値
 
-`<basic-shape>` 関数のにおける値は、以下の条件を除けば、規定通りに計算されます。
+`<basic-shape>` 関数の値は、以下の条件を除けば、規定通りに計算されます。
 
 - 省略された値は、デフォルト値が用いられます。
-- {{cssxref("position_value", "&lt;position&gt;")}} 値が `circle()` または `ellipse()` で使用されると、参照ボックスの左上角からのオフセットのペアとして計算されます。最初のオフセットは水平方向、2つ目のは垂直方向です。それぞれのオフセットは {{cssxref("length-percentage")}} 値で指定されます。
+- {{cssxref("position_value", "&lt;position&gt;")}} 値が `circle()` または `ellipse()` で使用されると、参照ボックスの左上角からのオフセットのペアとして計算されます。最初のオフセットは水平方向、2 つ目は垂直方向です。それぞれのオフセットは {{cssxref("length-percentage")}} 値で指定されます。
 - [`<border-radius>`](/ja/docs/Web/CSS/Reference/Properties/border-radius) の値が `inset()` で使用されると、全 8 つの {{cssxref("length")}} または {{cssxref("percentage")}} のリストとして展開されます。
 - {{cssxref("basic-shape/inset","inset()")}}、{{cssxref("basic-shape/rect","rect()")}}、{{cssxref("basic-shape/xywh","xywh()")}} 関数は同等の `inset()` 関数に計算されます。
 
@@ -205,7 +245,7 @@ shape( <'fill-rule'>? from <coordinate-pair> , <shape-command># )
 
 - **両方のシェイプが `polygon()` 型の場合**: 補間処理は、対応するそれぞれの値が同じ `<fill-rule>` を使用し、カンマ区切りの座標ペアの数が同じ場合に適用されます。
 
-- **両方のシェイプが `path()` 型の場合**: 補間処理は、両方の図形のパス文字列の[パスデータコマンド](/ja/docs/Web/SVG/Reference/Attribute/d#path_commands)の数、種類、順序が一致する場合、それぞれの引数に対して {{cssxref("&lt;number&gt;")}} として適用されます。
+- **両方のシェイプが `path()` 型の場合**: 補間処理は、両方の図形のパス文字列の[パスデータコマンド](/ja/docs/Web/SVG/Reference/Attribute/d#パスコマンド)の数、種類、順序が一致する場合、それぞれの引数に対して {{cssxref("&lt;number&gt;")}} として適用されます。
 
 - **両方のシェイプが `shape()` 型の場合**: 対応するそれぞれの値間で補間処理が適用されます。これらは同一のコマンドキーワードを持ち、同じ `<by-to>` キーワードを使用している場合に限ります。{{cssxref("clip-path")}} プロパティで `shape()` が使用されている場合、2 つの図形は同時に同じ `<fill-rule>` も持っている場合に補間されます。
   - `<curve-command>` または `<smooth-command>` を使用した場合は、制御点の数が一致すると補間処理が行われます。
