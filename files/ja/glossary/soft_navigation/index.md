@@ -19,7 +19,7 @@ l10n:
 
 - [シングルページアプリケーション](https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%B3%E3%82%B0%E3%83%AB%E3%83%9A%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3) (Wikipedia)
 - [JavaScript フレームワークとライブラリー](/ja/docs/Learn_web_development/Core/Frameworks_libraries)
-- Related glossary terms:
+- 関連用語集
   - {{Glossary("SPA")}}
 - Popular SPA frameworks:
   - [React](https://react.dev/)
