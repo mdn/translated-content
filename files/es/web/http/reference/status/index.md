@@ -121,7 +121,7 @@ Los códigos de estado se definen en la sección 10 de[RFC 2616](https://tools.i
   - : El servidor se rehúsa a intentar hacer café con una tetera.
 - {{HTTPStatus(421, "421 Misdirected Request")}}
   - : La petición fue dirigida a un servidor que no es capaz de producir una respuesta. Esto puede ser enviado por un servidor que no está configurado para producir respuestas por la combinación del esquema y la autoridad que están incluidos en la URI solicitada
-- {{HTTPStatus(422, "422 Unprocessable Entity")}} ({{Glossary("WebDAV")}})
+- {{HTTPStatus(422, "422 Unprocessable Content")}}
   - : La petición estaba bien formada pero no se pudo seguir debido a errores de semántica.
 - {{HTTPStatus(423, "423 Locked")}} ({{Glossary("WebDAV")}})
   - : El recurso que está siendo accedido está bloqueado.
