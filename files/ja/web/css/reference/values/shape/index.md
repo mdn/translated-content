@@ -1,9 +1,9 @@
 ---
-title: CSS `<shape>` データ型
+title: "`<shape>` データ型"
 short-title: <shape>
 slug: Web/CSS/Reference/Values/shape
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 **`<shape>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、ある領域の具体的な形状を表します。この領域は、{{cssxref("clip")}} プロパティが適用される要素の一部を表します。
@@ -36,7 +36,7 @@ rect(top, right, bottom, left)
 
 ## 補間
 
-アニメーションの際には、`<shape>` データ型の値は、`top`、`right`、`bottom`、`left` の各要素に補間され、それぞれが実数の浮動小数点数として扱われます。補間の速度は、アニメーションに関連する[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)によって決定されます。
+アニメーション時、`<shape>` データ型の値は `top`、`right`、`bottom`、`left` の各成分について補間され、各成分は実数（浮動小数点数）として扱われます。補間の速度は、アニメーションに関連する[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)によって決まります。
 
 ## 例
 
