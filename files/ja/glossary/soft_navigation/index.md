@@ -11,7 +11,7 @@ l10n:
 
 モダンな JavaScript フレームワークでは、クライアントサイドルーティングを用いてリンクのクリックをインターセプトし、現在のページのコンテンツを更新し（場合によっては [Fetch](/ja/docs/Web/API/Fetch_API) 呼び出しを行った後）、アドレスバーの URL を更新するとともに、その結果としてのナビゲーションの履歴エントリをプッシュします。
 
-The net effect appears to be a navigation to the user (but hopefully faster than a hard navigation), which the browser will see as the same page.
+実質的な効果としては、ユーザーへのナビゲーション（ただし、ハードナビゲーションよりは高速であることが望ましい）が行われ、ブラウザー側では同一ページとして認識されるようです。
 
 The {{domxref("PerformanceSoftNavigation")}} and {{domxref("InteractionContentfulPaint")}} APIs allow measurement of soft navigations outside of a framework for performance metrics.
 
