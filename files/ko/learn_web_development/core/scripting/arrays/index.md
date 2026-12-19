@@ -185,7 +185,7 @@ original_slug: Learn/JavaScript/First_steps/Arrays
 
 4. 다음 단계로 넘어가기 전에 충분히 배열 예제를 연습해 보세요.
 
-### 배열의 갯수 알아내기
+### 배열의 개수 알아내기
 
 {{jsxref("Array.prototype.length","length")}} 속성을 사용해서, 문자열의 (문자의) 길이를 알아낸 것과 정확히 같은 방식으로 (얼마나 많은 원소가 배열에 들어 있는지) 배열의 길이를 알아낼 수 있습니다. 다음을 봅시다.:
 

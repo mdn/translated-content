@@ -16,9 +16,9 @@ original_slug: Web/HTML/Element/frameset
 다른 모든 HTML elments와 마찬가지로, `<frameset>` element는 전역속성([global attributes](/ko/docs/Web/HTML/Reference/Global_attributes))이 적용된다.
 
 - `cols`
-  - : 이 속성은 프레임셋안의 가로공간의 갯수와 크기를 정합니다.
+  - : 이 속성은 프레임셋안의 가로공간의 개수와 크기를 정합니다.
 - `rows`
-  - : 이 속성은 프레임셋안의 세로공간의 갯수와 크기를 정합니다.
+  - : 이 속성은 프레임셋안의 세로공간의 개수와 크기를 정합니다.
 
 ## 예시
 
