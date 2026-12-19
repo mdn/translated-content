@@ -1,11 +1,14 @@
 ---
-title: scroll-padding-block
+title: "`scroll-padding-block` プロパティ"
+short-title: scroll-padding-block
 slug: Web/CSS/Reference/Properties/scroll-padding-block
 l10n:
-  sourceCommit: a14f56b06eabf3b182ae4bc0e02634a8ccc01f20
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-`scroll-padding-block` は[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素のブロック方向のスクロールパディングを設定します。
+**`scroll-padding-block`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素のブロック方向のスクロールパディングを設定します。
+
+scroll-padding 系のプロパティは、スクロールポートの最適表示領域のオフセットを定義します。これは、ユーザーの表示範囲に対象を配置するためのターゲット領域です。これにより、他のコンテンツ（固定配置のツールバーやサイドバーなど）に隠されるスクロールポートの領域を除外したり、ターゲット要素とスクロールポートの端との間に余裕を持たせたりできます。
 
 {{InteractiveExample("CSS デモ: scroll-padding-block")}}
 
@@ -68,8 +71,6 @@ scroll-padding-block: 2em;
   color: rebeccapurple;
 }
 ```
-
-scroll-padding 系のプロパティは、スクロールポートの*最適表示領域*のオフセットを定義します。ユーザーのビュー内でものを配置するためのターゲット領域として使用される領域です。これにより、他のコンテンツ（固定位置のツールバーやサイドバーなど）によって隠されているスクロールポートの領域を除外したり、単にターゲット要素とスクロールポートの端との間により多くの余裕を持たせたりすることができます。
 
 ## 構成要素のプロパティ
 
