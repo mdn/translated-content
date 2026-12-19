@@ -1,9 +1,9 @@
 ---
-title: CSS `:read-only` 擬似クラス
+title: "`:read-only` 擬似クラス"
 short-title: :read-only
 slug: Web/CSS/Reference/Selectors/:read-only
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:read-only`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、ユーザーが編集できない要素（特定の {{htmlelement("input")}} 型や {{htmlelement("textarea")}} など）を表します。HTML の [`readonly`](/ja/docs/Web/HTML/Reference/Attributes/readonly) 属性が適用されない要素（[`<input type="radio">`](/ja/docs/Web/HTML/Reference/Elements/input/radio)、[`<input type="checkbox">`](/ja/docs/Web/HTML/Reference/Elements/input/checkbox)、他のすべてのフォーム以外の要素など）も、`:read-only` 擬似クラスによって選択されます。実際、`:read-only` は {{cssxref(":read-write")}} に一致しないすべての要素に一致するため、`:not(:read-write)` と同等となります。
@@ -11,8 +11,7 @@ l10n:
 {{InteractiveExample("CSS デモ: :read-only", "tabbed-shorter")}}
 
 ```css interactive-example
-label,
-input[type="submit"] {
+label {
   display: block;
   margin-top: 1em;
 }
@@ -24,20 +23,16 @@ input[type="submit"] {
 ```
 
 ```html interactive-example
-<p>あなた自身について記入してください:</p>
+<p>詳細を入力してください:</p>
 
-<form>
-  <label for="email">メールアドレス:</label>
-  <input id="email" name="email" type="email" value="test@example.com" />
+<label for="email">メールアドレス:</label>
+<input id="email" name="email" type="email" value="test@example.com" readonly />
 
-  <label for="note">短い自己紹介:</label>
-  <textarea id="note" name="note">恥ずかしがらないで</textarea>
+<label for="note">短い自己紹介:</label>
+<textarea id="note" name="note">恥ずかしがらないで</textarea>
 
-  <label for="pic">写真:</label>
-  <input id="pic" name="pic" type="file" />
-
-  <input type="submit" value="フォームを送信" />
-</form>
+<label for="pic">写真:</label>
+<input id="pic" name="pic" type="file" />
 ```
 
 ## 構文
@@ -52,52 +47,48 @@ input[type="submit"] {
 
 ### 読み取り専用/読み書きコントロールによるフォーム情報の確認
 
-読み取り専用のフォームコントロールの使用方法の一つは、ユーザーが以前のフォームに入力した情報 (例えば、配送方法の詳細など) をチェックして確認しながら、フォームの残りの部分と一緒に情報を送信することができるようにすることです。以下の例では、これを実現しています。
+読み取り専用のフォームコントロールの用途の一つは、ユーザーが以前のフォームに入力した情報（例えば、配送先情報など）を確認し、フォームの残りの部分とともに送信できるようにすることです。この例では、これらのコントロールにスタイルを設定する方法を示します。
 
-`:read-only` 擬似クラスは、入力欄をクリック可能なフィールドのように見せるスタイル付けをすべて削除するために使用されており、読み取り専用の段落のように見えます。一方、 `:read-write` 擬似クラスは、編集可能な `<textarea>` により良いスタイル付けを行うために使用されています。
+`:read-only` 擬似クラスを使用すると、入力欄がクリック可能なフィールドのように見えるスタイルをすべて取り除き、読み取り専用の段落のように見せることができます。一方、`:read-write` 擬似クラスを使用すると、編集可能な `<textarea>` により見やすいスタイルを適用できます。
 
 ```html hidden
-<form>
-  <fieldset>
-    <legend>送り先を確認してください</legend>
-    <div>
-      <label for="name">名前: </label>
-      <input id="name" name="name" type="text" value="Mr Soft" readonly />
-    </div>
-    <div>
-      <label for="address">住所: </label>
-      <textarea id="address" name="address" readonly>
+<fieldset>
+  <legend>送り先を確認してください</legend>
+  <div>
+    <label for="name">名前: </label>
+    <input id="name" name="name" type="text" value="Mr Soft" readonly />
+  </div>
+  <div>
+    <label for="address">住所: </label>
+    <textarea id="address" name="address" readonly>
 23 Elastic Way,
 Viscous,
 Bright Ridge,
 CA
 </textarea>
-    </div>
-    <div>
-      <label for="postal-code">郵便番号: </label>
-      <input
-        id="postal-code"
-        name="postal-code"
-        type="text"
-        value="94708"
-        readonly />
-    </div>
-  </fieldset>
+  </div>
+  <div>
+    <label for="postal-code">郵便番号: </label>
+    <input
+      id="postal-code"
+      name="postal-code"
+      type="text"
+      value="94708"
+      readonly />
+  </div>
+</fieldset>
 
-  <fieldset>
-    <legend>最終確認</legend>
-    <div>
-      <label for="sms-confirm">SMS で確認を送信</label>
-      <input id="sms-confirm" name="sms-confirm" type="checkbox" />
-    </div>
-    <div>
-      <label for="instructions">特記事項はありますか？</label>
-      <textarea id="instructions" name="instructions"></textarea>
-    </div>
-  </fieldset>
-
-  <div><button type="submit">詳細を修正して送信</button></div>
-</form>
+<fieldset>
+  <legend>最終的な指示</legend>
+  <div>
+    <label for="sms-confirm">SMS で確認を送信しますか？</label>
+    <input id="sms-confirm" name="sms-confirm" type="checkbox" />
+  </div>
+  <div>
+    <label for="instructions">特記事項はありますか？</label>
+    <textarea id="instructions" name="instructions"></textarea>
+  </div>
+</fieldset>
 ```
 
 ```css hidden
@@ -124,7 +115,6 @@ fieldset > div {
   justify-content: space-between;
 }
 
-button,
 label,
 input[type="text"],
 textarea {
@@ -156,11 +146,6 @@ input:focus,
 textarea:hover,
 textarea:focus {
   background-color: #eeeeee;
-}
-
-button {
-  width: 60%;
-  margin: 20px auto;
 }
 ```
 
