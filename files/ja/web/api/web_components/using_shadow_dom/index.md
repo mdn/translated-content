@@ -2,7 +2,7 @@
 title: シャドウ DOM の使用
 slug: Web/API/Web_components/Using_shadow_DOM
 l10n:
-  sourceCommit: e9b6cd1b7fa8612257b72b2a85a96dd7d45c0200
+  sourceCommit: 8ed465762d06fa17f7cc6adb3e2be9b57df03e9b
 ---
 
 {{DefaultAPISidebar("Web Components")}}
@@ -67,7 +67,22 @@ _シャドウ_ DOM により、通常の DOM ツリーの要素の下に隠れ�
 
 ### 属性の継承
 
-シャドウツリーと {{ HTMLElement("slot") }} 要素は、シャドウホストから [`dir`](/ja/docs/Web/HTML/Reference/Global_attributes/dir) および [`lang`](/ja/docs/Web/HTML/Reference/Global_attributes/lang) 属性を継承しています。
+[`lang`](/ja/docs/Web/HTML/Reference/Global_attributes/lang) および [`dir`](/ja/docs/Web/HTML/Reference/Global_attributes/dir) を使用して設定される言語と書字方向は、通常、要素の親ノードから継承されます。その親がシャドウルートである場合は、代わりにシャドウホストから継承されます。
+
+要素を {{HTMLElement("slot")}} に割り当てても、その親ノードは変更されないため、割り当てられた要素はスロットからではなく、シャドウツリー外の親から継承します。スロットとそのフォールバックコンテンツは、シャドウツリー内の他の要素と同様に、シャドウツリー内で継承されます。例えば次のようになります。
+
+```html
+<div dir="rtl" lang="ar">
+  <!-- my-element's shadow tree:
+    <div dir="ltr" lang="en"><slot></slot></div> -->
+  <my-element><span>Assigned content</span></my-element>
+</div>
+```
+
+`<span>` は、`<my-element>` を含む `<div>` から継承するため、`:dir(rtl)` および `:lang(ar)` に一致します。`<slot>` は、シャドウツリー内の親から継承するため、`:dir(ltr)` および `:lang(en)` に一致します。
+
+> [!NOTE]
+> CSS は {{cssxref("direction")}} プロパティをフラット化ツリーを通じて継承するため、自身の `dir` 属性を持たない割り当てられた要素は、スロットで有効な書字方向を使用して*描画*されます。ただし、{{cssxref(":dir")}} が報告するのは、その親ノードから継承された書字方向です。
 
 ## シャドウ DOM の作成
 
@@ -384,7 +399,7 @@ customElements.define("filled-circle", FilledCircle);
 - {{HTMLelement("template")}}
 - [CSS スコープ化](/ja/docs/Web/CSS/Guides/Scoping)モジュール
 - {{CSSXref(":host")}}
-- {{CSSXref(":host_function", ":host()")}}
+- {{cssxref(":host()")}}
 - {{CSSXref(":host-context", ":host-context()")}}
 - {{CSSXref("::slotted", "::slotted()")}}
 - [CSS シャドウパーツ](/ja/docs/Web/CSS/Guides/Shadow_parts)モジュール
