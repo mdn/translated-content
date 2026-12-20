@@ -1,8 +1,8 @@
 ---
-title: TCP slow start
+title: TCP slow start (TCP スロースタート)
 slug: Glossary/TCP_slow_start
-page-type: glossary-definition
-sidebar: glossarysidebar
+l10n:
+  sourceCommit: aa751052a9d07bdf29274fbb216f2d6d13993c11
 ---
 
 {{glossary('TCP')}} slow start is an algorithm that helps discover the available network bandwidth for packet transfer, and balance transmission speed according to the network's capabilities.
