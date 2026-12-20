@@ -3,17 +3,15 @@ title: Array.prototype.with()
 short-title: with()
 slug: Web/JavaScript/Reference/Global_Objects/Array/with
 l10n:
-  sourceCommit: 85d7482697cc2bf407c58e809a2a754180d6714c
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
-
-{{JSRef}}
 
 {{jsxref("Array")}} 인스턴스의 **`with()`** 메서드는 주어진 인덱스의 값을 변경하기 위해 [대괄호 표기법](/ko/docs/Web/JavaScript/Reference/Operators/Property_accessors#bracket_notation)을 사용하는 것의 [복사](/ko/docs/Web/JavaScript/Reference/Global_Objects/Array#copying_methods_and_mutating_methods) 버전입니다. 이 함수는 지정된 인덱스의 요소가 지정된 값으로 대체된 새 배열을 반환합니다.
 
 ## 구문
 
 ```js-nolint
-array.with(index, value)
+arrayInstance.with(index, value)
 ```
 
 ### 매개변수
@@ -98,7 +96,8 @@ console.log(Array.prototype.with.call(arrayLike, 0, 1));
 
 ## 같이 보기
 
-- [Polyfill of `Array.prototype.with` in `core-js`](https://github.com/zloirock/core-js#change-array-by-copy)
+- [`core-js`에서의 `Array.prototype.with` 폴리필](https://core-js.io/docs/features/ecmascript/array)
+- [`Array.prototype.with` es-shims 폴리필](https://www.npmjs.com/package/array.prototype.with)
 - [인덱스 기반 컬렉션](/ko/docs/Web/JavaScript/Guide/Indexed_collections) 가이드
 - {{jsxref("Array.prototype.toReversed()")}}
 - {{jsxref("Array.prototype.toSorted()")}}
