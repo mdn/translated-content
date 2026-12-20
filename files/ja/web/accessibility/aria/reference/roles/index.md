@@ -3,7 +3,7 @@ title: WAI-ARIA ロール
 short-title: ロール
 slug: Web/Accessibility/ARIA/Reference/Roles
 l10n:
-  sourceCommit: 4a39dedf2c57c6947339a63a8de0e18a7abe8e2c
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 ARIA ロールは、コンテンツに意味づけ行い、スクリーンリーダーなどのツールが、その種類のオブジェクトに対するユーザーの期待に一致する方法でオブジェクトを表示し、操作に対応できるようにします。<abbr>ARIA</abbr> ロールは、 HTML にネイティブに存在しない要素や、存在しててもブラウザーの完全な対応がまだない要素を記述するために使用することができます。
@@ -50,6 +50,8 @@ ARIA のロールには 6 つのカテゴリーがあります。
 - [`row`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) （the {{HTMLElement('tr')}} を {{HTMLElement('table')}} を使ってください）
 - [`rowgroup`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role) （{{HTMLElement('thead')}}、{{HTMLElement('tfoot')}}、{{HTMLElement('tbody')}} を使ってください）
 - [`rowheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/rowheader_role) （`{{HTMLElement('th','&lt;th scope="row">')}}` を使ってください）
+- [`sectionfooter`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) （セクション内で {{HTMLElement('footer')}} を使ってください）
+- [`sectionheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) （セクション内で {{HTMLElement('header')}} を使ってください）
 - [`separator`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/separator_role) （フォーカス不可の場合は {{HTMLElement('hr')}} を使ってください）
 - [`table`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/table_role) （{{HTMLElement('table')}} を使ってください）
 - [`term`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/term_role) （{{HTMLElement('dfn')}} を使ってください）
@@ -70,6 +72,12 @@ ARIA のロールには 6 つのカテゴリーがあります。
 - [`subscript`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`superscript`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`time`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+
+グラフィックロールは [WAI-ARIA Graphics Module](https://w3c.github.io/graphics-aria/)<sup>(英語)</sup> で定義され、グラフィックコンテンツの構造と意味を定義するために使用します。これらは `document`、`group`、`img` ロールのサブクラスです。
+
+- [`graphics-document`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-document_role)
+- [`graphics-object`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-object_role)
+- [`graphics-symbol`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-symbol_role)
 
 ### 2. ウィジェットロール
 
