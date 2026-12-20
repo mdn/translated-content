@@ -5,7 +5,7 @@ l10n:
   sourceCommit: aa751052a9d07bdf29274fbb216f2d6d13993c11
 ---
 
-{{glossary('TCP')}} slow start is an algorithm that helps discover the available network bandwidth for packet transfer, and balance transmission speed according to the network's capabilities.
+{{glossary('TCP')}} スロースタートは、パケット転送に利用可能なネットワーク帯域幅を検出し、ネットワークの能力に応じて伝送速度を調整するアルゴリズムです。
 The mechanism rapidly increases the volume of information sent from a very low level to a threshold level. If congestion is detected the threshold is reset to a much reduced level and the slow start process starts again.
 This prevents congestion when a network's capabilities are unknown or exceeded — at the beginning of a connection, after a period of inactivity, or after detecting congestion — without itself causing congestion.
 
