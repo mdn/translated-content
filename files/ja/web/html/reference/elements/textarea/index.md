@@ -1,8 +1,9 @@
 ---
-title: "<textarea>: テキストエリア要素"
+title: "`<textarea>` テキストエリア要素"
+short-title: <textarea>
 slug: Web/HTML/Reference/Elements/textarea
 l10n:
-  sourceCommit: f29e825161ee6776a395cd846f8570686f784341
+  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
 ---
 
 **`<textarea>`** は [HTML](/ja/docs/Web/HTML) の要素で、複数行のプレーンテキスト編集コントロールを表し、レビューのコメントやお問い合わせフォーム等のように、ユーザーが大量の自由記述テキストを入力できるようにするときに便利です。

@@ -1,8 +1,9 @@
 ---
-title: "<nav>: ナビゲーションセクション要素"
+title: "`<nav>` ナビゲーションセクション要素"
+short-title: <nav>
 slug: Web/HTML/Reference/Elements/nav
 l10n:
-  sourceCommit: f2d281d86396bcd2dcecfdabd5837b1590132aa6
+  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
 ---
 
 **`<nav>`** は [HTML](/ja/docs/Web/HTML) の要素で、現在の文書内の他の部分や他の文書へのナビゲーションリンクを提供するためのセクションを表します。ナビゲーションセクションの一般的な例としてメニュー、目次、索引などがあります。
