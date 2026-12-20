@@ -2,10 +2,8 @@
 title: Nullish coalescing assignment (??=)
 slug: Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment
 l10n:
-  sourceCommit: 9645d14f12d9b93da98daaf25a443bb6cac3f2a6
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
-
-{{jsSidebar("Operators")}}
 
 **널 병합 할당 연산자(`??=`)** 또는 **논리적 널 할당**은 왼쪽 피연산자가 [nullish](/ko/docs/Glossary/Nullish)([null](/ko/docs/Web/JavaScript/Reference/Operators/null) 또는 [undefined](/ko/docs/Web/JavaScript/Reference/Global_Objects/undefined))일 때, 오른쪽 피연산자를 평가하여 왼쪽에 할당합니다.
 
@@ -28,6 +26,17 @@ console.log(a.duration);
 ```js-nolint
 x ??= y
 ```
+
+### 매개변수
+
+- `x`
+  - : [식별자](/ko/docs/Web/JavaScript/Reference/Lexical_grammar#identifiers)나 [속성 접근자](/ko/docs/Web/JavaScript/Reference/Operators/Property_accessors)와 같은 유효한 할당 대상입니다.
+- `y`
+  - : [우선순위](/ko/docs/Web/JavaScript/Reference/Operators/Operator_precedence#표)가 2(할당) 이상인 표현식입니다. `x`의 원래 값이 `null` 또는 `undefined`인 경우에만 평가되어 `x`에 할당됩니다.
+
+### 반환 값
+
+`x`의 원래 값이 `null` 또는 `undefined`이면 `y`의 값, 그렇지 않으면 `x`의 원래 값입니다.
 
 ## 설명
 
