@@ -14,7 +14,7 @@ l10n:
 
 スロースタートアルゴリズムは TCP の輻輳制御における中核をなす仕組みであり、新規接続においてデータ転送速度を段階的に引き上げ、それらの速度が他のノードに過度な負荷をかけないようにする役割を担っています。
 
-## See also
+## 関連情報
 
 - [Populating the page: how browsers work](/en-US/docs/Web/Performance/Guides/How_browsers_work)
 - [Overview of HTTP](/en-US/docs/Web/HTTP/Guides/Overview)
