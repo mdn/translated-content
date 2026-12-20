@@ -3,12 +3,12 @@ title: "Document: implementation プロパティ"
 short-title: implementation
 slug: Web/API/Document/implementation
 l10n:
-  sourceCommit: f24f8634cb73e3a608f0fb49202d52a4a9dc7ce3
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{ ApiRef("DOM") }}
 
-**`Document.implementation`** プロパティは、現在の文書に関連付けられた {{domxref("DOMImplementation")}} オブジェクトを返します。
+**`implementation`** は {{domxref("Document")}} インターフェイスの読み取り専用プロパティで、現在の文書に関連付けられた {{domxref("DOMImplementation")}} オブジェクトを返します。
 
 ## 値
 

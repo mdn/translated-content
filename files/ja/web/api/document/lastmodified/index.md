@@ -3,12 +3,12 @@ title: "Document: lastModified プロパティ"
 short-title: lastModified
 slug: Web/API/Document/lastModified
 l10n:
-  sourceCommit: 7e4769a3d501efb76e7cf92198b0589ab28f1864
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-**`lastModified`** は {{domxref("Document")}} インターフェイスのプロパティで、現在の文書が最後に更新された日付と時刻を含む文字列を返します。
+**`lastModified`** は {{domxref("Document")}} インターフェイスの読み取り専用プロパティで、現在の文書が最後に更新された日付と時刻を含む文字列を返します。
 
 ## 値
 

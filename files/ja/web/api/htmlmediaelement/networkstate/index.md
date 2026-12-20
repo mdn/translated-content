@@ -3,12 +3,12 @@ title: "HTMLMediaElement: networkState プロパティ"
 short-title: networkState
 slug: Web/API/HTMLMediaElement/networkState
 l10n:
-  sourceCommit: 595cba0e07c70eda7f08a12890e00ea0281933d3
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLMediaElement.networkState`** プロパティは、ネットワークを介したメディアの現在の取得状況を示します。
+**`networkState`** は {{domxref("HTMLMediaElement")}} インターフェイスの読み取り専用プロパティで、ネットワークを介したメディアの現在の取得状況を示します。
 
 ## 値
 

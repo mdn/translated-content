@@ -3,22 +3,22 @@ title: "Document: readyState プロパティ"
 short-title: readyState
 slug: Web/API/Document/readyState
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-**`Document.readyState`** プロパティは {{domxref("document")}} の読み込み状態を記述します。
+**`readyState`** は {{domxref("Document")}} インターフェイスの読み取り専用プロパティで、{{domxref("document")}} の読み込み状態を記述します。
 このプロパティの値が変化すると、 {{domxref("Document/readystatechange_event", "readystatechange")}} イベントが {{domxref("document")}} オブジェクトに発行されます。
 
-### 値
+## 値
 
 文書の `readyState` は次のうちのいずれかになります。
 
 - `loading`
-  - : この文書 ({{domxref("document")}}) はまだ読み込み中です。
+  - : この文書 ({{domxref("document")}}) はまだ読み込み中です（つまり、 HTML パーサーがまだ動作しています）。
 - `interactive`
-  - : 文書の読み込みが完了し、文書の解釈はできたが、スクリプト、画像、スタイルシート、フレームなどのサブリソースはまだ読み込み中である。この状態は、 {{domxref("Document/DOMContentLoaded_event", "DOMContentLoaded")}} イベントが発行されようとしていることを示します。
+  - : 文書の構文解析は完了していますが、{{domxref("HTMLScriptElement/defer", "defer 属性付き", "", "nocode")}}スクリプトや[モジュールスクリプト](/ja/docs/Web/JavaScript/Guide/Modules)、画像、スタイルシート、フレームなどのサブリソースはまだ読み込み中です。この状態になると、defer 属性付きスクリプトとモジュールスクリプトが実行された後、{{domxref("Document/DOMContentLoaded_event", "DOMContentLoaded")}} イベントが発生します。
 - `complete`
   - : 文書とすべてのサブリソースの読み込みが完了しました。この状態は {{domxref("Window/load_event", "load")}} イベントが発行されようとしていることを示しています。
 
@@ -33,7 +33,7 @@ switch (document.readyState) {
     break;
   case "interactive": {
     // この文書は読み込みが終了した。 DOM 要素にアクセスできるようになった。
-    // しかし、画像、スタイルシート、フレームなどの副リソースはまだ読み込み中。
+    // しかし、画像、スタイルシート、フレームなどのサブリソースはまだ読み込み中。
     const span = document.createElement("span");
     span.textContent = "A <span> element.";
     document.body.appendChild(span);
@@ -62,7 +62,7 @@ document.onreadystatechange = () => {
 ### readystatechange を load イベントの代替とする
 
 ```js
-// Alternative to load event
+// load イベントの代替
 document.onreadystatechange = () => {
   if (document.readyState === "complete") {
     initApplication();

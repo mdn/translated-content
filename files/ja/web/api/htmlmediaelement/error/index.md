@@ -3,12 +3,12 @@ title: "HTMLMediaElement: error プロパティ"
 short-title: error
 slug: Web/API/HTMLMediaElement/error
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLMediaElement.error`** は最新のエラーの {{domxref("MediaError")}} オブジェクトです。エラーが発生していない場合は `null` になります。要素が {{domxref("HTMLMediaElement/error_event", "error")}} イベントを受け取ったら、このオブジェクトを調べることで、何が起こったのかについての詳細を決定することができます。
+**`error`** は {{domxref("HTMLMediaElement")}} インターフェイスの読み取り専用プロパティで、最新のエラーの {{domxref("MediaError")}} オブジェクトです。エラーが発生していない場合は `null` になります。要素が {{domxref("HTMLMediaElement/error_event", "error")}} イベントを受け取ったら、このオブジェクトを調べることで、何が起こったのかについての詳細を決定することができます。
 
 ## 値
 
