@@ -3,7 +3,7 @@ title: "ARIA: contentinfo ロール"
 short-title: contentinfo
 slug: Web/Accessibility/ARIA/Reference/Roles/contentinfo_role
 l10n:
-  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 `contentinfo` ロールは、サイト内のすべての文書にあるフッターを表します。フッターには、著作権情報、ナビゲーションリンク、プライバシーに関する説明など、識別情報が含まれます。このセクションは、一般に「フッター」と呼ばれます。
@@ -53,7 +53,9 @@ l10n:
 
 ### 好ましい HTML
 
-{{HTMLElement('footer')}} 要素が {{HTMLElement('body')}} 要素の直接の子孫である場合、セクションが `contentinfo` ロールを持つことが自動的に示されます（VoiceOver における{{HTMLElement('footer#アクセシビリティ', '既知の問題')}}を除きます）。可能であれば、代わりに `<footer>` を使用してください。`article`、`aside`、`main`、`nav`、`section` 内に入れ子になった `<footer>` 要素は、`contentinfo` とみなされないことに注意してください。
+{{HTMLElement('footer')}} 要素が {{HTMLElement('body')}} 要素の直接の子孫である場合、セクションが `contentinfo` ロールを持つことが自動的に示されます（VoiceOver における{{HTMLElement('footer#アクセシビリティ', '既知の問題')}}を除きます）。可能であれば、代わりに `<footer>` を使用してください。
+
+なお、`article`、`aside`、`main`、`nav`、`section` 内に入れ子になった `footer` 要素は `contentinfo` とみなされず、代わりに [`sectionfooter`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) ロールを持ちます。
 
 ### ランドマークのラベル付け
 
