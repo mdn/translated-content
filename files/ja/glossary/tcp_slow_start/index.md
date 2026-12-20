@@ -16,5 +16,5 @@ l10n:
 
 ## 関連情報
 
-- [Populating the page: how browsers work](/en-US/docs/Web/Performance/Guides/How_browsers_work)
+- [ページの生成: ブラウザーの動作の仕組み](/ja/docs/Web/Performance/Guides/How_browsers_work)
 - [Overview of HTTP](/en-US/docs/Web/HTTP/Guides/Overview)
