@@ -3,7 +3,7 @@ title: "`<main>` メイン要素"
 short-title: <main>
 slug: Web/HTML/Reference/Elements/main
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 100cf25d92d3953f3c70ecaa2af637d5e42179d8
 ---
 
 **`<main>`** は [HTML](/ja/docs/Web/HTML) の要素で、文書の {{HTMLElement("body")}} の主要なコンテンツを表します。メインコンテンツ領域は、文書の中心的なトピック、またはアプリケーションの中心的な機能に直接関連する、または展開されたコンテンツで構成されます。
@@ -32,19 +32,19 @@ header {
 }
 ```
 
-文書には [`hidden`](/ja/docs/Web/HTML/Reference/Global_attributes/hidden) 属性が指定されていない `<main>` 要素を 2 つ以上置くことはできません。
-
 ## 属性
 
 この要素には[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)のみがあります。
 
 ## 使用上の注意
 
+文書には [`hidden`](/ja/docs/Web/HTML/Reference/Global_attributes/hidden) 属性が指定されていない `<main>` 要素を 2 つ以上置くことはできません。
+
 `<main>` 要素のコンテンツは、文書で固有のものにしてください。サイドバー、ナビゲーションリンク、著作権情報、サイトロゴ、検索フォームなど、一連の文書や文書の節全体で繰り返し表示されるコンテンツは、検索フォームがそのページの主な機能である場合を除き、記載しないでください。
 
 `<main>` は文書のアウトラインに寄与しません。すなわち {{HTMLElement("body")}} や {{HTMLElement("Heading_Elements", "h2")}} などの見出しとは異なり、`<main>` はページの構造の {{glossary("DOM")}} の概念に影響を与えません。これは情報を与えるだけです。
 
-## アクセシビリティの考慮
+## アクセシビリティ
 
 ### ランドマーク
 
@@ -79,30 +79,30 @@ header {
 ## 例
 
 ```html
-<!-- 他のコンテンツ -->
+<!-- その他のコンテンツ -->
 
 <main>
-  <h1>Apples</h1>
-  <p>The apple is the pomaceous fruit of the apple tree.</p>
+  <h1>リンゴ</h1>
+  <p>リンゴはリンゴの木が実らせるバラ科の果実です。</p>
 
   <article>
-    <h2>Red Delicious</h2>
+    <h2>レッドデリシャス</h2>
     <p>
-      These bright red apples are the most common found in many supermarkets.
+      この鮮やかな赤色のリンゴは、多くのスーパーマーケットでよく見かけるリンゴです。
     </p>
     <p>…</p>
     <p>…</p>
   </article>
 
   <article>
-    <h2>Granny Smith</h2>
-    <p>These juicy, green apples make a great filling for apple pies.</p>
+    <h2>グラニースミス</h2>
+    <p>このジューシーな緑色のリンゴは、アップルパイのフィリングに最適です。</p>
     <p>…</p>
     <p>…</p>
   </article>
 </main>
 
-<!-- 他のコンテンツ -->
+<!-- その他のコンテンツ -->
 ```
 
 ### 結果

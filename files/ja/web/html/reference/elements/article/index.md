@@ -3,7 +3,7 @@ title: "`<article>` 記事コンテンツ要素"
 short-title: <article>
 slug: Web/HTML/Reference/Elements/article
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 100cf25d92d3953f3c70ecaa2af637d5e42179d8
 ---
 
 **`<article>`** は [HTML](/ja/docs/Web/HTML) の要素で、文書、ページ、アプリケーション、サイトなどの中で自己完結しており、（集合したものの中で）個別に配信や再利用を行うことを意図した構成物を表します。例えば、フォーラムの投稿、雑誌や新聞の記事、ブログの記事、商品カード、ユーザーが投稿したコメント、対話型のウィジェットやガジェット、その他の独立したコンテンツの項目が含まれます。
@@ -54,13 +54,13 @@ l10n:
 }
 ```
 
-ある文書に複数の記事を含めることができます。たとえば、読者がスクロールするたびに各記事のテキストを次々と表示するブログでは、各記事は `<article>` 要素に含まれ、おそらくその中に 1 つ以上の `<section>` があります。
-
 ## 属性
 
 この要素には[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)のみがあります。
 
 ## 使用上の注意
+
+ある文書に複数の記事を含めることができます。たとえば、読者がスクロールするたびに各記事のテキストを次々と表示するブログでは、各記事は `<article>` 要素に含まれ、おそらくその中に 1 つ以上の `<section>` があります。
 
 - それぞれの `<article>` は、子要素として見出し（[`<h1>` - `<h6>`](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements) 要素）を含むなどの方法で識別できるようにするべきです。
 - `<article>` 要素を入れ子にした場合、内側の要素は外側の要素に関する記事を表します。例えばブログ投稿へのコメントは、ブログ投稿を表す `<article>` 内へ入れ子にした `<article>` 要素にできます。
@@ -71,41 +71,41 @@ l10n:
 
 ```html
 <article class="film_review">
-  <h2>Jurassic Park</h2>
+  <h2>ジュラシック・パーク</h2>
   <section class="main_review">
-    <h3>Review</h3>
-    <p>Dinos were great!</p>
+    <h3>レビュー</h3>
+    <p>恐竜はすごかった！</p>
   </section>
   <section class="user_reviews">
-    <h3>User reviews</h3>
+    <h3>ユーザーレビュー</h3>
     <article class="user_review">
-      <h4>Too scary!</h4>
-      <p>Way too scary for me.</p>
+      <h4>怖すぎる！</h4>
+      <p>私には怖すぎる。</p>
       <footer>
         <p>
-          Posted on
-          <time datetime="2015-05-16 19:00">May 16</time>
-          by Lisa.
+          投稿日：
+          <time datetime="2015-05-16 19:00">5月16日</time>
+          投稿者：Lisa さん。
         </p>
       </footer>
     </article>
     <article class="user_review">
-      <h4>Love the dinos!</h4>
-      <p>I agree, dinos are my favorite.</p>
+      <h4>恐竜が大好き！</h4>
+      <p>私も。恐竜が一番好きです。</p>
       <footer>
         <p>
-          Posted on
-          <time datetime="2015-05-17 19:00">May 17</time>
-          by Tom.
+          投稿日：
+          <time datetime="2015-05-17 19:00">5月17日</time>
+          投稿者：Tom さん。
         </p>
       </footer>
     </article>
   </section>
   <footer>
     <p>
-      Posted on
-      <time datetime="2015-05-15 19:00">May 15</time>
-      by Staff.
+      投稿日：
+      <time datetime="2015-05-15 19:00">5月15日</time>
+      投稿者：スタッフ。
     </p>
   </footer>
 </article>
