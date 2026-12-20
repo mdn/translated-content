@@ -1,9 +1,9 @@
 ---
-title: '`rel="modulepreload"` 属性値 (HTML)'
+title: '`rel="modulepreload"` 属性値'
 short-title: modulepreload
 slug: Web/HTML/Reference/Attributes/rel/modulepreload
 l10n:
-  sourceCommit: fc7c0c6df803d5ce26e7b2a72725a7d021ed0694
+  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
 ---
 
 **`modulepreload`** キーワードを {{HTMLElement("link")}} 要素の [`rel`](/ja/docs/Web/HTML/Reference/Attributes/rel) 属性に指定すると、[モジュールスクリプト](/ja/docs/Web/JavaScript/Guide/Modules)とその依存関係を先取りして取得し、後で実行するために文書のモジュールマップに保存するための宣言的な方法を提供します。
@@ -17,7 +17,7 @@ l10n:
 主な違いは、 `preload` はファイルをダウンロードしてキャッシュに格納するだけですが、 `modulepreload` はモジュールを取得し、解釈してコンパイルし、その結果をモジュールマップに格納して実行できるようにします。
 
 `modulepreload` を使用する場合、フェッチリクエストモードは常に [`cors`](/ja/docs/Web/API/Request/mode#cors) であり、 [`crossorigin`](/ja/docs/Web/HTML/Reference/Attributes/crossorigin) プロパティを使用してリクエストの[資格情報モード](/ja/docs/Web/API/Request/credentials)を決定します。
-`crossorigin` が [`anonymous`](/ja/docs/Web/HTML/Reference/Attributes/crossorigin#anonymous) または [`""`](/ja/docs/Web/HTML/Reference/Attributes/crossorigin#sect) (デフォルト) に設定されていた場合、資格情報モードは [`same-origin`](/ja/docs/Web/API/Request/credentials#same-origin) となり、Cookie や認証のようなユーザー資格情報は `same-origin` のリクエストに対してのみ送信されます。
+`crossorigin` が [`anonymous`](/ja/docs/Web/HTML/Reference/Attributes/crossorigin#anonymous) または [`""`](/ja/docs/Web/HTML/Reference/Attributes/crossorigin#sect)（デフォルト）に設定されていた場合、資格情報モードは [`same-origin`](/ja/docs/Web/API/Request/credentials#same-origin) となり、Cookie や認証のようなユーザー資格情報は `same-origin` のリクエストに対してのみ送信されます。
 `crossorigin` が [`use-credentials`](/ja/docs/Web/HTML/Reference/Attributes/crossorigin#use-credentials) に設定されている場合、資格情報モードは [`include`](/ja/docs/Web/API/Request/credentials#include) となり、オリジン内・オリジン間の両方のリクエストに対してユーザー資格情報が送信されます。
 
 [`as`](/ja/docs/Web/HTML/Reference/Elements/link#as) 属性は `rel="modulepreload"` のリンクではオプションで、 `"script"` がデフォルトです。
@@ -31,9 +31,9 @@ l10n:
 
 ## 例
 
-[basic-modules](https://github.com/mdn/js-examples/tree/main/module-examples/basic-modules) の例（[ライブ版](https://mdn.github.io/js-examples/module-examples/basic-modules/)）で考えてみましょう。これは [JavaScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules#basic_example_structure)ガイドで紹介したものです。
+[basic-modules](https://github.com/mdn/js-examples/tree/main/module-examples/basic-modules) の例（[ライブ版](https://mdn.github.io/js-examples/module-examples/basic-modules/)）で考えてみましょう。これは [JavaScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules#使用例)ガイドで紹介したものです。
 
-これは下記の通りのファイル構造で、最上位のモジュール `main.js` から構成され、 2 つの依存モジュール `modules/canvas.js` と `modules/square.js` を `import` 文を使用して静的にインポートしています。
+これは下記の通りのファイル構造で、最上位のモジュール `main.js` から構成され、 2 つの依存モジュール `modules/canvas.js` と `modules/square.js` を [`import` 文](/ja/docs/Web/JavaScript/Reference/Statements/import)を使用して静的にインポートしています。
 
 ```plain
 index.html
