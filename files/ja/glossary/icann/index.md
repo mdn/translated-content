@@ -1,15 +1,13 @@
 ---
 title: ICANN
 slug: Glossary/ICANN
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**ICANN** (Internet Corporation for Assigned Names and Numbers) は国際非営利組織で、{{glossary("DNS","ドメインネームシステム")}}や {{glossary("IP address","IP アドレス")}}のレコードを保守しています。
 
-**ICANN** (Internet Corporation for Assigned Names and Numbers、**アイキャン**) は国際非営利組織で、{{glossary("DNS","ドメインネームシステム")}} や {{glossary("IP address","IP アドレス")}}のレコードをメンテナンスしています。
+## 関連情報
 
-## 関連項目
-
-### 一般知識
-
-- [Official website](https://www.icann.org/)
-- Wikipedia の [ICANN](https://ja.wikipedia.org/wiki/ICANN)
+- [公式ウェブサイト](https://www.icann.org/)<sup>(英語)</sup>
+- [ICANN](https://ja.wikipedia.org/wiki/ICANN) - ウィキペディア
