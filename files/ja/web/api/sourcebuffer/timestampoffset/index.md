@@ -1,11 +1,12 @@
 ---
-title: SourceBuffer.timestampOffset
+title: "SourceBuffer: timestampOffset プロパティ"
+short-title: timestampOffset
 slug: Web/API/SourceBuffer/timestampOffset
 l10n:
-  sourceCommit: 7455f0c585ea29fa85ea09e11716b70f76241f5b
+  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
 ---
 
-{{APIRef("Media Source Extensions")}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
 **`timestampOffset`** は {{domxref("SourceBuffer")}} インターフェイスのプロパティで、`SourceBuffer` に追加されるメディアセグメント内のタイムスタンプに適用されるオフセットを制御します。
 
