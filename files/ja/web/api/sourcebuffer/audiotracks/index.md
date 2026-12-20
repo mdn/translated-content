@@ -3,10 +3,10 @@ title: "SourceBuffer: audioTracks プロパティ"
 short-title: audioTracks
 slug: Web/API/SourceBuffer/audioTracks
 l10n:
-  sourceCommit: f2f9346c0c0e9f6676f2df9f1850933e274401de
+  sourceCommit: 1573959d78591b4079500af13019f901faaaca02
 ---
 
-{{APIRef("Media Source Extensions")}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
 **`audioTracks`** は {{domxref("SourceBuffer")}} インターフェイスの読み取り専用プロパティで、この `SourceBuffer` 内に現在含まれている音声トラックのリストを返します。
 
