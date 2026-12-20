@@ -6,7 +6,7 @@ l10n:
 ---
 
 {{glossary('TCP')}} スロースタートは、パケット転送に利用可能なネットワーク帯域幅を検出し、ネットワークの能力に応じて伝送速度を調整するアルゴリズムです。
-The mechanism rapidly increases the volume of information sent from a very low level to a threshold level. If congestion is detected the threshold is reset to a much reduced level and the slow start process starts again.
+この仕組みは、送るデータ量をごく少ない量からしきい値まで急速に増やします。輻輳が検出されると、しきい値は大幅に引き下げられ、スロースタートが再び始まります。
 This prevents congestion when a network's capabilities are unknown or exceeded — at the beginning of a connection, after a period of inactivity, or after detecting congestion — without itself causing congestion.
 
 Network congestion occurs when more data is sent than the network is able to transfer between nodes at any given time.
