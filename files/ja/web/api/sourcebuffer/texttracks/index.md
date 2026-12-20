@@ -1,11 +1,12 @@
 ---
-title: SourceBuffer.textTracks
+title: "SourceBuffer: textTracks プロパティ"
+short-title: textTracks
 slug: Web/API/SourceBuffer/textTracks
 l10n:
-  sourceCommit: d0c960554ed347ba43fd56d258255152a2938b2b
+  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
 ---
 
-{{APIRef("Media Source Extensions")}}{{SeeCompatTable}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}{{SeeCompatTable}}
 
 **`textTracks`** は {{domxref("SourceBuffer")}} インターフェイスの読み取り専用プロパティで、`SourceBuffer` 内に現在含まれているテキストトラックのリストを返します。
 
