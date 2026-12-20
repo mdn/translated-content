@@ -17,4 +17,4 @@ l10n:
 ## 関連情報
 
 - [ページの生成: ブラウザーの動作の仕組み](/ja/docs/Web/Performance/Guides/How_browsers_work)
-- [Overview of HTTP](/en-US/docs/Web/HTTP/Guides/Overview)
+- [HTTP の概要](/ja/docs/Web/HTTP/Guides/Overview)
