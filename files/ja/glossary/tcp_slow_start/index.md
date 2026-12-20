@@ -10,7 +10,7 @@ l10n:
 これにより、接続の開始時、しばらく通信がなかった後、輻輳を検出した後など、ネットワークの能力が不明なときや、その能力を超えて送信しているときに、スロースタート自身が輻輳を起こすことなく輻輳を防げます。
 
 ネットワークの輻輳は、ネットワークがノード間で一度に転送できる量を超えるデータが送信されると発生します。
-When a network is congested, machines on the network experience degraded quality of service, including slow data transfers and dropped packets.
+ネットワークが輻輳すると、ネットワーク上の機器では、データ転送の遅延やパケットの消失といった、サービス品質の低下が生じます。
 
 The slow start algorithm is a major part of TCP congestion control, as it ensures that new connections progressively increase data rates and that those rates don't overwhelm other nodes.
 
