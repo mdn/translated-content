@@ -23,7 +23,7 @@ Un ejemplo en vivo consta de dos partes:
 - Uno o más bloques de código agrupados
 - Una llamada de macro que muestra el resultado de los bloques de código en un {{HTMLElement("iframe")}}
 
-Cada [bloque de código](/es/docs/MDN/Writing_guidelines/Howto/Markdown_in_MDN#example_code_blocks) que contiene código para el resultado tiene un identificador de lenguaje—`html`, `css` o `js`—que especifica si es código HTML, CSS o JavaScript. Los identificadores de lenguaje deben estar en los bloques de código correspondientes, y debe haber una llamada a la macro (`EmbedLiveSample`) en la página para mostrar la salida:
+Cada [bloque de código](/es/docs/MDN/Writing_guidelines/Howto/Markdown_in_MDN#bloques_de_código_de_ejemplo) que contiene código para el resultado tiene un identificador de lenguaje—`html`, `css` o `js`—que especifica si es código HTML, CSS o JavaScript. Los identificadores de lenguaje deben estar en los bloques de código correspondientes, y debe haber una llamada a la macro (`EmbedLiveSample`) en la página para mostrar la salida:
 
 ````md
 ## Ejemplos
@@ -110,7 +110,7 @@ Solo el elemento `<p>` con `class="fancy"` recibirá el estilo `red`:
 \{{EmbedLiveSample("paragraph-styling")}}
 ````
 
-La macro usa una URL especial que incluye el ID para obtener el resultado de un grupo determinado de bloques de código. Nunca escribas esta URL directamente en el código (hardcode) dentro del contenido; si necesitas enlazar al ejemplo, usa la macro [`LiveSampleLink`](#livesamplelink_macro).
+La macro usa una URL especial que incluye el ID para obtener el resultado de un grupo determinado de bloques de código. Nunca escribas esta URL directamente en el código (hardcode) dentro del contenido; si necesitas enlazar al ejemplo, usa la macro [`LiveSampleLink`](#macro_livesamplelink).
 
 El marco (o página) resultante está aislado en un entorno de pruebas (sandboxed), es seguro y, técnicamente, puede hacer cualquier cosa que funcione en la web. Por supuesto, en la práctica, el código debe ser relevante para el contenido de la página; cualquier material no relacionado está sujeto a eliminación por parte de la comunidad de editores de MDN.
 
