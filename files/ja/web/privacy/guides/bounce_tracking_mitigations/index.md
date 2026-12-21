@@ -34,6 +34,18 @@ l10n:
 
 2. 「バウンススルー」の方法です。この場合、ユーザーはウェブサイト (`site1.example`) からトラッカーサイト (`tracker.example`) に移動します。トラッカーサイトでトラッキング Cookie が設定された後、ユーザーは別のサイト (`site2.example`) にリダイレクトされます。
 
+      <!--
+   
+   Mermaid JS source:
+   
+   flowchart LR
+     A["site1.example"] -- &nbsp;&nbsp;1: 移動&nbsp;&nbsp; --&gt; B["tracker.example"]
+     B -- &nbsp;&nbsp;3: リダイレクト&nbsp;&nbsp; --&gt; C["site2.example"]
+     B -- &nbsp;&nbsp;2: Cookie を保存&nbsp;&nbsp; --&gt; D[(ブラウザー)]
+   https://www.mermaidchart.com/ was used to generate the chart, with the "Default theme"
+   
+   -->
+
    ![バウンススルーの例の図](bounce-through.svg)
 
 いずれの場合も、ユーザーは `tracker.example` を訪問したことに気づかない可能性があります。ユーザーは `site1.example` のみを訪問したと思うか、`site2.example` に移動しようとしただけだと思うかもしれません。
