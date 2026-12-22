@@ -5,6 +5,16 @@ slug: Web/SVG/Reference/Attribute/shape-rendering
 
 指定 SVG 元素 {{SVGElement("path")}} 的渲染模式。
 
+可以在以下 SVG 元素中使用这个属性：
+
+- {{SVGElement("circle")}}
+- {{SVGElement("ellipse")}}
+- {{SVGElement("line")}}
+- {{SVGElement("path")}}
+- {{SVGElement("polygon")}}
+- {{SVGElement("polyline")}}
+- {{SVGElement("rect")}}
+
 ## 使用参考
 
 | 类型   | 外观属性                                                                 |
@@ -39,26 +49,6 @@ svg {
 ```
 
 {{EmbedLiveSample('示例', 420, 220)}}
-
-同样，你也可以在 CSS 样式中使用 shape-rendering:
-
-```xml
-<svg xmlns="http://www.w3.org/2000/svg"
-  version="1.1" width="100" height="100"
-  style="shape-rendering:optimizeSpeed;">
-```
-
-## 关联元素
-
-下面的元素可以使用这个属性
-
-- {{SVGElement("circle")}}
-- {{SVGElement("ellipse")}}
-- {{SVGElement("line")}}
-- {{SVGElement("path")}}
-- {{SVGElement("polygon")}}
-- {{SVGElement("polyline")}}
-- {{SVGElement("rect")}}
 
 ## 规范
 
