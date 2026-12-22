@@ -89,4 +89,3 @@ Sec-WebSocket-Version: 13
 - {{HTTPHeader("Sec-WebSocket-Protocol")}}
 - {{HTTPHeader("Sec-WebSocket-Extensions")}}
 - [WebSocket ハンドシェイク](/ja/docs/Web/API/WebSockets_API/Writing_WebSocket_servers#websocket_ハンドシェイク)（WebSocket サーバーを書く）
-
