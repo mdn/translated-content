@@ -3,7 +3,7 @@ title: "Élément HTML `<noscript>` : l'élément de repli des scripts"
 short-title: <noscript>
 slug: Web/HTML/Reference/Elements/noscript
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 4b8ea679f2d55adbc1234f44583ca23a9729fbdc
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<noscript>`** définit une section HTML à insérer si un type de script sur la page n'est pas pris en charge ou si l'exécution des scripts est actuellement désactivée dans le navigateur.
@@ -11,6 +11,13 @@ L'élément [HTML](/fr/docs/Web/HTML) **`<noscript>`** définit une section HTML
 ## Attributs
 
 Cet élément inclut uniquement les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
+
+## Notes d'utilisation
+
+L'élément `<noscript>` représente ses enfants différemment selon que le script est activé ou non&nbsp;:
+
+- Si le script est désactivé, l'élément `<noscript>` représente ses enfants comme du [contenu HTML](/fr/docs/Web/API/HTMLElement).
+- Si le script est activé, l'élément `<noscript>` représente ses enfants comme du [texte](/fr/docs/Web/API/Text).
 
 ## Exemples
 
@@ -31,13 +38,6 @@ Elle est où, la poulette&nbsp;?
 [Lien externe](https://www.mozilla.org/)
 
 Elle est où, la poulette&nbsp;?
-
-## Notes d'utilisation
-
-L'élément `<noscript>` représente ses enfants différemment selon que le script est activé ou non&nbsp;:
-
-- Si le script est désactivé, l'élément `<noscript>` représente ses enfants comme du [contenu HTML](/fr/docs/Web/API/HTMLElement).
-- Si le script est activé, l'élément `<noscript>` représente ses enfants comme du [texte](/fr/docs/Web/API/Text).
 
 ## Résumé technique
 

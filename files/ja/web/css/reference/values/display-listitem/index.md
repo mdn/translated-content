@@ -1,11 +1,12 @@
 ---
-title: <display-listitem>
+title: "`<display-listitem>` データ型"
+short-title: <display-listitem>
 slug: Web/CSS/Reference/Values/display-listitem
 l10n:
-  sourceCommit: f69b6693212029ce4b9fa0c753729044577af548
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-`list-item` キーワードは、要素に {{CSSxRef("list-style")}} プロパティで指定された内容 (例えば見出し記号) を含む `::marker` 擬似要素と共に、自身の内容物のために指定された種類の基本的なボックスを生成します。
+`list-item` キーワードは、{{CSSxRef("list-style")}} プロパティで指定された内容（例えば箇条書きの記号）を含む `::marker` 擬似要素と、要素自身のコンテンツ用に指定された種類の基本ボックスを生成します。
 
 ## 構文
 
@@ -25,7 +26,7 @@ l10n:
 ### HTML
 
 ```html
-<div class="fake-list">I will display as a list item</div>
+<div class="fake-list">リストアイテムとして表示します</div>
 ```
 
 ### CSS

@@ -1,15 +1,13 @@
 ---
-title: Chaînage optionnel (optional chaining)
+title: Chaînage optionnel (?.)
 slug: Web/JavaScript/Reference/Operators/Optional_chaining
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur de **chaînage optionnel** **`?.`** permet de lire la valeur d'une propriété située profondément dans une chaîne d'objets connectés sans avoir à valider expressément que chaque référence dans la chaîne est valide. L'opérateur `?.` fonctionne de manière similaire à l'opérateur de chaînage `.`, à ceci près qu'au lieu de causer une erreur si une référence est {{jsxref("null")}} ou {{jsxref("undefined")}}, l'expression se court-circuite avec `undefined` pour valeur de retour. Quand il est utilisé avec des appels de fonctions, il retourne `undefined` si la fonction donnée n'existe pas.
+L'opérateur de **chaînage optionnel (`?.`)** permet d'accéder à la propriété d'un objet ou d'appeler une fonction. Si l'objet accédé ou la fonction appelée avec cet opérateur est {{JSxRef("undefined")}} ou {{JSxRef("null")}}, l'expression se court-circuite et évalue à {{JSxRef("undefined")}} au lieu de lever une erreur.
 
-Ceci résulte en des expressions plus courtes et plus simples lors de l'accès à des propriétés chaînées quand il est possible qu'une référence soit manquante. Ceci peut aussi être utile lors de l'exploration du contenu d'un objet lorsqu'il n'y a aucune garantie concernant les propriétés qui sont requises.
-
-Le chainage optionnel ne peut pas être utilisé sur un objet initialement inexistant. Il ne remplace pas les vérifications du type `if (typeof a == "undefined")`.
-
-{{InteractiveExample("JavaScript Demo: Expressions - Optional chaining operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: le chaînage optionnel (?.)", "taller")}}
 
 ```js interactive-example
 const adventurer = {
@@ -21,166 +19,266 @@ const adventurer = {
 
 const dogName = adventurer.dog?.name;
 console.log(dogName);
-// Expected output: undefined
+// Résultat attendu : undefined
 
 console.log(adventurer.someNonExistentMethod?.());
-// Expected output: undefined
+// Résultat attendu : undefined
 ```
 
 ## Syntaxe
 
-```js
-obj?.prop;
-obj?.[expr];
-arr?.[index];
-func?.(args);
+```js-nolint
+obj?.prop
+obj?.[expr]
+func?.(args)
 ```
+
+### Paramètres
+
+- `obj`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 17 (accès et appel) ou plus élevée.
+- `prop`
+  - : Le [nom d'identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) de la propriété à accéder.
+- `expr`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) quelconque, évaluée uniquement si `obj` n'est ni `null` ni `undefined`. Sa valeur est convertie en clé de propriété (une [chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) ou un symbole).
+- `func`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 17 (accès et appel) ou plus élevée qui évalue à une fonction, `null` ou `undefined`.
+- `args`
+  - : Les arguments à passer à `func`, évalués uniquement si `func` n'est ni `null` ni `undefined`. Chaque argument peut être un [argument de décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) ou une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus élevée.
+
+### Valeur de retour
+
+`undefined` si `obj` ou `func` est `null` ou `undefined`. Sinon, le résultat de l'accès à la propriété ou de l'appel de fonction.
 
 ## Description
 
-L'opérateur de chaînage optionnel fournit un moyen de simplifier l'accès aux valeurs au sein d'objets connectés quand il est possible qu'une référence ou une fonction soit `undefined` ou `null`.
+L'opérateur `?.` est similaire à l'opérateur de chaînage `.` classique, sauf que, au lieu de provoquer une erreur si une référence est {{Glossary("Nullish", "nulle")}} ({{JSxRef("null")}} ou {{JSxRef("undefined")}}), l'expression s'interrompt avec une valeur de retour `undefined`. Lorsqu'il est utilisé avec des appels de fonction, il retourne `undefined` si la fonction donnée n'existe pas.
 
-Par exemple, considérant un objet `obj` qui a une structure imbriquée. Sans chaînage optionnel, chercher une sous-propriété imbriquée en profondeur requiert de valider les références intermédiaires, tel que :
+Cela permet d'obtenir des expressions plus courtes et plus simples lors de l'accès à des propriétés chaînées lorsque la possibilité existe qu'une référence soit manquante. Cela peut également être utile lors de l'exploration du contenu d'un objet lorsqu'il n'y a aucune garantie connue quant aux propriétés requises.
 
-```js
-let nestedProp = obj.premier && obj.premier.second;
-```
-
-La valeur de `obj.premier` est confirmée comme n'étant pas `null` (ni `undefined`) avant que d'accéder à la valeur de `obj.premier.second`. Ceci prévient l'erreur qui pourrait survenir si vous accédiez simplement `obj.premier.second` directement sans vérifier `obj.premier`.
-
-Avec l'opérateur de chaînage optionnel (`?.`), vous n'avez pas besoin de vérifier explicitement et de court-circuiter la vérification selon l'état de `obj.premier` avant que d'accéder à `obj.premier.second`&nbsp;:
+Par exemple, considérons un objet `obj` qui a une structure imbriquée. Sans le chaînage optionnel, la recherche d'une sous-propriété profondément imbriquée nécessite de valider les références intermédiaires, telles que&nbsp;:
 
 ```js
-let nestedProp = obj.premier?.second;
+const propImbriquee = obj.premier && obj.premier.second;
 ```
 
-En utilisant l'opérateur `?.` au lieu de l'opérateur `.`, JavaScript sait implicitement qu'il doit vérifier `obj.premier` pour être certain qu'il ne soit `null` ou `undefined` avant que de tenter d'accéder à `obj.first.second`. Si `obj.premier` est `null` ou `undefined`, l'expression se court-circuite automatiquement et retourne `undefined`.
+La valeur de `obj.premier` est confirmée comme étant non `null` (et non `undefined`) avant d'accéder à la valeur de `obj.premier.second`. Cela empêche l'erreur qui se produit si vous accédiez directement à `obj.premier.second` sans tester `obj.premier`.
 
-C'est équivalent à :
+Il s'agit d'un schéma idiomatique en JavaScript, mais il devient verbeux lorsque la chaîne est longue, et il n'est pas sûr. Par exemple, si `obj.premier` est une valeur {{Glossary("Falsy", "équivalente à faux")}} qui n'est pas `null` ou `undefined`, comme `0`, elle provoque tout de même un court-circuit et fait que `propImbriquee` devienne `0`, ce qui peut n'est pas souhaitable.
+
+Avec l'opérateur de chaînage optionnel (`?.`), cependant, vous n'avez pas besoin de tester explicitement et de court-circuiter en fonction de l'état de `obj.premier` avant d'essayer d'accéder à `obj.premier.second`&nbsp;:
 
 ```js
-let temp = obj.premier;
-let nestedProp = temp === null || temp === undefined ? undefined : temp.second;
+const propImbriquee = obj.premier?.second;
 ```
 
-### Chaînage optionnel avec des appels de fonctions
+En utilisant l'opérateur `?.` au lieu de simplement `.`, JavaScript sait vérifier implicitement que `obj.premier` n'est pas `null` ou `undefined` avant de tenter d'accéder à `obj.premier.second`. Si `obj.premier` est `null` ou `undefined`, l'expression se court-circuite automatiquement, retournant `undefined`.
 
-Vous pouvez utiliser le chaînage optionnel lorsque vous tentez d'appeler une méthode qui pourrait ne pas exister. Ceci peut être une aide précieuse, par exemple, lorsque vous utilisez une API dans laquelle une méthode pourrait être indisponible, à cause d'une implantation datée ou à cause d'une fonctionnalité qui n'est pas disponible sur l'appareil de l'utilisateur.
-
-Utiliser le chaînage optionnel avec les appels de fonction entraîne le retour automatique de la valeur `undefined` pour l'expression plutôt que de jeter une exception si la méthode n'est pas trouvée :
+Ceci équivaut à ce qui suit, sauf que la variable temporaire n'est en fait pas créée&nbsp;:
 
 ```js
-let result = uneInterface.uneMéthode?.();
+const temp = obj.premier;
+const propImbriquee =
+  temp === null || temp === undefined ? undefined : temp.second;
 ```
+
+Le chaînage optionnel ne peut pas être utilisé sur un objet racine non déclaré, mais peut être utilisé avec un objet racine ayant la valeur `undefined`.
+
+```js example-bad
+variableNonDeclaree?.prop; // ReferenceError: variableNonDeclaree is not defined
+```
+
+### Chaînage optionnel avec les appels de fonction
+
+Vous pouvez utiliser le chaînage optionnel lorsque vous tentez d'appeler une méthode qui peut ne pas exister.
+Ceci peut être utile, par exemple, lors de l'utilisation d'une API dans laquelle une méthode peut être indisponible, soit en raison de l'ancienneté de l'implémentation, soit à cause d'une fonctionnalité qui n'est pas disponible sur l'appareil de l'utilisateur·ice.
+
+L'utilisation du chaînage optionnel avec les appels de fonction fait en sorte que l'expression retourne automatiquement `undefined` au lieu de lancer une exception si la méthode n'est pas trouvée&nbsp;:
+
+```js
+const resultat = uneInterface.methodePersonnalisee?.();
+```
+
+Cependant, si une propriété portant ce nom existe mais n'est pas une fonction, l'utilisation de `?.` lève toujours une exception {{JSxRef("TypeError")}} «&nbsp;<i lang="en">uneInterface.methodePersonnalisee is not a function</i>&nbsp;».
 
 > [!NOTE]
-> S'il est une propriété qui porte ce nom et qui n'est pas une fonction, utiliser `?.` jètera aussi une exception {{jsxref("TypeError")}} (`x.y is not a function`).
+> Si `uneInterface` elle-même est `null` ou `undefined`, une exception {{JSxRef("TypeError")}} est toujours levée («&nbsp;<i lang="en">uneInterface is null</i>&nbsp;»). Si vous vous attendez à ce que `uneInterface` puisse être `null` ou `undefined`, vous devez utiliser `?.` à cet endroit également&nbsp;: `uneInterface?.methodePersonnalisee?.()`.
 
-#### Réaliser des fonctions de rappel optionnelles ou des écouteurs d'évènements
+`eval?.()` est la manière la plus courte d'entrer en mode [_d'évaluation indirecte_](/fr/docs/Web/JavaScript/Reference/Global_Objects/eval#évaluation_directe_et_indirecte).
 
-Si vous utilisez des fonctions ou des méthodes de recherche depuis un objet avec [une affectation par décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring#object_destructuring), vous pourriez avoir des valeurs inexistantes que vous ne pouvez appeler comme fonction à moins que vous ayez vérifié leur existance. En utilisant `?.`, vous pourriez vous passer de cette vérification supplémentaire :
+### Chaînage optionnel avec des expressions
+
+Vous pouvez également utiliser l'opérateur de chaînage optionnel avec la [notation entre crochets](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors#notation_avec_crochets), ce qui permet de passer une expression comme nom de propriété&nbsp;:
 
 ```js
-// ES2019
-function doSomething(onContent, onError) {
+const nomProp = "x";
+const propImbriquee = obj?.[nomProp];
+```
+
+Ceci est particulièrement utile pour les tableaux, puisque les indices de tableau doivent être accédés avec des crochets.
+
+```js
+function printMagicIndex(arr) {
+  console.log(arr?.[42]);
+}
+
+printMagicIndex([0, 1, 2, 3, 4, 5]); // undefined
+printMagicIndex(); // undefined ; si ça n'utilise pas `?.`, cela lève une exception : "Cannot read properties of undefined (reading '42')"
+```
+
+### Chaînage optionnel invalide
+
+Il est invalide d'essayer d'assigner une valeur au résultat d'une expression de chaînage optionnel&nbsp;:
+
+```js-nolint example-bad
+const object = {};
+object?.property = 1; // SyntaxError: Invalid left-hand side in assignment
+```
+
+Les [littéraux de gabarits avec étiquette](/fr/docs/Web/JavaScript/Reference/Template_literals#gabarits_étiquetés) ne peuvent pas être utilisés avec un chaînage optionnel (voir [<i lang="en">SyntaxError: tagged template cannot be used with optional chain</i>](/fr/docs/Web/JavaScript/Reference/Errors/Bad_optional_template))&nbsp;:
+
+```js-nolint example-bad
+String?.raw`Bonjour, le monde !`;
+String.raw?.`Bonjour, le monde !`; // SyntaxError: Invalid tagged template on optional chain
+```
+
+Le constructeur des expressions {{JSxRef("new")}} ne peut pas être un chaînage optionnel (voir [<i lang="en">SyntaxError: new keyword cannot be used with an optional chain</i>](/fr/docs/Web/JavaScript/Reference/Errors/Bad_new_optional))&nbsp;:
+
+```js-nolint example-bad
+new Intl?.DateTimeFormat(); // SyntaxError: Invalid optional chain from new expression
+new Map?.();
+```
+
+### Court-circuiter
+
+Lorsque vous utilisez le chaînage optionnel avec une expression, si l'opérande gauche est `null` ou `undefined`, l'expression n'est pas évaluée. Par exemple&nbsp;:
+
+```js
+const objPotentiellementNul = null;
+let x = 0;
+const prop = objPotentiellementNul?.[x++];
+
+console.log(x); // 0, car x n'a pas été incrémenté
+```
+
+Les accès aux propriétés suivants ne sont pas évalués non plus.
+
+```js
+const objPotentiellementNul = null;
+const prop = objPotentiellementNul?.a.b;
+// Cela ne lève pas d'erreur, car l'évaluation s'est déjà arrêtée au
+// premier chaînage optionnel
+```
+
+Ceci est équivalent à&nbsp;:
+
+```js
+const objPotentiellementNul = null;
+const prop =
+  objPotentiellementNul === null || objPotentiellementNul === undefined
+    ? undefined
+    : objPotentiellementNul.a.b;
+```
+
+Cependant, ce comportement de court-circuit ne se produit que le long d'une «&nbsp;chaîne&nbsp;» continue d'accès aux propriétés. Si vous [regroupez](/fr/docs/Web/JavaScript/Reference/Operators/Grouping) une partie de la chaîne, les accès aux propriétés suivants sont toujours évalués.
+
+```js
+const objPotentiellementNul = null;
+const prop = (objPotentiellementNul?.a).b;
+// TypeError: Cannot read properties of undefined (reading 'b')
+```
+
+C'est équivalent à&nbsp;:
+
+```js
+const objPotentiellementNul = null;
+const temp = objPotentiellementNul?.a;
+const prop = temp.b;
+```
+
+Sauf que la variable `temp` n'est pas créée.
+
+## Exemples
+
+### Exemple simple
+
+Cet exemple recherche la valeur de la propriété `nom` pour le membre `CSS` dans un tableau associatif lorsqu'il n'existe pas un tel membre. Le résultat est donc `undefined`.
+
+```js
+const monTableauAssociatif = new Map();
+monTableauAssociatif.set("JS", {
+  nom: "Josh",
+  desc: "Je maintiens des choses",
+});
+
+const barreNom = monTableauAssociatif.get("CSS")?.nom;
+```
+
+### Gérer les fonctions de rappel ou gestionnaires d'évènements optionnels
+
+Si vous utilisez des fonctions de rappel ou des méthodes de récupération à partir d'un objet avec un gabarit de [décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring#décomposer_les_objets), vous pouvez avoir des valeurs inexistantes que vous ne pouvez pas appeler en tant que fonctions à moins d'avoir testé leur existence. En utilisant `?.`, vous pouvez éviter ce test supplémentaire&nbsp;:
+
+```js
+// Code écrit sans utiliser le chaînage optionnel
+function faireQuelqueChose(auContenu, enErreur) {
   try {
-    // ... faire quelque chose avec les données
+    // Faire quelque chose avec les données
   } catch (err) {
-    if (onError) {
-      // vérifier que onError existe réellement
-      onError(err.message);
+    // Vérifier si enErreur existe réellement
+    if (enErreur) {
+      enErreur(err.message);
     }
   }
 }
 ```
 
 ```js
-// Utiliser le chaînage optionnel avec les appels de fonctions
-function doSomething(onContent, onError) {
+// Utilise le chaînage optionnel avec les appels de fonction
+function faireQuelqueChose(auContenu, enErreur) {
   try {
-    // ... faire quelque chose avec les données
+    // Faire quelque chose avec les données
   } catch (err) {
-    onError?.(err.message); // pas d'exception si onError n'est pas défini
+    enErreur?.(err.message); // Pas d'exception si enErreur est indéfini
   }
 }
 ```
 
-### Chaînage optionnel avec les expressions
+### Empiler l'opérateur de chaînage optionnel
 
-Vous pouvez aussi utiliser l'opérateur de chaînage optionnel lorsque vous accédez aux propriétés avec une expression en utilisant [la notation avec crochets des accesseurs de propriétés](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors#bracket_notation) :
-
-```js
-let nestedProp = obj?.["propName"];
-```
-
-### Chaînage optionnel invalide depuis le côté gauche d'une affectation
+Avec des structures imbriquées, il est possible d'utiliser le chaînage optionnel plusieurs fois&nbsp;:
 
 ```js
-let objet = {};
-objet?.propriété = 1; // Uncaught SyntaxError: Invalid left-hand side in assignment
-```
-
-### Accès aux éléments de tableau avec le chaînage optionnel
-
-```js
-let élément = arr?.[42];
-```
-
-## Exemples
-
-### Exemple basique
-
-Cet exemple cherche la valeur de la propriété `name` dans un objet stocké comme propriété de nom `bar` d'un objet Map alors que cet objet `bar` n'existe pas. Le résultat est donc `undefined`.
-
-```js
-let monMap = new Map();
-monMap.set("foo", { name: "baz", desc: "inga" });
-
-let nameBar = monMap.get("bar")?.name;
-```
-
-### Court-circuiter une évaluation
-
-Lorsque vous utilisez le chaînage optionnel avec une expression, si l'opérande gauche est `null` ou `undefined`, l'expression ne sera par évaluée. Par exemple :
-
-```js
-let objetPotentiellementNul = null;
-let x = 0;
-let prop = objetPotentiellementNul?.[x++];
-
-console.log(x); // 0 car x n'a pas été incrémenté
-```
-
-### Empiler les opérateurs de chaînage optionnel
-
-Avec les structures imbriquées, il est possible d'utiliser le chaînage optionnel plusieurs fois :
-
-```js
-let client = {
+const client = {
   nom: "Carl",
   details: {
     age: 82,
-    localisation: "Paradise Falls",
-    // adresse détaillée inconnue
+    lieu: "Chûtes paradisiaques", // L'adresse détaillée est inconnue
   },
 };
-let villeDuClient = client.details?.adresse?.ville;
+const villeClient = client.details?.adresse?.ville;
 
-// … cela fonctionne aussi avec le chaînage optionnel sur les appels de fonction
-let durée = vacations.trip?.getTime?.();
+// Cela fonctionne également avec l'appel de fonction en utilisant le chaînage optionnel
+const nomClient = client.nom?.getNom?.(); // La méthode n'existe pas, nomClient est indéfini
 ```
 
-### Combinaison avec l'opérateur de coalescence des nuls (Nullish coalescing operator)
+### Combiner avec l'opérateur de coalescence des nuls
 
-L'{{JSxRef("Operators/Nullish_coalescing", "Opérateur de coalescence des nuls (Nullish coalescing operator)", '', 1)}} peut être utilisé après un chaînage optionnel afin de construire une valeur par défaut quand aucune n'a été trouvée :
+[L'opérateur de coalescence des nuls](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) peut être utilisé après le chaînage optionnel afin de construire une valeur par défaut lorsqu'aucune n'a été trouvée&nbsp;:
 
 ```js
-let client = {
+function afficherVilleClient(client) {
+  const villeClient = client?.ville ?? "Ville inconnue";
+  console.log(villeClient);
+}
+
+afficherVilleClient({
+  nom: "Nathan",
+  ville: "Paris",
+}); // "Paris"
+afficherVilleClient({
   nom: "Carl",
   details: { age: 82 },
-};
-const villeDuClient = client?.ville ?? "Ville Inconnue";
-console.log(villeDuClient); // Ville inconnue
+}); // "Ville inconnue"
 ```
 
 ## Spécifications
@@ -193,4 +291,4 @@ console.log(villeDuClient); // Ville inconnue
 
 ## Voir aussi
 
-- {{JSxRef("Operators/Nullish_coalescing", "Opérateur de coalescence des nuls (Nullish coalescing operator)", '', 1)}}
+- [L'opérateur de coalescence des nuls (`??`)](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)

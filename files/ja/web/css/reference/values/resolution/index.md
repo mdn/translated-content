@@ -1,8 +1,9 @@
 ---
-title: <resolution>
+title: "`<resolution>` データ型"
+short-title: <resolution>
 slug: Web/CSS/Reference/Values/resolution
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
 **`<resolution>`** は [CSS](/ja/docs/Web/CSS) の [データ型](/ja/docs/Web/CSS/Reference/Values/Data_types) で、[解像度](/ja/docs/Web/CSS/Reference/At-rules/@media/resolution)を[メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries)で記述するのに使われ、出力機器のピクセル密度である解像度を表します。
@@ -16,9 +17,9 @@ l10n:
 ### 単位
 
 - `dpi`
-  - : [1 インチあたりのドット数](https://en.wikipedia.org/wiki/Dots_per_inch) を表します。画面でよく使われるのは 72 または 96 dpi です。印刷物の dpi は通常、これより大きくなります。1 インチは 2.54 cm なので、`1dpi ≈ 0.39dpcm` です。
+  - : [1 インチあたりのドット数](https://ja.wikipedia.org/wiki/Dpi)を表します。画面でよく使われるのは 72 または 96 dpi です。印刷物の dpi は通常、これより大きくなります。1 インチは 2.54 cm なので、`1dpi ≈ 0.39dpcm` です。
 - `dpcm`
-  - : [センチメートルあたりのドット数](https://en.wikipedia.org/wiki/Dots_per_inch) を表します。1 インチは 2.54 cm なので、`1dpcm ≈ 2.54dpi` です。
+  - : [センチメートルあたりのドット数](https://ja.wikipedia.org/wiki/Dpi)を表します。1 インチは 2.54 cm なので、`1dpcm ≈ 2.54dpi` です。
 - `dppx`
   - : ピクセル ([`px`](/ja/docs/Web/CSS/Reference/Values/length#px)) あたりのドット数を表します。CSS の `in` と CSS の `px` の比率は 1:96 で固定なので、`1dppx` は `96dpi` と同じです。これは {{cssxref("image-resolution")}} で定義される、CSS の画像の既定の解像度に一致します。
 - `x`
@@ -61,7 +62,7 @@ l10n:
 
 ```plain example-bad
 72 dpi     数値と単位の間に空白は許可されていません。
-ten dpi    数値は10進数しか使えません。
+ten dpi    数値は数字のみで表す必要があります。
 0          単位は必須です。
 ```
 

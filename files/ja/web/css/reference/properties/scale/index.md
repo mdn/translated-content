@@ -1,11 +1,12 @@
 ---
-title: scale
+title: "`scale` プロパティ"
+short-title: scale
 slug: Web/CSS/Reference/Properties/scale
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-**`scale`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{CSSxRef("transform")}} とは個別に独立しての変倍の座標変換を指定することができます。これは一般のユーザーインターフェイスの利用においてはより適しており、 `transform` の値で座標変換関数を指定する実際の順序を思い出す手間を軽減します。
+**`scale`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{CSSxRef("transform")}} プロパティとは独立して変倍を指定できます。この方法は一般的なユーザーインターフェイスの用途により適しており、`transform` の値に指定する変換関数の正確な順序を覚える手間を省けます。
 
 {{InteractiveExample("CSS デモ: scale")}}
 

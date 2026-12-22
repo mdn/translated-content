@@ -1,8 +1,9 @@
 ---
-title: border-image-repeat
+title: "`border-image-repeat` プロパティ"
+short-title: border-image-repeat
 slug: Web/CSS/Reference/Properties/border-image-repeat
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
 **`border-image-repeat`** は [CSS](/ja/docs/Web/CSS) のプロパティで、[境界画像](/ja/docs/Web/CSS/Reference/Properties/border-image)の辺と中央部分の画像がどのように変倍され、タイル状に配置されるかを定義します。中央領域は、{{cssxref("border-image-slice")}} プロパティでキーワード "fill" を使用することで、表示させることができます。

@@ -1,9 +1,9 @@
 ---
-title: CSS `anchor()` 関数
+title: "`anchor()` 関数"
 short-title: anchor()
 slug: Web/CSS/Reference/Values/anchor
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
 **`anchor()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、**アンカー位置指定**要素の[インセットプロパティ](#anchor_関数値を受け入れるプロパティ)値内で使用することができ、関連付けられたアンカー要素の端の位置に対する長さの値を返します。
@@ -14,7 +14,7 @@ l10n:
 /* 方向とパーセント値 */
 top: anchor(bottom);
 top: anchor(50%);
-top: calc(anchor(bottom) + 10px)
+top: calc(anchor(bottom) + 10px);
 inset-block-end: anchor(start);
 
 /* 名前付きアンカーの方向 */
@@ -38,7 +38,7 @@ anchor(<anchor-name> <anchor-side>, <length-percentage>)
 引数は次の通りです。
 
 - `<anchor-name>` {{optional_inline}}
-  - : この要素の端に相対的に配置したいアンカー要素の {{cssxref("anchor-name")}} プロパティの値です。これは `<dashed-ident>` 値です。省略された場合は、その要素の**既定のアンカー**で、これはその要素の {{cssxref("position-anchor")}} プロパティで参照されているもの、またはその要素に関連付けられた HTML の [`anchor`](/ja/docs/Web/HTML/Reference/Global_attributes/anchor) 属性が使用されます。
+  - : この要素の端に相対的に配置したいアンカー要素の {{cssxref("anchor-name")}} プロパティの値です。これは `<dashed-ident>` 値です。省略された場合は、その要素の**デフォルトのアンカー**となります。これは、その要素の {{cssxref("position-anchor")}} プロパティで参照されているもの、またはその要素に関連付けられた HTML の [`anchor`](/ja/docs/Web/HTML/Reference/Global_attributes/anchor) 属性が使用されます。
 
     > [!NOTE]
     > `<anchor-name>` を `anchor()` 関数内で指定しても、要素とアンカーを関連付けることはできず、そのアンカーに対する要素の位置指定のみとなります。関連付けを作成するには、CSS の {{cssxref("position-anchor")}} プロパティまたは HTML の [`anchor`](/ja/docs/Web/HTML/Reference/Global_attributes/anchor) 属性が必要です。
@@ -81,9 +81,9 @@ anchor(<anchor-name> <anchor-side>, <length-percentage>)
 
 `anchor()` 関数により、アンカー要素の辺に関連した要素の位置指定をすることができます。これは、絶対位置指定または固定位置指定要素に設定された{{glossary("inset properties", "インセットプロパティ")}}値でのみ有効です。
 
-これは `<length>` 値で、インセット値で指定されたアンカー配置要素側と、選択された `<anchor-side>` 値で指定されたアンカー要素側との間の距離を指定する値を返します。 `<length>` を返すため、長さの値を受け入れる[他の CSS 関数](/ja/docs/Web/CSS/Reference/Values/Functions)内、例えば {{cssxref("calc()")}}、{{cssxref("clamp()")}} などで使用することができます。
+これは `<length>` 値で、インセットプロパティに対応する包含ブロックの端から、`<anchor-side>` 値で指定されたアンカー要素の端までの距離を指定します。`<length>` を返すため、長さの値を受け入れる[他の CSS 関数](/ja/docs/Web/CSS/Reference/Values/Functions)内、例えば {{cssxref("calc()")}}、{{cssxref("clamp()")}} などで使用することができます。
 
-`<anchor-name>` で指定された名前がついたアンカーが存在しない場合、または、位置指定要素に（{{cssxref("position-anchor")}} プロパティを介して）関連付けられたアンカーがない場合、最初の引数は不正なものと見なされ、利用できる場合は、代替の `<length-percentage>` 値が使用されます。例えば、位置指定要素に `top: anchor(bottom, 50px)` が指定されていたものの、その要素に関連付けられたアンカーがなかった場合、代替値が使用されるため、 `top` は `50px` という計算値になります。
+`<anchor-name>` で指定された名前がついたアンカーが存在しない場合、または、位置指定要素に（{{cssxref("position-anchor")}} プロパティを介して）関連付けられたアンカーがない場合、第一引数は無効と見なされ、利用できる場合は、代替の `<length-percentage>` 値が使用されます。例えば、位置指定要素に `top: anchor(bottom, 50px)` が指定されていたものの、その要素に関連付けられたアンカーがなかった場合、代替値が使用されるため、`top` は `50px` という計算値になります。
 
 アンカー機能および使用方法の詳細については、 [CSS アンカー位置指定](/ja/docs/Web/CSS/Guides/Anchor_positioning)モジュールのランディングページ、および[CSS アンカー位置指定の使用](/ja/docs/Web/CSS/Guides/Anchor_positioning/Using)ガイドをご覧ください。
 
@@ -113,8 +113,8 @@ CSS の{{glossary("inset properties", "インセットプロパティ")}}のう�
 
 論理的なインセットプロパティ値内で物理的な `<anchor-side>` 引数を使用すると、話が複雑になります。物理的な辺は、現在の書字方向においてインセットプロパティが関連する軸と一致しなければならないからです。例を示します。
 
-- 横書きの場合、ブロックの方向は上から下なので、`inset-block-end: anchor(bottom)` は動作しますが、`inset-block-end: anchor(left)` は動作しません。`inset-block-end: anchor(left, 50px)` を設定すると、計算された値は `50px` となり、位置指定要素は、設定された `position` 値に応じて、最も近い位置指定された祖先要素またはビューポートのブロックの末尾（下）から `50px` の位置に配置されます。
-- 縦書きの場合、ブロックの方向は右から左または左から右であるため、`inset-block-end: anchor(left)` は動作しますが、`inset-block-end: anchor(top)` は動作しません。`inset-block-end: anchor(top, 50px)` が設定された場合、その計算値は `50px` となり、位置指定要素は、設定された `position` 値に応じて、最も近い位置指定された祖先要素またはビューポートのブロックの末尾（左か右のどちらかは、書字方向によります）から `50px` の位置に配置されます。
+- 横書きの場合、ブロックの方向は上から下です。したがって、`inset-block-end: anchor(bottom)` は動作しますが、`inset-block-end: anchor(left)` は互換性がありません。`inset-block-end: anchor(left, 50px)` を設定すると、計算された値は `50px` となり、位置指定要素は、設定された `position` 値に応じて、最も近い位置指定された祖先要素またはビューポートのブロックの末尾（下）から `50px` の位置に配置されます。
+- 縦書きの場合、ブロックの方向は右から左または左から右です。したがって、`inset-block-end: anchor(left)` は動作しますが、`inset-block-end: anchor(top)` は互換性がありません。`inset-block-end: anchor(top, 50px)` が設定された場合、その計算値は `50px` となり、位置指定要素は、設定された `position` 値に応じて、最も近い位置指定された祖先要素またはビューポートのブロックの末尾（左か右のどちらかは、書字方向によります）から `50px` の位置に配置されます。
 
 これらの値による混乱を避けるため、論理的なインセットプロパティには論理的な `<anchor-side>` 値を、物理的なインセットプロパティには物理的な `<anchor-side>` 値を使用することをお勧めします。 論理的な値は[国際化](/ja/docs/Glossary/Internationalization)に有益なため、可能な限り論理的な値を使用しましょう。
 
@@ -142,18 +142,16 @@ CSS の{{glossary("inset properties", "インセットプロパティ")}}のう�
 }
 ```
 
-CSS 作業部会では、[この回避策を避ける方法について検討しています](https://github.com/w3c/csswg-drafts/issues/10258)。
-
 ### `anchor()` を `calc()` の中で使用
 
-`anchor()` 関数が既定のアンカーの辺を参照する場合、必要に応じて、マージン ({{cssxref("margin")}}) を含めることができ、アンカーと位置指定された要素の端の間に空間を設けることができます。 あるいは、`anchor()` 関数を {{cssxref("calc")}} 関数内に記載して、空間を追加することもできます。
+`anchor()` 関数がデフォルトのアンカーの辺を参照する場合、必要に応じて、マージン ({{cssxref("margin")}}) を含めることができ、アンカーと位置指定された要素の端の間に空間を設けることができます。あるいは、`anchor()` 関数を {{cssxref("calc")}} 関数内に記載して、空間を追加することもできます。
 
-この例では、位置指定された要素の正しい辺をアンカー要素の左辺に揃え、その後にマージンを追加して辺の間に空間を作ります。
+この例では、位置指定された要素の右端をアンカー要素の左端に揃え、マージンを追加して端の間に空間を作ります。
 
 ```css
 .positionedElement {
   right: anchor(left);
-  margin-left: 10px;
+  margin-right: 10px;
 }
 ```
 

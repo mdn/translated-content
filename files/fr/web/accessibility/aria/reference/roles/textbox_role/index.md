@@ -3,7 +3,7 @@ title: "ARIA : rôle textbox"
 short-title: textbox
 slug: Web/Accessibility/ARIA/Reference/Roles/textbox_role
 l10n:
-  sourceCommit: fd2acb039cc1caee4af10f76ffb839c8da7da5b8
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `textbox` sert à identifier un élément qui permet la saisie de texte libre. Chaque fois que possible, préférez utiliser un élément {{HTMLElement("input")}} avec [type="text"](/fr/docs/Web/HTML/Reference/Elements/input/text) pour une saisie sur une seule ligne, ou un élément {{HTMLElement("textarea")}} pour une saisie sur plusieurs lignes.
@@ -98,6 +98,10 @@ Les produits de technologies d'assistance doivent écouter cet évènement et en
 > [!NOTE]
 > Les avis peuvent diverger sur la façon dont les technologies d'assistance doivent gérer cette technique. Les informations ci-dessus sont l'une de ces opinions et peuvent être vécues différemment.
 
+## Bonnes pratiques
+
+Veillez à ajouter l'attribut `contenteditable="true"` à l'élément HTML auquel ce rôle est appliqué. Faites-le même si vous définissez `aria-readonly` à `true`&nbsp;: ainsi, vous indiquez que le contenu est éditable s'il n'était pas en lecture seule.
+
 ## Exemples
 
 ### Exemple&nbsp;1&nbsp;: Ajouter le rôle dans le code HTML pour une saisie sur une seule ligne
@@ -115,10 +119,6 @@ L'extrait ci-dessous montre comment le rôle textbox est ajouté directement dan
 ```html
 <div role="textbox" contenteditable="true" aria-multiline="true"></div>
 ```
-
-## Bonnes pratiques
-
-Veillez à ajouter l'attribut `contenteditable="true"` à l'élément HTML auquel ce rôle est appliqué. Faites-le même si vous définissez `aria-readonly` à `true`&nbsp;: ainsi, vous indiquez que le contenu est éditable s'il n'était pas en lecture seule.
 
 ## Voir aussi
 

@@ -1,11 +1,12 @@
 ---
-title: min()
+title: "`min()` 関数"
+short-title: min()
 slug: Web/CSS/Reference/Values/min
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
-**`min()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、 CSS プロパティの値としてカンマで区切られた式のリストから最小の (最も負である) 値を設定できます。 `min()` 関数は {{CSSxRef("&lt;length&gt;")}}、{{CSSxRef("&lt;frequency&gt;")}}、{{cssxref("angle")}}、{{CSSxRef("&lt;time&gt;")}}、{{CSSxRef("&lt;percentage&gt;")}}、{{CSSxRef("&lt;number&gt;")}}、{{CSSxRef("&lt;integer&gt;")}} が使用できるところならばどこでも使用することができます。
+**`min()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、 CSS プロパティの値としてカンマで区切られた式のリストから最小の（最も負である）値を設定できます。 `min()` 関数は {{CSSxRef("&lt;length&gt;")}}、{{CSSxRef("&lt;frequency&gt;")}}、{{cssxref("angle")}}、{{CSSxRef("&lt;time&gt;")}}、{{CSSxRef("&lt;percentage&gt;")}}、{{CSSxRef("&lt;number&gt;")}}、{{CSSxRef("&lt;integer&gt;")}} が使用できるところならばどこでも使用することができます。
 
 {{InteractiveExample("CSS デモ: min()")}}
 
@@ -43,9 +44,9 @@ min(1px, 2px, 3px)
 
 ### 引数
 
-`min()` 関数は、引数としてカンマで区切った 1 つ以上の式を取り、もっとも小さい (最も負である) 式の値の結果を値として使用します。
+`min()` 関数は、引数としてカンマで区切った 1 つ以上の式を取り、もっとも小さい（最も負である）式の値の結果を値として使用します。
 
-式は、 (算術演算子を用いた) 数式、リテラル値、あるいは、有効な引数の型 ({{CSSxRef("&lt;length&gt;")}} など) に評価される {{cssxref("attr()")}} などの式を用いることができます。
+式は、（算術演算子を用いた）数式、リテラル値、あるいは、有効な引数の型 ({{CSSxRef("&lt;length&gt;")}} など) に評価される {{cssxref("attr()")}} などの式を用いることができます。
 
 必要に応じて、式の各値に異なる単位を使用することができます。必要に応じて、計算順序を決めるために括弧を使用することもできます。
 
@@ -53,7 +54,7 @@ min(1px, 2px, 3px)
 
 - 表の列、列グループ、行、行グループ、セルの幅と高さのパーセント値を含む数式は、自動レイアウト表と固定レイアウト表のどちらでも、あたかも `auto` が指定されていたかのように扱われる可能性があります。
 - `max()` や他の `min()` 関数を式の値として入れ子にすることが認められています。式は完全な数式なので、 `calc()` 関数自体を使わずに直接加算、減算、乗算、除算を使うことができます。
-- 式は、標準的な演算子の優先順位規則を使用して、加算 ( + )、減算 ( - )、乗算 ( \* )、除算 ( / ) の各演算子を組み合わせた値にすることができます。オペランドの + と - の両側には必ず空白を入れてください。式の中のオペランドは、任意の `<length>` 構文値を使用できます。
+- 式は、標準的な演算子の優先順位規則を使用して、加算 (`+`)、減算 (`-`)、乗算 (`*`)、除算 (`/`) の各演算子を組み合わせて指定できます。`+` と `-` の両側には空白を入れてください。
 - `min()` と `max()` の値を組み合わせたり、 `min()` を `clamp()` や `calc()` 関数の中で使用したりすることができます (そしてよく必要になります)。
 - 複数の制約を適用する場合は、3 つ以上の引数を与えることができます。
 
@@ -66,13 +67,13 @@ min(1px, 2px, 3px)
 `min()` を使用して最大フォントサイズを設定する場合、読めるようにするためにフォントが少なくとも 200% まで拡大できるようにしてください（ズーム機能などの支援技術なしで）。
 
 - [MDN WCAG を理解する、ガイドライン 1.4 の解説](/ja/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#ガイドライン_1.4_前景と背景の区別を含め、ユーザーがコンテンツを見たり聞いたりしやすくする)
-- [Understanding Success Criterion 1.4.4 | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-scale.html)
+  [Understanding Success Criterion 1.4.4: Resize Text | WAI | W3C](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)<sup>(英語)</sup>
 
 ## 例
 
 ### ラベルと入力欄のために最大値を設定する
 
-CSS 関数のもう一つの使用例は、レスポンシブなフォームコントロールに最大サイズを設定します。ラベルと入力欄の幅をフォームの幅の縮小に合わせて縮小できるようにします。
+`min()` 関数のもう一つの使用例は、レスポンシブなフォームコントロールに最大サイズを設定することです。ラベルと入力欄の幅を、それらを含むコンテナーの幅の縮小に合わせて縮小できるようにします。
 
 少し CSS を見てみましょう。
 
@@ -86,20 +87,20 @@ label {
   background-color: pink;
 }
 
-form {
+.container {
   margin: 4px;
   border: 1px solid black;
   padding: 4px;
 }
 ```
 
-ここでは、フォーム自体は、マージン、境界、パディングを含めて、親の幅の 100% になります。入力欄とラベルは、フォームのパディングまでの幅の 40% または幅 400px のどちらか小さい方になるように宣言します。言い換えれば、ラベルと入力欄の幅の最大値は 400px です。最も狭くなるのはフォームの幅の 40% であり、スマートウォッチの画面では非常に小さくなります。
+ここでは、コンテナー自体はマージン、境界線、パディングを含めて、親の幅の 100% になります。入力欄とラベルの幅は、コンテナーのパディングを除いた幅の 40% と 400px のうち、小さい方になるように指定します。つまり、ラベルと入力欄の幅は最大 400px で、最小ではコンテナーの幅の 40% となり、スマートウォッチの画面では非常に小さくなります。
 
 ```html
-<form>
-  <label>何か入力してください:</label>
-  <input type="text" />
-</form>
+<div class="container">
+  <label for="misc">何か入力してください:</label>
+  <input type="text" id="misc" name="misc" />
+</div>
 ```
 
 {{EmbedLiveSample("Setting_a_maximum_size_for_a_label_and_input", "100%", "110")}}

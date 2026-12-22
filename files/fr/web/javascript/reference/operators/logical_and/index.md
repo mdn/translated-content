@@ -1,138 +1,171 @@
 ---
 title: ET logique (&&)
 slug: Web/JavaScript/Reference/Operators/Logical_AND
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur ET logique (`&&`) (conjonction logique) renvoie vrai si et uniquement si ses deux opérandes sont `true` ou équivalents à `true`. Il est généralement utilisé avec des valeurs booléennes et, quand c'est le cas, il renvoie une valeur booléenne. Toutefois, l'opérateur `&&` renvoie en fait la valeur d'un de ses opérandes et, si cet opérateur est utilisé avec des valeurs non-booléennes, il renverra une valeur non-booléenne.
+L'opérateur **ET logique (`&&`)** (conjonction logique) pour un ensemble d'opérandes booléens est `true` si et seulement si tous les opérandes sont `true`. Sinon, il est `false`.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Logical AND", "shorter")}}
+De manière plus générale, l'opérateur retourne la valeur du premier opérande {{Glossary("falsy", "équivalent à faux")}} rencontré lors de l'évaluation de gauche à droite, ou la valeur du dernier opérande si tous sont {{Glossary("truthy", "équivalent à vrai")}}.
+
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur ET logique (&&)", "shorter")}}
 
 ```js interactive-example
 const a = 3;
 const b = -2;
 
 console.log(a > 0 && b > 0);
-// Expected output: false
+// Résultat attendu : false
 ```
 
 ## Syntaxe
 
-```js
-expr1 && expr2;
+```js-nolint
+x && y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 4 (ET logique) ou plus.
+- `y`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 5 (OU binaire) ou plus. Évaluée uniquement si `x` est {{Glossary("truthy", "équivalent à vrai")}}.
+
+### Valeur de retour
+
+La valeur de `x` si `x` est {{Glossary("falsy", "équivalent à faux")}}, sinon la valeur de `y`.
 
 ## Description
 
-Si `expr1` peut être converti en `true`, le résultat sera `expr2` ; sinon, ce sera `expr1`.
+Le ET logique (`&&`) évalue les opérandes de gauche à droite, retournant immédiatement la valeur du premier opérande {{Glossary("falsy", "équivalent à faux")}} rencontré&nbsp;; si toutes les valeurs sont {{Glossary("truthy", "équivalente à vrai")}}, la valeur du dernier opérande est retournée.
 
-Si une valeur peut être convertie en `true`, elle peut être qualifiée de [_truthy_](/fr/docs/Glossary/Truthy). Si une valeur peut être convertie en `false`, on la qualifiera alors de [_falsy_](/fr/docs/Glossary/Falsy).
+Si une valeur peut être convertie en `true`, la valeur est dite {{Glossary("truthy", "équivalente à vrai")}}. Si une valeur peut être convertie en `false`, la valeur est dite {{Glossary("falsy", "équivalente à faux")}}.
 
-Parmi les expressions qui peuvent être converties en `false`, on a :
+Exemples d'expressions qui peuvent être converties en `false`&nbsp;:
 
-- `null` ;
-- `NaN` ;
-- `0` ;
-- la chaîne de caractères vide (`""` ou `''` ou ` `` `) ;
+- `false`&nbsp;;
+- `null`&nbsp;;
+- `NaN`&nbsp;;
+- `0`&nbsp;;
+- une chaîne de caractères vide (`""` ou `''` ou ` `` `)&nbsp;;
 - `undefined`.
 
-Bien que l'opérateur `&&` puisse être utilisé avec des opérandes qui ne soient pas des valeurs booléennes, il reste un opérateur booléen, car sa valeur de retour peut toujours être convertie en [une valeur primitive booléenne](/fr/docs/Web/JavaScript/Guide/Data_structures#boolean_type). Pour convertir explicitement la valeur de retour (ou tout expression de façon plus générale) dans sa valeur booléenne correspondante, on pourra utiliser un double [opérateur NON (`!`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_NOT) ou le constructeur [`Boolean()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean/Boolean).
+L'opérateur ET préserve les valeurs qui ne sont pas booléennes et les retourne telles quelles&nbsp;:
+
+```js
+resultat = "" && "toto"; // le résultat est affecté à "" (chaîne de caractères vide)
+resultat = 2 && 0; // le résultat est affecté à 0
+resultat = "toto" && 4; // le résultat est affecté à 4
+```
+
+Même si l'opérateur `&&` peut être utilisé avec des opérandes qui ne sont pas booléens, il est toujours considéré comme un opérateur booléen puisque sa valeur de retour peut toujours être convertie en un [primitif booléen](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_booléen).
+Pour convertir explicitement sa valeur de retour (ou toute expression en général) en la valeur booléenne correspondante, utilisez un double [opérateur NON](/fr/docs/Web/JavaScript/Reference/Operators/Logical_NOT) ou le constructeur {{JSxRef("Boolean/Boolean", "Boolean")}}.
 
 ### Évaluation en court-circuit
 
-L'expression utilisant un ET logique est évaluée de gauche à droite. Le moteur cherche s'il est possible d'utiliser un court-circuit de la façon suivante :
+L'expression ET logique est un opérateur à court-circuit.
+Comme chaque opérande est convertie en booléen, si le résultat d'une conversion est `false`, l'opérateur ET s'arrête et retourne la valeur originale de cet opérande {{Glossary("falsy", "équivalent à faux")}}&nbsp;; il n'évalue **pas** les opérandes restantes.
 
-`(une expression équivalente à faux) && expr` sera court-circuité pour fournir directement le résultat de l'expression équivalente à faux.
+Considérons le pseudocode ci-dessous.
 
-Cette notion de court-circuit indique que la partie `expr` ci-avant **n'est pas évaluée**, tout effet de bord lié à cette évaluation n'aura pas lieu (par exemple, si `expr` est un appel de fonction, la fonction n'est pas appelée). Ce fonctionnement a lieu, car la valeur du résultat peut d'office être déterminée par l'évaluation du premier opérande. Par exemple :
+```plain
+(une expression équivalente à faux) && expr
+```
+
+La partie `expr` n'est **jamais évaluée** parce que le premier opérande `(une expression équivalente à faux)` est évalué comme {{Glossary("falsy", "équivalent à faux")}}.
+Si `expr` est une fonction, la fonction n'est jamais appelée.
+Voir l'exemple ci-dessous&nbsp;:
 
 ```js
 function A() {
-  console.log("A a été appelée");
+  console.log("appel de A");
   return false;
 }
-
 function B() {
-  console.log("B a été appelée");
+  console.log("appel de B");
   return true;
 }
 
 console.log(A() && B());
-// affichera "A a été appelée" dans la console via l'appel de la fonction
-// puis affichera false (la valeur du résultat de l'expression avec l'opérateur)
-// on voit que la fonction B n'est pas du tout appelée
+// Affiche "appel de A" dans la console en raison de l'appel de la
+// fonction A, && évalue à false (la fonction A retourne false), puis
+// false est affiché dans la console ; l'opérateur ET fait un
+// court-circuit ici et ignore la fonction B
 ```
 
 ### Précédence des opérateurs
 
-Les expressions suivantes peuvent sembler équivalentes mais ne le sont pas. En effet, l'opérateur `&&` est exécuté avant l'opérateur `||` (voir [l'article sur la précédence des opérateurs](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence)).
+L'opérateur ET a une priorité plus élevée que l'opérateur OU, ce qui signifie que l'opérateur `&&` se regroupe plus étroitement que l'opérateur `||` (voir [précédence des opérateurs](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence)).
 
 ```js-nolint
-true || false && false; // renvoie true, car && est exécuté en premier
-(true || false) && false; // renvoie false, car la précédence par défaut ne s'applique pas avec les parenthèses
+true || false && false; // true
+true && (false || false); // false
+(2 === 3) || (4 < 0) && (1 === 1); // false
 ```
 
 ## Exemples
 
 ### Utiliser le ET logique
 
-Le code suivant illustre quelques usages de l'opérateur ET logique `&&`.
+Le code suivant illustre quelques usages de l'opérateur `&&` (ET logique).
 
 ```js
-a1 = true && true; // t && t renvoie true
-a2 = true && false; // t && f renvoie false
-a3 = false && true; // f && t renvoie false
-a4 = false && 3 == 4; // f && f renvoie false
-a5 = "Chat" && "Chien"; // t && t renvoie "Chien"
-a6 = false && "Chat"; // f && t renvoie false
-a7 = "Chat" && false; // t && f renvoie false
-a8 = "" && false; // f && f renvoie ""
-a9 = false && ""; // f && f renvoie false
+a1 = true && true; // t && t retourne true
+a2 = true && false; // t && f retourne false
+a3 = false && true; // f && t retourne false
+a4 = false && 3 === 4; // f && f retourne false
+a5 = "Chat" && "Chien"; // t && t retourne "Chien"
+a6 = false && "Chat"; // f && t retourne false
+a7 = "Chat" && false; // t && f retourne false
+a8 = "" && false; // f && f retourne ""
+a9 = false && ""; // f && f retourne false
 ```
 
-### Règles de conversion booléennes
+### Règles de conversion pour les booléens
 
 #### Convertir ET en OU
 
-L'opération suivante, utilisant des **booléens** :
+L'opération suivante, utilisant des **booléens**&nbsp;:
 
-```js
-bCondition1 && bCondition2;
+```js-nolint
+bCondition1 && bCondition2
 ```
 
-sera toujours équivalente à :
+est toujours équivalente à&nbsp;:
 
-```js
-!(!bCondition1 || !bCondition2);
+```js-nolint
+!(!bCondition1 || !bCondition2)
 ```
 
 #### Convertir OU en ET
 
-L'opération suivante, utilisant des **booléens** :
+L'opération suivante, utilisant des **booléens**&nbsp;:
 
-```js
-bCondition1 || bCondition2;
+```js-nolint
+bCondition1 || bCondition2
 ```
 
-sera toujours équivalente à :
+est toujours équivalente à&nbsp;:
 
-```js
-!(!bCondition1 && !bCondition2);
+```js-nolint
+!(!bCondition1 && !bCondition2)
 ```
 
 ### Retrait des parenthèses imbriquées
 
 Les expressions logiques sont évaluées de gauche à droite, il est donc possible de retirer les parenthèses d'une expression complexe en suivant quelques règles.
 
-L'opération composite suivant, qui utilise des **booléens** :
-
-```js
-bCondition1 || (bCondition2 && bCondition3);
-```
-
-sera toujours égale à :
+L'opération composite suivant, qui utilise des **booléens**&nbsp;:
 
 ```js-nolint
-bCondition1 || bCondition2 && bCondition3;
+bCondition1 || (bCondition2 && bCondition3)
+```
+
+est toujours égale à&nbsp;:
+
+```js-nolint
+bCondition1 || bCondition2 && bCondition3
 ```
 
 ## Spécifications
@@ -145,6 +178,6 @@ bCondition1 || bCondition2 && bCondition3;
 
 ## Voir aussi
 
-- [`Boolean`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
-- [_Truthy_](/fr/docs/Glossary/Truthy)
-- [_Falsy_](/fr/docs/Glossary/Falsy)
+- L'objet natif {{JSxRef("Boolean")}}
+- L'entrée de glossaire {{Glossary("Truthy", "Équivalent à vrai")}}
+- L'entrée de glossaire {{Glossary("Falsy", "Équivalent à faux")}}

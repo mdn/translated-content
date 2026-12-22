@@ -1,11 +1,14 @@
 ---
-title: transition
+title: "`transition` プロパティ"
+short-title: transition
 slug: Web/CSS/Reference/Properties/transition
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
-**`transition`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 {{ cssxref("transition-property") }}、 {{ cssxref("transition-duration") }}、 {{ cssxref("transition-timing-function") }}、 {{ cssxref("transition-delay") }}、 {{ cssxref("transition-behavior") }} の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)です。
+**`transition`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、{{cssxref("transition-property")}}、{{cssxref("transition-duration")}}、{{cssxref("transition-timing-function")}}、{{cssxref("transition-delay")}}、{{cssxref("transition-behavior")}} をまとめて指定します。
+
+トランジションを使用すると、要素の 2 つの状態間の変化を定義できます。それぞれの状態は、{{cssxref(":hover")}} や {{cssxref(":active")}} などの[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で定義するか、JavaScript を使用して動的に設定できます。
 
 {{InteractiveExample("CSS デモ: transition")}}
 
@@ -37,7 +40,7 @@ transition: all 1s ease-out;
 
 ```html-nolint interactive-example
 <section id="default-example">
-  <div id="example-element">トランジションを見るには<br />ポインターを当ててください</div>
+  <div id="example-element">トランジションを見るには<br />ポインターをかざしてください</div>
 </section>
 ```
 
@@ -58,8 +61,6 @@ transition: all 1s ease-out;
   margin-right: 40%;
 }
 ```
-
-トランジション (transition) は、要素の 2 つの状態間の変化を定義するためのものです。それぞれの状態は {{cssxref(":hover")}} や {{cssxref(":active")}} のような[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で定義されたり、 JavaScript を使用して動的に設定されたりします。
 
 ## 構成要素のプロパティ
 

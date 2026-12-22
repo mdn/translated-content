@@ -3,7 +3,7 @@ title: Object.values()
 short-title: values()
 slug: Web/JavaScript/Reference/Global_Objects/Object/values
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Object.values()`** は静的メソッドで、指定されたオブジェクトが持つ列挙可能なプロパティの文字列キーのプロパティ値を配列で返します。
@@ -18,7 +18,7 @@ const object = {
 };
 
 console.log(Object.values(object));
-// 予想される結果: Array ["somestring", 42, false]
+// 予想される結果: Array ["some string", 42, false]
 ```
 
 ## 構文
@@ -38,7 +38,7 @@ Object.values(obj)
 
 ## 解説
 
-`Object.values()` は `object` に直接得られる文字列キーのプロパティを列挙した配列の値を返します。これは {{jsxref("Statements/for...in", "for...in")}} ループで反復処理するのと同じですが、`for...in` ループではプロトタイプチェーンのプロパティも列挙されます。 `Object.values()` が返す配列の順序は、 {{jsxref("Statements/for...in", "for...in")}} ループで指定された順序と同じです。
+`Object.values()` は `object` に直接得られる列挙可能な文字列キーのプロパティの値を配列で返します。これは {{jsxref("Statements/for...in", "for...in")}} ループ内で値にアクセスするのと似ていますが、`for...in` ループではプロトタイプチェーンのプロパティも列挙されます。`Object.values()` が返す配列の順序は、{{jsxref("Statements/for...in", "for...in")}} ループで指定される順序と同じです。
 
 プロパティキーが必要な場合は、代わりに {{jsxref("Object.keys()")}} を使用します。プロパティのキーと値の両方が必要な場合は、代わりに {{jsxref("Object.entries()")}} を使用します。
 
@@ -96,7 +96,7 @@ console.log(Object.values(100)); // []
 
 ## 関連情報
 
-- [`Object.values` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.values` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [es-shims による `Object.values` のポリフィル](https://www.npmjs.com/package/object.values)
 - [プロパティの列挙可能性と所有権](/ja/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties)
 - {{jsxref("Object.keys()")}}

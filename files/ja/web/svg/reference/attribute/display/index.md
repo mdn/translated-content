@@ -2,7 +2,7 @@
 title: display
 slug: Web/SVG/Reference/Attribute/display
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 3c83d88f02f33f4066224e9f624a17dd2a0b0d19
 ---
 
 **`display`** 属性は、グラフィック要素またはコンテナー要素のレンダリングを制御します。
@@ -11,9 +11,9 @@ l10n:
 
 コンテナー要素に適用された場合、`display` を `none` に設定すると、コンテナーとそのすべての子要素が不可視となります。つまり、要素のグループに対してグループとして作用します。すなわち、 `display="none"` を持つ要素の子要素は、たとえその子要素の `display` 値が `none` 以外であっても、まったくレンダリングされないということです。
 
-`display` 属性を `none` に設定すると、指定された要素はレンダリングツリーに属さなくなります。これは、 {{SVGElement("tspan")}} 要素、 {{SVGElement("tref")}} 要素、イベント処理、境界ボックスの計算、クリッピングパスの計算に影響します。
+`display` 属性を `none` に設定すると、指定された要素はレンダリングツリーに属さなくなります。これは、{{SVGElement("tspan")}} 要素、イベント処理、境界ボックスの計算、クリッピングパスの計算に影響します。
 
-- `display` が `none` に設定された {{SVGElement("tspan")}} または {{SVGElement("tref")}} 要素では、テキスト文字列はテキストレイアウトの目的では無視されます。
+- `display` が `none` に設定された {{SVGElement("tspan")}} 要素では、テキスト文字列はテキストレイアウトの目的では無視されます。
 - イベントに関しては、 `display` が `none` に設定された場合、その要素はイベントを受け取らなくなります。
 - [グラフィック要素](/ja/docs/Web/SVG/Reference/Element#graphics_elements)の `display` を `none` に設定したときの形状は、境界ボックスやクリッピングパスの計算には含まれません。
 
@@ -61,7 +61,7 @@ svg {
 <table class="properties">
   <tbody>
     <tr>
-      <th scope="row">既定値</th>
+      <th scope="row">デフォルト値</th>
       <td><code>inline</code></td>
     </tr>
     <tr>

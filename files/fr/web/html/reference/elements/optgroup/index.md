@@ -3,12 +3,10 @@ title: "Élément HTML `<optgroup>` : l'élément de groupe d'options"
 short-title: <optgroup>
 slug: Web/HTML/Reference/Elements/optgroup
 l10n:
-  sourceCommit: 28f5f3b9b463fa842fa686ccc73c9e1d9b06282b
+  sourceCommit: bcb7d4dde9f0a43664c64587d9d70b8835286eb7
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<optgroup>`** crée un regroupement d'options à l'intérieur d'un élément HTML {{HTMLElement("select")}}.
-
-Dans les [éléments `<select>` personnalisables](/fr/docs/Learn_web_development/Extensions/Forms/Customizable_select), l'élément {{HTMLElement("legend")}} est autorisé comme enfant de `<optgroup>`, pour fournir une étiquette facile à cibler et à mettre en forme. Cela remplace tout texte défini dans l'attribut `label` de l'élément `<optgroup>`, et possède la même sémantique.
 
 {{InteractiveExample("Démonstration HTML&nbsp;: &lt;optgroup&gt;", "tabbed-standard")}}
 
@@ -35,9 +33,6 @@ label {
 }
 ```
 
-> [!NOTE]
-> Il n'est pas possible d'imbriquer plusieurs éléments `<optgroup>` entre eux.
-
 ## Attributs
 
 Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
@@ -46,6 +41,12 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
   - : Si cet attribut booléen est défini et aucun élément du groupe d'options ne peut être sélectionné. Cet élément ne reçoit pas les évènements de navigation (tels que les clics ou les changements de sélection). Les navigateurs affichent ces éléments en les grisant.
 - `label`
   - : Le nom du groupe d'options, que le navigateur peut utiliser pour étiqueter les options dans l'interface utilisateur. Cet attribut est obligatoire si cet élément est utilisé.
+
+## Notes d'utilisation
+
+Les éléments `<optgroup>` ne peuvent pas être imbriqués.
+
+Dans les [éléments `<select>` personnalisables](/fr/docs/Learn_web_development/Extensions/Forms/Customizable_select), l'élément {{HTMLElement("legend")}} est autorisé comme enfant de `<optgroup>`, pour fournir une étiquette facile à cibler et à mettre en forme. Cela remplace tout texte défini dans l'attribut `label` de l'élément `<optgroup>`, et possède la même sémantique.
 
 ## Exemples
 

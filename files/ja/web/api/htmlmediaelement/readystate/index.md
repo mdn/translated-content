@@ -3,12 +3,12 @@ title: "HTMLMediaElement: readyState プロパティ"
 short-title: readyState
 slug: Web/API/HTMLMediaElement/readyState
 l10n:
-  sourceCommit: e932acf254c5dd06e26798b9d8fe01ce8dab1fb7
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLMediaElement.readyState`** プロパティは、メディアの準備状態を示します。
+**`readyState`** は {{domxref("HTMLMediaElement")}} インターフェイスの読み取り専用プロパティで、メディアの準備状態を示します。
 
 ## 値
 
@@ -27,7 +27,8 @@ l10n:
 
 ## 例
 
-この例では、音声データを読み込むために `example` 要素で待ち受けします。そして、少なくとも現在の再生位置が読み込まれているかどうかをチェックします。読み込まれていれば、音声を再生します。
+この例では、音声データを読み込むために `example` 要素で待ち受けします。
+そして、少なくとも現在の再生位置が読み込まれているかどうかをチェックします。読み込まれていれば、音声を再生します。
 
 ```html
 <audio id="example" preload="auto">

@@ -48,7 +48,7 @@ L'objet cible.
 - {{JSxRef("TypeError")}}
   - : Levée dans l'un des cas suivants&nbsp;:
     - Le paramètre `target` est {{JSxRef("null")}} ou {{JSxRef("undefined")}}.
-    - L'affectation d'une propriété à l'objet cible échoue&nbsp;; par exemple, parce que la propriété n'est pas accessible en écriture sur l'objet cible, ou parce que son accesseur génère une erreur.
+    - L'affectation d'une propriété à l'objet cible échoue&nbsp;; par exemple, parce que la propriété n'est pas accessible en écriture sur l'objet cible, ou parce que son accesseur lève une erreur.
 
 ## Description
 
@@ -63,7 +63,7 @@ Les propriétés {{JSxRef("String")}} et {{JSxRef("Symbol")}} sont copiées.
 En cas d'erreur, par exemple si une propriété n'est pas accessible en écriture, une {{JSxRef("TypeError")}} est levée, et l'objet `target` est modifié si des propriétés y ont été ajoutées avant que l'erreur ne soit levée.
 
 > [!NOTE]
-> `Object.assign()` ne génère pas d'exception pour des sources {{JSxRef("null")}} ou {{JSxRef("undefined")}}.
+> `Object.assign()` ne lève pas d'exception pour des sources {{JSxRef("null")}} ou {{JSxRef("undefined")}}.
 
 ## Exemples
 

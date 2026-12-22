@@ -2,7 +2,7 @@
 title: AggregateError
 slug: Web/JavaScript/Reference/Global_Objects/AggregateError
 l10n:
-  sourceCommit: 1d2e1875bdfdd2fb8d0806535220bbd56d3a091d
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`AggregateError`** オブジェクトは、複数のエラーを 1 つのエラーにまとめる必要があるときのエラーを表します。これは一つの操作で複数のエラーを報告する必要があるときに発生します。例えば {{jsxref("Promise.any()")}} において、渡されたすべてのプロミスが拒否された場合などです。
@@ -72,7 +72,7 @@ try {
 
 ## 関連情報
 
-- [`AggregateError` の `core-js` におけるポリフィル](https://github.com/zloirock/core-js#ecmascript-promise)
+- [`AggregateError` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/error)
 - [es-shims による `AggregateError` のポリフィル](https://www.npmjs.com/package/es-aggregate-error)
 - {{jsxref("Error")}}
 - {{jsxref("Promise.any")}}

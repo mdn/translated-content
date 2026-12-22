@@ -59,7 +59,7 @@ L'exemple suivant stylise le rectangle en utilisant l'attribut `style`, avec CSS
 Les éléments suivants peuvent utiliser l'attribut `style`:
 
 - [Éléments conteneur](/fr/docs/Web/SVG/Reference/Element#éléments_conteneurs) »
-- [Éléments primitives de filtre](/fr/docs/Web/SVG/Reference/Element#éléments_primitives_de_filtre) »
+- [Éléments de primitives de filtre](/fr/docs/Web/SVG/Reference/Element#éléments_de_primitives_de_filtre) »
 - [Éléments de dégradés](/fr/docs/Web/SVG/Reference/Element#éléments_de_dégradés) »
 - [Éléments graphiques](/fr/docs/Web/SVG/Reference/Element#éléments_graphiques) »
 - [Éléments structurels](/fr/docs/Web/SVG/Reference/Element#éléments_structurels) »

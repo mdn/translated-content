@@ -3,13 +3,14 @@ title: "Content-Security-Policy : directive report-uri"
 short-title: report-uri
 slug: Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri
 l10n:
-  sourceCommit: 8f567ac62deb241e61b525d36088d626fc6a8a84
+  sourceCommit: 4e0d95b83d6cb560aeabb5b8d3b5d457deb26748
 ---
 
 > [!WARNING]
-> La directive {{CSP("report-to")}} est prévue pour remplacer `report-uri`, et dans les navigateurs qui prennent en charge `report-to`, la directive `report-uri` est ignorée.
+> La directive {{CSP("report-to")}} est prévue pour remplacer `report-uri`.
+> Si une politique contient les deux directives, les navigateurs qui prennent en charge `report-to` ignorent `report-uri`.
 >
-> Cependant, tant que `report-to` n'est pas largement pris en charge, vous pouvez définir les deux directives comme suit&nbsp;:
+> Vous pouvez définir les deux directives comme suit&nbsp;:
 >
 > ```http
 > Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to endpoint_name
@@ -143,7 +144,7 @@ Cet en-tête permet au navigateur de signaler les violations sans les bloquer lo
 L'en-tête HTTP est à peu près le même.
 
 ```http
-Content-Security-Policy-Report-Only: default-src 'none'; style-src cdn.example.com; report-to /_/csp-reports
+Content-Security-Policy-Report-Only: default-src 'none'; style-src cdn.example.com; report-uri /_/csp-reports
 ```
 
 Le rapport est le même, sauf pour la disposition `"report"` et bien sûr la `"original-policy"`&nbsp;:

@@ -2,7 +2,7 @@
 title: parseInt()
 slug: Web/JavaScript/Reference/Global_Objects/parseInt
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
 La fonction **`parseInt()`** analyse un argument de type chaîne de caractères et retourne un entier exprimé dans la [base <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Radix) définie (la base dans les systèmes de numération mathématiques).
@@ -46,7 +46,7 @@ parseInt(string, radix)
 
 Un entier obtenu à partir de la chaîne de caractères `string` fournie, ou {{JSxRef("NaN")}} lorsque
 
-- la base (`radix`) en tant qu'entier sur 32 bits est inférieure à `2` ou supérieure à `36`, ou
+- la base (`radix`) en tant qu'entier sur 32 bits n'est pas un zéro et est inférieure à `2` ou supérieure à `36`, ou
 - le premier caractère non blanc ne peut pas être converti en nombre.
 
 > [!NOTE]
@@ -68,7 +68,7 @@ L'argument `radix` est [converti en nombre](/fr/docs/Web/JavaScript/Reference/Gl
 
 Si la base est `16`, `parseInt()` permet à la chaîne de caractères d'être éventuellement préfixée par `0x` ou `0X` après le caractère de signe optionnel (`+`/`-`).
 
-Si la valeur de la base (convertie si nécessaire) n'est pas comprise dans l'intervalle \[2, 36] (inclus), `parseInt` retourne `NaN`.
+Si la valeur de la base (convertie si nécessaire) n'est pas un zéro et n'est pas comprise dans l'intervalle \[2, 36] (inclus), `parseInt` retourne `NaN`.
 
 Pour les bases supérieures à `10`, les lettres de l'alphabet indiquent des chiffres supérieurs à `9`. Par exemple, pour les nombres hexadécimaux (base `16`), on utilise `A` à `F`. Les lettres ne sont pas sensibles à la casse.
 
@@ -176,7 +176,7 @@ parseInt(15.99, 10); // 15
 parseInt(-15.1, 10); // -15
 ```
 
-Cependant, cela ne fonctionne que parce que la représentation sous forme de chaîne de caractères de ces nombres utilise une notation fractionnaire de base (`"15.99"`, `"-15.1"`), où `parseInt()` s'arrête au niveau du point décimal. Les nombres supérieurs ou égaux à 1e+21 ou inférieurs ou égaux à 1e-7 utilisent une notation exponentielle (`"1.5e+22"`, `"1.51e-8"`) dans leur représentation sous forme de chaîne de caractères, et `parseInt()` s'arrête au niveau du caractère `e` ou du point décimal, qui vient toujours après le premier chiffre. Cela signifie que pour les nombres grands et petits, `parseInt()` retourne un entier à un chiffre&nbsp;:
+Cependant, cela ne fonctionne que parce que la représentation sous forme de chaîne de caractères de ces nombres utilise une notation fractionnaire de base (`"15.99"`, `"-15.1"`), où `parseInt()` s'arrête au niveau du point décimal. Les nombres finis qui ne sont pas des zéros dont la valeur absolue est supérieure ou égale à 1e+21 ou inférieure à 1e-6 utilisent une notation exponentielle (`"1.5e+22"`, `"1.51e-8"`) dans leur représentation sous forme de chaîne de caractères, et `parseInt()` s'arrête au niveau du caractère `e` ou du point décimal, qui vient toujours après le premier chiffre. Cela signifie que pour les nombres grands et petits, `parseInt()` retourne un entier à un chiffre&nbsp;:
 
 ```js example-bad
 parseInt(4.7 * 1e22, 10); // Un nombre très grand devient 4

@@ -2,10 +2,10 @@
 title: Int8Array
 slug: Web/JavaScript/Reference/Global_Objects/Int8Array
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Int8Array`** は型付き配列で、2 の補数形式の 8 ビット符号付き整数値の配列を表します。初期化データが明示的に指定されていない限り、内容は `0` に初期化されます。生成されると、配列内の要素はそのオブジェクトのメソッドを使用するか、配列の標準的な添字構文（すなわち、ブラケット記法）を使用するかして参照することができます。
+**`Int8Array`** は型付き配列で、8 ビット符号付き整数値の配列を表します。初期化データが明示的に指定されていない限り、内容は `0` に初期化されます。生成されると、配列内の要素はそのオブジェクトのメソッドを使用するか、配列の標準的な添字構文（すなわち、ブラケット記法）を使用するかして参照することができます。
 
 `Int8Array` は非公開の {{jsxref("TypedArray")}} クラスのサブクラスです。
 
@@ -34,7 +34,7 @@ _親である {{jsxref("TypedArray")}} から継承したインスタンスプ�
 - {{jsxref("TypedArray/BYTES_PER_ELEMENT", "Int8Array.prototype.BYTES_PER_ELEMENT")}}
   - : 要素の大きさを数値で返します。`Int8Array` の場合は `1` です。
 - {{jsxref("Object/constructor", "Int8Array.prototype.constructor")}}
-  - : このインスタンスオブジェクトを構築したコンストラクター関数です。 `Int8Array` インスタンスの場合、初期値は {{jsxref("Int8Array/Int8Array", "Int8Array")}} コンストラクターです。
+  - : このインスタンスオブジェクトを構築したコンストラクター関数です。`Int8Array` インスタンスの場合、初期値は {{jsxref("Int8Array/Int8Array", "Int8Array")}} コンストラクターです。
 
 ## インスタンスメソッド
 
@@ -84,7 +84,7 @@ console.log(int8FromIterable);
 
 ## 関連情報
 
-- [`Int8Array` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [`Int8Array` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("TypedArray")}}
 - {{jsxref("ArrayBuffer")}}

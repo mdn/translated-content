@@ -2,12 +2,10 @@
 title: Combinadores
 slug: Learn_web_development/Core/Styling_basics/Combinators
 l10n:
-  sourceCommit: a92e10b293358bc796c43d5872a8981fd988a005
+  sourceCommit: 57bc2729e3963907c0b54158ae1a31318a2ebbd1
 ---
 
-{{LearnSidebar}}
-
-{{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements", "Learn_web_development/Core/Styling_basics/Box_model", "Learn_web_development/Core/Styling_basics")}}
+{{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements", "Learn_web_development/Core/Styling_basics/Test_your_skills/Selectors", "Learn_web_development/Core/Styling_basics")}}
 
 Los selectores finales que veremos se llaman combinadores. Los combinadores se utilizan para combinar otros selectores de una manera que nos permite seleccionar elementos basándonos en su ubicación en el DOM en relación con otros elementos (por ejemplo, hijo o hermano).
 
@@ -19,7 +17,7 @@ Los selectores finales que veremos se llaman combinadores. Los combinadores se u
         Conceptos básicos de HTML (estudiar
         <a href="/es/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
           >Sintaxis HTML básica</a
-        >), <a href="/es/docs/Learn_web_development/Core/Styling_basics/Basic_selectors">Selectores CSS básicos<a>.
+        >), <a href="/es/docs/Learn_web_development/Core/Styling_basics/Basic_selectors">Selectores CSS básicos</a>.
       </td>
     </tr>
     <tr>
@@ -39,7 +37,7 @@ Los selectores finales que veremos se llaman combinadores. Los combinadores se u
 
 ## Combinador descendiente
 
-El **combinador descendiente**, que normalmente se representa con un simple carácter de espacio (<code> </code>), combina dos selectores de tal manera que los elementos que coinciden con el segundo selector se seleccionan si tienen un elemento ancestro (padre, padre del padre, padre del padre del padre, etc.) que coincida con el primer selector. Los selectores que utilizan un combinador descendiente se denominan _selectores descendientes_.
+El **combinador descendiente**, que se representa con un simple carácter de espacio (<code> </code>), combina dos selectores de tal manera que los elementos que coinciden con el segundo selector se seleccionan si tienen un elemento ancestro (un padre, el padre de un padre, el padre del padre de un padre, etc.) que coincida con el primer selector. Los selectores que utilizan un combinador descendiente se denominan _selectores descendientes_.
 
 ```css
 body article p {
@@ -49,8 +47,8 @@ body article p {
 En el siguiente ejemplo, estamos haciendo coincidir solo el elemento `<p>` que está dentro de un elemento con la clase `.box`.
 
 ```html live-sample___descendant
-<div class="box"><p>Text in .box</p></div>
-<p>Text not in .box</p>
+<div class="box"><p>Texto dentro de .box</p></div>
+<p>Texto fuera de .box</p>
 ```
 
 ```css live-sample___descendant
@@ -61,26 +59,29 @@ En el siguiente ejemplo, estamos haciendo coincidir solo el elemento `<p>` que e
 
 {{EmbedLiveSample("descendant")}}
 
+> [!NOTE]
+> La lección interactiva de Scrimba [Aside: Compound selectors](https://scrimba.com/frontend-path-c0j/~0br?via=mdn) <sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup> ofrece un tratamiento práctico de los combinadores descendientes.
+
 ## Combinador hijo
 
 El **combinador hijo** (`>`) se coloca entre dos selectores CSS. Coincide solo con aquellos elementos que coinciden con el segundo selector que son hijos directos de los elementos que coinciden con el primero. Los elementos descendientes más abajo en la jerarquía no coinciden. Por ejemplo, para seleccionar solo los elementos `<p>` que son hijos directos de los elementos `<article>`:
 
 ```css
-article > p
+article > p {
+  /* … */
+}
 ```
 
 En este siguiente ejemplo, tenemos una lista ordenada ({{htmlelement("ol")}}) anidada dentro de una lista desordenada ({{htmlelement("ul")}}). El combinador hijo selecciona solo aquellos elementos `<li>` que son hijos directos de un `<ul>` y les aplica un estilo con un borde superior.
 
-Si elimina el `>` que designa esto como un combinador hijo, termina con un selector descendiente y todos los elementos `<li>` obtendrán un borde rojo.
-
 ```html live-sample___child
 <ul>
-  <li>Unordered item</li>
+  <li>Elemento sin ordenar</li>
   <li>
-    Unordered item
+    Elemento sin ordenar
     <ol>
-      <li>Item 1</li>
-      <li>Item 2</li>
+      <li>Elemento 1</li>
+      <li>Elemento 2</li>
     </ol>
   </li>
 </ul>
@@ -94,17 +95,19 @@ ul > li {
 
 {{EmbedLiveSample("child")}}
 
+En el ejemplo anterior, prueba a quitar el `>` que convierte el selector en un selector de hijo. Obtendrás un selector descendiente y todos los elementos `<li>` tendrán un borde rojo.
+
 ## Combinador de hermanos adyacentes
 
 El **combinador de hermanos adyacentes** (`+`) se coloca entre dos selectores CSS. Coincide solo con aquellos elementos que coinciden con el segundo selector que vienen justo después del elemento que coincide con el primer selector. Por ejemplo, para seleccionar todos los elementos `<img>` que están inmediatamente precedidos por un elemento `<p>`:
 
 ```css
-p + img
+p + img {
+  /* … */
+}
 ```
 
-Un caso de uso común es hacer algo con un párrafo que sigue a un encabezado, como en el ejemplo a continuación. En ese ejemplo, estamos buscando cualquier párrafo que comparta un elemento padre con un `<h1>` e inmediatamente sigue a ese `<h1>`.
-
-Si inserta algún otro elemento como un `<h2>` entre el `<h1>` y el `<p>`, verá que el párrafo ya no coincide con el selector y, por lo tanto, no se le aplica el color de fondo y el color de primer plano cuando el elemento es adyacente.
+Un caso de uso común es hacer algo con un párrafo que sigue a un encabezado, como en el ejemplo a continuación. Aquí seleccionamos cualquier párrafo que comparta un elemento padre con un `<h1>` y que siga inmediatamente a ese `<h1>`.
 
 ```html live-sample___adjacent
 <article>
@@ -129,20 +132,27 @@ body {
 
 h1 + p {
   font-weight: bold;
-  background-color: #333;
-  color: #fff;
+  background-color: #333333;
+  color: white;
   padding: 0.5em;
 }
 ```
 
 {{EmbedLiveSample("adjacent", "", "220px")}}
 
+En el ejemplo anterior:
+
+1. Prueba a insertar otro elemento, como un `<h2>`, entre el `<h1>` y el `<p>`. Verás que el párrafo ya no coincide con el selector y, por lo tanto, no se le aplican los colores de fondo y de primer plano que recibe cuando el elemento es adyacente.
+2. Ahora modifica el selector `h1 + p` para que el estilo especial se vuelva a aplicar al primer párrafo.
+
 ## Combinador de hermanos generales
 
-Si desea seleccionar hermanos de un elemento, incluso si no son directamente adyacentes, puede usar el **combinador de hermanos generales** (`~`). Para seleccionar todos los elementos `<img>` que vienen _en cualquier lugar_ después de los elementos `<p>`, haríamos esto:
+Si quieres seleccionar hermanos de un elemento, incluso si no son directamente adyacentes, puedes usar el **combinador de hermanos generales** (`~`). Para seleccionar todos los elementos `<img>` que vienen _en cualquier lugar_ después de los elementos `<p>`, haríamos esto:
 
 ```css
-p ~ img
+p ~ img {
+  /* … */
+}
 ```
 
 En el siguiente ejemplo, estamos seleccionando todos los elementos `<p>` que vienen después del `<h1>`, e incluso aunque también hay un `<div>` en el documento, se selecciona el `<p>` que viene después.
@@ -163,91 +173,29 @@ body {
 
 h1 ~ p {
   font-weight: bold;
-  background-color: #333;
-  color: #fff;
+  background-color: #333333;
+  color: white;
   padding: 0.5em;
 }
 ```
 
 {{EmbedLiveSample("general", "", "220px")}}
 
-## Creación de selectores complejos con anidamiento
-
-El [módulo de anidamiento CSS](/es/docs/Web/CSS/CSS_nesting/Using_CSS_nesting#combinators) le permite escribir reglas anidadas que utilizan combinadores para crear [selectores complejos](/es/docs/Web/CSS/CSS_selectors/Selector_structure#complex_selector).
-
-```css
-p {
-  ~ img {
-  }
-}
-/* Esto es interpretado por el navegador como */
-p ~ img {
-}
-```
-
-El [selector de anidamiento `&`](/es/docs/Web/CSS/Nesting_selector) también se puede utilizar para crear selectores complejos:
-
-```css
-p {
-  & img {
-  }
-}
-/* Esto es interpretado por el navegador como */
-p img {
-}
-```
-
-Aquí hay un ejemplo que demuestra selectores complejos:
-
-```html live-sample___nesting
-<article>
-  <h1>Un encabezado</h1>
-  <p>Yo soy un párrafo.</p>
-  <div>Yo soy un div</div>
-  <p>Yo soy otro párrafo.</p>
-</article>
-```
-
-```css live-sample___nesting
-body {
-  font-family: sans-serif;
-}
-
-h1 {
-  & ~ p {
-    /* esto es interpretado por el navegador como h1 ~ p */
-    font-weight: bold;
-    background-color: #333;
-    color: #fff;
-    padding: 0.5em;
-  }
-}
-```
-
-{{EmbedLiveSample("nesting", "", "220px")}}
-
-> [!NOTE]
-> En el ejemplo anterior, no se requiere el selector de anidamiento `&`, pero agregarlo ayuda a mostrar explícitamente que se está utilizando el anidamiento CSS.
-
 ## Combinación de combinadores con selectores
 
-Puede combinar cualquiera de los selectores que descubrimos en lecciones anteriores con combinadores para seleccionar parte de su documento. Por ejemplo, para seleccionar elementos de lista con una `class` de `a` que son hijos directos de un `<ul>`, intente lo siguiente:
+Puedes combinar cualquiera de los selectores que descubrimos en lecciones anteriores con combinadores para seleccionar parte de tu documento. Por ejemplo, para seleccionar elementos de lista con una `class` de `a` que son hijos directos de un `<ul>`, prueba lo siguiente:
 
 ```css
 ul > li[class="a"] {
 }
 ```
 
-Tenga cuidado, sin embargo, al crear grandes listas de selectores que seleccionan partes muy específicas de su documento. Será difícil reutilizar las reglas CSS ya que ha hecho que el selector sea muy específico para la ubicación de ese elemento en el marcado.
+Ten cuidado, sin embargo, al crear grandes listas de selectores que seleccionan partes muy específicas de tu documento. Será difícil reutilizar las reglas CSS, ya que habrás hecho que el selector sea muy específico para la ubicación de ese elemento en el marcado.
 
-A menudo, es mejor crear una clase simple y aplicarla al elemento en cuestión. Dicho esto, su conocimiento de los combinadores será muy útil si necesita diseñar algo en su documento y no puede acceder al HTML, tal vez debido a que está siendo generado por un {{Glossary("CMS")}}.
-
-## ¡Pon a prueba tus habilidades!
-
-Has llegado al final de nuestro conjunto de lecciones sobre selectores, pero ¿puedes recordar la información más importante? Puede encontrar más pruebas para verificar que ha retenido esta información antes de continuar: consulte [Pon a prueba tus habilidades: Selectores](/es/docs/Learn_web_development/Core/Styling_basics/Basic_selectors/Selectors_Tasks).
+A menudo, es mejor crear una clase simple y aplicarla al elemento en cuestión. Dicho esto, tu conocimiento de los combinadores será muy útil si necesitas dar estilo a algo en tu documento y no puedes acceder al HTML, tal vez debido a que está siendo generado por un {{Glossary("CMS")}}.
 
 ## Resumen
 
-Eso es todo por ahora sobre selectores. A continuación, pasaremos a otra parte importante de CSS: el modelo de caja.
+Eso es todo por ahora sobre selectores. A continuación, te daremos algunas pruebas que puedes usar para comprobar qué tan bien has entendido y retenido la información que te hemos dado sobre los selectores CSS.
 
-{{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements", "Learn_web_development/Core/Styling_basics/Box_model", "Learn_web_development/Core/Styling_basics")}}
+{{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements", "Learn_web_development/Core/Styling_basics/Test_your_skills/Selectors", "Learn_web_development/Core/Styling_basics")}}

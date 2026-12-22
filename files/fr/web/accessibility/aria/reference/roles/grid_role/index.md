@@ -3,7 +3,7 @@ title: "ARIA : rôle grid"
 short-title: grid
 slug: Web/Accessibility/ARIA/Reference/Roles/grid_role
 l10n:
-  sourceCommit: 96758f3d8ce1e5fbd9d58053bdef103eec1de108
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `grid` est destiné à un composant qui contient une ou plusieurs lignes de cellules. La position de chaque cellule est significative et peut être mise au point à l'aide de l'entrée au clavier.
@@ -106,6 +106,10 @@ Si des cellules, des lignes ou des colonnes peuvent être sélectionnées, les c
 | <kbd>Maj</kbd> + <kbd>←</kbd>       | Étend la sélection d'une cellule vers la gauche.                                                                                                                                                                                                                 |
 | <kbd>Maj</kbd> + <kbd>↓</kbd>       | Étend la sélection d'une cellule vers le bas.                                                                                                                                                                                                                    |
 | <kbd>Maj</kbd> + <kbd>↑</kbd>       | Étend la sélection d'une cellule vers le haut.                                                                                                                                                                                                                   |
+
+## Problèmes d'accessibilité
+
+Même si l'utilisation du clavier est correctement implémentée, certain·e·s utilisateur·ice·s peuvent ne pas être conscients qu'ils doivent utiliser les touches fléchées. Assurez-vous que la fonctionnalité et l'interaction nécessaires peuvent être mieux réalisées en utilisant le rôle de grille.
 
 ## Exemples
 
@@ -362,10 +366,6 @@ document.querySelector("table").addEventListener("keydown", (event) => {
 - [Exemples de grilles de données <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/example-index/grid/dataGrids.html)
 - [Exemples de grilles de mise en page <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/example-index/grid/LayoutGrids.html)
 - [Tutoriel W3C/WAI&nbsp;: Tableaux <sup>(angl.)</sup>](https://www.w3.org/WAI/tutorials/tables/)
-
-## Problèmes d'accessibilité
-
-Même si l'utilisation du clavier est correctement implémentée, certain·e·s utilisateur·ice·s peuvent ne pas être conscients qu'ils doivent utiliser les touches fléchées. Assurez-vous que la fonctionnalité et l'interaction nécessaires peuvent être mieux réalisées en utilisant le rôle de grille.
 
 ## Spécifications
 

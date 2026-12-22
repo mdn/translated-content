@@ -2,7 +2,7 @@
 title: Utiliser les cookies HTTP
 slug: Web/HTTP/Guides/Cookies
 l10n:
-  sourceCommit: 13ef67a4ffbdb929415dfa1b3d65ab1aa9ebe5da
+  sourceCommit: 0a0fab4b331a0bbe414933e9ca71568e5ff1dffa
 ---
 
 Un **cookie** (également appelé cookie web ou cookie de navigateur) est un petit morceau de données qu'un serveur envoie au navigateur web d'un·e utilisateur·ice. Le navigateur peut stocker des cookies, créer de nouveaux cookies, modifier ceux existants et les retourner au même serveur lors de requêtes ultérieures. Les cookies permettent aux applications web de stocker des quantités limitées de données et de se souvenir des informations d'état&nbsp;; par défaut, le protocole HTTP est [sans état](/fr/docs/Web/HTTP/Guides/Overview#http_est_sans_état_mais_pas_sans_session).
@@ -214,19 +214,19 @@ L'attribut [`SameSite`](/fr/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesites
   > [!NOTE]
   > Les cookies utilisés pour des informations sensibles doivent également avoir une [durée de vie](#suppression_définir_la_durée_de_vie_dun_cookie) courte.
 
-- `Lax` est similaire, sauf que le navigateur envoie également le cookie lorsque l'utilisateur·ice _navigue_ vers le site d'origine du cookie (même si l'utilisateur·ice provient d'un site différent). Cela est utile pour les cookies affectant l'affichage d'un site — par exemple, vous pouvez avoir des informations sur les produits partenaires avec un lien d'affiliation sur votre site. Lorsque ce lien est suivi vers le site partenaire, ils peuvent vouloir définir un cookie indiquant que le lien d'affiliation a été suivi, ce qui affiche une bannière de récompense et offre une réduction si le produit est acheté.
+- `Lax` est similaire, sauf que le navigateur envoie également le cookie lorsque l'utilisateur·ice _navigue_ vers le site d'origine du cookie (même si l'utilisateur·ice provient d'un site différent). C'est utile pour les cookies affectant l'affichage d'un site — par exemple, vous pouvez avoir des informations sur les produits partenaires avec un lien d'affiliation sur votre site. Lorsque ce lien est suivi vers le site partenaire, ils peuvent vouloir définir un cookie indiquant que le lien d'affiliation a été suivi, ce qui affiche une bannière de récompense et offre une réduction si le produit est acheté.
 
   ```http
   Set-Cookie: affiliate=e4rt45dw; SameSite=Lax
   ```
 
-- `None` définit que les cookies sont envoyés à la fois pour les requêtes provenant du site d'origine et pour les requêtes inter-sites. Cela est utile si vous souhaitez envoyer des cookies avec des requêtes effectuées à partir de contenu tiers intégré dans d'autres sites, par exemple, des fournisseurs de technologies publicitaires ou d'analytique. Notez que si `SameSite=None` est défini, l'attribut `Secure` doit également être défini — `SameSite=None` nécessite un _contexte sécurisé_.
+- `None` définit que les cookies sont envoyés à la fois pour les requêtes provenant du site d'origine et pour les requêtes inter-sites. C'est utile si vous souhaitez envoyer des cookies avec des requêtes effectuées à partir de contenu tiers intégré dans d'autres sites, par exemple, des fournisseurs de technologies publicitaires ou d'analytique. Notez que si `SameSite=None` est défini, l'attribut `Secure` doit également être défini — `SameSite=None` nécessite un _contexte sécurisé_.
 
   ```http
   Set-Cookie: widget_session=7yjgj57e4n3d; SameSite=None; Secure; HttpOnly
   ```
 
-Si aucun attribut `SameSite` n'est défini, le cookie est traité comme `Lax` par défaut.
+Si aucun attribut `SameSite` n'est défini, certains navigateurs traitent le cookie comme `Lax` par défaut.
 
 ### Préfixes de cookie
 
@@ -254,9 +254,9 @@ Comme nous l'avons mentionné précédemment, l'attribut `SameSite` peut être u
 
 Les cookies tiers peuvent être définis par du contenu tiers intégré dans des sites avec des {{HTMLElement("iframe")}}. Ils ont de nombreuses utilisations légitimes, notamment le partage d'informations sur le profil utilisateur·ice, le comptage des impressions publicitaires ou la collecte d'analyses sur différents domaines liés.
 
-Cependant, les cookies tiers peuvent également être utilisés pour créer des expériences utilisateur intrusives et inquiétantes. Un serveur tiers peut créer un profil de l'historique de navigation et des habitudes d'un·e utilisateur·ice en se basant sur les cookies envoyés par le même navigateur lorsqu'il accède à plusieurs sites. L'exemple classique est lorsque vous recherchez des informations sur un produit sur un site et que vous êtes ensuite poursuivi sur le web par des publicités pour des produits similaires où que vous alliez.
+Cependant, les cookies tiers peuvent également être utilisés pour créer des expériences utilisateur intrusives et inquiétantes. Un serveur tiers peut créer un profil de l'historique de navigation et des habitudes d'un·e utilisateur·ice en se basant sur les cookies envoyés par le même navigateur lorsqu'il accède à plusieurs sites. L'exemple classique est lorsque vous recherchez des informations sur un produit sur un site et que vous êtes ensuite poursuivi sur le web par des publicités pour des produits similaires où que vous allez.
 
-Les fournisseurs de navigateurs savent que les utilisateur·ice·s n'aiment pas ce comportement et, par conséquent, ont tous commencé à bloquer les cookies tiers par défaut, ou du moins ont prévu de le faire. Les cookies tiers (ou simplement les cookies de suivi) peuvent également être bloqués par d'autres paramètres du navigateur ou extensions.
+Certains navigateurs bloquent les cookies tiers par défaut. Les cookies tiers (ou simplement les cookies de suivi) peuvent également être bloqués par d'autres paramètres du navigateur ou extensions.
 
 > [!NOTE]
 > Le blocage des cookies peut empêcher certains composants tiers (comme les composants de médias sociaux) de fonctionner comme prévu. À mesure que les navigateurs imposent des restrictions supplémentaires sur les cookies tiers, les développeur·euse·s doivent commencer à chercher des moyens de réduire leur dépendance à ces cookies.

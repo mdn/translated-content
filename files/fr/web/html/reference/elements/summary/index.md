@@ -3,7 +3,7 @@ title: "Élément HTML `<summary>` : l'élément de révélation d'un résumé"
 short-title: <summary>
 slug: Web/HTML/Reference/Elements/summary
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<summary>`** représente une boîte permettant de révéler le contenu d'un résumé ou d'une légende pour le contenu d'un élément {{HTMLElement("details")}}. En cliquant sur l'élément `<summary>`, on passe de l'état affiché à l'état masqué (et vice versa) de l'élément `<details>` parent.
@@ -145,6 +145,26 @@ Cet exemple ajoute une certaine sémantique à l'élément `<summary>` pour indi
 
 Le marqueur de l'élément `<summary>`, c'est-à-dire le triangle de révélation, peut être personnalisé avec CSS. Le marqueur peut être ciblé à l'aide du pseudo-élément {{CSSxRef("::marker")}}, qui accepte la propriété abrégée {{CSSxRef("list-style")}} ainsi que ses propriétés détaillées, comme {{CSSxRef("list-style-type")}}. Cela permet de remplacer le triangle par une image (généralement avec {{CSSxRef("list-style-image")}}) ou une chaîne de caractères (y compris des émojis). Dans cet exemple, nous remplaçons le contenu d'un composant de révélation et supprimons l'icône d'un autre en appliquant `list-style: none` avant d'ajouter une icône personnalisée avec du contenu généré.
 
+#### HTML
+
+```html-nolint
+<h1>Citations d'Helen Keller</h1>
+
+<details>
+  <summary>Sur les droits des femmes</summary>
+  <p>
+    <q>Nous avons prié, nous avons supplié, nous avons imploré pour obtenir le droit de vote, dans l'espoir que les hommes, par chevalerie, accordent l'égalité des droits aux femmes et les associent aux affaires de l'État. Nous espérions que leur bon sens l'emporte sur les préjugés et la stupidité. Nous pensions que leur sens tant vanté de la justice surmonte les erreurs qui entravent si souvent l'esprit humain&nbsp;; mais nous sommes toujours reparties les mains vides. Nous ne supplions plus.</q>
+  </p>
+</details>
+
+<details>
+  <summary>Sur l'optimisme</summary>
+  <p>
+    <q>L'optimisme est la foi qui mène à la réussite&nbsp;; rien ne peut être accompli sans espoir.</q>
+  </p>
+</details>
+```
+
 #### CSS
 
 Dans le premier composant de révélation, nous mettons en forme le `::marker`, en modifiant la propriété {{CSSxRef("content")}} selon l'attribut `[open]` de l'élément `<details>`. Pour le second composant, nous supprimons le marqueur avec les propriétés `list-style`, puis nous ajoutons un contenu généré mis en forme avec le pseudo-élément {{CSSxRef("::after")}}. Nous incluons également des styles pour `::-webkit-details-marker` afin de cibler Safari. Le sélecteur pour le pseudo-élément spécifique au navigateur est inclus dans une pseudo-classe {{CSSxRef(":is()")}} afin de ne pas invalider la liste des sélecteurs.
@@ -191,26 +211,6 @@ details:last-of-type summary::-webkit-details-marker {
 ```
 
 Le CSS inclut le [sélecteur d'attribut](/fr/docs/Web/CSS/Reference/Selectors/Attribute_selectors) `[open]`, qui ne correspond que lorsque l'attribut `open` est présent (c'est-à-dire lorsque l'élément `<details>` est ouvert). Les pseudo-classes {{CSSxRef(":first-of-type")}} et {{CSSxRef(":last-of-type")}} ciblent respectivement le premier et le dernier élément du même type. Nous avons inclus le pseudo-élément préfixé `-webkit-` dans une pseudo-classe {{CSSxRef(":is()")}}, car elle accepte une [liste de sélecteurs tolérante](/fr/docs/Web/CSS/Reference/Selectors/Selector_list#liste_de_sélecteurs_tolérante)&nbsp;: si le pseudo-élément préfixé est invalide dans un navigateur, tout le bloc de sélecteurs n'est pas invalidé. Nous avons aussi utilisé la [syntaxe imbriquée de CSS](/fr/docs/Web/CSS/Reference/Selectors/Nesting_selector). Voir le module [Sélecteurs CSS](/fr/docs/Web/CSS/Guides/Selectors).
-
-#### HTML
-
-```html-nolint
-<h1>Citations d'Helen Keller</h1>
-
-<details>
-  <summary>Sur les droits des femmes</summary>
-  <p>
-    <q>Nous avons prié, nous avons supplié, nous avons imploré pour obtenir le droit de vote, dans l'espoir que les hommes, par chevalerie, accordent l'égalité des droits aux femmes et les associent aux affaires de l'État. Nous espérions que leur bon sens l'emporte sur les préjugés et la stupidité. Nous pensions que leur sens tant vanté de la justice surmonte les erreurs qui entravent si souvent l'esprit humain&nbsp;; mais nous sommes toujours reparties les mains vides. Nous ne supplions plus.</q>
-  </p>
-</details>
-
-<details>
-  <summary>Sur l'optimisme</summary>
-  <p>
-    <q>L'optimisme est la foi qui mène à la réussite&nbsp;; rien ne peut être accompli sans espoir.</q>
-  </p>
-</details>
-```
 
 #### Résultat
 

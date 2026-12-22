@@ -1,57 +1,65 @@
 ---
 title: "SyntaxError: function statement requires a name"
 slug: Web/JavaScript/Reference/Errors/Unnamed_function_statement
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;function statement requires a name&nbsp;» se produit lorsqu'il y a une [déclaration de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function) dans le code qui nécessite un nom.
 
 ## Message
 
-```
-Syntax Error: Expected identifier (Edge)
-SyntaxError: function statement requires a name [Firefox]
-SyntaxError: Unexpected token ( [Chrome]
+```plain
+SyntaxError: Function statements require a function name (basé sur le moteur V8)
+SyntaxError: function statement requires a name (Firefox)
+SyntaxError: Function statements must have a name. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-[Une déclaration de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function) présente dans le code requiert un nom. Il faut alors vérifier la façon dont la fonction est définie et s'il est nécessaire de lui fournir un nom ou si la fonction en question est une expression de fonction, une fonction immédiatement invoquée ou si le code de la fonction est simplement bien placé dans son contexte.
+Il y a une [déclaration de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function) dans le code qui nécessite un nom.
+Il faut alors vérifier la façon dont les fonctions sont définies et s'il est nécessaire de leur fournir un nom, ou si la fonction en question doit être une expression de fonction, une {{Glossary("IIFE")}}, ou si le code de la fonction est correctement placé dans ce contexte.
 
 ## Exemples
 
-### Déclaration / Expression
+### Déclarations et expressions
 
-Une déclaration de fonction requiert un nom. Le fragment de code suivant ne fonctionnera pas :
+Une _[déclaration de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function)_ (ou _function statement_) nécessite un nom.
+Ça ne fonctionne pas&nbsp;:
 
-```js example-bad
+```js-nolint example-bad
 function () {
-  return 'Coucou monde :)';
+  return "Bonjour, le monde";
 }
 // SyntaxError: function statement requires a name
 ```
 
-On peut utiliser [une expression de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function) à la place :
+Vous pouvez utiliser une [expression de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function) (affectation) à la place&nbsp;:
 
 ```js example-good
-var salutations = function () {
-  return "Coucou monde :)";
+const saluer = function () {
+  return "Bonjour, le monde";
 };
 ```
 
-Si la fonction devait être appelé immédiatement, il suffit d'ajouter des parenthèses autour :
+Si votre fonction est destinée à être une [<abbr lang="en">IIFE</abbr> <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Immediately-invoked_function_expression) (<i lang="en">Immediately Invoked Function Expression</i>, c'est-à-dire une fonction qui s'exécute dès qu'elle est définie), vous devez ajouter quelques accolades supplémentaires&nbsp;:
 
 ```js example-good
-(function () {})();
+(function () {
+  // …
+})();
 ```
 
 ### Fonctions étiquetées
 
-Si vous utilisez des [fonctions étiquetées](/fr/docs/Web/JavaScript/Reference/Statements/label), il faut toujours fournir un nom après le mot-clé `function`. Le code suivant ne fonctionnera pas :
+Les [étiquettes](/fr/docs/Web/JavaScript/Reference/Statements/label) sont une fonctionnalité entièrement différente des noms de fonction. Vous ne pouvez pas utiliser une étiquette comme nom de fonction.
 
-```js example-bad
-function Greeter() {
+```js-nolint example-bad
+function Saluer() {
   german: function () {
     return "Moin";
   }
@@ -59,60 +67,72 @@ function Greeter() {
 // SyntaxError: function statement requires a name
 ```
 
-En revanche, ceci fonctionnera :
+De plus, les déclarations de fonction étiquetées elles-mêmes sont une fonctionnalité obsolète. Utilisez plutôt des déclarations de fonction régulières.
 
 ```js example-good
-function Greeter() {
-  german: function g() {
+function Saluer() {
+  function german() {
     return "Moin";
   }
 }
 ```
 
-### Méthodes d'un objet
+### Méthodes d'objet
 
-Si vous souhaitez construire une méthode d'un objet, il faudra d'abord créer l'objet. Dans ce cas, la syntaxe sans le nom après le mot-clé `function` sera valide :
+Si vous souhaitez créer une méthode d'un objet, vous devez créer un objet.
+La syntaxe suivante sans nom après le mot-clé `function` est alors valide.
 
 ```js example-good
-var greeter = {
+const saluer = {
   german: function () {
     return "Moin";
   },
 };
 ```
 
-### Syntaxe et fonctions de rappel (_callbacks_)
+Vous pouvez également utiliser la [syntaxe des méthodes](/fr/docs/Web/JavaScript/Reference/Functions/Method_definitions).
 
-Lorsqu'on utilise les _callbacks_, il est facile de s'emmêler les pinceaux entre les parenthèses et les virgules :
+```js
+const saluer = {
+  german() {
+    return "Moin";
+  },
+};
+```
 
-```js example-bad
+### Syntaxe des fonctions de rappel
+
+Vérifiez également votre syntaxe lors de l'utilisation des fonctions de rappel.
+Les accolades et les virgules peuvent rapidement devenir confuses.
+
+```js-nolint example-bad
 promise.then(
-  function() {
+  function () {
     console.log("success");
   });
-  function() {
+  function () {
     console.log("error");
 }
 // SyntaxError: function statement requires a name
 ```
 
-La forme correcte serait :
+La correction est&nbsp;:
 
-```json example-good
+```js example-good
 promise.then(
-  function() {
+  function () {
     console.log("success");
   },
-  function() {
+  function () {
     console.log("error");
-  }
+  },
 );
 ```
 
 ## Voir aussi
 
-- [Les fonctions dans le guide JavaScript](/fr/docs/Web/JavaScript/Guide/Functions)
-- [Les déclarations de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function)
-- [Les expressions de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function)
-- [Les fonctions immédiatement invoquées (ou _IIFE_ en anglais)](https://en.wikipedia.org/wiki/Immediately-invoked_function_expression)
-- [`label`](/fr/docs/Web/JavaScript/Reference/Statements/label)
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- La déclaration [`function`](/fr/docs/Web/JavaScript/Reference/Statements/function)
+- L'expression [`function`](/fr/docs/Web/JavaScript/Reference/Operators/function)
+- L'entrée de glossaire {{Glossary("IIFE")}}
+- [Instruction étiquetée](/fr/docs/Web/JavaScript/Reference/Statements/label)

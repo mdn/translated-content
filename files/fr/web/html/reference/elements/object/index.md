@@ -3,7 +3,7 @@ title: "Élément HTML `<object>` : l'élément d'objet externe"
 short-title: <object>
 slug: Web/HTML/Reference/Elements/object
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 456c370394c0cd8869feb60c4e9926f35422beaf
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<object>`** représente une ressource externe, qui peut être traitée comme une image, un contexte de navigation imbriqué ou une ressource à gérer par un module externe.
@@ -47,9 +47,15 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 - `type`
   - : Le [type MIME](/fr/docs/Glossary/MIME_type) de la ressource définie par `data`. Au moins un attribut `data` et un attribut `type` doivent être définis.
 - `usemap` {{Deprecated_Inline}}
-  - : Une référence de type dièze-nom vers un élément {{HTMLElement("map")}}&nbsp;; c'est-à-dire un '#' suivi de la valeur d'un attribut [`name`](/fr/docs/Web/HTML/Reference/Elements/map#name) d'un élément `<map>`.
+  - : Une référence de type dièse-nom vers un élément {{HTMLElement("map")}}&nbsp;; c'est-à-dire un '#' suivi de la valeur d'un attribut [`name`](/fr/docs/Web/HTML/Reference/Elements/map#name) d'un élément `<map>`.
 - `width`
   - : La largeur de la ressource affichée, comme pour {{CSSxRef("&lt;integer&gt;")}} en {{Glossary("CSS pixel", "pixels CSS")}}.
+
+## Notes d'utilisation
+
+L'élément `<object>` peut afficher des fichiers PDF en utilisant le visualiseur PDF intégré du navigateur. Ses enfants fournissent un contenu de repli lorsque la ressource ne peut pas être affichée. Vous pouvez utiliser cela pour fournir un lien vers le PDF, mais aussi fournir un lien en dehors de l'élément afin qu'il reste disponible si le visualiseur se charge mais échoue à afficher le PDF.
+
+Contrairement à {{HTMLElement("iframe")}}, `<object>` n'a pas d'attributs qui contrôlent le chargement. La politique de sécurité du contenu de la page intégrante contrôle ses sources avec {{CSP("object-src")}}.
 
 ## Exemples
 

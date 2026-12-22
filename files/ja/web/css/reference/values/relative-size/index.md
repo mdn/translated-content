@@ -1,11 +1,12 @@
 ---
-title: <relative-size>
+title: "`<relative-size>` データ型"
+short-title: <relative-size>
 slug: Web/CSS/Reference/Values/relative-size
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-**`<relative-size>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、相対サイズのキーワードを記述します。 `<relative-size>` キーワードは、親要素の計算サイズからの相対サイズを定義します。このデータ型は {{cssxref("font")}} の一括指定と {{cssxref("font-size")}} プロパティで使用します。
+**`<relative-size>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、相対サイズのキーワードを記述します。`<relative-size>` キーワードは、親要素の計算サイズからの相対サイズを定義します。このデータ型は一括指定の {{cssxref("font")}} プロパティと {{cssxref("font-size")}} プロパティで使用します。
 
 ## 構文
 
@@ -18,10 +19,10 @@ l10n:
 データ型 `<relative-size>` は下記の一覧からキーワード値を選んで定義します。
 
 - `smaller`
-  - : 継承サイズより一回り小さい相対サイズ。
+  - : 継承されたサイズより 1 段階小さい相対サイズ。
 
 - `larger`
-  - : 継承サイズより一回り大きい相対サイズ。
+  - : 継承されたサイズより 1 段階大きい相対サイズ。
 
 ## 解説
 

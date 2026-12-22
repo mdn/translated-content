@@ -1,20 +1,17 @@
 ---
 title: HMAC
 slug: Glossary/HMAC
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**ハッシュベースのメッセージ認証コード** (_HMAC_) は、{{Glossary("cryptography", "暗号技術")}}を用いてメッセージを認証する仕組みです。
 
-HMAC は、{{Glossary("cryptography", "暗号的")}}にメッセージを認証するために使用されるプロトコルです。 どのような種類の{{Glossary("Cryptographic hash function", "暗号化関数")}}も使用でき、その強さは基礎となる関数（たとえば SHA1 または MD5）と選択された秘密鍵に依存します。このような組み合わせでは、HMAC-SHA1 などの複合名で HMAC 検証{{Glossary("Algorithm", "アルゴリズム")}}が認識されます。
+どのような種類の{{Glossary("Hash function", "暗号学的ハッシュ関数")}}も使用できます。その強度は、基盤となるハッシュ関数と選択した秘密鍵に依存します。この組み合わせによる HMAC 検証{{Glossary("Algorithm", "アルゴリズム")}}は、HMAC-SHA2 などの複合名で知られています。
 
 HMAC は、完全性と認証の両方を保証するために使用されます。
 
-## より詳しく知る
+## 関連情報
 
-### 一般知識
-
-- Wikipedia 上の [HMAC](https://ja.wikipedia.org/wiki/HMAC)
-
-### 技術文書
-
-- IETF の [RFC 2104](https://www.ietf.org/rfc/rfc2104.txt) （英語）
+- [HMAC](https://ja.wikipedia.org/wiki/HMAC)（ウィキペディア）
+- [RFC 2104](https://datatracker.ietf.org/doc/html/rfc2104)<sup>(英語)</sup>（IETF）
