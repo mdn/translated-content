@@ -1,6 +1,9 @@
 ---
 title: dns
 slug: Mozilla/Add-ons/WebExtensions/API/dns
+page-type: webextension-api
+browser-compat: webextensions.api.dns
+sidebar: addonsidebar
 l10n:
   sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
 ---
