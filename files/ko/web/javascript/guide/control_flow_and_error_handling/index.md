@@ -195,7 +195,7 @@ JavaScript는 위의 `switch` 문을 다음의 과정으로 평가합니다.
 이 예제에서는 `fruitType`이 `'바나나'`라면 `'바나나'` 레이블을 가진 `case`의 명령문을 실행합니다. `break`를 마주치면 프로그램이 `switch` 밖으로 나가서 바로 다음 명령문을 실행합니다. `'바나나'`에 `break`가 없었다면 `case '체리'` 아래의 명령문도 실행했을 것입니다.
 
 ```js
-switch (fruittype) {
+switch (fruitType) {
   case "오렌지":
     console.log("오렌지는 파운드 당 $0.59입니다.");
     break;
@@ -212,7 +212,7 @@ switch (fruittype) {
     console.log("망고는 파운드 당 $0.56입니다.");
     break;
   case "파파야":
-    console.log("망고와 파파야는 파운드 당 $2.79입니다.");
+    console.log("파파야는 파운드 당 $2.79입니다.");
     break;
   default:
     console.log(`죄송합니다. ${fruitType}은 품절입니다.`);
