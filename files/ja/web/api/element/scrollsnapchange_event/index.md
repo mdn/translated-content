@@ -3,7 +3,7 @@ title: "Element: scrollsnapchange イベント"
 short-title: scrollsnapchange
 slug: Web/API/Element/scrollsnapchange_event
 l10n:
-  sourceCommit: f5e710f5c620c8d3c8b179f3b062d6bbdc8389ec
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
 {{APIRef}}{{SeeCompatTable}}
@@ -14,11 +14,15 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
 ```js-nolint
 addEventListener("scrollsnapchange", (event) => { })
+```
 
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
 onscrollsnapchange = (event) => { }
 ```
 

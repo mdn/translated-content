@@ -3,12 +3,12 @@ title: "Element: cut イベント"
 short-title: cut
 slug: Web/API/Element/cut_event
 l10n:
-  sourceCommit: bbf7f25f9cf95fb154e2740a9fdc9c02818981bf
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("Clipboard API")}}
 
-**`cut`** イベントは、ユーザーがブラウザーのユーザーインターフェイスから「切り取り」操作を実行したときに発生します。
+[クリップボード API](/ja/docs/Web/API/Clipboard_API) の **`cut`** イベントは、ユーザーがブラウザーのユーザーインターフェイスから「切り取り」操作を実行したときに発生します。
 
 ユーザーが編集不可能なコンテンツに対して切り取りをしようとすると、`cut` イベントは発生しますが、イベントオブジェクトにはデータが入りません。
 
@@ -20,16 +20,22 @@ l10n:
 
 このハンドラーがクリップボードのデータを*読み取る*ことはできません。
 
-[合成した](/ja/docs/Web/API/Document_Object_Model/Events) `cut` イベントを構築して配信することもできますが、システムのクリップボードには影響を与えません。
+[合成した](/ja/docs/Web/API/Document_Object_Model/Events#イベントの作成と配信) `cut` イベントを構築して配信することもできますが、システムのクリップボードや文書の内容には影響しません。
+
+このイベントは DOMツリーを上方向に {{domxref("Document")}} や {{domxref("Window")}} まで[バブリング](/ja/docs/Learn_web_development/Core/Scripting/Event_bubbling)し、[キャンセル可能](/ja/docs/Web/API/Event/cancelable)かつ[合成可能](/ja/docs/Web/API/Event/composed)です。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("cut", (event) => {});
+```js-nolint
+addEventListener("cut", (event) => { })
+```
 
-oncut = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+oncut = (event) => { }
 ```
 
 ## イベント型
@@ -87,6 +93,5 @@ source.addEventListener("cut", (event) => {
 
 ## 関連情報
 
-- 関連イベント: {{domxref("Element/copy_event", "copy")}}, {{domxref("Element/paste_event", "paste")}}
-- {{domxref("Document")}} を対象としたこのイベント: {{domxref("Document/cut_event", "cut")}}
-- {{domxref("Window")}} を対象としたこのイベント: {{domxref("Window/cut_event", "cut")}}
+- {{domxref("Element/copy_event", "copy")}} イベント
+- {{domxref("Element/paste_event", "paste")}} イベント

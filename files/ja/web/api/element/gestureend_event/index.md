@@ -3,7 +3,7 @@ title: "Element: gestureend イベント"
 short-title: gestureend
 slug: Web/API/Element/gestureend_event
 l10n:
-  sourceCommit: bbf7f25f9cf95fb154e2740a9fdc9c02818981bf
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
 {{APIRef}}{{Non-standard_header}}
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("gestureend", (event) => {});
+```js-nolint
+addEventListener("gestureend", (event) => { })
+```
 
-ongestureend = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+ongestureend = (event) => { }
 ```
 
 ## イベント型
@@ -27,15 +31,6 @@ ongestureend = (event) => {};
 {{domxref("GestureEvent")}} です。{{domxref("Event")}} から継承しています。
 
 {{InheritanceDiagram("GestureEvent")}}
-
-## イベントプロパティ
-
-_このインターフェイスには、親である {{domxref("UIEvent")}} および {{domxref("Event")}} から継承したプロパティがあります。_
-
-- {{domxref("GestureEvent.rotation")}} {{ReadOnlyInline}}
-  - : イベント開始時からの回転の変化（度単位）。正の値は時計回りの回転を示し、負の値は反時計回りの回転を示します。初期値は `0.0` です。
-- {{domxref("GestureEvent.scale")}} {{ReadOnlyInline}}
-  - : イベント開始時からの 2 桁間の距離。ジェスチャー開始時の桁間距離の浮動小数点倍数で表します。1.0 未満の値は、内側へのピンチ（ズームアウト）を示します。1.0 より大きい値は外向きのピンチ解除（ズームイン）を示します。初期値は `1.0` です。
 
 ## 仕様書
 

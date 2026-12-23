@@ -3,21 +3,25 @@ title: "Element: beforematch イベント"
 short-title: beforematch
 slug: Web/API/Element/beforematch_event
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}{{SeeCompatTable}}
+{{APIRef("DOM")}}
 
 要素が **`beforematch`** イベントを受け取るのは、それが _hidden until found_ の状態にあり、ユーザーが「ページ内検索」機能やフラグメントナビゲーションによってコンテンツを見つけたため、ブラウザーがそのコンテンツを表示しようとしているときです。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("beforematch", (event) => {});
+```js-nolint
+addEventListener("beforematch", (event) => { })
+```
 
-onbeforematch = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onbeforematch = (event) => { }
 ```
 
 ## イベント型
@@ -26,22 +30,22 @@ onbeforematch = (event) => {};
 
 ## 使用上のメモ
 
-HTML の [`hidden`](/ja/docs/Web/HTML/Reference/Global_attributes/hidden) 属性は、`until-found` の値を受け入れます。この値が指定されると、要素は非表示になりますが、ブラウザーの「ページ内検索」機能やフラグメントナビゲーションではそのコンテンツにアクセスできるようになります。これらの機能により、"hidden until found" のサブツリーの要素にスクロールが発生した場合、ブラウザーは次のようになります。
+HTML の [`hidden`](/ja/docs/Web/HTML/Reference/Global_attributes/hidden) 属性は、`until-found` の値を受け入れます。この値が指定されると、要素は非表示になりますが、ブラウザーの「ページ内検索」機能やフラグメントナビゲーションではそのコンテンツにアクセスできるようになります。これらの機能により、"hidden until found" のサブツリーの要素にスクロールが発生した場合、ブラウザーは次のことを行います。
 
-- 非表示の要素で `beforematch` イベントが発生する
-- その要素から `hidden` 属性が除去される
-- その要素へスクロールする
+1. 非表示の要素で `beforematch` イベントを発行する
+2. 要素から `hidden` 属性を除去する
+3. 要素へスクロールする
 
 ## 例
 
 ### beforematch の使用
 
-この例では、次のものがあります。
+この例では、2 つの {{HTMLElement("div")}} 要素があります。
+最初の要素は表示されていますが、2 つ目には `hidden="until-found"` および `id="until-found-box"` 属性があります。
+`until-found-box` という ID を持つ要素には、点線の赤い境界線と灰色の背景があります。
 
-- 2 つの {{HTMLElement("div")}} 要素。最初の要素は非表示になっていませんが、2 つ目には `hidden="until-found"` と `id="until-found-box"` 属性があります。
-- `"until-found-box"` フラグメントをターゲットとしたリンク。
-
-また、hidden until found 要素で発行される `beforematch` イベントを待ち受けする JavaScript もあります。イベントハンドラーはボックスのテキストコンテンツを変更します。
+また、`"until-found-box"` フラグメントをターゲットとしたリンクと、hidden until found 状態の要素で発行される `beforematch` イベントを待ち受けする JavaScript があります。
+イベントハンドラーは、hidden until found 状態が解除されようとしているときに発生する操作を示すため、ボックスのテキストコンテンツを変更します。
 
 #### HTML
 
@@ -49,7 +53,7 @@ HTML の [`hidden`](/ja/docs/Web/HTML/Reference/Global_attributes/hidden) 属性
 <a href="#until-found-box">非表示のコンテンツへ移動</a>
 
 <div>非表示ではない</div>
-<div id="until-found-box" hidden="until-found">Hidden until found</div>
+<div id="until-found-box" hidden="until-found">hidden until found</div>
 ```
 
 ```html hidden
@@ -67,11 +71,11 @@ div {
   padding: 1rem;
   font-size: 2rem;
 }
-```
 
-```css hidden
-#until-found-box {
-  scroll-margin-top: 200px;
+div#until-found-box {
+  color: red;
+  border: 5px dotted red;
+  background-color: lightgray;
 }
 ```
 
@@ -81,7 +85,7 @@ div {
 const untilFound = document.querySelector("#until-found-box");
 untilFound.addEventListener(
   "beforematch",
-  () => (untilFound.textContent = "I've been revealed!"),
+  () => (untilFound.textContent = "表示されました！"),
 );
 ```
 
@@ -94,13 +98,14 @@ document.querySelector("#reset").addEventListener("click", () => {
 
 #### 結果
 
-「非表示のコンテンツへ移動」ボタンをクリックすると、hidden-until-found 要素に移動します。`beforematch` イベントが発行され、テキストコンテンツが更新され、要素のコンテンツが表示されます。
+「非表示のコンテンツへ移動」ボタンをクリックすると、hidden until found 状態の要素に移動します。
+`beforematch` イベントが発行され、テキストコンテンツが更新され、要素のコンテンツが表示されます (`hidden` 属性が除去されます)。
 
 例を再度実行する場合は、「リセット」を押してください。
 
 {{EmbedLiveSample("Using beforematch", "", 300)}}
 
-ブラウザーが `hidden` 属性の列挙値 `"until-found"` に対応していない場合、2つ目の `<div>` は非表示になります（`until-found` 値が追加される前の `hidden` は論理属性でした）。
+ブラウザーが `hidden` 属性の列挙値 `"until-found"` に対応していない場合、2 つ目の `<div>` は非表示になります（`until-found` 値が追加される前の `hidden` は論理属性でした）。
 
 ## 仕様書
 

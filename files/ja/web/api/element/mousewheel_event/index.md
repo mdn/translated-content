@@ -3,24 +3,28 @@ title: "Element: mousewheel イベント"
 short-title: mousewheel
 slug: Web/API/Element/mousewheel_event
 l10n:
-  sourceCommit: d0b23f3f26637aa405ee9ee0a0892fc6e9b742ef
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}{{ Non-standard_header() }}
+{{APIRef("UI Events")}}{{Non-standard_header}}
 
-古い標準外の **`mousewheel`** イベントは、このイベントは {{domxref("Element")}} で非同期に発生し、マウスホイールまたは類似の機器を操作している間の更新を提供します。`mousewheel` イベントはどの標準にも含まれておらず、いくつかのブラウザーで実装されていましたが、 Firefox で実装されることはありませんでした。
+古い標準外の **`mousewheel`** イベントは、マウスホイールまたは類似の機器を操作している間に更新を提供するため、{{domxref("Element")}} で非同期に発生します。`mousewheel` イベントはどの標準にも含まれておらず、いくつかのブラウザーで実装されていましたが、 Firefox で実装されることはありませんでした。
 
 > [!NOTE]
 > この古いイベントの代わりに、標準の {{domxref("Element.wheel_event", "wheel")}} イベントを使用してください。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("mousewheel", (event) => {});
+```js-nolint
+addEventListener("mousewheel", (event) => { })
+```
 
-onmousewheel = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onmousewheel = (event) => { }
 ```
 
 ## イベント型
@@ -28,32 +32,6 @@ onmousewheel = (event) => {};
 {{domxref("WheelEvent")}} です。 {{domxref("MouseEvent")}}、{{domxref("UIEvent")}}、{{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("WheelEvent")}}
-
-## イベントプロパティ
-
-_このインターフェイスには、祖先である {{DOMxRef("MouseEvent")}}, {{DOMxRef("UIEvent")}}, {{DOMxRef("Event")}} から継承したプロパティがあります。_
-
-- {{DOMxRef("WheelEvent.deltaX")}} {{ReadOnlyInline}}
-  - : 水平スクロール量を表す `double` を返します。
-- {{DOMxRef("WheelEvent.deltaY")}} {{ReadOnlyInline}}
-  - : 垂直方向のスクロール量を表す `double` を返します。
-- {{DOMxRef("WheelEvent.deltaZ")}} {{ReadOnlyInline}}
-  - : z 軸のスクロール量を表す `double` を返します。
-- {{DOMxRef("WheelEvent.deltaMode")}} {{ReadOnlyInline}}
-  - : `delta*` 値のスクロール量の単位を表す `unsigned long` を返します。指定可能な値は次の通りです。
-
-    | 定数                         | 値     | 説明                                                                                            |
-    | ---------------------------- | ------ | ----------------------------------------------------------------------------------------------- |
-    | `WheelEvent.DOM_DELTA_PIXEL` | `0x00` | `delta*` の値はピクセル単位で指定します。                                                       |
-    | `WheelEvent.DOM_DELTA_LINE`  | `0x01` | `delta*` 値は行単位で指定します。行の高さを計算するために使用する方法はブラウザーに依存します。 |
-    | `WheelEvent.DOM_DELTA_PAGE`  | `0x02` | `delta*` 値はページ単位で指定します。各マウスクリックはコンテンツのページをスクロールします。   |
-
-- {{DOMxRef("WheelEvent.wheelDelta")}} {{ReadOnlyInline}} {{deprecated_inline}}
-  - : ピクセル単位で距離を表す整数（32 ビット）を返します。
-- {{DOMxRef("WheelEvent.wheelDeltaX")}} {{ReadOnlyInline}} {{deprecated_inline}}
-  - : 水平スクロール量を表す整数を返します。
-- {{DOMxRef("WheelEvent.wheelDeltaY")}} {{ReadOnlyInline}} {{deprecated_inline}}
-  - : 垂直スクロール量を表す整数を返します。
 
 ## detail プロパティ
 
