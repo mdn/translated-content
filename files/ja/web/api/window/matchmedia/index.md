@@ -3,10 +3,10 @@ title: "Window: matchMedia() メソッド"
 short-title: matchMedia()
 slug: Web/API/Window/matchMedia
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-{{APIRef}}
+{{APIRef("CSSOM view API")}}
 
 {{domxref("Window")}} インターフェイスの **`matchMedia()`** メソッドは、新しい {{domxref("MediaQueryList")}} オブジェクトを返します。このオブジェクトを使用すると、この文書 ({{domxref("document")}}) が[メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries/Using)文字列に一致するかどうかを判断できるほか、文書を監視して、そのメディアクエリーに一致した（または一致しなくなった）タイミングを検出することもできます。
 
@@ -40,16 +40,6 @@ matchMedia(mediaQueryString)
 
 この例では、メディアクエリー `(width <= 600px)` を実行し、その結果として得られる `MediaQueryList` の `matches` プロパティの値を {{HTMLElement("span")}} 内に表示させます。その結果、ビューポートの幅が 600 ピクセル以下の場合は "true" と表示され、それより広い場合は "false" と表示されます。
 
-### JavaScript
-
-```js
-let mql = window.matchMedia("(width <= 600px)");
-
-document.querySelector(".mq-value").innerText = mql.matches;
-```
-
-この JavaScript コードは、照合対象のメディアクエリーを `matchMedia()` に渡してコンパイルし、`<span>` の {{domxref("HTMLElement.innerText", "innerText")}} に結果の {{domxref("MediaQueryList.matches", "matches")}} の値を代入します。これにより、ページが読み込まれた時点で、その文書がメディアクエリーに一致しているかどうかを示すようになります。
-
 ### HTML
 
 ```html
@@ -69,6 +59,16 @@ document.querySelector(".mq-value").innerText = mql.matches;
   border: 1px solid #ddddee;
 }
 ```
+
+### JavaScript
+
+```js
+let mql = window.matchMedia("(width <= 600px)");
+
+document.querySelector(".mq-value").innerText = mql.matches;
+```
+
+この JavaScript コードは、照合対象のメディアクエリーを `matchMedia()` に渡してコンパイルし、`<span>` の {{domxref("HTMLElement.innerText", "innerText")}} に結果の {{domxref("MediaQueryList.matches", "matches")}} の値を代入します。これにより、ページが読み込まれた時点で、その文書がメディアクエリーに一致しているかどうかを示すようになります。
 
 ### 結果
 

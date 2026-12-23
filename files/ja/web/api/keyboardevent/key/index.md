@@ -3,7 +3,7 @@ title: "KeyboardEvent: key プロパティ"
 short-title: key
 slug: Web/API/KeyboardEvent/key
 l10n:
-  sourceCommit: 03d7663c2965d67eca296f6a27aa8a651de7dfee
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{APIRef("UI Events")}}
@@ -36,7 +36,9 @@ l10n:
 
 1 と 3 の処理で、 `KeyboardEvent.key` 属性が定義され、先ほど定義したルールに則って値が設定されます。
 
-## 一連の KeyboardEvent の例
+## 例
+
+### 一連の KeyboardEvent の例
 
 米国キーボードレイアウトで <kbd>Shift</kbd> キーと <kbd>2</kbd> キーを使用した場合と、英国キーボードレイアウトで使用した場合のイベントシーケンスについて考えてみましょう。
 
@@ -46,13 +48,13 @@ l10n:
 
 2. <kbd>Shift</kbd> キーを押しながら、 <kbd>2</kbd> を押し続けます。 <kbd>Shift</kbd> キーを離します。最後に <kbd>2</kbd> を離します。
 
-### HTML
+#### HTML
 
 ```html
 <div class="fx">
   <div>
     <textarea rows="5" name="test-target" id="test-target"></textarea>
-    <button type="button" name="btn-reset" id="btn-reset">Reset</button>
+    <button type="button" name="btn-reset" id="btn-reset">リセット</button>
   </div>
   <div class="flex">
     <pre id="console-log"></pre>
@@ -60,7 +62,7 @@ l10n:
 </div>
 ```
 
-### CSS
+#### CSS
 
 ```css
 .fx {
@@ -91,7 +93,7 @@ l10n:
 }
 ```
 
-### JavaScript
+#### JavaScript
 
 ```js
 const textarea = document.getElementById("test-target");
@@ -132,14 +134,14 @@ btnReset.addEventListener("click", (e) => {
 });
 ```
 
-### 結果
+#### 結果
 
 {{EmbedLiveSample('KeyboardEvent_sequence_example')}}
 
 > [!NOTE]
 > {{domxref("Element/beforeinput_event", "beforeinput")}} と {{domxref("Element/input_event", "input")}} イベントで使用されている {{domxref("InputEvent")}} インターフェイスを完全に実装していないブラウザーでは、誤ったログ出力をする可能性があります。
 
-### ケース 1
+#### ケース 1
 
 Shift キーが押されると、まず {{domxref("Element/keydown_event", "keydown")}} イベントが発行され、 `key` プロパティの値として文字列 `Shift` が設定されます。このキーを押し続けても、文字が発生しないので {{domxref("Element/keydown_event", "keydown")}} イベントが繰り返し発行され続けるわけではありません。
 
@@ -149,7 +151,7 @@ Shift キーが押されると、まず {{domxref("Element/keydown_event", "keyd
 
 最後に `shift` キーを離すと、別の {{domxref("Element/keyup_event", "keyup")}} イベントが発行され、 key 属性の値は `Shift` のまま残ります。
 
-### ケース 2
+#### ケース 2
 
 Shift キーが押されると、まず {{domxref("Element/keydown_event", "keydown")}} イベントが発行され、`key` プロパティの値として文字列 `Shift` がセットされます。このキーを押し続けても、文字キーは生成されないので、 {{domxref("Element/keydown_event", "keydown")}} イベントは繰り返し発行され続けることはありません。
 
@@ -159,43 +161,43 @@ Shift キーが押されると、まず {{domxref("Element/keydown_event", "keyd
 
 最後に `2 キー`を離すと、{{domxref("Element/keyup_event", "keyup")}} イベントが発行されますが、修飾キー `shift` はもはやアクティブではないので、`key` プロパティはどちらのキーボードレイアウトでも、文字列値 `2` に設定されます。
 
-## 例
+### キーの種類に応じた異なるアクション
 
 この例では {{domxref("EventTarget.addEventListener()")}} を使用して {{domxref("Element/keydown_event", "keydown")}} イベントを待ち受けています。イベントが発生すると、キーの値がチェックされ、コードが関心を持つキーの一つであるかどうかが確認され、もしそうであれば、何らかの方法で処理されます（宇宙船の操縦や、スプレッドシートの選択セルの変更など）。
 
 ```js
 window.addEventListener("keydown", (event) => {
   if (event.defaultPrevented) {
-    return; // Do nothing if the event was already processed
+    return; // イベントが処理済みの場合は何もしない
   }
 
   switch (event.key) {
     case "ArrowDown":
-      // Do something for "down arrow" key press.
+      // 下矢印キーが押されたときの処理
       break;
     case "ArrowUp":
-      // Do something for "up arrow" key press.
+      // 上矢印キーが押されたときの処理
       break;
     case "ArrowLeft":
-      // Do something for "left arrow" key press.
+      // 左矢印キーが押されたときの処理
       break;
     case "ArrowRight":
-      // Do something for "right arrow" key press.
+      // 右矢印キーが押されたときの処理
       break;
     case "Enter":
-      // Do something for "enter" or "return" key press.
+      // Enter または Return キーが押されたときの処理
       break;
     case " ":
-      // Do something for "space" key press.
+      // スペースキーが押されたときの処理
       break;
     case "Escape":
-      // Do something for "esc" key press.
+      // Esc キーが押されたときの処理
       break;
     default:
-      return; // Quit when this doesn't handle the key event.
+      return; // キーイベントを処理しない場合は終了
   }
 
-  // Cancel the default action to avoid it being handled twice
+  // 二重に処理されないよう既定のアクションをキャンセル
   event.preventDefault();
 });
 ```
