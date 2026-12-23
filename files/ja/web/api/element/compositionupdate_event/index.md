@@ -3,39 +3,31 @@ title: "Element: compositionupdate イベント"
 short-title: compositionupdate
 slug: Web/API/Element/compositionupdate_event
 l10n:
-  sourceCommit: bbf7f25f9cf95fb154e2740a9fdc9c02818981bf
+  sourceCommit: aa4d6053d745c3a81d5063da5bf0af388a9fa91c
 ---
 
-{{APIRef}}
+{{APIRef("UI Events")}}
 
 **`compositionupdate`** イベントは、 {{glossary("input method editor", "IME")}} などのテキスト変換システムによって制御されているテキスト変換セッションに新しい文字が入力されたときに発生します。
 
-例えば、このイベントは、ユーザーが[ピン音](https://ja.wikipedia.org/wiki/ピン音) IME を使用して漢字の入力をしている最中に発生します。
+例えば、このイベントは、ユーザーが[ピン音](https://ja.wikipedia.org/wiki/ピン音)の{{glossary("Input Method Editor", "インプットメソッドエディター")}}を使用して漢字の入力をしている最中に発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("compositionupdate", (event) => {});
-
-oncompositionupdate = (event) => {};
+```js-nolint
+addEventListener("compositionupdate", (event) => { })
 ```
+
+> [!NOTE]
+> このイベントには `oncompositionupdate` イベントハンドラープロパティがありません。
 
 ## イベント型
 
-{{domxref("CompositionEvent")}} です。 {{domxref("Event")}} を継承しています。
+{{domxref("CompositionEvent")}} です。{{domxref("UIEvent")}} および {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("CompositionEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("UIEvent")}} および {{domxref("Event")}} から継承したプロパティもあります_。
-
-- {{domxref("CompositionEvent.data")}} {{ReadOnlyInline}}
-  - : イベントを発生させたインプットメソッドによって生成された文字を返します。これは `CompositionEvent` オブジェクトを生成したイベントの種類によって異なります。
-- {{domxref("CompositionEvent.locale")}} {{ReadOnlyInline}} {{deprecated_inline}}
-  - : 現在の入力メソッドのロケール（例えば、変換が IME に関連付けられている場合はキーボードレイアウトのロケール）を返します。
 
 ## 例
 
@@ -53,13 +45,12 @@ inputElement.addEventListener("compositionupdate", (event) => {
 
 ```html
 <div class="control">
-  <label for="example">
-    最初にテキストボックスを選択して、IME を開いてください。
-    <ul>
-      <li>macOS では <kbd>option</kbd> + <kbd>`</kbd></li>
-      <li>Windows では <kbd>windows</kbd> + <kbd>.</kbd></li>
-    </ul>
-  </label>
+  <p>最初にテキストボックスを選択して、IME を開いてください。</p>
+  <ul>
+    <li>macOS では <kbd>option</kbd> + <kbd>`</kbd> を押してください。</li>
+    <li>Windows では <kbd>windows</kbd> + <kbd>.</kbd> を押してください。</li>
+  </ul>
+  <label for="example">入力例</label>
   <input type="text" id="example" name="example" />
 </div>
 
