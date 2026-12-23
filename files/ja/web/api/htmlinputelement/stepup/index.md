@@ -3,19 +3,21 @@ title: "HTMLInputElement: stepUp() メソッド"
 short-title: stepUp()
 slug: Web/API/HTMLInputElement/stepUp
 l10n:
-  sourceCommit: ce85e3fb7865330e4ac2a6dad25db5cf5d27ea74
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{APIRef("HTML DOM")}}
 
 **`HTMLInputElement.stepUp()`** メソッドは、数値型の {{HTMLElement("input")}} 要素の値を
-[`step`](/ja/docs/Web/HTML/Reference/Attributes/step) 属性の値、または step 属性が明示的に設定されていない場合は既定の `step` の値だけ増加させるものです。このメソッドを呼び出すと、 [`value`](/ja/docs/Web/HTML/Reference/Elements/input#value) は ([`step`](/ja/docs/Web/HTML/Reference/Elements/input#step) \* n) だけ減少します。ここで、n は指定されなかった場合、既定で `1` となり、[`step`](/ja/docs/Web/HTML/Reference/Attributes/step) が指定されなかった場合、 `step` の既定値となります。
+[`step`](/ja/docs/Web/HTML/Reference/Attributes/step) 属性の値、または step 属性が明示的に設定されていない場合はデフォルトの `step` の値だけ増加させるものです。
+このメソッドを呼び出すと、 [`value`](/ja/docs/Web/HTML/Reference/Elements/input#value) は （[`step`](/ja/docs/Web/HTML/Reference/Elements/input#step) \* n) だけ増加します。
+ここで、n は指定されなかった場合、デフォルトで `1` となり、[`step`](/ja/docs/Web/HTML/Reference/Attributes/step) が指定されなかった場合、 `step` のデフォルト値となります。
 
 <table class="no-markdown">
   <thead>
     <tr>
       <th>入力型</th>
-      <th>既定の step の値</th>
+      <th>デフォルトの step の値</th>
       <th>step の宣言の例</th>
     </tr>
     <tr>
@@ -80,7 +82,7 @@ l10n:
   </thead>
 </table>
 
-このメソッドを呼び出すと、フォームコントロール内で設定された制約の範囲内で、 `step` 属性で指定された値に引数を掛けた値だけ、フォームコントロールの値を変更します。引数が渡されなかった場合の既定値は `1` です。このメソッドは、値が [`max`](/ja/docs/Web/HTML/Reference/Attributes/max) を上回ったり、 [`step`](/ja/docs/Web/HTML/Reference/Attributes/step) 属性が設定する制約に違反させるようなことはしません。
+このメソッドを呼び出すと、フォームコントロール内で設定された制約の範囲内で、 `step` 属性で指定された値に引数を掛けた値だけ、フォームコントロールの値を変更します。引数が渡されなかった場合のデフォルト値は `1` です。このメソッドは、値が [`max`](/ja/docs/Web/HTML/Reference/Attributes/max) を上回ったり、 [`step`](/ja/docs/Web/HTML/Reference/Attributes/step) 属性が設定する制約に違反させるようなことはしません。
 
 `stepUp()` メソッドを呼び出す前の値が無効であった場合、例えば `step` 属性で設定した制約に適合しない場合、 `stepUp()` メソッドを呼び出すと、フォームコントロールの制約に適合する値が返されます。
 
@@ -96,7 +98,7 @@ stepUp(stepIncrement)
 ### 引数
 
 - `stepIncrement` {{optional_inline}}
-  - : 数値です。引数が渡されなかった場合、 `stepIncrement` は既定で `1` になります。
+  - : 数値です。引数が渡されなかった場合、 `stepIncrement` はデフォルトで `1` になります。
 
 ### 返値
 
@@ -116,33 +118,12 @@ stepUp(stepIncrement)
   <input type="number" step="5" id="theNumber" min="0" max="400" />
 </p>
 <p>
-  <label>増加させたい段階の数を入力するか、空欄のままにしてください。</label>
+  <label for="incrementInput">
+    増加させたい段階数を入力するか、空欄のままにしてください。
+  </label>
   <input type="number" step="1" id="incrementInput" min="0" max="25" />
 </p>
-<input type="button" value="Increment" id="theButton" />
-```
-
-### Java10Script
-
-```js
-/* 関数を呼び出すボタンを生成 */
-const button = document.getElementById("theButton");
-button.addEventListener("click", () => {
-  stepOnUp();
-});
-
-function stepOnUp() {
-  let input = document.getElementById("theNumber");
-  let val = document.getElementById("incrementInput").value;
-
-  if (val) {
-    /* 引数付きで加算 */
-    input.stepUp(val);
-  } else {
-    /* 引数なしで加算。 0 を試してください。 */
-    input.stepUp();
-  }
-}
+<input type="button" value="増加" id="theButton" />
 ```
 
 ### CSS
@@ -153,11 +134,34 @@ input:invalid {
 }
 ```
 
+### JavaScript
+
+```js
+// 関数を呼び出すボタンを作成
+const button = document.getElementById("theButton");
+button.addEventListener("click", () => {
+  stepOnUp();
+});
+
+function stepOnUp() {
+  const input = document.getElementById("theNumber");
+  const val = document.getElementById("incrementInput").value;
+
+  if (val) {
+    // 引数付きで加算
+    input.stepUp(val);
+  } else {
+    // 引数なしで加算。0 を試してください
+    input.stepUp();
+  }
+}
+```
+
 ### 結果
 
 {{EmbedLiveSample("Examples")}}
 
-`stepUp` メソッドに引数を渡さなかった場合、既定値は `1` になります。他の値は `step` 属性の値に乗算されるので、この場合は `5` となります。 _`stepIncrement`_ に 4 を渡した場合、 `stepUp` は `4 * 5` すなわち `20` だけ行われます。この引数が `0` であった場合、数値は加算されません。 `stepUp` メソッドは入力が範囲外にならないように、この場合は `400` になった時点で停止し、引数として渡された値の小数点以下を切り捨てます。
+`stepUp` メソッドに引数を渡さなかった場合、デフォルト値は `1` になります。他の値は `step` 属性の値に乗算されるので、この場合は `5` となります。 _`stepIncrement`_ に 4 を渡した場合、 `stepUp` は `4 * 5` すなわち `20` だけ行われます。この引数が `0` であった場合、数値は加算されません。 `stepUp` メソッドは入力が範囲外にならないように、この場合は `400` になった時点で停止し、引数として渡された値の小数点以下を切り捨てます。
 
 段階の加算係数を `1.2` に設定してみてください。メソッドを呼び出すとどうなるでしょうか？
 

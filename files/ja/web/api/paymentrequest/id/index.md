@@ -1,15 +1,20 @@
 ---
 title: "PaymentRequest: id プロパティ"
+short-title: id
 slug: Web/API/PaymentRequest/id
 l10n:
-  sourceCommit: 312081aabba3885b35a81107b3c2fc53428896c5
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-{{APIRef("Payment Request API")}}
+{{securecontext_header}}{{APIRef("Payment Request API")}}
 
 **`id`** は {{domxref("PaymentRequest")}} インターフェイスの読み取り専用プロパティで、特定の {{domxref("PaymentRequest")}} インスタンスに固有の識別子を返します。
 
 {{domxref("PaymentRequest")}} のインスタンスを構築する際に、独自の id を指定することが可能です。指定されなかった場合、ブラウザーは自動的に id 値を UUID に設定します。
+
+## 値
+
+文字列です。
 
 ## 例
 
@@ -27,22 +32,16 @@ const request = new PaymentRequest(methodData, details);
 console.log(request.id); // super-store-order-123-12312
 ```
 
-The `id` is then also available in the {{domxref("PaymentResponse")}}
-returned from the `show()` method, but under the `requestId`
-attribute.
+`id` は、`show()` メソッドから返される {{domxref("PaymentResponse")}} でも利用できますが、こちらでは `requestId` 属性として提供されます。
 
 ```js
 const response = await request.show();
 console.log(response.requestId === request.id);
 
-// And in serialized form too
+// シリアライズされた形式でも利用できます
 const json = response.toJSON();
 console.log(json.requestId, response.requestId, request.id);
 ```
-
-## 値
-
-文字列です。
 
 ## 仕様書
 
