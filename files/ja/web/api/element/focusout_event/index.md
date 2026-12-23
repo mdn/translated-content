@@ -3,12 +3,12 @@ title: "Element: focusout イベント"
 short-title: focusout
 slug: Web/API/Element/focusout_event
 l10n:
-  sourceCommit: bbf7f25f9cf95fb154e2740a9fdc9c02818981bf
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("UI Events")}}
 
-**`focusout`** イベントは、要素がフォーカスを失おうとしているときに発生します。このイベントと {{domxref("Element/blur_event", "blur")}} との主な違いは、 `focusout` がバブリングするのに対し `blur` はしないことです。
+**`focusout`** イベントは、要素がフォーカスを失ったときに、{{domxref("Element/blur_event", "blur")}} イベントより後に発生します。`focusout` はバブリングしますが、`blur` はバブリングしない点が 2 つのイベントの違いです。
 
 `focusout` の反対は {{domxref("Element/focusin_event", "focusin")}} であり、こちらは要素がフォーカスを受け取ったときに発生します。
 
@@ -16,24 +16,23 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用してください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("focusout", (event) => {});
+```js-nolint
+addEventListener("focusout", (event) => { })
+```
+
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onfocusout = (event) => { }
 ```
 
 ## イベント型
 
-{{domxref("FocusEvent")}} です。 {{domxref("Event")}} を継承しています。
+{{domxref("FocusEvent")}} です。{{domxref("UIEvent")}} および {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("FocusEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("UIEvent")}} および間接的に {{domxref("Event")}} から継承したプロパティもあります_。
-
-- {{domxref("FocusEvent.relatedTarget")}}
-  - : もしあれば、フォーカスを受け取った要素。
 
 ## 例
 
@@ -76,7 +75,8 @@ form.addEventListener("focusout", (event) => {
 
 {{Specifications}}
 
-**メモ:** _UI Events_ 仕様書では[フォーカスイベントの順序](/ja/docs/Web/API/FocusEvent#order_of_events)を記述していますが、現在のブラウザーの実装とは異なります。
+> [!NOTE]
+> _UI Events_ 仕様書では[フォーカスイベントの順序](/ja/docs/Web/API/FocusEvent#order_of_events)を記述していますが、現在のブラウザーの実装とは異なります。
 
 ## ブラウザーの互換性
 
