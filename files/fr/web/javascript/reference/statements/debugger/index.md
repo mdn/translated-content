@@ -1,31 +1,34 @@
 ---
 title: debugger
 slug: Web/JavaScript/Reference/Statements/debugger
+l10n:
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
-L'instruction **`debugger`** permet de faire appel à un outil de débogage (qui peut par exemple permettre de placer un point d'arrêt). Si cette fonctionnalité de débogage n'est pas disponible, l'instruction n'aura aucun effet.
+L'instruction **`debugger`** permet de faire appel à un outil de débogage (qui peut par exemple permettre de placer un point d'arrêt). Si cette fonctionnalité de débogage n'est pas disponible, l'instruction n'a aucun effet.
 
 ## Syntaxe
 
-```js
+```js-nolint
 debugger;
 ```
 
 ## Exemples
 
-Dans l'exemple qui suit, on utilise un code avec l'instruction `debugger` qui permet de démarrer un débogueur (s'il existe) lorsque la fonction est appelée&nbsp;:
+### Utiliser l'instruction `debugger`
+
+L'exemple suivant montre un code où une instruction `debugger` a été insérée, pour invoquer un débogueur (s'il existe) lorsque la fonction est appelée.
 
 ```js
-function codeProbablementBogue() {
+function codePotentiellementBogue() {
   debugger;
-  // exécuter des instructions qu'on veut
-  // examiner, exécuter pas à pas etc.
+  // exécuter des instructions potentiellement boguées à examiner, exécuter pas à pas, etc.
 }
 ```
 
-Lorsque le débogueur est lancé, l'exécution est interrompue au niveau de l'instruction `debugger`. Cela agit comme un point d'arrêt dans le code du script&nbsp;:
+Lorsque le débogueur est lancé, l'exécution est interrompue au niveau de l'instruction `debugger`. Cela agit comme un point d'arrêt dans le code du script.
 
-[![Pause sur une instruction debugger.](screen_shot_2014-02-07_at_9.14.35_am.png)](screen_shot_2014-02-07_at_9.14.35_am.png)
+![Un navigateur avec les outils de développement ouverts sur le panneau du débogueur montrant comment l'exécution est interrompue au niveau de l'instruction `debugger` pour permettre une inspection détaillée des variables, des portées, des évènements, etc.](screen_shot_2014-02-07_at_9.14.35_am.png)
 
 ## Spécifications
 
@@ -37,4 +40,4 @@ Lorsque le débogueur est lancé, l'exécution est interrompue au niveau de l'in
 
 ## Voir aussi
 
-- [Le débogueur des outils de développement Firefox](https://firefox-source-docs.mozilla.org/devtools-user/debugger/index.html)
+- [L'outil de débogage JavaScript de Firefox <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/debugger/index.html) dans la documentation source de Firefox
