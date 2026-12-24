@@ -1,344 +1,190 @@
 ---
-title: L'opérateur this
+title: this
 slug: Web/JavaScript/Reference/Operators/this
+l10n:
+  sourceCommit: 5d53607e3645a456fce6564424823169157b74b1
 ---
 
-En JavaScript, **le mot-clé `this`** se comporte légèrement différemment des autres langages de programmation. Son comportement variera également légèrement selon qu'on utilise le [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) ou le mode non-strict.
+Le mot-clé **`this`** fait référence au contexte dans lequel un morceau de code, tel que le corps d'une fonction, est censé s'exécuter. Dans la plupart des cas, il est utilisé dans les méthodes d'objet, où `this` fait référence à l'objet auquel la méthode est attachée, permettant ainsi à la même méthode d'être réutilisée sur différents objets.
 
-Dans la plupart des cas, la valeur de `this` sera déterminée à partir de la façon dont une fonction est appelée. Il n'est pas possible de lui affecter une valeur lors de l'exécution et sa valeur peut être différente à chaque fois que la fonction est appelée. La méthode {{jsxref("Function.prototype.bind()","bind()")}} a été introduite avec ECMAScript 5 pour [définir la valeur de `this` pour une fonction, indépendamment de la façon dont elle est appelée](#bind). ECMAScript 2015 (ES6) a ajouté [les fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions) dans lesquelles `this` correspond à la valeur du contexte englobant.
+La valeur de `this` en JavaScript dépend de la manière dont une fonction est invoquée ({{Glossary("binding", "liée")}} à l'exécution), et non de la manière dont elle est définie. Lorsqu'une fonction régulière est invoquée en tant que méthode d'un objet (`obj.method()`), `this` pointe vers cet objet. Lorsqu'elle est invoquée en tant que fonction autonome (non attachée à un objet&nbsp;: `func()`), `this` fait généralement référence à [l'objet global](/fr/docs/Glossary/Global_object) (en mode non strict) ou à `undefined` (en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode)). La méthode {{JSxRef("Function.prototype.bind()")}} peut créer une fonction dont la liaison `this` ne change pas, et les méthodes {{JSxRef("Function.prototype.apply()")}} et {{JSxRef("Function.prototype.call()")}} peuvent également définir la valeur de `this` pour un appel particulier.
 
-{{InteractiveExample("JavaScript Demo: Expressions - this")}}
+Les [fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions) diffèrent dans leur gestion de `this`&nbsp;: elles héritent de `this` depuis la portée parente au moment où elles sont définies. Ce comportement rend les fonctions fléchées particulièrement utiles pour les fonctions de rappel et la préservation du contexte. Cependant, les fonctions fléchées n'ont pas leur propre liaison `this`. Par conséquent, leur valeur de `this` ne peut pas être définie par les méthodes `bind()`, `apply()` ou `call()`, et elle ne pointe pas non plus vers l'objet courant dans les méthodes d'objet.
+
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'expression this")}}
 
 ```js interactive-example
 const test = {
   prop: 42,
-  func: function () {
+  fonc() {
     return this.prop;
   },
 };
 
-console.log(test.func());
-// Expected output: 42
+console.log(test.fonc());
+// Résultat attendu : 42
 ```
 
 ## Syntaxe
 
-```js
-this;
+```js-nolint
+this
 ```
 
 ### Valeur
 
-L'objet JavaScript représentant le contexte dans lequel le code courant est exécuté.
+En dehors du mode strict, `this` est toujours une référence à un objet. En mode strict, il peut être n'importe quelle valeur. Pour plus d'informations sur la manière dont la valeur est déterminée, voir la description ci-dessous.
 
-## Dans le contexte global
+## Description
 
-Dans le contexte global d'exécution (c'est-à-dire, celui en dehors de toute fonction), `this` fait référence à l'objet global (qu'on utilise ou non le mode strict).
+La valeur de `this` dépend du contexte dans lequel il apparaît&nbsp;: fonction, classe ou global.
 
-```js
-// Si l'environnement de script est un navigateur,
-// l'objet window sera l'objet global
-console.log(this === window); // true
+### Contexte de fonction
 
-this.a = 37;
-console.log(window.a); // 37
+À l'intérieur d'une fonction, la valeur de `this` dépend de la manière dont la fonction est appelée. Pensez à `this` comme à un paramètre caché d'une fonction&nbsp;: tout comme les paramètres déclarés dans la définition de la fonction, `this` est une liaison que le langage crée pour vous lorsque le corps de la fonction est évalué.
 
-this.b = "MDN";
-console.log(window.b); // "MDN"
-console.log(b); // "MDN"
-```
-
-> [!NOTE]
-> Il est également possible d'accéder au contexte global avec la propriété {{jsxref("globalThis")}} quel que soit le contexte utilisé pour l'exécution.
-
-## Dans le contexte d'une fonction
-
-S'il est utilisé dans une fonction, la valeur de `this` dépendra de la façon dont la fonction a été appelée.
-
-### Avec un appel simple
+Pour une fonction classique (pas une fonction fléchée, une fonction liée, etc.), la valeur de `this` est l'objet sur lequel la fonction est appelée. En d'autres termes, si l'appel de fonction est sous la forme `obj.f()`, alors `this` fait référence à `obj`. Par exemple&nbsp;:
 
 ```js
-function f1() {
+function obtenirThis() {
   return this;
 }
 
-// Dans un navigateur
-f1() === window; // true (objet global)
+const obj1 = { nom: "obj1" };
+const obj2 = { nom: "obj2" };
 
-// Côté serveur (ex. Node)
-f1() === global; // true
+obj1.obtenirThis = obtenirThis;
+obj2.obtenirThis = obtenirThis;
+
+console.log(obj1.obtenirThis()); // { nom: 'obj1', obtenirThis: [Function: obtenirThis] }
+console.log(obj2.obtenirThis()); // { nom: 'obj2', obtenirThis: [Function: obtenirThis] }
 ```
 
-Dans cet exemple, la valeur de `this` n'est pas définie lors de l'appel. Le code n'étant pas en mode strict, `this` doit toujours être un objet et ce sera donc l'objet global (soit {{domxref("Window", "window")}} pour un navigateur).
+Notez comment la fonction est la même, mais en fonction de la manière dont elle est invoquée, la valeur de `this` est différente. C'est analogue à la façon dont fonctionnent les paramètres de fonction.
+
+La valeur de `this` n'est pas l'objet qui possède la fonction en tant que propriété propre, mais l'objet utilisé pour appeler la fonction. Vous pouvez le prouver en appelant une méthode d'un objet dans la [chaîne de prototypes](/fr/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain).
 
 ```js
-function f2() {
-  "use strict"; // on utilise le mode strict
+const obj3 = {
+  __proto__: obj1,
+  nom: "obj3",
+};
+
+console.log(obj3.obtenirThis()); // { nom: 'obj3' }
+```
+
+La valeur de `this` change toujours en fonction de la manière dont une fonction est appelée, même lorsque la fonction a été définie sur un objet lors de sa création&nbsp;:
+
+```js
+const obj4 = {
+  nom: "obj4",
+  obtenirThis() {
+    return this;
+  },
+};
+
+const obj5 = { nom: "obj5" };
+
+obj5.obtenirThis = obj4.obtenirThis;
+console.log(obj5.obtenirThis()); // { nom: 'obj5', obtenirThis: [Function: obtenirThis] }
+```
+
+Si la valeur sur laquelle la méthode est accédée est un primitif, `this` est également une valeur primitive — mais uniquement si la fonction est en mode strict.
+
+```js
+function obtenirThisStrict() {
+  "use strict"; // Entre en mode strict
   return this;
 }
 
-f2() === undefined; // true
+// Seulement à titre de démonstration — vous ne devez pas modifier les prototypes intégrés
+Number.prototype.obtenirThisStrict = obtenirThisStrict;
+console.log(typeof (1).obtenirThisStrict()); // "number"
 ```
 
-En mode strict, la valeur de `this` est conservée (il reste le même) entre le moment de sa définition et l'entrée dans le contexte d'exécution. S'il n'est pas défini, il reste `undefined`. Il pourrait être défini avec n'importe quelle autre valeur, telle que `null` ou `42` ou `"Je ne suis pas this"`.
-
-> [!NOTE]
-> Dans ce deuxième exemple, `this` vaut {{jsxref("undefined")}} car `f2` a été appelé sans « base » (ex. : `window.f2()`). Cette fonctionnalité ne fut pas correctement implémentée dans certains navigateurs aux débuts du mode strict, en effet, certains renvoyaient alors l'objet `window`.
-
-### `call` et `apply`
-
-Pour passer `this` d'un contexte à un autre, on pourra utiliser {{jsxref("Function.prototype.call()", "call()")}} ou {{jsxref("Function.prototype.apply()", "apply()")}} :
+Si la fonction est appelée sans être accédée sur quoi que ce soit, `this` est `undefined` — mais uniquement si la fonction est en mode strict.
 
 ```js
-// Un objet peut être passé en premier argument
-// de call ou de apply
-var obj = { a: "Toto" };
+console.log(typeof obtenirThisStrict()); // "undefined"
+```
 
-// Ici, on déclare une variable et la variable est affectée à l'objet global window comme propriété de celui-ci
-var a = "Global";
+En dehors du mode strict, un processus spécial appelé [substitution de `this`](/fr/docs/Web/JavaScript/Reference/Strict_mode#this_sans_substitution) garantit que la valeur de `this` est toujours un objet. Cela signifie&nbsp;:
 
-function whatsThis(arg) {
-  // La valeur de this ici dépend de la façon
-  // dont la fonction est appelée
-  return this.a;
+- Si une fonction est appelée avec `this` défini sur `undefined` ou `null`, `this` est remplacé par {{JSxRef("globalThis")}}.
+- Si la fonction est appelée avec `this` défini sur une valeur primitive, `this` est remplacé par l'objet wrapper de la valeur primitive.
+
+```js
+function obtenirThis() {
+  return this;
 }
 
-whatsThis(); // 'Global' car celui-ci dans la fonction n'est pas défini, il est donc défini par défaut sur l'objet global window
-whatsThis.call(obj); // "Toto"
-whatsThis.apply(obj); // "Toto"
+// Seulement à titre de démonstration — vous ne devez pas modifier les prototypes intégrés
+Number.prototype.obtenirThis = obtenirThis;
+console.log(typeof (1).obtenirThis()); // "object"
+console.log(obtenirThis() === globalThis); // true
 ```
 
-Lorsque le mot-clé `this` est utilisé dans le corps d'une fonction, il est possible d'utiliser les méthodes {{jsxref("Function.prototype.call()", "call()")}} ou {{jsxref("Function.prototype.apply()", "apply()")}} pour lier `this` à un objet donné. Toutes les fonctions héritent de ces méthodes grâce à {{jsxref("Function")}}.
+Dans les appels de fonction typiques, `this` est passé implicitement comme un paramètre avec le préfixe de la fonction (la partie avant le point). Vous pouvez également définir explicitement la valeur de `this` en utilisant les méthodes {{JSxRef("Function.prototype.call()")}}, {{JSxRef("Function.prototype.apply()")}} ou {{JSxRef("Reflect.apply()")}}. En utilisant {{JSxRef("Function.prototype.bind()")}}, vous pouvez créer une nouvelle fonction avec une valeur spécifique de `this` qui ne change pas, quel que soit le mode d'appel de la fonction. Lors de l'utilisation de ces méthodes, les règles de substitution de `this` ci-dessus s'appliquent toujours si la fonction n'est pas en mode strict.
+
+#### Fonctions de rappel
+
+Lorsqu'une fonction est passée comme fonction de rappel, la valeur de `this` dépend de la manière dont la fonction de rappel est appelée, ce qui est déterminé par l'implémentation de l'API. Les fonctions de rappel sont _typiquement_ appelées avec une valeur de `this` de `undefined` (appel direct sans l'attacher à un objet), ce qui signifie que si la fonction n'est pas en mode strict, la valeur de `this` est l'objet global ({{JSxRef("globalThis")}}). C'est le cas pour les [méthodes itératives des tableaux](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array#méthodes_itératives), le constructeur {{JSxRef("Promise/Promise", "Promise()")}}, etc.
 
 ```js
-function ajout(c, d) {
-  return this.a + this.b + c + d;
+function journaliserThis() {
+  "use strict";
+  console.log(this);
 }
 
-var o = { a: 1, b: 3 };
-
-// Le premier paramètre correspond à l'objet qu'on souhaite
-// lier à 'this', les paramètres suivants sont les arguments
-// à utiliser dans l'appel de la fonction
-ajout.call(o, 5, 7); // 1 + 3 + 5 + 7 = 16
-
-// Le premier paramètre correspond à l'objet qu'on souhaite
-// lier à 'this', le second paramètre est le tableau dont les
-// les éléments sont les arguments à passer à la fonction
-ajout.apply(o, [10, 20]); // 1 + 3 + 10 + 20 = 34
+[1, 2, 3].forEach(journaliserThis); // undefined, undefined, undefined
 ```
 
-Note : En mode non-strict, si la valeur à lier à `this`, passée à `call` ou `apply`, n'est pas un objet, le moteur JavaScript tentera de la convertir en un objet grâce à l'opération interne `ToObject`. Si la valeur est d'un type primitif autre qu'objet, `7` ou `'toto'` par exemple, elle sera convertie en un objet grâce au constructeur associé. Ainsi, on aura le nombre `7` converti en un objet grâce à `new Number(7)` et la chaîne `'toto'` convertie en objet grâce à `new String('toto')`.
+Certaines API permettent de définir une valeur de `this` pour les appels de la fonction de rappel. Par exemple, toutes les méthodes itératives des tableaux et celles qui y sont liées comme {{JSxRef("Set.prototype.forEach()")}} acceptent un paramètre optionnel `thisArg`.
 
 ```js
-function truc() {
-  console.log(Object.prototype.toString.call(this));
-}
-
-truc.call(7); // [object Number]
-truc.call("foo"); // [object String]
+[1, 2, 3].forEach(journaliserThis, { nom: "obj" });
+// { nom: 'obj' }, { nom: 'obj' }, { nom: 'obj' }
 ```
 
-### La méthode `bind`
+De manière occasionnelle, une fonction de rappel est appelée avec une valeur de `this` autre que `undefined`. Par exemple, le paramètre `reviver` de {{JSxRef("JSON.parse()")}} et le paramètre `replacer` de {{JSxRef("JSON.stringify()")}} sont tous deux appelés avec `this` défini sur l'objet auquel appartient la propriété en cours d'analyse/sérialisation.
 
-Avec ECMAScript 5, une nouvelle fonction fut introduite : {{jsxref("Function.prototype.bind()")}}. Lorsqu'on appelle `f.bind(unObjet)`, on crée une nouvelle fonction qui possède le même corps et la même portée que `f`, mais où `this` sera lié, de façon permanente, au premier argument passé à `bind`, quelle que soit la façon dont la méthode est utilisée.
+#### Fonctions fléchées
 
-```js
-function f() {
-  return this.a;
-}
+Dans les [fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions), `this` conserve la valeur de `this` du contexte lexical englobant. En d'autres termes, lors de l'évaluation du corps d'une fonction fléchée, le langage ne crée pas de nouvelle liaison `this`.
 
-var g = f.bind({ a: "azerty" });
-console.log(g()); // azerty
-
-var h = g.bind({ a: "coucou" }); // bind ne fonctionne qu'une seule fois
-console.log(h()); // azerty
-
-var o = { a: 37, f: f, g: g, h: h };
-console.log(o.a, o.f(), o.g(), o.h()); // 37, 37, azerty, azerty
-```
-
-### Avec les fonctions fléchées
-
-En utilisant [les fonctions fléchées](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions), `this` correspond à la valeur de `this` utilisé dans le contexte englobant. Lorsqu'on utilise une fonction fléchée dans du code global, `this` sera l'objet global :
+Par exemple, dans le code global, `this` est toujours `globalThis` indépendamment du mode strict, en raison de la liaison du [contexte global](#contexte_global)&nbsp;:
 
 ```js
-var objetGlobal = this;
-var toto = () => this;
+const objetGlobal = this;
+const toto = () => this;
 console.log(toto() === objetGlobal); // true
 ```
 
-Peu importe la façon dont `toto` sera appelée, `this` sera toujours l'objet global. Cela est également valable pour les méthodes d'objet (où généralement `this` correspond à l'objet courant) ou lorsque `call`, `apply` ou `bind` sont utilisés :
+Les fonctions fléchées créent une [fermeture](/fr/docs/Web/JavaScript/Guide/Closures) sur la valeur de `this` de leur portée englobante, ce qui signifie que les fonctions fléchées se comportent comme si elles sont «&nbsp;auto-liées&nbsp;» — peu importe comment elles sont invoquées, `this` est lié à ce qu'il est lorsque la fonction est créée (dans l'exemple ci-dessus, l'objet global). Il en va de même pour les fonctions fléchées créées à l'intérieur d'autres fonctions&nbsp;: leur `this` reste celui du contexte lexical englobant. [Voir l'exemple ci-dessous](#this_dans_les_fonctions_fléchées).
+
+De plus, lors de l'invocation de fonctions fléchées avec `call()`, `bind()` ou `apply()`, le paramètre `thisArg` est ignoré. Vous pouvez néanmoins passer d'autres arguments en utilisant ces méthodes.
 
 ```js
-// Appelé comme la méthode d'un objet
-var obj = { toto: toto };
-console.log(obj.toto() === objetGlobal); // true
+const obj = { nom: "obj" };
 
-// Ici on utilise call
+// Tente de définir this en utilisant call
 console.log(toto.call(obj) === objetGlobal); // true
-// Là on utilise bind
-toto = toto.bind(obj);
-console.log(toto() === objetGlobal); // true
+
+// Tente de définir this en utilisant bind
+const totoLie = toto.bind(obj);
+console.log(totoLie() === objetGlobal); // true
 ```
 
-Quelle que soit la méthode utilisée le `this` de `toto` sera défini avec la valeur qu'il avait lors de la création (dans l'exemple précédent, il s'agit de l'objet global). Cela vaut également pour les fonctions fléchées créées dans d'autres fonctions : `this` prendra la valeur de `this` dans le contexte englobant.
+#### Constructeurs
+
+Lorsqu'une fonction est utilisée comme constructeur (avec le mot-clé {{JSxRef("new")}}), son `this` est lié au nouvel objet en cours de construction, peu importe sur quel objet la fonction constructeur est appelée. La valeur de `this` devient la valeur de l'expression `new` à moins que le constructeur ne retourne une autre valeur non primitive.
 
 ```js
-// On crée un objet obj qui a une méthode truc
-// qui renvoie une fonction qui renvoie la
-// valeur de this.
-// La fonction qui est renvoyée est créée sous
-// la forme d'une fonction fléchée. this est
-// donc fixé de façon permanente avec la valeur
-// de this du contexte englobant.
-var obj = {
-  truc: function () {
-    var x = () => this;
-    return x;
-  },
-};
-// On appelle truc comme une méthode d'obj, this
-// vaudra donc obj. On récupère la fonction
-// renvoyée par truc et on en stocke une référence
-// avec la variable fn
-var fn = obj.truc();
-
-// On appelle fn sans définir this, par défaut
-// en mode strict cela correspondrait à l'objet
-// global ou à undefined
-console.log(fn() === obj); // true
-
-// Attention à ne pas référence la méthode d'obj
-// sans l'appeler
-var fn2 = obj.truc;
-// Appeler le this de la fonction fléchée dans ce contexte
-// renverra window car c'est le this associé à fn2 (qui
-// correspond au contexte global)
-console.log(fn2()() == window); // true
-```
-
-Dans l'exemple précédent, la fonction affectée à `obj.truc` renvoie une autre fonction créée sous la forme d'une fonction fléchée. Par conséquent, `this` vaut toujours `obj.truc` lorsque la fonction est appelée. Lorsque la fonction est renvoyée, `this` continue de correspondre à la valeur initiale. Dans ce code, `this` vaut `obj` et garde cette valeur, même lorsqu'il est appelé plus tard.
-
-### En tant que méthode d'un objet
-
-Lorsqu'une fonction est appelée comme méthode d'un objet, `this` correspondra à l'objet possédant la méthode qu'on appelle.
-
-Ainsi, dans l'exemple suivant, lorsqu'on appelle `o.f()`, le `this` contenu à l'intérieur de la fonction correspond à l'objet `o`.
-
-```js
-var o = {
-  prop: 37,
-  f: function () {
-    return this.prop;
-  },
-};
-
-console.log(o.f()); // 37
-```
-
-On notera que ce comportement n'est pas du tout affecté par la façon ou l'endroit de la définition de la fonction. Dans l'exemple précédent, on aurait très bien pu définir la fonction plus tard et la rattacher à une propriété de `o` plutôt que de la déclarer de cette façon. On aura le même résultat en faisant ainsi :
-
-```js
-var o = { prop: 37 };
-
-function indépendante() {
-  return this.prop;
-}
-
-o.f = indépendante;
-
-console.log(o.f()); // 37
-```
-
-On voit ici que ce qui importe est la façon dont la fonction est appelée et non pas la façon dont elle est définie. Ici la fonction est appelée comme une propriété (méthode) de `o`.
-
-De la même façon, `this` n'est affecté que par la référence la plus proche. Autrement dit, dans l'exemple suivant quand on appelle la fonction `o.b.g`, on appelle la méthode `g` de l'objet `o.b`. Ainsi, au moment de l'exécution, `this` fera référence à `o.b`. Le fait que cet objet soit une propriété de `o` n'a aucun impact : seule la référence objet la plus proche compte.
-
-```js
-o.b = { g: indépendante, prop: 42 };
-console.log(o.b.g()); // 42
-```
-
-#### `this` sur la chaîne de prototypes de l'objet
-
-Ce qui a été vu ci-avant est également applicable pour les méthodes qui sont présentes sur la chaîne de prototypes de l'objet. Si une méthode se situe sur la chaîne de prototype, `this` fera référence à l'objet appelant (de la même façon que si la méthode était une propriété directe de l'objet).
-
-```js
-var o = {
-  f: function () {
-    return this.a + this.b;
-  },
-};
-var p = Object.create(o);
-p.a = 1;
-p.b = 4;
-
-console.log(p.f()); // 5
-```
-
-Dans cet exemple, l'objet qui est affecté à la variable `p` ne possède pas directement la propriété `f`, il en hérite de par son prototype. Cela n'impacte en rien la détermination de `this` car la recherche de la propriété `f` remonte le long de la chaîne de prototype et s'arrête à `o`. Au début de cette recherche, on a une référence à `p.f`, aussi `this` fera référence à l'objet représenté par `p`. Autrement dit `f` étant appelé comme une méthode de `p`, `this` fera ici référence à `p`. Cette fonctionnalité fait partie des caractéristiques de l'héritage prototypal de JavaScript.
-
-#### `this` dans un _getter_ ou _setter_
-
-Ici aussi, on a le même principe lorsque la fonction est appelée à partir d'un accesseur (_getter_) ou d'un mutateur (_setter_). Une fonction utilisée comme accesseur ou mutateur verra son `this` lié à l'objet à partir duquel on souhaite accéder/changer la propriété.
-
-```js
-function moduleRéel() {
-  return Math.sqrt(this.re * this.re + this.im * this.im);
-}
-
-var o = {
-  re: 1,
-  im: -1,
-  get phase() {
-    return Math.atan2(this.im, this.re);
-  },
-};
-
-Object.defineProperty(o, "moduleRéel", {
-  get: moduleRéel,
-  enumerable: true,
-  configurable: true,
-});
-
-console.log(o.phase, o.moduleRéel); // logs -0.78 1.4142
-```
-
-### En tant que constructeur
-
-Lorsqu'une fonction est utilisée comme constructeur (c'est-à-dire qu'elle est invoquée avec le mot-clé {{jsxref("new")}}), le `this` correspondant sera lié au nouvel objet en train d'être construit.
-
-> [!NOTE]
-> Par défaut, un constructeur renverra l'objet auquel `this` fait référence. Cependant si la valeur de retour du constructeur est définie et est un objet, ce sera elle qui sera renvoyée (sinon ce sera la valeur de `this`).
-
-```js
-/*
- * Les constructeurs fonctionnent de la façon suivante :
- *
- * function MonConstructeur(){
- *   // le corps de la fonction
- *   // on crée des propriétés sur |this|
- *   // par exemple
- *   this.fum = "nom";
- *   // etc.
- *
- *   // Si la fonction utilise une instruction de
- *   // retour (return) et renvoie un objet
- *   // ce sera cet objet qui sera le résultat de
- *   // l'expression |new|.
- *   // Sinon, le résultat sera l'objet
- *   // lié à |this|
- *   // (ce second cas est celui qu'on rencontre
- *   // fréquemment).
- * }
- */
-
 function C() {
   this.a = 37;
 }
 
-var o = new C();
+let o = new C();
 console.log(o.a); // 37
 
 function C2() {
@@ -350,57 +196,350 @@ o = new C2();
 console.log(o.a); // 38
 ```
 
-Dans le dernier exemple (`C2`), on renvoie un objet lors de la construction. L'objet qui était lié `this` est alors abandonné. (L'instruction "`this.a = 37;`" devient alors totalement inutile, bien qu'elle soit exécutée, elle n'aura aucun effet de bord.)
+Dans le deuxième exemple (`C2`), comme un objet a été retourné pendant la construction, le nouvel objet auquel `this` est lié est ignoré. (Cela rend essentiellement l'instruction `this.a = 37;` du code mort. Ce n'est pas exactement du code mort, car il est exécuté, mais il peut être éliminé sans effets externes.)
 
-### En tant que gestionnaire d'événement DOM
+#### `super`
 
-Lorsqu'une fonction est utilisée comme gestionnaire d'événement (_event handler_), le `this` correspondant prendra la valeur de l'élément ayant déclenché l'événement (certains navigateurs ne suivent pas cette convention et les gestionnaires sont ajoutés dynamiquement avec d'autres méthodes qu'{{domxref("EventTarget.addEventListener()", "addEventListener()")}}).
+Lorsqu'une fonction est invoquée sous la forme `super.method()`, le `this` à l'intérieur de la fonction `method` est la même valeur que le `this` autour de l'appel `super.method()`, et n'est généralement pas égal à l'objet auquel `super` fait référence. Cela s'explique par le fait que `super.method` n'est pas un accès à un membre d'objet comme ceux ci-dessus — c'est une syntaxe spéciale avec des règles de liaison différentes. Pour des exemples, voir la [référence `super`](/fr/docs/Web/JavaScript/Reference/Operators/super#appeler_des_méthodes_depuis_super).
+
+### Contexte de classe
+
+Une [classe](/fr/docs/Web/JavaScript/Reference/Classes) peut être divisée en deux contextes&nbsp;: statique et instance. Les [constructeurs](/fr/docs/Web/JavaScript/Reference/Classes/constructor), les méthodes et les initialisations de champs d'instance ([public](/fr/docs/Web/JavaScript/Reference/Classes/Public_class_fields) ou [privé](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements)) appartiennent au contexte d'instance. Les méthodes [statiques](/fr/docs/Web/JavaScript/Reference/Classes/static), les initialisations de champs statiques et les [blocs d'initialisation statiques](/fr/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks) appartiennent au contexte statique. La valeur de `this` est différente dans chaque contexte.
+
+Les constructeurs de classe sont toujours appelés avec `new`, donc leur comportement est le même que celui des [constructeurs de fonction](#constructeurs)&nbsp;: la valeur de `this` est la nouvelle instance en cours de création. Les méthodes de classe se comportent comme les méthodes dans les littéraux d'objet&nbsp;: la valeur de `this` est l'objet sur lequel la méthode a été accédée. Si la méthode n'est pas transférée à un autre objet, `this` est généralement une instance de la classe.
+
+Les méthodes statiques ne sont pas des propriétés de `this`. Elles sont des propriétés de la classe elle-même. Par conséquent, elles sont généralement accessibles sur la classe, et `this` est la valeur de la classe (ou d'une sous-classe). Les blocs d'initialisation statiques sont également évalués avec `this` défini sur la classe actuelle.
+
+Les initialisations de champs sont également évaluées dans le contexte de la classe. Les champs d'instance sont évalués avec `this` défini sur l'instance en cours de construction. Les champs statiques sont évalués avec `this` défini sur la classe actuelle. C'est pourquoi les fonctions fléchées dans les initialisations de champs sont [liées à l'instance pour les champs d'instance et à la classe pour les champs statiques](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions#ne_pas_utiliser_comme_méthodes).
 
 ```js
-// Lorsque cette fonction est appelée
-// comme listener, l'élément associé
-// sera coloré en bleu
+class C {
+  champInstance = this;
+  static champStatique = this;
+}
+
+const c = new C();
+console.log(c.champInstance === c); // true
+console.log(C.champStatique === C); // true
+```
+
+#### Constructeurs de classes dérivées
+
+Contrairement aux constructeurs de classes de base, les constructeurs dérivés n'ont pas de liaison initiale `this`. Appeler {{JSxRef("Operators/super", "super()")}} crée une liaison `this` dans le constructeur et a essentiellement pour effet d'évaluer la ligne de code suivante, où `Base` est la classe de base&nbsp;:
+
+```js-nolint
+this = new Base();
+```
+
+> [!WARNING]
+> Se référer à `this` avant d'appeler `super()` lève une erreur.
+
+Les classes dérivées ne doivent pas retourner avant d'appeler `super()`, sauf si le constructeur retourne un objet (de sorte que la valeur de `this` est remplacée) ou si la classe n'a pas de constructeur du tout.
+
+```js
+class Base {}
+class Bon extends Base {}
+class AussiBon extends Base {
+  constructor() {
+    return { a: 5 };
+  }
+}
+class Mauvais extends Base {
+  constructor() {}
+}
+
+new Bon();
+new AussiBon();
+new Mauvais(); // ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
+```
+
+### Contexte global
+
+Dans le contexte d'exécution global (en dehors de toute fonction ou classe&nbsp;; peut être à l'intérieur de [blocs](/fr/docs/Web/JavaScript/Reference/Statements/block) ou de [fonctions fléchées](#fonctions_fléchées) définies dans la portée globale), la valeur de `this` dépend du contexte d'exécution dans lequel le script s'exécute. Comme pour les [fonctions de rappel](#fonctions_de_rappel), la valeur de `this` est déterminée par l'environnement d'exécution (l'appelant).
+
+Au niveau supérieur d'un script, `this` fait référence à {{JSxRef("globalThis")}} que le mode strict soit activé ou non. Cela correspond généralement au même objet global — par exemple, si le code est placé à l'intérieur d'un élément HTML {{HTMLElement("script")}} et exécuté en tant que script, `this === window`.
+
+> [!NOTE]
+> `globalThis` correspond généralement au même concept que l'objet global (c'est-à-dire que l'ajout de propriétés à `globalThis` en fait des variables globales) — c'est le cas pour les navigateurs et Node — mais les environnements d'exécution peuvent fournir une valeur différente pour `globalThis` qui n'est pas liée à l'objet global.
+
+```js
+// Dans les navigateurs web, l'objet window est également l'objet global :
+console.log(this === window); // true
+
+this.b = "MDN";
+console.log(window.b); // "MDN"
+console.log(b); // "MDN"
+```
+
+Si le code source est chargé en tant que [module](/fr/docs/Web/JavaScript/Guide/Modules) (pour HTML, cela signifie ajouter `type="module"` à la balise `<script>`), `this` est toujours `undefined` au niveau supérieur.
+
+Si le code source est exécuté avec {{JSxRef("eval()")}}, `this` est le même que le contexte englobant pour [une évaluation directe](/fr/docs/Web/JavaScript/Reference/Global_Objects/eval#évaluation_directe_et_indirecte), ou `globalThis` (comme s'il est exécuté dans un script global séparé) pour une évaluation indirecte.
+
+```js
+function test() {
+  // Évaluation directe
+  console.log(eval("this") === this);
+  // Évaluation indirecte, non-stricte
+  console.log(eval?.("this") === globalThis);
+  // Évaluation indirecte, stricte
+  console.log(eval?.("'use strict'; this") === globalThis);
+}
+
+test.call({ nom: "obj" }); // Journalise 3 "true"
+```
+
+Notez que certains codes sources, bien qu'ils ressemblent à la portée globale, sont en réalité encapsulés dans une fonction lors de leur exécution. Par exemple, les modules Node.js CommonJS sont encapsulés dans une fonction et exécutés avec la valeur de `this` définie sur `module.exports`. Les [attributs des gestionnaires d'évènements](#this_dans_un_gestionnaire_dévènement_en_incise) sont exécutés avec `this` défini sur l'élément auquel ils sont attachés.
+
+Les littéraux d'objet ne créent pas de portée `this` — seules les fonctions (méthodes) définies dans l'objet le font. L'utilisation de `this` dans un littéral d'objet hérite de la valeur de la portée environnante.
+
+```js
+const obj = {
+  a: this,
+};
+
+console.log(obj.a === window); // true
+```
+
+## Exemples
+
+### `this` dans les contextes de fonction
+
+La valeur du paramètre `this` dépend de la manière dont la fonction est appelée, et non de la manière dont elle est définie.
+
+```js
+// Un objet peut être passé comme premier argument à 'call'
+// ou 'apply' et 'this' y est lié.
+const obj = { a: "Personnalisé" };
+
+// Les variables déclarées avec var deviennent des propriétés de 'globalThis'.
+var a = "Global";
+
+function quelThis() {
+  return this.a; // 'this' dépend de la manière dont la fonction est appelée
+}
+
+quelThis(); // 'Global' ; le paramètre 'this' par défaut est 'globalThis' en mode non strict
+obj.quelThis = quelThis;
+obj.quelThis(); // 'Personnalisé' ; le paramètre 'this' est lié à obj
+```
+
+En utilisant `call()` et `apply()`, vous pouvez passer la valeur de `this` comme si c'est un paramètre explicite.
+
+```js
+function additionner(c, d) {
+  return this.a + this.b + c + d;
+}
+
+const o = { a: 1, b: 3 };
+
+// Le premier argument est lié au paramètre implicite 'this' ; les arguments restants
+// sont liés aux paramètres nommés.
+additionner.call(o, 5, 7); // 16
+
+// Le premier argument est lié au paramètre implicite 'this' ; le second
+// argument est un tableau dont les membres sont liés aux paramètres nommés.
+additionner.apply(o, [10, 20]); // 34
+```
+
+### `this` et conversion d'objet
+
+En dehors du mode strict, si une fonction est appelée avec une valeur de `this` qui n'est pas un objet, la valeur de `this` est remplacée par un objet. `null` et `undefined` deviennent `globalThis`. Les primitives comme `7` ou `'toto'` sont converties en objet en utilisant le constructeur correspondant, donc le nombre primitif `7` est converti en une classe englobante {{JSxRef("Number")}} et la chaîne de caractères `'toto'` en une classe englobante {{JSxRef("String")}}.
+
+```js
+function truc() {
+  console.log(Object.prototype.toString.call(this));
+}
+
+truc.call(7); // [object Number]
+truc.call("toto"); // [object String]
+truc.call(undefined); // [object Window]
+```
+
+### La méthode `bind()`
+
+Appeler [`f.bind(someObject)`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) crée une nouvelle fonction avec le même corps et la même portée que `f`, mais la valeur de `this` est liée de manière permanente au premier argument de `bind`, peu importe comment la fonction est appelée.
+
+```js
+function f() {
+  return this.a;
+}
+
+const g = f.bind({ a: "azerty" });
+console.log(g()); // azerty
+
+const h = g.bind({ a: "coucou" }); // la liaison ne fonctionne qu'une seule fois !
+console.log(h()); // azerty
+
+const o = { a: 37, f, g, h };
+console.log(o.a, o.f(), o.g(), o.h()); // 37 37 azerty azerty
+```
+
+### `this` dans les fonctions fléchées
+
+Les fonctions fléchées créent des fermetures sur la valeur de `this` du contexte d'exécution englobant. Dans l'exemple suivant, nous créons `obj` avec une méthode `getThisGetter` qui retourne une fonction qui retourne la valeur de `this`. La fonction retournée est créée comme une fonction fléchée, donc son `this` est lié de manière permanente au `this` de sa fonction englobante. La valeur de `this` à l'intérieur de `getThisGetter` peut être définie lors de l'appel, ce qui définit à son tour la valeur de retour de la fonction retournée. Nous supposons que `getThisGetter` est une fonction non stricte, ce qui signifie qu'elle est contenue dans un script non strict et non imbriquée dans une classe ou une fonction stricte.
+
+```js
+const obj = {
+  obtenirAccesseurThis() {
+    const accesseur = () => this;
+    return accesseur;
+  },
+};
+```
+
+Nous pouvons appeler `obtenirAccesseurThis` comme une méthode de `obj`, ce qui lie `this` à `obj` à l'intérieur de son corps. La fonction retournée est assignée à une variable `fn`. Maintenant, lors de l'appel de `fn`, la valeur de `this` retournée est toujours celle définie par l'appel à `obtenirAccesseurThis`, qui est `obj`. Si la fonction retournée n'est pas une fonction fléchée, de tels appels font que la valeur de `this` est `globalThis`, car `obtenirAccesseurThis` est non stricte.
+
+```js
+const fn = obj.obtenirAccesseurThis();
+console.log(fn() === obj); // true
+```
+
+Mais faites attention si vous détachez la méthode de `obj` sans l'appeler, car `obtenirAccesseurThis` est toujours une méthode qui a une valeur de `this` variable. Appeler `fn2()()` dans l'exemple suivant retourne `globalThis`, car il suit le `this` de `fn2()`, qui est `globalThis` puisqu'il est appelé sans être attaché à un objet.
+
+```js
+const fn2 = obj.obtenirAccesseurThis;
+console.log(fn2()() === globalThis); // true hors du mode strict
+```
+
+Ce comportement est très utile lors de la définition de fonctions de rappel. En général, chaque expression de fonction crée sa propre liaison `this`, qui masque la valeur de `this` de la portée supérieure. Maintenant, vous pouvez définir des fonctions comme des fonctions fléchées si vous ne vous souciez pas de la valeur de `this`, et ne créer des liaisons `this` que là où vous en avez besoin (par exemple, dans les méthodes de classe). Voir [exemple avec `setTimeout()`](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions#utiliser_call_bind_et_apply).
+
+### `this` avec un accesseur ou un mutateur
+
+`this` dans les accesseurs et les mutateurs est basé sur l'objet sur lequel la propriété est accédée, et non sur l'objet sur lequel la propriété est définie. Une fonction utilisée comme accesseur ou mutateur a son `this` lié à l'objet à partir duquel la propriété est définie ou obtenue.
+
+```js
+function som() {
+  return this.a + this.b + this.c;
+}
+
+const o = {
+  a: 1,
+  b: 2,
+  c: 3,
+  get moyenne() {
+    return (this.a + this.b + this.c) / 3;
+  },
+};
+
+Object.defineProperty(o, "som", {
+  get: som,
+  enumerable: true,
+  configurable: true,
+});
+
+console.log(o.moyenne, o.som); // 2 6
+```
+
+### `this` dans les gestionnaires d'évènements DOM
+
+Lorsque qu'une fonction est utilisée comme gestionnaire d'évènements, son paramètre `this` est lié à l'élément DOM sur lequel l'écouteur est placé (certains navigateurs ne suivent pas cette convention pour les écouteurs ajoutés dynamiquement avec des méthodes autres que {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}).
+
+```js
+// Lorsqu'elle est appelée en tant qu'écouteur, elle rend l'élément concerné bleu
 function bluify(e) {
-  // Cette proposition est toujours vraie
+  // Toujours vrai
   console.log(this === e.currentTarget);
-
-  // true lorsque currentTarget et target correspondent
-  // au même objet
+  // vrai lorsque currentTarget et target sont le même objet
   console.log(this === e.target);
-
   this.style.backgroundColor = "#A5D9F3";
 }
 
-// On obtient une liste de tous les éléments
-// contenus dans le document
-var elements = document.getElementsByTagName("*");
+// Obtenir une liste de tous les éléments du document
+const elements = document.getElementsByTagName("*");
 
-// On ajout le listener bluify pour réagier au clic
-// Quand on clique sur un élément, il deviendra bleu
-for (var i = 0; i < elements.length; i++) {
-  elements[i].addEventListener("click", bluify, false);
+// Ajouter bluify en tant qu'écouteur de clic afin que lorsque
+// l'élément est cliqué, il devienne bleu
+for (const element of elements) {
+  element.addEventListener("click", bluify);
 }
 ```
 
-### En tant que gestionnaire d'événements _in-line_
+### `this` dans les gestionnaires d'évènements en incise
 
-Lorsque le code est appelé depuis un gestionnaire d'événement « en ligne » (_in-line_), la valeur de `this` correspondra à l'élément du DOM sur lequel on a placé le _listener_. Ainsi :
+Quand le code est appelé depuis un [attribut de gestionnaire d'évènements](/fr/docs/Web/HTML/Reference/Attributes#attributs_de_gestionnaire_dévènements) en incise, son `this` est lié à l'élément DOM sur lequel l'écouteur est placé&nbsp;:
 
-```js
-<button onclick="console.log(this.tagName.toLowerCase());">
-  Afficher this
-</button>
+```html
+<button onclick="alert(this.tagName.toLowerCase());">Afficher this</button>
 ```
 
-montrera le texte `button` lorsqu'on cliquera dessus. Attention, seul le code externe verra la valeur de `this` affectée de cette façon :
+L'alerte ci-dessus affiche `button`. Notez cependant que seul la portée externe a son `this` lié de cette manière&nbsp;:
 
-```js
-<button onclick="console.log((function(){return this})());">
+```html
+<button onclick="alert((function () { return this; })());">
   Afficher le this interne
 </button>
 ```
 
-Ici, on utilise `this` à l'intérieur d'une fonction et il n'est pas défini en amont. Il renvoie donc l'objet global (l'objet `window` pour un navigateur avec du code non-strict).
+Dans ce cas, le paramètre `this` de la fonction interne est lié à `globalThis` (c'est-à-dire l'objet par défaut hors du mode strict où `this` n'est pas passé dans l'appel).
+
+### Méthodes liées dans les classes
+
+Tout comme pour les fonctions régulières, la valeur de `this` dans les méthodes dépend de la manière dont elles sont appelées. Parfois, il est utile de remplacer ce comportement afin que `this` dans les classes fasse toujours référence à l'instance de la classe. Pour ce faire, liez les méthodes de la classe dans le constructeur&nbsp;:
+
+```js
+class Voiture {
+  constructor() {
+    // Lier direAuRevoir mais pas direBonjour pour montrer la différence
+    this.direAuRevoir = this.direAuRevoir.bind(this);
+  }
+
+  direBonjour() {
+    console.log(`Bonjour de ${this.name}`);
+  }
+
+  direAuRevoir() {
+    console.log(`Au revoir de ${this.name}`);
+  }
+
+  get nom() {
+    return "Ferrari";
+  }
+}
+
+class Oiseau {
+  get nom() {
+    return "Kiwi";
+  }
+}
+
+const voiture = new Voiture();
+const oiseau = new Oiseau();
+
+// La valeur de `this` dans les méthodes dépend de leur appelant
+voiture.direBonjour(); // Bonjour de Ferrari
+oiseau.direBonjour = voiture.direBonjour;
+oiseau.direBonjour(); // Bonjour de Kiwi
+
+// Pour les méthodes liées, `this` ne dépend pas de l'appelant
+oiseau.direAuRevoir = voiture.direAuRevoir;
+oiseau.direAuRevoir(); // Au revoir de Ferrari
+```
+
+> [!NOTE]
+> Les classes sont toujours en mode strict. Appeler des méthodes avec un `this` indéfini lève une erreur si la méthode tente d'accéder à des propriétés sur `this`.
+>
+> ```js example-bad
+> const voitureDireBonjour = voiture.direBonjour;
+> voitureDireBonjour(); // TypeError because the 'direBonjour' method tries to access 'this.nom', but 'this' is undefined in strict mode.
+> ```
+
+Notez, cependant, que les méthodes liées automatiquement souffrent du même problème que [l'utilisation des fonctions fléchées pour les propriétés de classe](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions#ne_pas_utiliser_comme_méthodes)&nbsp;: chaque instance de la classe a sa propre copie de la méthode, ce qui augmente l'utilisation de la mémoire. N'utilisez-le que lorsque c'est absolument nécessaire. Vous pouvez également imiter l'implémentation de [`Intl.DateTimeFormat.prototype.format()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/format#utiliser_format_avec_map)&nbsp;: définissez la propriété comme un accesseur qui retourne une fonction liée lorsqu'elle est accédée et la sauvegarde, de sorte que la fonction ne soit créée qu'une seule fois et uniquement lorsque c'est nécessaire.
+
+### `this` dans les instructions `with`
+
+Bien que les instructions {{JSxRef("with")}} soient obsolètes et non disponibles en mode strict, elles constituent toujours une exception aux règles normales de liaison de `this`. Si une fonction est appelée dans une instruction `with` et que cette fonction est une propriété de l'objet de portée, la valeur de `this` est liée à l'objet de portée, comme si le préfixe `obj.` existe.
+
+```js
+const obj = {
+  toto() {
+    return this;
+  },
+};
+
+with (obj) {
+  console.log(toto() === obj); // true
+}
+```
 
 ## Spécifications
 
@@ -413,6 +552,4 @@ Ici, on utilise `this` à l'intérieur d'une fonction et il n'est pas défini en
 ## Voir aussi
 
 - [Le mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode)
-- [this & les prototypes objet](https://github.com/getify/You-Dont-Know-JS/blob/master/this%20&%20object%20prototypes/README.md#you-dont-know-js-this--object-prototypes) de Kyle Simpson sur GitHub (en anglais)
-- [Un article explicatif sur `this` (en anglais)](https://dmitripavlutin.com/gentle-explanation-of-this-in-javascript/)
-- La propriété {{jsxref("globalThis")}} qui permet d'accéder à l'objet global `this`
+- La propriété globale {{JSxRef("globalThis")}}
