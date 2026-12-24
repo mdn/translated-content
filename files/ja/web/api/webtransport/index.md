@@ -7,7 +7,7 @@ l10n:
 
 {{APIRef("WebTransport API")}}{{SecureContext_Header}} {{AvailableInWorkers}}
 
-**`WebTransport`** は{{domxref("WebTransport API", "ウェブトランスポート API", "", "nocode")}} のインターフェイスで、ユーザーエージェントが HTTP/3 サーバーに接続し、単方向または双方向で信頼性のあるトランスポートおよび信頼性のないトランスポートを開始し、接続が不要になった時点で接続を閉じるための機能を提供します。
+**`WebTransport`** は{{domxref("WebTransport API", "ウェブトランスポート API", "", "nocode")}} のインターフェイスで、ユーザーエージェントが HTTP/3 サーバーに接続し、単方向または双方向で信頼性のあるトランスポートと信頼性のないトランスポートを開始し、不要になった接続を閉じるための機能を提供します。
 
 {{InheritanceDiagram}}
 
@@ -30,7 +30,7 @@ l10n:
 - {{domxref("WebTransport.closed", "closed")}} {{ReadOnlyInline}}
   - : トランスポートが閉じられたときに解決する {{jsxref("Promise")}} を返します。
 - {{domxref("WebTransport.congestionControl", "congestionControl")}} {{ReadOnlyInline}}
-  - : データ送信時に、高スループットと低レイテンシーのどちらを推奨するかを示す文字列を返します。
+  - : アプリケーションがデータ送信時に高スループットと短い待ち時間のどちらを優先するかを示す文字列を返します。
 - {{domxref("WebTransport.datagrams", "datagrams")}} {{ReadOnlyInline}}
   - : データグラムの送受信に使用できる {{domxref("WebTransportDatagramDuplexStream")}} インスタンスを返します。
 - {{domxref("WebTransport.draining", "draining")}} {{ReadOnlyInline}}
@@ -52,7 +52,7 @@ l10n:
 ## インスタンスメソッド
 
 - {{domxref("WebTransport.close", "close()")}}
-  - : 進行中のウェブトランスポートセッションが閉じられます。
+  - : 進行中の WebTransport セッションを閉じます。
 - {{domxref("WebTransport.createBidirectionalStream", "createBidirectionalStream()")}}
   - : サーバーとの間でデータの読み書きを行うために使用できる双方向ストリーム ({{domxref("WebTransportBidirectionalStream")}}) を非同期で開きます。
 - {{domxref("WebTransport.createSendGroup", "createSendGroup()")}}
@@ -72,16 +72,16 @@ l10n:
 
 ```js
 async function initTransport(url) {
-  // トランスポートコネクションを初期化
+  // トランスポート接続を初期化
   const transport = new WebTransport(url);
 
-  // ready が履行されるとコネクションが利用できる
+  // ready の履行後に接続を使用
   await transport.ready;
   return transport;
 }
 ```
 
-接続の終了には、{{domxref("WebTransport.closed")}} プロミスが履行されるのを待つことで応答できます。
+{{domxref("WebTransport.closed")}} プロミスが履行されるのを待つことで、接続の終了に対応できます。
 `WebTransport` 操作によって返されるエラーは {{domxref("WebTransportError")}} 型であり、標準の {{domxref("DOMException")}} セットに加えて追加のデータが含まれています。
 
 下記の `closeTransport()` メソッドは、その実装例を示しています。
@@ -89,17 +89,17 @@ async function initTransport(url) {
 
 ```js-nolint
 async function closeTransport(transport) {
-  // コネクションが閉じるのに応答
+  // 接続終了に応答
   try {
     await transport.closed;
-    console.log(`HTTP/3 による ${url} へのコネクションは正常に閉じられました。`);
+    console.log(`The HTTP/3 connection to ${url} closed gracefully.`);
   } catch (error) {
-    console.error(`HTTP/3 による ${url} へのコネクションは ${error} で閉じられました。`);
+    console.error(`The HTTP/3 connection to ${url} closed due to ${error}.`);
   }
 }
 ```
 
-上記の非同期関数については、下記に示すように、自分自身で別の非同期関数内で呼び出すことができます。
+上記の非同期関数は、下記のように別の非同期関数内から呼び出すことができます。
 
 ```js
 // transport を使用
@@ -129,7 +129,7 @@ useTransport(url);
 
 ## 関連情報
 
-- [Using WebTransport](https://developer.chrome.com/docs/capabilities/web-apis/webtransport)
+- [Using WebTransport](https://developer.chrome.com/docs/capabilities/web-apis/webtransport)<sup>(英語)</sup>
 - {{domxref("WebSockets API", "WebSockets API", "", "nocode")}}
 - {{domxref("Streams API", "ストリーム API", "", "nocode")}}
-- [WebTransport over HTTP/3](https://datatracker.ietf.org/doc/html/draft-ietf-webtrans-http3/)
+- [WebTransport over HTTP/3](https://datatracker.ietf.org/doc/html/draft-ietf-webtrans-http3/)<sup>(英語)</sup>
