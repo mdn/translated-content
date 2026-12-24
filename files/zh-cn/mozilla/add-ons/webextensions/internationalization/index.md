@@ -97,7 +97,7 @@ slug: Mozilla/Add-ons/WebExtensions/Internationalization
 "description": "__MSG_extensionDescription__",
 ```
 
-我们在在这里检索到消息字符串依赖于浏览器的语言区域，而不仅仅是一个静态字符串。
+我们在这里检索到消息字符串依赖于浏览器的语言区域，而不仅仅是一个静态字符串。
 
 要这样调用消息字符串，你需要用的方式为：
 
