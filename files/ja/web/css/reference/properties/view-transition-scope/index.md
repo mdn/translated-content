@@ -36,15 +36,15 @@ view-transition-scope: unset;
 
 ## 解説
 
-[ビュー遷移プロセス](/ja/docs/Web/API/View_Transition_API/Using#the_view_transition_process) において、ブラウザーは、`none` 以外の {{cssxref("view-transition-name")}} が設定されている要素のスナップショットを捕捉します。これらのスナップショットは、その後、CSS アニメーションによってアニメーション化されます。
+[ビュー遷移プロセス](/ja/docs/Web/API/View_Transition_API/Using#ビュー遷移のプロセス)において、ブラウザーは、`none` 以外の {{cssxref("view-transition-name")}} が設定されている要素のスナップショットを取得します。これらのスナップショットは、その後、CSS アニメーションでアニメーションします。
 
-このプロセスで発生しうる課題の一つに、ビュー遷移に関与する要素間の名前衝突があります。同じ {{cssxref("view-transition-name")}} を複数の要素に設定することはできません。もし設定してしまった場合、遷移を開始するために {{domxref("Element.startViewTransition()")}} メソッドが呼び出された際、ブラウザーは `InvalidStateError` を発生させます。
+このプロセスで発生しうる課題の一つに、ビュー遷移に関与する要素間の名前衝突があります。同じ {{cssxref("view-transition-name")}} を複数の要素に設定することはできません。設定した場合、遷移を開始するために {{domxref("Element.startViewTransition()")}} メソッドが呼び出された際、ブラウザーは `InvalidStateError` を発生させます。
 
-この問題は、要素に `view-transition-name` を [`match-element`](/ja/docs/Web/CSS/Reference/Properties/view-transition-name#match-element) に設定することで、ブラウザーが内部で一意の名前を自動的に割り当てるようにすることで解決できます。ただし、自分が制御していない異なるソースからのコンポーネントを複数記載している場合、この方法は機能しません。それでも命名上の競合が発生する可能性があります。
+この問題は、要素の `view-transition-name` を [`match-element`](/ja/docs/Web/CSS/Reference/Properties/view-transition-name#match-element) に設定し、ブラウザーに内部的な一意の名前を自動的に割り当てさせることで解決できます。ただし、自分で制御できない異なるソースの複数のコンポーネントを含めている場合、この方法では解決できず、名前の衝突が発生する可能性があります。
 
-`view-transition-scope` プロパティを使用すると、ビュー遷移をその要素の範囲内に制限することができます。要素に `view-transition-scope: all` を設定すると、遷移の範囲がその要素とその子要素に限定されるため、上記の問題を解決するのに使用することができます。
+`view-transition-scope` プロパティを使用すると、ビュー遷移の範囲を要素ごとに分離できます。要素に `view-transition-scope: all` を設定すると、遷移の範囲がその要素とその子要素に限定されるため、上記の問題の解決に役立ちます。
 
-[要素スコープのビュー遷移](/ja/docs/Web/API/View_Transition_API/Using_element-scoped)が開始されるたびに、ブラウザーは遷移のルート要素に対して自動的に `view-transition-scope: all` を設定し、遷移のスコープ内にある要素のみがスナップショットとして取得され、アニメーションするようになります。
+[要素スコープのビュー遷移](/ja/docs/Web/API/View_Transition_API/Using_element-scoped)が開始されるたびに、ブラウザーは遷移のルート要素に `view-transition-scope: all` を自動的に設定します。これにより、遷移の範囲内にある要素のみがスナップショットとして取得され、アニメーションします。
 
 ## 公式定義
 
@@ -56,9 +56,9 @@ view-transition-scope: unset;
 
 ## 例
 
-### `view-transition-scope` を使用してスナップショットを独立化
+### `view-transition-scope` を使用してスナップショットを分離
 
-この例では、`view-transition-scope` を使用して文書スコープのビュー遷移の範囲を限定し、複数の要素で同じ `view-transition-name` を使用することができる方法を示しています。
+この例では、`view-transition-scope` を使用して文書スコープのビュー遷移の範囲を限定し、複数の要素で同じ `view-transition-name` を使用する方法を示します。
 
 #### HTML
 
@@ -67,12 +67,12 @@ HTML は、DOM の更新を制御するための {{htmlelement("button")}} 要�
 ```html live-sample___vt-scope
 <button>DOM を更新</button>
 <section>
-  <div class="change-me"><span>I can change</span></div>
+  <div class="change-me"><span>変更できます</span></div>
   <div class="change-me">
-    <span>I can change</span>
-    <div class="change-me"><span>I can change</span></div>
+    <span>変更できます</span>
+    <div class="change-me"><span>変更できます</span></div>
   </div>
-  <div class="change-me"><span>I can change</span></div>
+  <div class="change-me"><span>変更できます</span></div>
 </section>
 ```
 
@@ -113,7 +113,7 @@ section {
 
 #### JavaScript
 
-このスクリプトは、まずボタンと `<div>` 要素（私たちのコンポーネント）への参照を取得することから始まります。
+このスクリプトは、まずボタンと `<div>` 要素（コンポーネント）への参照を取得します。
 
 ```js live-sample___vt-scope
 const btn = document.querySelector("button");
@@ -125,12 +125,12 @@ const divs = document.querySelectorAll("div");
 ```js live-sample___vt-scope
 function updateDivs() {
   divs.forEach((div) => {
-    if (div.firstElementChild.textContent === "I can change") {
-      div.firstElementChild.textContent = "I have changed";
+    if (div.firstElementChild.textContent === "変更できます") {
+      div.firstElementChild.textContent = "変更しました";
       div.style.color = "white";
       div.style.backgroundColor = "black";
     } else {
-      div.firstElementChild.textContent = "I can change";
+      div.firstElementChild.textContent = "変更できます";
       div.style.color = "black";
       div.style.backgroundColor = "white";
     }
