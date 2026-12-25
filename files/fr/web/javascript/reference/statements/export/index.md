@@ -182,7 +182,7 @@ export { x as v } from "mod";
 export * as ns from "mod";
 ```
 
-Il existe également `export * from "mod"`, bien qu'il n'y ait pas de `import * from "mod"`. Cela ré-exporte toutes les **exports nommés** de `mod` en tant qu'exports nommés du module courant, mais l'export par défaut de `mod` n'est pas ré-exporté. Si deux instructions d'exportation générique ré-exportent implicitement le même nom à partir de liaisons différentes, le nom est ambigu et est omis du namespace du module. Si les deux résolvent la même liaison, il n'y a pas d'ambiguïté. Un export explicite de ce nom prend le pas sur les exports génériques.
+Il existe également `export * from "mod"`, bien qu'il n'y ait pas de `import * from "mod"`. Cela ré-exporte toutes les **exports nommés** de `mod` en tant qu'exports nommés du module courant, mais l'export par défaut de `mod` n'est pas ré-exporté. Si deux instructions d'exportation générique ré-exportent implicitement le même nom à partir de liaisons différentes, le nom est ambigu et est omis de l'espace de noms du module. Si les deux résolvent la même liaison, il n'y a pas d'ambiguïté. Un export explicite de ce nom prend le pas sur les exports génériques.
 
 ```js
 // -- mod1.js --
