@@ -75,7 +75,7 @@ for await (await using x of await y) {
 }
 ```
 
-Tout d'abord, `await y` fait ce à quoi vous vous attendez&nbsp;: nous {{JSxRef("await")}} la promesse `y`, qui est censée se résoudre en un objet que nous itérons. Mettons cette variante de côté.
+Tout d'abord, `await y` fait ce à quoi vous vous attendez&nbsp;: nous attendons ({{JSxRef("await")}}) la promesse `y`, qui est censée se résoudre en un objet que nous itérons. Mettons cette variante de côté.
 
 La boucle {{JSxRef("Statements/for-await...of", "for await...of")}} nécessite que l'objet `y` soit un _async iterable_. Un async iterable possède une méthode `[Symbol.asyncIterator]` qui retourne un _itérateur asynchrone_, dont la méthode `next()` retourne une promesse représentant le résultat. C'est utile lorsque l'itérable ne sait pas quelle est la prochaine valeur, ou même si l'itération est terminée, tant qu'une opération asynchrone n'est pas terminée. (Si `[Symbol.asyncIterator]` est `null` ou `undefined`, la boucle utilise `[Symbol.iterator]` à la place et enveloppe chaque résultat dans une promesse.)
 
