@@ -2,13 +2,13 @@
 title: インポート属性
 slug: Web/JavaScript/Reference/Statements/import/with
 l10n:
-  sourceCommit: 31bad7cd99cccf47f6332b81bbff4371e2bc551f
+  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
 ---
 
 > [!NOTE]
 > この提案の以前のバージョンでは、`assert` キーワードを `with` の代わりに使用していました。アサーション機能は現在では標準ではありません。詳細は[ブラウザー互換性表](#ブラウザーの互換性)を調べてください。
 
-**インポート属性**機能は、モジュールの読み込み方法についてランタイムに、モジュール解決、取得、構文解析、評価などの動作を指示します。[`import`](/ja/docs/Web/JavaScript/Reference/Statements/import) 宣言、[`export...from`](/ja/docs/Web/JavaScript/Reference/Statements/export#re-exporting_aggregating) 宣言、動的 [`import()`](/ja/docs/Web/JavaScript/Reference/Operators/import) で対応しています。
+**インポート属性**機能は、モジュールの[読み込み](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#グラフの読み込み)方法についてランタイムに、モジュール解決、[取得](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#グラフの読み込み)、構文解析、[評価](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#モジュールの評価)などの動作を指示します。[`import`](/ja/docs/Web/JavaScript/Reference/Statements/import) 宣言、[`export...from`](/ja/docs/Web/JavaScript/Reference/Statements/export#再エクスポート_集約) 宣言、動的 [`import()`](/ja/docs/Web/JavaScript/Reference/Operators/import)で対応しています。
 
 属性は、デフォルトのインポート、名前空間のインポートなど、あらゆる種類の `import`/`export from` 文に添付することができます。モジュール指定子文字列に続いて指定し、`with` キーワードを接頭辞として記載します。`import()` と組み合わせて使用する場合、属性は `options` 引数内の `with` プロパティとして指定されます。
 
@@ -53,7 +53,7 @@ export { names } from "module-name" with { key: "data", key2: "data2", /* …, *
 import data from "https://example.com/data.json";
 ```
 
-ウェブ上では、import 文はそれぞれ HTTP リクエストを発生させます。レスポンスは JavaScript 値として準備され、ランタイムによってプログラムで利用できるようになります。例えば、レスポンスは次のように見えます。
+ウェブ上では、キャッシュされていない HTTP URL からモジュールを読み込む場合に HTTP リクエストが発生します。レスポンスは JavaScript 値として準備され、ランタイムによってプログラムで利用できるようになります。例えば、レスポンスは次のように見えます。
 
 ```http
 HTTP/1.1 200 OK
@@ -67,7 +67,7 @@ Content-Type: application/json; charset=utf-8
 インポート属性は、モジュールをどのように検証すべきかを開発者が明示的に指定できるようにすることで、この問題を修正します。
 特に、`type` 属性を使用すると、ファイルが特定のメディア種別で配信されているかどうかを検証でき、異なるメディア種別が使用されていた場合はインポートが失敗します。
 
-例えば、上記のコードを次のように記述することで、期待される種別が `"json"` であることを指定することができ、`text/javascript`（または `application/json` 以外のメディア種別）で配信された場合、インポートは失敗することになります：
+例えば、上記のコードを次のように記述することで、期待される種別が `"json"` であることを指定することができます。`text/javascript`（または `application/json` などの JSON MIME タイプ以外のメディア種別）で配信された場合、インポートは失敗します。
 
 ```js
 import data from "https://example.com/data.json" with { type: "json" };
@@ -76,7 +76,7 @@ import data from "https://example.com/data.json" with { type: "json" };
 `type` 属性を使用すると、モジュールを JSON、CSS、プレーンテキスト（および暗黙的に JavaScript）として配信するように指定します。
 
 その他の属性も対応している可能性があり、[読み込みプロセスの各段階の挙動に影響を与える可能性があります](#import_属性の意図された意味づけ)。
-未知の属性が使用された場合、構文エラーが発生します。
+静的インポートで未知の属性が使用された場合は構文エラーが発生し、動的インポートでは型エラーで拒否されます。
 
 ### 標準属性
 
@@ -94,7 +94,7 @@ HTML 仕様書では、[`type` 属性の値として `"json"`、`"text"`、`"css
 import data from "https://example.com/data.json" with { type: "json" };
 ```
 
-ファイルが `"application/json"` 以外のメディア種別をつけて配信された場合、インポートは失敗します。
+ファイルが JSON MIME タイプ以外のメディア種別で配信された場合、インポートは失敗します。
 
 `type` 属性は、モジュールを取得する方法を変更しますが（ブラウザーは `{{HTTPHeader("Accept")}}: application/json` ヘッダーを付けてリクエストを送信します）、モジュールを解析または評価する方法は変更しません。実行時には、レスポンスの MIME タイプが指定された JSON としてモジュールを構文解析することがすでにわかっています。この属性は、`data.json` モジュールが実際には JSON モジュールであることを事後的に確認するためにのみ使用されます。例えば、レスポンスヘッダーが `Content-Type: text/javascript` に変更された場合、プログラムは上記のエラーと同様のエラーで失敗します。
 
@@ -143,7 +143,7 @@ import text from "https://example.com/file.txt" with { type: "text" };
 
 属性は、モジュール読み込みプロセスの各段階でランタイムの動作を変更することができます。
 
-- 解決: この属性はモジュール指定子（`from` 句の文字列）の一部です。そのため、同じ文字列パスが指定された場合でも、異なる属性によってまったく異なるモジュールが読み込まれる可能性があります。例えば、[TypeScript は resolution-mode 属性に対応しています](https://devblogs.microsoft.com/typescript/announcing-typescript-5-3/#stable-support-resolution-mode-in-import-types)。
+- 解決: 属性はモジュール指定子（`from` 句の文字列）と並んでモジュールリクエストの一部です。そのため、同じ文字列パスが指定された場合でも、異なる属性によってまったく異なるモジュールが読み込まれる可能性があります。例えば、[TypeScript は resolution-mode 属性に対応しています](https://devblogs.microsoft.com/typescript/announcing-typescript-5-3/#stable-support-resolution-mode-in-import-types)。
 
   ```ts
   import type { TypeFromRequire } from "pkg" with {
@@ -185,7 +185,7 @@ import text from "https://example.com/file.txt" with { type: "text" };
 </html>
 ```
 
-ローカルの HTTP サーバーを始めるには（[トラブルシューティング](/ja/docs/Web/JavaScript/Guide/Modules#トラブルシューティング)を参照）、`index.html` ページに移動します。ページに `John` と表示されているはずです。
+ローカルの HTTP サーバーを始めるには（[ウェブ上でのモジュールの使用](/ja/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web)を参照）、`index.html` ページに移動します。ページに `Shilpa` と表示されているはずです。
 
 > [!NOTE]
 > JSON モジュールは、1 つしかデフォルトエクスポートできません。名前付きインポート（`import { name } from "data.json"` など）はできません。
