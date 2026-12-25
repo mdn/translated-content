@@ -3,10 +3,10 @@ title: BigInt.asIntN()
 short-title: asIntN()
 slug: Web/JavaScript/Reference/Global_Objects/BigInt/asIntN
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-**`BigInt.asIntN`** は静的メソッドで、長整数を符号付き整数値に丸め、その値を返します。
+**`BigInt.asIntN()`** は静的メソッドで、長整数の値を下位側の指定されたビット数に切り捨て、符号付き整数としてその値を返します。
 
 {{InteractiveExample("JavaScript デモ: BigInt.asIntN()")}}
 
@@ -14,15 +14,15 @@ l10n:
 const I64_CEIL = 2n ** 63n;
 
 console.log(BigInt.asIntN(64, I64_CEIL - 1n));
-// 9223372036854775807n (2n ** 64n - 1n, the maximum non-wrapping value)
+// 9223372036854775807n (2n ** 63n - 1n, ラップしない最大値)
 console.log(BigInt.asIntN(64, I64_CEIL));
-// -9223372036854775808n (wraps to min value)
+// -9223372036854775808n (最小値にラップ)
 console.log(BigInt.asIntN(64, I64_CEIL + 1n));
-// -9223372036854775807n (min value + 1n)
+// -9223372036854775807n (最小値 + 1n)
 console.log(BigInt.asIntN(64, I64_CEIL * 2n));
-// 0n (wrapped around to zero)
+// 0n (0 にラップ)
 console.log(BigInt.asIntN(64, -I64_CEIL * -42n));
-// 0n (also wraps on negative multiples)
+// 0n (2n ** 64n のより大きな倍数でもラップ)
 ```
 
 ## 構文
@@ -34,13 +34,13 @@ BigInt.asIntN(bits, bigint)
 ### 引数
 
 - `bits`
-  - : 返される長整数に使用可能なビット数。0 から 2<sup>53</sup> - 1 までの整数である必要があります（両端を含む）。
+  - : 返される長整数に使用可能なビット数です。0 から 2<sup>53</sup> - 1 までの整数である必要があります（両端を含む）。
 - `bigint`
-  - : 指定されたビット数に丸める長整数値です。
+  - : 指定されたビット数に切り捨てる長整数値です。
 
 ### 返値
 
-`bigint` を `2 ** bits` で割った剰余の値の符号付き整数です。
+`bigint` を `bits` ビットに切り捨てたビット表現を、符号付き整数として解釈した `BigInt` 値です。
 
 ### 例外
 

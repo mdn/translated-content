@@ -3,10 +3,10 @@ title: Date.prototype.setHours()
 short-title: setHours()
 slug: Web/JavaScript/Reference/Global_Objects/Date/setHours
 l10n:
-  sourceCommit: b3840f6234d24ade72a43171fd6489dd533aaf15
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-**`setFullYear()`** は {{jsxref("Date")}} インスタンスのメソッドで、現地時間に基づき、時、分、秒、ミリ秒を変更します。
+**`setHours()`** は {{jsxref("Date")}} インスタンスのメソッドで、現地時間に基づき、時、分、秒、ミリ秒を変更します。
 
 {{InteractiveExample("JavaScript デモ: Date.prototype.setHours()")}}
 
@@ -15,13 +15,13 @@ const event = new Date("August 19, 1975 23:15:30");
 event.setHours(20);
 
 console.log(event);
-// 予想される結果: "Tue Aug 19 1975 20:15:30 GMT+0200 (CEST)"
+// 予想される結果: Tue Aug 19 1975 20:15:30 GMT+0200 (CEST)
 // メモ: 時間帯は変化します
 
 event.setHours(20, 21, 22);
 
 console.log(event);
-// 予想される結果: "Tue Aug 19 1975 20:21:22 GMT+0200 (CEST)"
+// 予想される結果: Tue Aug 19 1975 20:21:22 GMT+0200 (CEST)
 ```
 
 ## 構文
@@ -54,7 +54,7 @@ setHours(hoursValue, minutesValue, secondsValue, msValue)
 
 指定した値が期待される日付の範囲外の場合、それに応じて `setHours()` が他の引数と {{jsxref("Date")}} オブジェクトの日付情報の更新を試みます。例えば、`secondsValue` に 100 を指定した場合、分に 1 加算 (`minutesValue + 1`) され、秒が 40 になります。
 
-`setHours()` は現地時間を基に動作するため、夏時間 (DST) の境界を越えると、予想外の経過時間が算出されることがあります。例えば、日付の設定によって「春の移行期間（1 時間遅れる）」を跨ぐ場合、新しい日付と古い日付のタイムスタンプの差は、名目上の日数の差に24時間を掛けた値よりも 1 時間少なくなります。逆に、夏時間終了（1 時間進む）の移行期間を越えた場合は、1 時間分多く加算されます。日付を一定の時間分調整する必要がある場合は、{{jsxref("Date/setUTCHours", "setUTCHours()")}} または {{jsxref("Date/setTime", "setTime()")}} を考えてみることを検討してください。
+`setHours()` は現地時間を基に動作するため、夏時間 (DST) の境界を越えると、予想外の経過時間が算出されることがあります。例えば、時刻を設定する際に春の時間変更（時計を 1 時間進める）を跨ぐ場合、新しい日時と古い日時のタイムスタンプの差は、名目上の時刻の差より 1 時間短くなります。逆に、秋の時間変更（時計を 1 時間戻す）を跨ぐ場合は、1 時間多くなります。日付を一定の時間分調整する必要がある場合は、{{jsxref("Date/setUTCHours", "setUTCHours()")}} または {{jsxref("Date/setTime", "setTime()")}} を使用することを検討してください。
 
 新しい現地時刻がオフセットの移行期間内に該当する場合、正確な時刻は `Temporal` の [`disambiguation: "compatible"`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime#現地時間から協定世界時_utc_への変換に伴う曖昧さや不一致) オプションと同じ動作を使用して算出されます。つまり、現地時刻が 2 つの瞬間に該当する場合は、より早い方が選択されます。現地時刻が存在しない場合（ギャップがある場合）、ギャップの期間分だけ先へ進みます。
 

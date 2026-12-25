@@ -3,7 +3,7 @@ title: Intl.supportedValuesOf()
 short-title: supportedValuesOf()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf
 l10n:
-  sourceCommit: 9b917afdc7307c3ad951cb031ca802cbc9fbc373
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Intl.supportedValuesOf()`** は静的メソッドで、この実装で対応している暦、文字列の比較方法、通貨、記数法、単位が格納された配列を返します。
@@ -19,18 +19,23 @@ l10n:
 
 ```js interactive-example
 console.log(Intl.supportedValuesOf("calendar"));
+// 予想される結果: Array ["buddhist", "chinese", …]
 console.log(Intl.supportedValuesOf("collation"));
+// 予想される結果: Array ["compat", "dict", …]
 console.log(Intl.supportedValuesOf("currency"));
+// 予想される結果: Array ["AED", "AFN", …]
 console.log(Intl.supportedValuesOf("numberingSystem"));
+// 予想される結果: Array ["adlm", "ahom", …]
 console.log(Intl.supportedValuesOf("timeZone"));
+// 予想される結果: Array ["Africa/Abidjan", "Africa/Accra", …]
 console.log(Intl.supportedValuesOf("unit"));
-// 予想される結果: Array ['key'] (for each key)
+// 予想される結果: Array ["acre", "bit", …]
 
 try {
   Intl.supportedValuesOf("someInvalidKey");
 } catch (err) {
   console.log(err.toString());
-  // 予想される結果: RangeError: invalid key: "someInvalidKey"
+  // 予想される結果 (Firefox): 'RangeError: invalid key: "someInvalidKey"'
 }
 ```
 
@@ -57,7 +62,7 @@ Intl.supportedValuesOf(key)
 
 #### 対応している暦
 
-次に示すのは、 `calendar` キーでブラウザーが一般的に対応しているすべての値です。これらの値は、 {{jsxref("Intl.DateTimeFormat")}} などのオブジェクトを作成する場合の `calendar` オプションまたは `ca` [Unicode 拡張キー](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_引数)、および {{jsxref("Temporal")}} 日時オブジェクトの作成に使用することができます。このリストは ECMA-402 仕様書で明示的に承認されておるため、すべての実装において一貫性が求められます。
+次に示すのは、 `calendar` キーでブラウザーが一般的に対応しているすべての値です。これらの値は、 {{jsxref("Intl.DateTimeFormat")}} などのオブジェクトを作成する場合の `calendar` オプションまたは `ca` [Unicode 拡張キー](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_引数)、および {{jsxref("Temporal")}} 日時オブジェクトの作成に使用することができます。このリストは ECMA-402 仕様書で明示的に承認されているため、すべての実装において一貫性が求められます。
 
 | 値                 | 説明                                                                                                                                                                                                                                                                                                                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -151,7 +156,7 @@ Intl.supportedValuesOf(key)
 | `adlm`     | Adlam digits                                        | `𞥐𞥑𞥒𞥓𞥔𞥕𞥖𞥗𞥘𞥙` (U+1E950 to U+1E959)                                                                       |
 | `ahom`     | Ahom digits                                         | `𑜰𑜱𑜲𑜳𑜴𑜵𑜶𑜷𑜸𑜹` (U+11730 to U+11739)                                                                       |
 | `arab`     | Arabic-Indic digits                                 | `٠١٢٣٤٥٦٧٨٩` (U+0660 to U+0669)                                                                         |
-| `arabext`  | Extended Arabic-Indic digits                        | `۰۰۱۲۳۴۵۶۷۸۹` (U+06F0 to U+06F9)                                                                        |
+| `arabext`  | Extended Arabic-Indic digits                        | `۰۱۲۳۴۵۶۷۸۹` (U+06F0 to U+06F9)                                                                         |
 | `armn`     | Armenian upper case numerals                        | アルゴリズム                                                                                            |
 | `armnlow`  | Armenian lower case numerals                        | アルゴリズム                                                                                            |
 | `bali`     | Balinese digits                                     | `᭐᭑᭒᭓᭔᭕᭖᭗᭘᭙` (U+1B50 to U+1B59)                                                                         |
@@ -241,6 +246,7 @@ Intl.supportedValuesOf(key)
 | `tibt`     | Tibetan digits                                      | `༠༡༢༣༤༥༦༧༨༩` (U+0F20 to U+0F29)                                                                         |
 | `tirh`     | Tirhuta digits                                      | `𑓐𑓑𑓒𑓓𑓔𑓕𑓖𑓗𑓘𑓙` (U+114D0 to U+114D9)                                                                       |
 | `tnsa`     | Tangsa digits                                       | `𖫀𖫁𖫂𖫃𖫄𖫅𖫆𖫇𖫈𖫉` (U+16AC0 to U+16AC9)                                                                       |
+| `tols`     | Tolong Siki digits                                  | `𑷠𑷡𑷢𑷣𑷤𑷥𑷦𑷧𑷨𑷩` (U+11DE0 to U+11DE9)                                                                       |
 | `vaii`     | Vai digits                                          | `꘠꘡꘢꘣꘤꘥꘦꘧꘨꘩` (U+A620 to U+A629)                                                                         |
 | `wara`     | Warang Citi digits                                  | `𑣠𑣡𑣢𑣣𑣤𑣥𑣦𑣧𑣨𑣩` (U+118E0 to U+118E9)                                                                       |
 | `wcho`     | Wancho digits                                       | `𞋰𞋱𞋲𞋳𞋴𞋵𞋶𞋷𞋸𞋹` (U+1E2F0 to U+1E2F9)                                                                       |

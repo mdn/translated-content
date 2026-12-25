@@ -3,7 +3,7 @@ title: String.prototype.includes()
 short-title: includes()
 slug: Web/JavaScript/Reference/Global_Objects/String/includes
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`includes()`** は {{jsxref("String")}} 値のメソッドで、大文字と小文字を区別して検索を行い、指定された文字列がこの文字列内で見つかるかどうかを判断し、必要に応じて `true` または `false` を返します。
@@ -20,7 +20,7 @@ console.log(
     sentence.includes(word) ? "is" : "is not"
   } in the sentence`,
 );
-// 予想される結果: "The word "fox" is in the sentence"
+// 予想される結果: 'The word "fox" is in the sentence'
 ```
 
 ## 構文
