@@ -36,7 +36,7 @@ Esse atributo precisa ser especificado, exceto para o elemento {{ SVGElement("sv
 
 Os seguintes elementos podem user o atributo witdh
 
-- [Filter primitive elements](/pt-BR/docs/Web/SVG/Reference/Element#filterprimitive) »
+- [Elementos de filtro simples](/pt-BR/docs/Web/SVG/Reference/Element#elementos_de_filtro_simples) »
 - {{ SVGElement("filter") }}
 - {{ SVGElement("foreignObject") }}
 - {{ SVGElement("image") }}
