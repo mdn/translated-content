@@ -3,10 +3,10 @@ title: String.prototype.endsWith()
 short-title: endsWith()
 slug: Web/JavaScript/Reference/Global_Objects/String/endsWith
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 199cd27836629da8adca0fc32d10aefc2ec3ccab
 ---
 
-**`endsWith()`** は {{jsxref("String")}} 値のメソッドで、文字列が引数で指定された文字列で終わるかを判定して `true` か `false` を返します。
+**`endsWith()`** は {{jsxref("String")}} 値のメソッドで、この文字列が指定された文字列の文字で終わるかを判定して `true` か `false` を返します。
 
 {{InteractiveExample("JavaScript デモ: String.prototype.endsWith()")}}
 
@@ -35,7 +35,7 @@ endsWith(searchString, endPosition)
 ### 引数
 
 - `searchString`
-  - : `str` の末尾で検索される文字の集合です。[正規表現](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp#正規表現の特殊な扱い)にすることはできません。正規表現ではない値はすべて文字列に[強制変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)ので、省略したり `undefined` を渡したりすると、`endsWith()` は `"undefined"` という文字列を検索します。これはおそらく望むところではないでしょう。
+  - : この文字列の末尾で検索される文字の集合です。[正規表現](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp#正規表現の特殊な扱い)にすることはできません。正規表現ではない値はすべて文字列に[強制変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)ので、省略したり `undefined` を渡したりすると、`endsWith()` は `"undefined"` という文字列を検索します。これはおそらく望むところではないでしょう。
 - `endPosition` {{optional_inline}}
   - : `searchString` が見つかると期待される末尾の位置（`searchString` の最後の文字 +1 のインデックス）です。既定値は `str.length` です。
 
