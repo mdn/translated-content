@@ -32,13 +32,13 @@ CSS-блоки — это строительные элементы любой �
 
 ### Создание кругов
 
-```html hidden live-sample___Making_circles
+```html hidden live-sample___making_circles
 <div class="fancy">Привет! Я хочу быть эффектным.</div>
 ```
 
 Это одновременно очень просто и очень увлекательно. Свойство {{cssxref("border-radius")}} предназначено для создания скруглённых углов у блоков, но что произойдёт, если размер радиуса равен фактической ширине блока или больше неё?
 
-```css live-sample___Making_circles
+```css live-sample___making_circles
 .fancy {
   /* Внутри круга центрированный текст выглядит красивее. */
   text-align: center;
@@ -78,13 +78,13 @@ CSS-блоки — это строительные элементы любой �
 - На одном блоке можно задать [несколько фонов](/ru/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds). Они накладываются друг на друга, как слои.
 - Фоны могут быть либо сплошными цветами, либо изображениями: сплошной цвет всегда заполняет всю поверхность, а изображения можно масштабировать и позиционировать.
 
-```html hidden live-sample___Backgrounds
+```html hidden live-sample___backgrounds
 <div class="fancy">Привет! Я хочу быть эффектным.</div>
 ```
 
 Хорошо, давайте повеселимся с фонами:
 
-```css live-sample___Backgrounds
+```css live-sample___backgrounds
 .fancy {
   padding: 1em;
   width: 100%;
@@ -127,13 +127,13 @@ CSS-блоки — это строительные элементы любой �
 
 ### Облако
 
-```html hidden live-sample___A_cloud
+```html hidden live-sample___a_cloud
 <div class="fancy">Привет! Я хочу быть эффектным.</div>
 ```
 
 Рассмотрим пример, превратив наш блок в облако:
 
-```css live-sample___A_cloud
+```css live-sample___a_cloud
 .fancy {
   text-align: center;
 
@@ -214,7 +214,7 @@ CSS-блоки — это строительные элементы любой �
 
 Более практичный пример использования псевдоэлементов — создать красивое оформление для HTML-элементов {{HTMLElement('blockquote')}}. Итак, рассмотрим пример с немного другим фрагментом HTML (который даёт нам возможность увидеть, как учитывать при оформлении язык содержимого):
 
-```html live-sample___Blockquote
+```html live-sample___blockquote
 <blockquote>
   People who think they know everything are a great annoyance to those of us who
   do. <i>Isaac Asimov</i>
@@ -227,7 +227,7 @@ CSS-блоки — это строительные элементы любой �
 
 А вот и наши стили:
 
-```css live-sample___Blockquote
+```css live-sample___blockquote
 blockquote {
   min-height: 5em;
   padding: 1em 4em;
@@ -283,13 +283,13 @@ blockquote i {
 
 Итак, если объединить всё это, можно создать замечательный эффект. В какой-то момент такое украшение блока становится вопросом творчества — как в дизайне, так и в техническом использовании свойств CSS. Таким образом можно создавать оптические иллюзии, способные оживить ваши блоки, как в этом примере:
 
-```html hidden live-sample___All_together_and_more
+```html hidden live-sample___all_together_and_more
 <div class="fancy">Привет! Я хочу быть эффектным.</div>
 ```
 
 Давайте создадим эффект частичной падающей тени. Свойство {{cssxref("box-shadow")}} позволяет создать внутреннюю подсветку и плоскую падающую тень, но при небольшой дополнительной работе можно получить более естественную геометрию, используя псевдоэлемент и свойство {{cssxref("rotate")}} — одно из трёх отдельных свойств {{cssxref("transform")}}.
 
-```css live-sample___All_together_and_more
+```css live-sample___all_together_and_more
 .fancy {
   position: relative;
   background-color: #ffffcc;
