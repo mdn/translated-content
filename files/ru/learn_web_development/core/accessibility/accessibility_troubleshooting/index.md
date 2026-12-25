@@ -1,71 +1,78 @@
 ---
-title: Устранение проблем доступности
+title: "Задание: устранение проблем доступности"
+short-title: "Задание: отладка доступности"
 slug: Learn_web_development/Core/Accessibility/Accessibility_troubleshooting
+l10n:
+  sourceCommit: b7f0930346223bb7a1b2e425e7dfdc8be3a4af5d
 ---
 
-{{LearnSidebar}}{{PreviousMenu("Learn_web_development/Core/Accessibility/Mobile", "Learn_web_development/Core/Accessibility")}}
+{{PreviousMenuNext("Learn_web_development/Core/Accessibility/Mobile","Learn_web_development/Core/Design_for_developers", "Learn_web_development/Core/Accessibility")}}
 
-In the assessment for this module, we present to you a simple site with a number of accessibility issues that you need to diagnose and fix.
+В задании этого модуля предлагается простой сайт с рядом проблем доступности, которые нужно диагностировать и исправить.
 
-| Prerequisites: | Basic computer literacy, a basic understanding of HTML, CSS, and JavaScript, an understanding of the [previous articles in the course](/ru/docs/Learn_web_development/Core/Accessibility). |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Objective:     | To test basic knowledge of accessibility fundamentals.                                                                                                                                     |
+## Отправная точка
 
-## Starting point
+Чтобы начать это задание, скачайте [ZIP-архив с файлами примера](https://raw.githubusercontent.com/mdn/learning-area/main/accessibility/assessment-start/assessment-files.zip). Распакуйте его содержимое в новый каталог где-нибудь на локальном компьютере.
 
-To get this assessment started, you should go and grab the [ZIP containing the files that comprise the example](https://github.com/mdn/learning-area/blob/master/accessibility/assessment-start/assessment-files.zip?raw=true). Decompress the contents into a new directory somewhere on your local computer.
-
-The finished assessment site should look like so:
-
-![](assessment-site-finished.png)
-
-You will see some differences/issues with the display of the starting state of the assessment — this is mainly due to the differences in the markup, which in turn cause some styling issues as the CSS is not applied properly. Don't worry — you'll be fixing these problems in the upcoming sections!
-
-## Project brief
-
-For this project, you are presented with a fictional nature site displaying a "factual" article about bears. As it stands, it has a number of accessibility issues — your task is to explore the existing site and fix them to the best of your abilities, answering the questions given below.
-
-### Color
-
-The text is difficult to read because of the current color scheme. Can you do a test of the current color contrast (text/background), report the results of the test, and then fix it by changing the assigned colors?
-
-### Semantic HTML
-
-1. The content is still not very accessible — report on what happens when you try to navigate it using a screenreader.
-2. Can you update the article text to make it easier for screenreader users to navigate?
-3. The navigation menu part of the site (wrapped in `<div class="nav"></div>`) could be made more accessible by putting it in a proper HTML5 semantic element. Which one should it be updated to? Make the update.
+Также можно воспользоваться онлайн-редактором, например [CodePen](https://codepen.io/) или [JSFiddle](https://jsfiddle.net/).
 
 > [!NOTE]
-> You'll need to update the CSS rule selectors that style the tags to their proper equivalents for the semantic headings. Once you add paragraph elements, you'll notice the styling looking better.
+> Если вы застрянете, можно обратиться к нам через один из [каналов связи](/en-US/docs/MDN/Community/Communication_channels) (англ.).
 
-### The images
+## Описание проекта
 
-The images are currently inaccessible to screenreader users. Can you fix this?
+В этом проекте предлагается вымышленный сайт о природе, на котором размещена «познавательная» статья о медведях. В текущем виде у него есть ряд проблем доступности. Задача — изучить существующий сайт, исправить их как можно лучше и ответить на вопросы ниже.
 
-### The audio player
+### Цвет
 
-1. The `<audio>` player isn't accessible to hearing impaired (deaf) people — can you add some kind of accessible alternative for these users?
-2. The `<audio>` player isn't accessible to those using older browsers that don't support HTML5 audio. How can you allow them to still access the audio?
+Текст трудно читать из-за текущей цветовой схемы. Проверьте текущую контрастность цветов (текста и фона), сообщите результаты проверки, а затем исправьте проблему, изменив заданные цвета.
 
-### The forms
+### Семантический HTML
 
-1. The `<input>` element in the search form at the top could do with a label, but we don't want to add a visible text label that would potentially spoil the design and isn't really needed by sighted users. How can you add a label that is only accessible to screenreaders?
-2. The two `<input>` elements in the comment form have visible text labels, but they are not unambiguously associated with their labels — how do you achieve this? Note that you'll need to update some of the CSS rule as well.
+1. Содержимое всё ещё недостаточно доступно. Опишите, что происходит при попытке перемещаться по нему с помощью скринридера.
+2. Можно ли изменить текст статьи так, чтобы пользователям скринридеров было проще по нему перемещаться?
+3. Навигационное меню сайта (обёрнутое в `<div class="nav"></div>`) можно сделать доступнее, поместив его в подходящий семантический элемент HTML. На какой элемент его следует заменить? Внесите это изменение.
 
-### The show/hide comment control
+> [!NOTE]
+> Селекторы в правилах CSS, которые стилизуют теги, нужно будет заменить соответствующими селекторами семантических заголовков. После добавления элементов абзацев вы заметите, что стили выглядят лучше.
 
-The show/hide comment control button is not current keyboard-accessible. Can you make it keyboard accessible, both in terms of focusing it using the tab key, and activating it using the return key?
+### Изображения
 
-### The table
+Сейчас изображения недоступны пользователям скринридеров. Можно ли это исправить?
 
-The data table is not currently very accessible — it is hard for screenreader users to associate data rows and columns together, and the table also has no kind of summary to make it clear what it shows. Can you add some features to your HTML to fix this problem?
+### Аудиоплеер
 
-### Other considerations?
+1. Аудиоплеер `<audio>` недоступен людям с нарушениями слуха (глухим). Можно ли добавить для них какую-нибудь доступную альтернативу?
+2. Аудиоплеер `<audio>` недоступен тем, кто пользуется старыми браузерами без поддержки HTML-аудио. Как позволить им всё же получить доступ к аудио?
 
-Can you list two more ideas for improvements that would make the website more accessible?
+### Формы
 
-## Assessment
+1. Элементу `<input>` в форме поиска вверху страницы не помешала бы подпись, но добавлять видимую текстовую подпись не хочется: она может испортить дизайн, и зрячим пользователям она на самом деле не нужна. Как добавить подпись, доступную только скринридерам?
+2. У двух элементов `<input>` в форме комментария есть видимые текстовые подписи, но они не связаны со своими подписями однозначно. Как этого добиться? Обратите внимание, что также потребуется изменить одно из правил CSS.
 
-If you are following this assessment as part of an organized course, you should be able to give your work to your teacher/mentor for marking. If you are self-learning, then you can get the marking guide fairly easily by asking on the [discussion thread for this exercise](https://discourse.mozilla.org/t/accessibility-troubleshooting-assessment/24691), or in the [#mdn](irc://irc.mozilla.org/mdn) IRC channel on [Mozilla IRC](https://wiki.mozilla.org/IRC). Try the exercise first — there is nothing to be gained by cheating!
+### Кнопка показа и скрытия комментариев
 
-{{PreviousMenu("Learn_web_development/Core/Accessibility/Mobile", "Learn_web_development/Core/Accessibility")}}
+Кнопка показа и скрытия комментариев сейчас недоступна с клавиатуры. Можно ли сделать её доступной с клавиатуры, чтобы на неё можно было перейти клавишей Tab и активировать её клавишей Enter?
+
+### Таблица
+
+Таблица данных сейчас не очень доступна: пользователям скринридеров трудно соотнести строки и столбцы данных, а кроме того, у таблицы нет никакого описания, которое поясняло бы, что в ней показано. Можно ли добавить в HTML какие-нибудь возможности, чтобы решить эту проблему?
+
+### Другие соображения
+
+Можете ли вы предложить ещё две идеи улучшений, которые сделали бы сайт доступнее?
+
+## Пример
+
+Готовый сайт из задания должен выглядеть примерно так:
+
+![Снимок экрана готового сайта из задания с хорошей контрастностью цветов. У поля поиска есть текст-заполнитель и кнопка отправки с надписью «go», но нет видимой подписи.](assessment-site-finished.png)
+
+<details>
+<summary>Нажмите здесь, чтобы показать решение</summary>
+
+Смотрите наш [код готового примера](https://github.com/mdn/learning-area/tree/main/accessibility/assessment-finished).
+
+</details>
+
+{{PreviousMenuNext("Learn_web_development/Core/Accessibility/Mobile","Learn_web_development/Core/Design_for_developers", "Learn_web_development/Core/Accessibility")}}
