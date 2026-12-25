@@ -241,7 +241,7 @@ console.log(gen.next(30));
 // { value: 2, done: false } ; gen n'est pas fermé
 ```
 
-Si l'itérateur sous-jacent n'a pas de méthode `throw()` et que `throw()` du générateur est appelé, `yield*` génère une erreur.
+Si l'itérateur sous-jacent n'a pas de méthode `throw()` et que `throw()` du générateur est appelé, `yield*` lève une erreur.
 
 ```js
 const iterable = {
