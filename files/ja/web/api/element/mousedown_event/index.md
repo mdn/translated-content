@@ -83,7 +83,7 @@ _親である {{domxref("UIEvent")}} および {{domxref("Event")}} から継承
 
 ## 例
 
-例のコードについては [`mousemove` イベント](/ja/docs/Web/API/Element/mousemove_event#examples)を参照してください。
+例のコードについては [`mousemove` イベント](/ja/docs/Web/API/Element/mousemove_event#例)を参照してください。
 
 ## 仕様書
 
