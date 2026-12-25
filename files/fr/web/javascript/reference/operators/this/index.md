@@ -111,7 +111,7 @@ console.log(typeof obtenirThisStrict()); // "undefined"
 En dehors du mode strict, un processus spécial appelé [substitution de `this`](/fr/docs/Web/JavaScript/Reference/Strict_mode#this_sans_substitution) garantit que la valeur de `this` est toujours un objet. Cela signifie&nbsp;:
 
 - Si une fonction est appelée avec `this` défini sur `undefined` ou `null`, `this` est remplacé par {{JSxRef("globalThis")}}.
-- Si la fonction est appelée avec `this` défini sur une valeur primitive, `this` est remplacé par l'objet wrapper de la valeur primitive.
+- Si la fonction est appelée avec `this` défini sur une valeur primitive, `this` est remplacé par l'objet englobant de la valeur primitive.
 
 ```js
 function obtenirThis() {
