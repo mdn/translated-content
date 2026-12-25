@@ -1,39 +1,64 @@
 ---
-title: Основы стилизирования текста и шрифта
+title: Основы стилизации текста и шрифтов
+short-title: Основы текста и шрифтов
 slug: Learn_web_development/Core/Text_styling/Fundamentals
+l10n:
+  sourceCommit: 544ba1de341583a75c4bf8578f6a7dc87203b68c
 ---
 
-{{LearnSidebar}}{{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
+{{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
 
-В данной статье мы начнём путь к овладению стилизацией текста при помощи {{glossary("CSS")}}. Мы подробно изучим основы стилизации текста и шрифта, такие как толщина, начертание, семейство, стенография, выравнивание текста и другие эффекты, а также рассмотрим междустрочный и межбуквенный интервалы.
+В этой статье мы начнём знакомство со стилизацией текста с помощью {{glossary("CSS")}}. Мы подробно разберём основы оформления текста и шрифтов: задание насыщенности, семейства и начертания шрифта, сокращённое свойство `font`, выравнивание текста и дополнительные эффекты, а также межстрочный и межбуквенный интервалы.
 
-| Необходимые знания: | Базовые компьютерные знания, Основы HTML (раздел [Введение в HTML](/ru/docs/conflicting/Learn_web_development/Core/Structuring_content)), основы CSS (раздел [Введение в CSS](/ru/docs/conflicting/Learn_web_development/Core/Styling_basics)). |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Задача:             | Изучить основные свойства и техники, необходимые для стилизации текста на веб-страницах.                                                                                                                                                        |
+<table>
+  <tbody>
+    <tr>
+      <th scope="row">Необходимые знания:</th>
+      <td>
+        <a href="/ru/docs/Learn_web_development/Core/Structuring_content"
+          >Структурирование контента с помощью HTML</a
+        > и
+        <a href="/ru/docs/Learn_web_development/Core/Styling_basics">Основы стилизации в CSS</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Результаты обучения:</th>
+      <td>
+        <ul>
+          <li>Понимание понятий «семейство шрифтов», «стек шрифтов» и «веб-безопасные шрифты».</li>
+          <li>Задание цвета, насыщенности, размера и начертания шрифта.</li>
+          <li>Настройка выравнивания, преобразования регистра и оформления текста.</li>
+          <li>Задание высоты строки (межстрочного интервала).</li>
+          <li>Знакомство с другими свойствами оформления шрифта и текста и мотивация к их дальнейшему изучению.</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-## Что участвует в стилизации текста в CSS?
+## Что входит в стилизацию текста в CSS?
 
-Как вы уже проверили в своей работе с HTML и CSS, текст внутри элемента выкладывается в поле содержимого элемента. Он начинается в левом верхнем углу области содержимого (или в правом верхнем углу, в случае содержимого языка RTL) и течёт к концу строки. Как только он достигает конца, он переходит к следующей строке и продолжает, затем к следующей строке, пока все содержимое не будет помещено в коробку. Текстовое содержимое эффективно ведёт себя как ряд встроенных элементов, размещённых на соседних строках и не создающих разрывы строк до тех пор, пока не будет достигнут конец строки, или если вы не принудите разрыв строки вручную с помощью элемента {{htmlelement("br")}}.
+Текст внутри элемента располагается в его [области содержимого](/ru/docs/Learn_web_development/Core/Styling_basics/Box_model#части_блока). Он начинается в верхнем левом углу области содержимого (или в верхнем правом — для языков с письмом справа налево, RTL) и идёт к концу строки. Достигнув конца, текст переходит на следующую строку и снова заполняет её до конца. Этот процесс повторяется до тех пор, пока всё содержимое не разместится в блоке. По сути, текстовое содержимое ведёт себя как последовательность строчных элементов: оно располагается на строках подряд и не создаёт переносов, пока не достигнет конца строки или пока вы не зададите перенос вручную с помощью элемента {{htmlelement("br")}}.
 
 > [!NOTE]
-> Если приведённый выше абзац оставляет вас в замешательстве, то не имеет значения — вернитесь и просмотрите нашу статью о модели коробки, чтобы освежить теорию модели коробки, прежде чем продолжить.
+> Если предыдущий абзац показался непонятным, ничего страшного — вернитесь к статье [Блочная модель](/ru/docs/Learn_web_development/Core/Styling_basics/Box_model), чтобы освежить теорию блочной модели перед продолжением.
 
-Свойства CSS, используемые для стилизации текста, обычно делятся на две категории, которые мы рассмотрим отдельно в этой статье:
+CSS-свойства для стилизации текста обычно делятся на две категории, которые мы рассмотрим в этой статье по отдельности:
 
-- **Font styles**: Свойства, влияющие на шрифт, применяемый к тексту, влияющие на то, какой шрифт применяется, насколько он велик, является ли он полужирным, курсивным и т. д.
-- **Text layout styles**: Свойства, влияющие на интервал и другие особенности компоновки текста, позволяющие манипулировать, например, пространством между строками и буквами, а также тем, как текст выравнивается в поле содержимого.
+- **Стили шрифта**: свойства, влияющие на сам шрифт текста — например, какой шрифт применяется, каков его размер, является ли он полужирным, курсивным и т. д.
+- **Стили раскладки текста**: свойства, влияющие на интервалы и другие параметры расположения текста, позволяющие управлять, например, расстоянием между строками и буквами, а также выравниванием текста внутри области содержимого.
 
 > [!NOTE]
-> Имейте в виду, что текст внутри элемента все затронуты как одна единая сущность. Вы не можете выбирать и стилизовать подразделы текста, если вы не обернёте их в соответствующий элемент (например, {{htmlelement ("span")}} или {{htmlelement ("strong")}}), или использовать текстовый псевдоэлемент, такой как ::first-letter (выделяет первую букву текста элемента),:: first-line (выделяет первую строку текста элемента) или ::selection (выделяет текст, выделенный в данный момент курсором.)
+> Имейте в виду, что текст внутри элемента стилизуется как единое целое. Нельзя выбрать и оформить отдельный фрагмент текста, если только вы не обернёте его в подходящий элемент (например, {{htmlelement("span")}} или {{htmlelement("strong")}}) или не воспользуетесь текстовым псевдоэлементом, таким как {{cssxref("::first-letter")}} (выбирает первую букву текста элемента), {{cssxref("::first-line")}} (выбирает первую строку текста элемента) или {{cssxref("::selection")}} (выбирает текст, выделенный пользователем в данный момент).
 
 ## Шрифты
 
-Давайте сразу перейдём к рассмотрению свойств для стилизации шрифтов. В этом примере мы применим некоторые различные свойства CSS к одному и тому же образцу HTML, который выглядит следующим образом:
+Рассмотрим свойства стилизации шрифта. В этом примере мы будем применять различные CSS-свойства к следующему HTML-фрагменту:
 
-```html
+```html live-sample___0unstyled live-sample___1color live-sample___2fonts live-sample___3font-style live-sample___4shadows live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 <h1>Tommy the cat</h1>
 
-<p>Well I remember it as though it were a meal ago...</p>
+<p>Well I remember it as though it were a meal ago…</p>
 
 <p>
   Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
@@ -44,242 +69,290 @@ slug: Learn_web_development/Core/Text_styling/Fundamentals
 </p>
 ```
 
-You can find the [finished example on GitHub](https://mdn.github.io/learning-area/css/styling-text/fundamentals/) (see also [the source code](https://github.com/mdn/learning-area/blob/master/css/styling-text/fundamentals/index.html).)
+### Цвет
 
-### Color
+Свойство {{cssxref("color")}} задаёт цвет переднего плана выбранных элементов — обычно это цвет текста, но оно также влияет и на некоторые другие детали, например на подчёркивание или надчёркивание, добавленные с помощью свойства {{cssxref("text-decoration")}}.
 
-The {{cssxref("color")}} property sets the color of the foreground content of the selected elements (which is usually the text, but can also include a couple of other things, such as an underline or overline placed on text using the {{cssxref("text-decoration")}} property).
+Свойство `color` принимает любое [значение цвета в CSS](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#цвет), например:
 
-`color` can accept any [CSS color unit](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#colors), for example:
-
-```css
+```css live-sample___1color live-sample___2fonts live-sample___3font-style live-sample___4shadows live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 p {
   color: red;
 }
 ```
 
-This will cause the paragraphs to become red, rather than the standard browser default black, like so:
+В результате абзацы станут красными вместо стандартного чёрного цвета по умолчанию:
 
-```html hidden
-<h1>Tommy the cat</h1>
+{{ EmbedLiveSample('1color', '100%', 230) }}
 
-<p>Well I remember it as though it were a meal ago...</p>
+### Семейства шрифтов
 
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
-
-{{ EmbedLiveSample('Color', '100%', 230) }}
-
-### Font families
-
-To set a different font on your text, you use the {{cssxref("font-family")}} property — this allows you to specify a font (or list of fonts) for the browser to apply to the selected elements. The browser will only apply a font if it is available on the machine the website is being accessed on; if not, it will just use a browser [default font](#default_fonts). A simple example looks like so:
+Чтобы задать для текста другой шрифт, используется свойство {{cssxref("font-family")}} — оно позволяет указать шрифт (или список шрифтов), который браузер должен применить к выбранным элементам. Браузер применит шрифт только в том случае, если он установлен на устройстве пользователя; в противном случае будет использован [шрифт по умолчанию](#шрифты_по_умолчанию). Простой пример выглядит так:
 
 ```css
 p {
-  font-family: arial;
+  font-family: "Arial";
 }
 ```
 
-This would make all paragraphs on a page adopt the arial font, which is found on any computer.
-
-#### Web safe fonts
-
-Speaking of font availability, there are only a certain number of fonts that are generally available across all systems and can therefore be used without much worry. These are the so-called **web safe fonts**.
-
-Most of the time, as web developers we want to have more specific control over the fonts used to display our text content. The problem is to find a way to know which font is available on the computer used to see our web pages. There is no way to know this in every case, but the web safe fonts are known to be available on nearly all instances of the most used operating systems (Windows, macOS, the most common Linux distributions, Android, and iOS).
-
-The list of actual web safe fonts will change as operating systems evolve, but it's reasonable to consider the following fonts web safe, at least for now (many of them have been popularized thanks to the Microsoft _[Core fonts for the Web](https://en.wikipedia.org/wiki/Core_fonts_for_the_Web)_ initiative in the late 90s and early 2000s):
-
-| Name            | Generic type | Notes                                                                                                                                                                                                                                             |
-| --------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Arial           | sans-serif   | It's often considered best practice to also add _Helvetica_ as a preferred alternative to _Arial_ as, although their font faces are almost identical, _Helvetica_ is considered to have a nicer shape, even if _Arial_ is more broadly available. |
-| Courier New     | monospace    | Some OSes have an alternative (possibly older) version of the _Courier New_ font called _Courier_. It's considered best practice to use both with _Courier New_ as the preferred alternative.                                                     |
-| Georgia         | serif        |                                                                                                                                                                                                                                                   |
-| Times New Roman | serif        | Some OSes have an alternative (possibly older) version of the _Times New Roman_ font called _Times_. It's considered best practice to use both with _Times New Roman_ as the preferred alternative.                                               |
-| Trebuchet MS    | sans-serif   | You should be careful with using this font — it isn't widely available on mobile OSes.                                                                                                                                                            |
-| Verdana         | sans-serif   |                                                                                                                                                                                                                                                   |
+Это правило применит ко всем абзацам на странице шрифт Arial, который есть практически на любом компьютере.
 
 > [!NOTE]
-> Among various resources, the [cssfontstack.com](http://www.cssfontstack.com/) website maintains a list of web safe fonts available on Windows and macOS operating systems, which can help you make your decision about what you consider safe for your usage.
+> Интерактивный урок Scrimba [Web-safe fonts (англ.)](https://scrimba.com/learn-html-and-css-c0p/~01r?via=mdn) <sup>[_партнёр MDN по обучению_](/ru/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> наглядно объясняет, почему шрифты важны, что такое веб-безопасные шрифты и как задавать шрифты в CSS, а также предлагает практическое задание для проверки знаний.
+
+#### Веб-безопасные шрифты
+
+Говоря о доступности шрифтов, лишь ограниченное их число установлено практически на всех системах и может использоваться без особых опасений. Такие шрифты называют **веб-безопасными шрифтами** (*web safe fonts*).
+
+Чаще всего веб-разработчики хотят точнее контролировать, какими именно шрифтами отображается текстовое содержимое. Проблема в том, чтобы знать, какие шрифты доступны на компьютере, с которого открывается веб-страница. В общем случае гарантировать это невозможно, однако веб-безопасные шрифты гарантированно присутствуют почти во всех установках наиболее распространённых операционных систем (Windows, macOS, популярных дистрибутивов Linux, Android и iOS).
+
+Список актуальных веб-безопасных шрифтов меняется по мере развития операционных систем, но по крайней мере сейчас к ним разумно относить следующие шрифты (многие из них стали популярны благодаря инициативе Microsoft _[Core fonts for the Web](https://ru.wikipedia.org/wiki/Core_fonts_for_the_Web)_ в конце 1990-х и начале 2000-х годов):
+
+<table class="standard-table no-markdown">
+  <thead>
+    <tr>
+      <th scope="col">Название</th>
+      <th scope="col">Общий тип</th>
+      <th scope="col">Примечания</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Arial</td>
+      <td>sans-serif</td>
+      <td>
+        Часто считается хорошей практикой добавлять <em>Helvetica</em> как
+        предпочтительную альтернативу <em>Arial</em>: хотя их начертания почти
+        идентичны, считается, что <em>Helvetica</em> имеет более аккуратные
+        формы, пусть <em>Arial</em> и распространён шире.
+      </td>
+    </tr>
+    <tr>
+      <td>Courier New</td>
+      <td>monospace</td>
+      <td>
+        В некоторых ОС есть альтернативная (возможно, более старая) версия
+        шрифта <em>Courier New</em> под названием <em>Courier</em>. Хорошей
+        практикой считается указывать оба варианта, отдавая предпочтение
+        <em>Courier New</em>.
+      </td>
+    </tr>
+    <tr>
+      <td>Georgia</td>
+      <td>serif</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Times New Roman</td>
+      <td>serif</td>
+      <td>
+        В некоторых ОС есть альтернативная (возможно, более старая) версия
+        шрифта <em>Times New Roman</em> под названием <em>Times</em>. Хорошей
+        практикой считается указывать оба варианта, отдавая предпочтение
+        <em>Times New Roman</em>.
+      </td>
+    </tr>
+    <tr>
+      <td>Trebuchet MS</td>
+      <td>sans-serif</td>
+      <td>
+        Этот шрифт следует использовать с осторожностью — он не получил
+        широкого распространения в мобильных ОС.
+      </td>
+    </tr>
+    <tr>
+      <td>Verdana</td>
+      <td>sans-serif</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 > [!NOTE]
-> There is a way to download a custom font along with a webpage, to allow you to customize your font usage in any way you want: **web fonts**. This is a little bit more complex, and we will be discussing this in a [separate article](/ru/docs/Learn_web_development/Core/Text_styling/Web_fonts) later on in the module.
+> Существует способ загружать пользовательский шрифт вместе с веб-страницей, чтобы оформлять текст так, как вам хочется, — **веб-шрифты**. Эта тема немного сложнее, и мы рассмотрим её в [отдельной статье](/ru/docs/Learn_web_development/Core/Text_styling/Web_fonts) далее в этом модуле.
 
-#### Default fonts
+#### Шрифты по умолчанию
 
-CSS defines five generic names for fonts: `serif`, `sans-serif`, `monospace`, `cursive` and `fantasy`. Those are very generic and the exact font face used when using those generic names is up to each browser and can vary for each operating system they are running on. It represents a _worst case scenario_ where the browser will try to do its best to provide at least a font that looks appropriate. `serif`, `sans-serif` and `monospace` are quite predictable and should provide something reasonable. On the other hand, `cursive` and `fantasy` are less predictable and we recommend using them very carefully, testing as you go.
+CSS определяет пять обобщённых (родовых) имён семейств шрифтов: `serif`, `sans-serif`, `monospace`, `cursive` и `fantasy`. Они очень общие, и конкретная гарнитура, выбранная для каждого из них, может различаться в зависимости от браузера и операционной системы. Это своеобразный _резервный вариант_, когда браузер старается подобрать наиболее подходящий шрифт. Семейства `serif`, `sans-serif` и `monospace` довольно предсказуемы и обычно дают приемлемый результат. Напротив, `cursive` и `fantasy` менее предсказуемы, поэтому мы рекомендуем использовать их очень осторожно и обязательно тестировать отображение.
 
-The five names are defined as follows:
+Эти пять имён определяются следующим образом:
 
-| Term         | Definition                                                                                                           | Example             |
-| ------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `serif`      | Fonts that have serifs (the flourishes and other small details you see at the ends of the strokes in some typefaces) | My big red elephant |
-| `sans-serif` | Fonts that don't have serifs.                                                                                        | My big red elephant |
-| `monospace`  | Fonts where every character has the same width, typically used in code listings.                                     | My big red elephant |
-| `cursive`    | Fonts that are intended to emulate handwriting, with flowing, connected strokes.                                     | My big red elephant |
-| `fantasy`    | Fonts that are intended to be decorative.                                                                            | My big red elephant |
+<table class="standard-table no-markdown">
+  <thead>
+    <tr>
+      <th scope="col">Термин</th>
+      <th scope="col">Определение</th>
+      <th scope="col">Пример</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>serif</code></td>
+      <td>
+        Шрифты с засечками (небольшими декоративными штрихами на концах
+        основных линий символов, характерными для антиквенных гарнитур).
+      </td>
+      <td id="serif-example">
+        <pre class="brush: html hidden">My big red elephant</pre>
+        <pre class="brush: css hidden">
+body {
+  font-family: serif;
+}</pre
+        >
+        {{EmbedLiveSample("serif-example", 100, 60)}}
+      </td>
+    </tr>
+    <tr>
+      <td><code>sans-serif</code></td>
+      <td>Шрифты без засечек (гротески).</td>
+      <td id="sans-serif-example">
+        <pre class="brush: html hidden">My big red elephant</pre>
+        <pre class="brush: css hidden">
+body {
+  font-family: sans-serif;
+}</pre
+        >
+        {{EmbedLiveSample("sans-serif-example", 100, 60)}}
+      </td>
+    </tr>
+    <tr>
+      <td><code>monospace</code></td>
+      <td>
+        Моноширинные шрифты, в которых каждый символ имеет одинаковую ширину;
+        обычно используются для листингов кода.
+      </td>
+      <td id="monospace-example">
+        <pre class="brush: html hidden">My big red elephant</pre>
+        <pre class="brush: css hidden">
+body {
+  font-family: monospace;
+}</pre
+        >
+        {{EmbedLiveSample("monospace-example", 100, 60)}}
+      </td>
+    </tr>
+    <tr>
+      <td><code>cursive</code></td>
+      <td>
+        Рукописные шрифты, имитирующие письмо от руки плавными связанными
+        штрихами.
+      </td>
+      <td id="cursive-example">
+        <pre class="brush: html hidden">My big red elephant</pre>
+        <pre class="brush: css hidden">
+body {
+  font-family: cursive;
+}</pre
+        >
+        {{EmbedLiveSample("cursive-example", 100, 60)}}
+      </td>
+    </tr>
+    <tr>
+      <td><code>fantasy</code></td>
+      <td>Декоративные шрифты.</td>
+      <td id="fantasy-example">
+        <pre class="brush: html hidden">My big red elephant</pre>
+        <pre class="brush: css hidden">
+body {
+  font-family: fantasy;
+}</pre
+        >
+        {{EmbedLiveSample("fantasy-example", 100, 60)}}
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-#### Font stacks
+#### Стеки шрифтов
 
-Since you can't guarantee the availability of the fonts you want to use on your webpages (even a web font _could_ fail for some reason), you can supply a **font stack** so that the browser has multiple fonts it can choose from. This simply involves a `font-family` value consisting of multiple font names separated by commas, e.g.
+Поскольку невозможно гарантировать доступность нужного шрифта на каждой веб-странице (даже загрузка веб-шрифта _может_ по какой-то причине не удаться), стоит указывать **стек шрифтов** (*font stack*), чтобы у браузера был выбор из нескольких вариантов. Для этого в значении `font-family` перечисляют несколько имён шрифтов через запятую, например:
 
 ```css
 p {
-  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-family: "Trebuchet MS", "Verdana", sans-serif;
 }
 ```
 
-In such a case, the browser starts at the beginning of the list and looks to see if that font is available on the machine. If it is, it applies that font to the selected elements. If not, it moves on to the next font, and so on.
+В таком случае браузер начинает с начала списка и проверяет, установлен ли первый шрифт на устройстве. Если да, он применяется к выбранным элементам. Если нет — браузер переходит к следующему шрифту и так далее.
 
-It is a good idea to provide a suitable generic font name at the end of the stack so that if none of the listed fonts are available, the browser can at least provide something approximately suitable. To emphasise this point, paragraphs are given the browser's default serif font if no other option is available — which is usually Times New Roman — this is no good for a sans-serif font!
+Хорошая практика — указывать подходящее обобщённое имя семейства в конце стека, чтобы при отсутствии всех перечисленных шрифтов браузер мог подобрать хотя бы примерно похожую замену. Например, если не указать резервный вариант, абзацы получат шрифт браузера с засечками по умолчанию (обычно Times New Roman), что совсем не подойдёт для макета со шрифтом без засечек!
 
 > [!NOTE]
-> Font names that have more than one word — like `Trebuchet MS` — need to be surrounded by quotes, for example `"Trebuchet MS"`.
+> Хотя названия семейств шрифтов с пробелами, такие как `Trebuchet MS`, допускается указывать без кавычек, во избежание ошибок экранирования рекомендуется заключать в кавычки любые названия, содержащие пробелы, цифры или знаки пунктуации (кроме дефисов).
 
-#### A font-family example
+> [!WARNING]
+> Любое название семейства шрифтов, которое может быть ошибочно принято за обобщённое имя семейства или глобальное ключевое слово CSS, обязательно должно быть заключено в кавычки. Хотя имена семейств могут записываться как {{cssxref("custom-ident")}} или {{cssxref("string")}}, названия, совпадающие с глобальными значениями свойств CSS (например, `initial` или `inherit`) или с обобщёнными именами семейств (например, `sans-serif` или `fantasy`), необходимо указывать в кавычках. В противном случае браузер воспримет их как соответствующее ключевое слово CSS или родовое семейство. При использовании именно в качестве ключевых слов обобщённые имена семейств — `serif`, `sans-serif`, `monospace`, `cursive` и `fantasy` — а также глобальные ключевые слова CSS **нельзя** заключать в кавычки, поскольку строки не интерпретируются как ключевые слова CSS.
 
-Let's add to our previous example, giving the paragraphs a sans-serif font:
+#### Пример использования `font-family`
 
-```css
+Дополним наш предыдущий пример, задав абзацам шрифт без засечек:
+
+```css live-sample___2fonts live-sample___3font-style live-sample___4shadows live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 p {
   color: red;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: "Helvetica", "Arial", sans-serif;
 }
 ```
 
-This gives us the following result:
+Вот какой результат мы получим:
 
-```html hidden
-<h1>Tommy the cat</h1>
+{{ EmbedLiveSample('2fonts', '100%', 220) }}
 
-<p>Well I remember it as though it were a meal ago...</p>
+### Размер шрифта
 
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
+В статье предыдущего модуля [Значения и единицы измерения в CSS](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units) мы рассмотрели единицы длины и размера. Размер шрифта (задаваемый свойством {{cssxref("font-size")}}) может принимать значения в большинстве этих единиц (а также в других, например в [процентах](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#проценты)); тем не менее чаще всего для задания размера текста используются следующие единицы:
 
-{{ EmbedLiveSample('A_font-family_example', '100%', 220) }}
+- `px` (пиксели): высота текста в пикселях. Это абсолютная единица — она даёт одинаковое итоговое вычисленное значение размера шрифта на странице практически в любых условиях.
+- `em`: относительная единица длины, зависящая от размера шрифта. При использовании для `font-size` значение `1em` равно вычисленному размеру шрифта родительского элемента, поэтому вложенные значения `em` перемножаются. Например, если вложить один элемент в другой и задать обоим `font-size: 1.2em`, итоговый размер шрифта внутреннего элемента окажется в 1,44 раза больше размера шрифта родителя внешнего элемента. Для всех остальных свойств `1em` равно собственному вычисленному размеру шрифта элемента, благодаря чему такие величины, как `padding`, `margin` и `width`, масштабируются вместе с текстом элемента.
+- `rem`: работает так же, как `em`, за исключением того, что `1rem` равен размеру шрифта корневого элемента документа (то есть {{htmlelement("html")}}), а не родительского элемента. Это значительно упрощает расчёты размеров шрифтов.
 
-### Font size
+Свойство `font-size` элемента наследуется от его родительского элемента. Всё начинается с корневого элемента документа — {{htmlelement("html")}}, стандартный `font-size` которого в браузерах равен `16px`. Любой абзац (или другой элемент, для которого браузер не задаёт особый размер) внутри корневого элемента получит итоговый размер `16px`. У других элементов размер по умолчанию может отличаться: например, для элемента {{htmlelement("Heading_Elements", "h1")}} по умолчанию задан размер `2em`, что даёт итоговые `32px`.
 
-In our previous module's [CSS values and units](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units) article, we reviewed length and size units. Font size (set with the {{cssxref("font-size")}} property) can take values measured in most of these units (and others, such as [percentages](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#percentages)), however the most common units you'll use to size text are:
-
-- `px` (pixels): The number of pixels high you want the text to be. This is an absolute unit — it results in the same final computed value for the font on the page in pretty much any situation.
-- `em`s: 1 `em` is equal to the font size set on the parent element of the current element we are styling (more specifically, the width of a capital letter M contained inside the parent element.) This can become tricky to work out if you have a lot of nested elements with different font sizes set, but it is doable, as you'll see below. Why bother? It is quite natural once you get used to it, and you can use `em` to size everything, not just text. You can have an entire website sized using `em`, which makes maintenance easy.
-- `rem`s: These work just like `em`, except that 1 `rem` is equal to the font size set on the root element of the document (i.e. {{htmlelement("html")}}), not the parent element. This makes doing the maths to work out your font sizes much easier, although if you want to support really old browsers, you might struggle — `rem` is not supported in Internet Explorer 8 and below.
-
-The `font-size` of an element is inherited from that element's parent element. This all starts with the root element of the entire document — {{htmlelement("html")}} — the `font-size` of which is set to 16`px` as standard across browsers. Any paragraph (or another element that doesn't have a different size set by the browser) inside the root element will have a final size of 16 `px`. Other elements may have different default sizes, for example an {{htmlelement("h1")}} element has a size of 2 `em` set by default, so it will have a final size of 32 `px`.
-
-Things become more tricky when you start altering the font size of nested elements. For example, if you had an {{htmlelement("article")}} element in your page, and set its `font-size` to 1.5 `em` (which would compute to 24 `px` final size), and then wanted the paragraphs inside the `<article>` elements to have a computed font size of 20 `px`, what `em` value would you use?
+Расчёты усложняются, когда вы начинаете менять размер шрифта у вложенных элементов. Допустим, на странице есть элемент {{htmlelement("article")}} со значением `font-size: 1.5em` (в итоге `24px`), и вы хотите, чтобы абзацы внутри `<article>` имели вычисленный размер шрифта `20px`. Какое значение в `em` нужно задать?
 
 ```html
-<!-- document base font-size is 16px -->
+<!-- базовый font-size документа равен 16px -->
 <article>
-  <!-- If my font-size is 1.5em -->
-  <p>My paragraph</p>
-  <!-- How do I compute to 20px font-size? -->
+  <!-- Если мой font-size равен 1.5em -->
+  <p>Мой абзац</p>
+  <!-- Как получить вычисленный размер шрифта 20px? -->
 </article>
 ```
 
-You would need to set its `em` value to 20/24, or 0.83333333 `em`. The maths can be complicated, so you need to be careful about how you style things. It is best to use `rem` where you can, to keep things simple, and avoid setting the `font-size` of container elements where possible.
+Придётся задать значение 20/24, то есть `0.83333333em`. Такие вычисления быстро становятся запутанными, поэтому со стилями нужно быть внимательнее. Чтобы не усложнять код, лучше по возможности использовать `rem` и избегать задания `font-size` на элементах-контейнерах.
 
-#### A simple sizing example
+### Начертание, насыщенность, регистр и оформление текста
 
-When sizing your text, it is usually a good idea to set the base `font-size` of the document to 10 `px`, so that then the maths is a lot easier to work out — required `(r)em` values are then the pixel font size divided by 10, not 16. After doing that, you can easily size the different types of text in your document to what you want. It is a good idea to list all your `font-size` rulesets in a designated area in your stylesheet, so they are easy to find.
+CSS предоставляет четыре основных свойства для изменения визуального выделения и акцента текста:
 
-Our new result is like so:
+- {{cssxref("font-style")}}: включает или отключает курсивное начертание. Возможные значения (обычно это свойство требуется редко — в основном, чтобы отключить уже заданный курсив):
+  - `normal`: задаёт обычное (прямое) начертание текста (отключает курсив).
+  - `italic`: применяет курсивную версию шрифта, если она доступна; иначе имитирует курсив наклонным начертанием (`oblique`).
+  - `oblique`: применяет наклонную версию шрифта, созданную искусственным наклоном обычного начертания.
 
-```html hidden
-<h1>Tommy the cat</h1>
+- {{cssxref("font-weight")}}: задаёт насыщенность (жирность) текста. У этого свойства множество значений на случай, если у гарнитуры есть разные начертания (_-light_, _-normal_, _-bold_, _-extrabold_, _-black_ и т. д.), но на практике чаще всего используются только `normal` и `bold`:
+  - `normal`, `bold`: обычная и полужирная насыщенность шрифта.
+  - `lighter`, `bolder`: делает текущий элемент на одну ступень тоньше или жирнее по сравнению с родительским элементом.
+  - `100` – `900`: числовые значения насыщенности, обеспечивающие более тонкий контроль, чем ключевые слова выше.
 
-<p>Well I remember it as though it were a meal ago...</p>
+- {{cssxref("text-transform")}}: позволяет преобразовывать регистр текста. Доступные значения:
+  - `none`: отменяет любые преобразования.
+  - `uppercase`: переводит весь текст в ПРОПИСНЫЕ (заглавные) буквы.
+  - `lowercase`: переводит весь текст в строчные буквы.
+  - `capitalize`: делает первую букву каждого слова заглавной.
+  - `full-width`: преобразует все глифы так, чтобы они вписывались в квадрат фиксированной ширины, подобно моноширинному шрифту — это позволяет выравнивать, например, латинские символы в одном ряду с иероглифами восточноазиатских языков (китайского, японского, корейского).
 
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
+- {{cssxref("text-decoration")}}: добавляет или убирает декоративные линии у текста (чаще всего используется для отмены стандартного подчёркивания у ссылок при их стилизации). Доступные значения:
+  - `none`: убирает любое имеющееся оформление текста.
+  - `underline`: подчёркивает текст.
+  - `overline`: добавляет линию над текстом.
+  - `line-through`: перечёркивает текст.
 
-```css
-html {
-  font-size: 10px;
-}
+  Обратите внимание, что {{cssxref("text-decoration")}} может принимать несколько значений сразу, если нужно применить несколько линий одновременно, например `text-decoration: underline overline`. Кроме того, {{cssxref("text-decoration")}} является сокращённым свойством для {{cssxref("text-decoration-line")}}, {{cssxref("text-decoration-style")}} и {{cssxref("text-decoration-color")}}. Комбинируя их значения, можно создавать выразительные эффекты, например: `text-decoration: line-through red wavy`.
 
-h1 {
-  font-size: 5rem;
-}
+Добавим несколько из этих свойств в наш пример:
 
-p {
-  font-size: 1.5rem;
-  color: red;
-  font-family: Helvetica, Arial, sans-serif;
-}
-```
-
-{{ EmbedLiveSample('A_simple_sizing_example', '100%', 260) }}
-
-### Font style, font weight, text transform, and text decoration
-
-CSS provides four common properties to alter the visual weight/emphasis of text:
-
-- {{cssxref("font-style")}}: Used to turn italic text on and off. Possible values are as follows (you'll rarely use this, unless you want to turn some italic styling off for some reason):
-  - `normal`: Sets the text to the normal font (turns existing italics off.)
-  - `italic`: Sets the text to use the _italic version of the font_ if available; if not available, it will simulate italics with oblique instead.
-  - `oblique`: Sets the text to use a simulated version of an italic font, created by slanting the normal version.
-
-- {{cssxref("font-weight")}}: Sets how bold the text is. This has many values available in case you have many font variants available (such as _-light_, _-normal_, _-bold_, _-extrabold_, _-black_, etc.), but realistically you'll rarely use any of them except for `normal` and `bold`:
-  - `normal`, `bold`: Normal and **bold** font weight
-  - `lighter`, `bolder`: Sets the current element's boldness to be one step lighter or heavier than its parent element's boldness.
-  - `100`–`900`: Numeric boldness values that provide finer grained control than the above keywords, if needed.
-
-- {{cssxref("text-transform")}}: Allows you to set your font to be transformed. Values include:
-  - `none`: Prevents any transformation.
-  - `uppercase`: Transforms all text to capitals.
-  - `lowercase`: Transforms all text to lower case.
-  - `capitalize`: Transforms all words to have the first letter capitalized.
-  - `full-width`: Transforms all glyphs to be written inside a fixed-width square, similar to a monospace font, allowing aligning of e.g. Latin characters along with Asian language glyphs (like Chinese, Japanese, Korean).
-
-- {{cssxref("text-decoration")}}: Sets/unsets text decorations on fonts (you'll mainly use this to unset the default underline on links when styling them.) Available values are:
-  - `none`: Unsets any text decorations already present.
-  - `underline`: **Underlines the text**.
-  - `overline`: Gives the text an overline.
-  - `line-through`: Puts a ~~strikethrough over the text~~.
-
-  You should note that {{cssxref("text-decoration")}} can accept multiple values at once, if you want to add multiple decorations simultaneously, for example `text-decoration: underline overline`. Also note that {{cssxref("text-decoration")}} is a shorthand property for {{cssxref("text-decoration-line")}}, {{cssxref("text-decoration-style")}}, and {{cssxref("text-decoration-color")}}. You can use combinations of these property values to create interesting effects, for example `text-decoration: line-through red wavy`.
-
-Let's look at adding a couple of these properties to our example:
-
-Our new result is like so:
-
-```html hidden
-<h1>Tommy the cat</h1>
-
-<p>Well I remember it as though it were a meal ago...</p>
-
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
-
-```css
+```css live-sample___3font-style live-sample___4shadows live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 html {
   font-size: 10px;
 }
@@ -296,393 +369,181 @@ h1 + p {
 p {
   font-size: 1.5rem;
   color: red;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: "Helvetica", "Arial", sans-serif;
 }
 ```
 
-{{ EmbedLiveSample('Font_style_font_weight_text_transform_and_text_decoration', '100%', 260) }}
+Наш новый результат выглядит так:
 
-### Text drop shadows
+{{ EmbedLiveSample('3font-style', '100%', 260) }}
 
-You can apply drop shadows to your text using the {{cssxref("text-shadow")}} property. This takes up to four values, as shown in the example below:
+### Тени текста
+
+К тексту можно добавлять тени с помощью свойства {{cssxref("text-shadow")}}. Оно принимает до четырёх значений, как показано в примере ниже:
 
 ```css
 text-shadow: 4px 4px 5px red;
 ```
 
-The four properties are as follows:
+Четыре значения означают следующее:
 
-1. The horizontal offset of the shadow from the original text — this can take most available CSS [length and size units](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#length_and_size), but you'll most commonly use `px`; positive values move the shadow right, and negative values left. This value has to be included.
-2. The vertical offset of the shadow from the original text; behaves basically just like the horizontal offset, except that it moves the shadow up/down, not left/right. This value has to be included.
-3. The blur radius — a higher value means the shadow is dispersed more widely. If this value is not included, it defaults to 0, which means no blur. This can take most available CSS [length and size units](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#length_and_size).
-4. The base color of the shadow, which can take any [CSS color unit](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#colors). If not included, it defaults to `black`.
+1. Горизонтальное смещение тени относительно исходного текста — принимает большинство доступных в CSS [единиц длины и размера](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#длины), но чаще всего используется `px`; положительные значения сдвигают тень вправо, отрицательные — влево. Это значение обязательно.
+2. Вертикальное смещение тени относительно исходного текста. Работает аналогично горизонтальному смещению, но сдвигает тень вверх или вниз. Это значение обязательно.
+3. Радиус размытия: чем больше значение, тем сильнее рассеивается тень. Если не указывать, по умолчанию равно `0` (без размытия). Принимает большинство [единиц длины и размера](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#длины) в CSS.
+4. Базовый цвет тени, который принимает любое [значение цвета в CSS](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#цвет). Если не указывать, по умолчанию используется [`currentColor`](/ru/docs/Web/CSS/Reference/Values/color_value#ключевое_слово_currentcolor), то есть цвет тени берётся из свойства {{cssxref("color")}} элемента.
 
-#### Multiple shadows
+#### Множественные тени
 
-You can apply multiple shadows to the same text by including multiple shadow values separated by commas, for example:
+К одному и тому же тексту можно применить сразу несколько теней, перечислив их через запятую, например:
 
-```css
-text-shadow:
-  1px 1px 1px red,
-  2px 2px 1px red;
-```
-
-If we applied this to the {{htmlelement("h1")}} element in our Tommy the cat example, we'd end up with this:
-
-```html hidden
-<h1>Tommy the cat</h1>
-
-<p>Well I remember it as though it were a meal ago...</p>
-
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
-
-```css hidden
-html {
-  font-size: 10px;
-}
-
+```css live-sample___4shadows live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 h1 {
-  font-size: 5rem;
-  text-transform: capitalize;
   text-shadow:
     1px 1px 1px red,
     2px 2px 1px red;
 }
-
-h1 + p {
-  font-weight: bold;
-}
-
-p {
-  font-size: 1.5rem;
-  color: red;
-  font-family: Helvetica, Arial, sans-serif;
-}
 ```
 
-{{ EmbedLiveSample('Hidden_example1', '100%', 260) }}
+Если применить это правило к элементу {{htmlelement("Heading_Elements", "&lt;h1>")}} в нашем примере про кота Томми, получится следующий результат:
+
+{{ EmbedLiveSample('4shadows', '100%', 260) }}
 
 > [!NOTE]
-> You can see more interesting examples of `text-shadow` usage in the Sitepoint article [Moonlighting with CSS text-shadow](https://www.sitepoint.com/moonlighting-css-text-shadow/).
+> Ещё больше интересных примеров использования `text-shadow` можно найти в статье на SitePoint [Moonlighting with CSS text-shadow (англ.)](https://www.sitepoint.com/moonlighting-css-text-shadow/).
 
-## Text layout
+## Раскладка текста
 
-With basic font properties out the way, let's now have a look at properties we can use to affect text layout.
+Разобравшись с базовыми свойствами шрифта, перейдём к свойствам, управляющим расположением текста.
 
-### Text alignment
+### Выравнивание текста
 
-The {{cssxref("text-align")}} property is used to control how text is aligned within its containing content box. The available values are as follows, and work in pretty much the same way as they do in a regular word processor application:
+Свойство {{cssxref("text-align")}} управляет выравниванием текста внутри его области содержимого. Ниже перечислены доступные значения — они работают почти так же, как в обычном текстовом редакторе:
 
-- `left`: Left-justifies the text.
-- `right`: Right-justifies the text.
-- `center`: Centers the text.
-- `justify`: Makes the text spread out, varying the gaps in between the words so that all lines of text are the same width. You need to use this carefully — it can look terrible, especially when applied to a paragraph with lots of long words in it. If you are going to use this, you should also think about using something else along with it, such as {{cssxref("hyphens")}}, to break some of the longer words across lines.
+- `left`: выравнивает текст по левому краю.
+- `right`: выравнивает текст по правому краю.
+- `center`: выравнивает текст по центру.
+- `justify`: выравнивает текст по ширине, изменяя промежутки между словами так, чтобы все строки имели одинаковую ширину. Используйте это значение с осторожностью — текст может выглядеть плохо, особенно в абзацах с большим количеством длинных слов. Если вы всё же применяете выравнивание по ширине, стоит комбинировать его с дополнительными свойствами, например {{cssxref("hyphens")}}, чтобы переносить длинные слова по слогам.
 
-If we applied `text-align: center;` to the {{htmlelement("h1")}} in our example, we'd end up with this:
+Если применить `text-align: center;` к заголовку {{htmlelement("Heading_Elements", "&lt;h1>")}} в нашем примере, получится:
 
-```html hidden
-<h1>Tommy the cat</h1>
-
-<p>Well I remember it as though it were a meal ago...</p>
-
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
-
-```css hidden
-html {
-  font-size: 10px;
-}
-
+```css hidden live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 h1 {
-  font-size: 5rem;
-  text-transform: capitalize;
-  text-shadow:
-    1px 1px 1px red,
-    2px 2px 1px red;
   text-align: center;
 }
+```
 
-h1 + p {
-  font-weight: bold;
-}
+{{ EmbedLiveSample('5text-align', '100%', 260) }}
 
+### Высота строки
+
+Свойство {{cssxref("line-height")}} задаёт высоту каждой строки текста. Оно принимает не только большинство [единиц длины и размера](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#длины), но и безразмерное число, которое действует как множитель и обычно считается лучшим вариантом. При использовании безразмерного значения на него умножается {{cssxref("font-size")}}, и полученный результат становится `line-height`. Основной текст, как правило, выглядит аккуратнее и читается легче, когда между строками достаточно воздуха. Рекомендуемая высота строки — примерно от 1,5 до 2 (двойной интервал). Чтобы задать высоту строки в 1,6 раза больше размера шрифта, запишем:
+
+```css live-sample___6line-height live-sample___7letter-word-spacing
 p {
-  font-size: 1.5rem;
-  color: red;
-  font-family: Helvetica, Arial, sans-serif;
-}
-```
-
-{{ EmbedLiveSample('Text_alignment', '100%', 260) }}
-
-### Line height
-
-The {{cssxref("line-height")}} property sets the height of each line of text — this can take most [length and size units](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#length_and_size), but can also take a unitless value, which acts as a multiplier and is generally considered the best option — the {{cssxref("font-size")}} is multiplied to get the `line-height`. Body text generally looks nicer and is easier to read when the lines are spaced apart; the recommended line height is around 1.5 – 2 (double spaced.) So to set our lines of text to 1.6 times the height of the font, you'd use this:
-
-```css
-line-height: 1.6;
-```
-
-Applying this to the {{htmlelement("p")}} elements in our example would give us this result:
-
-```html hidden
-<h1>Tommy the cat</h1>
-
-<p>Well I remember it as though it were a meal ago...</p>
-
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
-
-```css hidden
-html {
-  font-size: 10px;
-}
-
-h1 {
-  font-size: 5rem;
-  text-transform: capitalize;
-  text-shadow:
-    1px 1px 1px red,
-    2px 2px 1px red;
-  text-align: center;
-}
-
-h1 + p {
-  font-weight: bold;
-}
-
-p {
-  font-size: 1.5rem;
-  color: red;
-  font-family: Helvetica, Arial, sans-serif;
   line-height: 1.6;
 }
 ```
 
-{{ EmbedLiveSample('Hidden_example2', '100%', 300) }}
+Применение этого правила к элементам {{htmlelement("p")}} в нашем примере даст такой результат:
 
-### Letter and word spacing
+{{ EmbedLiveSample('6line-height', '100%', 300) }}
 
-The {{cssxref("letter-spacing")}} and {{cssxref("word-spacing")}} properties allow you to set the spacing between letters and words in your text. You won't use these very often, but might find a use for them to get a certain look, or to improve the legibility of a particularly dense font. They can take most [length and size units](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#length_and_size).
+### Межбуквенный и межсловный интервалы
 
-So as an example, we could apply some word- and letter-spacing to the first line of each {{htmlelement("p")}} element in our example:
+Свойства {{cssxref("letter-spacing")}} и {{cssxref("word-spacing")}} позволяют задавать расстояние между буквами и между словами в тексте. Они требуются нечасто, но могут пригодиться для создания определённого визуального эффекта или улучшения читаемости слишком плотного шрифта. Оба свойства принимают большинство [единиц длины](/ru/docs/Learn_web_development/Core/Styling_basics/Values_and_units#длины).
 
-```css
+Для наглядности зададим межбуквенный и межсловный интервалы для первой строки каждого элемента {{htmlelement("p")}} в нашем HTML-примере:
+
+```css live-sample___7letter-word-spacing
 p::first-line {
   letter-spacing: 4px;
   word-spacing: 4px;
 }
 ```
 
-Let's add some to our example, like so:
+Теперь наш HTML отображается так:
 
-```html hidden
-<h1>Tommy the cat</h1>
+{{ EmbedLiveSample('7letter-word-spacing', '100%', 330) }}
 
-<p>Well I remember it as though it were a meal ago...</p>
+### Другие свойства, на которые стоит обратить внимание
 
-<p>
-  Said Tommy the Cat as he reeled back to clear whatever foreign matter may have
-  nestled its way into his mighty throat. Many a fat alley rat had met its
-  demise while staring point blank down the cavernous barrel of this awesome
-  prowling machine. Truly a wonder of nature this urban predator — Tommy the cat
-  had many a story to tell. But it was a rare occasion such as this that he did.
-</p>
-```
+Рассмотренные выше свойства дают представление о том, с чего начать стилизацию текста на веб-странице, но в CSS есть ещё много полезных свойств. Здесь мы разобрали самые важные. Освоив их, обязательно изучите и следующие:
 
-```css hidden
-html {
-  font-size: 10px;
-}
+Стили шрифта:
 
-h1 {
-  font-size: 5rem;
-  text-transform: capitalize;
-  text-shadow:
-    1px 1px 1px red,
-    2px 2px 1px red;
-  text-align: center;
-  letter-spacing: 2px;
-}
+- {{cssxref("font-variant")}}: переключение между капителью (малыми прописными) и обычным начертанием.
+- {{cssxref("font-kerning")}}: включение и отключение кернинга шрифта.
+- {{cssxref("font-feature-settings")}}: включение и отключение различных возможностей шрифтов [OpenType](https://ru.wikipedia.org/wiki/OpenType).
+- {{cssxref("font-variant-alternates")}}: управление использованием альтернативных глифов для заданной гарнитуры.
+- {{cssxref("font-variant-caps")}}: управление использованием альтернативных глифов для прописных букв.
+- {{cssxref("font-variant-east-asian")}}: управление использованием альтернативных глифов для восточноазиатских систем письма, таких как японская и китайская.
+- {{cssxref("font-variant-ligatures")}}: управление тем, какие лигатуры и контекстные формы используются в тексте.
+- {{cssxref("font-variant-numeric")}}: управление использованием альтернативных глифов для цифр, дробей и порядковых обозначений.
+- {{cssxref("font-variant-position")}}: управление использованием уменьшенных альтернативных глифов для верхних и нижних индексов.
+- {{cssxref("font-size-adjust")}}: настройка визуального размера шрифта независимо от его фактического значения `font-size`.
+- {{cssxref("font-stretch")}}: переключение между различными вариантами ширины (сжатия/растяжения) одного шрифта.
+- {{cssxref("text-underline-position")}}: задание положения линии подчёркивания, созданной с помощью значения `underline` свойства `text-decoration-line`.
+- {{cssxref("text-rendering")}}: подсказка браузеру о желаемой оптимизации отрисовки текста.
 
-h1 + p {
-  font-weight: bold;
-}
+Стили раскладки текста:
 
-p::first-line {
-  letter-spacing: 4px;
-  word-spacing: 4px;
-}
+- {{cssxref("text-indent")}}: задание горизонтального отступа перед началом первой строки текста (красной строки).
+- {{cssxref("text-overflow")}}: определение способа сигнализации пользователю о переполняющемся тексте, который не помещается в область отображения.
+- {{cssxref("white-space")}}: управление обработкой пробелов и переносов строк внутри элемента.
+- {{cssxref("word-break")}}: задание правил разрыва строк внутри слов.
+- {{cssxref("direction")}}: задание направления текста. (Оно зависит от языка, и обычно эту задачу лучше оставить HTML, поскольку направление тесно связано с самим текстовым содержимым.)
+- {{cssxref("hyphens")}}: включение и отключение автоматической расстановки переносов для поддерживаемых языков.
+- {{cssxref("line-break")}}: ослабление или усиление правил переноса строк для азиатских языков.
+- {{cssxref("text-align-last")}}: задание выравнивания последней строки блока или строки непосредственно перед принудительным переносом.
+- {{cssxref("text-orientation")}}: задание ориентации символов текста в строке.
+- {{cssxref("overflow-wrap")}}: указание, может ли браузер разрывать слова для предотвращения переполнения.
+- {{cssxref("writing-mode")}}: определение того, располагаются ли строки текста горизонтально или вертикально, а также направления следования строк.
 
-p {
-  font-size: 1.5rem;
-  color: red;
-  font-family: Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-  letter-spacing: 1px;
-}
-```
+## Сокращённое свойство `font`
 
-{{ EmbedLiveSample('Letter_and_word_spacing', '100%', 330) }}
+Многие свойства шрифта можно задать одним сокращённым свойством {{cssxref("font")}}. Значения записываются в следующем порядке: {{cssxref("font-style")}}, {{cssxref("font-variant")}}, {{cssxref("font-weight")}}, {{cssxref("font-stretch")}}, {{cssxref("font-size")}}, {{cssxref("line-height")}} и {{cssxref("font-family")}}.
 
-### Other properties worth looking at
+Из всех этих свойств обязательными при использовании сокращённого свойства `font` являются только `font-size` и `font-family`.
 
-The above properties give you an idea of how to start styling text on a webpage, but there are many more properties you could use. We just wanted to cover the most important ones here. Once you've become used to using the above, you should also explore the following:
+Между значениями {{cssxref("font-size")}} и {{cssxref("line-height")}} необходимо ставить косую черту (`/`).
 
-Font styles:
-
-- {{cssxref("font-variant")}}: Switch between small caps and normal font alternatives.
-- {{cssxref("font-kerning")}}: Switch font kerning options on and off.
-- {{cssxref("font-feature-settings")}}: Switch various [OpenType](https://en.wikipedia.org/wiki/OpenType) font features on and off.
-- {{cssxref("font-variant-alternates")}}: Control the use of alternate glyphs for a given font-face.
-- {{cssxref("font-variant-caps")}}: Control the use of alternate capital glyphs.
-- {{cssxref("font-variant-east-asian")}}: Control the usage of alternate glyphs for East Asian scripts, like Japanese and Chinese.
-- {{cssxref("font-variant-ligatures")}}: Control which ligatures and contextual forms are used in text.
-- {{cssxref("font-variant-numeric")}}: Control the usage of alternate glyphs for numbers, fractions, and ordinal markers.
-- {{cssxref("font-variant-position")}}: Control the usage of alternate glyphs of smaller sizes positioned as superscript or subscript.
-- {{cssxref("font-size-adjust")}}: Adjust the visual size of the font independently of its actual font size.
-- {{cssxref("font-stretch")}}: Switch between possible alternative stretched versions of a given font.
-- {{cssxref("text-underline-position")}}: Specify the position of underlines set using the `text-decoration-line` property `underline` value.
-- {{cssxref("text-rendering")}}: Try to perform some text rendering optimization.
-
-Text layout styles:
-
-- {{cssxref("text-indent")}}: Specify how much horizontal space should be left before the beginning of the first line of the text content.
-- {{cssxref("text-overflow")}}: Define how overflowed content that is not displayed is signaled to users.
-- {{cssxref("white-space")}}: Define how whitespace and associated line breaks inside the element are handled.
-- {{cssxref("word-break")}}: Specify whether to break lines within words.
-- {{cssxref("direction")}}: Define the text direction (This depends on the language and usually it's better to let HTML handle that part as it is tied to the text content.)
-- {{cssxref("hyphens")}}: Switch on and off hyphenation for supported languages.
-- {{cssxref("line-break")}}: Relax or strengthen line breaking for Asian languages.
-- {{cssxref("text-align-last")}}: Define how the last line of a block or a line, right before a forced line break, is aligned.
-- {{cssxref("text-orientation")}}: Define the orientation of the text in a line.
-- {{cssxref("overflow-wrap")}}: Specify whether or not the browser may break lines within words in order to prevent overflow.
-- {{cssxref("writing-mode")}}: Define whether lines of text are laid out horizontally or vertically and the direction in which subsequent lines flow.
-
-## Font shorthand
-
-Many font properties can also be set through the shorthand property {{cssxref("font")}}. These are written in the following order: {{cssxref("font-style")}}, {{cssxref("font-variant")}}, {{cssxref("font-weight")}}, {{cssxref("font-stretch")}}, {{cssxref("font-size")}}, {{cssxref("line-height")}}, and {{cssxref("font-family")}}.
-
-Among all those properties, only `font-size` and `font-family` are required when using the `font` shorthand property.
-
-A forward slash has to be put in between the {{cssxref("font-size")}} and {{cssxref("line-height")}} properties.
-
-A full example would look like this:
+Полный пример выглядит так:
 
 ```css
 font:
-  italic normal bold normal 3em/1.5 Helvetica,
-  Arial,
+  italic normal bold normal 3em/1.5 "Helvetica",
+  "Arial",
   sans-serif;
 ```
 
-## Active learning: Playing with styling text
+## Попробуйте стилизовать текст самостоятельно
 
-In this active learning session, we don't have any specific exercises for you to do: we'd just like you to have a good play with some font/text layout properties, and see what you can produce! You can either do this using offline HTML/CSS files, or enter your code into the live editable example below.
+Теперь ваша очередь. В этом задании нет строгих упражнений — мы просто предлагаем поэкспериментировать со свойствами шрифта и раскладки текста. Посмотрите, что у вас получится!
 
-If you make a mistake, you can always reset it using the _Reset_ button.
+1. Нажмите **«Play»** в блоке кода ниже, чтобы открыть пример в MDN Playground.
+2. Добавьте несколько объявлений в пустое правило `p { }`, чтобы изменить оформление приведённого текста. Проявите фантазию.
 
-```html hidden
-<div
-  class="body-wrapper"
-  style="font-family: 'Open Sans Light',Helvetica,Arial,sans-serif;">
-  <h2>HTML Input</h2>
-  <textarea
-    id="code"
-    class="html-input"
-    style="width: 90%;height: 10em;padding: 10px;border: 1px solid #0095dd;">
-<p>Some sample text for your delight</p>
-  </textarea>
+Если вы допустили ошибку, можно сбросить изменения кнопкой _Reset_ в MDN Playground. Заглядывайте в предыдущие разделы статьи, чтобы вспомнить доступные свойства оформления шрифта и текста.
 
-  <h2>CSS Input</h2>
-  <textarea
-    id="code"
-    class="css-input"
-    style="width: 90%;height: 10em;padding: 10px;border: 1px solid #0095dd;">
+```html live-sample___fonts_text
+<p>Немного примера текста для вашего удовольствия</p>
+```
+
+```css-nolint live-sample___fonts_text
 p {
 
 }
-</textarea>
-
-  <h2>Output</h2>
-  <div
-    class="output"
-    style="width: 90%;height: 10em;padding: 10px;border: 1px solid #0095dd;"></div>
-  <div class="controls">
-    <input
-      id="reset"
-      type="button"
-      value="Reset"
-      style="margin: 10px 10px 0 0;" />
-  </div>
-</div>
 ```
 
-```js hidden
-const htmlInput = document.querySelector(".html-input");
-const cssInput = document.querySelector(".css-input");
-const reset = document.getElementById("reset");
-let htmlCode = htmlInput.value;
-let cssCode = cssInput.value;
-const output = document.querySelector(".output");
+{{ EmbedLiveSample('fonts_text', "100%", 60) }}
 
-const styleElem = document.createElement("style");
-const headElem = document.querySelector("head");
-headElem.appendChild(styleElem);
+## Итоги
 
-function drawOutput() {
-  output.innerHTML = htmlInput.value;
-  styleElem.textContent = cssInput.value;
-}
+Надеемся, вам понравилось экспериментировать с текстом в этой статье! В следующей статье вы узнаете всё необходимое о стилизации HTML-списков.
 
-reset.addEventListener("click", function () {
-  htmlInput.value = htmlCode;
-  cssInput.value = cssCode;
-  drawOutput();
-});
+## Смотрите также
 
-htmlInput.addEventListener("input", drawOutput);
-cssInput.addEventListener("input", drawOutput);
-window.addEventListener("load", drawOutput);
-```
-
-{{ EmbedLiveSample('Playable_code', 700, 800) }}
-
-## Test your skills!
-
-You've reached the end of this article, and already did some skill testing in our Active Learning section, but can you remember the most important information going forward? You can find an assessment to verify that you've retained this information at the end of the module — see [Typesetting a community school homepage](/ru/docs/Learn_web_development/Core/Text_styling/Typesetting_a_homepage).
-
-This assessment tests all the knowledge discussed in this module, so you might want to read the other articles before moving on to it.
-
-## Summary
-
-We hoped you enjoyed playing with text in this article! The next article will give you all you need to know about styling HTML lists.
+- [All about the CSS font-family property (англ.)](https://explainers.dev/font-family/), explainers.dev
+- [Web-safe fonts (англ.)](https://scrimba.com/frontend-path-c0j/~02b?via=mdn), Scrimba <sup>[_партнёр MDN по обучению_](/ru/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
-
-## In this module
-
-- [Fundamental text and font styling](/ru/docs/Learn_web_development/Core/Text_styling/Fundamentals)
-- [Styling lists](/ru/docs/Learn_web_development/Core/Text_styling/Styling_lists)
-- [Styling links](/ru/docs/Learn_web_development/Core/Text_styling/Styling_links)
-- [Web fonts](/ru/docs/Learn_web_development/Core/Text_styling/Web_fonts)
-- [Typesetting a community school homepage](/ru/docs/Learn_web_development/Core/Text_styling/Typesetting_a_homepage)
