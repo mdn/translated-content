@@ -1,99 +1,140 @@
 ---
 title: L'opérateur void
 slug: Web/JavaScript/Reference/Operators/void
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'**opérateur `void`** permet d'évaluer une _expression_ donnée et de renvoyer `undefined`.
+L'opérateur **`void`** évalue une `expression` donnée puis retourne {{JSxRef("undefined")}}.
 
-{{InteractiveExample("JavaScript Demo: Expressions - void operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur void", "taller")}}
 
 ```js interactive-example
 const output = void 1;
 console.log(output);
-// Expected output: undefined
+// Résultat attendu : undefined
 
-void console.log("expression evaluated");
-// Expected output: "expression evaluated"
+void console.log("expression évaluée");
+// Résultat attendu : "expression évaluée"
 
 void (function iife() {
-  console.log("iife is executed");
+  console.log("iife est exécutée");
 })();
-// Expected output: "iife is executed"
+// Résultat attendu : "iife est exécutée"
 
 void function test() {
-  console.log("test function executed");
+  console.log("fonction test exécutée");
 };
 try {
   test();
 } catch (e) {
-  console.log("test function is not defined");
-  // Expected output: "test function is not defined"
+  console.log("la fonction test n'est pas définie");
+  // Résultat attendu : "la fonction test n'est pas définie"
 }
 ```
 
 ## Syntaxe
 
-```js
-void expression;
+```js-nolint
+void expression
 ```
+
+### Paramètres
+
+- `expression`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 14 (opérateurs préfixés) ou plus.
+
+### Valeur de retour
+
+Aucune ({{JSxRef("undefined")}}).
 
 ## Description
 
-Cet opérateur permet d'évaluer des expressions retournant une valeur là où on attend une expression qui vaut {{jsxref("undefined")}}.
+Cet opérateur permet d'évaluer des expressions qui produisent une valeur dans des endroits où une expression qui évalue à {{JSxRef("undefined")}} est souhaitée.
 
-L'opérateur `void` est souvent utilisé pour obtenir la valeur `undefined`, généralement avec "`void(0)`" (qui est l'équivalent de "`void 0`"). Pour ce cas d'exemple, on aurait très bien pu utiliser la variable globale {{jsxref("undefined")}}.
+L'opérateur `void` est souvent utilisé simplement pour obtenir la valeur primitive `undefined`, généralement en utilisant `void(0)` (ce qui est équivalent à `void 0`). Dans ces cas, la variable globale {{JSxRef("undefined")}} peut être utilisée.
 
-Attention à [la précédence des opérateurs](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence) et notamment de celle de `void`, si besoin, on pourra utiliser des parenthèses pour clarifier la résolution de l'expression :
+Il convient de noter que [la précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence) de l'opérateur `void` doit être prise en compte et que les parenthèses peuvent aider à clarifier la résolution de l'expression suivant l'opérateur `void`&nbsp;:
 
 ```js
-void 2 == "2"; // renvoie false
-void (2 === "2"); // renvoie undefined
+void 2 === "2"; // (void 2) === '2', retourne false
+void (2 === "2"); // void (2 === '2'), retourne undefined
 ```
 
-## Expressions de fonction appelées immédiatement
+## Exemples
 
-Lorsqu'on utilise tout un script dans une fonction qu'on évalue immédiatement, `void` peut être utilisé pour que le mot-clé `function` soit traité comme une expression plutôt que comme une déclaration.
+## Expressions de fonction immédiatement invoquées
+
+Lors de l'utilisation d'une [expression de fonction immédiatement invoquée](/fr/docs/Glossary/IIFE), le mot-clé `function` ne peut pas se trouver au début immédiat de la [déclaration](/fr/docs/Web/JavaScript/Reference/Statements/Expression_statement), car c'est interprété comme une [déclaration de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function) et lève une erreur de syntaxe lorsque les parenthèses représentant l'invocation sont atteintes. Si la fonction n'a pas de nom, l'analyse en tant que déclaration lève immédiatement une erreur de syntaxe.
+
+```js-nolint example-bad
+function iife() {
+  console.log("Exécutée !");
+}(); // SyntaxError: Unexpected token ')'
+
+function () {
+  console.log("Exécutée !");
+}(); // SyntaxError: Function statements require a function name
+```
+
+Pour que la fonction soit analysée comme une [expression](/fr/docs/Web/JavaScript/Reference/Operators/function), le mot-clé `function` doit apparaître à un endroit qui n'accepte que des expressions, et non des instructions. Cela peut être réalisé en préfixant le mot-clé avec un [opérateur unaire](/fr/docs/Web/JavaScript/Guide/Expressions_and_operators#opérateurs_unaires), qui n'accepte que des expressions comme opérandes. L'invocation de fonction a une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence) plus élevée que les opérateurs unaires, elle est donc exécutée en premier. Sa valeur de retour (qui est presque toujours `undefined`) est passée à l'opérateur unaire puis immédiatement ignorée.
+
+Parmi tous les opérateurs unaires, `void` offre la meilleure sémantique, car il indique clairement que la valeur de retour de l'invocation de fonction doit être ignorée.
+
+```js-nolint
+void function () {
+  console.log("Exécutée !");
+}();
+
+// Journalise "Exécutée !"
+```
+
+Ceci est un peu plus long que d'encapsuler l'expression de fonction entre parenthèses, ce qui a le même effet de forcer le mot-clé `function` à être analysé comme le début d'une expression plutôt que comme une instruction.
 
 ```js
-void (function iife() {
-  var toto = function () {};
-  var machin = function () {};
-  var truc = function () {
-    toto();
-    machin();
-  };
-  var bidule = function () {};
-
-  truc();
-  bidule();
+(function () {
+  console.log("Exécutée !");
 })();
 ```
 
-## Les URI JavaScript
+Notez que cette astuce ne s'applique qu'aux IIFE définies avec le mot-clé `function`. Tenter d'utiliser l'opérateur `void` pour éviter les parenthèses pour une fonction fléchée entraîne une erreur de syntaxe. Les expressions de fonction fléchée nécessitent toujours des parenthèses autour d'elles lorsqu'elles sont appelées.
 
-Lorsqu'un navigateur utilise une URI avec `javascript:`, le code de l'URI est évalué et le résultat remplace le contenu de la page, sauf si la valeur renvoyée vaut {{jsxref("undefined")}}. L'utilisateur `void` peut alors être utilisé pour renvoyer cette valeur. Par exemple :
+```js example-bad
+void () => { console.log("iife!"); }(); // SyntaxError: Malformed arrow function parameter list
+```
+
+### URI JavaScript
+
+Lorsqu'un navigateur suit une [URI `javascript:`](/fr/docs/Web/URI/Reference/Schemes/javascript), il évalue le code dans l'URI puis remplace le contenu de la page par la valeur retournée si la valeur retournée est une chaîne de caractères. L'opérateur `void` peut être utilisé pour retourner {{JSxRef("undefined")}}. Par exemple&nbsp;:
 
 ```html
-<a href="javascript:void(0);"> Cliquer ici (sans effet) </a>
+<a href="javascript:void(0);">Cliquez ici pour ne rien faire</a>
 
 <a href="javascript:void(document.body.style.backgroundColor='green');">
-  Cliquer ici pour rendre le fond vert
+  Cliquez ici pour un fond vert
 </a>
 ```
 
-Malgré cela, il n'est pas recommandé d'utiliser le pseudo-protocole `javascript:`, on lui préférera des méthodes moins risquées et moins intrusives comme les gestionnaires d'événements.
+> [!NOTE]
+> Le pseudo-protocole `javascript:` est déconseillé au profit d'autres alternatives, telles que les gestionnaires d'évènements qui ne sont pas intrusifs.
 
-## Fonctions fléchées sans valeur de retour
+### Fonctions fléchées sans fuite
 
-Les fonctions fléchées raccourcissent la syntaxe pour obtenir la valeur d'une fonction avec le résultat d'une expression qui constitue le corps de la fonction. Ainsi, la fonction renvoie nécessairement une valeur. Aussi, convertir une base de code afin d'utiliser des fonctions fléchées peut avoir certains effets de bord lorsqu'on souhaite qu'une fonction soit simplement exécutée mais pas que sa valeur de retour interfère avec le reste.
+Les fonctions fléchées introduisent une syntaxe abrégée sans accolades qui retourne une expression.
+Cela peut provoquer des effets secondaires inattendus si l'expression est un appel de fonction dont la valeur retournée passe de `undefined` à une autre valeur.
 
-Pour éviter de transmettre cette valeur de retour, on pourra utiliser l'opérateur `void` :
+Par exemple, si `faireQuelqueChose()` retourne `false` dans le code ci-dessous, la case à cocher n'est plus marquée comme cochée ou décochée lorsque la case à cocher est cliqué (retourner `false` depuis le gestionnaire désactive l'action par défaut).
 
-```js
-button.onclick = () => void faireQQc();
+```js example-bad
+checkbox.onclick = () => faireQuelqueChose();
 ```
 
-Ainsi, la valeur de retour de la fonction `faireQQc` sera bloquée par `void` et c'est `undefined` qui sera la valeur de retour de la fonction fléchée. Cela s'avère utile si on change l'API de `faireQQc` par exemple et qu'on souhaite éviter les effets de bord causés par cette modification.
+Ceci est peu susceptible d'être le comportement souhaité&nbsp;!
+Pour être sûr, lorsque la valeur de retour d'une fonction n'est pas destinée à être utilisée, elle peut être passée à l'opérateur `void` pour s'assurer que (par exemple) la modification des API ne change pas le comportement des fonctions fléchées.
+
+```js example-good
+checkbox.onclick = () => void faireQuelqueChose();
+```
 
 ## Spécifications
 
@@ -105,4 +146,4 @@ Ainsi, la valeur de retour de la fonction `faireQQc` sera bloquée par `void` et
 
 ## Voir aussi
 
-- {{jsxref("undefined")}}
+- La propriété {{JSxRef("undefined")}}
