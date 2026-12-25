@@ -33,7 +33,7 @@ l10n:
 
 #### WebDriver BiDi
 
-- ユーザーが Cookie を取得することを可能にする [storage.getCookies](https://w3c.github.io/webdriver-bidi/#command-storage-getCookies) コマンドを実装しました。このコマンドは、2 つの省略可能な引数を受け入れます。クライアントは、指定した基準に一致する Cookie だけ返すようにする引数 `filter` を与えることができます。また引数 `partition` は、パーティションキーを構築したり、[一致するパーティションが所有する](/ja/docs/Web/Privacy/State_Partitioning) Cookie を取得したりするために使用できます。([Firefox bug 1854580](https://bugzil.la/1854580))
+- ユーザーが Cookie を取得することを可能にする [storage.getCookies](https://w3c.github.io/webdriver-bidi/#command-storage-getCookies) コマンドを実装しました。このコマンドは、2 つの省略可能な引数を受け入れます。クライアントは、指定した基準に一致する Cookie だけ返すようにする引数 `filter` を与えることができます。また引数 `partition` は、パーティションキーを構築したり、[一致するパーティションが所有する](/ja/docs/Web/Privacy/Guides/State_Partitioning) Cookie を取得したりするために使用できます。([Firefox bug 1854580](https://bugzil.la/1854580))
 - 新しい Cookie を生成する [storage.setCookie](https://w3c.github.io/webdriver-bidi/#command-storage-setCookie) コマンドを実装しました。ユーザーは引数 `cookie` で Cookie に関する情報を提供できます。また、省略可能な引数 `partition` で、Cookie を所有するパーティションのパーティションキーを構築できます。([Firefox bug 1854582](https://bugzil.la/1854582))
 - リクエストを中断するためのさまざまなコマンドを実装しました:
   - [network.addIntercept](https://w3c.github.io/webdriver-bidi/#command-network-addIntercept) は、ネットワークイベントのライフサイクルのさまざまな段階でリクエストを中断するために使用される、URL パターンを定義できます。このコマンドは、作成したネットワークインターセプトのために生成した一意な ID を返します。([Firefox bug 1826192](https://bugzil.la/1826192))
