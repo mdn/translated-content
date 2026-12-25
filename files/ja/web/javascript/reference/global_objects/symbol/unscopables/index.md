@@ -3,7 +3,7 @@ title: Symbol.unscopables
 short-title: unscopables
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/unscopables
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Symbol.unscopables`** は静的データプロパティで、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.unscopables` を表します。{{jsxref("Statements/with", "with")}} 文はスコープオブジェクト上で、その `with` 環境内でバインドから除外されるプロパティの集合を持つプロパティを、このシンボルで検索します。
@@ -21,7 +21,7 @@ object[Symbol.unscopables] = {
 
 with (object) {
   console.log(foo);
-  // 予想される結果: Error: foo is not defined
+  // 予想される結果: ReferenceError: foo is not defined
 }
 ```
 

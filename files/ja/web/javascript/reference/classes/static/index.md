@@ -2,7 +2,7 @@
 title: static
 slug: Web/JavaScript/Reference/Classes/static
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`static`** キーワードは、クラスに[静的メソッドや静的フィールド](/ja/docs/Web/JavaScript/Reference/Classes#静的メソッドとフィールド)、または[静的初期化ブロック](/ja/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks)を定義します（この使い方について詳しくは、リンク先を参照してください）。 静的プロパティは、クラスのインスタンスから直接アクセスすることはできません。代わりに、クラス自体に対してアクセスします。
@@ -22,6 +22,7 @@ class ClassWithStaticMethod {
   }
   static {
     console.log("クラス静的初期化ブロックが呼び出されます");
+    // 予想される結果: "クラス静的初期化ブロックが呼び出されます"
   }
 }
 
@@ -172,7 +173,7 @@ StaticMethodCall.anotherStaticMethod();
 
 ### クラスのコンストラクターや他のメソッドからの静的メソッドの呼び出し
 
-静的メソッドは静的ではないメソッドの {{JSxRef("this")}} キーワードを使用して直接アクセスすることができません。呼び出すにはクラス名を使用して `クラス名.静的メソッド名()` / `クラス名.静的プロパティ名` のようにするか、 `constructor` プロパティのメソッドとして `this.constructor.静的メソッド名()` / `this.constructor.静的プロパティ名` のようにしてください。
+静的メソッドは静的ではないメソッドの {{jsxref("this")}} キーワードを使用して直接アクセスすることができません。呼び出すにはクラス名を使用して `クラス名.静的メソッド名()` / `クラス名.静的プロパティ名` のようにするか、 `constructor` プロパティのメソッドとして `this.constructor.静的メソッド名()` / `this.constructor.静的プロパティ名` のようにしてください。
 
 ```js
 class StaticMethodCall {

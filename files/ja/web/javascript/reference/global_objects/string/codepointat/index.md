@@ -3,7 +3,7 @@ title: String.prototype.codePointAt()
 short-title: codePointAt()
 slug: Web/JavaScript/Reference/Global_Objects/String/codePointAt
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`codePointAt()`** は {{jsxref("String")}} 値のメソッドで、指定されたインデックスから始まる文字の Unicode コードポイント値である非負の整数を返します。インデックスは Unicode コードポイントではなく、UTF-16 コード単位に基づくことに注意してください。
@@ -14,7 +14,7 @@ l10n:
 const icons = "☃★♲";
 
 console.log(icons.codePointAt(1));
-// 予想される結果: "9733"
+// 予想される結果: 9733
 ```
 
 ## 構文

@@ -3,7 +3,7 @@ title: String.prototype.lastIndexOf()
 short-title: lastIndexOf()
 slug: Web/JavaScript/Reference/Global_Objects/String/lastIndexOf
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`lastIndexOf()`** は {{jsxref("String")}} 値のメソッドで、この文字列を検索し、指定した部分文字列が最後に出現するインデックスを返します。オプションで開始位置を取り、指定した数値以下のインデックスにおいて、指定した部分文字列が最後に出現するインデックスを返します。
@@ -16,9 +16,9 @@ const paragraph = "I think Ruth's dog is cuter than your dog!";
 const searchTerm = "dog";
 
 console.log(
-  `Index of the last ${searchTerm} is ${paragraph.lastIndexOf(searchTerm)}`,
+  `Index of the last "${searchTerm}" is ${paragraph.lastIndexOf(searchTerm)}`,
 );
-// 予想される結果: "Index of the last "dog" is 38"
+// 予想される結果: 'Index of the last "dog" is 38'
 ```
 
 ## 構文

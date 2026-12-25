@@ -3,7 +3,7 @@ title: Intl.Segmenter() コンストラクター
 short-title: Intl.Segmenter()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/Segmenter
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Intl.Segmenter()`** コンストラクターは {{jsxref("Intl.Segmenter")}} オブジェクトを生成します。
@@ -17,10 +17,10 @@ const string = "Que ma joie demeure";
 const iterator = segmenterFr.segment(string)[Symbol.iterator]();
 
 console.log(iterator.next().value.segment);
-// 予想される結果: 'Que'
+// 予想される結果: "Que"
 
 console.log(iterator.next().value.segment);
-// 予想される結果: ' '
+// 予想される結果: " "
 ```
 
 ## 構文

@@ -3,7 +3,7 @@ title: Date.prototype.setTime()
 short-title: setTime()
 slug: Web/JavaScript/Reference/Global_Objects/Date/setTime
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`setTime()`** は {{jsxref("Date")}} インスタンスのメソッドで、この日付の[タイムスタンプ](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date#元期、タイムスタンプ、無効な日時)を変更します。これは、 UTC の 1970 年 1 月 1 日午前 0 時を[元期](/ja/docs/Web/JavaScript/Reference/Global_Objects/Date#元期、タイムスタンプ、無効な日時)として定義される、元期からのミリ秒数です。
@@ -16,13 +16,13 @@ const futureDate = new Date();
 futureDate.setTime(launchDate.getTime());
 
 console.log(futureDate);
-// 予想される結果: "Thu Jul 01 1999 12:00:00 GMT+0200 (CEST)"
+// 予想される結果: Thu Jul 01 1999 12:00:00 GMT+0200 (CEST)
 
 const fiveMinutesInMs = 5 * 60 * 1000;
 futureDate.setTime(futureDate.getTime() + fiveMinutesInMs);
 
 console.log(futureDate);
-// 予想される結果: "Thu Jul 01 1999 12:05:00 GMT+0200 (CEST)"
+// 予想される結果: Thu Jul 01 1999 12:05:00 GMT+0200 (CEST)
 // メモ: 時間帯は変更されることがあります。
 ```
 

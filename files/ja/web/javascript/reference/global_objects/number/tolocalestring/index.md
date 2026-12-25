@@ -3,7 +3,7 @@ title: Number.prototype.toLocaleString()
 short-title: toLocaleString()
 slug: Web/JavaScript/Reference/Global_Objects/Number/toLocaleString
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`toLocaleString()`** は {{jsxref("Number")}} 値のメソッドで、この数値を表す言語依存の文字列を返します。 [`Intl.NumberFormat` API](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) に対応している実装においては、このメソッドは `Intl.NumberFormat` に委譲されます。
@@ -24,7 +24,7 @@ console.log(eArabic("123456.789"));
 // 予想される結果: "123456.789"
 
 console.log(eArabic(NaN));
-// 予想される結果: "ليس رقم"
+// 予想される結果: "ليس رقمًا"
 ```
 
 ## 構文
@@ -42,7 +42,7 @@ toLocaleString(locales, options)
 [`Intl.NumberFormat` API](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) に対応している実装では、これらの引数は正確に [`Intl.NumberFormat()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat) コンストラクターの引数に対応します。`Intl.NumberFormat` に対応していない実装では、引数を無視するように求められ、使用するロケールと返す文字列の形式を完全に実装に依存するようになります。
 
 - `locales` {{optional_inline}}
-  - : BCP 47 言語タグを持つ文字列、またはそのような文字列の配列。`Intl.NumberFormat()` コンストラクターの [`locales`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#locales) 引数に対応します。
+  - : {{glossary("BCP 47 language tag", "BCP 47 言語タグ")}}を持つ文字列、またはそのような文字列の配列です。`Intl.NumberFormat()` コンストラクターの [`locales`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#locales) 引数に対応します。
 
     `Intl.NumberFormat` の対応がない実装では、この引数は無視され、普通はホストのロケールが使用されます。
 

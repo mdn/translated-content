@@ -3,7 +3,7 @@ title: Intl.Segmenter.prototype.segment()
 short-title: segment()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`segment()`** は {{jsxref("Intl.Segmenter")}} インスタンスのメソッドで、この `Intl.Segmenter` オブジェクトのロケールおよび粒度に従って文字列を分割します。
@@ -20,7 +20,7 @@ const graphemeSegments = segmenterFrGrapheme.segment(string1);
 
 console.log(Array.from(graphemeSegments)[0]);
 // 予想される結果:
-// Object {segment: 'Q', index: 0, input: 'Que ma joie demeure'}
+// Object { segment: "Q", index: 0, input: "Que ma joie demeure" }
 ```
 
 ## 構文

@@ -3,7 +3,7 @@ title: WeakSet.prototype.add()
 short-title: add()
 slug: Web/JavaScript/Reference/Global_Objects/WeakSet/add
 l10n:
-  sourceCommit: 7b63b90d24ad8945977bb9dc2735d75f72829bc1
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`add()`** は {{jsxref("WeakSet")}} インターフェイスのメソッドで、指定された値を、まだ存在しない場合、この集合に挿入します。
@@ -23,8 +23,8 @@ try {
 } catch (error) {
   console.log(error);
   // 予想される結果 (Chrome): TypeError: Invalid value used in weak set
-  // 予想される結果 (Firefox): TypeError: WeakSet value must be an object, got 1
-  // 予想される結果 (Safari): TypeError: Attempted to add a non-object key to a WeakSet
+  // 予想される結果 (Firefox): TypeError: WeakSet value 1 must be an object or an unregistered symbol
+  // 予想される結果 (Safari): TypeError: WeakSet values must be objects or non-registered symbols
 }
 ```
 

@@ -3,7 +3,7 @@ title: Boolean() コンストラクター
 short-title: Boolean()
 slug: Web/JavaScript/Reference/Global_Objects/Boolean/Boolean
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Boolean()`** コンストラクターは {{jsxref("Boolean")}} オブジェクトを生成します。関数として呼び出された場合、論理型のプリミティブ値を返します。
@@ -13,13 +13,13 @@ l10n:
 ```js interactive-example
 const flag = new Boolean();
 console.log(typeof flag);
-// 予想される結果: object
+// 予想される結果: "object"
 console.log(flag === false);
 // 予想される結果: false
 
 const flag2 = Boolean();
 console.log(typeof flag2);
-// 予想される結果: boolean
+// 予想される結果: "boolean"
 console.log(flag2 === false);
 // 予想される結果: true
 ```

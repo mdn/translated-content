@@ -2,7 +2,7 @@
 title: Intl.Segmenter
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Segmenter
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Intl.Segmenter`** オブジェクトは、ロケールに応じてテキストを区切ることができ、文字列から意味のある項目（書記素、単語、文）を取得することができます。
@@ -16,10 +16,10 @@ const string = "Que ma joie demeure";
 const iterator = segmenterFr.segment(string)[Symbol.iterator]();
 
 console.log(iterator.next().value.segment);
-// 予想される結果: 'Que'
+// 予想される結果: "Que"
 
 console.log(iterator.next().value.segment);
-// 予想される結果: ' '
+// 予想される結果: " "
 ```
 
 ## コンストラクター

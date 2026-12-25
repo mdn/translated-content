@@ -2,7 +2,7 @@
 title: BigInt64Array
 slug: Web/JavaScript/Reference/Global_Objects/BigInt64Array
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`BigInt64Array`** は型付き配列で、プラットフォームのバイト順による 64 ビット符号付き整数値の配列を表します。バイト順の制御が必要な場合は、代わりに {{jsxref("DataView")}} を使用してください。初期化データが明示的に指定されていない限り、内容は `0n` に初期化されます。生成されると、配列内の要素はそのオブジェクトのメソッドを使用するか、配列の標準的な配列の添字構文（すなわち、ブラケット記法）を使用するかして参照することができます。
@@ -26,13 +26,13 @@ console.log(bigint64[2]);
 // 予想される結果: 1898875537769492n
 
 console.log("配列の長さ:", bigint64.length);
-// 予想される結果: 配列の長さ: 3
+// 予想される結果: "配列の長さ:" 3
 
 console.log("配列のバイト長:", bigint64.byteLength);
-// 予想される結果: 配列のバイト長: 24
+// 予想される結果: "配列のバイト長:" 24
 
 console.log("配列のバイトオフセット:", bigint64.byteOffset);
-// 予想される結果: 配列のバイトオフセット: 0
+// 予想される結果: "配列のバイトオフセット:" 0
 
 bigint64.set([100n, 200n], 1);
 console.log(bigint64);
