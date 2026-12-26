@@ -3,10 +3,8 @@ title: Array.prototype.toSorted()
 short-title: toSorted()
 slug: Web/JavaScript/Reference/Global_Objects/Array/toSorted
 l10n:
-  sourceCommit: e46c58e6ed948e8c35c206762eb14a2e68616ed1
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
-
-{{JSRef}}
 
 {{jsxref("Array")}} 인스턴스의 **`toSorted()`** 메서드는 {{jsxref("Array/sort", "sort()")}}에 대응되는 [복사](/ko/docs/Web/JavaScript/Reference/Global_Objects/Array#복사_메서드와_변경_메서드) 버전의 메서드입니다. 이 메서드는 요소들을 오름차순으로 정렬한 새로운 배열을 반환합니다.
 
@@ -87,7 +85,8 @@ console.log(Array.prototype.toSorted.call(arrayLike));
 
 ## 같이 보기
 
-- [`core-js`에서의 `Array.prototype.toSorted` 폴리필](https://github.com/zloirock/core-js#change-array-by-copy)
+- [`core-js`에서의 `Array.prototype.toSorted` 폴리필](https://core-js.io/docs/features/ecmascript/array)
+- [`Array.prototype.toSorted` es-shims 폴리필](https://www.npmjs.com/package/array.prototype.tosorted)
 - [인덱스 기반 컬렉션](/ko/docs/Web/JavaScript/Guide/Indexed_collections) 가이드
 - {{jsxref("Array.prototype.sort()")}}
 - {{jsxref("Array.prototype.toReversed()")}}
