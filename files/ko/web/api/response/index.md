@@ -33,7 +33,7 @@ l10n:
 - {{domxref("Response.statusText")}} {{ReadOnlyInline}}
   - : 상태 코드에 해당하는 상태 메시지입니다. (예시: `200`이면 `OK`)
 - {{domxref("Response.type")}} {{ReadOnlyInline}}
-  - : 응답 유형입니다. (예시: `basic`, `cros`)
+  - : 응답 유형입니다. (예시: `basic`, `cors`)
 - {{domxref("Response.url")}} {{ReadOnlyInline}}
   - : 응답 URL입니다.
 
