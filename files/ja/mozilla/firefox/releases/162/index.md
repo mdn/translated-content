@@ -35,7 +35,7 @@ Firefox 162 は、米国時間 [2026 年 12 月 8 日](https://whattrainisitnow.
 
 ### HTTP
 
-- リクエストのボディのストリーミングが可能になりました。これによりウェブアプリケーションは {{domxref("ReadableStream")}} を使用して、(はじめにボディ全体をバッファリングすることなく) データを段階的に送信できます。[`duplex`](/en-US/docs/Web/API/RequestInit#duplex) オプションに `"half"` を設定することで、`ReadableStream` を {{domxref("Window.fetch()", "fetch()")}} の呼び出しや {{domxref("Request")}} の [`body`](/ja/docs/Web/API/RequestInit#body) として渡すことができます。ストリーミングによるアップロードには HTTP/2 または HTTP/3 の接続が必要です。{{domxref("Request.body")}} および {{domxref("Request.duplex")}} プロパティもサポートしました ([Firefox bug 2089458](https://bugzil.la/2089458))。
+- リクエストのボディのストリーミングが可能になりました。これによりウェブアプリケーションは {{domxref("ReadableStream")}} を使用して、(はじめにボディ全体をバッファリングすることなく) データを段階的に送信できます。[`duplex`](/ja/docs/Web/API/RequestInit#duplex) オプションに `"half"` を設定することで、`ReadableStream` を {{domxref("Window.fetch()", "fetch()")}} の呼び出しや {{domxref("Request")}} の [`body`](/ja/docs/Web/API/RequestInit#body) として渡すことができます。ストリーミングによるアップロードには HTTP/2 または HTTP/3 の接続が必要です。{{domxref("Request.body")}} および {{domxref("Request.duplex")}} プロパティもサポートしました ([Firefox bug 2089458](https://bugzil.la/2089458))。
 
 ### API
 
