@@ -3,7 +3,7 @@ title: "`<var>` 変数要素"
 short-title: <var>
 slug: Web/HTML/Reference/Elements/var
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`<var>`** は [HTML](/ja/docs/Web/HTML) の要素で、数式やプログラムコード内の変数の名前を表します。挙動はブラウザーに依存しますが、通常は現在のフォントのイタリック体を使って表示されます。
@@ -70,6 +70,16 @@ var {
 
 CSS を使用して、 `<var>` 要素のデフォルトのスタイルを上書きすることができます。この例では、 Courier フォントがあれば、それを使って太字で表示し、なければデフォルトの等幅フォントに代替されます。
 
+#### HTML
+
+```html-nolint
+<p>
+  <var>minSpeed</var> と <var>maxSpeed</var> 変数は、端末の最低速度と最高速度を分当たりの回転数 (RPM) で制御します。
+</p>
+```
+
+この HTML では、2 つの変数名を `<var>` を使用して囲んでいます。
+
 #### CSS
 
 ```css
@@ -80,16 +90,6 @@ var {
     monospace;
 }
 ```
-
-#### HTML
-
-```html-nolint
-<p>
-  <var>minSpeed</var> と <var>maxSpeed</var> 変数は、端末の最低速度と最高速度を分当たりの回転数 (RPM) で制御します。
-</p>
-```
-
-この HTML では、2 つの変数名を `<var>` を使用して囲んでいます。
 
 #### 結果
 

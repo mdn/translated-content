@@ -1,17 +1,14 @@
 ---
 title: IETF
 slug: Glossary/IETF
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+Internet Engineering Task Force (**IETF**) は、{{glossary("Internet","インターネット")}}の背後にある仕組み、特に {{glossary("TCP")}}/{{glossary("IPv6","IP")}} またはインターネット{{glossary("Protocol","プロトコル")}}スイートを管理する{{glossary('specification','仕様書')}}を策定する世界的な組織です。
 
-Internet Engineering Task Force (IETF) は、{{glossary("Internet","インターネット")}}の背後にあるメカニズム (特に {{glossary("TCP")}}/{{glossary("IPv6","IP")}} やインターネット{{glossary("Protocol","プロトコル")}}スイート) を規定する{{glossary('specification','仕様書')}}を作成する世界的な組織です。IETF はオープンで、ボランティアが運営し、インターネットソサエティが後援します。
+IETF はオープンな組織で、ボランティアが運営し、[インターネットソサエティ](https://www.internetsociety.org/)<sup>(英語)</sup>が後援しています。
 
-## より詳しく知る
+## 関連情報
 
-### 一般知識
-
-- [IETF の公式ウェブサイト](https://www.ietf.org/)
-- Wikipedia 上の [IETF](https://ja.wikipedia.org/wiki/Internet_Engineering_Task_Force)
-- [インターネットソサエティ の公式ウェブサイト](https://www.internetsociety.org/)
-- Wikipedia 上の [インターネットソサエティ](https://ja.wikipedia.org/wiki/インターネットソサエティ)
+- [IETF の公式ウェブサイト](https://www.ietf.org/)<sup>(英語)</sup>

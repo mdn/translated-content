@@ -1,61 +1,106 @@
 ---
 title: Exponentiation (**)
 slug: Web/JavaScript/Reference/Operators/Exponentiation
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur d'exponentiation (`**`) fournit le résultat obtenu lorsqu'on élève le premier opérande à la puissance indiquée par le second. Il est équivalent `Math.pow` exception faite que cet opérateur permet également d'utiliser des valeurs BigInt comme opérandes.
+L'opérateur **d'exponentiation (`**`)** retourne le résultat de l'élévation du premier opérande à la puissance du second. Il est équivalent à {{JSxRef("Math.pow()")}}, sauf qu'il accepte également des [grands entiers](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt) comme opérandes.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Exponentiation operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur d'exponentiation (**)")}}
 
 ```js interactive-example
 console.log(3 ** 4);
-// Expected output: 81
+// Résultat attendu : 81
 
 console.log(10 ** -2);
-// Expected output: 0.01
+// Résultat attendu : 0.01
 
 console.log(2 ** (3 ** 2));
-// Expected output: 512
+// Résultat attendu : 512
 
 console.log((2 ** 3) ** 2);
-// Expected output: 64
+// Résultat attendu : 64
 ```
 
 ## Syntaxe
 
-```js
-Opérateur: var1 ** var2;
+```js-nolint
+x ** y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une incrémentation préfixée (`++x`), une décrémentation préfixée (`--x`), ou une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 15 (opérateurs en suffixe) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+- `y`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 13 (exponentiation) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+
+### Valeur de retour
+
+Un nombre ou un grand entier représentant `x` élevé à la puissance `y`.
 
 ## Description
 
-L'opérateur d'exponentiation est associatif à droite : `a ** b ** c` est équivalent à `a ** (b ** c)`.
+L'opérateur `**` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir les deux opérandes en valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique) et teste leurs types. Il effectue l'exponentiation de grands entiers si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue l'exponentiation sur les nombres. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
 
-Pour la plupart des langages possédant un opérateur d'exponentiation (ex. PHP, Python, etc.), l'opérateur d'exponentiation possède une précédence plus élevée que les opérateurs unaires (comme l'addition unaire `+` ou la soustraction unaire `-`). Il existe toutefois quelques exceptions comme Bash, où `**` possède une précédence inférieure à celles des opérateurs unaires.
+Pour les nombres et les grands entiers, `0` élevé à une puissance positive retourne `0`, et `0` élevé à une puissance de `0` retourne `1`. Pour les nombres, `0` élevé à un nombre négatif retourne `Infinity`, `-0` élevé à un entier impair négatif retourne `-Infinity`, et `-0` élevé à tout autre nombre négatif retourne `Infinity`.
 
-En JavaScript, il est impossible d'écrire une expression d'exponentiation ambigüe : on ne peut pas placer un opérateur unaire (`+/-/~/!/delete/void/typeof`) avant le nombre servant de base, cela provoquera une exception `SyntaxError`.
+`NaN ** 0` (et l'équivalent `Math.pow(NaN, 0)`) est l'un des rares cas où {{JSxRef("NaN")}} ne se propage pas à travers les opérations mathématiques — il retourne `1` malgré le fait que l'opérande soit `NaN`. De plus, le comportement où la `base` est 1 et un `exposant` est non fini (±Infini ou `NaN`) est différent de la norme IEEE 754, qui définit que le résultat doit être 1, tandis que JavaScript retourne `NaN` pour préserver la compatibilité avec son comportement original.
 
-```js
--2 ** 2;
-// 4 en Bash, -4 pour d'autres langages.
-// Invalide en JavaScript car l'opération est ambigüe.
+Pour l'exponentiation des grands entiers, une {{JSxRef("RangeError")}} est levée si l'exposant `y` est négatif. En effet, tout exposant négatif donne probablement un résultat compris entre 0 et 1 (sauf si la base est `1`, `-1` ou `0`), qui est arrondi à zéro, et c'est probablement une erreur de développement.
 
--(2 ** 2);
-// -4 en JavaScript, les parenthèses évitent l'ambiguité.
-```
+L'opérateur d'exponentiation est [associatif à droite](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau)&nbsp;: `a ** b ** c` est égal à `a ** (b ** c)`.
 
-Attnetion, certains langages de programmation utilisent l'accent circonflexe <kbd>^</kbd> pour exprimer l'exponentiaion mais JavaScript utilise ce symbole pour [l'opérateur binaire OU exclusif (XOR)](/fr/docs/Web/JavaScript/Reference/Operators#bitwise_xor).
+Dans la plupart des langages, tels que PHP, Python et d'autres qui possèdent un opérateur d'exponentiation (`**`), l'opérateur d'exponentiation est défini pour avoir une priorité plus élevée que les opérateurs unaires, tels que l'unaire `+` et l'unaire `-`, mais il existe quelques exceptions. Par exemple, dans Bash, l'opérateur `**` est défini pour avoir une priorité inférieure à celle des opérateurs unaires.
+
+En JavaScript, vous ne pouvez pas écrire une expression d'exponentiation ambiguë. C'est-à-dire que vous ne pouvez pas mettre un opérateur unaire (avec [précédence 14](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau), y compris `+`/`-`/`~`/`!`/`delete`/`void`/`typeof`/`await`) immédiatement avant le nombre de base&nbsp;: [le faire lève une SyntaxError](/fr/docs/Web/JavaScript/Reference/Errors/Unparenthesized_unary_expr_lhs_exponentiation). Notez que `++` et `--` sont autorisés, car chacun n'a qu'une seule interprétation syntaxiquement valide.
+
+Par exemple, `-2 ** 2` est 4 dans Bash, mais est -4 dans d'autres langages (comme Python). C'est invalide en JavaScript, car l'opération est ambiguë. Vous devez mettre des parenthèses autour de l'un ou l'autre côté — par exemple, comme `-(2 ** 2)` — pour rendre l'intention non ambiguë.
+
+Notez que certains langages de programmation utilisent le symbole caret `^` pour l'exponentiation, mais JavaScript utilise ce symbole pour [l'opérateur XOR binaire](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_XOR).
 
 ## Exemples
 
-### Exponentiation simple
+### Exponentiation en utilisant des nombres
 
 ```js
 2 ** 3; // 8
 3 ** 2; // 9
 3 ** 2.5; // 15.588457268119896
 10 ** -1; // 0.1
+2 ** 1024; // Infinity
 NaN ** 2; // NaN
+NaN ** 0; // 1
+1 ** Infinity; // NaN
+```
+
+D'autres valeurs qui ne sont pas des grands entiers sont converties en nombres&nbsp;:
+
+```js
+2 ** "3"; // 8
+2 ** "bonjour"; // NaN
+```
+
+### Exponentiation en utilisant des grands entiers
+
+```js
+2n ** 3n; // 8n
+2n ** 1024n; // Un très grand nombre, mais pas Infinity
+```
+
+Vous ne pouvez pas mélanger des opérandes de grands entiers et des nombres dans l'exponentiation.
+
+```js example-bad
+2n ** 2; // TypeError: Cannot mix BigInt and other types, use explicit conversions
+2 ** 2n; // TypeError: Cannot mix BigInt and other types, use explicit conversions
+```
+
+Pour effectuer une exponentiation avec un grand entier et un nombre qui n'est pas un grand entier, convertissez l'un ou l'autre des opérandes&nbsp;:
+
+```js
+2n ** BigInt(2); // 4n
+Number(2n) ** 2; // 4
 ```
 
 ### Associativité
@@ -66,15 +111,15 @@ NaN ** 2; // NaN
 (2 ** 3) ** 2; // 64
 ```
 
-### Avec les opérateurs unaires
+### Utiliser avec les opérateurs unaire
 
-Pour prendre l'opposé du résultat :
+Pour inverser le signe du résultat d'une expression d'exponentiation&nbsp;:
 
 ```js
 -(2 ** 2); // -4
 ```
 
-Pour forcer le signe de la base en négatif :
+Pour forcer la base d'une expression d'exponentiation à être un nombre négatif&nbsp;:
 
 ```js
 (-2) ** 2; // 4
@@ -90,12 +135,12 @@ Pour forcer le signe de la base en négatif :
 
 ## Voir aussi
 
-- [Opérateur d'addition](/fr/docs/Web/JavaScript/Reference/Operators/Addition)
-- [Opérateur de soustraction](/fr/docs/Web/JavaScript/Reference/Operators/Subtraction)
-- [Opérateur de multiplication](/fr/docs/Web/JavaScript/Reference/Operators/Multiplication)
-- [Opérateur de division](/fr/docs/Web/JavaScript/Reference/Operators/Division)
-- [Opérateur de reste](/fr/docs/Web/JavaScript/Reference/Operators/Remainder)
-- [Opérateur d'incrémentation](/fr/docs/Web/JavaScript/Reference/Operators/Increment)
-- [Opérateur de décrémentation](/fr/docs/Web/JavaScript/Reference/Operators/Decrement)
-- [Opérateur de négation unaire](/fr/docs/Web/JavaScript/Reference/Operators/Unary_negation)
-- [Opérateur plus unaire](/fr/docs/Web/JavaScript/Reference/Operators/Unary_plus)
+- [Addition (`+`)](/fr/docs/Web/JavaScript/Reference/Operators/Addition)
+- [Soustraction (`-`)](/fr/docs/Web/JavaScript/Reference/Operators/Subtraction)
+- [Division (`/`)](/fr/docs/Web/JavaScript/Reference/Operators/Division)
+- [Multiplication (`*`)](/fr/docs/Web/JavaScript/Reference/Operators/Multiplication)
+- [Reste (`%`)](/fr/docs/Web/JavaScript/Reference/Operators/Remainder)
+- [Incrémentation (`++`)](/fr/docs/Web/JavaScript/Reference/Operators/Increment)
+- [Décrémentation (`--`)](/fr/docs/Web/JavaScript/Reference/Operators/Decrement)
+- [Négation unaire (`-`)](/fr/docs/Web/JavaScript/Reference/Operators/Unary_negation)
+- [Plus unaire (`+`)](/fr/docs/Web/JavaScript/Reference/Operators/Unary_plus)

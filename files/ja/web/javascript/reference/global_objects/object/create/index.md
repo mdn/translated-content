@@ -3,7 +3,7 @@ title: Object.create()
 short-title: create()
 slug: Web/JavaScript/Reference/Global_Objects/Object/create
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Object.create()`** は静的メソッドで、既存のオブジェクトを新しく生成されるオブジェクトのプロトタイプとして使用して、新しいオブジェクトを生成します。
@@ -194,7 +194,7 @@ o = Object.create(Constructor.prototype);
 
 ## 関連情報
 
-- [`Object.create` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.create` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - {{jsxref("Object.defineProperty()")}}
 - {{jsxref("Object.defineProperties()")}}
 - {{jsxref("Object.prototype.isPrototypeOf()")}}

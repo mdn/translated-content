@@ -3,7 +3,7 @@ title: Firefox 6 開発者向けリリースノート
 short-title: Firefox 6
 slug: Mozilla/Firefox/Releases/6
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
 ---
 
 Firefox 6 は Gecko 6.0 ベースのブラウザーで、2011 年 8 月 16 日にリリースされました。このページは Firefox 6 のリリースにあたり、開発者に関係する変更についてまとめたものです。
@@ -15,7 +15,7 @@ Firefox 6 は Gecko 6.0 ベースのブラウザーで、2011 年 8 月 16 日�
 - プログレスバーを表す HTML5 の {{ HTMLElement("progress") }} 要素がサポートされました。
 - メディア要素にテキストトラックを追加する HTML5 の {{ HTMLElement("track") }} 要素について、そのパース処理部分が実装されました。要素そのものは実装されていませんが、DOM に現れるようにはなります。
 - {{ cssxref("border-radius") }} プロパティによって角が丸められたコンテナー内の {{HTMLElement("iframe")}} についても、適切に角が丸められるようになりました。
-- {{ HTMLElement("form") }} 要素の {{ HTMLElement("input") }} テキストフィールドが XUL の [`maxwidth`](https://web.archive.org/web/20190117013205/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Property/maxWidth) プロパティをサポートしなくなりました。これは意図的なものではなく、また HTML 仕様違反でもあります。要素の最大幅を設定するには、[`size`](/ja/docs/Web/HTML/Reference/Elements/input#size) 属性を使用してください。
+- {{ HTMLElement("form") }} 要素の {{ HTMLElement("input") }} テキストフィールドが XUL の [`maxwidth`](https://web.archive.org/web/20190117013205/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Property/maxWidth)<sup>(英語)</sup> プロパティをサポートしなくなりました。これは意図的なものではなく、また HTML 仕様違反でもあります。要素の最大幅を設定するには、[`size`](/ja/docs/Web/HTML/Reference/Elements/input#size) 属性を使用してください。
 - {{ HTMLElement("canvas") }} の {{ domxref("CanvasRenderingContext2d") }} の `fillStyle` と `strokeStyle` プロパティはこれまで、妥当な色の指定の後に続く余計なものを無視する処理をしていましたが、適切にエラーとして処理されるように修正されました。たとえば、"red blue" を指定したとき、これまでは "red" と扱われていましたが、これからは指定そのものが無視されます。
 - {{ HTMLElement("canvas") }} 要素の width と height を適切に 0px と指定できるようになりました。これまではそう指定しても 300px にされていました。
 - HTML [カスタムデータ属性](/ja/docs/Web/HTML/Reference/Global_attributes/data-*) (`data-*`) に対応しました。DOM の {{ domxref("HTMLElement/dataset", "dataset") }} プロパティからデータにアクセスできます。
@@ -118,13 +118,13 @@ Firefox 6 は Gecko 6.0 ベースのブラウザーで、2011 年 8 月 16 日�
 Firefox 6 へアドオンを対応させるために必要な作業の概要は [アドオンの Firefox 6 対応](/ja/docs/Mozilla/Firefox/Releases/6/Updating_add-ons) をご覧ください。
 
 > [!NOTE]
-> Firefox 6 では、従来のメジャーリリースと同様に、バイナリーコンポーネントをコンパイルし直す必要があります。詳しくは [バイナリーインターフェイス](https://web.archive.org/web/20210119071646/https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Interface_Compatibility#binary_interfaces) をご覧ください。
+> Firefox 6 では、従来のメジャーリリースと同様に、バイナリーコンポーネントをコンパイルし直す必要があります。詳しくは [バイナリーインターフェイス](https://web.archive.org/web/20210119071646/https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Interface_Compatibility#binary_interfaces)<sup>(英語)</sup> をご覧ください。
 
 ### JavaScript コードモジュール
 
 #### FileUtils.jsm
 
-- `openSafeFileOutputStream()` メソッドは、ファイルを即座に開こうとする代わりに、`DEFER_OPEN` [ビヘイビアフラグ](https://web.archive.org/web/20210506072901/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Reference/Interface/nsIFileOutputStream#behavior_flag_constants) 付きで開くようになりました。
+- `openSafeFileOutputStream()` メソッドは、ファイルを即座に開こうとする代わりに、`DEFER_OPEN` [ビヘイビアフラグ](https://web.archive.org/web/20210506072901/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Reference/Interface/nsIFileOutputStream#behavior_flag_constants)<sup>(英語)</sup> 付きで開くようになりました。
 
 #### XPCOMUtils.jsm
 
@@ -132,11 +132,11 @@ Firefox 6 へアドオンを対応させるために必要な作業の概要は 
 
 ### XPCOM
 
-- [`nsCOMArray<T>`](https://web.archive.org/web/20210413085248/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Guide/Arrays#nsCOMArray.3cT.3e) に、配列から複数のオブジェクトを一度に削除できる [`RemoveObjectsAt()`](https://web.archive.org/web/20210413085248/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Guide/Arrays#deleting_objects) メソッドが追加されました。
+- [`nsCOMArray<T>`](https://web.archive.org/web/20210413085248/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Guide/Arrays#nsCOMArray.3cT.3e)<sup>(英語)</sup> に、配列から複数のオブジェクトを一度に削除できる [`RemoveObjectsAt()`](https://web.archive.org/web/20210413085248/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Guide/Arrays#deleting_objects)<sup>(英語)</sup> メソッドが追加されました。
 
 ### クロームからの DOM の使用
 
-- [クロームコードでの DOM File API の使用](https://web.archive.org/web/20210618235235/https://developer.mozilla.org/en-US/docs/Extensions/Using_the_DOM_File_API_in_chrome_code)
+- [クロームコードでの DOM File API の使用](https://web.archive.org/web/20210618235235/https://developer.mozilla.org/en-US/docs/Extensions/Using_the_DOM_File_API_in_chrome_code)<sup>(英語)</sup>
   - : これまでもクロームコード内で DOM File API を使うことは可能でしたが、{{ domxref("File") }} コンストラクターをクロームで使用した場合に、ローカルパス名文字列を指定できるようになりました。また、`nsIFile` オブジェクトを使用して、DOM File API を通じてアクセスするファイルを指定できるようになりました。
 
 ### インターフェイスの変更
@@ -190,5 +190,5 @@ Firefox 6 へアドオンを対応させるために必要な作業の概要は 
 
 ### その他の変更
 
-- [アプリケーションコードからの設定の使用](https://web.archive.org/web/20210419233418/https://developer.mozilla.org/en-US/docs/Mozilla/Preferences/Using_preferences_from_application_code)（英語）
+- [アプリケーションコードからの設定の使用](https://web.archive.org/web/20210419233418/https://developer.mozilla.org/en-US/docs/Mozilla/Preferences/Using_preferences_from_application_code)<sup>(英語)</sup>
   - : 設定へ簡単にアクセスできる、新しい静的な API が実装されました。これはアプリケーションコードからのみ使用可能であり、アドオンでは使用できません。

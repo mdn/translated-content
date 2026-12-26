@@ -1,71 +1,90 @@
 ---
 title: Affectation après OU logique (||=)
 slug: Web/JavaScript/Reference/Operators/Logical_OR_assignment
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur d'affectation après OU logique (`x ||= y`) n'affecte la valeur de l'opérande droit uniquement si l'opérande gauche est [équivalent à faux (_falsy_)](/fr/docs/Glossary/Falsy).
+L'opérateur **d'affectation après OU logique (`||=`)** n'évalue l'opérande droit et ne l'affecte à l'opérande gauche que si ce dernier est {{Glossary("falsy", "équivalent à faux")}}.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Logical OR assignment")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur d'affectation après OU logique (||=)")}}
 
 ```js interactive-example
 const a = { duration: 50, title: "" };
 
 a.duration ||= 10;
 console.log(a.duration);
-// Expected output: 50
+// Résultat attendu : 50
 
-a.title ||= "title is empty.";
+a.title ||= "le titre est vide.";
 console.log(a.title);
-// Expected output: "title is empty."
+// Résultat attendu : "le titre est vide."
 ```
 
 ## Syntaxe
 
-```js
-expr1 ||= expr2;
+```js-nolint
+x ||= y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une cible d'affectation valide, telle qu'un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accesseur de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors).
+- `y`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (assignment) ou plus. Évaluée et affectée à `x` uniquement si la valeur originale de `x` est {{Glossary("falsy", "équivalent à faux")}}.
+
+### Valeur de retour
+
+La valeur de `y` si la valeur originale de `x` est équivalente à faux, sinon la valeur originale de `x`.
 
 ## Description
 
-### Évaluation en court-circuit
+L'affectation après OU logique [_court-circuite_](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#court-circuiter), ce qui signifie que `x ||= y` est équivalent à `x || (x = y)`, sauf que l'expression `x` n'est évaluée qu'une seule fois.
 
-L'opérateur [OU logique](/fr/docs/Web/JavaScript/Reference/Operators/Logical_OR) fonctionne ainsi :
-
-```js
-x || y;
-// renvoie x lorsque x est équivalent à vrai
-// renvoie y lorsque x n'est pas équivalent à vrai
-```
-
-L'opérateur OU logique peut utiliser un court-circuit : le second opérande est uniquement évalué si le premier opérande n'est pas équivalent à vrai.
-
-L'opérateur d'affectation après OU logique observe les mêmes règles : l'affectation a uniquement lieu si l'opération logique a besoin d'évaluer l'opérande droit. Autrement dit, `x ||= y` est équivalent à :
+Aucune affectation n'est effectuée si l'opérande gauche n'est pas équivalente à faux, en raison du court-circuit de l'opérateur [OU logique](/fr/docs/Web/JavaScript/Reference/Operators/Logical_OR). Par exemple, ce qui suit ne génère pas d'erreur, même si `x` est `const`&nbsp;:
 
 ```js
-x || (x = y);
+const x = 1;
+x ||= 2;
 ```
 
-En revanche, il n'est pas équivalent à l'expression suivante qui effectue, quoi qu'il arrive, une affectation :
+De même, ce qui suit ne déclenche pas le mutateur&nbsp;:
 
-```js example-bad
-x = x || y;
+```js
+const x = {
+  get value() {
+    return 1;
+  },
+  set value(v) {
+    console.log("Mutateur appelé");
+  },
+};
+
+x.value ||= 2;
 ```
 
-On notera que ce comportement est différent entre les opérateurs binaires et les opérateurs logiques.
+En fait, si `x` n'est pas équivalente à faux, `y` n'est pas évaluée du tout.
+
+```js
+const x = 1;
+x ||= console.log("y est évaluée");
+// Ne journalise rien
+```
 
 ## Exemples
 
 ### Affecter une valeur par défaut
 
-Dans l'exemple qui suit, si `paroles` est vide, on y place une valeur par défaut :
+Si l'élément «&nbsp;paroles&nbsp;» est vide, afficher une valeur par défaut&nbsp;:
 
 ```js
 document.getElementById("paroles").textContent ||= "Aucune parole.";
 ```
 
-Ici, la notion de court-circuit est utile, car l'élément ne sera pas mis à jour si ce n'est pas nécessaire. Il n'y aura pas d'effet de bord indésiré comme une autre étape de rendu ou la perte du focus, etc.
+Ici, la notion de court-circuit est particulièrement utile, car l'élément n'est pas mis à jour inutilement et ne provoque pas d'effets secondaires indésirables tels qu'un travail de rendu ou d'analyse supplémentaire, ou une perte de sélection, etc.
 
-Attention toutefois à la valeur qu'on teste. Si on souhaite affecter une valeur lorsqu'on rencontre une chaîne de caractère vide (équivalente à faux), on pourra utiliser `||=`. Sinon, si on souhaite uniquement distinguer [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) ou [`undefined`](/fr/docs/Web/JavaScript/Reference/Operators/null), on utilisera l'opérateur [`??=`](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing).
+Note&nbsp;: Faites attention à la valeur retournée par l'API que vous vérifiez. Si une chaîne de caractères vide est retournée (une valeur {{Glossary("falsy", "équivalente à faux")}}), `||=` doit être utilisé, afin que «&nbsp;Aucune parole.&nbsp;» soit affiché au lieu d'un espace vide. Cependant, si l'API retourne {{JSxRef("null")}} ou {{JSxRef("undefined")}} en cas de contenu vide, [`??=`](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment) doit être utilisé à la place.
 
 ## Spécifications
 
@@ -77,9 +96,8 @@ Attention toutefois à la valeur qu'on teste. Si on souhaite affecter une valeur
 
 ## Voir aussi
 
-- [L'opérateur OU logique (||)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_OR)
+- [OU logique (`||`)](/fr/docs/Web/JavaScript/Reference/Operators/Logical_OR)
 - [L'opérateur de coalescence des nuls (`??`)](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
-- [L'opérateur d'affectation après OU binaire (`|=`)](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_OR_assignment)
-- [Le type `Boolean`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
-- [_Truthy_](/fr/docs/Glossary/Truthy)
-- [_Falsy_](/fr/docs/Glossary/Falsy)
+- [Affectation après OU binaire (`|=`)](/fr/docs/Web/JavaScript/Reference/Operators/Bitwise_OR_assignment)
+- L'entrée de glossaire {{Glossary("Truthy", "Équivalent à vrai")}}
+- L'entrée de glossaire {{Glossary("Falsy", "Équivalent à faux")}}

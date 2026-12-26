@@ -1,11 +1,12 @@
 ---
-title: color
+title: "`color` プロパティ"
+short-title: color
 slug: Web/CSS/Reference/Properties/color
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-**`color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素のテキストや[テキスト装飾](/ja/docs/Web/CSS/Reference/Properties/text-decoration)における前景色の[色値](/ja/docs/Web/CSS/Reference/Values/color_value)を設定し、 [`currentColor`](/ja/docs/Web/CSS/Reference/Values/color_value#currentcolor_キーワード) の値を設定します。`currentColor` は他のプロパティの間接的な値として使用される可能性があり、 {{cssxref("border-color")}} のような他の色に関するプロパティの既定値にもなったりします。
+**`color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素のテキストや[テキスト装飾](/ja/docs/Web/CSS/Reference/Properties/text-decoration)における前景色の[色値](/ja/docs/Web/CSS/Reference/Values/color_value)を設定し、 [`currentColor`](/ja/docs/Web/CSS/Reference/Values/color_value#currentcolor_キーワード) の値を設定します。`currentColor` は他のプロパティの間接的な値として使用される可能性があり、 {{cssxref("border-color")}} のような他の色に関するプロパティのデフォルト値にもなります。
 
 HTML における色の使用の概要については、[CSS を使った HTML の要素への色の適用](/ja/docs/Web/CSS/Guides/Colors/Applying_color)をご覧ください。
 
@@ -108,16 +109,14 @@ color: revert-layer;
 color: unset;
 ```
 
-`color` プロパティは単一の {{cssxref("&lt;color&gt;")}} 値で指定します。
-
-なお、値は単一の色でなければなりません。 {{cssxref("gradient")}} は実際の型が {{cssxref("image")}} であるため使用できません。
-
 ### 値
+
+このプロパティは、以下の一覧から選んだ単一の値として指定します。
 
 - {{cssxref("&lt;color&gt;")}}
   - : 要素のテキストや装飾部分の色を設定します。
 - [`currentColor`](/ja/docs/Web/CSS/Reference/Values/color_value#currentcolor_キーワード)
-  - : 要素の`color`プロパティの値に色を設定します。ただし、`color`の値として設定された場合、`currentColor`は`inherit`として扱われます。
+  - : 要素の `color` プロパティの値に色を設定します。ただし、`color` の値として設定された場合、`currentColor` は `inherit` として扱われます。
 
 ## アクセシビリティ
 
@@ -141,7 +140,7 @@ color: unset;
 
 ### テキストを赤くする
 
-以下の例はすべて、要素のテキストを赤色にします。
+以下は、段落のテキストを赤色にする方法の例です。
 
 ```css
 p {
@@ -163,7 +162,7 @@ p {
   color: hsl(0 100% 50%);
 }
 
-/* 50% 透過 */
+/* 50% 半透明 */
 p {
   color: #ff000080;
 }

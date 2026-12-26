@@ -3,7 +3,7 @@ title: Meilleures pratiques d'accessibilité CSS et JavaScript
 short-title: Accessibilité CSS et JS
 slug: Learn_web_development/Core/Accessibility/CSS_and_JavaScript
 l10n:
-  sourceCommit: 47def3151aadab22b9438c2eedba276d51f65f25
+  sourceCommit: 9caa1085f51ecbbb505958bd03a9e908c55f884a
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Accessibility/Test_your_skills/HTML","Learn_web_development/Core/Accessibility/Test_your_skills/CSS_and_JavaScript", "Learn_web_development/Core/Accessibility")}}
@@ -35,7 +35,7 @@ CSS et JavaScript, lorsqu'ils sont utilisés correctement, peuvent également pe
 
 ## CSS et JavaScript, des technologies accessibles ?
 
-CSS et JavaScript n'ont pas la même importance immédiate en matière d'accessibilité que le HTML, mais ils peuvent toujours aider ou nuire à l'accessibilité, en fonction de leur utilisation. En d'autres termes, il est important que vous preniez en compte certains conseils de meilleures pratiques pour vous assurer que votre utilisation de CSS et de JavaScript ne ruine pas l'accessibilité de vos documents.
+CSS et JavaScript n'ont pas la même importance immédiate en matière d'accessibilité que le HTML, mais ils peuvent toujours aider ou nuire à l'accessibilité, en fonction de leur utilisation. En d'autres termes, il est important que de prendre en compte certains conseils de meilleures pratiques pour vous assurer que votre utilisation de CSS et de JavaScript ne ruine pas l'accessibilité de vos documents.
 
 ## CSS
 
@@ -207,13 +207,13 @@ Un autre conseil est de ne pas compter uniquement sur la couleur pour les pannea
 
 ### Cacher des choses
 
-Dans de nombreux cas, une conception visuelle nécessite de ne pas afficher tout le contenu en même temps. Par exemple, dans notre [Exemple de boîte d'information à onglets <sup>(angl.)</sup>](https://mdn.github.io/learning-area/css/css-layout/practical-positioning-examples/tabbed-info-box.html) (voir notre [code source <sup>(angl.)</sup>](https://github.com/mdn/learning-area/blob/main/css/css-layout/practical-positioning-examples/tabbed-info-box.html)), nous avons trois panneaux d'informations, mais nous les [positionnons](/fr/docs/Learn_web_development/Core/CSS_layout/Positioning) les uns sur les autres et fournissons des onglets sur lesquels on peut cliquer pour les afficher à tour de rôle (c'est aussi accessible au clavier — vous pouvez également utiliser <kbd>Tab</kbd> et <kbd>Entrée</kbd> pour les sélectionner).
+Dans de nombreux cas, une conception visuelle nécessite de ne pas afficher tout le contenu en même temps. Par exemple, dans notre [Exemple de boîte d'information à onglets <sup>(angl.)</sup>](https://mdn.github.io/learning-area/css/css-layout/practical-positioning-examples/tabbed-info-box.html) (voir notre [code source <sup>(angl.)</sup>](https://github.com/mdn/learning-area/blob/main/css/css-layout/practical-positioning-examples/tabbed-info-box.html)), nous avons trois panneaux d'informations, mais un seul est affiché à la fois, et nous fournissons des onglets sur lesquels on peut cliquer pour afficher chacun d'eux. C'est également accessible au clavier&nbsp;: appuyez sur <kbd>Tab</kbd> pour passer aux onglets, sur les touches fléchées gauche et droite pour naviguer entre eux, et sur <kbd>Entrée</kbd>/<kbd>Retour</kbd> ou <kbd>Espace</kbd> pour afficher le panneau correspondant à l'onglet sélectionné.
 
 ![Interface à trois onglets avec l'onglet 1 sélectionné et seuls ses contenus sont affichés. Le contenu des autres onglets est masqué. Si un onglet est sélectionné, la couleur de son texte passe du noir au blanc et la couleur de fond passe de orange-rouge à brun selle.](tabbed-info-box.png)
 
-Les utilisateur·ice·s de lecteur d'écran ne s'inquiètent de rien. Ils sont satisfaits du contenu tant que l'ordre des sources est logique et ils peuvent tout comprendre. Le positionnement absolu (tel qu'utilisé dans cet exemple) est généralement considéré comme l'un des meilleurs mécanismes permettant de masquer un contenu pour obtenir un effet visuel, car il n'empêche pas les lecteurs d'écran d'y accéder.
+Les panneaux qui ne sont pas sélectionnés sont masqués avec {{CSSxRef("display", "display: none")}}. Cela les cache à tout le monde, y compris aux utilisateur·ice·s de lecteur d'écran, ce qui est souhaitable ici&nbsp;: un panneau qui n'est pas affiché ne doit pas être lu à voix haute ni accessible au clavier. Les attributs ARIA sur les onglets, tels que [`aria-selected`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected) et [`aria-controls`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-controls), indiquent à la technologie d'assistance quel onglet est sélectionné et quel panneau il contrôle, permettant ainsi aux utilisateur·ice·s de lecteur d'écran de naviguer dans les onglets de la même manière que tout le monde. {{CSSxRef("visibility", "visibility: hidden")}} masque le contenu de la même manière pour tout le monde.
 
-Par contre, vous ne devez pas utiliser {{CSSxRef("visibility", "visibility: hidden")}} ou {{CSSxRef("display", "display: none")}}, car ils masquent le contenu des lecteurs d'écran. Sauf bien sûr, s'il y a une bonne raison pour laquelle vous souhaitez que ce contenu soit masqué aux lecteurs d'écran.
+Parfois, vous voulez le contraire&nbsp;: du contenu qui est masqué visuellement mais toujours accessible aux lecteurs d'écran, comme du texte supplémentaire qui donne du contexte à un bouton uniquement iconique. Dans ce cas, n'utilisez pas `display: none` ou `visibility: hidden`, car ils masquent également le contenu aux lecteurs d'écran.
 
 > [!NOTE]
 > [Contenu invisible juste pour les utilisateur·ice·s de lecteur d'écran <sup>(angl.)</sup>](https://webaim.org/techniques/css/invisiblecontent/) contient beaucoup plus de détails utiles concernant ce sujet.

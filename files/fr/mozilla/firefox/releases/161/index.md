@@ -3,7 +3,7 @@ title: Firefox 161 note de version pour les développeurs
 short-title: Firefox 161
 slug: Mozilla/Firefox/Releases/161
 l10n:
-  sourceCommit: 5b678632840c829c7f0ac157372e46cfcb60bc91
+  sourceCommit: 162155a37a57fc2ac6fab1f70d51ecd2d7e0b53d
 ---
 
 Cet article présente les informations concernant les changements de Firefox 161 qui concernent les développeur·euse·s.
@@ -94,7 +94,7 @@ Vous pouvez en trouver d'autres sur la page [Fonctionnalités expérimentales](/
 
 - **Valeur `match-parent` pour `quotes`** (Nightly)&nbsp;: `layout.css.quotes.match-parent.enabled`
 
-  La propriété CSS {{CSSxRef("quotes")}} prend désormais en charge la valeur {{CSSxRef("quotes", "match-parent", "#match-parent")}}, qui fait qu'un élément utilise les guillemets du même ensemble de paires de guillemets que son élément parent.
+  La propriété CSS {{CSSxRef("quotes")}} prend désormais en charge la valeur {{CSSxRef("quotes#match-parent", "match-parent")}}, qui fait qu'un élément utilise les guillemets du même ensemble de paires de guillemets que son élément parent.
   ([bogue Firefox 1752382 <sup>(angl.)</sup>](https://bugzil.la/1752382)).
 
 - **Propriété `text-autospace-size`**&nbsp;: `layout.css.text-autospace-size.enabled`

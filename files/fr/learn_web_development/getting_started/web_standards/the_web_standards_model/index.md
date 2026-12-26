@@ -2,7 +2,7 @@
 title: Le modèle des normes web
 slug: Learn_web_development/Getting_started/Web_standards/The_web_standards_model
 l10n:
-  sourceCommit: 077d3774b2de6f345b8552fe59ff9deb8b67ebd5
+  sourceCommit: 5f52e6e5e700a2c3bc519606dfb8f98a823e16b5
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Web_standards/How_the_web_works", "Learn_web_development/Getting_started/Web_standards/How_browsers_load_websites", "Learn_web_development/Getting_started/Web_standards")}}
@@ -94,7 +94,7 @@ Vous pouvez trouver plus d'informations sur les processus spécifiques des organ
 
 Les principes clés du Web, qui font du Web un secteur unique et passionnant, sont les suivants&nbsp;:
 
-- Ouvert à la contribution et à l'utilisation, donc non soumis à des brevets ni contrôlé par une seule entité privée.
+- Ouvert à la contribution et à l'utilisation, donc non envoyé à des brevets ni contrôlé par une seule entité privée.
 - Accessible et interopérable.
 - Ne pas casser le Web.
 
@@ -156,16 +156,16 @@ Une fois que vous avez appris les technologies standard et fondamentales utilis�
 
 - [Outils de développement](/fr/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools) intégrés dans les navigateurs modernes, qui peuvent être utilisés pour déboguer votre code.
 - [Outils de test](/fr/docs/Learn_web_development/Extensions/Testing) qui peuvent être utilisés pour exécuter des tests afin de vérifier si votre code se comporte comme prévu.
-- [Frameworks et bibliothèques](/fr/docs/Learn_web_development/Core/Frameworks_libraries) construits au-dessus de JavaScript, qui permettent de créer certains types de sites web beaucoup plus rapidement et efficacement.
+- [Cadriciels et bibliothèques](/fr/docs/Learn_web_development/Core/Frameworks_libraries) construits au-dessus de JavaScript, qui permettent de créer certains types de sites web beaucoup plus rapidement et efficacement.
 - Les **éliminateurs de bourres** (ou <i lang="en">linters</i> en anglais) et **formateurs** (ou <i lang="en">formatters</i> en anglais), qui appliquent un ensemble de règles de style de code, analysent votre code et le mettent à jour pour suivre ces règles. Prettier, que vous avez rencontré plus tôt dans le cours ([voir ici](/fr/docs/Learn_web_development/Getting_started/Environment_setup/Code_editors#améliorer_votre_éditeur_avec_des_extensions)), est un exemple de formateur.
 
-## Langages et frameworks côté serveur
+## Langages et cadriciels côté serveur
 
 HTML, CSS et JavaScript sont des langages front-end (ou côté client), ce qui signifie qu'ils sont exécutés par le navigateur pour produire une interface de site web que vos utilisateur·ice·s peuvent utiliser.
 
 Il existe une autre catégorie de langages appelés langages back-end (ou côté serveur), ce qui signifie qu'ils sont exécutés sur le serveur avant que le résultat ne soit ensuite envoyé au navigateur pour être affiché. Une utilisation typique d'un langage côté serveur consiste à extraire des données d'une base de données, à générer du HTML pour contenir ces données, puis à envoyer ce HTML au navigateur pour l'afficher à l'utilisateur·ice.
 
-Des exemples de frameworks et de langages côté serveur incluent ASP.NET (C#), Django (Python), Laravel (PHP) et Next.js (JavaScript).
+Des exemples de cadriciels et de langages côté serveur incluent ASP.NET (C#), Django (Python), Laravel (PHP) et Next.js (JavaScript).
 
 Ces technologies ne sont pas considérées comme des «&nbsp;normes du web&nbsp;» — elles sont développées par des organisations en dehors des processus de normalisation du web d'organisations telles que le W3C et le WHATWG — bien que certaines d'entre elles aient des processus tout aussi ouverts.
 

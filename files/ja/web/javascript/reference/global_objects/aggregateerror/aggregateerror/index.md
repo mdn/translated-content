@@ -3,7 +3,7 @@ title: AggregateError() コンストラクター
 short-title: AggregateError()
 slug: Web/JavaScript/Reference/Global_Objects/AggregateError/AggregateError
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`AggregateError()`** コンストラクターは {{jsxref("AggregateError")}} オブジェクトを生成します。
@@ -26,7 +26,7 @@ AggregateError(errors, message, options)
 ### 引数
 
 - `errors`
-  - : エラーの反復可能オブジェクトであり、実際の {{jsxref("Error")}} インスタンス合ってはなりません。
+  - : エラーの反復可能オブジェクトであり、実際の {{jsxref("Error")}} インスタンスとは限りません。
 - `message` {{optional_inline}}
   - : オプションで、統合エラーの人間可読な説明です。
 - `options` {{optional_inline}}
@@ -60,6 +60,6 @@ try {
 
 ## 関連情報
 
-- [`AggregateError` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-promise)
+- [`AggregateError` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/error)
 - [es-shims による `AggregateError` のポリフィル](https://www.npmjs.com/package/es-aggregate-error)
 - {{jsxref("Promise.any")}}

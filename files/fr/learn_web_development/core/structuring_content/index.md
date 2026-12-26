@@ -3,7 +3,7 @@ title: Structurer le contenu avec HTML
 short-title: HTML
 slug: Learn_web_development/Core/Structuring_content
 l10n:
-  sourceCommit: 456c370394c0cd8869feb60c4e9926f35422beaf
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{NextMenu("Learn_web_development/Core/Structuring_content/Basic_HTML_syntax", "Learn_web_development/Core")}}
@@ -75,7 +75,7 @@ Ces tutoriels ne font pas partie du parcours d'apprentissage, mais ils sont néa
 
 ## Voir aussi
 
-- [Apprendre HTML et CSS <sup>(angl.)</sup>](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>
+- [Apprendre HTML et CSS <sup>(angl.)</sup>](https://scrimba.com/frontend-path-c0j/~0xid?via=mdn), Scrimba <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>
   - : [Scrimba's <sup>(angl.)</sup>](https://scrimba.com?via=mdn) _Apprendre HTML et CSS_ vous enseigne le HTML et le CSS en construisant et en déployant cinq projets, avec des leçons interactives et des défis animés par des formateurs expérimentés.
 - [Apprendre HTML <sup>(angl.)</sup>](https://www.codecademy.com/learn/learn-html), Codecademy
   - : Une autre ressource utile pour apprendre les bases du HTML.

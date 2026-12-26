@@ -1,11 +1,14 @@
 ---
-title: transition-duration
+title: "`transition-duration` プロパティ"
+short-title: transition-duration
 slug: Web/CSS/Reference/Properties/transition-duration
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`transition-duration`** は [CSS](/ja/docs/Web/CSS) のプロパティで、トランジションによるアニメーションが完了するまでの再生時間を秒数またはミリ秒数で指定します。既定値は `0s` であり、これはアニメーションを実行しないことを示します。
+
+複数の再生時間を指定できます。それぞれの再生時間は、マスターリストとして機能する {{ cssxref("transition-property") }} プロパティで指定された、対応するプロパティに適用されます。指定した再生時間の数がマスターリスト内のプロパティ数より少ない場合、ユーザーエージェントは再生時間のリストを繰り返します。指定した再生時間の数がマスターリスト内のプロパティ数より多い場合、再生時間のリストはマスターリストと同じ数になるよう切り詰められます。どちらの場合も、CSS 宣言は有効なままです。
 
 {{InteractiveExample("CSS デモ: transition-duration")}}
 
@@ -52,8 +55,6 @@ transition-property: margin-right, color;
   margin-right: 40%;
 }
 ```
-
-複数の再生時間を指定することができます; それぞれの再生時間は、マスターリストとして機能する {{ cssxref("transition-property") }} プロパティによって指定された、対応するプロパティに適用されます。指定する再生時間の数がマスターリストより少ない場合、ユーザーエージェントは再生時間のリストを繰り返します。指定した再生時間の数がマスターリストより多い場合、リストは正しいサイズに切り詰められます。どちらの場合でも、 CSS 宣言は有効です。
 
 ## 構文
 

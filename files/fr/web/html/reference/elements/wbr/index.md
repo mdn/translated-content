@@ -3,7 +3,7 @@ title: "Élément HTML `<wbr>` : l'élément d'opportunité de saut de ligne"
 short-title: <wbr>
 slug: Web/HTML/Reference/Elements/wbr
 l10n:
-  sourceCommit: b7de5fa065848c0d703b6763df7a15d1eb908c91
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<wbr>`** permet de représenter un emplacement où casser la ligne si nécessaire. Le navigateur peut alors utiliser cet emplacement pour effectuer un saut de ligne si le texte est trop long et qu'en temps normal, une règle empêche le saut de ligne.

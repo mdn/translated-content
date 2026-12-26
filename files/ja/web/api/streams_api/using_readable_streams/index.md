@@ -2,7 +2,7 @@
 title: 読み取り可能なストリームの使用
 slug: Web/API/Streams_API/Using_readable_streams
 l10n:
-  sourceCommit: 381c51574a3e6a07ee09c63493452440f046038d
+  sourceCommit: ce12c10364f35c64184dec44be85537b7e10d91f
 ---
 
 {{DefaultAPISidebar("Streams")}}
@@ -98,7 +98,7 @@ fetch("./tortoise.png")
   // レスポンスのオブジェクト URL を作成
   .then((response) => response.blob())
   .then((blob) => URL.createObjectURL(blob))
-  // Update image
+  // 画像を更新
   .then((url) => console.log((image.src = url)))
   .catch((err) => console.error(err));
 ```
@@ -132,7 +132,7 @@ if (done) {
 `done` が `true` でない場合、読み込んだ新しいチャンク（結果オブジェクトの `value` プロパティに含まれる）を処理してから、再度 `pump()` 関数を呼び出して次のチャンクを読み込みます。
 
 ```js
-// 次のデータチャンクを対象のストリームのキューに入れます
+// 次のデータチャンクを対象ストリームのキューに追加
 controller.enqueue(value);
 return pump();
 ```
@@ -142,9 +142,9 @@ return pump();
 1. ストリームの読み取りを開始する関数を作成します。
 2. 読み込むストリームがこれ以上ない場合は、関数から戻ります。
 3. さらに読み込むストリームがある場合は、現在のチャンクを処理してから、関数を再度実行します。
-4. 読み取るストリームがなくなるまで関数を再帰的に実行し続けます。 この場合、手順 2 が実行されます。
+4. 読み取るストリームがなくなるまで `pump()` 関数を呼び出し続けます。この場合、手順 2 が実行されます。
 
-実際に「ポンプ」を実行するコードをすべて除去されると、コードは次のように一般化されるかもしれません。
+実際のポンプ処理をすべて取り除くと、コードは次のように一般化できます。
 
 ```js
 fetch("http://example.com/somefile.txt")
@@ -169,7 +169,7 @@ fetch("http://example.com/somefile.txt")
 > [!NOTE]
 > この関数は `pump()` が自分自身を呼び出すかのように見え、深い再帰につながる可能性があります。しかし、 `pump` は非同期であり、それぞれの `pump()` の呼び出しはプロミスハンドラーの終わりにあるため、実際にはプロミスハンドラーの連鎖に類似しています。
 
-ストリームの読み取りは、プロミスではなく async/awaitを使用して書くとさらに簡単です。
+ストリームの読み取りは、プロミスではなく async/await を使用して書くとさらに簡単です。
 
 ```js
 async function readData(url) {
@@ -197,9 +197,9 @@ async function readData(url) {
 async function readData(url) {
   const response = await fetch(url);
   for await (const chunk of response.body) {
-    // Do something with each "chunk"
+    // 各チャンクに対して処理
   }
-  // Exit when done
+  // 完了したら終了
 }
 ```
 
@@ -211,7 +211,7 @@ button.addEventListener("click", () => aborter.abort());
 logChunks("http://example.com/somefile.txt", { signal: aborter.signal });
 
 async function logChunks(url, { signal }) {
-  const response = await fetch(url, signal);
+  const response = await fetch(url, { signal });
   for await (const chunk of response.body) {
     // チャンクに対して何かを行う
   }
@@ -240,15 +240,15 @@ async function logChunks(url, { signal }) {
 <!-- 下記のコードのほとんどは、例に関係ないので意図的に隠してあります。 -->
 
 ```js hidden
-// A mock push source.
-// Used to simulate some random data arriving
+// 模擬プッシュソース
+// ランダムなデータの到着を再現
 class MockPushSource {
-  // total amount of data to stream from the push source
+  // プッシュソースからストリームに送るデータの総量
   static #maxData = 90;
-  // total data read so far (capped to maxData)
+  // これまでに読み取ったデータ量（maxData が上限）
   #dataRead = 0;
 
-  // Method returning promise when this push source is readable.
+  // プッシュソースが読み取り可能になると解決するプロミスを返すメソッド
   dataRequest() {
     const result = {
       bytesRead: 8,
@@ -257,14 +257,14 @@ class MockPushSource {
 
     return new Promise((resolve) => {
       if (this.#dataRead >= MockPushSource.#maxData) {
-        // Out of data
+        // データなし
         result.bytesRead = 0;
         result.data = "";
         resolve(result);
         return;
       }
 
-      // Emulate slow read of data
+      // データの遅い読み込みを再現
       setTimeout(() => {
         const numberBytesReceived = 8;
         this.#dataRead += numberBytesReceived;
@@ -274,12 +274,10 @@ class MockPushSource {
     });
   }
 
-  // Dummy close function
-  close() {
-    return;
-  }
+  // ダミーの close 関数
+  close() {}
 
-  // Return random character string
+  // ランダムな文字列を返す
   static #randomChars(length = 8) {
     let string = "";
     const choices =
@@ -311,34 +309,34 @@ button {
 ```
 
 ```html hidden
-<button>Cancel stream</button>
+<button>ストリームを取り消す</button>
 <div class="input">
-  <h2>Underlying source</h2>
+  <h2>基盤ソース</h2>
   <ul></ul>
 </div>
 <div class="output">
-  <h2>Consumer</h2>
+  <h2>コンシューマー</h2>
   <ul></ul>
 </div>
 ```
 
 ```js hidden
-// Store reference to lists, paragraph and button
+// リスト、段落、ボタンへの参照を格納
 const list1 = document.querySelector(".input ul");
 const list2 = document.querySelector(".output ul");
 const button = document.querySelector("button");
 
-// Create empty string in which to store final result
+// 最終結果を格納する空文字列を作成
 let result = "";
 
-// Function to log data from underlying source
+// 基盤ソースのデータをログ出力
 function logSource(result) {
   const listItem = document.createElement("li");
   listItem.textContent = result;
   list1.appendChild(listItem);
 }
 
-// Function to log data from consumer
+// コンシューマーのデータをログ出力
 function logConsumer(result) {
   const listItem = document.createElement("li");
   listItem.textContent = result;
@@ -357,7 +355,7 @@ function makePushSourceStream() {
       readRepeatedly().catch((e) => controller.error(e));
       function readRepeatedly() {
         return pushSource.dataRequest().then((result) => {
-          if (result.data.length == 0) {
+          if (result.data.length === 0) {
             logSource(`No data from source: closing`);
             controller.close();
             return;
@@ -379,10 +377,8 @@ function makePushSourceStream() {
 ```
 
 ```js hidden
-// Monkey patch fetch() so it returns a response that is a mocked stream
-window.fetch = async (...args) => {
-  return { body: stream };
-};
+// fetch() をモンキーパッチし、模擬ストリームを返す応答にする
+window.fetch = async (...args) => ({ body: stream });
 ```
 
 下記のコードは、より完全な例を示しています。
@@ -418,7 +414,7 @@ async function logChunks(url, { signal }) {
 ```
 
 下記のログ出力例では、コードが実行されているか、ブラウザーが `ReadableStream` の非同期反復処理に対応していないことを表示しています。
-正しい辺には取得したチャンクが表示されます。フェッチを停止するにはキャンセルボタンを押します。
+右側には受信したチャンクが表示されます。フェッチを停止するにはキャンセルボタンを押します。
 
 > [!NOTE]
 > このフェッチ処理はデモのために模擬的に作成されたもので、ランダムにテキストのチャンクを生成する `ReadableStream` を返すだけです。
@@ -455,13 +451,13 @@ const stream = new ReadableStream(
 
 コンストラクターは、引数として 2 つのオブジェクトを取ります。 最初のオブジェクトは必須であり、データの読み取り元である基になるソースのモデルを JavaScript で作成します。 2 番目のオブジェクトはオプションであり、ストリームに使用する[カスタムのキューイング戦略](/ja/docs/Web/API/Streams_API/Concepts#内部キューとキューイング戦略)を指定できます。 これを行う必要はほとんどないため、ここでは最初のものに集中します。
 
-次のように最初のオブジェクトには最大 5 つのメンバーを含めることができ、最初のオブジェクトのみが必須です。
+最初のオブジェクトには最大 5 つのメンバーを含めることができ、そのうち必須なのは最初のメンバーだけです。
 
 1. `start(controller)` — `ReadableStream` が構築された直後に 1 回だけ呼び出されるメソッド。 このメソッド内には、ストリーム機能を設定するコードを含める必要があります。 例えば、データの生成を開始するか、ソースにアクセスします。
 2. `pull(controller)` — 含まれている場合、ストリームの内部キューがいっぱいになるまで繰り返し呼び出されるメソッド。 これは、より多くのチャンクがキューに入れられるときにストリームを制御するために使用できます。
 3. `cancel()` — 含まれている場合、ストリームをキャンセルすることをアプリが通知した場合に呼び出されるメソッド（例えば、 {{domxref("ReadableStream.cancel()")}} が呼び出された場合）。 内容は、ストリームのソースへのアクセスを解放するために必要なことを行う必要があります。
 4. `type` および `autoAllocateChunkSize` — これらが含まれている場合、ストリームがバイトストリームであることを示すために使用されます。
-   バイトストリームは、通常の（既定の）ストリームとは用途や使用する場合が多少異なるため、[読み取り可能なバイトストリームの使用](/ja/docs/Web/API/Streams_API/Using_readable_byte_streams)で別に扱っています。
+   バイトストリームは、通常の（デフォルト）ストリームとは用途や使用する場合が多少異なるため、[読み取り可能なバイトストリームの使用](/ja/docs/Web/API/Streams_API/Using_readable_byte_streams)で別に扱っています。
 
 簡単な例のコードをもう一度見ると、次のように `ReadableStream()` コンストラクターには、フェッチしたストリームからすべてのデータを読み取るための単一のメソッド `start()` のみが含まれていることがわかります。
 
@@ -476,12 +472,12 @@ fetch("./tortoise.png")
         return pump();
         function pump() {
           return reader.read().then(({ done, value }) => {
-            // データを消費する必要がなくなったら、ストリームを閉じます
+            // データを消費し終えたらストリームを閉じる
             if (done) {
               controller.close();
               return;
             }
-            // 次のデータチャンクを対象のストリームのキューに入れます
+            // 次のデータチャンクを対象ストリームのキューに追加
             controller.enqueue(value);
             return pump();
           });
@@ -543,13 +539,13 @@ const stream = new ReadableStream({
   },
   cancel() {
     // リーダーがキャンセルされた場合に呼び出されるため、
-    // 文字列の生成を停止する必要があります
+    // 文字列の生成を停止
     clearInterval(interval);
   },
 });
 ```
 
-`readStream()` 関数自体では、　{{domxref("ReadableStream.getReader()")}} を使用してリーダーをストリームにロックし、先ほど見たのと同様のパターンに従います。 `read()` で各チャンクを読み取り、`done` が `true` であるかどうかを確認し、その場合はプロセスを終了し、そうでない場合は `read()` メソッドを再度実行する前に次のチャンクを読み取って処理します。
+`readStream()` 関数自体では、{{domxref("ReadableStream.getReader()")}} を使用してリーダーをストリームにロックし、先ほど見たのと同様のパターンに従います。`read()` で各チャンクを読み取り、`done` が `true` であるかどうかを確認し、その場合は処理を終了し、そうでない場合は `read()` メソッドを再度実行する前に次のチャンクを読み取って処理します。
 
 ```js
 function readStream() {
@@ -557,11 +553,11 @@ function readStream() {
   let charsReceived = 0;
   let result = "";
 
-  // read() は、値を受け取ったときに解決するプロミスを返します
+  // read() は値を受け取ると解決するプロミスを返す
   reader.read().then(function processText({ done, value }) {
-    // 結果オブジェクトには2つのプロパティが含まれます。
-    // done - ストリームがすべてのデータを既に提供している場合は true。
-    // value - 一部のデータ。 done が true の場合、常に undefined。
+    // 結果オブジェクトには 2 つのプロパティがある
+    // done - ストリームからデータをすべて受け取った場合は true
+    // value - データ。done が true の場合は常に undefined
     if (done) {
       console.log("Stream complete");
       para.textContent = result;
@@ -576,7 +572,7 @@ function readStream() {
 
     result += chunk;
 
-    // さらに読み、この関数を再度呼び出します
+    // 続けて読み込み、この関数を再度呼び出す
     return reader.read().then(processText);
   });
 }
@@ -625,7 +621,6 @@ fetch("png-logo.png")
 
 ## まとめ
 
-以上が、「既定の」読み取り可能なストリームの基本的な説明です。
+以上が、「デフォルト」読み取り可能なストリームの基本的な説明です。
 
-読み取り可能なバイトストリームの使用方法については、[読み取り可能なバイトストリームの使用](/ja/docs/Web/API/Streams_API/Using_readable_byte_streams) を参照してください.
-ストリームの内部キューをバイパスして、コンシューマーへのゼロコピー転送を効率的に実行できる基礎となるバイトソースのあるストリームです。
+読み取り可能なバイトストリームの使用方法については、[読み取り可能なバイトストリームの使用](/ja/docs/Web/API/Streams_API/Using_readable_byte_streams)を参照してください。読み取り可能なバイトストリームは、基盤バイトソースを持ち、ストリームの内部キューをバイパスしてコンシューマーに効率的なゼロコピー転送を行えます。

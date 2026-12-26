@@ -1,11 +1,14 @@
 ---
-title: shape-image-threshold
+title: "`shape-image-threshold` プロパティ"
+short-title: shape-image-threshold
 slug: Web/CSS/Reference/Properties/shape-image-threshold
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`shape-image-threshold`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 {{cssxref("shape-outside")}} の値に指定された画像によってシェイプを抽出するために使用するアルファチャネルのしきい値を設定します。
+
+アルファ成分の値がしきい値を超えるピクセルはすべて、シェイプの境界を決める際にシェイプの一部とみなされます。例えば、値が `0.5` の場合、不透過度が 50% を超えるすべてのピクセルをシェイプが囲みます。
 
 {{InteractiveExample("CSS デモ: shape-image-threshold")}}
 
@@ -67,8 +70,6 @@ shape-image-threshold: 0.6;
   );
 }
 ```
-
-アルファコンポーネントの値がしきい値よりも大きいピクセルはすべて、境界を特定するためのシェイプの一部とみなされます。例えば、 `0.5` の値は不透過度が 50% よりも大きいピクセルをすべて含めた図形になるという意味です。
 
 ## 構文
 

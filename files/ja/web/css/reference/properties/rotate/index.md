@@ -1,11 +1,12 @@
 ---
-title: rotate
+title: "`rotate` プロパティ"
+short-title: rotate
 slug: Web/CSS/Reference/Properties/rotate
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-**`rotate`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 {{CSSxRef("transform")}} とは個別に独立して回転変換を指定することができます。これは一般のユーザーインターフェイスの利用においてはより適しており、 `transform` の値で座標変換関数を指定する実際の順序を覚えておく手間を軽減します。
+**`rotate`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{CSSxRef("transform")}} プロパティとは独立して回転変換を指定できます。この方法は一般的なユーザーインターフェイスの用途により適しており、`transform` プロパティに指定する変換関数の正確な順序を覚える手間を省けます。
 
 {{InteractiveExample("CSS デモ: rotate")}}
 

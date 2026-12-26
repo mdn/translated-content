@@ -1,8 +1,9 @@
 ---
-title: "<dl>: 説明リスト要素"
+title: "`<dl>` 説明リスト要素"
+short-title: <dl>
 slug: Web/HTML/Reference/Elements/dl
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
 ---
 
 **`<dl>`** は [HTML](/ja/docs/Web/HTML) の要素で、説明リストを表します。この要素は、一連の用語（{{HTMLElement("dt")}} 要素を使用して指定）と説明（{{HTMLElement("dd")}} 要素によって提供）をリスト化したものです。一般的な使用例として、用語集の作成やメタデータ（キーと値のペアのリスト）の表示が挙げられます。
@@ -49,7 +50,7 @@ dd {
 
 ## アクセシビリティ
 
-スクリーンリーダーによっては、`<dl>` コンテンツの合計数、用語/定義のコンテキスト、ナビゲーション方法の公開方法は様々です。これらの違いは、必ずしもバグではありません。
+スクリーンリーダーによって、`<dl>` コンテンツの合計数、用語/定義のコンテキスト、ナビゲーション方法の公開方法は様々です。これらの違いは、必ずしもバグではありません。
 iOS 14 では、VoiceOver は仮想カーソルで操作する際に、 `<dl>` の内容がリストであることをアナウンスします（read-all コマンドを使用しなくても）。VoiceOver は `<dl>` を使ったリストナビゲーションコマンドには対応していません。ARIA の `term` と `definition` のロールを `<dl>` 構造に適用すると、VoiceOver（macOS と iOS）がそのアナウンス方法を調整するので、注意が必要です。
 
 - [VoiceOver on iOS 14 Supports Description Lists](https://adrianroselli.com/2020/09/voiceover-on-ios-14-supports-description-lists.html)
@@ -63,11 +64,11 @@ iOS 14 では、VoiceOver は仮想カーソルで操作する際に、 `<dl>` �
 <dl>
   <dt>Firefox</dt>
   <dd>
-    A free, open source, cross-platform, graphical web browser developed by the
-    Mozilla Corporation and hundreds of volunteers.
+    Mozilla Corporation
+    と数百人のボランティアが開発した、無料のオープンソースのクロスプラットフォームのグラフィカルウェブブラウザー。
   </dd>
 
-  <!-- Other terms and descriptions -->
+  <!-- その他の用語と説明 -->
 </dl>
 ```
 
@@ -83,11 +84,11 @@ iOS 14 では、VoiceOver は仮想カーソルで操作する際に、 `<dl>` �
   <dt>Mozilla Firefox</dt>
   <dt>Fx</dt>
   <dd>
-    A free, open source, cross-platform, graphical web browser developed by the
-    Mozilla Corporation and hundreds of volunteers.
+    Mozilla Corporation
+    と数百人のボランティアが開発した、無料のオープンソースのクロスプラットフォームのグラフィカルウェブブラウザー。
   </dd>
 
-  <!-- Other terms and descriptions -->
+  <!-- その他の用語と説明 -->
 </dl>
 ```
 
@@ -101,12 +102,13 @@ iOS 14 では、VoiceOver は仮想カーソルで操作する際に、 `<dl>` �
 <dl>
   <dt>Firefox</dt>
   <dd>
-    A free, open source, cross-platform, graphical web browser developed by the
-    Mozilla Corporation and hundreds of volunteers.
+    Mozilla Corporation
+    と数百人のボランティアが開発した、無料のオープンソースのクロスプラットフォームのグラフィカルウェブブラウザー。
   </dd>
   <dd>
-    The Red Panda also known as the Lesser Panda, Wah, Bear Cat or Firefox, is a
-    mostly herbivorous mammal, slightly larger than a domestic cat (60 cm long).
+    レッサーパンダ、ワー、ビーニャキャット、Firefox
+    とも呼ばれるレッサーパンダは、主に草食性で、家猫 (長さ60cm)
+    よりやや大きい哺乳類です。
   </dd>
 
   <!-- 他の用語と説明 -->

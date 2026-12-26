@@ -1,11 +1,14 @@
 ---
-title: AudioTrack.kind
+title: "AudioTrack: kind プロパティ"
+short-title: kind
 slug: Web/API/AudioTrack/kind
+l10n:
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`kind`** プロパティは、文字列で **{{domxref("AudioTrack")}}** に含まれる音声のカテゴリーを示します。
+**`kind`** は {{domxref("AudioTrack")}} インターフェイスの読み取り専用プロパティで、**{{domxref("AudioTrack")}}** に含まれる音声のカテゴリーを示す文字列が格納されています。
 
 `kind` を使用すると、特定のトラックを有効または無効にするシナリオを決定できます。 音声トラックで利用可能な種類の一覧については、[音声トラックの種別文字列](#音声トラックの種別文字列)を参照してください。
 
@@ -24,7 +27,7 @@ slug: Web/API/AudioTrack/kind
 - `"main"`
   - : 主音声トラック。
 - `"main-desc"`
-  - : 主音声トラックに音声の説明が混在していもの。
+  - : 音声の説明が混在した主音声トラック。
 - `"translation"`
   - : 主音声トラックの翻訳版。
 - `"commentary"`

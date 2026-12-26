@@ -1,13 +1,14 @@
 ---
-title: :user-invalid
+title: "`:user-invalid` 擬似クラス"
+short-title: :user-invalid
 slug: Web/CSS/Reference/Selectors/:user-invalid
 l10n:
-  sourceCommit: c52ed787442db9d65b21f5c2874fa6bfd08a253a
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:user-invalid`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、ユーザーが操作した後、[制約検証](/ja/docs/Web/HTML/Guides/Constraint_validation)に基づき有効と判断されなかった検証済みのフォーム要素を表します。
 
-`:user-invalid` 擬似クラスは、ユーザーがフォームの送信を試みた後、そのフォーム要素を再び操作するまで、 {{CSSxRef(":invalid")}}, {{CSSxRef(":out-of-range")}}, {{CSSxRef(":required")}} で空欄の要素に一致します。
+ユーザーがフォームの送信を試みてから、そのフォーム要素を再び操作するまでの間、`:user-invalid` は {{CSSxRef(":invalid")}} または {{CSSxRef(":out-of-range")}} に該当する要素、または空欄で {{CSSxRef(":required")}} に該当する要素に一致します。
 
 ## 構文
 
@@ -21,15 +22,13 @@ l10n:
 
 ### :user-invalid で色と記号を設定する
 
-以下の例では、次の例では、赤枠と❌はユーザーがフィールドを操作した場合にのみ表示されます。
-メールアドレス以外を入力してみて、その動作を確認してみてください。
+次の例では、ユーザーが入力欄を操作した後にのみ赤い境界線と ❌ が表示されます。
+メールアドレス以外の値を入力して、動作を確認してみてください。
 
 ```html
-<form>
-  <label for="email">Email *: </label>
-  <input id="email" name="email" type="email" required />
-  <span></span>
-</form>
+<label for="email">メールアドレス（必須）:</label>
+<input id="email" name="email" type="email" required />
+<span></span>
 ```
 
 ```css

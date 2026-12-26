@@ -1,9 +1,9 @@
 ---
-title: CSS `:valid` 擬似クラス
+title: "`:valid` 擬似クラス"
 short-title: :valid
 slug: Web/CSS/Reference/Selectors/:valid
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:valid`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、{{htmlelement("input")}} 要素 やその他の {{HTMLElement("form")}} 要素のうち、コンテンツの[検証](/ja/docs/Web/HTML/Guides/Constraint_validation) に成功したものを表します。これにより、有効な入力欄に、データの形式が適切であることをユーザーが確認しやすくなる外観を簡単に適用できるようになります。
@@ -26,23 +26,19 @@ input:valid {
 ```
 
 ```html-nolint interactive-example
-<form>
-  <label for="email">メールアドレス:</label>
-  <input id="email" name="email" type="email" value="na@me@example.com" />
+<label for="email">メールアドレス:</label>
+<input id="email" name="email" type="email" value="na@me@example.com" />
 
-  <label for="secret">秘密のコード: (英小文字)</label>
-  <input id="secret" name="secret" type="text" value="test" pattern="[a-z]+" />
+<label for="secret">秘密のコード: (英小文字)</label>
+<input id="secret" name="secret" type="text" value="test" pattern="[a-z]+" />
 
-  <label for="age">年齢: (18 歳以上)</label>
-  <input id="age" name="age" type="number" value="5" min="18" />
+<label for="age">年齢: (18 歳以上)</label>
+<input id="age" name="age" type="number" value="5" min="18" />
 
-  <label
-    ><input name="tos" type="checkbox" required checked /> - 規約に同意しますか？</label
-  >
-</form>
+<label
+  ><input name="tos" type="checkbox" required checked /> - 規約に同意しますか？</label
+>
 ```
-
-この擬似クラスは、入力値が正しい入力欄をユーザーに強調表示するのに便利です。
 
 ## 構文
 
@@ -66,28 +62,25 @@ input:valid {
 この例では、有効なデータや無効なデータを示すコンテンツを生成するために、追加の `<span>` 要素を含めています。
 
 ```html
-<form>
-  <fieldset>
-    <legend>フィードバックフォーム</legend>
-    <p>「必須」とあるものは必須項目です。</p>
-    <div>
-      <label for="fname">苗字: </label>
-      <input id="fname" name="fname" type="text" required />
-      <span></span>
-    </div>
-    <div>
-      <label for="lname">名前: </label>
-      <input id="lname" name="lname" type="text" required />
-      <span></span>
-    </div>
-    <div>
-      <label for="email"> メールアドレス（返事が欲しい場合）: </label>
-      <input id="email" name="email" type="email" />
-      <span></span>
-    </div>
-    <div><button>送信</button></div>
-  </fieldset>
-</form>
+<fieldset>
+  <legend>連絡先情報</legend>
+  <p>必須項目には「必須」と表示されます。</p>
+  <div>
+    <label for="fname">名: </label>
+    <input id="fname" name="fname" type="text" required />
+    <span></span>
+  </div>
+  <div>
+    <label for="lname">姓: </label>
+    <input id="lname" name="lname" type="text" required />
+    <span></span>
+  </div>
+  <div>
+    <label for="email">メールアドレス（返信を希望する場合）:</label>
+    <input id="email" name="email" type="email" />
+    <span></span>
+  </div>
+</fieldset>
 ```
 
 これらの表示を提供するために、以下の CSS を使用します。
@@ -115,7 +108,6 @@ fieldset > div {
   flex-flow: row wrap;
 }
 
-button,
 label,
 input {
   display: block;
@@ -146,11 +138,6 @@ input:required + span::after {
   padding: 5px 10px;
   top: -26px;
   left: -70px;
-}
-
-button {
-  width: 60%;
-  margin: 0 auto;
 }
 ```
 

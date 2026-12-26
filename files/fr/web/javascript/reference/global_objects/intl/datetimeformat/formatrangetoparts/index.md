@@ -3,7 +3,7 @@ title: "Intl.DateTimeFormat : méthode formatRangeToParts()"
 short-title: formatRangeToParts()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatRangeToParts
 l10n:
-  sourceCommit: 0abb70602b0b3b11a2909c417a03e10eabd607a8
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 La méthode **`formatRangeToParts()`** des instances de {{JSxRef("Intl.DateTimeFormat")}} retourne un tableau d'objets représentant chaque partie de la chaîne de caractères formatée qui est retournée par {{JSxRef("Intl/DateTimeFormat/formatRange", "formatRange()")}}. Elle est utile pour construire des chaînes de caractères personnalisées à partir des jetons spécifiques à la locale.
@@ -24,11 +24,11 @@ for (const part of parts) {
   console.log(part);
 }
 // Résultat attendu (en fuseau horaire GMT) :
-// Object { type: "hour", value: "2", source: "startRange" }
+// Object { type: "hour", value: "10", source: "startRange" }
 // Object { type: "literal", value: ":", source: "startRange" }
 // Object { type: "minute", value: "00", source: "startRange" }
 // Object { type: "literal", value: " — ", source: "shared" }
-// Object { type: "hour", value: "3", source: "endRange" }
+// Object { type: "hour", value: "11", source: "endRange" }
 // Object { type: "literal", value: ":", source: "endRange" }
 // Object { type: "minute", value: "00", source: "endRange" }
 // Object { type: "literal", value: " ", source: "shared" }

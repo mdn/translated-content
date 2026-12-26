@@ -2,7 +2,7 @@
 title: manifest.json
 slug: Mozilla/Add-ons/WebExtensions/manifest.json
 l10n:
-  sourceCommit: ef11240e109e4b39ff9e8cac248d1c7d7c842112
+  sourceCommit: a7a29a52744438c207ab630908ce027b5d3c5de0
 ---
 
 > [!NOTE]
@@ -40,6 +40,7 @@ Les différentes clés utilisées dans le fichier `manifest.json` sont listées 
 - [host_permissions](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions) (Manifest V3 et supérieur)
 - [icons](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icons)
 - [incognito](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/incognito)
+- [message_serialization](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization) (N'est pas pris en charge dans Firefox)
 - [manifest_version](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/manifest_version)
 - [name](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name)
 - [omnibox](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/omnibox)

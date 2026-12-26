@@ -2,7 +2,7 @@
 title: Modèle de page d'élément SVG
 slug: MDN/Writing_guidelines/Page_structures/Page_types/SVG_element_page_template
 l10n:
-  sourceCommit: 8f0171397993605739530a8d32f24a804d06f882
+  sourceCommit: c13b00883ebc9fdb2984999eefb6622357cd4795
 ---
 
 > [!NOTE]
@@ -82,20 +82,28 @@ _Pour utiliser cette macro, supprimez les backticks et la barre oblique inverse 
 
 ## Attributs
 
+Si l'élément n'a pas d'attributs propres, comme `<desc>`, omettez les titres H3 dans cette section.
+Au lieu de cela, écrivez «&nbsp;Cet élément inclut uniquement les attributs universels suivants&nbsp;:» suivi des liens vers les attributs de base et les attributs d'évènement.
+
 ### Attributs universels
 
 - [Attributs de base](/fr/docs/Web/SVG/Reference/Attribute#core_attributes)
 - [Attributs d'évènement](/fr/docs/Web/SVG/Reference/Attribute#event_attributes)
-- [Attributs de présentation](/fr/docs/Web/SVG/Reference/Attribute#presentation_attributes)
-- {{SVGAttr("class")}}
-- {{SVGAttr("style")}}
-- {{SVGAttr("transform")}}
+
+### Attributs ARIA
+
+Incluez cette section uniquement si la définition de l'élément dans la spécification répertorie les «&nbsp;attributs ARIA&nbsp;» parmi ses attributs.
+Omettez-la pour tous les autres éléments.
+
+- [Attributs ARIA](/fr/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+Si le tableau des [sémantiques ARIA implicites et autorisées <sup>(angl.)</sup>](https://svgwg.org/svg2-draft/struct.html#implicit-aria-semantics) de la spécification indique «&nbsp;aucun rôle ne peut être appliqué&nbsp;» à l'élément, ajoutez «&nbsp;L'attribut `role` ne peut pas être utilisé sur cet élément.&nbsp;» après le lien.
 
 ### Attributs spécifiques
 
-- Inclure une liste à puces
-- de tous les
-- attributs SVG qu'il peut prendre
+- Incluez une liste à puces des attributs SVG propres à l'élément.
+- Le cas échéant, créez un lien vers les [attributs de présentation](/fr/docs/Web/SVG/Reference/Attribute#attributs_de_présentation).
+- Le cas échéant, créez un lien vers les [attributs de traitement conditionnel](/fr/docs/Web/SVG/Reference/Attribute#attributs_de_traitement_conditionnel).
 
 ## Interface DOM
 

@@ -3,7 +3,7 @@ title: "WorkerGlobalScope: btoa() メソッド"
 short-title: btoa()
 slug: Web/API/WorkerGlobalScope/btoa
 l10n:
-  sourceCommit: 4d9320f9857fb80fef5f3fe78e3d09b06eb0ebbd
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("HTML DOM")}}{{AvailableInWorkers("worker")}}
@@ -58,7 +58,7 @@ JavaScript の文字列では、これは各文字が 1 バイトしか占有し
 
 ## 関連情報
 
-- [`btoa` のポリフィル](https://github.com/zloirock/core-js#base64-utility-methods) は [`core-js`](https://github.com/zloirock/core-js) で利用できます。
+- [`btoa` のポリフィル](https://core-js.io/docs/features/web-standards/atob-btoa)は [`core-js`](https://core-js.io/) で利用できます
 - [`data` URL](/ja/docs/Web/URI/Reference/Schemes/data)
 - {{domxref("WorkerGlobalScope.atob()")}}
 - {{domxref("Window.btoa()")}}: 同様のメソッドですが、ウィンドウスコープのものです。

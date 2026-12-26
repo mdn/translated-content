@@ -1,12 +1,12 @@
 ---
-title: CSS `<position-area>` データ型
+title: "`<position-area>` データ型"
 short-title: <position-area>
 slug: Web/CSS/Reference/Values/position-area_value
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: c9f812354ae36bbafc6f6d9b0961f3b25f350f4c
 ---
 
-**`<position-area>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、**位置指定領域グリッド**（中心セルがアンカー要素となる 3x3 グリッド）のセルまたはまたがらせるセルを定義します。
+**`<position-area>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、**位置指定領域グリッド**（中心セルがアンカー要素となる 3x3 グリッド）のセル、または複数のセルにまたがる領域を定義します。
 
 `<position-area>` キーワード値は、{{cssxref("position-area")}} プロパティの値として設定することができ、これによりアンカー位置指定された要素を、関連付けられたアンカー要素に対する相対的な特定の位置に配置することができます。
 
@@ -45,7 +45,7 @@ l10n:
 - 3 つの行は、物理的な値である `top`、`center`、`bottom` で表します。同時に、`block-start`、`center`、`block-end` といった論理的な等価の値や、`y-start`、`center`、`y-end` といった等価な座標系の値も存在します。
 - 3つの列は、物理的な値である `left`、`center`、`right`で表します。同時に、`inline-start`、`center`、`inline-end`といった論理的な等価の値や、`x-start`、`center`、`x-end`といった等価な座標系の値も存在します。
 
-`<position-area>` の値は、1 つまたは 2 つのキーワードで構成され、位置指定要素が場所されるべきグリッドの領域を定義します。正確には、位置指定要素の包含ブロックがグリッド領域に設定されます。
+`<position-area>` の値は、1 つまたは 2 つのキーワードで構成され、位置指定要素が配置されるグリッドの領域を定義します。正確には、位置指定要素の包含ブロックがグリッド領域に設定されます。
 
 ```css
 /* 例：要素を単一の特定のタイルに配置する 2 つのキーワード */
@@ -74,7 +74,7 @@ position-area: self-x-start span-all;
 position-area: top; /* top span-all と同等 */
 position-area: inline-start; /* inline-start span-all と同等 */
 position-area: center; /* center center と同等 */
-position-area: span-all; /* center center と同等 */
+position-area: span-all; /* span-all span-all と同等 */
 position-area: start; /* start start と同等 */
 position-area: end; /* end end と同等 */
 ```
@@ -131,12 +131,15 @@ position-area: end; /* end end と同等 */
 - `left`, `right`, `top`, `bottom`
   - : もう一方の値はデフォルトで [`span-all`](#span-all_2) となり、要素が最初に配置された列または行の 3 つのタイルすべてにまたがるようにします。例えば、 `left` は `left span-all` と同等です。
 
-- `center`, `span-left`, `span-right`, `span-top`, `span-bottom`
-  - : もう一方の値はデフォルトで `center` となります。例えば、`span-left` は `center span-left` と同等であり、`center` は `center center` と同等です。
+- `span-left`, `span-right`, `span-top`, `span-bottom`
+  - : もう一方の値はデフォルトで [`span-all`](#span-all_2) となります。例えば、`span-left` は `span-left span-all` と同等です。
+
+- `center` または `span-all`
+  - : もう一方の値はデフォルトで最初の値と同じになります。例えば、`center` は `center center` と同等であり、`span-all` は `span-all span-all` と同等です。
 
 ## 論理的グリッドキーワード
 
-論理的グリッドキーワードは、論理値が使用されている状態で位置領域グリッドの領域を指定します。これらの値では、位置と方向は、要素の[包含ブロック](/ja/docs/Web/CSS/Guides/Display/Containing_block)または、`self` キーワードの場合は位置指定要素自体の {{cssxref("writing-mode")}} および {{cssxref("direction")}} の設定の影響を受けます。論理的キーワードには、一般型と明示型の 2 種類があります。
+論理的グリッドキーワードは、論理的な値を使用して位置領域グリッドの領域を指定します。これらの値では、位置と方向は、要素の[包含ブロック](/ja/docs/Web/CSS/Guides/Display/Containing_block)または、`self` キーワードの場合は位置指定要素自体の {{cssxref("writing-mode")}} および {{cssxref("direction")}} の設定の影響を受けます。論理的キーワードには、一般型と明示型の 2 種類があります。
 
 ### 汎用的な行や列の論理的キーワード
 
@@ -230,13 +233,13 @@ position-area: end; /* end end と同等 */
   - : もう一方の値は、デフォルトでは最初の値と同じ値が設定され、先頭の行および列、または末尾の行および列のグリッドセルが選択されます。
 
 - `span-start`, `span-self-start`, `span-end`, `span-self-end`
-  - : もう一方の値はデフォルトで `center` になります。例えば、`span-start` は `span-start center` と同等です。
+  - : もう一方の値はデフォルトで最初の値と同じになります。例えば、`span-start` は `span-start span-start` と同等です。
 
 - `block-start`, `block-end`, `inline-start`, `inline-end`
   - : もう一方の値はデフォルトで [`span-all`](#span-all_2) となり、設定された列または行の 3 つのタイルすべてにまたがります。例えば、`block-start` は `block-start span-all` と同等です。
 
 - `span-block-start`, `span-block-end`, `span-inline-start`, `span-inline-end`
-  - : もう一方の値はデフォルトで `center` になります。例えば、`span-inline-start` は `span-inline-start center` と同等です。
+  - : もう一方の値はデフォルトで [`span-all`](#span-all_2) になります。例えば、`span-inline-start` は `span-inline-start span-all` と同等です。
 
 ## 座標グリッドキーワード
 
@@ -287,7 +290,7 @@ y 軸のキーワードには次のものがあります。
 
 ### またがる座標キーワード
 
-座標の行または列キーワードと組み合わされると、またがる座標キーワードは位置領域が拡張する 2 つ目のグリッドタイルを指定します。このような組み合わせが `position-area` プロパティ値として設定すると、選択された要素は最初に指定された行または列の中心に配置され、その後またがるキーワードで指定された方向に拡張され、 2 つのグリッドタイルにまたがります：
+座標の行または列キーワードと組み合わされると、またがる座標キーワードは位置領域が拡張する 2 つ目のグリッドタイルを指定します。このような組み合わせが `position-area` プロパティの値として設定されると、選択された要素は最初に指定された行または列の中心に配置され、その後、またがるキーワードで指定された方向に拡張され、2 つのグリッドタイルにまたがります。
 
 - `span-x-start`
   - : 指定された y 軸行の中央タイルと x 軸方向の先頭タイルをまたがらせます。
@@ -308,13 +311,13 @@ y 軸のキーワードには次のものがあります。
 
 ### 座標グリッドキーワードのデフォルト値
 
-`<position-area>` で単一の座標グリッドのキーワードのみが指定された場合、それ以外にも値は次の通り暗黙的に指定されます。
+`<position-area>` で座標グリッドのキーワードが 1 つだけ指定された場合、もう一方の値は次のように暗黙的に指定されます。
 
 - `x-start`, `self-x-start`, `x-end`, `self-x-end`, `y-start`, `self-y-start`, `y-end`, `self-y-end`
   - : もう一方の値はデフォルトで [`span-all`](#span-all_2) となり、最初に配置された列または行の 3 つのタイルすべてにまたがるグリッドタイルを選択します。例えば、`x-start` は `x-start span-all` と同等です。
 
 - `span-x-start`, `span-x-end`, `span-y-start`, `span-y-end`, `span-self-x-start`, `span-self-x-end`, `span-self-y-end`, `span-self-y-start`
-  - : もう一方の値はデフォルトで `center` になります。例えば、`span-start` は `span-start center` と同等です。
+  - : もう一方の値はデフォルトで [`span-all`](#span-all_2) になります。例えば、`span-x-start` は `span-x-start span-all` と同等です。
 
 ## `span-all`
 

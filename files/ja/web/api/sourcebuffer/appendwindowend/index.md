@@ -1,15 +1,16 @@
 ---
-title: SourceBuffer.appendWindowEnd
+title: "SourceBuffer: appendWindowEnd プロパティ"
+short-title: appendWindowEnd
 slug: Web/API/SourceBuffer/appendWindowEnd
 l10n:
-  sourceCommit: 7455f0c585ea29fa85ea09e11716b70f76241f5b
+  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
 ---
 
-{{APIRef("Media Source Extensions")}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
 **`appendWindowEnd`** は {{domxref("SourceBuffer")}} インターフェイスのプロパティで、追加ウィンドウ（[append window](https://w3c.github.io/media-source/#append-window)）の終わりのタイムスタンプを制御します。 タイムスタンプの範囲は、`SourceBuffer` に追加されるメディアデータをフィルターするために使用できます。 この範囲内のタイムスタンプを持つコード化されたメディアフレームは追加されますが、範囲外のものは除外されます。
 
-`appendWindowEnd` の既定値は正の無限大です。
+`appendWindowEnd` のデフォルト値は正の無限大です。
 
 ## 値
 

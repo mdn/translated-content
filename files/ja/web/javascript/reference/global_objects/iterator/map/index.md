@@ -3,7 +3,7 @@ title: Iterator.prototype.map()
 short-title: map()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/map
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`map()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、マッピング関数によってそれぞれ変換されたイテレーターの要素を生成する新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)を返します。
@@ -25,7 +25,7 @@ map(callbackFn)
 
 ### 返値
 
-新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)です。イテレーターヘルパーの `next()` メソッドが呼び出されるたびに、そのイテレーターヘルパーは基礎となるイテレーターから次の要素を取得し、 `callbackFn` を適用し、その返値を返します。基礎となるイテレーターが完了すると、イテレーターヘルパーも完了します（`next()` メソッドは `{ value: undefined, done: true }` を生成します）。
+新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)です。イテレーターヘルパーの `next()` メソッドが呼び出されるたびに、そのイテレーターヘルパーは基礎となるイテレーターから次の要素を取得し、`callbackFn` を適用し、その返値を返します。基礎となるイテレーターが完了すると、イテレーターヘルパーも完了します（`next()` メソッドは `{ value: undefined, done: true }` を生成します）。
 
 ## 解説
 
@@ -74,7 +74,7 @@ for (const n of fibonacci().map((x) => x ** 2)) {
 // 64
 ```
 
-This is equivalent to:
+これは次のものと同等です。
 
 ```js
 for (const n of fibonacci()) {
@@ -96,7 +96,7 @@ for (const n of fibonacci()) {
 
 ## 関連情報
 
-- [`Iterator.prototype.map` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-helpers)
+- [`Iterator.prototype.map` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.map` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.prototype.flatMap()")}}

@@ -1,11 +1,10 @@
 ---
-title: corner-top-left-shape
+title: "`corner-top-left-shape` プロパティ"
+short-title: corner-top-left-shape
 slug: Web/CSS/Reference/Properties/corner-top-left-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`corner-top-left-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスの左上の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
@@ -58,7 +57,7 @@ corner-top-left-shape: unset;
 
 #### CSS
 
-ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を `25% 100px` に、`corner-bottom-left-shape` を `scoop` に適用しています。
+ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を `25% 100px` に、`corner-top-left-shape` を `scoop` に適用しています。
 
 ```css hidden live-sample___basic-usage
 body {

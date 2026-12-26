@@ -3,31 +3,28 @@ title: "HTMLFormElement: elements プロパティ"
 short-title: elements
 slug: Web/API/HTMLFormElement/elements
 l10n:
-  sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-{{domxref("HTMLFormElement")}} の **`elements`** プロパティは、 {{domxref("HTMLFormControlsCollection")}} で {{HTMLElement("form")}} 要素に含まれているすべてのフォームコントロールを列挙して返します。
-
-これとは別に、 {{domxref("HTMLFormElement.length", "length")}} プロパティを使用してフォームコントロールの数だけを取得することができます。
+**`elements`** は {{domxref("HTMLFormElement")}} インターフェイスの読み取り専用プロパティで、この {{HTMLElement("form")}} 要素に関連付けられている、列挙可能なすべてのフォームコントロールを {{domxref("HTMLFormControlsCollection")}} として返します。
 
 返された集合の中の特定のフォームコントロールにアクセスするには、添字か要素の `name` または `id` 属性のいずれかを使用します。
 
-HTML 5 より前のバージョンでは、返されるオブジェクトは {{domxref("HTMLCollection")}} でした。 `HTMLFormControlsCollection` これに基づいています。
+HTML 5 より前のバージョンでは、返されるオブジェクトは {{domxref("HTMLCollection")}} でした。`HTMLFormControlsCollection` はこれに基づいています。
 
-> [!NOTE]
-> 同様に、指定された文書内のすべてのフォームの一覧を取得するには、その文書の {{domxref("Document.forms", "forms")}} プロパティを使用してください。
+これとは別に、{{domxref("HTMLFormElement.length", "length")}} プロパティを使用して、関連付けられているフォームコントロールの数だけを取得できます。指定された文書内のすべてのフォームの一覧は、その文書の {{domxref("Document.forms", "forms")}} プロパティを使用して取得できます。
 
 ## 値
 
-フォームに含まれるすべての非画像コントロールが入った {{domxref("HTMLFormControlsCollection")}} です。
-これは生きた集合です。フォームコントロールがフォームに追加されたりフォームから削除されたりすると、この集合はその変更を反映するために更新されます。
+フォームに関連付けられているすべての非画像コントロールが入った {{domxref("HTMLFormControlsCollection")}} です。
+これは生きた集合です。フォームコントロールがフォームに関連付けられたり、関連付けが解除されたりすると、この集合はその変更を反映するために更新されます。
 
-返されたコレクション内のフォームコントロールは、ツリーの前順、深さ優先の順序に従うことで、フォームに現れるのと同じ順序になります。
+返されたコレクション内のフォームコントロールは、ツリーの前順、深さ優先の順序に従うことで、文書に現れるのと同じ順序になります。
 これは、**ツリー順**と呼ばれます。
 
-以下の要素のみが返されます。
+以下のフォームコントロールのみが返されます。
 
 - {{HTMLElement("button")}}
 - {{HTMLElement("fieldset")}}
@@ -36,6 +33,7 @@ HTML 5 より前のバージョンでは、返されるオブジェクトは {{d
 - {{HTMLElement("output")}}
 - {{HTMLElement("select")}}
 - {{HTMLElement("textarea")}}
+- [フォーム関連カスタム要素](https://html.spec.whatwg.org/multipage/custom-elements.html#form-associated-custom-element)
 
 ## 例
 
@@ -66,6 +64,49 @@ const inputByIndex = inputs[0];
 const inputByName = inputs["username"];
 ```
 
+### 関連付けられているフォームコントロール
+
+この例では、{{domxref("HTMLFormControlsCollection")}} が、`<form>` 要素内に物理的に入れ子になっているコントロールではなく、フォームに関連付けられているフォームコントロールを含むことを示します。
+
+最初のフォームには、4 個のフォームコントロールがあります。{{htmlelement("fieldset")}} 要素 1 個と {{htmlelement("input")}} 要素 3 個です。{{htmlelement("legend")}} 要素と {{htmlelement("label")}} 要素は、列挙可能なフォームコントロールではありません。2 番目のフォームには、入れ子になっているフォームコントロールが 1 個だけです。{{htmlelement("object")}} 要素です。最初のフォームのすべてのフォームコントロールは、`form` 属性を通じて 2 番目のフォームに関連付けられています。
+
+```html
+<form id="fullForm">
+  このフォームは一見完全ですが、関連付けられたフォームコントロールはありません
+  <fieldset form="sparseForm">
+    <legend>これは legend 要素です</legend>
+    <label>フォームコントロール: <input form="sparseForm" /></label>
+    <label>別のフォームコントロール: <input form="sparseForm" /></label>
+    <label>さらに別のフォームコントロール: <input form="sparseForm" /></label>
+  </fieldset>
+</form>
+
+<form id="sparseForm">
+  <object data="lone-form-control.jpg">単独のフォームコントロール</object>
+</form>
+```
+
+`elements` プロパティを使用して、それぞれのフォームの `HTMLFormControlsCollection` を取得します。
+
+```js
+const sparse = document.getElementById("sparseForm").elements;
+const full = document.getElementById("fullForm").elements;
+```
+
+このコレクションには、別のフォームに入れ子になっていても、どのフォームにも入れ子になっていなくても、フォームに関連付けられている、列挙可能なすべてのフォームコントロールが含まれます。これには、{{HTMLElement("button")}}、{{HTMLElement("fieldset")}}、{{HTMLElement("input")}}、{{HTMLElement("object")}}、{{HTMLElement("output")}}、{{HTMLElement("select")}}、{{HTMLElement("textarea")}}、およびフォーム関連カスタム要素が含まれます。
+
+```js
+console.log(`sparse form: ${sparse.length}`); // sparse form: 5
+console.log(`full form: ${full.length}`); // full form: 0
+```
+
+コレクション内のフォームコントロールは、文書内に現れるのと同じ順序になります。
+
+```js
+console.log(`first member: ${sparse[0].tagName}`); // first member: FIELDSET
+console.log(`last member: ${sparse[sparse.length - 1].tagName}`); // last member: OBJECT
+```
+
 ### フォームコントロールへのアクセス
 
 この例では、フォームの要素リストを取得し、そのリストを反復処理して、何らかの処理を行えるように [`"text"`](/ja/docs/Web/HTML/Reference/Elements/input/text) 型の {{HTMLElement("input")}} 要素を探すものです。
@@ -73,11 +114,11 @@ const inputByName = inputs["username"];
 ```js
 const inputs = document.getElementById("my-form").elements;
 
-// Iterate over the form controls
-for (let i = 0; i < inputs.length; i++) {
-  if (inputs[i].nodeName === "INPUT" && inputs[i].type === "text") {
-    // Update text input
-    inputs[i].value.toLocaleUpperCase();
+// フォームコントロールを反復処理
+for (const input of inputs) {
+  if (input.nodeName === "INPUT" && input.type === "text") {
+    // テキスト入力欄を更新
+    input.value = input.value.toLocaleUpperCase();
   }
 }
 ```
@@ -87,10 +128,10 @@ for (let i = 0; i < inputs.length; i++) {
 ```js
 const inputs = document.getElementById("my-form").elements;
 
-// Iterate over the form controls
-for (let i = 0; i < inputs.length; i++) {
-  // Disable all form controls
-  inputs[i].setAttribute("disabled", "");
+// フォームコントロールを反復処理
+for (const input of inputs) {
+  // すべてのフォームコントロールを無効化
+  input.setAttribute("disabled", "");
 }
 ```
 

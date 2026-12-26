@@ -1,5 +1,5 @@
 ---
-title: CSS `<line-width>` データ型
+title: "`<line-width>` データ型"
 short-title: <line-width>
 slug: Web/CSS/Reference/Values/line-width
 l10n:

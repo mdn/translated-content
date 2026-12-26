@@ -1,8 +1,9 @@
 ---
-title: <length>
+title: "`<length>` データ型"
+short-title: <length>
 slug: Web/CSS/Reference/Values/length
 l10n:
-  sourceCommit: 81e6735431b50ded681b760b702e68b80000b58c
+  sourceCommit: b25b4a98b757fbd05ce1fb74b1b78f3fcf917729
 ---
 
 **`<length>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、長さの値を表します。長さは {{Cssxref("width")}}、{{Cssxref("height")}}、{{Cssxref("margin")}}、{{Cssxref("padding")}}、{{Cssxref("border-width")}}、{{Cssxref("font-size")}}、{{Cssxref("text-shadow")}} など数多くの CSS プロパティで使用されています。
@@ -12,12 +13,23 @@ l10n:
 
 ## 構文
 
-`<length>` データ型は一つの {{cssxref("&lt;number&gt;")}} とそれに続く以下に挙げる単位の一つから成ります。すべての CSS サイズと同様に、数値と単位リテラルの間に空白は置きません。数値が `0` の場合、長さの単位を指定することはオプションです。
+`<length>` データ型は 1 つの {{cssxref("&lt;number&gt;")}} とそれに続く以下に挙げる単位の 1 つから成ります。すべての CSS サイズと同様に、数値と単位リテラルの間に空白は置きません。数値が `0` の場合、長さの単位を指定することはオプションです。
 
 > [!NOTE]
 > 負の `<length>` 値を許容するプロパティとそうでないプロパティがあります。
 
-長さの[指定値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#指定値) (_specified length_) は、その量と単位で表します。長さの[計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値) (_computed length_) は、指定した長さを絶対長に分解したもので、単位は判別されません。
+### 指定値と計算値
+
+長さの[指定値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#指定値) (_specified length_) は、その量と単位で表されます。長さの[計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値) (_computed length_) は、指定された長さを絶対長に換算したもので、単位の違いは区別されません。
+
+一部のプロパティ（`border-width`、`outline-width`、`column-rule-width`、`outline-offset` など）では、適切な表示を確保するため、計算された `<length>` 値が整数個の{{glossary("device pixel", "デバイスピクセル")}}に丸められます。
+
+- 0 ではない 1 デバイスピクセル未満の値は切り上げられます。
+- 1 デバイスピクセルを超える値は、最も近い整数個のデバイスピクセルに切り下げられます。
+
+例えば、{{domxref("Window.devicePixelRatio", "devicePixelRatio")}} が 3 の画面では、`border-width: 1.5px` の計算値は約 `1.33px` になります（4.5 デバイスピクセルから 4 デバイスピクセルへ切り下げ）。また、`outline-width: 0.2px` の計算値は約 `0.33px` になります（0.6 デバイスピクセルから 1 デバイスピクセルへ切り上げ）。
+
+### 相対的な長さと絶対的な長さ
 
 `<length>` の単位には相対的なものと絶対的なものがあります。相対的な長さは、他の距離から見た長さを表します。単位によって、この距離は特定の文字の大きさであったり、[行の高さ](/ja/docs/Web/CSS/Reference/Properties/line-height)であったり、{{Glossary("viewport", "ビューポート")}}の大きさであったりします。
 相対的な長さの単位を使用するスタイルシートは、ある出力環境から別の出力環境へ、より簡単に変倍することができます。
@@ -59,7 +71,7 @@ CSS の相対的な長さの単位は、フォント、コンテナー、ビュ�
 - `rch`
   - : ルート要素の {{Cssxref("font")}} における `0` (ゼロ、Unicode 文字 U+0030) の幅、または{{Glossary("advance measure", "送り幅")}}と等しいものです。
 - `rem`
-  - : ルート要素 (ふつうは {{HTMLElement("html")}}) の {{Cssxref("font-size")}} を表します。ルート要素の {{Cssxref("font-size")}} で使うと初期値を表します。多くのブラウザーでは既定値は `16px` ですが、ユーザー設定によって変わる可能性があります。
+  - : ルート要素 (ふつうは {{HTMLElement("html")}}) の {{Cssxref("font-size")}} を表します。ルート要素の {{Cssxref("font-size")}} で使うと初期値を表します。多くのブラウザーではデフォルト値は `16px` ですが、ユーザー設定によって変わる可能性があります。
 - `rex`
   - : ルート要素の {{Cssxref("font")}} におけるエックスハイトを表します。
 - `ric`
@@ -119,25 +131,25 @@ CSS の相対的な長さの単位は、フォント、コンテナー、ビュ�
   - : `vw` と `vh` の大きい方を表します。
 
     小、大、動的ビューポートサイズのそれぞれのビューポートパーセント値の単位は `svmax`, `lvmax`, `dvmax` です。
-    `vmax` は、ブラウザーのデフォルトのビューポートサイズに基づく、ビューポートパーセント値の長さの単位を表します。
+    `vmax` は `lvmax` と同等で、大ビューポートサイズに基づくビューポートパーセント値の長さの単位を表します。
 
 - `vmin`
   - : `vw` と `vh` の小さい方を表します。
 
     小、大、動的ビューポートサイズのそれぞれのビューポートパーセント値の単位は `svmin`, `lvmin`, `dvmin` です。
-    `vmin` は、ブラウザーのデフォルトのビューポートサイズに基づく、ビューポートのパーセント値の長さの単位を表します。
+    `vmin` は `lvmin` と同等で、大ビューポートサイズに基づくビューポートパーセント値の長さの単位を表します。
 
 - `vb`
   - : 初期[包含ブロック](/ja/docs/Web/CSS/Guides/Display/Containing_block)における、ルート要素の[ブロック軸](/ja/docs/Web/CSS/Guides/Logical_properties_and_values)方向のパーセント値を表します。
 
     小、大、動的ビューポートサイズのそれぞれのビューポートパーセント値の単位は `svb`, `lvb`, `dvb` です。
-    `vb` はブラウザーデフォルトビューポートサイズに基づくビューポートパーセント値の長さの単位を表します。
+    `vb` は `lvb` と同等で、大ビューポートサイズに基づくビューポートパーセント値の長さの単位を表します。
 
 - `vi`
   - : 初期[包含ブロック](/ja/docs/Web/CSS/Guides/Display/Containing_block)における、ルート要素の[インライン軸](/ja/docs/Web/CSS/Guides/Logical_properties_and_values)方向のパーセント値を表します。
 
     小、大、動的ビューポートサイズのそれぞれのビューポートパーセント値の単位は `svi`, `lvi`, `dvi` です。
-    `vi` はブラウザーデフォルトビューポートサイズに基づくビューポートパーセント値の長さの単位を表します。
+    `vi` は `lvi` と同等で、大ビューポートサイズに基づくビューポートパーセント値の長さの単位を表します。
 
 ### コンテナークエリーの長さの単位
 
@@ -176,7 +188,7 @@ CSS の相対的な長さの単位は、フォント、コンテナー、ビュ�
 高解像度の端末では、インチ (`in`)、センチメートル (`cm`)、ミリメートル (`mm`) は対応する物理的な単位と同じになります。従って、 `px` の単位は、それ (1 インチの 1/96) を基準に定義されます。
 
 > [!NOTE]
-> たくさんのユーザーが、テキストが読みやすくなるよう{{Glossary("user agent", "ユーザーエージェント")}}の既定のフォントの大きさを拡大しています。絶対的な長さで指定すると、大きさが固定され、ユーザー設定によって拡大しなくなるため、アクセシビリティ上の問題が発生します。この理由から、 `font-size` を設定する場合には、（`em` や `rem` のような）相対的な単位が適しています。
+> たくさんのユーザーが、テキストが読みやすくなるよう{{Glossary("user agent", "ユーザーエージェント")}}のデフォルトのフォントの大きさを拡大しています。絶対的な長さで指定すると、大きさが固定され、ユーザー設定によって拡大しなくなるため、アクセシビリティ上の問題が発生します。この理由から、`font-size` を設定する場合には、（`em` や `rem` のような）相対的な単位が適しています。
 
 - `px`
   - : 1 ピクセルです。画面表示では、伝統的に 1 {{glossary("device pixel", "デバイスピクセル")}}（ドット）を表します。しかし、プリンターや高解像度の画面では、 CSS の 1 ピクセルが端末の複数ピクセルになることがあります。 `1px` = `1in / 96` です。

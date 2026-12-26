@@ -3,7 +3,7 @@ title: "Élément HTML `<dialog>` : l'élément de boîte de dialogue"
 short-title: <dialog>
 slug: Web/HTML/Reference/Elements/dialog
 l10n:
-  sourceCommit: 31e1fcaa50ff25bb27d7093758fa7a7088fff1e0
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<dialog>`** représente une boite de dialogue ou un composant interactif (par exemple un inspecteur ou une fenêtre).

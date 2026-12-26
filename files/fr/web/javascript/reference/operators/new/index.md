@@ -1,18 +1,13 @@
 ---
-title: L'opérateur new
+title: new
 slug: Web/JavaScript/Reference/Operators/new
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'**opérateur `new`** permet de créer une instance d'un certain type d'objet à partir du constructeur qui existe pour celui-ci (natif ou défini par l'utilisateur).
+L'opérateur **`new`** permet aux développeur·euse·s de créer une instance d'un type d'objet défini par l'utilisateur·ice ou de l'un des types d'objet intégrés qui possède une fonction constructeur.
 
-Le mot-clé `new`, utilisé avec une fonction, applique les 4 étapes suivantes :
-
-1. Il crée un nouvel objet à partir de zéro
-2. Il lie cet objet à un autre objet en le définissant comme son prototype.
-3. Le nouvel objet, créé à l'étape 1, est passé comme valeur `this` à la fonction
-4. Si la fonction ne renvoie pas d'objet, c'est la valeur `this` qui est renvoyée.
-
-{{InteractiveExample("JavaScript Demo: Expressions - new operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur new")}}
 
 ```js interactive-example
 function Car(make, model, year) {
@@ -24,132 +19,205 @@ function Car(make, model, year) {
 const car1 = new Car("Eagle", "Talon TSi", 1993);
 
 console.log(car1.make);
-// Expected output: "Eagle"
+// Résultat attendu : "Eagle"
 ```
 
 ## Syntaxe
 
 ```js-nolint
-new constructeur[([arguments])];
+new constructor
+new constructor()
+new constructor(arg1)
+new constructor(arg1, arg2)
+new constructor(arg1, arg2, /* …, */ argN)
 ```
 
 ### Paramètres
 
-- `constructeur`
-  - : Une fonction ou une classe qui définit le type de l'objet qui sera une instance.
-- `arguments`
-  - : Une liste de valeurs correspondant aux arguments avec lesquels appeler le `constructeur`.
+- `constructor`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 17 (accès et appel) ou plus. Lorsque la liste d'arguments est omise, la précédence 16 (`new` sans arguments) est également autorisée. Le résultat doit être un constructeur. Habituellement un identifiant, un [accesseur de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors), ou une expression littérale de fonction/classe (le modèle {{Glossary("IIFE")}}). Le [chaînage optionnel](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining) et les appels de fonction ne sont pas autorisés&nbsp;: `new x?.y()` est une erreur de syntaxe tandis que `new x()()` est interprété comme `(new x())()`&nbsp;; vous pouvez les mettre explicitement entre parenthèses comme `new (x?.y)()` et `new (x())()` pour contourner le problème.
+- `arg1`, `arg2`, …, `argN`
+  - : Chaque argument peut être un [argument de décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) ou une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus. `new Toto` est équivalent à `new Toto()`, c'est-à-dire que si aucune liste d'arguments n'est définie, `Toto` est appelé sans arguments.
+
+### Valeur de retour
+
+L'objet retourné par `constructor`, ou l'instance nouvellement construite si `constructor` ne retourne pas d'objet.
 
 ## Description
 
-La création d'un objet personnalisé se fait en deux étapes&nbsp;:
+Lorsqu'une fonction est appelée avec le mot-clé **`new`**, la fonction est utilisée comme constructeur. `new` effectue les opérations suivantes&nbsp;:
 
-1. Définition du type d'objet en écrivant une fonction.
-2. Création d'une instance de l'objet avec `new`.
+1. Crée un objet JavaScript vierge et simple. Pour plus de commodité, appelons-le `nouvelleInstance`.
+2. Pointe le [[Prototype]] de `nouvelleInstance` vers la propriété `prototype` de la fonction constructeur, si le `prototype` est un {{JSxRef("Object")}}. Sinon, `nouvelleInstance` reste un objet simple avec `Object.prototype` comme [[Prototype]].
 
-Pour définir un type d'objet, créez une fonction pour ce type qui spécifie son nom, ses propriétés et ses méthodes. Un objet peut avoir des propriétés qui sont elles-mêmes des objets, comme on pourra le voir dans les exemples ci-dessous.
+   > [!NOTE]
+   > Les propriétés/objets ajoutés à la propriété `prototype` de la fonction constructeur sont donc accessibles à toutes les instances créées à partir de la fonction constructeur.
 
-Lorsque le code `new Toto(...)` est exécuté, voici ce qui se passe :
+3. Exécute la fonction constructeur avec les arguments donnés, en liant `nouvelleInstance` comme contexte {{JSxRef("this")}} (c'est-à-dire que toutes les références à `this` dans la fonction constructeur font maintenant référence à `nouvelleInstance`).
+4. Si la fonction constructeur retourne une valeur [qui n'est pas primitive](/fr/docs/Web/JavaScript/Guide/Data_structures#les_valeurs_primitives), cette valeur de retour devient le résultat de toute l'expression `new`. Sinon, si la fonction constructeur ne retourne rien ou retourne une primitive, `nouvelleInstance` est retournée à la place. (Normalement, les constructeurs ne retournent pas de valeur, mais ils peuvent choisir de le faire pour remplacer le processus normal de création d'objet.)
 
-1. Un nouvel objet est créé qui hérite de `Toto.prototype`.
-2. La fonction constructrice `Toto` est appelée avec les arguments fournis, [`this`](/fr/docs/Web/JavaScript/Reference/Operators/this) étant lié au nouvel objet créé. `new Toto` sera équivalent à `new Toto()` (i.e. un appel sans argument).
-3. L'objet renvoyé par le constructeur devient le résultat de l'expression qui contient `new`. Si le constructeur ne renvoie pas d'objet de façon explicite, l'objet créé à l'étape 1 sera utilisé. (En général, les constructeurs ne renvoient pas de valeurs mais si on souhaite surcharger le processus habituel, on peut utiliser cette valeur de retour).
+Les [classes](/fr/docs/Web/JavaScript/Reference/Classes) ne peuvent être instanciées qu'avec l'opérateur `new` — tenter d'appeler une classe sans `new` lève une `TypeError`.
 
-Il est toujours possible d'ajouter une propriété à un objet défini précédemment. Par exemple, l'instruction `voiture1.couleur = "noir"` ajoute une propriété couleur à `voiture1`, et lui assigne une valeur : "`noir`". Cependant, ceci n'affecte aucunement les autres objets. Pour ajouter une nouvelle propriété à tous les objets du même type, cette propriété doit être ajoutée à la définition du type d'objet `Voiture`.
+Créer un objet avec une fonction constructeur définie par l'utilisateur·ice nécessite deux étapes&nbsp;:
 
-Il est possible d'ajouter une propriété partagée par tous les objets d'un type déjà défini auparavant en utilisant sa propriété [`Function.prototype`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function). Ceci permet de définir une propriété partagée par tous les objets créés avec cette fonction, plutôt que simplement par une seule instance de ce type d'objet. Le code qui suit ajoute une propriété couleur avec la valeur `"couleur standard"` à tous les objets de type `Voiture`, et redéfinit ensuite cette valeur avec la chaîne "`noir`" uniquement pour l'instance d'objet `voiture1`. Pour plus d'informations, voir la page sur [prototype](/fr/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain).
+1. Définir le type d'objet en écrivant une fonction qui définit son nom et ses propriétés.
+   Par exemple, une fonction constructeur pour créer un objet `Toto` peut ressembler à ceci&nbsp;:
+
+   ```js
+   function Toto(truc1, truc2) {
+     this.truc1 = truc1;
+     this.truc2 = truc2;
+   }
+   ```
+
+2. Créer une instance de l'objet avec `new`.
+
+   ```js
+   const monToto = new Toto("Truc 1", "Truc 2");
+   ```
+
+> [!NOTE]
+> Un objet peut avoir une propriété qui est elle-même un autre objet. Voir les exemples ci-dessous.
+
+Vous pouvez toujours ajouter une propriété à une instance d'objet précédemment définie. Par exemple, l'instruction `voiture1.couleur = "black"` ajoute une propriété `couleur` à `voiture1` et lui assigne la valeur `"black"`.
+
+Cependant, cela n'affecte aucun autre objet. Pour ajouter la nouvelle propriété à tous les objets du même type, vous devez ajouter la propriété à la propriété `prototype` du constructeur. Cela définit une propriété qui est partagée par tous les objets créés avec cette fonction, plutôt que par une seule instance du type d'objet. Le code suivant ajoute une propriété `couleur` avec la valeur `"couleur d'origine"` à tous les objets de type `Car`, puis écrase cette valeur avec la chaîne de caractères `"noir"` uniquement dans l'objet instance `voiture1`. Pour plus d'informations, voir [prototype](/fr/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object_prototypes).
 
 ```js
 function Voiture() {}
-voiture1 = new Voiture();
-voiture2 = new Voiture();
+const voiture1 = new Voiture();
+const voiture2 = new Voiture();
 
 console.log(voiture1.couleur); // undefined
 
-Voiture.prototype.couleur = "couleur standard";
-console.log(voiture1.couleur); // couleur standard
+Voiture.prototype.couleur = "couleur d'origine";
+console.log(voiture1.couleur); // 'couleur d'origine'
 
 voiture1.couleur = "noir";
-console.log(voiture1.couleur); // noir
+console.log(voiture1.couleur); // 'noir'
 
-console.log(voiture1.__proto__.couleur); // couleur standard
-console.log(voiture2.__proto__.couleur); // couleur standard
-console.log(voiture1.couleur); // noir
-console.log(voiture2.couleur); // couleur standard
+console.log(Object.getPrototypeOf(voiture1).couleur); // 'couleur d'origine'
+console.log(Object.getPrototypeOf(voiture2).couleur); // 'couleur d'origine'
+console.log(voiture1.couleur); // 'noir'
+console.log(voiture2.couleur); // 'couleur d'origine'
 ```
 
 > [!NOTE]
-> Si on n'écrit pas l'appel du constructeur avec l'opérateur `new`, le constructeur est appelé comme une fonction normale et ne crée pas d'objet. Dans ce cas, la valeur de `this` sera différente.
+> Puisque la fonction constructeur peut être invoquée comme n'importe quelle fonction régulière (c'est-à-dire sans l'opérateur `new`), dans ce cas un nouvel objet n'est pas créé et la valeur de `this` est également différente.
+
+Une fonction peut savoir si elle est invoquée avec `new` en vérifiant {{JSxRef("Operators/new.target", "new.target")}}. `new.target` n'est `undefined` que lorsque la fonction est invoquée sans `new`. Par exemple, vous pouvez avoir une fonction qui se comporte différemment lorsqu'elle est appelée par rapport à lorsqu'elle est construite&nbsp;:
+
+```js
+function Voiture(couleur) {
+  if (!new.target) {
+    // Appelée comme fonction.
+    return `Voiture ${couleur}`;
+  }
+  // Appelée avec new.
+  this.couleur = couleur;
+}
+
+const a = Voiture("rouge"); // a est "Voiture rouge"
+const b = new Voiture("rouge"); // b est `Voiture { couleur: "rouge" }`
+```
+
+Avant ES6, qui a introduit les [classes](/fr/docs/Web/JavaScript/Reference/Classes), la plupart des objets intégrés de JavaScript sont à la fois appelables et constructibles, bien que beaucoup d'entre eux présentent des comportements différents. Pour n'en citer que quelques-uns&nbsp;:
+
+- {{JSxRef("Array/Array", "Array()")}}, {{JSxRef("Error/Error", "Error()")}} et {{JSxRef("Function/Function", "Function()")}} se comportent de la même manière lorsqu'ils sont appelés comme fonction ou comme constructeur.
+- {{JSxRef("Boolean/Boolean", "Boolean()")}}, {{JSxRef("Number/Number", "Number()")}} et {{JSxRef("String/String", "String()")}} convertissent leur argument en le type primitif respectif lorsqu'ils sont appelés, et retournent des objets wrapper lorsqu'ils sont construits.
+- {{JSxRef("Date/Date", "Date()")}} retourne une chaîne de caractères représentant la date actuelle lorsqu'elle est appelée, équivalente à `new Date().toString()`.
+
+Après ES6, le langage est plus strict quant à ce qui est constructeur et ce qui est fonction. Par exemple&nbsp;:
+
+- {{JSxRef("Symbol/Symbol", "Symbol()")}} et {{JSxRef("BigInt/BigInt", "BigInt()")}} ne peuvent être appelés qu'absence de `new`. Tenter de les construire lève une `TypeError`.
+- {{JSxRef("Proxy/Proxy", "Proxy")}} et {{JSxRef("Map/Map", "Map")}} ne peuvent être construits qu'avec `new`. Tenter de les appeler lève une `TypeError`.
 
 ## Exemples
 
-### Exemple&nbsp;: type d'objet et instance d'objet
+### Type d'objet et instance d'objet
 
-Supposons que vous vouliez créer un type d'objet pour les voitures. Vous voulez que ce type d'objet s'appelle `Voiture`, et qu'il ait des propriétés pour la marque, le modèle et l'année. Pour ce faire, vous écririez la fonction suivante&nbsp;:
+Supposons que vous voulez créer un type d'objet pour les voitures. Vous voulez que ce type d'objet s'appelle `Voiture`, et qu'il ait des propriétés pour la marque, le modèle et l'année.
+Pour ce faire, vous écrivez la fonction suivante&nbsp;:
 
 ```js
-function Voiture(marque, modèle, année) {
+function Voiture(marque, modele, annee) {
   this.marque = marque;
-  this.modèle = modèle;
-  this.année = année;
+  this.modele = modele;
+  this.annee = annee;
 }
 ```
 
-À présent, vous pouvez créer un objet appelé `ma_voiture` de la manière suivante&nbsp;:
+À présent, vous pouvez créer un objet appelé `maVoiture` de la manière suivante&nbsp;:
 
 ```js
-ma_voiture = new Voiture("Volkswagen", "Golf TDi", 1997);
+const maVoiture = new Voiture("Volkswagen", "Golf TDi", 1997);
 ```
 
-Cette instruction crée l'objet `ma_voiture` et assigne les valeurs spécifiées à ses propriétés. La valeur de `ma_voiture.marque` est alors la chaîne `"Volkswagen"`, celle de `ma_voiture.année` est l'entier 1997, et ainsi de suite.
+Cette instruction crée l'objet `maVoiture` et assigne les valeurs définies à ses propriétés. La valeur de `maVoiture.marque` est alors la chaîne de caractères «&nbsp;Volkswagen&nbsp;», celle de `maVoiture.annee` est l'entier 1997, et ainsi de suite.
 
-Il est possible de créer un nombre illimité d'objets `Voiture` en appelant `new`. Par exemple&nbsp;:
+Vous pouvez créer un nombre illimité d'objets `Voiture` en appelant `new`. Par exemple&nbsp;:
 
 ```js
-voiture_de_ken = new Voiture("Nissan", "300ZX", 1992);
+const voitureDeKen = new Voiture("Nissan", "300ZX", 1992);
 ```
 
-### Exemple&nbsp;: propriété d'objet qui est elle-même un autre objet
+### Propriété d'objet qui est elle-même un autre objet
 
 Supposons que vous ayez défini un objet appelé `Personne` de la manière suivante&nbsp;:
 
 ```js
-function Personne(nom, age, surnom) {
+function Personne(nom, age, sexe) {
   this.nom = nom;
   this.age = age;
-  this.surnom = surnom;
+  this.sexe = sexe;
 }
 ```
 
 Et que vous avez ensuite instancié deux nouveaux objets `Personne` de la manière suivante&nbsp;:
 
 ```js
-rand = new Personne("Rand McNally", 33, "Randy");
-ken = new Personne("Ken Jones", 39, "Kenny");
+const rand = new Personne("Rand McNally", 33, "M");
+const ken = new Personne("Ken Jones", 39, "M");
 ```
 
-Vous pouvez alors réécrire la définition de `Voiture` pour contenir une propriété `propriétaire` qui reçoit un objet `Personne`, comme ceci&nbsp;:
+Vous pouvez alors réécrire la définition de `Voiture` pour contenir une propriété `proprietaire` qui reçoit un objet `Personne`, comme ceci&nbsp;:
 
 ```js
-function Voiture(marque, modèle, année, propriétaire) {
+function Voiture(marque, modele, annee, proprietaire) {
   this.marque = marque;
-  this.modèle = modèle;
-  this.année = année;
-  this.propriétaire = propriétaire;
+  this.modele = modele;
+  this.annee = annee;
+  this.proprietaire = proprietaire;
 }
 ```
 
-Pour instancier les nouveaux objets, vous utiliserez ensuite&nbsp;:
+Pour instancier les nouveaux objets, vous utilisez ensuite&nbsp;:
 
 ```js
-voiture1 = new Voiture("Volkswagen", "Golf TDi", 1997, rand);
-voiture2 = new Voiture("Nissan", "300ZX", 1992, ken);
+const voiture1 = new Voiture("Volkswagen", "Golf TDi", 1997, rand);
+const voiture2 = new Voiture("Nissan", "300ZX", 1992, ken);
 ```
 
-Plutôt que de passer une chaîne littérale ou une valeur entière lors de la création des nouveaux objets, les instructions ci-dessus utilisent les objets `rand` et `ken` comme paramètres pour les propriétaires. Pour connaître le nom du propriétaire de `voiture2`, on peut alors accéder à la propriété suivante&nbsp;:
+Plutôt que de passer une chaîne de caractères littérale ou une valeur entière lors de la création des nouveaux objets, les instructions ci-dessus utilisent les objets `rand` et `ken` comme paramètres pour les propriétaires. Pour connaître le nom du propriétaire de `voiture2`, on peut alors accéder à la propriété suivante&nbsp;:
 
 ```js
-voiture2.propriétaire.nom;
+voiture2.proprietaire.nom;
+```
+
+### Utiliser `new` avec les classes
+
+```js
+class Personne {
+  constructor(nom) {
+    this.nom = nom;
+  }
+  saluer() {
+    console.log(`Bonjour, je m'appelle ${this.nom}`);
+  }
+}
+
+const p = new Personne("Caroline");
+p.saluer(); // Bonjour, je m'appelle Caroline
 ```
 
 ## Spécifications
@@ -162,6 +230,6 @@ voiture2.propriétaire.nom;
 
 ## Voir aussi
 
-- {{jsxref("Function")}}
-- {{jsxref("Reflect.construct()")}}
-- {{jsxref("Object")}}
+- L'objet natif {{JSxRef("Function")}}
+- La méthode statique {{JSxRef("Reflect.construct()")}}
+- L'objet natif {{JSxRef("Object")}}

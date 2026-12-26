@@ -3,7 +3,7 @@ title: String.prototype.fontsize()
 short-title: fontsize()
 slug: Web/JavaScript/Reference/Global_Objects/String/fontsize
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`fontsize()`** は {{jsxref("String")}} 値のメソッドで、この文字列を {{HTMLElement("font")}} 要素に埋め込み (`<font size="...">str</font>`)、この文字列が指定されたフォントサイズで表示されるようにする文字列を生成します。
@@ -67,7 +67,7 @@ document.getElementById("yourElemId").style.fontSize = "7pt";
 
 ## 関連情報
 
-- [`String.prototype.fontsize` のポリフィルは (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.fontsize` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.fontsize` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
 - [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
 - {{HTMLElement("font")}}

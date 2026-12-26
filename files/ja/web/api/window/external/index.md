@@ -1,13 +1,14 @@
 ---
 title: "Window: external プロパティ"
+short-title: external
 slug: Web/API/Window/external
 l10n:
-  sourceCommit: cc070123f72376faec06e36622c4fc723a75325f
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
-`external` は {{domxref("Window")}} API のプロパティで、`External` インターフェイスのインスタンスを返します。このインターフェイスは外部の検索プロバイダーをブラウザーに追加する関連の関数を格納するように意図されていました。しかし、これは現在非推奨のものであり、含まれるメソッドは仕様通り何もしないダミー関数になっています。
+**`external`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、`External` インターフェイスのインスタンスを返します。このインターフェイスは外部の検索プロバイダーをブラウザーに追加する関連の関数を格納するように意図されていました。しかし、これは現在非推奨のものであり、含まれるメソッドは仕様通り何もしないダミー関数になっています。
 
 ## インスタンスメソッド
 
@@ -21,13 +22,10 @@ l10n:
     </tr>
     <tr>
       <td>
-        <code>AddSearchProvider(<em>descriptionURL)</em></code>
+        <code>AddSearchProvider(descriptionURL)</code>
       </td>
       <td>
-        ダミー関数。何もしません。
-        <a href="/ja/docs/Web/XML/Guides/OpenSearch#検索プラグインの自動検出"
-          >検索プラグインの自動発見</a
-        >を参照してください。
+        ダミー関数。何もしません。検索説明の<a href="/ja/docs/Web/XML/Guides/OpenSearch">登録</a>に使用されました。
       </td>
     </tr>
     <tr>
@@ -39,9 +37,8 @@ l10n:
 
 ## 仕様書
 
-Mozilla 固有です。どの標準にも属しません。
+{{Specifications}}
 
 ## ブラウザーの互換性
 
-Firefox 102 で環境設定に隠されました。
-詳細は、 [`window.external`](#ブラウザーの互換性) の Firefox 互換性情報を参照してください。
+{{Compat}}

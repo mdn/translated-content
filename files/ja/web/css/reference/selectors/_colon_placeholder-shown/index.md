@@ -1,9 +1,9 @@
 ---
-title: CSS `:placeholder-shown` 擬似クラス
+title: "`:placeholder-shown` 擬似クラス"
 short-title: :placeholder-shown
 slug: Web/CSS/Reference/Selectors/:placeholder-shown
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:placeholder-shown`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、{{HTMLElement("input")}} または {{HTMLElement("textarea")}} 要素のうち、現在[プレイスホルダー文字列](/ja/docs/Web/HTML/Reference/Elements/input#placeholder)が表示されているものを表します。
@@ -23,22 +23,15 @@ input:placeholder-shown {
 }
 ```
 
-```html-nolint interactive-example
-<form>
-  <label for="name">名前:</label>
-  <input id="name" name="name" type="text" />
+```html interactive-example
+<label for="name">氏名:</label>
+<input id="name" name="name" type="text" />
 
-  <label for="email">メールアドレス:</label>
-  <input id="email" name="email" type="email" placeholder="name@example.com" />
+<label for="email">メールアドレス:</label>
+<input id="email" name="email" type="email" placeholder="name@example.com" />
 
-  <label for="age">年齢:</label>
-  <input
-    id="age"
-    name="age"
-    type="number"
-    value="18"
-    placeholder="18 歳以上" />
-</form>
+<label for="age">年齢:</label>
+<input id="age" name="age" type="number" value="18" placeholder="18 歳以上" />
 ```
 
 ## 構文
@@ -82,7 +75,7 @@ input:placeholder-shown {
 
 ### 文字列があふれる場合
 
-スマートフォンのような狭い画面では、検索ボックスやその他の入力欄の幅はとても狭くなります。これにより、プレイスホルダーの文字列が望ましくない形で切り取られることがあります。 {{cssxref("text-overflow")}} プロパティでこの挙動を修正すると便利です。
+フォーム欄が小さすぎると、プレイスホルダーの文字列が望ましくない形で切り取られることがあります。{{cssxref("text-overflow")}} プロパティを使用すると、はみ出したテキストの表示方法を変更できます。
 
 #### HTML
 
@@ -105,31 +98,27 @@ input:placeholder-shown {
 
 ### カスタマイズした入力欄
 
-以下の例では部署名と ID コード欄をカスタムスタイルで強調します。
+次の例では、生徒 ID 欄をカスタムスタイルで強調します。
 
 #### HTML
 
 ```html
-<form id="test">
-  <p>
-    <label for="name">生徒名を入力:</label>
-    <input id="name" placeholder="生徒名" />
-  </p>
-  <p>
-    <label for="branch">生徒の所属を入力:</label>
-    <input id="branch" placeholder="所属名" />
-  </p>
-  <p>
-    <label for="sid">生徒 ID を入力:</label>
-    <input
-      pattern="[0-9]{8}"
-      title="数字 8 桁の ID"
-      id="sid"
-      class="student-id"
-      placeholder="数字 8 桁の id" />
-  </p>
-  <input type="submit" />
-</form>
+<p>
+  <label for="name">生徒名:</label>
+  <input id="name" placeholder="生徒名" />
+</p>
+<p>
+  <label for="branch">生徒の所属:</label>
+  <input id="branch" placeholder="所属名" />
+</p>
+<p>
+  <label for="sid">8 桁の生徒 ID:</label>
+  <input
+    pattern="[0-9]{8}"
+    id="sid"
+    class="student-id"
+    placeholder="8 桁の ID" />
+</p>
 ```
 
 #### CSS
@@ -161,6 +150,6 @@ input.student-id:placeholder-shown {
 
 ## 関連情報
 
-- {{CSSxRef("::placeholder")}} 擬似要素はプレイスホルダー*自身*にスタイルを適用します。
+- {{CSSxRef("::placeholder")}} 擬似要素はプレイスホルダー自身にスタイルを適用します。
 - 関連する HTML 要素: {{HTMLElement("input")}}, {{HTMLElement("textarea")}}
 - [HTML フォーム](/ja/docs/Learn_web_development/Extensions/Forms)

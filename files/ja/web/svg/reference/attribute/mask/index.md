@@ -2,7 +2,7 @@
 title: mask
 slug: Web/SVG/Reference/Attribute/mask
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 3c83d88f02f33f4066224e9f624a17dd2a0b0d19
 ---
 
 **`mask`** 属性は、主に指定された {{ SVGElement("mask") }} 要素とその属性が属する要素を結びつけるために使用されるプレゼンテーション属性です。
@@ -17,7 +17,6 @@ l10n:
 - {{SVGElement('clipPath')}}
 - {{SVGElement('ellipse')}}
 - {{SVGElement('g')}}
-- {{SVGElement('glyph')}}
 - {{SVGElement('image')}}
 - {{SVGElement('line')}}
 - {{SVGElement('marker')}}
@@ -73,7 +72,7 @@ SVG2 以降、{{cssxref('mask')}} 属性は CSS プロパティとして定義�
       <td>CSS プロパティ {{cssxref("mask")}} を参照</td>
     </tr>
     <tr>
-      <th scope="row">既定値</th>
+      <th scope="row">デフォルト値</th>
       <td><code>none</code></td>
     </tr>
     <tr>

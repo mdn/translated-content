@@ -3,7 +3,7 @@ title: "Élément HTML `<picture>` : l'élément d'image adaptative"
 short-title: <picture>
 slug: Web/HTML/Reference/Elements/picture
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: bcb7d4dde9f0a43664c64587d9d70b8835286eb7
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<picture>`** contient zéro ou plusieurs éléments {{HTMLElement("source")}} et un élément {{HTMLElement("img")}} pour proposer des versions alternatives d'une image selon les scénarios d'affichage ou d'appareil.
@@ -23,6 +23,12 @@ Le navigateur examine chaque élément enfant `<source>` et choisit la meilleure
 </picture>
 ```
 
+## Attributs
+
+Cet élément inclut uniquement les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
+
+## Notes d'utilisation
+
 Pour décider quelle URL charger, {{Glossary("user agent", "l'agent utilisateur")}} examine les attributs [`srcset`](/fr/docs/Web/HTML/Reference/Elements/source#srcset), [`media`](/fr/docs/Web/HTML/Reference/Elements/source#media) et [`type`](/fr/docs/Web/HTML/Reference/Elements/source#type) de chaque élément `<source>` afin de sélectionner une image compatible qui correspond le mieux à la disposition actuelle et aux capacités de l'appareil d'affichage.
 
 L'élément `<img>` a deux rôles&nbsp;:
@@ -41,12 +47,6 @@ Cas d'utilisation courants de `<picture>`&nbsp;:
 - **Économiser la bande passante et accélérer le chargement des pages** en chargeant l'image la plus appropriée pour l'affichage de l'utilisateur·ice.
 
 Si vous fournissez des versions haute densité d'une image pour les écrans à haute densité de pixels (Retina), utilisez plutôt [`srcset`](/fr/docs/Web/HTML/Reference/Elements/img#srcset) sur l'élément `<img>`. Cela permet aux navigateurs de choisir des versions à plus faible densité en mode économie de données, sans avoir à écrire de conditions `media` explicites.
-
-## Attributs
-
-Cet élément inclut uniquement les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
-
-## Notes d'utilisation
 
 Il est possible d'utiliser la propriété CSS {{CSSxRef("object-position")}} afin d'ajuster le positionnement de l'image dans le cadre de l'élément. La propriété {{CSSxRef("object-fit")}} permet quant à elle de contrôler la façon dont la taille de l'image est ajustée.
 

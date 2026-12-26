@@ -2,7 +2,7 @@
 title: Affectation (=)
 slug: Web/JavaScript/Reference/Operators/Assignment
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
 L'opérateur **d'affectation (`=`)** est utilisé pour assigner une valeur à une variable ou à une propriété. L'expression d'affectation elle-même a une valeur, qui est la valeur assignée. Cela permet de chaîner plusieurs affectations afin d'assigner une seule valeur à plusieurs variables.
@@ -32,9 +32,9 @@ x = y
 ### Paramètres
 
 - `x`
-  - : Une cible d'affectation valide, y compris un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accès à une propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors). Cela peut également être un [modèle de déstructuration](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring).
+  - : Une cible d'affectation valide, tel qu'un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accès à une propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors). Cela peut également être un [modèle de déstructuration](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring).
 - `y`
-  - : Une expression définissant la valeur à assigner à `x`.
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (assignment) ou plus définissant la valeur à assigner à `x`.
 
 ### Valeur de retour
 
@@ -118,7 +118,7 @@ toto = "t"; // En mode non strict, suppose que vous voulez créer une propriét�
 Object.hasOwn(globalThis, "toto"); // true
 ```
 
-En [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode#affecter_à_une_variable_non_déclarée), l'affectation à un identifiant non qualifié en mode strict entraîne une `ReferenceError`, afin d'éviter la création accidentelle de propriétés sur l'objet global.
+En [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode#affecter_à_une_variable_non_déclarée), l'affectation à un identifiant non déclaré entraîne une `ReferenceError`, afin d'éviter la création accidentelle de propriétés sur l'objet global.
 
 Notez que l'implication de ce qui précède est que, contrairement à une idée reçue, JavaScript n'a pas de variables implicites ou non déclarées. Il confond simplement l'objet global avec la portée globale et permet d'omettre le qualificateur de l'objet global lors de la création de propriétés.
 

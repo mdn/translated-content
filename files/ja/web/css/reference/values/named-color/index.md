@@ -1,8 +1,9 @@
 ---
-title: <named-color>
+title: "`<named-color>` データ型"
+short-title: <named-color>
 slug: Web/CSS/Reference/Values/named-color
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
 **`<named-color>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、 `red`, `blue`, `black`, `lightseagreen` のような色の名前です。文法的には、 `<named-color>` は {{cssxref("ident")}} の一種です。
@@ -881,7 +882,6 @@ color: transparent;
       <td><code>#9acd32</code></td>
       <td style="background: yellowgreen"></td>
     </tr>
-    <tr>
   </tbody>
 </table>
 
@@ -893,7 +893,7 @@ color: transparent;
 
 `transparent` は完全な透明色を表すキーワードです。この色が付いた項目の背後の背景は完全に見えます。厳密には、`transparent` は `rgb(0 0 0 / 0%)` のショートカットです。
 
-{{cssxref("gradient","グラデーション")}}の場合の同様、予期しない動きを避けるために、現在の CSS の仕様書は `transparent` を[アルファ乗算色空間](https://drafts.csswg.org/css-color/#interpolation-alpha)で計算するように定めています。しかし、古いブラウザーはアルファチャンネルが `0` の値である黒として扱うかもしれません。
+{{cssxref("gradient","グラデーション")}}の場合も同様に、予期しない動きを避けるために、現在の CSS の仕様書は `transparent` を[アルファ乗算色空間](https://drafts.csswg.org/css-color/#interpolation-alpha)で計算するように定めています。しかし、古いブラウザーはアルファチャンネルが `0` の黒として扱うかもしれません。
 
 `transparent` キーワードは CSS Level 2 (Revision 1) では色ではありませんでした。これは {{Cssxref("background")}} プロパティと {{Cssxref("border")}} プロパティの 2 つにおいて、通常の `<color>` の代わりに使用することができた特殊なキーワードでした。基本的に、継承された色を開発者が上書きすることができるように追加されたものです。 CSS Colors Level 3 でアルファチャンネルが出現し、 `transparent` は色として再定義されました。 `<color>` の値を使用することができる場所ならば、どこでも使用することができるようになりました。
 

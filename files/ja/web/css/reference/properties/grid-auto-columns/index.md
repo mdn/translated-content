@@ -1,11 +1,14 @@
 ---
-title: grid-auto-columns
+title: "`grid-auto-columns` プロパティ"
+short-title: grid-auto-columns
 slug: Web/CSS/Reference/Properties/grid-auto-columns
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`grid-auto-columns`** は [CSS](/ja/docs/Web/CSS) のプロパティで、暗黙的に生成されたグリッドの列{{glossary("grid tracks", "トラック")}}またはトラックのパターンの大きさを指定します。
+
+グリッドアイテムが {{cssxref("grid-template-columns")}} で明示的に大きさが指定されていない列に配置された場合、暗黙的に{{glossary("grid", "グリッド")}}トラックが生成され、そのアイテムを保持します。これは、範囲外の列に明示的に配置した場合や、自動配置アルゴリズムによって追加の列が生成された場合に発生します。
 
 {{InteractiveExample("CSS デモ: grid-auto-columns")}}
 
@@ -61,8 +64,6 @@ grid-auto-columns: minmax(10px, auto);
   grid-column: 2;
 }
 ```
-
-グリッドアイテムが {{cssxref("grid-template-columns")}} で明示的に大きさが指定されていない列に配置された場合、暗黙的に{{glossary("grid", "グリッド")}}トラックが生成され、そのアイテムを保持します。これには、範囲外の列に明示的に配置する場合と、自動配置アルゴリズムによって追加の列が生成される場合があります。
 
 ## 構文
 

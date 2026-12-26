@@ -76,7 +76,7 @@ svg {
   </tbody>
 </table>
 
-値の説明は、[CSS の `text-decoration`](/ja/docs/Web/CSS/Reference/Properties/text-decoration#values) プロパティを参照してください。
+値の説明は、[CSS の `text-decoration`](/ja/docs/Web/CSS/Reference/Properties/text-decoration#値) プロパティを参照してください。
 
 ## 仕様書
 
@@ -88,4 +88,4 @@ svg {
 
 ## 関連情報
 
-- CSS {{cssxref("text-decoration")}} プロパティ
+- CSS の {{cssxref("text-decoration")}} プロパティ

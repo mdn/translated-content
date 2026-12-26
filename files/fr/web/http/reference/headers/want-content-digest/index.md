@@ -3,7 +3,7 @@ title: En-tête Want-Content-Digest
 short-title: Want-Content-Digest
 slug: Web/HTTP/Reference/Headers/Want-Content-Digest
 l10n:
-  sourceCommit: 892eb917bee599a9d6cae7d33ed783129dbb39b3
+  sourceCommit: 5ea23b22929815583ac57f4cb69fcb61321cdce1
 ---
 
 {{Glossary("request header", "L'en-tête de requête")}} et {{Glossary("response header", "de réponse")}} HTTP **`Want-Content-Digest`** indique une préférence pour que le destinataire envoie un en-tête d'intégrité {{HTTPHeader("Content-Digest")}} dans les messages associés à l'URI de la requête et aux métadonnées de la représentation.
@@ -40,7 +40,7 @@ Want-Content-Digest: <algorithm>=<preference>, …, <algorithmN>=<preferenceN>
     Seuls deux algorithmes de condensé enregistrés sont considérés comme sécurisés&nbsp;: `sha-512` et `sha-256`.
     Les algorithmes de condensé enregistrés non sécurisés (anciens) sont&nbsp;: `md5`, `sha` (SHA-1), `unixsum`, `unixcksum`, `adler` (ADLER32) et `crc32c`.
 - `<preference>`
-  - : Un entier de 0 à 9 où `0` signifie «&nbsp;non acceptable&nbsp;», et les valeurs de `1` à `9` indiquent une préférence ascendante, relative et pondérée.
+  - : Un entier de 0 à 10 où `0` signifie «&nbsp;non acceptable&nbsp;», et les valeurs de `1` à `10` indiquent une préférence ascendante, relative et pondérée.
     Contrairement aux versions antérieures des spécifications, le poids n'est _pas_ déclaré avec la [valeurs de qualité](/fr/docs/Glossary/Quality_values) `q`.
 
 ## Exemples
@@ -50,7 +50,7 @@ Want-Content-Digest: <algorithm>=<preference>, …, <algorithmN>=<preferenceN>
 Le message suivant demande au destinataire d'envoyer un en-tête `Content-Digest` en utilisant l'algorithme SHA-512&nbsp;:
 
 ```http
-Want-Content-Digest: sha-512=9
+Want-Content-Digest: sha-512=10
 ```
 
 ### `Want-Content-Digest` avec plusieurs valeurs

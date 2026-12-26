@@ -1,60 +1,83 @@
 ---
 title: Égalité (==)
 slug: Web/JavaScript/Reference/Operators/Equality
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur d'égalité (`==`) vérifie si ses deux opérandes sont égaux et renvoie un booléen indiquant le résultat de la comparaison. À la différence de l'opérateur [d'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality), l'opérateur d'égalité tente de convertir ses opérandes avant la comparaison si ceux-ci sont de types différents.
+L'opérateur **d'égalité (`==`)** vérifie si ses deux opérandes sont égaux, retourne un booléen en résultat.
+Contrairement à l'opérateur [d'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality), il tente de convertir et de comparer des opérandes de types différents.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Equality operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur d'égalité")}}
 
 ```js interactive-example
 console.log(1 == 1);
-// Expected output: true
+// Résultat attendu : true
 
 console.log("hello" == "hello");
-// Expected output: true
+// Résultat attendu : true
 
 console.log("1" == 1);
-// Expected output: true
+// Résultat attendu : true
 
 console.log(0 == false);
-// Expected output: true
+// Résultat attendu : true
 ```
 
 ## Syntaxe
 
-```js
-x == y;
+```js-nolint
+x == y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 8 (égalité) ou plus.
+- `y`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 9 (opérateurs relationnels) ou plus.
+
+### Valeur de retour
+
+`true` si `x` et `y` sont égaux selon [l'égalité faible](/fr/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#utiliser_légalité_faible), et `false` sinon.
 
 ## Description
 
-Les opérateurs d'égalité (`==` et `!=`) utilisent [l'algorithme de comparaison d'égalité abstraite](https://www.ecma-international.org/ecma-262/5.1/#sec-11.9.3) pour comparer deux opérandes. On peut le résumer ainsi :
+Les opérateurs d'égalité (`==` et `!=`) fournissent la sémantique [<i lang="en">IsLooselyEqual</i>](/fr/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#utiliser_légalité_faible). Cela peut être résumé approximativement comme suit&nbsp;:
 
-- Si les opérandes sont deux objets, on renvoie `true` uniquement si les deux opérandes référencent le même objet.
-- Si un opérande vaut `null` et que l'autre vaut `undefined`, on renvoie `true`.
-- Si les opérandes sont de types différents, on tente une conversion pour avoir le même type de part et d'autre avant la comparaison :
-  - Si on compare un nombre à une chaîne de caractères, on tentera de convertir la chaîne en une valeur numérique.
-  - Si l'un des opérandes est un booléen, on le convertira en 1 s'il vaut `true` et en +0 s'il vaut `false`.
-  - Si l'un des opérandes est un objet et que l'autre est un nombre ou une chaîne de caractères, on tentera de convertir l'objet en une valeur primitive grâce aux méthodes `valueOf()` et `toString()` de l'objet.
+1. Si les opérandes ont le même type, ils sont comparés comme suit&nbsp;:
+   - Objet&nbsp;: retourne `true` uniquement si les deux opérandes font référence au même objet.
+   - Chaîne de caractères&nbsp;: retourne `true` uniquement si les deux opérandes ont les mêmes caractères dans le même ordre.
+   - Nombre&nbsp;: retourne `true` uniquement si les deux opérandes ont la même valeur. `+0` et `-0` sont considérés comme ayant la même valeur. Si l'un des opérandes est `NaN`, retourne `false`&nbsp;; ainsi, `NaN` n'est jamais égal à `NaN`.
+   - Booléen&nbsp;: retourne `true` uniquement si les deux opérandes sont `true` ou les deux sont `false`.
+   - Grand entier&nbsp;: retourne `true` uniquement si les deux opérandes ont la même valeur.
+   - Symbole&nbsp;: retourne `true` uniquement si les deux opérandes font référence au même symbole.
+2. Si l'un des opérandes est `null` ou `undefined`, l'autre doit également être `null` ou `undefined` pour retourner `true`. Sinon, retourne `false`.
+3. Si l'un des opérandes est un objet et l'autre est un primitif, [convertir l'objet en primitif](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_primitif).
+4. À ce stade, les deux opérandes sont convertis en primitifs (l'un des types Chaîne de caractères, Nombre, Booléen, Symbole et Grand entier). Le reste de la conversion se fait au cas par cas.
+   - S'ils sont du même type, comparez-les en utilisant l'étape 1.
+   - Si l'un des opérandes est un Symbole mais que l'autre ne l'est pas, retourne `false`.
+   - Si l'un des opérandes est un Booléen mais que l'autre ne l'est pas, [convertir le booléen en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique)&nbsp;: `true` est converti en 1, et `false` est converti en 0. Ensuite, comparez à nouveau les deux opérandes selon l'égalité faible.
+   - Nombre à Chaîne de caractères&nbsp;: [convertir la chaîne de caractères en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). L'échec de la conversion entraîne `NaN`, ce qui garantit que l'égalité est `false`.
+   - Nombre à Grand entier&nbsp;: comparez par leur valeur mathématique. Si le nombre est ±Infinity ou `NaN`, retourne `false`.
+   - Chaîne de caractères à Grand entier&nbsp;: convertissez la chaîne de caractères en Grand entier en utilisant le même algorithme que le constructeur {{JSxRef("BigInt/BigInt", "BigInt()")}}. Si la conversion échoue, retourne `false`.
 
-- Si les opérandes sont du même types, on les compare comme suit :
-  - `String` : on renvoie `true` uniquement si les deux opérandes ont les mêmes caractères dans le même ordre.
-  - `Number` : on renvoie `true` uniquement si les deux opérandes ont la même valeur. `+0` et `-0` sont considérés comme la même valeur. Si au moins un des opérandes vaut `NaN`, on renvoie `false`.
-  - `Boolean` : on renvoie `true` uniquement si les deux opérandes valent tous les deux `true` ou s'ils valent tous les deux `false`.
+L'égalité faible est _symétrique_&nbsp;: `A == B` a toujours une sémantique identique à `B == A` pour toutes les valeurs de `A` et `B` (sauf pour l'ordre des conversions appliquées).
 
-La différence fondamentale entre cet opérateur et [l'opérateur d'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality) (`===`) est que ce dernier n'opère pas de conversion de type. L'opérateur d'égalité stricte considère toujours que deux valeurs de types différents sont différentes.
+La différence la plus notable entre cet opérateur et [l'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality) (`===`) est que l'opérateur d'égalité stricte n'essaie pas de convertir les types. Au lieu de cela, l'opérateur d'égalité stricte considère toujours que les opérandes de types différents sont différents. L'opérateur d'égalité stricte ne fait essentiellement que l'étape 1, puis retourne `false` pour tous les autres cas.
+
+Il existe une «&nbsp;violation volontaire&nbsp;» de l'algorithme ci-dessus&nbsp;: si l'un des opérandes est {{DOMxRef("document.all")}}, il est traité comme s'il s'agît de `undefined`. Cela signifie que `document.all == null` est `true`, mais `document.all === undefined || document.all === null` est `false`.
 
 ## Exemples
 
-### Comparaison sans conversion de types
+### Comparer sans conversion de types
 
 ```js
 1 == 1; // true
 "coucou" == "coucou"; // true
 ```
 
-### Comparaison avec conversion de types
+### Comparer avec conversion de types
 
 ```js
 "1" == 1; // true
@@ -62,8 +85,8 @@ La différence fondamentale entre cet opérateur et [l'opérateur d'égalité st
 0 == false; // true
 0 == null; // false
 0 == undefined; // false
-0 == !!null; // true, voir la documentation pour !!
-0 == !!undefined; // true, voir la documentation pour !!
+0 == !!null; // true, voir l'opérateur NON logique
+0 == !!undefined; // true, voir l'opérateur NON logique
 null == undefined; // true
 
 const nombre1 = new Number(3);
@@ -72,19 +95,24 @@ nombre1 == 3; // true
 nombre1 == nombre2; // false
 ```
 
-### Comparaison d'objets
+### Comparer des objets
 
 ```js
-const objet1 = { clé: "valeur" };
-const objet2 = { clé: "valeur" };
+const objet1 = {
+  cle: "valeur",
+};
 
-objet1 == objet2; // false
-objet2 == objet2; // true
+const objet2 = {
+  cle: "valeur",
+};
+
+console.log(objet1 == objet2); // false
+console.log(objet1 == objet1); // true
 ```
 
-### Comparaison entre des chaînes de caractères et des objets String
+### Comparer des chaînes de caractères et des objets `String`
 
-On notera que les chaînes de caractères construites avec `new String()` sont des objets. Si on compare une telle valeur avec une chaîne de caractères "primitives", l'objet `String` sera converti en une chaîne de caractères et les contenus de ces chaînes seront comparés. Toutefois, si les deux opérandes sont des objets `String`, ils seront comparés comme tels et devront référencer le même objet pour être considérés égaux :
+Notez que les chaînes de caractères construites avec `new String()` sont des objets. Si vous comparez l'une d'entre elles avec une chaîne de caractères littérale, l'objet `String` est converti en chaîne de caractères littérale et le contenu est comparé. Cependant, si les deux opérandes sont des objets `String`, ils sont comparés comme des objets et doivent référencer le même objet pour que la comparaison réussisse&nbsp;:
 
 ```js
 const string1 = "coucou";
@@ -99,12 +127,24 @@ console.log(string3 == string4); // false
 console.log(string4 == string4); // true
 ```
 
-### Comparaison entre les dates et les chaînes de caractères
+### Comparer des dates et des chaînes de caractères
 
 ```js
-const d = new Date("December 17, 1995 03:24:00");
+const d = new Date("1995-12-17T03:24:00");
 const s = d.toString(); // par exemple : "Sun Dec 17 1995 03:24:00 GMT-0800 (Pacific Standard Time)"
 console.log(d == s); //true
+```
+
+### Comparer des tableaux et des chaînes de caractères
+
+```js
+const a = [1, 2, 3];
+const b = "1,2,3";
+a == b; // true, `a` est converti en chaîne de caractères
+
+const c = [true, 0.5, "salut"];
+const d = c.toString(); // "true,0.5,salut"
+c == d; // true
 ```
 
 ## Spécifications
@@ -117,6 +157,6 @@ console.log(d == s); //true
 
 ## Voir aussi
 
-- [L'opérateur d'inégalité](/fr/docs/Web/JavaScript/Reference/Operators/Inequality)
-- [L'opérateur d'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality)
-- [L'opérateur d'inégalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_inequality)
+- [Inégalité (`!=`)](/fr/docs/Web/JavaScript/Reference/Operators/Inequality)
+- [Égalité stricte (`===`)](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality)
+- [Inégalité stricte (`!==`)](/fr/docs/Web/JavaScript/Reference/Operators/Strict_inequality)

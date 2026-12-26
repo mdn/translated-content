@@ -3,7 +3,7 @@ title: "ARIA : rôle graphics-symbol"
 short-title: graphics-symbol
 slug: Web/Accessibility/ARIA/Reference/Roles/graphics-symbol_role
 l10n:
-  sourceCommit: 370f1912b54d24bd7da541f8f2dd98c26d377121
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `graphics-symbol` identifie un objet graphique qui transmet un sens ou une catégorie simple, où le sens est plus important que l'apparence visuelle particulière.
@@ -28,6 +28,12 @@ Les enfants d'un `graphics-symbol` ne sont pas exposés séparément aux technol
   - : Un `graphics-symbol` doit avoir un nom accessible. Utilisez `aria-labelledby` pour référencer un libellé ou `aria-label` pour le fournir directement.
 - [`aria-roledescription`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-roledescription)
   - : Lorsqu'il est utilisé dans le cadre d'un langage symbolique structuré, cet attribut peut nommer le type de symbole séparément du nom et de la description d'un symbole individuel.
+
+## Bonnes pratiques
+
+N'utilisez pas ce rôle pour les graphiques décoratifs. Utilisez `aria-hidden="true"` à la place.
+
+Évitez ce rôle pour les graphiques complexes avec une structure interne. Utilisez plutôt [`graphics-object`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-object_role).
 
 ## Exemples
 
@@ -114,12 +120,6 @@ Chaque symbole d'emplacement de parking combine un rectangle et du texte en un s
 ```
 
 {{EmbedLiveSample("Exemples", 600, 250)}}
-
-## Bonnes pratiques
-
-N'utilisez pas ce rôle pour les graphiques décoratifs. Utilisez `aria-hidden="true"` à la place.
-
-Évitez ce rôle pour les graphiques complexes avec une structure interne. Utilisez plutôt [`graphics-object`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/graphics-object_role).
 
 ## Spécifications
 

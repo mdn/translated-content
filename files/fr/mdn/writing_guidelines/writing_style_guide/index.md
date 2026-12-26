@@ -3,7 +3,7 @@ title: Guide de style rédactionnel
 short-title: Style rédactionnel
 slug: MDN/Writing_guidelines/Writing_style_guide
 l10n:
-  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 Ce guide de style rédactionnel décrit comment le contenu doit être rédigé, organisé, orthographié et mis en forme sur MDN Web Docs.
@@ -556,7 +556,7 @@ Gardez à l'esprit les recommandations suivantes lors de la création de sous-ti
 
 Si vous incluez des images ou d'autres médias sur une page, suivez ces règles&nbsp;:
 
-- Assurez-vous que la licence du média autorise son usage. Essayez d'utiliser des licences très permissives comme [CC0 <sup>(angl.)</sup>](https://wiki.creativecommons.org/wiki/CC0) ou au moins compatibles avec notre licence générale — [Creative Commons Attribution - Partage dans les mêmes conditions](https://creativecommons.org/licenses/by-sa/2.5/deed.fr).
+- Assurez-vous que la licence du média autorise son usage. Essayez d'utiliser des licences très permissives comme [CC0 <sup>(angl.)</sup>](https://wiki.creativecommons.org/CC0) ou au moins compatibles avec notre licence générale — [Creative Commons Attribution - Partage dans les mêmes conditions](https://creativecommons.org/licenses/by-sa/2.5/deed.fr).
 - Pour les images, passez-les par <https://tinypng.com> ou <https://imageoptim.com> pour réduire le poids.
 - Pour les `SVG`, faites passer le code par [SVGOMG <sup>(angl.)</sup>](https://jakearchibald.github.io/svgomg/), et assurez-vous que le fichier `SVG` a une ligne vide à la fin.
 - Chaque image doit [inclure un texte `alt` descriptif](/fr/docs/MDN/Writing_guidelines/Howto/Images_media#adding_alternative_text_to_images).

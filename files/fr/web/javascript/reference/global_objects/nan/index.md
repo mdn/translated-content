@@ -2,7 +2,7 @@
 title: NaN
 slug: Web/JavaScript/Reference/Global_Objects/NaN
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
 La propriété globale **`NaN`** est une valeur représentant une quantité qui n'est pas un nombre (<i lang="en">**N**ot **a** **N**umber</i> en anglais).
@@ -80,7 +80,7 @@ isNaN("bonjour le monde"); // true
 Number.isNaN("bonjour le monde"); // false
 ```
 
-Pour la même raison, l'utilisation d'une valeur `BigInt` générera une erreur avec `isNaN()` et non avec `Number.isNaN()`&nbsp;:
+Pour la même raison, l'utilisation d'une valeur `BigInt` lève une erreur avec `isNaN()` et non avec `Number.isNaN()`&nbsp;:
 
 ```js
 isNaN(1n); // TypeError: Conversion from 'BigInt' to 'number' is not allowed.
@@ -130,7 +130,7 @@ console.log(f2b(nan3)); // Uint8Array(8) [1, 0, 0, 0, 0, 0, 248, 127]
 
 ### Échapper silencieusement `NaN`
 
-`NaN` se propage à travers les opérations mathématiques, il est donc généralement suffisant de tester la présence de `NaN` une seule fois à la fin du calcul pour détecter les conditions d'erreur. Le seul cas où `NaN` est silencieusement échappé est lors de l'utilisation de [l'exponentiation](/fr/docs/Web/JavaScript/Reference/Operators/Exponentiation) avec un exposant de `0`, ce qui retourne immédiatement `1` sans tester la valeur de la base.
+`NaN` se propage à travers les opérations mathématiques, il est donc généralement suffisant de tester la présence de `NaN` une seule fois à la fin du calcul pour détecter les conditions d'erreur. Un cas où `NaN` est silencieusement échappé est lors de l'utilisation de [l'exponentiation](/fr/docs/Web/JavaScript/Reference/Operators/Exponentiation) avec un exposant de `0`, ce qui retourne immédiatement `1` sans tester la valeur de la base. D'autres cas impliquent les fonctions de {{JSxRef("Math")}}, comme {{JSxRef("Math.hypot()")}} qui privilégie `Infinity` par rapport à `NaN`.
 
 ```js
 NaN ** 0 === 1; // true

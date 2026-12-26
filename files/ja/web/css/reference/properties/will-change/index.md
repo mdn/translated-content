@@ -98,7 +98,7 @@ will-change: unset;
 
 #### CSS
 
-CSS を使用して `will-change` プロパティを `#element` に適用し、{{cssxref("transform")}} および {{cssxref("opacity")}} のプロパティ値が、近い将来アニメーションするかか、あるいは何らかの形で変化することをブラウザーに示唆します。
+CSS を使用して `will-change` プロパティを `#element` に適用し、{{cssxref("transform")}} および {{cssxref("opacity")}} のプロパティ値が、近い将来アニメーションするか、あるいは何らかの形で変化することをブラウザーに示唆します。
 
 ```css
 #element {

@@ -3,12 +3,12 @@ title: "StorageManager: persisted() メソッド"
 short-title: persisted()
 slug: Web/API/StorageManager/persisted
 l10n:
-  sourceCommit: 8ac73df2fbe2c88d8649fcb006dcde098616c723
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{securecontext_header}}{{APIRef("Storage")}} {{AvailableInWorkers}}
 
-**`persisted()`** は {{domxref("StorageManager")}} インターフェイスのメソッドで、サイトのストレージに対してボックスモードが永続的であれば `true` に解決される {{jsxref("Promise")}} を返します。
+**`persisted()`** は {{domxref("StorageManager")}} インターフェイスのメソッドで、サイトのストレージバケットが永続的である場合に `true` に解決される {{jsxref("Promise")}} を返します。
 
 ## 構文
 
@@ -26,7 +26,7 @@ persisted()
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : ローカルストレージのシェルフの取得に失敗した場合に発生します。例えば、現在のオリジンが不透明なオリジンである場合や、ユーザーがストレージを無効にしている場合などです。
 
 ## 例

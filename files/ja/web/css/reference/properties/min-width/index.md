@@ -1,11 +1,14 @@
 ---
-title: min-width
+title: "`min-width` プロパティ"
+short-title: min-width
 slug: Web/CSS/Reference/Properties/min-width
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`min-width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の最小幅を設定します。これは {{Cssxref("width")}} プロパティの[使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)が、`min-width` で指定した値を下回ることを防ぎます。
+
+`min-width` の値が {{Cssxref("max-width")}} または {{Cssxref("width")}} より大きい場合は、要素の幅が `min-width` の値に設定されます。
 
 {{InteractiveExample("CSS デモ: min-width")}}
 
@@ -43,8 +46,6 @@ min-width: 40ch;
   color: white;
 }
 ```
-
-`min-width` の値が {{Cssxref("max-width")}} および {{Cssxref("width")}} の値より大きい場合は、`min-width` の値が要素の幅になります。
 
 ## 構文
 

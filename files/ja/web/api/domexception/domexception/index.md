@@ -3,10 +3,10 @@ title: "DOMException: DOMException() コンストラクター"
 short-title: DOMException()
 slug: Web/API/DOMException/DOMException
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{ APIRef("DOM") }}
+{{APIRef("DOM")}}{{AvailableInWorkers}}
 
 **`DOMException()`** コンストラクターは、指定されたメッセージと名前を持つ {{domxref("DOMException")}} オブジェクトを返します。
 
@@ -23,7 +23,7 @@ new DOMException(message, name)
 - `message` {{optional_inline}}
   - : この例外の説明です。存在しない場合は、空文字列 `''` が使用されます。
 - `name` {{optional_inline}}
-  - : 文字列です。指定された名前が[標準エラー名](/ja/docs/Web/API/DOMException#エラー名)であった場合、その `DOMException` オブジェクトの [`code`](/ja/docs/Web/API/DOMException/code) プロパティは指定された名前に対応するコード番号を返します。
+  - : 文字列です。指定された名前が[標準エラー名](/ja/docs/Web/API/DOMException#エラー名)であった場合、その `DOMException` オブジェクトの [`code`](/ja/docs/Web/API/DOMException/code) プロパティは指定された名前に対応するコード番号を返します。指定されなかった場合は、文字列 `'Error'` が使用されます。
 
 ### 返値
 
@@ -36,7 +36,7 @@ new DOMException(message, name)
 ### HTML
 
 ```html
-<button>Trigger DOM Exception</button>
+<button>DOM 例外を発生</button>
 
 <p id="output"></p>
 ```
@@ -55,7 +55,7 @@ button.onclick = () => {
 };
 ```
 
-### 例
+### 結果
 
 {{ EmbedLiveSample('Examples', '100%', 100) }}
 
@@ -69,4 +69,4 @@ button.onclick = () => {
 
 ## 関連情報
 
-- [`DOMException` コンストラクターのポリフィル](https://github.com/zloirock/core-js#domexception)が [`core-js`](https://github.com/zloirock/core-js) で利用できます
+- [`DOMException` コンストラクターのポリフィル](https://core-js.io/docs/features/web-standards/dom-exception)が [`core-js`](https://core-js.io/) で利用できます

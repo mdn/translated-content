@@ -1,8 +1,7 @@
 ---
-title: CSS `<filter-function>` データ型
+title: "`<filter-function>` データ型"
 short-title: <filter-function>
 slug: Web/CSS/Reference/Values/filter-function
-original_slug: Web/CSS/filter-function
 l10n:
   sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
@@ -11,7 +10,7 @@ l10n:
 
 ## 構文
 
-`<filter-function>` データ型は以下の一覧にあるフィルター関数を使用して指定されます。それぞれの関数には引数が必要であり、無効な場合は、フィルターが適用されません。
+`<filter-function>` データ型は、以下のフィルター関数のいずれかで指定します。それぞれの関数には引数が必要です。引数が無効な場合、フィルターは適用されません。
 
 - {{cssxref("filter-function/blur", "blur()")}}
   - : 画像をぼかします。
@@ -28,7 +27,7 @@ l10n:
 - {{cssxref("filter-function/invert", "invert()")}}
   - : 画像の色を反転させます。
 - {{cssxref("filter-function/opacity", "opacity()")}}
-  - : 画像を半透明にします。
+  - : 画像の不透明度を変更します。
 - {{cssxref("filter-function/saturate", "saturate()")}}
   - : 入力画像の彩度を上げたり下げたりします。
 - {{cssxref("filter-function/sepia", "sepia()")}}
@@ -42,22 +41,11 @@ l10n:
 
 ### フィルター関数の比較
 
-この例には、グラフィックと、種類のフィルター機能を選択するための選択メニュー、フィルター機能内で使用される値を変化させるためのスライダーが用意されています。コントロールを更新すると、フィルター効果がリアルタイムで更新されるので、さまざまなフィルターの効果を調べることができます。
+この例では、画像と、フィルター関数の種類を選ぶメニュー、関数に渡す値を変更するスライダーを使います。コントロールを操作するとフィルター効果がリアルタイムで更新され、各フィルターの効果を確認できます。
 
-```css
-div {
-  width: 100%;
-  height: 512px;
-  background: url(fx-nightly-512.png);
-  background-repeat: no-repeat;
-  background-position: center center;
-  filter: <filter-function>(<value>);
-}
-```
+ドロップダウンメニューで関数名を選択し、スライダーでその関数に渡す引数の値を設定します。`drop-shadow()` では、この値が水平方向と垂直方向のオフセットの両方に使われ、ぼかしの半径はその値の半分に設定されます。
 
-ここで、 `<filter-function>` はドロップダウンから選択したフィルターであり、 `<value>` はスライダーで設定した値です。
-
-```html live-sample___filter-functions
+```html hidden live-sample___filter-functions
 <div></div>
 <ul>
   <li>
@@ -82,11 +70,11 @@ div {
 </ul>
 ```
 
-```css live-sample___filter-functions
+```css hidden live-sample___filter-functions
 div {
   width: 100%;
   height: 512px;
-  background-image: url(https://mdn.github.io/shared-assets/images/examples/fx-nightly-512.png);
+  background-image: url("https://mdn.github.io/shared-assets/images/examples/fx-nightly-512.png");
   background-repeat: no-repeat;
   background-position: center center;
 }

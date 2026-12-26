@@ -3,7 +3,7 @@ title: WeakMap.prototype.getOrInsert()
 short-title: getOrInsert()
 slug: Web/JavaScript/Reference/Global_Objects/WeakMap/getOrInsert
 l10n:
-  sourceCommit: d1860e2fa9f48a5e6393282f9bb08e6895220db2
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`getOrInsert()`** は {{jsxref("WeakMap")}} インスタンスのメソッドで、この `WeakMap` 内で指定されたキーに対応する値を返します。キーが存在しない場合、指定されたデフォルト値を持つ新しい項目を挿入し、挿入された値を返します。
@@ -67,7 +67,7 @@ console.log(wm.getOrInsert(obj, "another default")); // "default"
 
 ## 関連情報
 
-- [`WeakMap.prototype.getOrInsert` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#map-upsert)
+- [`WeakMap.prototype.getOrInsert` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-weakmap)
 - [es-shims による `WeakMap.prototype.getOrInsert` のポリフィル](https://www.npmjs.com/package/weakmap.prototype.getorinsert)
 - {{jsxref("WeakMap")}}
 - {{jsxref("WeakMap.prototype.get()")}}

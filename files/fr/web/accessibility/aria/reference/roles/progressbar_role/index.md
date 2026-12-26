@@ -3,7 +3,7 @@ title: "ARIA : rôle progressbar"
 short-title: progressbar
 slug: Web/Accessibility/ARIA/Reference/Roles/progressbar_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `progressbar` définit un élément qui affiche l'état de progression des tâches qui prennent du temps.
@@ -19,7 +19,7 @@ Les auteur·ice·s **peuvent** définir `aria-valuemin` et `aria-valuemax` pour 
 - Les propriétés `aria-valuemin` et `aria-valuemax` n'ont besoin d'être définies pour le rôle `progressbar` que lorsque la valeur minimale de la barre de progression n'est pas `0` ou que la valeur maximale n'est pas `100`.
 - La propriété en lecture seule [`aria-valuenow`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuenow) doit être fournie et mise à jour, sauf si la valeur est `indeterminate`, auquel cas n'incluez pas l'attribut. Si elle est définie, assurez-vous que la valeur de `aria-valuenow` se situe entre les valeurs minimale et maximale.
 
-Si le rôle `progressbar` est appliqué à un élément HTML {{HTMLElement("progress")}}, le nom accessible peut provenir de la {{HTMLElement("label")}} associée. Sinon, utilisez [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) si une étiquette visible est présente ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) si une étiquette visible n'est pas présente.
+Si le rôle `progressbar` est appliqué à un élément HTML {{HTMLElement("progress")}}, le nom accessible peut provenir du {{HTMLElement("label")}} associée. Sinon, utilisez [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) si une étiquette visible est présente ou [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) si une étiquette visible n'est pas présente.
 
 ### Tous les descendants sont des éléments de présentation
 
@@ -58,7 +58,15 @@ Du point de vue de l'utilisateur·ice de la technologie d'assistance, l'en-tête
 - [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) ou [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
   - : Définit la valeur de chaîne de caractères ou identifie l'élément (ou les éléments) qui étiquettent l'élément de la barre de progression fournissant un nom accessible. Un nom accessible est requis.
 
-Il est recommandé d'utiliser un élément {{HTMLElement("progress")}} ou [`<input type="range">`](/fr/docs/Web/HTML/Reference/Elements/input/range) natif plutôt que le rôle `progressbar`. Les agents utilisateurs fournissent un composant mis en forme pour l'élément {{HTMLElement("progress")}} basé sur la valeur actuelle par rapport à `0`, la valeur minimale et la valeur `max`. Lors de l'utilisation d'éléments non sémantiques, toutes les fonctionnalités de l'élément sémantique natif doivent être recréées avec des attributs ARIA, JavaScript et CSS.
+Il est recommandé d'utiliser un élément HTML {{HTMLElement("progress")}} ou [`<input type="range">`](/fr/docs/Web/HTML/Reference/Elements/input/range) natif plutôt que le rôle `progressbar`. Les agents utilisateurs fournissent un composant mis en forme pour l'élément {{HTMLElement("progress")}} basé sur la valeur actuelle par rapport à `0`, la valeur minimale et la valeur `max`. Lors de l'utilisation d'éléments non sémantiques, toutes les fonctionnalités de l'élément sémantique natif doivent être recréées avec des attributs ARIA, JavaScript et CSS.
+
+## Bonnes pratiques
+
+Si la barre de progression décrit la progression de chargement d'une région particulière d'une page, incluez l'attribut [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) pour référencer l'état de la barre de progression, et définissez l'attribut [`aria-busy`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) sur `true` dans la région jusqu'à ce qu'elle soit complètement chargée.
+
+### Privilégier le HTML
+
+Il est recommandé d'utiliser un élément HTML {{HTMLElement("progress")}} ou [`<input type="range">`](/fr/docs/Web/HTML/Reference/Elements/input/range) natif plutôt que le rôle `progressbar`.
 
 ## Exemples
 
@@ -82,14 +90,6 @@ En utilisant HTML sémantique, cela peut être écrit comme suit&nbsp;:
 <label for="loadinglabel">Chargement&nbsp;:</label>
 <progress id="loadinglabel" max="100" value="23"></progress>
 ```
-
-## Bonnes pratiques
-
-Si la barre de progression décrit la progression de chargement d'une région particulière d'une page, incluez l'attribut [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) pour référencer l'état de la barre de progression, et définissez l'attribut [`aria-busy`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) sur `true` dans la région jusqu'à ce qu'elle soit complètement chargée.
-
-### Préférez HTML
-
-Il est recommandé d'utiliser un élément {{HTMLElement("progress")}} ou [`<input type="range">`](/fr/docs/Web/HTML/Reference/Elements/input/range) natif plutôt que le rôle `progressbar`.
 
 ## Spécifications
 

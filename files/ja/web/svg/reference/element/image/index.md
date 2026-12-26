@@ -2,10 +2,10 @@
 title: <image>
 slug: Web/SVG/Reference/Element/image
 l10n:
-  sourceCommit: bec7ef59277e752985de0ee963c86f6e8e4b3400
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-The **`<image>`** は [SVG](/ja/docs/Web/SVG) の要素で、 SVG 文書内に画像を含めます。これは{{glossary("raster image", "ラスター画像")}}ファイルや他の SVG ファイルを表示することができます。
+**`<image>`** は [SVG](/ja/docs/Web/SVG) の要素で、SVG 文書内に画像を含めます。{{glossary("raster image", "ラスター画像")}}ファイルや他の SVG ファイルを表示できます。
 
 SVG ソフトウェアが対応する必要がある画像形式は {{glossary("JPEG")}}, {{glossary("PNG")}}, および他の SVG ファイルです。アニメーション {{glossary("GIF")}} の動作は未定義です。
 
@@ -20,33 +20,44 @@ SVG ソフトウェアが対応する必要がある画像形式は {{glossary("
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
+
 - {{SVGAttr("x")}}
   - : 原点から見た画像の水平位置です。
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _既定値_: `0`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr("y")}}
   - : 原点から見た画像の垂直位置です。
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _既定値_: `0`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `0`; _アニメーション_: **可**
 - {{SVGAttr("width")}}
   - : 画像が描画される幅です。 HTML の `<img>` とは異なり、この属性は必須です。
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _既定値_: `auto`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `auto`; _アニメーション_: **可**
 - {{SVGAttr("height")}}
   - : 画像が描画される高さです。 HTML の `<img>` とは異なり、この属性は必須です。
-    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _既定値_: `auto`; _アニメーション_: **可**
+    _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/ja/docs/Web/SVG/Guides/Content_type#percentage); _デフォルト値_: `auto`; _アニメーション_: **可**
 - {{SVGAttr("href")}}
   - : 画像ファイルの URL を指します。
-    _値の型_: **[\<URL>](/ja/docs/Web/SVG/Guides/Content_type#url)**; _既定値_: _none_; _アニメーション_: **不可**
+    _値の型_: **[\<URL>](/ja/docs/Web/SVG/Guides/Content_type#url)**; _デフォルト値_: _none_; _アニメーション_: **不可**
 - {{SVGAttr("preserveAspectRatio")}}
   - : 画像の拡大縮小方法を制御します。
-    _値の型_: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; _既定値_: `xMidYMid meet`; _アニメーション_: **可**
+    _値の型_: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; _デフォルト値_: `xMidYMid meet`; _アニメーション_: **可**
 - {{SVGAttr("crossorigin")}}
   - : CORS リクエストの資格情報フラグの値を定義します。
-    _値の型_: [ `anonymous` | `use-credentials` ]?; _既定値_: None; _アニメーション_: **可**
+    _値の型_: [ `anonymous` | `use-credentials` ]?; _デフォルト値_: None; _アニメーション_: **可**
 - {{SVGAttr("decoding")}}
   - : 画像を同期的にデコードするか非同期的にデコードするかをブラウザーに指示します。
-    _値の型_: `async | sync | auto`; _既定値_: `auto`; _アニメーション_: **可**
+    _値の型_: `async | sync | auto`; _デフォルト値_: `auto`; _アニメーション_: **可**
 - {{SVGAttr("fetchpriority")}} {{experimental_inline}} {{non-standard_inline}}
-  - : Provides a hint of the relative priority to use when fetching an external image.
-    Allowed values:
+  - : 外部画像を取得する際に使用する相対的な優先度のヒントを提供します。
+    許可される値:
     - `high`
       - : この外部画像を他の外部リソースと比較して、高い優先度で取得します。
     - `low`
@@ -54,10 +65,10 @@ SVG ソフトウェアが対応する必要がある画像形式は {{glossary("
     - `auto`
       - : 取得の優先度について、指定を行いません。
         これは値がない場合や不正な値が設定されたときに使用されます。
-        これが既定値です。
-- {{SVGAttr("xlink:href")}}{{deprecated_inline}}
+        これがデフォルト値です。
+- {{SVGAttr("xlink:href")}} {{deprecated_inline}}
   - : 画像ファイルの URL を指定します。
-    _値の型_: **[\<URL>](/ja/docs/Web/SVG/Guides/Content_type#url)**; _既定値_: _none_; _アニメーション_: **不可**
+    _値の型_: **[\<URL>](/ja/docs/Web/SVG/Guides/Content_type#url)**; _デフォルト値_: _none_; _アニメーション_: **不可**
 
 ## DOM インターフェイス
 
@@ -65,7 +76,7 @@ SVG ソフトウェアが対応する必要がある画像形式は {{glossary("
 
 ## 例
 
-SVG 内における PNG 画像の基本的な描画:
+SVG 内における PNG 画像の基本的な描画例です。
 
 ### SVG
 
@@ -77,7 +88,7 @@ SVG 内における PNG 画像の基本的な描画:
 
 ### 結果
 
-{{EmbedLiveSample("Example", 250, 260)}}
+{{EmbedLiveSample("例", 250, 260)}}
 
 ## 仕様書
 

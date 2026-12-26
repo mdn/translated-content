@@ -3,12 +3,12 @@ title: "Document: preferredStyleSheetSet プロパティ"
 short-title: preferredStyleSheetSet
 slug: Web/API/Document/preferredStyleSheetSet
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}{{Non-standard_header}}
 
-**`preferredStyleSheetSet`** プロパティは、ページ作者によって設定された推奨スタイルシートセットを返します。
+**`preferredStyleSheetSet`** は {{domxref("Document")}} インターフェイスの読み取り専用プロパティで、ページ作者によって設定された推奨スタイルシートセットを返します。
 
 ## 値
 

@@ -3,7 +3,7 @@ title: "ARIA : rôle section"
 short-title: section
 slug: Web/Accessibility/ARIA/Reference/Roles/section_role
 l10n:
-  sourceCommit: a8b25483994fa47cf949b432ddf34a6bce2ddb2e
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 Le rôle abstrait **`section`** est une superclasse pour les composants de conteneur structurels de rendu.
@@ -47,6 +47,8 @@ Le rôle structurel `section` est un rôle abstrait pour catégoriser tous les s
 - [ARIA&nbsp;: rôle `math`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/math_role)
 - [ARIA&nbsp;: rôle `note`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/note_role)
 - [ARIA&nbsp;: rôle `paragraph`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA&nbsp;: rôle `sectionfooter`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role)
+- [ARIA&nbsp;: rôle `sectionheader`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role)
 - [ARIA&nbsp;: rôle `status`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/status_role)
 - [ARIA&nbsp;: rôle `strong`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [ARIA&nbsp;: rôle `subscript`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)

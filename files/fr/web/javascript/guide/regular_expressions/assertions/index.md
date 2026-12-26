@@ -2,10 +2,10 @@
 title: Assertions
 slug: Web/JavaScript/Guide/Regular_expressions/Assertions
 l10n:
-  sourceCommit: f4174abd45aefde55b6d45144c57ec3c2dc037a1
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
-Les assertions incluent les limites, qui indiquent le début et la fin des lignes et des mots, ainsi que d'autres motifs indiquant d'une manière ou d'une autre qu'une correspondance est possible (y compris les assertions anticipées, les assertions de précédence et les expressions conditionnelles).
+Les assertions incluent les limites, qui indiquent le début et la fin des entrées, des lignes et des mots, ainsi que les assertions avant et arrière, qui vérifient le texte environnant.
 
 {{InteractiveExample("Démonstration JavaScript&nbsp;: Assertions RegExp", "taller")}}
 
@@ -105,8 +105,7 @@ console.log(text.match(regexpFoxQuality));
           <a href="/fr/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>Assertion de limite de mot&nbsp;:</strong></a>
           Correspond à une limite de mot. Il s'agit de la position où un caractère de mot
           n'est pas suivi ou précédé par un autre caractère de mot, comme entre
-          une lettre et un espace. Notez qu'une limite de mot correspondante n'est pas
-          incluse dans la correspondance. En d'autres termes, la longueur d'une limite de mot correspondante est zéro.
+          une lettre et un espace, ou la première lettre de l'entrée.
         </p>
         <p>Exemples&nbsp;:</p>
         <ul>
@@ -171,7 +170,7 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/fr/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion"><strong>Assertion anticipée négative&nbsp;:</strong></a>
-          Correspond à «&nbsp;x&nbsp;» uniquement si «&nbsp;x&nbsp;» n'est pas suivi de «&nbsp;y&nbsp;». Par exemple, <code>/\d+(?!\.)/</code> correspond à un nombre uniquement s'il n'est pas suivi d'un point décimal. <code>/\d+(?!\.)/.exec('3.141')</code> correspond à «&nbsp;141&nbsp;» mais pas à «&nbsp;3&nbsp;».
+          Correspond à «&nbsp;x&nbsp;» uniquement si «&nbsp;x&nbsp;» n'est pas suivi de «&nbsp;y&nbsp;». Par exemple, <code>/\d+(?!\.)/</code> correspond à une séquence de chiffres qui n'est pas suivie d'un point décimal. <code>/\d+(?!\.)/.exec("3.141")</code> correspond à «&nbsp;141&nbsp;» mais pas à «&nbsp;3&nbsp;».
         </p>
       </td>
     </tr>
@@ -189,7 +188,7 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/fr/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion"><strong>Assertion de précédence négative&nbsp;:</strong></a>
-          Correspond à «&nbsp;x&nbsp;» uniquement si «&nbsp;x&nbsp;» n'est pas précédé de «&nbsp;y&nbsp;». Par exemple, <code>/(?&#x3C;!-)\d+/</code> correspond à un nombre uniquement s'il n'est pas précédé d'un signe moins. <code>/(?&#x3C;!-)\d+/.exec('3')</code> correspond à «&nbsp;3&nbsp;». <code>/(?&#x3C;!-)\d+/.exec('-3')</code>  la correspondance est introuvable, car le nombre est précédé du signe moins.
+          Correspond à «&nbsp;x&nbsp;» uniquement si «&nbsp;x&nbsp;» n'est pas précédé de «&nbsp;y&nbsp;». Par exemple, <code>/(?&#x3C;!-)\d+/</code> correspond à une séquence de chiffres qui n'est pas précédée d'un signe moins. <code>/(?&#x3C;!-)\d+/.exec("3")</code> correspond à «&nbsp;3&nbsp;». <code>/(?&#x3C;!-)\d+/.exec("-3")</code> ne trouve pas de correspondance, car le seul chiffre est précédé du signe moins.
         </p>
       </td>
     </tr>
@@ -204,7 +203,7 @@ console.log(text.match(regexpFoxQuality));
 
 ```js
 // Utiliser des délimiteurs Regex pour corriger une chaîne de caractères erronée.
-bogueLignesMultiples = `tey, ihe light-greon apple
+let bogueLignesMultiples = `tey, ihe light-greon apple
 tangs on ihe greon traa`;
 
 // 1) Utiliser ^ pour faire correspondre le début de la chaîne de caractères et immédiatement après un saut de ligne.
@@ -215,36 +214,35 @@ console.log(1, bogueLignesMultiples); // corrige « tey » => « hey » et « ta
 bogueLignesMultiples = bogueLignesMultiples.replace(/aa$/gim, "ee.");
 console.log(2, bogueLignesMultiples); // corrige « traa » en « tree. ».
 
-// 3) Utiliser \b pour faire correspondre les caractères situés exactement à la frontière entre un mot et un espace.
+// 3) Utiliser \b pour faire correspondre « i » au début d'un mot.
 bogueLignesMultiples = bogueLignesMultiples.replace(/\bi/gim, "t");
 console.log(3, bogueLignesMultiples); // corrige « ihe » => « the » mais ne modifie pas « light ».
 
-// 4) Utiliser \B pour faire correspondre les caractères à l'intérieur des frontières d'une entité.
-fixedMultiline = bogueLignesMultiples.replace(/\Bo/gim, "e");
-console.log(4, fixedMultiline); // corrige « greon » => « green » mais ne modifie pas « on ».
+// 4) Utiliser \B pour faire correspondre « o » à l'intérieur d'un mot.
+const lignesMultiplesCorrigees = bogueLignesMultiples.replace(/\Bo/gim, "e");
+console.log(4, lignesMultiplesCorrigees); // corrige « greon » => « green » mais ne modifie pas « on ».
 ```
 
-### Faire correspondre le début de l'entrée en utilisant le caractère de contrôle `^`
+### Faire correspondre le début de l'entrée en utilisant `^`
 
 Utiliser `^` pour faire correspondre le début de l'entrée. Dans cet exemple, nous pouvons obtenir les fruits qui commencent par «&nbsp;A&nbsp;» grâce à une expression rationnelle `/^A/`. Pour sélectionner les fruits appropriés, nous pouvons utiliser la méthode [`filter`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) avec une fonction [fléchée](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions).
 
 ```js
 const fruits = ["Pomme", "Pastèque", "Orange", "Avocat", "Fraise"];
 
-// Sélectionne les fruits commençant avec « A » avec la Regex /^A/.
-// Ici, le symbole de contrôle « ^ » est utilisé seulement pour faire correspondre le début de l'entrée.
+// Sélectionne les fruits commençant par 'A'. Ici, '^' correspond au début de l'entrée.
 
 const fruitCommencantParA = fruits.filter((fruit) => /^A/.test(fruit));
 console.log(fruitCommencantParA); // [ 'Avocat' ]
 ```
 
-Dans le deuxième exemple, `^` sert à la fois à faire correspondre le début de l'entrée et à créer une classe de caractères niée ou complémentée lorsqu'il apparaît dans les [classes de caractères](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes).
+Dans le deuxième exemple, `^` sert à la fois à faire correspondre le début de l'entrée et à créer une [classe de caractères](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes).
 
 ```js
 const fruits = ["Pomme", "Pastèque", "Orange", "Avocat", "Fraise"];
 
 // Sélectionne les fruits qui ne commencent pas par 'A' avec l'expression rationnelle /^[^A]/.
-// Cet exemple présente les deux significations du symbole '^' :
+// Dans cet exemple, '^' a deux significations :
 // 1) Faire correspondre le début de l'entrée
 // 2) Une classe de caractères niée ou complémentée : [^A]
 // Autrement dit, cette classe correspond à tout ce qui ne se trouve pas entre crochets.
@@ -263,7 +261,7 @@ Dans cet exemple, l'expression rationnelle correspond aux noms de fruits contena
 ```js
 const fruitsAvecDescription = ["Pomme rouge", "Orange orange", "Avocat vert"];
 
-// Sélectionne les descriptions contenant des mots qui se terminent par 'ge' ou 'rt' :
+// Sélectionne les descriptions contenant un mot se terminant par 'ge' ou 'rt'
 const selectionGeRt = fruitsAvecDescription.filter((description) =>
   /(?:ge|rt)\b/.test(description),
 );
@@ -298,7 +296,7 @@ Voir plus d'exemples dans la [référence sur l'assertion anticipée](/fr/docs/W
 
 ### Assertion anticipée négative simple
 
-Par exemple, `/\d+(?!\.)/` correspond à un nombre uniquement s'il n'est pas suivi d'un point décimal. `/\d+(?!\.)/.exec('3.141')` correspond à «&nbsp;141&nbsp;» mais pas à «&nbsp;3&nbsp;».
+Par exemple, `/\d+(?!\.)/` correspond à une séquence de chiffres qui n'est pas suivie d'un point décimal. Dans `"3.141"`, cela correspond à `"141"`. Dans `"12.34"`, cela correspond à `"1"`, car le caractère suivant est `"2"`.
 
 ```js
 console.log(/\d+(?!\.)/g.exec("3.141")); // [ '141', index: 2, input: '3.141' ]
@@ -344,7 +342,7 @@ Voir plus d'exemples dans la [référence sur l'assertion de précédence](/fr/d
 - Le guide [des quantificateurs](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)
 - Le guide [des groupes et des références arrière](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
 - L'objet natif [`RegExp`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- La référence [des expressions rationnelles](/fr/docs/Web/JavaScript/Guide/Regular_expressions)
+- La référence [des expressions rationnelles](/fr/docs/Web/JavaScript/Reference/Regular_expressions)
 - [Assertion de limite d'entrée&nbsp;: `^`, `$`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion)
 - [Assertion anticipée&nbsp;: `(?=...)`, `(?!...)`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion)
 - [Assertion de précédence&nbsp;: `(?<=...)`, `(?<!...)`](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion)

@@ -3,7 +3,7 @@ title: String.prototype.codePointAt()
 short-title: codePointAt()
 slug: Web/JavaScript/Reference/Global_Objects/String/codePointAt
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`codePointAt()`** は {{jsxref("String")}} 値のメソッドで、指定されたインデックスから始まる文字の Unicode コードポイント値である非負の整数を返します。インデックスは Unicode コードポイントではなく、UTF-16 コード単位に基づくことに注意してください。
@@ -26,7 +26,7 @@ codePointAt(index)
 ### 引数
 
 - `index`
-  - : 返す文字の 0 基点のインデックスです。整数に[強制変換され](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number#数値への強制変換)、`undefined` は 0 として扱われます。
+  - : 返す文字の 0 基点のインデックスです。[整数に強制変換され](/ja/docs/Web/JavaScript/Reference/Global_Objects/Number#整数への変換)、`undefined` は 0 として扱われます。
 
 ### 返値
 
@@ -40,7 +40,7 @@ codePointAt(index)
 
 文字列の中の文字は、左から右に向けてインデックス付けされています。最初の文字の添字は `0` であり、最後の文字の添字は `str` という名前の文字列であれば `str.length - 1` です。
 
-Unicode のコードポイントは `0` から `1114111` (`0x10FFFF`) までの範囲です。UTF-16 では、それぞれの文字列のインデックスは `0` ～ `65536` のコード単位です。上位のコードポイントは 16 ビットのサロゲート擬似文字のペアによって表されます。したがって、`codePointAt()` は文字列の 2 つのインデックスにまたがるコードポイントを返す可能性があります。Unicode に関する情報は[UTF-16 文字、Unicode コードポイント、書記素クラスター](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_文字、unicode_コードポイント、書記素クラスター)を参照してください。
+Unicode のコードポイントは `0` から `1114111` (`0x10FFFF`) までの範囲です。UTF-16 では、それぞれの文字列のインデックスは `0` ～ `65535` のコード単位です。上位のコードポイントは 16 ビットのサロゲート擬似文字のペアによって表されます。したがって、`codePointAt()` は文字列の 2 つのインデックスにまたがるコードポイントを返す可能性があります。Unicode に関する情報は [UTF-16 文字、Unicode コードポイント、書記素クラスター](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_文字、unicode_コードポイント、書記素クラスター)を参照してください。
 
 ## 例
 
@@ -96,7 +96,7 @@ for (const codePoint of str) {
 
 ## 関連情報
 
-- [`String.prototype.codePointAt` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.codePointAt` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.codePointAt` のポリフィル](https://www.npmjs.com/package/string.prototype.codepointat)
 - {{jsxref("String.fromCodePoint()")}}
 - {{jsxref("String.fromCharCode()")}}
