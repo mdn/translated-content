@@ -35,7 +35,7 @@ CSS 環境変数の仕様書では、大文字小文字を区別するいくつ�
   - : `preferred-text-scale` 環境変数は、ユーザーの好みのテキスト拡大率を表します。これは、オペレーティングシステムまたはユーザーエージェントの「デフォルト」フォントサイズに対して行われる調整です。{{cssxref("text-size-adjust")}} が有効な端末や ブラウザーでは、これは `text-size-adjust: auto` によって適用される倍率です。例えば、`text-size-adjust: auto` がテキストサイズを 2 倍にする場合、`env(preferred-text-scale)` は `2` と解決されます。
 
 - `safe-area-inset-*`
-  - : 4 つの安全領域インセット環境変数、`safe-area-inset-top`、`safe-area-inset-right`、`safe-area-inset-bottom`、`safe-area-inset-left` は、ビューポートの端からの上部、右側、下部、左側のインセットによって長方形の安全領域を定義します。この領域内にコンテンツを配置すれば、矩形以外のディスプレイ形状によってコンテンツが切断される心配がありません。通常のデスクトップやノートパソコンのモニターなど、矩形で障害物のないビューポートの場合、これら 4 つの値はすべて `0` になります。矩形ではないディスプレイ（フルサイズの画面を持つ角丸の端末や、角丸または[円形ディスプレイ](/ja/docs/Web/CSS/Guides/Round_display)のスマートウォッチなど）では、ユーザーエージェントによって設定されるこれら 4 つの値が、矩形内のすべてのコンテンツが可視かつ遮られないように矩形を形成します。
+  - : 4 つの安全領域インセット環境変数、`safe-area-inset-top`、`safe-area-inset-right`、`safe-area-inset-bottom`、`safe-area-inset-left` は、ビューポートの端からの上部、右側、下部、左側のインセットによって長方形の安全領域を定義します。この領域内にコンテンツを配置すれば、矩形以外のディスプレイ形状によってコンテンツが切断される心配がありません。通常のデスクトップやノートパソコンのモニターなど、矩形で障害物のないビューポートの場合、これら 4 つの値はすべて `0` になります。矩形ではないディスプレイ（フルサイズの画面を持つ角丸の端末や、角丸または[丸形ディスプレイ](/ja/docs/Web/CSS/Guides/Round_display)のスマートウォッチなど）では、ユーザーエージェントによって設定されるこれら 4 つの値が、矩形内のすべてのコンテンツが可視かつ遮られないように矩形を形成します。
 
 - `safe-area-max-inset-*`
   - : 4 つの安全領域最大インセット環境変数、`safe-area-max-inset-top`、`safe-area-max-inset-right`、`safe-area-max-inset-bottom`、`safe-area-max-inset-left` はそれぞれ、対応する動的変数 `safe-area-inset-*` の静的な最大値を表します。これらは、すべての動的なユーザーインターフェイス機能が収納された状態における `safe-area-inset-*` 対応変数の最大値を示します。例えば、一部のプラットフォームでは上下スクロール時にボタンバーが表示され、`safe-area-inset-*` の値が変化する場合があります。`safe-area-inset-*` の値は現在表示されているコンテンツ領域の変化に応じて変化しますが、`safe-area-max-inset-*` の値は常に一定です。
@@ -155,5 +155,5 @@ footer::after {
 - {{cssxref("var")}}
 - [`@media` `shape` 記述子](/ja/docs/Web/CSS/Reference/At-rules/@media/shape)
 - [CSS 環境変数](/ja/docs/Web/CSS/Guides/Environment_variables)モジュール
-- [CSS round display](/ja/docs/Web/CSS/Guides/Round_display)モジュール
+- [CSS 丸形ディスプレイ](/ja/docs/Web/CSS/Guides/Round_display)モジュール
 - [CSS カスケード変数のための CSS カスタムプロパティ](/ja/docs/Web/CSS/Guides/Cascading_variables)モジュール
