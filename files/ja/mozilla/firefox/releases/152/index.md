@@ -106,7 +106,7 @@ Firefox 152 は、米国時間 [2026 年 6 月 16 日](https://whattrainisitnow.
 
 - **`@keyframes` セレクターの `<timeline-range-name>` 値**: `layout.css.scroll-driven-animations.enabled`
 
-  {{cssxref("@keyframes")}} アットルールで [`<timeline-range-name>`](/ja/docs/Web/CSS/Reference/Values/timeline-range-name) の値をサポートしました。これらの[値](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#timeline_range_names) は、スクロール連動アニメーションが発生するセグメントを指定できます ([Firefox bug 1824875](https://bugzil.la/1824875))。
+  {{cssxref("@keyframes")}} アットルールで [`<timeline-range-name>`](/ja/docs/Web/CSS/Reference/Values/timeline-range-name) の値をサポートしました。これらの[値](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#タイムライン範囲名) は、スクロール連動アニメーションが発生するセグメントを指定できます ([Firefox bug 1824875](https://bugzil.la/1824875))。
 
 - **Crash Reporting** (Nightly): `dom.reporting.crash.enabled`
 
