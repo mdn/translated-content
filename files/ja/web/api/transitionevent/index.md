@@ -2,7 +2,7 @@
 title: TransitionEvent
 slug: Web/API/TransitionEvent
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 77ea71add6054857698eb7ac1bfec8c7afe9ad4f
 ---
 
 {{APIRef("CSSOM")}}
@@ -20,6 +20,8 @@ l10n:
 
 _親である {{domxref("Event")}} から継承したプロパティもあります。_
 
+- {{domxref("TransitionEvent.animation")}} {{ReadOnlyInline}}
+  - : イベントに関連付けられたアニメーションを格納する、読み取り専用の {{domxref("CSSTransition")}} プロパティです。
 - {{domxref("TransitionEvent.propertyName")}} {{ReadOnlyInline}}
   - : 文字列で、このトランジションに関連付けられた CSS プロパティの名前が入ります。
 - {{domxref("TransitionEvent.elapsedTime")}} {{ReadOnlyInline}}
@@ -30,17 +32,17 @@ _親である {{domxref("Event")}} から継承したプロパティもありま
 ## `TransitionEvent` の種類
 
 - {{domxref("Element/transitioncancel_event", "transitioncancel")}}
-  - : {{domxref("Event")}} で、 [CSS トランジション](/ja/docs/Web/CSS/Guides/Transitions)が中断されたときに発生します。
+  - : {{domxref("Event")}} で、[CSS トランジション](/ja/docs/Web/CSS/Guides/Transitions)がキャンセルされたときに発生します。
 - {{domxref("Element/transitionend_event", "transitionend")}}
   - : {{domxref("Event")}} で、 [CSS トランジション](/ja/docs/Web/CSS/Guides/Transitions)の実行が終了したときに発生します。
 - {{domxref("Element/transitionrun_event", "transitionrun")}}
   - : {{domxref("Event")}} で、 [CSS トランジション](/ja/docs/Web/CSS/Guides/Transitions)が生成されたとき、実行中のトランジションに追加されたときに発生し、必ずしも開始時に発生するとは限りません。
 - {{domxref("Element/transitionstart_event", "transitionstart")}}
-  - : {{domxref("Event")}} で、 [CSS トランジション](/ja/docs/Web/CSS/Guides/Transitions)の推移が開始したときに発生します。
+  - : {{domxref("Event")}} で、[CSS トランジション](/ja/docs/Web/CSS/Guides/Transitions)が開始したときに発生します。
 
 ## インスタンスメソッド
 
-_親である {{domxref("Event")}} から継承したプロパティもあります。_
+_親である {{domxref("Event")}} から継承したメソッドもあります。_
 
 ## 仕様書
 
