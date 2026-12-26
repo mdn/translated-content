@@ -1,5 +1,5 @@
 ---
-title: CSS `shape` メディア特性
+title: "`shape` メディア特性"
 short-title: shape
 slug: Web/CSS/Reference/At-rules/@media/shape
 l10n:
@@ -76,6 +76,6 @@ h1 {
 
 - [メディアクエリーの使用](/ja/docs/Web/CSS/Guides/Media_queries/Using)
 - [@media](/ja/docs/Web/CSS/Reference/At-rules/@media)
-- [CSS 円形ディスプレイ](/ja/docs/Web/CSS/Guides/Round_display)モジュール
+- [CSS 丸形ディスプレイ](/ja/docs/Web/CSS/Guides/Round_display)モジュール
 - [環境変数の使用](/ja/docs/Web/CSS/Guides/Environment_variables/Using)
 - [CSS 環境変数](/ja/docs/Web/CSS/Guides/Environment_variables)モジュール
