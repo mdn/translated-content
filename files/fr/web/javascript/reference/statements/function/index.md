@@ -1,11 +1,15 @@
 ---
 title: function
 slug: Web/JavaScript/Reference/Statements/function
+l10n:
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
-La déclaration **`function`** (ou l'instruction `function`) permet de définir une fonction et les paramètres que celle-ci utilise.
+La déclaration **`function`** crée une {{Glossary("binding", "liaison")}} d'une nouvelle fonction à un nom donné.
 
-{{InteractiveExample("JavaScript Demo: Statement - Function")}}
+Vous pouvez également définir des fonctions en utilisant [l'expression `function`](/fr/docs/Web/JavaScript/Reference/Operators/function).
+
+{{InteractiveExample("Démonstration JavaScript&nbsp;: déclaration function", "shorter")}}
 
 ```js interactive-example
 function calcRectArea(width, height) {
@@ -13,44 +17,56 @@ function calcRectArea(width, height) {
 }
 
 console.log(calcRectArea(5, 6));
-// Expected output: 30
+// Résultat attendu : 30
 ```
-
-Il est également possible de définir des fonctions en utilisant le constructeur {{jsxref("Function")}} et une {{jsxref("Operators/function", "expression de fonction","",1)}}.
 
 ## Syntaxe
 
-```js
-function nom([param1[, param2,[…, paramN]]]) {
-  [instructions]
+```js-nolint
+function name(param0) {
+  statements
+}
+function name(param0, param1) {
+  statements
+}
+function name(param0, param1, /* …, */ paramN) {
+  statements
 }
 ```
 
-- `nom`
+### Paramètres
+
+- `name`
   - : Le nom de la fonction.
-- `paramN`
-  - : Le nom d'un argument à passer à la fonction. Une fonction peut avoir jusqu'à 255 arguments (cela peut varier en fonction des moteurs).
-- `instructions`
+- `param` {{Optional_Inline}}
+  - : Le nom d'un paramètre formel pour la fonction. Le nombre maximum d'arguments varie selon les moteurs. Pour la syntaxe des paramètres, voir [la référence sur les fonctions](/fr/docs/Web/JavaScript/Guide/Functions#paramètres_des_fonctions).
+- `statements` {{Optional_Inline}}
   - : Les instructions qui constituent le corps de la fonction.
 
 ## Description
 
-Une fonction créée via une déclaration de fonction est un objet `Function` et possède toutes les caractéristiques (propriétés, méthodes et comportement) d'un objet `Function`. Voir la page {{jsxref("Function")}} pour plus d'informations sur ces caractéristiques.
+Une déclaration `function` crée un objet {{JSxRef("Function")}}. Chaque fois qu'une fonction est appelée, elle retourne la valeur définie par la dernière instruction {{JSxRef("Statements/return", "return")}} exécutée, ou `undefined` si la fin du corps de la fonction est atteinte. Voir [les fonctions](/fr/docs/Web/JavaScript/Reference/Functions) pour des informations détaillées sur les fonctions.
 
-Une fonction peut également être créée en utilisant une expression (voir {{jsxref("Operators/function", "les expressions de fonctions","",1)}}).
+Les déclarations `function` se comportent comme un mélange de {{JSxRef("var")}} et {{JSxRef("let")}}&nbsp;:
 
-Par défaut, une fonction renvoie {{jsxref("undefined")}}. Pour renvoyer une autre valeur en résultat, une fonction doit utiliser une instruction {{jsxref("Statements/return", "return")}} qui définit la valeur à retourner.
+- Comme `let`, en mode strict, [les déclarations de fonction sont limitées au bloc le plus proche](#éclarer_une_fonction_au_niveau_de_bloc).
+- Comme `let`, les déclarations de fonction au niveau supérieur d'un module ou à l'intérieur de blocs en mode strict ne peuvent pas être [redéclarées](#re-déclarations) par une autre déclaration.
+- Comme `var`, les déclarations de fonction au niveau supérieur d'un script (strict ou non strict) deviennent des propriétés de {{JSxRef("globalThis")}}. Les déclarations de fonction au niveau supérieur d'un script ou du corps d'une fonction (strict ou non strict) peuvent être redéclarées par une autre `function` ou `var`.
+- Comme les deux, les déclarations de fonction peuvent être réassignées, mais vous devez éviter de le faire.
+- Contrairement aux deux, les déclarations de fonction sont [remontées](#remontée) avec leurs valeurs et peuvent être appelées n'importe où dans leur portée.
 
-### Fonctions créées conditionnellement
+### Déclarer une fonction au niveau de bloc
 
-Il est possible de déclarer des fonctions de façon conditionnelle (c'est-à-dire qu'on peut placer une instruction de déclaration de fonction au sein d'une instruction `if`). La plupart des navigateurs, autres que ceux basés sur Gecko, traiteront cette déclaration conditionnelle comme si elle était inconditionnelle (que la condition souhaitée soit vérifiée ou non) (voir [cet article](https://kangax.github.io/nfe/#function-statements) (en anglais) pour un aperçu). Pour cette raison, les déclarations de fonctions ne devraient pas être utilisées pour créer des fonctions de façon conditionnelle. Pour ce faire, il faut privilégier les expressions de fonctions.
+> [!WARNING]
+> Hors [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), les déclarations de fonction à l'intérieur des blocs se comportent de manière étrange. Ne déclarez des fonctions dans des blocs que si vous êtes en mode strict.
+
+Les fonctions peuvent être déclarées de manière conditionnelle — c'est-à-dire qu'une déclaration de fonction peut être imbriquée dans une instruction [`if`](/fr/docs/Web/JavaScript/Reference/Statements/if...else). Cependant, en mode non strict, les résultats sont incohérents selon les implémentations.
 
 ```js
-var remontee = "toto" in this;
 console.log(
-  `'toto' ${
-    remontee ? "est" : "n'est pas"
-  } remontée. typeof toto vaut ${typeof toto}`,
+  `Le nom 'toto' ${
+    "toto" in globalThis ? "est" : "n'est pas"
+  } global. typeof toto est ${typeof toto}`,
 );
 if (false) {
   function toto() {
@@ -58,27 +74,23 @@ if (false) {
   }
 }
 
-// Pour Chrome:
-// 'toto' est remontée. typeof toto vaut undefined
+// Dans Chrome :
+// Le nom 'toto' est global. typeof toto est undefined
 //
-// Pour Firefox:
-// 'toto' est remontée. typeof toto vaut undefined
+// Dans Firefox :
+// Le nom 'toto' est global. typeof toto est undefined
 //
-// Pour Edge:
-// 'toto' n'est pas remontée. typeof toto vaut undefined
-//
-// Pour Safari:
-// 'toto' est remontée. typeof toto vaut function
+// Dans Safari :
+// Le nom 'toto' est global. typeof toto est function
 ```
 
-On obtient exactement les mêmes résultats si la condition est vérifiée (ici avec `true`) :
+Le comportement de portée et de remontée ne change pas, que le corps de l'instruction `if` soit effectivement exécuté ou non.
 
 ```js
-var remontee = "toto" in this;
 console.log(
-  `'toto' ${
-    remontee ? "est" : "n'est pas"
-  } remontée. typeof toto vaut ${typeof toto}`,
+  `Le nom 'toto' ${
+    "toto" in globalThis ? "est" : "n'est pas"
+  } global. typeof toto est ${typeof toto}`,
 );
 if (true) {
   function toto() {
@@ -86,50 +98,124 @@ if (true) {
   }
 }
 
-// Pour Chrome:
-// 'toto' est remontée. typeof toto vaut undefined
+// Dans Chrome :
+// Le nom 'toto' est global. typeof toto est undefined
 //
-// Pour Firefox:
-// 'toto' est remontée. typeof toto vaut undefined
+// Dans Firefox :
+// Le nom 'toto' est global. typeof toto est undefined
 //
-// Pour Edge:
-// 'toto' n'est pas remontée. typeof toto vaut undefined
-//
-// Pour Safari:
-// 'toto' est remontée. typeof toto vaut function
+// Dans Safari :
+// Le nom 'toto' est global. typeof toto est function
 ```
 
-### La « remontée » des déclarations de fonction
-
-Lorsqu'on utilise une déclaration de fonction pour créer une fonction, la définition de la fonction est « remontée ». Il devient donc possible d'utiliser la fonction avant de l'avoir déclarée :
+En [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), les déclarations de fonction au niveau du [bloc](/fr/docs/Web/JavaScript/Reference/Statements/block) sont limitées à ce bloc et sont remontées en haut du bloc.
 
 ```js
-remontée(); // affiche "toto" dans la console
+"use strict";
 
-function remontée() {
+{
+  toto(); // Affiche "toto"
+  function toto() {
+    console.log("toto");
+  }
+}
+
+console.log(
+  `Le nom 'toto' ${
+    "toto" in globalThis ? "est" : "n'est pas"
+  } global. typeof toto est ${typeof toto}`,
+);
+// Le nom 'toto' n'est pas global. typeof toto est undefined
+```
+
+### Remontée
+
+Les déclarations de fonction en JavaScript sont {{Glossary("Hoisting", "remontées")}} en haut de la fonction englobante ou de la portée globale. Vous pouvez utiliser la fonction avant de l'avoir déclarée&nbsp;:
+
+```js
+remontee(); // Affiche "toto"
+
+function remontee() {
   console.log("toto");
 }
 ```
 
-On notera que les {{jsxref("Operators/function", "expressions de fonctions","",1)}} ne sont pas remontées :
+Notez que les [expressions de fonction](/fr/docs/Web/JavaScript/Reference/Operators/function) ne sont pas remontées&nbsp;:
 
 ```js
-nonRemontée(); // TypeError: nonRemontée is not a function
+pasRemontee(); // TypeError: pasRemontee is not a function
 
-var nonRemontée = function () {
+var pasRemontee = function () {
   console.log("truc");
 };
+```
+
+### Re-déclarations
+
+La possibilité de re-déclarer une fonction `function` dans la même portée dépend de la portée dans laquelle elle est contenue.
+
+Au niveau supérieur d'un script, les déclarations `function` se comportent comme `var` et peuvent être re-déclarées par une autre `function` ou `var` mais pas par {{JSxRef("Statements/let", "let")}}, {{JSxRef("Statements/const", "const")}}, ou {{JSxRef("Statements/class", "class")}}.
+
+```js-nolint example-bad
+function a(b) {}
+function a(b, c) {}
+console.log(a.length); // 2
+let a = 2; // SyntaxError: Identifier 'a' has already been declared
+```
+
+Lorsque les déclarations `function` sont re-déclarées par `var`, l'initialisation de la déclaration `var` remplace toujours la valeur de la fonction, quelle que soit leur position relative. Cela s'explique par le fait que les déclarations de fonction sont remontées avant que tout initialisation ne soit évalué, donc l'initialisation vient ensuite et remplace la valeur.
+
+```js
+var a = 1;
+function a() {}
+console.log(a); // 1
+```
+
+Au niveau supérieur du corps d'une fonction, `function` se comporte également comme `var` et peut être re-déclarée ou avoir le même nom qu'un paramètre.
+
+```js
+function toto(a) {
+  function a() {}
+  console.log(typeof a);
+}
+
+toto(2); // Affiche "function"
+```
+
+Au niveau supérieur d'un module ou d'un bloc en mode strict, les déclarations `function` se comportent comme `let` et ne peuvent pas être re-déclarées par une autre déclaration.
+
+```js-nolint example-bad
+// Assumant que la source actuelle est un module
+function toto() {}
+function toto() {} // SyntaxError: Identifier 'toto' has already been declared
+```
+
+```js-nolint example-bad
+"use strict";
+{
+  function toto() {}
+  function toto() {} // SyntaxError: Identifier 'toto' has already been declared
+}
+```
+
+Une déclaration `function` à l'intérieur d'un bloc `catch` ne peut pas avoir le même nom que l'identifiant lié au `catch`, même hors mode strict.
+
+```js-nolint example-bad
+try {
+} catch (e) {
+  function e() {} // SyntaxError: Identifier 'e' has already been declared
+}
 ```
 
 ## Exemples
 
 ### Utiliser `function`
 
-Dans l'exemple qui suit, on déclare une fonction qui renvoie le total des ventes en fonction des nombres d'unités vendues pour les produits `a`, `b`, et `c`.
+Le code suivant déclare une fonction qui retourne le montant total des ventes, lorsqu'on lui fournit le nombre d'unités vendues de trois produits.
 
 ```js
-function calc_ventes(nb_produits_a, nb_produits_b, nb_produits_c) {
-  return nb_produits_a * 79 + nb_produits_b * 129 + nb_produits_c * 699;
+function calcVentes(uniteA, uniteB, uniteC) {
+  return uniteA * 79 + uniteB * 129 + uniteC * 699;
 }
 ```
 
@@ -143,12 +229,10 @@ function calc_ventes(nb_produits_a, nb_produits_b, nb_produits_c) {
 
 ## Voir aussi
 
-- {{jsxref("Functions", "Les fonctions","",1)}}
-- {{jsxref("Function")}}
-- {{jsxref("Operators/function", "Les expressions de fonction","",1)}}
-- L'instruction {{jsxref("Statements/function*", "function*")}}
-- L'expression {{jsxref("Operators/function*", "function*")}}
-- {{jsxref("Functions/Arrow_functions", "Les fonctions fléchées","",1)}}
-- {{jsxref("GeneratorFunction")}}
-- [L'instruction `async function` (les déclarations des fonctions asynchrones)](/fr/docs/Web/JavaScript/Reference/Statements/async_function)
-- [L'opérateur `async function` (les expressions de fonctions asynchrones)](/fr/docs/Web/JavaScript/Reference/Operators/async_function)
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
+- L'objet natif {{JSxRef("Function")}}
+- [L'expression `function`](/fr/docs/Web/JavaScript/Reference/Operators/function)
+- La déclaration {{JSxRef("Statements/function*", "function*")}}
+- La déclaration {{JSxRef("Statements/async_function", "async function")}}
+- La déclaration {{JSxRef("Statements/async_function*", "async function*")}}
