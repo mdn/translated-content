@@ -2,7 +2,7 @@
 title: "ReferenceError: can't access lexical declaration 'X' before initialization"
 slug: Web/JavaScript/Reference/Errors/Cant_access_lexical_declaration_before_init
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
 ---
 
 JavaScript の例外 "can't access lexical declaration 'X' before initialization" は、語彙変数が初期化前にアクセスされたときに発生します。これはブロック文内で、 [`let`](/ja/docs/Web/JavaScript/Reference/Statements/let) または [`const`](/ja/docs/Web/JavaScript/Reference/Statements/const) 宣言が定義される前にアクセスされたときに発生します。
@@ -10,7 +10,7 @@ JavaScript の例外 "can't access lexical declaration 'X' before initialization
 ## エラーメッセージ
 
 ```plain
-ReferenceError: Cannot access 'X' before initialization (V8-based)
+ReferenceError: Cannot access 'X' before initialization (V8 ベース)
 ReferenceError: can't access lexical declaration 'X' before initialization (Firefox)
 ReferenceError: Cannot access uninitialized variable. (Safari)
 ```
@@ -29,7 +29,7 @@ ReferenceError: Cannot access uninitialized variable. (Safari)
 
 `var` を使用して宣言された変数では、この問題は発生しません。これは、変数が[巻き上げ](/ja/docs/Glossary/Hoisting)される際に、デフォルト値として `undefined` で初期化されるためです。
 
-このエラーは、モジュールが、そのモジュール自体の評価に依存する変数を使用している場合、[循環インポート](/ja/docs/Web/JavaScript/Guide/Modules#cyclic_imports)においても発生する可能性があります。
+このエラーは、モジュールが、そのモジュール自体の評価に依存する変数を使用している場合、[循環インポート](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph#循環インポート)においても発生する可能性があります。
 
 ## 例
 
