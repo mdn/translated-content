@@ -30,7 +30,7 @@ From there, the GitHub UI will walk you through the rest by creating a [fork](ht
 After you have made changes to your branch, the goal is to open a [pull request](https://docs.github.com/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) for your changes to be incorporated.
 
 A pull request represents the work you want to be reviewed, approved, and merged into the `main` branch of the MDN repository.
-See the [Creating a pull request](#creating-a-pull-request) for more details on creating and handling pull requests successfully.
+Follow GitHub’s instructions for [creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
 
 If you're not certain of the changes that you want to make, [get in touch with us][]!
 
