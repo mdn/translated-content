@@ -1,207 +1,149 @@
 ---
-title: Ajouter à l'écran d'accueil
+title: Rendre les PWA installables
 slug: Web/Progressive_web_apps/Guides/Making_PWAs_installable
 ---
 
-Ajouter à l'écran d'accueil (A2HS en abrégé) est une fonctionnalité disponible dans les navigateurs pour smartphones modernes qui permet aux développeurs d'ajouter facilement et rapidement un raccourci à leur écran d'accueil, représentant leur application Web. Ce guide explique comment utiliser A2HS et ce que vous devez faire en tant que développeur pour permettre à vos utilisateurs d'en tirer parti.
+L'un des aspects caractéristiques d'une PWA est que le navigateur peut proposer son installation et qu'elle peut être traitée comme une application propre à la plateforme. Une fois installée, une PWA apparaît sur l'appareil avec sa propre icône sur l'écran d'accueil. Il est possible de la lancer directement depuis le système d'exploitation, dans une fenêtre distincte (plutôt que dans un onglet du navigateur), comme n'importe quelle application autonome. Pour rendre une application web [installable](#installabilité), il faut suivre quelques étapes. Elle pourra ensuite être [installée depuis l'interface du site](#installation-depuis-linterface-du-site) et [depuis celle du navigateur](#installation-depuis-linterface-du-navigateur), ou empaquetée et [proposée dans une boutique d'applications](#installation-depuis-une-boutique-dapplications).
 
-## Pourquoi A2HS?
+Ce guide présente les principaux aspects de l'installation des PWA et résume les différentes options d'installation.
 
-On pense que A2HS fait partie de la philosophie des applications Web progressives : offrir aux applications Web les mêmes avantages en matière d'expérience utilisateur que les applications natives. Cela fait partie du simple geste d'accéder à une application en appuyant sur son icône sur votre écran d'accueil, puis en l'affichant proprement dans sa propre fenêtre. A2HS rend cela possible.
+## Installabilité
 
-## Quels navigateurs prennent en charge A2HS?
-
-A2HS est pris en charge par Mobile Chrome / Android Webview depuis la version 31, Opera pour Android depuis la version 32 et Firefox pour Android depuis la version 58 .
-
-## Comment l'utiliser?
-
-Nous avons écrit un exemple de site Web très simple ( voir la démo, et le code source ) qui ne fait pas grand chose, mais qui a été développé avec le code nécessaire pour pouvoir l'ajouter à un écran d'accueil. en tant qu'agent de service enregistré pour lui permettre d'être utilisé en mode hors connexion. L'exemple montre une série d'images de renard.
-
-Si vous avez Firefox pour Android, utilisez-le pour accéder à notre démonstration à `https://mdn.github.io/pwa-examples/a2hs/` . Vous verrez des images de renard, mais plus important encore, vous verrez une icône "accueil" avec une icône plus (+) à l'intérieur: il s'agit de l'icône "Ajouter à l'écran d'accueil" affichée pour tout site doté de A2HS.
-
-![](add-to-home-screen-icon.png)
-
-Appuyez sur cette icône pour afficher une bannière de confirmation. Une pression sur le gros bouton + _AJOUTER À L'ÉCRAN D'ACCUEIL_ termine l'action et ajoute l'application à l'écran d'accueil. (Dans Android 8 et versions ultérieures, une boîte de dialogue d'autorisation au niveau du système "Ajouter à l'écran d'accueil" s'affiche en premier.)
-
-![](fx-a2hs-banner.png)
-
-Si vous avez Mobile Chrome disponible, l'expérience est légèrement différente. lors du chargement du site, une bannière d'installation apparaît vous demandant si vous souhaitez ajouter cette application à votre écran d'accueil.
-
-![](chrome-a2hs-banner.png)
+Pour qu'un navigateur compatible propose l'installation d'une application web, celle-ci doit satisfaire à certaines exigences techniques. On peut considérer ces exigences comme le minimum requis pour qu'une application web soit une PWA.
 
 > [!NOTE]
-> Pour en savoir plus sur les bannières d'installation de Chrome, consultez l'article Web Installer des bannières Web App .
+> Bien que les service workers ne soient pas indispensables à l'installabilité d'une PWA, de nombreuses PWA les utilisent pour proposer une expérience hors ligne.
+> Consultez le tutoriel [CycleTracker : les service workers](/fr/docs/Web/Progressive_web_apps/Tutorials/CycleTracker/Service_workers) pour en savoir plus.
 
-Si vous choisissez de ne pas l'ajouter à votre écran d'accueil à ce stade, vous pourrez le faire ultérieurement à l'aide de l'icône _Ajouter à l'écran d'accueil_ dans le menu principal de Chrome.
+### Le manifeste d'application web
 
-Quel que soit le navigateur que vous utilisez, lorsque vous choisissez d'ajouter l'application à votre écran d'accueil, celle-ci s'affiche avec un titre abrégé, de la même manière que les applications natives.
+Un manifeste d'application web est un fichier JSON qui indique au navigateur comment la PWA doit apparaître sur l'appareil et comment elle doit se comporter. Pour être une PWA, une application web doit être installable ; pour être installable, elle doit inclure un manifeste.
 
-![](a2hs-on-home-screen.png)
+Le manifeste est inclus dans le code HTML de l'application à l'aide d'un élément {{HTMLElement("link")}} :
 
-Cet icône ouvre le site, mais en tant que WebApp, vous ne verrez plus l'interface utilisateur du navigateur.
+```html
+<!doctype html>
+<html lang="fr">
+  <head>
+    <link rel="manifest" href="manifest.json" />
+    <!-- ... -->
+  </head>
+  <body></body>
+</html>
+```
 
-## Que faut-il pour utiliser A2HS?
+Si la PWA comporte plusieurs pages, chacune d'elles doit référencer le manifeste de cette manière.
 
-Pour permettre à votre application d'être ajoutée à un écran d'accueil, vous devez disposer des éléments suivants:
-
-- Un site en HTTPS - Internet est de plus en plus plus sécurisée et de nombreuses technologies modernes (A2HS incluses) ne fonctionneront que dans des contextes sécurisés.
-- Avoir un fichier "manifest" contenant les champs appropriés, lié à partir de l'en-tête HTML.
-- Avoir une icône disponible pour l'affichage sur l'écran d'accueil.
-- Chrome exige en outre que l'application ait un agent de service enregistré (par exemple, pour pouvoir fonctionner en mode hors connexion).
-
-### Manifest
-
-Le "manifest" est un fichier écrit au format JSON standard et doit être placé quelque part dans le répertoire de votre application (il est préférable que le `fichier.webmanifest` soit à la racine du site) avec le nom `fichier.webmanifest` (nous avons choisi `manifest.webmanifest` ). Il contient plusieurs champs qui définissent certaines informations sur l'application Web et sur son comportement. .
-
-> [!NOTE]
-> L'extension `.webmanifest` est spécifiée dans la section Enregistrement du type de fichier, mais les navigateurs prennent aussi en charge les manifest avec d'autres extensions appropriées, par exemple `.json` .
-
-Les champs nécessaires pour A2HS sont les suivants:
-
-- `background_color` : spécifie une couleur d'arrière-plan à utiliser dans certains contextes d'application. Le plus pertinent pour A2HS est l'écran de démarrage qui s'affiche lorsque l'icône de l'application sur l'écran d'accueil est activée et qu'elle commence à se charger (elle ne s'affiche actuellement que lorsque des applications ont été ajoutées à l'écran d'accueil par Chrome).
-- `display` : Spécifie comment l'application doit être affichée. Pour que cela ressemble à une application distincte (et pas seulement à une page Web), vous devez choisir une valeur telle que `fullscreen` (aucune interface utilisateur n'est affichée) ou `standalone` (très similaire, mais des éléments d'interface utilisateur au niveau du système tels que la barre d'état. pourrait être visible).
-- `icons` : spécifie les icônes à utiliser par le navigateur pour représenter l'application à différents endroits (par exemple sur le sélecteur de tâches ou, plus important encore, sur l'écran d'accueil). Nous n'en avons inclus qu'un dans notre démo.
-- `name` et `short_name` : Ces champs fournissent un nom d'application à afficher lors de la représentation de l'application à différents endroits. `name` fournit le nom complet de l'application et `short_name` fournit un nom abrégé à utiliser lorsque l'espace disponible est insuffisant pour afficher le nom complet. Nous vous conseillons de fournir les deux si le nom de votre application est long.
-- `start_url` : fournit un chemin d'accès de l'application. Notez qu'il doit s'agir d'une URL pointant vers l'index du site, par rapport à l'URL du "manifest". Sachez également que Chrome en a besoin avant d'afficher la bannière d'installation, tandis que Firefox ne l'exige pas pour afficher l'icône.
-
-Le fichier "manifest" de notre exemple ressemble à ceci:
+Le manifeste contient un unique objet JSON composé de plusieurs membres, chacun définissant un aspect de l'apparence ou du comportement de la PWA. Voici un manifeste minimal qui ne contient que deux membres : `"name"` et `"icons"`.
 
 ```json
 {
-  "background_color": "purple",
-  "description": "Shows random fox pictures. Hey, at least it isn't cats.",
-  "display": "fullscreen",
+  "name": "My PWA",
   "icons": [
     {
-      "src": "icon/fox-icon.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "src": "icons/512.png",
+      "type": "image/png",
+      "sizes": "512x512"
     }
-  ],
-  "name": "Awesome fox pictures",
-  "short_name": "Foxes",
-  "start_url": "/pwa-examples/a2hs/index.html"
+  ]
 }
 ```
 
-### Icône
-
-Comme indiqué dans le "manifest" ci-dessus, nous incluons une icône de 192 x 192 px. Vous pouvez inclure plus de tailles si vous le souhaitez. Android choisira la taille la plus appropriée pour chaque cas d'utilisation différent. Vous pouvez également décider d'inclure différents types d'icônes afin que les appareils puissent utiliser le meilleur qu'ils puissent (par exemple, Chrome prend déjà en charge le format WebP).
-
-Notez que le membre de `type` dans l'objet de chaque icône spécifie le type MIME de l'icône, afin que le navigateur puisse rapidement identifier le type de l'icône, puis l'ignorer et passer à une autre icône s'il ne le prend pas en charge.
-
-Pour ce qui est de la conception de l'icône, vous devez suivre les mêmes pratiques que vous suivriez pour n'importe quelle icône Android (voir les directives de conception d'icône Android ).
-
-### Lier le code HTML au "manifest"
-
-Pour terminer la configuration de votre "manifest", vous devez le référencer à partir du code HTML de la page d'accueil de votre application:
-
-```html
-< link rel = " manifest " href = "
-```
-
-Les navigateurs prenant en charge A2HS sauront où chercher votre manifeste une fois celui-ci en place.
-
-## Qu'est-ce que A2HS ne vous donne pas?
-
-N'oubliez pas que lorsque vous ajoutez une application à votre écran d'accueil, cela la rend simplement facilement accessible. Elle ne télécharge pas les ressources et les données de l'application sur votre appareil et ne la rend pas disponible hors connexion, ou quelque chose du genre. Pour que votre application fonctionne en mode hors connexion, vous devez utiliser l' API Service Worker pour gérer le stockage hors connexion et, si nécessaire, le stockage Web ou IndexedDB pour stocker ses données.
-
-Dans notre exemple d'application, nous venons d'utiliser un agent de service pour stocker tous les fichiers nécessaires. Le fichier [`index.js`](https://github.com/mdn/pwa-examples/blob/master/a2hs/index.js) est inscrit sur le site avec le bloc de code final dans le fichier [`index.js`](https://github.com/mdn/pwa-examples/blob/master/a2hs/index.js) . Nous mettons ensuite en cache toutes les ressources du site à l'aide de l' API de cache et les servons à partir du cache plutôt que du réseau à l'aide du code [contenu](https://github.com/mdn/pwa-examples/blob/master/a2hs/sw.js) dans le fichier [sw.js.](https://github.com/mdn/pwa-examples/blob/master/a2hs/sw.js)
-
-## A2HS sur le bureau
-
-Bien que conçu à l'origine pour améliorer l'expérience utilisateur sur les systèmes d'exploitation mobiles, il existe également une technique pour rendre les PWA installables sur les plates-formes de bureau.
-
 > [!NOTE]
-> Au moment de la rédaction de ce document, les fonctionnalités décrites ci-dessous n'étaient prises en charge que par les versions les plus récentes de Chrome: par défaut sous Windows et derrière l'indicateur `#enable-desktop-pwas` sous macOS.
+> Chrome sur ordinateur et Android, Safari sur ordinateur et Edge sur ordinateur permettent aussi d'installer n'importe quel site web en tant qu'application, qu'il possède ou non un fichier manifeste. Toutefois, les sites sans manifeste ne sont pas considérés comme des PWA et présentent plusieurs inconvénients. Il est préférable d'inclure un manifeste : davantage de navigateurs pourront installer l'application, l'interface du navigateur et celle du site pourront proposer des mécanismes d'installation plus intuitifs, et les développeurs pourront personnaliser le comportement de l'installation.
 
-### Ajout d'un bouton d'installation
+#### Membres obligatoires du manifeste
 
-Pour rendre notre PWA installable sur le bureau, nous avons d'abord ajouté un bouton à notre document pour permettre aux utilisateurs de procéder à l'installation. Ce bouton n'est pas automatiquement disponible sur les applications de bureau et l'installation doit être déclenchée par un geste de l'utilisateur:
+Les navigateurs basés sur Chromium, dont Google Chrome, Samsung Internet et Microsoft Edge, exigent que le manifeste contienne les membres suivants :
 
-```html
-<button class="add-button">Add to home screen</button>
-```
+- [`name`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/name) ou [`short_name`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/short_name)
+- [`icons`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/icons) doit contenir une icône de 192 px et une icône de 512 px
+- [`start_url`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/start_url)
+- [`display`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/display) et/ou [`display_override`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/display_override)
+- [`prefer_related_applications`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/prefer_related_applications) doit être défini à `false` ou être absent
 
-Nous lui avons ensuite donné un style simple:
+Même si ce n'est pas obligatoire, il est recommandé d'indiquer un membre [`id`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/id) dans le manifeste. Consultez la page [Toujours inclure un `id`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/id#always_include_an_id).
 
-```css
-.add-button {
-  position: absolute;
-  top: 1px;
-  left: 1px;
-}
-```
+Pour une description complète de chaque membre, consultez la référence du [manifeste d'application web](/fr/docs/Web/Progressive_web_apps/Manifest).
 
-### JavaScript pour gérer l'installation
+### HTTPS, localhost ou une adresse de bouclage sont nécessaires
 
-Au bas de notre [fichier `index.js`](https://github.com/mdn/pwa-examples/blob/master/a2hs/index.js) , nous avons ajouté du JavaScript pour gérer l'installation. Tout d'abord, nous déclarons une variable `deferredPrompt` (que nous expliquerons plus tard), obtenons une référence à notre bouton d'installation et le configurons pour `display: none`:
+Pour être installable, une PWA doit être servie via le protocole `https`, ou depuis un environnement de développement local utilisant `localhost` ou `127.0.0.1`, avec ou sans numéro de port.
 
-```js
-let deferredPrompt;
-const addBtn = document.querySelector(".add-button");
-addBtn.style.display = "none";
-```
+Cette exigence est plus stricte que celle d'un [contexte sécurisé](/fr/docs/Web/Security/Defenses/Secure_Contexts), qui considère comme sécurisées les ressources chargées depuis des URL `file://`.
 
-Nous masquons le bouton initialement car le PWA ne sera pas disponible pour l'installation tant qu'il ne respectera pas les critères A2HS. Lorsque cela se produit, les navigateurs prenant en charge déclenchent un événement `beforeinstallprompt` . Nous pouvons ensuite utiliser un gestionnaire comme celui ci-dessous pour gérer l'installation:
+## Installation depuis le Web
 
-```js
-window.addEventListener("beforeinstallprompt", (e) => {
-  // Prevent Chrome 67 and earlier from automatically showing the prompt
-  e.preventDefault();
-  // Stash the event so it can be triggered later.
-  deferredPrompt = e;
-  // Update UI to notify the user they can add to home screen
-  addBtn.style.display = "block";
+Lorsqu'une application web satisfait aux critères d'installabilité décrits précédemment, les utilisateurs peuvent cliquer sur un bouton d'installation pour ouvrir l'invite d'installation et installer le site consulté comme PWA. C'est pratique et cela permet aussi de découvrir la PWA via une recherche sur le Web. De plus, si une personne consulte votre PWA dans un navigateur qui ne permet pas de l'installer, elle peut tout de même l'utiliser comme un site web ordinaire.
 
-  addBtn.addEventListener("click", (e) => {
-    // hide our user interface that shows our A2HS button
-    addBtn.style.display = "none";
-    // Show the prompt
-    deferredPrompt.prompt();
-    // Wait for the user to respond to the prompt
-    deferredPrompt.userChoice.then((choiceResult) => {
-      if (choiceResult.outcome === "accepted") {
-        console.log("User accepted the A2HS prompt");
-      } else {
-        console.log("User dismissed the A2HS prompt");
-      }
-      deferredPrompt = null;
-    });
-  });
-});
-```
+Il est possible d'ajouter un bouton d'installation directement dans l'interface de votre site web. La plupart des navigateurs proposent aussi un mécanisme d'installation dans leur propre interface.
 
-Ici il faut:
+### Installation depuis l'interface du site
 
-- Appeler `Event.preventDefault()` pour empêcher Chrome 67 et les versions antérieures d'appeler automatiquement l'invite d'installation (ce comportement a été modifié dans Chrome 68).
-- Stocker l'objet événement dans la variable `deferredPrompt` afin qu'il puisse être utilisé ultérieurement pour effectuer l'installation réelle.
-- Configurer le bouton `display: block` afin qu'il apparaisse dans l'interface utilisateur sur laquelle l'utilisateur peut cliquer.
-- Définir un gestionnaire de `click` pour le bouton.
+Ajouter un bouton d'installation à l'interface du site est de loin la façon la plus intuitive de proposer cette fonctionnalité. Cela permet à la PWA de donner un contexte et une raison de l'installer, et facilite la découverte du parcours d'installation, qui peut ainsi être plus cohérent d'un navigateur à l'autre.
 
-Le gestionnaire de clics contient les étapes suivantes:
+Plusieurs approches sont possibles :
 
-- Cacher à nouveau le bouton avec `display: none` - il n'est plus nécessaire une fois l'application installée.
-- Utilisez la méthode `prompt()` disponible sur l'objet d'événement `beforeinstallprompt` (stocké dans `deferredPrompt` ) pour déclencher l'affichage de l'invite d'installation.
-- Répondez à l'interaction de l'utilisateur avec l'invite à l'aide de la propriété `userChoice` , de nouveau disponible sur l'objet d'événement `beforeinstallprompt` .
-- Définissez `deferredPrompt` sur null car il n'est plus nécessaire.
+- L'élément {{htmlelement("install")}} fournit un mécanisme déclaratif pour créer vos propres boutons d'installation de PWA. Ceux-ci peuvent installer le site actuel en tant que PWA ou installer d'autres applications, par exemple dans une suite d'applications ou une boutique créée par vos soins. L'élément `<install>` est la méthode la plus simple et ne nécessite pas de JavaScript pour une installation de base.
+- La méthode {{domxref("Navigator.install()")}} fournit un mécanisme programmatique pour créer des commandes d'installation de PWA. Elle fonctionne de façon similaire à l'élément `<install>`. Elle nécessite du JavaScript, mais permet de personnaliser l'interface d'installation comme vous le souhaitez.
+- L'évènement [`beforeinstallprompt`](/fr/docs/Web/API/Window/beforeinstallprompt_event) est déclenché sur l'objet global [`Window`](/fr/docs/Web/API/Window) dès que le navigateur a déterminé que la PWA est installable. Cet évènement possède une méthode [`prompt()`](/fr/docs/Web/API/BeforeInstallPromptEvent/prompt) qui affiche l'invite d'installation. Vous pouvez appeler `prompt()` depuis votre propre bouton d'installation pour déclencher l'installation du site comme PWA. L'évènement `beforeinstallprompt` est une ancienne méthode, moins intuitive que `install()` ou `<install>` ; utilisez-le uniquement comme solution de repli dans les navigateurs qui ne prennent pas ces mécanismes en charge.
 
-Ainsi, lorsque vous cliquez sur le bouton, l'invite d'installation apparaît.
+Pour en savoir plus sur ces fonctionnalités, consultez le guide pratique [Déclencher l'installation depuis votre PWA](/fr/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt).
 
-![](chrome-desktop-a2hs-banner.png)
+### Installation depuis l'interface du navigateur
 
-Si l'utilisateur sélectionne _Installer_ , l'application est installée (disponible en tant qu'application de bureau autonome) et le bouton Installer ne s'affiche plus (l'événement `onbeforeinstallprompt` ne se déclenche plus si l'application est déjà installée). Lorsque vous ouvrez l'application, celle-ci apparaît dans sa propre fenêtre:
+Les applications web installables sont également proposées à l'installation dans l'interface du navigateur. Cette option est moins visible et moins intuitive qu'un bouton d'installation dans l'interface du site, mais elle constitue une solution par défaut utile, même si le développeur n'ajoute pas de bouton d'installation.
 
-![](a2hs-installed-desktop.png)
+L'interface d'installation varie selon le navigateur et la plateforme. Par exemple, un navigateur peut afficher une icône « Installer » dans la barre d'adresse lorsque l'utilisateur consulte la page :
 
-Si l'utilisateur sélectionne _Annuler_ , l'état de l'application revient à ce qu'il était avant le clic sur le bouton.
+![Barre d'adresse de Chrome avec l'icône d'installation d'une PWA](pwa-install.png)
 
-> [!NOTE]
-> Le code de cette section provient principalement des bannières d'installation de l' application / Ajouter à l'écran d'accueil de Pete LaPage.
+Lorsque l'utilisateur sélectionne l'icône, le navigateur affiche une invite lui demandant s'il souhaite installer la PWA. S'il accepte, la PWA est installée.
 
-## Voir aussi
+L'invite affiche le nom et l'icône de la PWA, définis par les membres `name` et `icons` de son manifeste.
 
-- Applications web progressives (PWA
-- Service Worker API
-- Référence du "manifest" Web
-- App install banners
+La prise en charge de l'installation depuis le navigateur varie selon le navigateur et la plateforme.
+
+- Sur ordinateur :
+  - Les navigateurs Chromium prennent en charge l'installation des PWA disposant d'un fichier manifeste sur tous les systèmes d'exploitation de bureau pris en charge.
+  - Safari prend en charge l'option « Ajouter au Dock » (_Fichier_ > _Ajouter au Dock…_) depuis macOS Sonoma (Safari 17), pour toute application web, avec ou sans fichier manifeste.
+  - Firefox ne prend pas en charge l'installation des PWA à partir d'un fichier manifeste.
+- Sur appareil mobile :
+  - Sur Android :
+    - Seuls Chrome sur les appareils dotés des services Google Mobile Services (GMS) et Samsung Internet sur les appareils Samsung [installent les PWA sous forme de WebAPK](https://web.dev/learn/pwa/installation#webapks). Ces PWA apparaissent comme de véritables applications dans le lanceur et le sélecteur d'applications, ainsi que dans les paramètres du système.
+    - Firefox, Edge, Opera, ainsi que Chrome et Samsung Internet sur les appareils sans GMS ajoutent plutôt un raccourci à l'écran d'accueil, marqué par l'icône du navigateur, qui ouvre le site dans le navigateur.
+  - Sous iOS 16.3 et les versions antérieures, seules les PWA installées avec Safari sont prises en charge.
+  - À partir d'iOS 16.4, les PWA peuvent être installées depuis le menu de partage de Safari, Chrome, Edge, Firefox et Orion.
+
+## Installation depuis une boutique d'applications
+
+Les utilisateurs s'attendent à trouver des applications dans la boutique de leur plateforme, comme Google Play Store ou l'App Store d'Apple. Il est donc judicieux d'y proposer vos PWA pour les rendre plus visibles.
+
+Votre application doit satisfaire aux prérequis d'installabilité. La procédure d'empaquetage et de distribution varie selon la boutique :
+
+- [Publier une PWA sur Google Play Store](https://chromeos.dev/en/publish/pwa-in-play)
+- [Publier une PWA sur Microsoft Store](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/how-to/microsoft-store)
+- [Publier une PWA sur Meta Quest Store](https://developers.meta.com/vr/resources/publish-submit/)
+
+L'outil [PWABuilder](https://docs.pwabuilder.com/#/builder/quick-start) simplifie l'empaquetage et la publication d'une PWA dans différentes boutiques. Il prend en charge Google Play Store, Microsoft Store, Meta Quest Store et l'App Store d'iOS.
+
+Si vous avez ajouté votre application à une boutique, les utilisateurs peuvent l'installer depuis celle-ci, comme n'importe quelle application propre à une plateforme.
+
+## Personnaliser l'invite d'installation
+
+Par défaut, l'invite d'installation contient le nom et l'icône de la PWA. Si vous renseignez les membres `description` et `screenshots` du manifeste, ces valeurs s'afficheront dans l'invite sous Android uniquement. Elles fourniront alors à l'utilisateur davantage de contexte et de raisons d'installer la PWA.
+
+La capture d'écran ci-dessous montre l'apparence de l'invite d'installation de la [démo PWAmp](https://github.com/MicrosoftEdge/Demos/tree/main/pwamp) dans Google Chrome sur Android :
+
+![Invite d'installation de PWAmp sur Android](pwamp-install-prompt-android.png)
+
+## Lancer l'application
+
+Une fois installée, l'icône de la PWA apparaît sur l'appareil avec celles des autres applications. Un clic sur cette icône lance l'application.
+
+Vous pouvez utiliser le membre `display` du manifeste pour contrôler le _mode d'affichage_, c'est-à-dire la façon dont la PWA apparaît au lancement. En particulier :
+
+- `"standalone"` indique que la PWA doit ressembler à une application propre à la plateforme et se comporter comme telle, sans éléments d'interface du navigateur.
+- `"browser"` indique que la PWA doit s'ouvrir dans un nouvel onglet ou une nouvelle fenêtre du navigateur, comme un site web ordinaire.
+
+Si le navigateur ne prend pas en charge un mode d'affichage donné, `display` utilise le prochain mode pris en charge selon une séquence prédéfinie. Le membre [`display_override`](/fr/docs/Web/Progressive_web_apps/Manifest/Reference/display_override) permet de redéfinir cette séquence de repli.
