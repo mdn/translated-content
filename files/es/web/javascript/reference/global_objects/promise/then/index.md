@@ -52,18 +52,20 @@ Veamos un ejemplo para demostrar la asincronía del método `then`.
 // como demuestran los console.logs
 var promResuelta = Promise.resolve(33);
 
-var thenProm = promResuelta.then(función(valor){
-  console.log("ésto será invocado cuando acabe el stack principal. El valor recibido y devuelto es: " + valor);
+var thenProm = promResuelta.then(function (valor) {
+  console.log(
+    "ésto será invocado cuando acabe el stack principal. El valor recibido y devuelto es: " +
+      valor,
+  );
   return valor;
 });
 // imprimimos al momento el valor de thenProm()
 console.log(thenProm);
 
 // usando setTimeout podemos posponer la ejecución de una función al momento en el que el stack quede vacío.
-setTimeout(función(){
+setTimeout(function () {
   console.log(thenProm);
 });
-
 
 // logs, en orden:
 // Promise {[[EstadoPromise¡]]: "pendiente", [[ValorPromise]]: undefined}
@@ -103,12 +105,12 @@ El método `then` devuelve una `Promise` que permite encadenar métodos.
 Puedes pasar una lambda a `then` y si devuelve una promesa, una `Promise` equivalente será expuesta al `then` subsecuente en la cadena de métodos. El fragmento incluido debajo simula un código asíncrono mediante la función `setTimeout`.
 
 ```js
-Promise.resolve('foo')
+Promise.resolve("foo")
   // 1. Recibe "foo", concatena "bar" con él, y resuelve la cadena con el siguiente 'then'
-  .then(función(hilo) {
-    return new Promise(function(resolve, reject) {
-      setTimeout(función() {
-        hilo += 'bar';
+  .then(function (hilo) {
+    return new Promise(function (resolve, reject) {
+      setTimeout(function () {
+        hilo += "bar";
         resolve(hilo);
       }, 1);
     });
@@ -116,42 +118,44 @@ Promise.resolve('foo')
   // 2. recibe "foobar", registra una función de llamada para opear sobre ese hilo
   // e imprimirlo en la consola, pero no antes de devolver el hilo sin modificar
   // en la resolución del siguiente 'then'
-  .then(función(hilo) {
-    setTimeout(función() {
-      hilo += 'baz';
+  .then(function (hilo) {
+    setTimeout(function () {
+      hilo += "baz";
       console.log(hilo);
-    }, 1)
+    }, 1);
     return hilo;
   })
   // 3. imprime mensajes útiles sobre cómo funcionará el código en esta sección
   // antes de que el hilo se procese por el código de prueba
   // antes del bloque 'then'.
-  .then(función(hilo) {
-    console.log("Último Then:  oops... no me he molestado en instanciar y devolver " +
-                "una promesa en el then anterior, así que la secuencia puede ser un poco " +
-                "sorprendente");
+  .then(function (hilo) {
+    console.log(
+      "Último Then:  oops... no me he molestado en instanciar y devolver " +
+        "una promesa en el then anterior, así que la secuencia puede ser un poco " +
+        "sorprendente",
+    );
 
     // Observemos que `string` no incluye el trozo 'baz' en éste punto. Ésto ocurre
     // porque lo hemos contruido para que ocurra asíncronamente con una función setTimeout
     console.log(hilo);
-});
+  });
 ```
 
 Cuando un valor sencillamente se devuelve desde un lambda `then` , devolverá un `Promise.resolve(<valor devuelto por el controlador que haya sido invocado>)`.
 
 ```js
-var p2 = nueva Promise(function(resolver, rechazar) {
+var p2 = new Promise(function (resolver, rechazar) {
   resolver(1);
 });
 
-p2.then(función(valor) {
+p2.then(function (valor) {
   console.log(valor); // 1
   return valor + 1;
-}).then(function(value) {
-  console.log(valor + '- Este uso síncrono es prácticamente inútil'); // 2- Este uso síncrono es prácticamente inútil
+}).then(function (valor) {
+  console.log(valor + "- Este uso síncrono es prácticamente inútil"); // 2- Este uso síncrono es prácticamente inútil
 });
 
-p2.then(función(valor) {
+p2.then(function (valor) {
   console.log(valor); // 1
 });
 ```
@@ -227,38 +231,44 @@ Si `alCumplir` devuelve una promesa, el valor de retorno de `then` será resuelt
 
 ```js
 function resolverDespues(resolver, reject) {
-  setTimeout(función () {
+  setTimeout(function () {
     resolver(10);
   }, 1000);
 }
 function rechazarDespues(resolver, reject) {
   setTimeout(function () {
-    resolver(new Error('Error'));
+    reject(new Error("Error"));
   }, 1000);
 }
 
-var p1 = Promise.resolve('foo');
-var p2 = p1.then(función() {
+var p1 = Promise.resolve("foo");
+var p2 = p1.then(function () {
   // Devuelve la promesa aquí, que será resuelta igualada a 10 tras 1 segundo
   return new Promise(resolverDespues);
 });
-p2.then(función(v) {
-  console.log('resuelta', v);  // "resuelta", 10
-}, función(e) {
-  // no invocada
-  console.log('rechazada', e);
-});
+p2.then(
+  function (v) {
+    console.log("resuelta", v); // "resuelta", 10
+  },
+  function (e) {
+    // no invocada
+    console.log("rechazada", e);
+  },
+);
 
-var p3 = p1.then(funcion() {
- // Devuelve la promesa aquí, que será rechazada con 'Error' despues de 1 segundo
- return new Promise(rechazarDespues);
+var p3 = p1.then(function () {
+  // Devuelve la promesa aquí, que será rechazada con 'Error' despues de 1 segundo
+  return new Promise(rechazarDespues);
 });
-p3.then(funcion(v) {
- // no invocada
-  console.log('resuelta', v);
-}, funcion(e) {
-  console.log('rechazada', e); // "rechazada", 'Error'
-});
+p3.then(
+  function (v) {
+    // no invocada
+    console.log("resuelta", v);
+  },
+  function (e) {
+    console.log("rechazada", e); // "rechazada", 'Error'
+  },
+);
 ```
 
 ### `window.setImmediate` estilo polyfill basado en promesas
