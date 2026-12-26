@@ -24,7 +24,7 @@ slug: Web/SVG/Reference/Attribute/height
 
 下列元素可以使用 `height` 属性：
 
-- [滤镜元素](/zh-CN/docs/Web/SVG/Reference/Element#filterprimitive) »
+- [滤镜原语元素](/zh-CN/docs/Web/SVG/Reference/Element#滤镜原语元素) »
 - {{ SVGElement("filter") }}
 - {{ SVGElement("foreignObject") }}
 - {{ SVGElement("image") }}

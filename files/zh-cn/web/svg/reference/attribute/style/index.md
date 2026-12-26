@@ -35,7 +35,7 @@ slug: Web/SVG/Reference/Attribute/style
 以下元素可以使用 style 属性
 
 - [Container elements](/zh-CN/docs/Web/SVG/Reference/Element#container) »
-- [Filter primitive elements](/zh-CN/docs/Web/SVG/Reference/Element#filterprimitive) »
+- [滤镜原语元素](/zh-CN/docs/Web/SVG/Reference/Element#滤镜原语元素) »
 - [Gradient elements](/zh-CN/docs/Web/SVG/Reference/Element#gradient) »
 - [Graphics elements](/zh-CN/docs/Web/SVG/Reference/Element#graphics) »
 - [Structural elements](/zh-CN/docs/Web/SVG/Reference/Element#structural) »
