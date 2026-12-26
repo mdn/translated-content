@@ -1,111 +1,159 @@
 ---
 title: for...of
 slug: Web/JavaScript/Reference/Statements/for...of
+l10n:
+  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
 ---
 
-L'**instruction `for...of`** permet de créer une boucle {{jsxref("Array")}} qui parcourt un {{jsxref("Iteration_protocols","objet itérable","#le_protocole_itérable",1)}} (ce qui inclut les objets {{jsxref("Array")}}, {{jsxref("Map")}}, {{jsxref("Set")}}, {{jsxref("String")}}, {{jsxref("TypedArray")}}, l'objet {{jsxref("Functions/arguments","arguments")}}, etc.) et qui permet d'exécuter une ou plusieurs instructions pour la valeur de chaque propriété.
+L'instruction **`for...of`** permet d'exécuter une boucle qui parcourt une séquence de valeurs provenant d'un [objet itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»). Les objets itérables incluent les instances des objets intégrés tels que {{JSxRef("Array")}}, {{JSxRef("String")}}, {{JSxRef("TypedArray")}}, {{JSxRef("Map")}}, {{JSxRef("Set")}}, {{DOMxRef("NodeList")}} (et d'autres collections DOM), ainsi que l'objet {{JSxRef("Functions/arguments", "arguments")}}, les [générateurs](/fr/docs/Web/JavaScript/Reference/Global_Objects/Generator) produits par les [fonctions génératrices](/fr/docs/Web/JavaScript/Reference/Statements/function*), et les objets itérables définis par l'utilisateur·ice.
 
-{{InteractiveExample("JavaScript Demo: Statement - For...Of")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: instruction for...of")}}
 
 ```js interactive-example
-const array1 = ["a", "b", "c"];
+const array = ["a", "b", "c"];
 
-for (const element of array1) {
+for (const element of array) {
   console.log(element);
 }
 
-// Expected output: "a"
-// Expected output: "b"
-// Expected output: "c"
+// Résultat attendu : "a"
+// Résultat attendu : "b"
+// Résultat attendu : "c"
 ```
 
 ## Syntaxe
 
-```js
-for (variable of iterable) {
-  instruction;
-}
+```js-nolint
+for (variable of iterable)
+  statement
 ```
 
 - `variable`
-  - : À chaque itération, la valeur d'une propriété différente est affectée à `variable` (cette variable peut être déclarée avec `const`, `let` ou `var`).
+  - : Reçoit une valeur de la séquence à chaque itération. Peut être soit une déclaration avec {{JSxRef("const")}}, {{JSxRef("let")}}, {{JSxRef("var")}}, {{JSxRef("using")}}, {{JSxRef("Statements/await_using", "await using")}}, ou une cible [d'affectation](/fr/docs/Web/JavaScript/Reference/Operators/Assignment) (par exemple, une variable déclarée précédemment, une propriété d'objet ou un [modèle de décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring)). Les variables déclarées avec `var` ne sont pas locales à la boucle, c'est-à-dire qu'elles se trouvent dans la même portée que la boucle `for...of`.
 - `iterable`
-  - : L'objet dont on parcourt les propriétés énumérables.
-- `instruction`
-  - : Une instruction à exécuter pour chaque propriété, cette instruction peut être composée de plusieurs instructions en utilisant un {{jsxref("Statements/block","bloc","",1)}} d'instructions.
+  - : Un objet itérable. La source de la séquence de valeurs sur laquelle la boucle opère.
+- `statement`
+  - : Une instruction à exécuter à chaque itération. Peut faire référence à `variable`. Vous pouvez utiliser un [bloc d'instructions](/fr/docs/Web/JavaScript/Reference/Statements/block) pour exécuter plusieurs instructions.
+
+## Description
+
+Une boucle `for...of` fonctionne sur les valeurs provenant d'un itérable une par une dans l'ordre séquentiel. Chaque opération de la boucle sur une valeur est appelée une _itération_, et on dit que la boucle _itère sur l'itérable_. Chaque itération exécute des instructions qui peuvent se référer à la valeur actuelle de la séquence.
+
+Lorsque une boucle `for...of` itère sur un itérable, elle appelle d'abord la méthode [`[Symbol.iterator]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator) de l'itérable, qui retourne un [itérateur](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérateur_»), puis appelle de manière répétée la méthode [`next()`](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérateur_») de l'itérateur résultant pour produire la séquence de valeurs à affecter à `variable`.
+
+Une boucle `for...of` se termine lorsque l'itérateur a terminé (le résultat de `next()` est un objet avec `done: true`). Comme pour les autres instructions de boucle, vous pouvez utiliser des [instructions de contrôle de flux](/fr/docs/Web/JavaScript/Reference/Statements#contrôle_du_flux) à l'intérieur de `statement`&nbsp;:
+
+- {{JSxRef("break")}} arrête l'exécution de `statement` et passe à la première instruction après la boucle.
+- {{JSxRef("continue")}} arrête l'exécution de `statement` et passe à l'itération suivante de la boucle.
+
+Si la boucle `for...of` se termine prématurément (par exemple, une instruction `break` est rencontrée ou une erreur est levée), la méthode [`return()`](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérateur_») de l'itérateur est appelée pour effectuer tout nettoyage nécessaire.
+
+La partie `variable` de `for...of` accepte tout ce qui peut se trouver avant l'opérateur `=`. Vous pouvez utiliser {{JSxRef("const")}} pour déclarer la variable tant qu'elle n'est pas réaffectée dans le corps de la boucle (elle peut changer entre les itérations, car ce sont deux variables distinctes). Sinon, vous pouvez utiliser {{JSxRef("let")}}.
+
+```js
+const iterable = [10, 20, 30];
+
+for (let valeur of iterable) {
+  valeur += 1;
+  console.log(valeur);
+}
+// 11
+// 21
+// 31
+```
+
+> [!NOTE]
+> Chaque itération crée une nouvelle variable. La réaffectation de la variable à l'intérieur du corps de la boucle n'affecte pas la valeur originale dans l'itérable (un tableau, dans ce cas).
+
+Les variables déclarées avec la déclaration {{JSxRef("using")}} ou {{JSxRef("Statements/await_using", "await using")}} sont libérées à chaque fois qu'une itération de la boucle est terminée (et `await using` provoque un `await` implicite à la fin de l'itération). Cependant, si la boucle se termine prématurément, toutes les valeurs restantes dans l'itérable qui n'ont pas été visitées ne sont pas libérées (bien que la valeur actuelle le soit).
+
+```js
+const resources = [dbConnection1, dbConnection2, dbConnection3];
+
+for (using dbConnection of resources) {
+  dbConnection.query("...");
+  // dbConnection est libéré ici
+}
+```
+
+Vous pouvez utiliser la [décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) pour affecter plusieurs variables locales, ou utiliser un accesseur de propriété comme `for (x.y of iterable)` pour affecter la valeur à une propriété d'objet.
+
+Cependant, une règle spéciale interdit d'utiliser `async` comme nom de variable. Il s'agit d'une syntaxe invalide&nbsp;:
+
+```js-nolint example-bad
+let async;
+for (async of [1, 2, 3]); // SyntaxError: The left-hand side of a for-of loop may not be 'async'.
+```
+
+Cela permet d'éviter une ambiguïté syntaxique avec le code valide `for (async of => {};;)`, qui est une boucle {{JSxRef("for")}}.
+
+De même, si vous utilisez la déclaration `using`, la variable ne peut pas s'appeler `of`&nbsp;:
+
+```js-nolint example-bad
+for (using of of []); // SyntaxError
+```
+
+Cela permet d'éviter une ambiguïté syntaxique avec le code valide `for (using of [])`, avant l'introduction de `using`.
 
 ## Exemples
 
-### Utiliser `for...of` sur un tableau
+### Itérer au travers d'un tableau
 
 ```js
-let tableauItérable = [1, 2, 3];
+const iterable = [10, 20, 30];
 
-for (let valeur of tableauItérable) {
+for (const valeur of iterable) {
   console.log(valeur);
 }
-// 1
-// 2
-// 3
+// 10
+// 20
+// 30
 ```
 
-Si la variable n'est pas réaffectée dans la boucle, on pourra également utiliser [`const`](/fr/docs/Web/JavaScript/Reference/Statements/const) à la place de [`let`](/fr/docs/Web/JavaScript/Reference/Statements/let) :
+### Itérer au travers d'une chaîne de caractères
+
+Les chaînes de caractères sont [itérées par points de code Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator).
 
 ```js
-let tableauItérable = [1, 2, 3];
+const iterable = "boo";
 
-for (const valeur of tableauItérable) {
+for (const valeur of iterable) {
   console.log(valeur);
 }
-// 1
-// 2
-// 3
+// "b"
+// "o"
+// "o"
 ```
 
-### Parcourir une chaîne de caractères avec `for...of`
+### Itérer au travers d'un `TypedArray`
 
 ```js
-let iterable = "pixel";
+const iterable = new Uint8Array([0x00, 0xff]);
 
-for (let valeur of iterable) {
-  console.log(valeur);
-}
-// p
-// i
-// x
-// e
-// l
-```
-
-### Parcourir un tableau typé ({{jsxref("TypedArray")}})
-
-```js
-let iterable = new Uint8Array([0x00, 0xff]);
-
-for (let valeur of iterable) {
+for (const valeur of iterable) {
   console.log(valeur);
 }
 // 0
 // 255
 ```
 
-### Parcourir une {{jsxref("Map")}}
+### Itérer au travers d'une `Map`
 
 ```js
-let iterable = new Map([
+const iterable = new Map([
   ["a", 1],
   ["b", 2],
   ["c", 3],
 ]);
 
-for (let element of iterable) {
-  console.log(element);
+for (const entree of iterable) {
+  console.log(entree);
 }
 // ['a', 1]
 // ['b', 2]
 // ['c', 3]
 
-for (let [clef, valeur] of iterable) {
+for (const [cle, valeur] of iterable) {
   console.log(valeur);
 }
 // 1
@@ -113,109 +161,59 @@ for (let [clef, valeur] of iterable) {
 // 3
 ```
 
-### Utiliser `Array.prototype.forEach()`
-
-Pour obtenir les mêmes valeurs qu'avec une boucle `for...of`, on peut utiliser la méthode {{jsxref("Array.prototype.forEach()")}} :
+### Itérer au travers d'un `Set`
 
 ```js
-let arr = [3, 5, 7];
-arr.toto = "coucou";
+const iterable = new Set([1, 1, 2, 2, 3, 3]);
 
-arr.forEach(function (element, index) {
-  console.log(element); // affiche "3", "5", "7"
-  console.log(index); // affiche "0", "1", "2"
-});
-
-// ou avec Object.keys()
-
-Object.keys(arr).forEach(function (element, index) {
-  console.log(arr[element]); // affiche "3", "5", "7", "coucou"
-  console.log(arr[index]); // affiche "3", "5", "7", undefined
-});
-```
-
-### Parcourir l'objet `arguments`
-
-Il est possible de parcourir l'objet {{jsxref("Functions/arguments", "arguments")}} afin d'examiner l'ensemble des paramètres passés à la fonction :
-
-```js
-(function () {
-  for (let argument of arguments) {
-    console.log(argument);
-  }
-})(1, 2, 3);
-
+for (const valeur of iterable) {
+  console.log(valeur);
+}
 // 1
 // 2
 // 3
 ```
 
-### Parcourir des collections DOM
+### Itérer au travers de l'objet `arguments`
 
-Il est possible de parcourir des collections DOM telles que {{domxref("NodeList")}}. Dans cet exemple, on ajoute une classe `read` aux paragraphes qui sont des descendants directs d'un article :
-
-```js
-// Note : Cela ne fonctionnera que pour les plates-formes
-// qui implémentent NodeList.prototype[Symbol.iterator]
-let articleParagraphs = document.querySelectorAll("article > p");
-
-for (let paragraph of articleParagraphs) {
-  paragraph.classList.add("read");
-}
-```
-
-### Clôturer les itérateurs
-
-Dans les boucles `for...of`, on peut provoquer la fin de l'itérateur avec `break`, `continue`, `throw`, ou `return`. Dans ces cas, l'itérateur est fermé.
+Vous pouvez itérer sur l'objet {{JSxRef("Functions/arguments", "arguments")}} pour examiner tous les paramètres passés à une fonction.
 
 ```js
-function* toto() {
-  yield 1;
-  yield 2;
-  yield 3;
-}
-
-for (let o of toto()) {
-  console.log(o);
-  break; // L'itérateur est fermé
-}
-```
-
-### Itérer sur les générateurs
-
-Grâce à cette instruction, on peut également itérer sur les {{jsxref("Statements/function*","générateurs","",1)}} :
-
-```js
-function* fibonacci() {
-  // une fonction génératrice
-  let [prev, curr] = [0, 1];
-  while (true) {
-    [prev, curr] = [curr, prev + curr];
-    yield curr;
+function toto() {
+  for (const valeur of arguments) {
+    console.log(valeur);
   }
 }
 
-for (let n of fibonacci()) {
-  console.log(n);
-  // on arrête la séquence à 1000
-  if (n >= 1000) {
-    break;
-  }
+toto(1, 2, 3);
+// 1
+// 2
+// 3
+```
+
+### Itérer au travers d'une `NodeList`
+
+L'exemple suivant ajoute une classe `read` aux paragraphes qui sont des descendants directs de l'élément HTML {{HTMLElement("article")}} en itérant sur une collection DOM {{DOMxRef("NodeList")}}.
+
+```js
+const paragraphesArticle = document.querySelectorAll("article > p");
+for (const paragraphe of paragraphesArticle) {
+  paragraphe.classList.add("read");
 }
 ```
 
-### Itérer sur les autres objets itérables
+### Itérer au travers d'un itérable défini par l'utilisateur·ice
 
-Il est aussi possible d'itérer sur un objet qui implémente [le protocole itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_») de façon explicite :
+Itérer sur un objet avec une méthode `[Symbol.iterator]()` qui retourne un itérateur personnalisé&nbsp;:
 
 ```js
-var iterable = {
+const iterable = {
   [Symbol.iterator]() {
+    let i = 1;
     return {
-      i: 0,
       next() {
-        if (this.i < 3) {
-          return { value: this.i++, done: false };
+        if (i <= 3) {
+          return { value: i++, done: false };
         }
         return { value: undefined, done: true };
       },
@@ -223,97 +221,179 @@ var iterable = {
   },
 };
 
-for (let value of iterable) {
-  console.log(value);
+for (const valeur of iterable) {
+  console.log(valeur);
 }
-console.log("fini !");
-// 0
 // 1
 // 2
+// 3
 ```
 
-### Les différences entre `for...of` et `for...in`
+Itérer sur un objet avec une méthode génératrice `[Symbol.iterator]()`&nbsp;:
 
-Les deux instructions `for...in` et `for...of` permettent de parcourir un ensemble. Mais elles ne parcourent pas le même ensemble.
+```js
+const iterable = {
+  *[Symbol.iterator]() {
+    yield 1;
+    yield 2;
+    yield 3;
+  },
+};
 
-L'instruction {{jsxref("Statements/for...in", "for...in")}} permet de parcourir [les propriétés énumérables](/fr/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties) d'un objet dans un ordre arbitraire.
+for (const valeur of iterable) {
+  console.log(valeur);
+}
+// 1
+// 2
+// 3
+```
 
-L'instruction `for...of` permet quant à elle de parcourir les données contenues dans l'[objet itérable](/fr/docs/Web/JavaScript/Guide/Iterators_and_generators#itérables) visé.
+_Les itérateurs itérables_ (itérateurs avec une méthode `[Symbol.iterator]()` qui retourne `this`) sont une technique assez courante pour rendre les itérateurs utilisables dans des syntaxes qui attendent des itérables, comme `for...of`.
 
-Dans l'exemple qui suit, on illustre la différence de comportement entre une boucle `for...of` et une boucle `for...in` utilisées sur un tableau ({{jsxref("Array")}}).
+```js
+let i = 1;
+
+const iterateur = {
+  next() {
+    if (i <= 3) {
+      return { value: i++, done: false };
+    }
+    return { value: undefined, done: true };
+  },
+  [Symbol.iterator]() {
+    return this;
+  },
+};
+
+for (const valeur of iterateur) {
+  console.log(valeur);
+}
+// 1
+// 2
+// 3
+```
+
+### Itérer au travers d'un générateur
+
+```js
+function* source() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+const generateur = source();
+
+for (const valeur of generateur) {
+  console.log(valeur);
+}
+// 1
+// 2
+// 3
+```
+
+### Sortie anticipée
+
+L'exécution de l'instruction `break` dans la première boucle provoque une sortie anticipée. L'itérateur n'est pas encore terminé, donc la deuxième boucle reprend là où la première s'est arrêtée.
+
+```js
+const source = [1, 2, 3];
+
+const iterateur = source[Symbol.iterator]();
+
+for (const valeur of iterateur) {
+  console.log(valeur);
+  if (valeur === 1) {
+    break;
+  }
+  console.log("Cette chaîne de caractères n'est pas affichée.");
+}
+// 1
+
+// Une autre boucle utilisant le même itérateur
+// reprend là où la dernière s'est arrêtée.
+for (const valeur of iterateur) {
+  console.log(valeur);
+}
+// 2
+// 3
+
+// L'itérateur est épuisé.
+// Cette boucle n'exécute aucune itération.
+for (const valeur of iterateur) {
+  console.log(valeur);
+}
+// [Pas de sortie]
+```
+
+Les générateurs implémentent la méthode {{JSxRef("Generator/return", "return()")}}, qui provoque un retour anticipé de la fonction génératrice lorsque la boucle se termine. Cela rend les générateurs non réutilisables entre les boucles.
+
+```js example-bad
+function* source() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+const generateur = source();
+
+for (const valeur of generateur) {
+  console.log(valeur);
+  if (valeur === 1) {
+    break;
+  }
+  console.log("Cette chaîne de caractères n'est pas affichée.");
+}
+// 1
+
+// Le générateur est épuisé.
+// Cette boucle n'exécute aucune itération.
+for (const valeur of generateur) {
+  console.log(valeur);
+}
+// [Pas de sortie]
+```
+
+### Différence entre `for...of` et `for...in`
+
+Les instructions `for...in` et `for...of` itèrent toutes deux sur quelque chose. La principale différence entre elles réside dans ce sur quoi elles itèrent.
+
+L'instruction {{JSxRef("Statements/for...in", "for...in")}} itère sur les [propriétés de chaîne de caractères énumérables](/fr/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties) d'un objet, tandis que l'instruction `for...of` itère sur les valeurs que [l'objet itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_») définit comme devant être itérées.
+
+L'exemple suivant montre la différence entre une boucle `for...of` et une boucle `for...in` lorsqu'elles sont utilisées avec un tableau ({{JSxRef("Array")}}).
 
 ```js
 Object.prototype.objCustom = function () {};
 Array.prototype.arrCustom = function () {};
 
-let iterable = [3, 5, 7];
-iterable.toto = "coucou";
+const iterable = [3, 5, 7];
+iterable.toto = "bonjour";
 
-for (let i in iterable) {
-  console.log(i); // affiche 0, 1, 2, "toto",
-  // "arrCustom", "objCustom"
+for (const i in iterable) {
+  console.log(i);
 }
+// "0", "1", "2", "toto", "arrCustom", "objCustom"
 
-for (let i in iterable) {
-  if (iterable.hasOwnProperty(i)) {
-    console.log(i); // affiche 0, 1, 2, "toto"
+for (const i in iterable) {
+  if (Object.hasOwn(iterable, i)) {
+    console.log(i);
   }
 }
+// "0" "1" "2" "toto"
 
-for (let i of iterable) {
-  console.log(i); // affiche 3, 5, 7
+for (const i of iterable) {
+  console.log(i);
 }
+// 3 5 7
 ```
 
-Chaque objet héritera de la propriété `objCustom` et chaque objet qui est un tableau ({{jsxref("Array")}}) héritera de la propriété `arrCustom` car on les ajoute aux prototypes {{jsxref("Object")}} et {{jsxref("Array")}}. L'objet `iterable` hérite donc des propriétés `objCustom` et `arrCustom` grâce [à l'héritage et à la chaîne de prototypes](/fr/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain).
+L'objet `iterable` hérite des propriétés `objCustom` et `arrCustom` parce qu'il contient à la fois `Object.prototype` et `Array.prototype` dans sa [chaîne de prototypes](/fr/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain).
 
-```js
-for (let i in iterable) {
-  console.log(i); // affiche 0, 1, 2, "toto",
-  // "arrCustom" et "objCustom"
-}
-```
+La boucle `for...in` ne consigne que les [propriétés énumérables](/fr/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties) de l'objet `iterable`. Elle ne consigne pas les _éléments_ du tableau `3`, `5`, `7` ou `"bonjour"` parce qu'ils ne sont pas des _propriétés_ — ce sont des _valeurs_. Elle consigne les _indices_ du tableau ainsi que `arrCustom` et `objCustom`, qui sont des propriétés réelles. Si vous ne comprenez pas pourquoi ces propriétés sont itérées, il existe une explication plus détaillée sur la façon dont [l'itération des tableaux et `for...in`](/fr/docs/Web/JavaScript/Reference/Statements/for...in#itération_des_tableaux_et_for...in) fonctionne.
 
-Cette boucle ne parcourt que les [propriétés énumérables](/fr/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties) de l'objet `iterable` dans un ordre arbitraire. Les éléments du tableau `3`, `5`, `7` ou `hello` ne sont pas affichés car ce ne sont pas des propriétés (et encore moins des propriétés énumérables). En revanche, on retrouve bien les indices du tableau et les propriétés `arrCustom` et `objCustom`. Pour décrire plus précisément ce comportement, vous pouvez consulter {{jsxref("Statements/for...in", "for...in", "#/fr/docs/Web/JavaScript/Reference/Instructions/for...in#Utiliser_for...in_et_parcourir_un_tableau")}}.
+La deuxième boucle est similaire à la première, mais elle utilise {{JSxRef("Object.hasOwn()")}} pour vérifier si la propriété énumérable trouvée est propre à l'objet, c'est-à-dire non héritée. Si c'est le cas, la propriété est consignée. Les propriétés `0`, `1`, `2` et `toto` sont consignées parce qu'elles sont propres à l'objet. Les propriétés `arrCustom` et `objCustom` ne sont pas consignées parce qu'elles sont héritées.
 
-```js
-for (let i in iterable) {
-  if (iterable.hasOwnProperty(i)) {
-    console.log(i); // affiche 0, 1, 2, "toto"
-  }
-}
-```
-
-Cette boucle ressemble à la première mais ajoute la méthode {{jsxref("Object.prototype.hasOwnProperty()", "hasOwnProperty()")}} qui permet de vérifier si la propriété énumérable recensée est directement disponible sur l'objet (c'est-à-dire si elle n'est pas héritée). La console affiche donc les propriétés `0`, `1`, `2` et `toto` car ce sont des propriétés directement rattachées à l'objet `iterable`. En revanche, les propriétés `arrCustom` et `objCustom` ne sont pas affichées car elles proviennent de l'héritage.
-
-```js
-for (let i of iterable) {
-  console.log(i); // affiche 3, 5, 7
-}
-```
-
-Cette boucle parcourt les valeurs définies comme itérables par [l'objet itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_itérable) et dans ce cas ce sont les éléments du tableau `3`, `5`, `7` et pas les propriétés de l'objet.
-
-### Attention à ne pas réutiliser les générateurs
-
-Les générateurs ne doivent pas être réutilisés, même lorsque la boucle `for...of` a été interrompue (par exemple lorsque {{jsxref("Statements/break","break")}} est utilisé). Lorsqu'on quitte une boucle, le générateur est clôturé et si on l'utilise à nouveau, il ne fournira aucun résultat. Firefox n'a pas encore implémenté ce comportement standard (cf. [bug Firefox 1147371](https://bugzil.la/1147371)).
-
-```js
-var gen = (function* () {
-  yield 1;
-  yield 2;
-  yield 3;
-})();
-for (let o of gen) {
-  console.log(o);
-  break; // L'itérateur est fermé
-}
-
-// Le générateur ne doit pas être réutilisé !
-for (let o of gen) {
-  console.log(o); // Ceci n'est jamais exécuté
-}
-```
+La boucle `for...of` itère et consigne les _valeurs_ que `iterable`, en tant que tableau (qui est [itérable](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.iterator)), définit comme devant être itérées. Les _éléments_ de l'objet `3`, `5`, `7` sont affichés, mais aucune des _propriétés_ de l'objet ne l'est.
 
 ## Spécifications
 
@@ -325,5 +405,6 @@ for (let o of gen) {
 
 ## Voir aussi
 
-- {{jsxref("Array.prototype.forEach()")}}
-- {{jsxref("Map.prototype.forEach()")}}
+- La méthode {{JSxRef("Array.prototype.forEach()")}}
+- La méthode {{JSxRef("Map.prototype.forEach()")}}
+- La méthode statique {{JSxRef("Object.entries()")}}
