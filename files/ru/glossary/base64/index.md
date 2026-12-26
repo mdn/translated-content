@@ -1,126 +1,69 @@
 ---
-title: Кодирование и декодирование в формате Base64
+title: Base64
 slug: Glossary/Base64
+l10n:
+  sourceCommit: 8e832fce3360267f296722dfd6dd87d1c547b1bf
 ---
 
-{{GlossarySidebar}}
+**Base64** — это группа схожих схем [кодирования двоичных данных в текст](https://en.wikipedia.org/wiki/Binary-to-text_encoding) (англ.), которые представляют двоичные данные в формате строки {{glossary("ASCII")}} путём преобразования их в представление по основанию 64 (radix-64). Термин _Base64_ происходит от конкретного [способа кодирования передачи содержимого MIME](https://ru.wikipedia.org/wiki/MIME).
 
-**Base64** - это группа схожих [binary-to-text encoding](https://en.wikipedia.org/wiki/Binary-to-text_encoding) схем, которые представляют двоичные данные в ASCII-формате методом перевода в radix-64 представление. Термин _Base64_ происходит от a specific [MIME content transfer encoding](https://en.wikipedia.org/wiki/MIME#Content-Transfer-Encoding).
+Схемы кодирования Base64 широко используются для кодирования двоичных данных при хранении или передаче по каналам, которые могут обрабатывать только текст ASCII (или некоторое надмножество ASCII, всё ещё не способное принимать произвольные двоичные данные). Это гарантирует, что данные останутся неповреждёнными и не изменятся при передаче. Распространённые области применения Base64 включают:
 
-Кодирование Base64 широко используется в случаях, когда требуется перекодировать двоичные данные для передачи по каналу приспособленному для передачи текстовых данных. Это делается с целью защиты двоичных данных от любых возможных повреждений при передаче. Base64 широко используется во многих приложениях, включая электронную почту ([MIME](https://en.wikipedia.org/wiki/MIME)), и при сохранении больших объёмов данных в [XML](/ru/docs/Web/XML).
+- Электронную почту через [MIME](https://ru.wikipedia.org/wiki/MIME)
+- Хранение сложных данных в [XML](/ru/docs/Web/XML)
+- Кодирование двоичных данных для их включения в [URL-адрес `data:`](/ru/docs/Web/URI/Reference/Schemes/data)
 
-В языке JavaScript существуют две функции, для кодирования и декодирования данных в/из формат Base64 соответственно:
+## Символы Base64
 
-- {{domxref("WindowBase64.btoa","btoa()")}}
-- {{domxref("WindowBase64.atob","atob()")}}
+Когда термин «Base64» используется сам по себе для обозначения конкретного {{glossary("algorithm", "алгоритма")}}, обычно имеется в виду вариант Base64, описанный в {{rfc("4648", "", 4)}}, в котором для представления цифр по основанию 64 используется следующий алфавит, а символ `=` служит символом дополнения (padding):
 
-`Функция atob()` декодирует Base64-кодированную строку. В противоположность ей, функция `btoa()` создаёт Base64 кодированную ASCII строку из "строки" бинарных данных.
-
-Обе функции `atob()` и `btoa()` работают со строками. Если вам необходимо работать с [`ArrayBuffers`](/ru/docs/Web/API/ArrayBuffer), обратитесь к этому параграфу.
-
-## Документация
-
-- [`data` URIs](/ru/docs/Web/URI/Reference/Schemes/data)
-  - : `data` URIs, описанные в [RFC 2397](https://tools.ietf.org/html/rfc2397), позволяют создателям контента встроить в документ маленькие файлы в виде строки (инлайном).
-- [Base64](https://en.wikipedia.org/wiki/Base64)
-  - : Wikipedia article about Base64 encoding.
-- {{domxref("WindowBase64.atob","atob()")}}
-  - : Decodes a string of data which has been encoded using base-64 encoding.
-- {{domxref("WindowBase64.btoa","btoa()")}}
-  - : Creates a base-64 encoded ASCII string from a "string" of binary data.
-- [The "Unicode Problem"](#the_unicode_problem)
-  - : In most browsers, calling `btoa()` on a Unicode string will cause a `Character Out Of Range` exception. This paragraph shows some solutions.
-- [URIScheme](/ru/docs/URIScheme)
-  - : List of Mozilla supported URI schemes
-- [`StringView`](/ru/docs/Web/JavaScript/Typed_arrays/StringView)
-  - : In this article is published a library of ours whose aims are:
-    - creating a [C](http://en.wikipedia.org/wiki/C_%28programming_language%29)-like interface for strings (i.e. array of characters codes — [`ArrayBufferView`](/ru/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) in JavaScript) based upon the JavaScript [`ArrayBuffer`](/ru/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) interface,
-    - creating a collection of methods for such string-like objects (since now: `stringView`s) which work **strictly on array of numbers** rather than on immutable JavaScript strings,
-    - working with other Unicode encodings, different from default JavaScript's UTF-16 [`DOMString`](/ru/docs/Web/API/DOMString)s,
-
-## Tools
-
-- [Rewriting `atob()` and `btoa()` using `TypedArray`s and UTF-8](<#Solution_2_–_rewrite_the_DOMs_atob()_and_btoa()_using_JavaScript's_TypedArrays_and_UTF-8>)
-- [`StringView` – a C-like representation of strings based on typed arrays](/ru/docs/Web/JavaScript/Typed_arrays/StringView)
-
-## Related Topics
-
-- [`ArrayBuffer`](/ru/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)
-- [Typed arrays](/ru/docs/Web/JavaScript/Guide/Typed_arrays)
-- [`ArrayBufferView`](/ru/docs/Web/JavaScript/Reference/Global_Objects/TypedArray)
-- [`Uint8Array`](/ru/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)
-- [`StringView` – a C-like representation of strings based on typed arrays](/ru/docs/Web/JavaScript/Typed_arrays/StringView)
-- [`DOMString`](/ru/docs/Web/API/DOMString)
-- [`URI`](/ru/docs/Glossary/URI)
-- [`encodeURI()`](/ru/docs/Web/JavaScript/Reference/Global_Objects/encodeURI)
-
-## The "Unicode Problem"
-
-Since [`DOMString`](/ru/docs/Web/API/DOMString)s are 16-bit-encoded strings, in most browsers calling `window.btoa` on a Unicode string will cause a `Character Out Of Range` exception if a character exceeds the range of a 8-bit byte (0x00\~0xFF). There are two possible methods to solve this problem:
-
-- the first one is to escape the whole string (with UTF-8, see {{jsxref("encodeURIComponent")}}) and then encode it;
-- the second one is to convert the UTF-16 [`DOMString`](/ru/docs/Web/API/DOMString) to an UTF-8 array of characters and then encode it.
-
-Here are the two possible methods.
-
-### Solution #1 – escaping the string before encoding it
-
-```js
-function b64EncodeUnicode(str) {
-  // first we use encodeURIComponent to get percent-encoded UTF-8,
-  // then we convert the percent encodings into raw bytes which
-  // can be fed into btoa.
-  return btoa(
-    encodeURIComponent(str).replace(
-      /%([0-9A-F]{2})/g,
-      function toSolidBytes(match, p1) {
-        return String.fromCharCode("0x" + p1);
-      },
-    ),
-  );
-}
-
-b64EncodeUnicode("✓ à la mode"); // "4pyTIMOgIGxhIG1vZGU="
-b64EncodeUnicode("\n"); // "Cg=="
+```plain
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
 ```
 
-To decode the Base64-encoded value back into a String:
+## Вариант Base64, безопасный для URL и имён файлов
 
-```js
-function b64DecodeUnicode(str) {
-  // Going backwards: from bytestream, to percent-encoding, to original string.
-  return decodeURIComponent(
-    atob(str)
-      .split("")
-      .map(function (c) {
-        return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
-      })
-      .join(""),
-  );
-}
+Распространённый вариант этого определения допускает только символы, безопасные для использования в именах файлов и значениях {{glossary("URL")}}.
+Эта версия, описанная в {{rfc("4648", "", 5)}}, опускает дополнение и заменяет `+` и `/` на `-` и `_`.
 
-b64DecodeUnicode("4pyTIMOgIGxhIG1vZGU="); // "✓ à la mode"
-b64DecodeUnicode("Cg=="); // "\n"
-```
+Такое кодирование не требуется, если данные не помещаются в сегмент пути или параметр запроса — например, в [URL-адресах `data:`](/ru/docs/Web/URI/Reference/Schemes/data) нет ни того ни другого, поэтому в них можно использовать стандартное кодирование Base64.
 
-[Unibabel](https://github.com/coolaj86/unibabel-js) implements common conversions using this strategy.
+## Увеличение размера после кодирования
 
-### Solution #2 – rewrite the DOMs `atob()` and `btoa()` using JavaScript's `TypedArray`s and UTF-8
+Каждая цифра Base64 представляет 6 битов данных (64 = 2<sup>6</sup>). Таким образом, три 8-битных байта исходной строки или двоичного файла (3×8 битов = 24 бита) могут быть представлены четырьмя 6-битными цифрами Base64 (4×6 = 24 бита).
 
-Use a [TextEncoder](/ru/docs/Web/API/TextEncoder) polyfill such as [TextEncoding](https://github.com/inexorabletash/text-encoding) (also includes legacy windows, mac, and ISO encodings), [TextEncoderLite](https://github.com/coolaj86/TextEncoderLite), combined with a [Buffer](https://github.com/feross/buffer) and a Base64 implementation such as [base64-js](https://github.com/beatgammit/base64-js).
+Это означает, что версия строки или файла в Base64 обычно примерно на треть больше исходной (точное увеличение размера зависит от различных факторов, таких как абсолютная длина строки, остаток от деления её длины на 3 и использование символов дополнения).
 
-When a native `TextEncoder` implementation is not available, the most light-weight solution would be to use [TextEncoderLite](https://github.com/coolaj86/TextEncoderLite) with [base64-js](https://github.com/beatgammit/base64-js). Use the browser implementation when you can.
+## Последний блок
 
-The following function implements such a strategy. It assumes base64-js imported as `<script type="text/javascript" src="base64js.min.js"/>`. Note that TextEncoderLite only works with UTF-8.
+Строку Base64 можно разбить на блоки по 4 символа, при этом последний блок может содержать меньше 4 символов. Последний блок может дополняться символами `=`, чтобы его длина составляла ровно 4 символа. Без учёта символов дополнения последний блок может состоять из:
 
-```js
-function Base64Encode(str, encoding = "utf-8") {
-  var bytes = new (TextEncoder || TextEncoderLite)(encoding).encode(str);
-  return base64js.fromByteArray(bytes);
-}
+- 2 символов: кодируют 12 битов, представляющих 1 байт (8 битов) данных
+- 3 символов: кодируют 18 битов, представляющих 2 байта (16 битов) данных
+- 4 символов: кодируют 24 бита, представляющих 3 байта (24 бита) данных
 
-function Base64Decode(str, encoding = "utf-8") {
-  var bytes = base64js.toByteArray(str);
-  return new (TextDecoder || TextDecoderLite)(encoding).decode(bytes);
-}
-```
+В первых двух случаях символы могут содержать 4 или 2 лишних завершающих бита, которые не несут никаких данных. В этом случае [RFC 4648](https://datatracker.ietf.org/doc/html/rfc4648#section-3.5) требует от кодировщиков устанавливать эти биты в ноль, а декодировщикам разрешает при желании выбрасывать ошибку, если они не равны нулю. Например, если кодируемые данные представляют собой один байт `0b01010101`, то потребуются два символа `0b010101` (`V`) и `0b010000` (`Q`), где у второго символа 4 завершающих бита установлены в ноль. Декодирование `VR==` (где второй символ представляет `0b010001`) технически даст тот же байт `0b01010101`, однако декодировщик может выбросить ошибку из-за ненулевых завершающих битов.
+
+## Поддержка в JavaScript
+
+Класс {{jsxref("Uint8Array")}} предоставляет методы {{jsxref("Uint8Array.fromBase64()")}}, {{jsxref("Uint8Array.prototype.toBase64()")}} и {{jsxref("Uint8Array.prototype.setFromBase64()")}} для преобразования в строки Base64 и из них.
+
+Браузеры также нативно предоставляют две функции JavaScript для декодирования и кодирования строк Base64:
+
+- {{domxref("Window.btoa()")}} (также {{domxref("WorkerGlobalScope.btoa()", "доступно в воркерах", "", "nocode")}}): создаёт строку ASCII в кодировке Base64 из строки двоичных данных («btoa» следует читать как «binary to ASCII» — «из двоичных данных в ASCII»).
+- {{domxref("Window.atob()")}} (также {{domxref("WorkerGlobalScope.atob()", "доступно в воркерах", "", "nocode")}}): декодирует строку в кодировке Base64 («atob» следует читать как «ASCII to binary» — «из ASCII в двоичные данные»).
+
+> [!NOTE]
+> Base64 — это кодирование двоичных данных, а не текстовая кодировка, однако `btoa` и `atob` были добавлены в веб-платформу ещё до того, как в ней появилась поддержка двоичных типов данных. В результате эти две функции используют строки для представления двоичных данных, при этом {{glossary("code point", "кодовая точка")}} каждого символа соответствует значению каждого байта. Это породило распространённое заблуждение, будто `btoa` можно использовать для кодирования произвольных текстовых данных — например, для создания `data:`-URL в Base64 из текстового или HTML-документа.
+>
+> Однако соответствие между байтами и кодовыми точками надёжно выполняется только для кодовых точек до `0x7f`. Более того, кодовые точки выше `0xff` приведут к тому, что `btoa` выбросит ошибку из-за превышения максимального значения для одного байта. В разделе [«Строки Юникод»](/ru/docs/Web/API/Window/btoa#строки_юникод) статьи {{domxref("Window.btoa()")}} подробно описано, как обойти это ограничение при кодировании произвольного текста в Юникоде.
+
+## Смотрите также
+
+- API JavaScript:
+  - {{domxref("Window.atob()")}} (также {{domxref("WorkerGlobalScope.atob()", "доступно в воркерах", "", "nocode")}})
+  - {{domxref("Window.btoa()")}} (также {{domxref("WorkerGlobalScope.btoa()", "доступно в воркерах", "", "nocode")}})
+  - {{jsxref("Uint8Array")}}
+- [URL-адреса `data:`](/ru/docs/Web/URI/Reference/Schemes/data)
+- [Base64](https://ru.wikipedia.org/wiki/Base64) в Википедии
+- Алгоритм Base64, описанный в [RFC 4648](https://datatracker.ietf.org/doc/html/rfc4648) (англ.)
