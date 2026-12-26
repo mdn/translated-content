@@ -3,7 +3,7 @@ title: TypedArray.prototype.toLocaleString()
 short-title: toLocaleString()
 slug: Web/JavaScript/Reference/Global_Objects/TypedArray/toLocaleString
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: 6ab716ab935140cbe2c71c5dbc2d1641e6cb6707
 ---
 
 **`toLocaleString()`** は {{jsxref("TypedArray")}} インスタンスのメソッドで、型付き配列の要素を表す文字列を返します。要素は `toLocaleString` メソッドを使用して文字列に変換され、これらの文字列はロケール依存の文字列（カンマ "," など）で区切られます。このメソッドは {{jsxref("Array.prototype.toLocaleString()")}} と同じアルゴリズムです。
@@ -11,16 +11,16 @@ l10n:
 {{InteractiveExample("JavaScript デモ: TypedArray.toLocaleString()")}}
 
 ```js interactive-example
-const uint8 = new Uint32Array([500, 8123, 12]);
+const uint32 = new Uint32Array([500, 8123, 12]);
 
-console.log(uint8.toLocaleString());
-// 予想される結果: "500,8123,12"
+console.log(uint32.toLocaleString());
+// 予想される結果（デフォルトロケールが es-ES の場合）: "500,8123,12"
 
-console.log(uint8.toLocaleString("en-GB"));
+console.log(uint32.toLocaleString("en-GB"));
 // 予想される結果: "500,8,123,12"
 
 console.log(
-  uint8.toLocaleString("de-DE", { style: "currency", currency: "EUR" }),
+  uint32.toLocaleString("de-DE", { style: "currency", currency: "EUR" }),
 );
 // 予想される結果: "500,00 €,8.123,00 €,12,00 €"
 ```
