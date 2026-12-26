@@ -3,7 +3,7 @@ title: Date.prototype.toLocaleDateString()
 short-title: toLocaleDateString()
 slug: Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`toLocaleDateString()`** は {{jsxref("Date")}} インスタンスのメソッドで、この日時の日付部分を、現地時間で言語に依存した表現の文字列で返します。 [`Intl.DateTimeFormat` API](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) に対応している実装では、このメソッドは `Intl.DateTimeFormat` に転送されます。
@@ -22,13 +22,13 @@ const options = {
 };
 
 console.log(event.toLocaleDateString("de-DE", options));
-// 期待される結果（現地時間によって変化）: Donnerstag, 20. Dezember 2012
+// 予想される結果（現地時間によって変化）: "Donnerstag, 20. Dezember 2012"
 
 console.log(event.toLocaleDateString("ar-EG", options));
-// 期待される結果（現地時間によって変化）: الخميس، ٢٠ ديسمبر، ٢٠١٢
+// 予想される結果（現地時間によって変化）: "الخميس، ٢٠ ديسمبر ٢٠١٢"
 
 console.log(event.toLocaleDateString(undefined, options));
-// 期待される結果（現地時間とデフォルトのロケールによって変化）: 2012年12月20日木曜日
+// 予想される結果（現地時間とデフォルトのロケールによって変化）: "Thursday, December 20, 2012"
 ```
 
 ## 構文
@@ -51,7 +51,7 @@ toLocaleDateString(locales, options)
     `Intl.DateTimeFormat` に対応していない実装では、この引数は無視され、通常はホストのロケールを使用します。
 
 - `options` {{optional_inline}}
-  - : 出力書式を調整するオブジェクト。 `Intl.DateTimeFormat()` コンストラクターの [`options`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options) 引数に相当します。 `timeStyle` オプションは未定義でなければならず、そうでない場合は {{jsxref("TypeError")}} が発生します。 `weekday`, `year`, `month`, `day` がすべて未定義の場合、 `year`, `month`, `day` は `"numeric"` に設定されます。
+  - : 出力書式を調整するオブジェクト。 `Intl.DateTimeFormat()` コンストラクターの [`options`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options) 引数に相当します。 `timeStyle` オプションは未定義でなければならず、そうでない場合は {{jsxref("TypeError")}} が発生します。 `weekday`, `year`, `month`, `day`, `dateStyle` がすべて未定義の場合、 `year`, `month`, `day` は `"numeric"` に設定されます。
 
     `Intl.DateTimeFormat` に対応していない実装では、この引数は無視されます。
 
@@ -107,7 +107,7 @@ const date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0));
 
 // 米国英語は月-日-年の順
 console.log(date.toLocaleDateString("en-US"));
-// "12/20/2012"
+// "12/19/2012"
 
 // 英国英語は日-月-年の順
 console.log(date.toLocaleDateString("en-GB"));
@@ -117,7 +117,7 @@ console.log(date.toLocaleDateString("en-GB"));
 console.log(date.toLocaleDateString("ko-KR"));
 // "2012. 12. 20."
 
-// ペルシャ語の場合、日付を手動で太陽ヒジュラ暦に変換するのは困難
+// ペルシャ語でも、太陽ヒジュラ暦への日付変換を手動で行うのは困難
 console.log(date.toLocaleDateString("fa-IR"));
 // "۱۳۹۱/۹/۳۰"
 

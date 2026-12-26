@@ -2,7 +2,7 @@
 title: async function
 slug: Web/JavaScript/Reference/Statements/async_function
 l10n:
-  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`async function`** 宣言は、与えられた名前で新しい非同期関数の{{Glossary("binding","バインド")}}を作成します。その関数の本体の中では `await` キーワードを使うことができ、プロミスベースの非同期の動作を、プロミスチェーンを明示的に構成する必要なく、よりすっきりとした方法で書くことができます。
@@ -22,6 +22,7 @@ function resolveAfter2Seconds() {
 
 async function asyncCall() {
   console.log("calling");
+  // 予想される結果: "calling"
   const result = await resolveAfter2Seconds();
   console.log(result);
   // 予想される結果: "resolved"

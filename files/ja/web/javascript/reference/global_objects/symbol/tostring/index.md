@@ -3,7 +3,7 @@ title: Symbol.prototype.toString()
 short-title: toString()
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/toString
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`toString()`** メソッドは、指定された {{jsxref("Symbol")}} オブジェクトを表す文字列を返します。
@@ -15,13 +15,13 @@ console.log(Symbol("desc").toString());
 // 予想される結果: "Symbol(desc)"
 
 console.log(Symbol.iterator.toString());
-// 予想される結果: "Symbol(Symbol.iterator)
+// 予想される結果: "Symbol(Symbol.iterator)"
 
 console.log(Symbol.for("foo").toString());
 // 予想される結果: "Symbol(foo)"
 
-// console.log(Symbol('foo') + 'bar');
-// 予想される結果: Error: Can't convert symbol to string
+console.log(Symbol("foo") + "bar");
+// 予想される結果 (Firefox): TypeError: can't convert symbol to string
 ```
 
 ## 構文

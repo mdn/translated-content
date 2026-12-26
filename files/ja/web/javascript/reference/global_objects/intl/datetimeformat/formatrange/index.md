@@ -3,7 +3,7 @@ title: Intl.DateTimeFormat.prototype.formatRange()
 short-title: formatRange()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatRange
 l10n:
-  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`formatRange()`** は {{jsxref("Intl.DateTimeFormat")}} インスタンスのメソッドで、この `Intl.DateTimeFormat` オブジェクトがインスタンス化されたときに提供されたロケールとオプションに基づいて、もっとも簡明な方法で日時の範囲を書式化します。
@@ -24,11 +24,11 @@ const endDate = new Date(Date.UTC(2008, 0, 10, 11, 0, 0));
 
 const dateTimeFormat = new Intl.DateTimeFormat("en", options1);
 console.log(dateTimeFormat.formatRange(startDate, endDate));
-// 予想される結果: "Wednesday, January 10, 2007 – Thursday, January 10, 2008"
+// 予想される結果 (UTC): "Wednesday, January 10, 2007 – Thursday, January 10, 2008"
 
 const dateTimeFormat2 = new Intl.DateTimeFormat("en", options2);
 console.log(dateTimeFormat2.formatRange(startDate, endDate));
-// 予想される結果: "1/10/07 – 1/10/08"
+// 予想される結果 (UTC): "1/10/07 – 1/10/08"
 ```
 
 ## 構文

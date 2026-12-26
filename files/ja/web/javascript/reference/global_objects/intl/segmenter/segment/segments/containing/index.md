@@ -3,7 +3,7 @@ title: Segments.prototype.containing()
 short-title: containing()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments/containing
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`containing()`** は [`Segments`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments) インスタンスのメソッドで、指定されたインデックスにあるコード単位を含む文字列内の区間を記述するオブジェクトを返します。
@@ -18,7 +18,7 @@ const segments = segmenterFr.segment(string);
 
 console.log(segments.containing(5));
 // 予想される結果:
-// Object {segment: 'ma', index: 4, input: 'Que ma joie demeure', isWordLike: true}
+// Object { segment: "ma", index: 4, input: "Que ma joie demeure", isWordLike: true }
 ```
 
 ## 構文

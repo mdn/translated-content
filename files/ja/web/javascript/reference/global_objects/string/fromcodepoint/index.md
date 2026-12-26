@@ -3,7 +3,7 @@ title: String.fromCodePoint()
 short-title: fromCodePoint()
 slug: Web/JavaScript/Reference/Global_Objects/String/fromCodePoint
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`String.fromCodePoint()`** 静的メソッドは指定されたコードポイントの並びを使って生成された文字列を返します。
@@ -12,7 +12,7 @@ l10n:
 
 ```js interactive-example
 console.log(String.fromCodePoint(9731, 9733, 9842, 0x2f804));
-// 予想される結果: "☃★♲你"
+// 予想される結果: "☃★♲你"
 ```
 
 ## 構文

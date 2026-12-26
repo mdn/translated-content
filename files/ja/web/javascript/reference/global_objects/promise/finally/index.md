@@ -3,7 +3,7 @@ title: Promise.prototype.finally()
 short-title: finally()
 slug: Web/JavaScript/Reference/Global_Objects/Promise/finally
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`finally()`** は {{jsxref("Promise")}} インスタンスのメソッドで、プロミスが決定したとき（履行されたか拒否されたかのどちらか）に呼び出される関数を準備します。直ちにもう一つの {{jsxref("Promise")}} オブジェクトを返すため、プロミスの他のメソッドを[連鎖](/ja/docs/Web/JavaScript/Guide/Using_promises#連鎖)呼び出しすることができます。
@@ -26,12 +26,15 @@ function checkMail() {
 checkMail()
   .then((mail) => {
     console.log(mail);
+    // 予想される結果（履行された場合）: "Mail has arrived"
   })
   .catch((err) => {
     console.error(err);
+    // 予想される結果（拒否された場合）: Error: Failed to arrive
   })
   .finally(() => {
     console.log("Experiment completed");
+    // 予想される結果: "Experiment completed"
   });
 ```
 

@@ -3,7 +3,7 @@ title: String.prototype.trim()
 short-title: trim()
 slug: Web/JavaScript/Reference/Global_Objects/String/trim
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`trim()`** は {{jsxref("String")}} 値のメソッドで、この文字列の両端からホワイトスペースを取り除き、元の文字列を変更せずに新しい文字列を返します。
@@ -16,10 +16,10 @@ l10n:
 const greeting = "   Hello world!   ";
 
 console.log(greeting);
-// 予想される結果: "   Hello world!   ";
+// 予想される結果: "   Hello world!   "
 
 console.log(greeting.trim());
-// 予想される結果: "Hello world!";
+// 予想される結果: "Hello world!"
 ```
 
 ## 構文

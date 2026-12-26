@@ -2,7 +2,7 @@
 title: 文字クラス
 slug: Web/JavaScript/Guide/Regular_expressions/Character_classes
 l10n:
-  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 文字クラスは、文字や数字の区別など、文字の種類を区別します。
@@ -13,12 +13,12 @@ l10n:
 const chessStory = "He played the King in a8 and she moved her Queen in c2.";
 const regexpCoordinates = /\w\d/g;
 console.log(chessStory.match(regexpCoordinates));
-// 予想される結果: Array [ 'a8', 'c2']
+// 予想される結果: Array ["a8", "c2"]
 
 const moods = "happy 🙂, confused 😕, sad 😢";
 const regexpEmoticons = /[\u{1F600}-\u{1F64F}]/gu;
 console.log(moods.match(regexpEmoticons));
-// 予想される結果: Array ['🙂', '😕', '😢']
+// 予想される結果: Array ["🙂", "😕", "😢"]
 ```
 
 ## 種類
@@ -51,7 +51,7 @@ console.log(moods.match(regexpEmoticons));
           例えば、 <code>[\w-]</code> は <code>[A-Za-z0-9_-]</code> と同じです。どちらも "brisket" の "b"、 "chop" の "c"、 "non-profit" の "n" に一致します。
         </p>
         <p>
-          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets"><code>unicodeSets</code></a> フラグ (<code>v</code>) が有効な場合、文字クラスにはいくつかの機能が追加されます。詳しくは<a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class">文字クラス</a>参照を参照してください。
+          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets"><code>unicodeSets</code></a> フラグ (<code>v</code>) が有効な場合、文字クラスにはいくつかの機能が追加されます。詳しくは<a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class">文字クラス</a>リファレンスを参照してください。
         </p>
       </td>
     </tr>
@@ -82,7 +82,7 @@ console.log(moods.match(regexpEmoticons));
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Wildcard"><strong>ワイルドカード:</strong></a>
           改行文字 (<code>\n</code>、<code>\r</code>、<code>\u2028</code>、<code>\u2029</code>) を除くあらゆる 1 文字と一致します。
-          例えば、<code>/.y/</code> は "my" と "ay" に一致ますが、"yes make my day" の "yes" には一致しません。
+          例えば、<code>/.y/</code> は "my" と "ay" に一致しますが、"yes make my day" の "yes" には一致しません。
           <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/dotAll"><code>dotAll</code></a> フラグ (s) が有効な場合は、改行文字にも一致します。
           文字クラス内では <code>.</code> はその特別な意味を失い、文字通りの "." と一致します。
         </p>
@@ -306,7 +306,7 @@ console.table(aliceExcerpt.match(regexpWordStartingWithA));
 
 ### （Unicode 文字の）単語を探す
 
-単語を表すために、ラテンアルファベットではなく、 Unicode 文字の範囲を使用することができます。（つまり、ロシア語やアラビア語のような他の言語のテキストを扱うことができます。） Unicode の 「基本多言語面」には、世界中で使われているほとんどの文字が含まれており、それらの文字で書かれた単語にマッチするための文字クラスと範囲を利用できます。
+単語を表すために、ラテンアルファベットではなく、 Unicode 文字の範囲を使用することができます。（つまり、ロシア語やアラビア語のような他の言語のテキストを扱うことができます。） Unicode の 「基本多言語面」には、世界中で使われているほとんどの文字が含まれており、それらの文字で書かれた単語に一致させるための文字クラスと範囲を利用できます。
 
 ```js
 const nonEnglishText = "Приключения Алисы в Стране чудес";
