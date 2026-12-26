@@ -1,11 +1,10 @@
 ---
 title: SharedArrayBuffer.prototype.maxByteLength
+short-title: maxByteLength
 slug: Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer/maxByteLength
 l10n:
-  sourceCommit: 16bacf2194dc9e9ff6ee5bcc65316547cf88a8d9
+  sourceCommit: 48f29758dbe9036bd04baf519b8e35d1f989e532
 ---
-
-{{JSRef}}
 
 {{jsxref("SharedArrayBuffer")}} 인스턴스의 **`maxByteLength`** 접근자 속성은 `SharedArrayBuffer`의 크기 조절이 가능한 바이트 단위의 최대 길이를 반환합니다.
 
@@ -16,6 +15,8 @@ l10n:
 `SharedArrayBuffer` 값을 지정하지 않고 `SharedArrayBuffer`가 생성된 경우 이 속성은 `SharedArrayBuffer`의 {{jsxref("SharedArrayBuffer/byteLength", "byteLength")}}의 값과 같은 값을 반환합니다.
 
 ## 예제
+
+`SharedArrayBuffer`는 [보안 요구 사항](/ko/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer#security_requirements)을 충족하지 않으면 정의되지 않으므로, 이 예제는 콘솔이나 임의의 웹 페이지에서 바로 실행할 수 없다는 점에 유의하세요.
 
 ### maxByteLength 사용하기
 
