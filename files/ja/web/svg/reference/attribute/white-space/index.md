@@ -2,13 +2,13 @@
 title: white-space
 slug: Web/SVG/Reference/Attribute/white-space
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08c4c817bd7
+  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
 ---
 
-**`white-space`** は SVG の属性で、テキスト内の{{Glossary("whitespace", "ホワイトスペース")}}をどのように扱うかを指定します。これには、要素内のホワイトスペースを折りたたむかどうかと方法、および強制されないソフトラップの機会で行を折り返すかどうかが含まれます。
+**`white-space`** は SVG の属性で、テキスト内の{{Glossary("whitespace", "ホワイトスペース")}}をどのように扱うかを指定します。要素内のホワイトスペースを折りたたむかどうかとその方法、および、明示的な改行以外の位置で行を折り返すかどうかを指定します。
 
 > [!NOTE]
-> プレゼンテーション属性である `white-space` には、対応する CSS プロパティ {{cssxref("white-space")}} があります。両方が指定されている場合は、CSS プロパティが優先されます。
+> `white-space` はプレゼンテーション属性なので、対応する CSS プロパティ {{cssxref("white-space")}} があります。両方が指定されている場合は、CSS プロパティが優先されます。
 
 ## 使用上の注意
 
@@ -23,7 +23,7 @@ l10n:
       <td><code>normal</code></td>
     </tr>
     <tr>
-      <th scope="row">アニメーション可能</th>
+      <th scope="row">アニメーション</th>
       <td>不可</td>
     </tr>
   </tbody>
