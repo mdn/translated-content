@@ -2,7 +2,7 @@
 title: not
 slug: Web/XML/XPath/Reference/Functions/not
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
 `not` 関数は式を論理値として評価し、その逆の値を返します。
@@ -29,15 +29,15 @@ false と評価できる式に対しては true を返し、true と評価でき
 
   ```xml
   <xsl:for-each match="//a[not(@name and @name = 'badname')]">
-    <!-- iterates over any <a> element in the document, that
-          either has no 'name' attribute at all, or it has one,
-          but its value is not "badname". -->
+    <!-- 文書内の <a> 要素を反復処理します。
+          'name' 属性をまったく持たないか、
+          持っていてもその値が "badname" ではありません。 -->
   </xsl:template>
   ```
 
 ## 仕様書
 
-[XPath 1.0 4.3](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-not)
+[XPath 1.0 4.3](https://www.w3.org/TR/xpath-10/#function-not)<sup>(英語)</sup>
 
 ## Gecko の対応
 

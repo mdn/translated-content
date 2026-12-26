@@ -2,7 +2,7 @@
 title: round
 slug: Web/XML/XPath/Reference/Functions/round
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
 `round` 関数は、与えられた数値に最も近い整数を返します。
@@ -20,15 +20,15 @@ round( decimal )
 
 ### 返値
 
-`decimal` よりも小さいか、大きいか、等しい、最も近い整数。
+`decimal` より小さいか、大きいか、等しい最も近い整数です。
 
 ## 解説
 
-- \-0.5 は負のゼロに丸められます。 0.4 は正のゼロに丸められます。
+- -0.5 は負のゼロに丸められます。0.4 は正のゼロに丸められます。
 
 ## 仕様書
 
-[XPath 1.0 4.4](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-round)
+[XPath 1.0 4.4](https://www.w3.org/TR/xpath-10/#function-round)<sup>(英語)</sup>
 
 ## Gecko の対応
 

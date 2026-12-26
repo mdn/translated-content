@@ -2,10 +2,10 @@
 title: floor
 slug: Web/XML/XPath/Reference/Functions/floor
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
-`floor` 関数は 10 進数の実数を評価し、その数以下の最も大きい整数を返します。
+`floor` 関数は十進数の実数を評価し、その数以下の最も大きい整数を返します。
 
 ## 構文
 
@@ -16,15 +16,15 @@ floor( number )
 ### 引数
 
 - `number`
-  - : 評価する 10 進数の実数。
+  - : 評価する十進数の実数。
 
 ### 返値
 
-`number` 以下の最も近い整数。
+`number` 以下の最も近い整数です。
 
 ## 仕様書
 
-[XPath 1.0 4.4](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-floor)
+[XPath 1.0 4.4](https://www.w3.org/TR/xpath-10/#function-floor)<sup>(英語)</sup>
 
 ## Gecko の対応
 
