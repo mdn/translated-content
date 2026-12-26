@@ -42,9 +42,9 @@ Pour gérer ces différents cas d'utilisation, {{Glossary("HTML")}} fournit diff
 
 ## Comment signaler une description informelle
 
-Dans certains manuels, à la première occurence d'un terme, celui-ci est placé en gras et défini immédiatement.
+Dans certains manuels, à la première occurrence d'un terme, celui-ci est placé en gras et défini immédiatement.
 
-On peut procéder de cette façon avec HTML. En revanche, HTML ne gère pas l'aspect visuel d'un document, uniquement son contenu. On utilisera l'élément {{HTMLElement("dfn")}} qui permet d'identifier la première occurence d'un terme. Attention, `<dfn>` enveloppe le terme à définir et pas sa définition (qui elle s'étend sur le paragraphe courant)&nbsp;:
+On peut procéder de cette façon avec HTML. En revanche, HTML ne gère pas l'aspect visuel d'un document, uniquement son contenu. On utilisera l'élément {{HTMLElement("dfn")}} qui permet d'identifier la première occurrence d'un terme. Attention, `<dfn>` enveloppe le terme à définir et pas sa définition (qui elle s'étend sur le paragraphe courant)&nbsp;:
 
 ```html
 <p>
@@ -58,7 +58,7 @@ On peut procéder de cette façon avec HTML. En revanche, HTML ne gère pas l'as
 
 ### Cas spécifique : les abréviations
 
-En ce qui concerne les abréviations, il est préférable [de les identifier séparement](/fr/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#abréviations) grâce à l'élément {{HTMLElement("abbr")}} afin que les lecteurs d'écrans puissent les utiliser correctement. Comme pour la définition d'un nouveau terme, une abréviation doit être définie lors de sa première apparition.
+En ce qui concerne les abréviations, il est préférable [de les identifier séparément](/fr/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features#abréviations) grâce à l'élément {{HTMLElement("abbr")}} afin que les lecteurs d'écrans puissent les utiliser correctement. Comme pour la définition d'un nouveau terme, une abréviation doit être définie lors de sa première apparition.
 
 ```html
 <p>
@@ -86,7 +86,7 @@ En ce qui concerne les abréviations, il est préférable [de les identifier sé
 </p>
 ```
 
-Les technologies d'assistance à la navigation pourront tirer parti de cet attribut pour fournir un texte alternatif pour un terme donné. `aria-describedby` peut être utilisé pour n'importe quelle balise contenant un mot-clé à définir (il n'est pas nécessaire que ce soit `<dfn>`). `aria-describedby` utilise un référence à l'[`id`](/fr/docs/Web/HTML/Reference/Global_attributes/id) de l'élément qui contient la description.
+Les technologies d'assistance à la navigation pourront tirer parti de cet attribut pour fournir un texte alternatif pour un terme donné. `aria-describedby` peut être utilisé pour n'importe quelle balise contenant un mot-clé à définir (il n'est pas nécessaire que ce soit `<dfn>`). `aria-describedby` utilise une référence à l'[`id`](/fr/docs/Web/HTML/Reference/Global_attributes/id) de l'élément qui contient la description.
 
 ## Comment construire une liste de descriptions
 
@@ -112,7 +112,7 @@ Voici un exemple simple qui dresse une liste de descriptions de plats&nbsp;:
   <dt>sukiyaki</dt>
   <dd>
     une spécialité japonaise à base de fines tranches de viande, de légumes, de
-    nouilles et qui est cuite dans un sauce soja et du saké
+    nouilles et qui est cuite dans une sauce soja et du saké
   </dd>
 
   <dt>chianti</dt>
@@ -121,7 +121,7 @@ Voici un exemple simple qui dresse une liste de descriptions de plats&nbsp;:
 ```
 
 > [!NOTE]
-> La structure de base qu'on voit dans cet exemple alterne les termes (`<dt>`) et leurs descriptions (`<dd>`). Si deux (ou plusieurs) termes apparaissent les uns à la suite des autres, la description qui suit s'appliquera à tout ces termes. Si deux (ou plusieurs) descriptions se suivent, elles s'appliqueront au dernier terme.
+> La structure de base qu'on voit dans cet exemple alterne les termes (`<dt>`) et leurs descriptions (`<dd>`). Si deux (ou plusieurs) termes apparaissent les uns à la suite des autres, la description qui suit s'appliquera à tous ces termes. Si deux (ou plusieurs) descriptions se suivent, elles s'appliqueront au dernier terme.
 
 ### Améliorer l'aspect visuel
 
