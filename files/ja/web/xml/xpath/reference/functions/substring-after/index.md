@@ -2,7 +2,7 @@
 title: substring-after
 slug: Web/XML/XPath/Reference/Functions/substring-after
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 7d55f113b5a05afe6ada6bb9b76bd3b0458f077d
 ---
 
 `substring-after` 関数は、与えられた文字列内で、与えられた部分文字列よりも後にある残りの部分を返します。
@@ -22,9 +22,9 @@ substring-after( haystack, needle )
 
 ### 返値
 
-文字列。
+文字列です。
 
-### 例
+## 例
 
 | XPath の例                     | 出力       |
 | ------------------------------ | ---------- |
@@ -35,7 +35,7 @@ substring-after( haystack, needle )
 
 ## 仕様書
 
-[XPath 1.0 4.2](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-substring-after)
+[XPath 1.0 4.2](https://www.w3.org/TR/xpath-10/#function-substring-after)<sup>(英語)</sup>
 
 ## Gecko の対応
 
