@@ -3,14 +3,10 @@ title: "`column-width` プロパティ (CSS)"
 short-title: column-width
 slug: Web/CSS/Reference/Properties/column-width
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: d1cf7346516383565b51a125c064ae3d5d893526
 ---
 
-**`column-width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、段組みレイアウトで理想的な段の幅を設定します。コンテナーは `column-width` の値よりも狭い段がないように、できるだけ多くの段を配置します。コンテナーの幅が指定された値よりも狭い場合、指定された幅よりも狭い単一の段になることがあります。
-
-このプロパティは様々な画面の大きさに合うレスポンシブデザインを作成するのに役立ちます。特に (優先度の高い) {{cssxref("column-count")}} プロパティがある場合、正確な段の幅を設定するには、すべての幅の値を指定する必要があります。横書きでは、これらは {{cssxref('width')}}, `column-width`, {{cssxref('column-gap')}}, {{cssxref('column-rule-width')}} です。
-
-{{cssxref("columns")}} 一括指定プロパティを使用すると、`column-width`、{{cssxref("column-count")}}、{{cssxref("column-height")}} の各プロパティ値を、単一の宣言で設定することができます。
+**`column-width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、段組みレイアウトにおける理想的な段の幅を設定します。
 
 {{InteractiveExample("CSS デモ: column-width")}}
 
@@ -65,14 +61,22 @@ column-width: revert-layer;
 column-width: unset;
 ```
 
-`column-width` プロパティは以下に挙げた値のうちの一つで指定します。
-
 ### 値
+
+このプロパティは、以下のいずれかの値で指定します。
 
 - {{cssxref("&lt;length&gt;")}}
   - : 段の最適な幅のヒントを与えます。実際の段の幅は指定された値と異なります。空間を埋める必要がある場合は広くなる可能性があり、利用可能な幅が狭すぎる場合は狭くなる可能性があります。この値は正の数だけで、そうでなければ宣言は無効になります。パーセント値も無効です。
 - `auto`
   - : 段の幅は {{cssxref("column-count")}} などの他の CSS プロパティによって決定されます。
+
+## 解説
+
+`column-width` プロパティは、段組みレイアウトにおける推奨される段の幅を指定します。コンテナーには、指定された `column-width` より狭い段を含めずに収まるだけの段数が配置されます。コンテナーの幅が指定された値より狭い場合、単一の段の幅は宣言された段の幅より狭くなります。
+
+このプロパティは、様々な画面サイズに合うレスポンシブデザインの作成に役立ちます。特に優先度を持つ {{cssxref("column-count")}} プロパティがある場合、正確な段の幅を得るには、関連するすべての長さの値を指定する必要があります。横書きの場合、それらは {{cssxref("width")}}、`column-width`、{{cssxref("column-gap")}}、{{cssxref("column-rule-width")}}です。
+
+`column-width` プロパティは、{{cssxref("column-height")}} プロパティおよび {{cssxref("column-count")}} プロパティとともに、一括指定の {{cssxref("columns")}} を使用して設定できます。
 
 ## 公式定義
 
