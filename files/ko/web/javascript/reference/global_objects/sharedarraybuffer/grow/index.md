@@ -1,11 +1,10 @@
 ---
 title: SharedArrayBuffer.prototype.grow()
+short-title: grow()
 slug: Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer/grow
 l10n:
-  sourceCommit: 509fde687ed349da8017a546f9cf094163f24844
+  sourceCommit: 48f29758dbe9036bd04baf519b8e35d1f989e532
 ---
-
-{{JSRef}}
 
 {{jsxref("SharedArrayBuffer")}} 인스턴스의 **`grow()`** 메서드는 `SharedArrayBuffer`를 바이트 단위의 명시된 크기까지 늘립니다.
 
@@ -36,6 +35,8 @@ grow(newLength)
 `grow()` 메서드는 `SharedArrayBuffer`가 [성장 가능](/ko/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer/growable)하며 새로운 크기가 `SharedArrayBuffer`의 {{jsxref("SharedArrayBuffer/maxByteLength", "maxByteLength")}}보다 작거나 같은 경우 `newLength` 매개변수로 지정된 크기까지 `SharedArrayBuffer`를 늘립니다. 새로운 바이트는 0으로 초기화됩니다.
 
 ## 예제
+
+`SharedArrayBuffer`는 [보안 요구 사항](/ko/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer#security_requirements)을 충족하지 않으면 정의되지 않으므로, 이 예제는 콘솔이나 임의의 웹 페이지에서 바로 실행할 수 없다는 점에 유의하세요.
 
 ### grow() 사용하기
 
