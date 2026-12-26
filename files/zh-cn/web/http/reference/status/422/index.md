@@ -1,5 +1,5 @@
 ---
-title: 422 Unprocessable Entity
+title: 422 Unprocessable Content
 slug: Web/HTTP/Reference/Status/422
 ---
 
@@ -11,7 +11,7 @@ HTTP 422 状态码表示服务器理解请求实体的内容类型，并且请�
 ## 状态码
 
 ```http
-422 Unprocessable Entity
+422 Unprocessable Content
 ```
 
 ## 规范

@@ -120,7 +120,7 @@ HTTP 回應狀態碼表示特定的 [HTTP](/zh-TW/docs/Web/HTTP) 請求是否已
   - : 伺服器拒絕使用茶壺沖泡咖啡的嘗試。
 - {{HTTPStatus(421, "421 Misdirected Request")}}
   - : 所發送的請求是針對無法產生回應的伺服器的。這可以由未配置為產生包含在請求 URI 中的方案和權限組合的回應的伺服器發送。
-- {{HTTPStatus(422, "422 Unprocessable Content")}}（{{Glossary("WebDAV")}}）
+- {{HTTPStatus(422, "422 Unprocessable Content")}}
   - : 請求格式良好，但由於語義錯誤而無法遵循。
 - {{HTTPStatus(423, "423 Locked")}}（{{Glossary("WebDAV")}}）
   - : 正在訪問的資源被鎖定。
