@@ -26,7 +26,7 @@ l10n:
 
 ### ArrayBuffers 전송하기
 
-`ArrayBuffer` 객체는 [Web Workers](/ko/docs/Web/API/Web_Workers_API) 혹은 [서비스 워커](/ko/docs/Web/API/Service_Worker_API), [structured clone algorithm](/ko/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) 사용과 같이 각기 다른 실행 문맥 간에 전송될 수 있습니다. 이는 {{domxref("Worker.postMessage()")}} 혹은 {{domxref("ServiceWorker.postMessage()")}} 호출에서 [전송 가능한 객체](/ko/docs/Web/API/Web_Workers_API/Transferable_objects)로 `ArrayBuffer`를 전달함으로서 처리될 수 있습니다. 순수한 JavaScript에서는 {{jsxref("ArrayBuffer/transfer", "transfer()")}} 혹은 {{jsxref("ArrayBuffer/transferToFixedLength", "transferToFixedLength()")}} 메서드를 사용하여 메모리 소유권을 하나의 `ArrayBuffer`에서 다른 `ArrayBuffer`로 이전할 수도 있습니다.
+`ArrayBuffer` 객체는 [Web Workers](/ko/docs/Web/API/Web_Workers_API) 혹은 [서비스 워커](/ko/docs/Web/API/Service_Worker_API), [structured clone algorithm](/ko/docs/Web/API/Web_Workers_API/Structured_clone_algorithm) 사용과 같이 각기 다른 실행 문맥 간에 전송될 수 있습니다. 이는 {{domxref("Worker.postMessage()")}} 혹은 {{domxref("ServiceWorker.postMessage()")}} 호출에서 [전송 가능한 객체](/ko/docs/Web/API/Web_Workers_API/Transferable_objects)로 `ArrayBuffer`를 전달함으로써 처리될 수 있습니다. 순수한 JavaScript에서는 {{jsxref("ArrayBuffer/transfer", "transfer()")}} 혹은 {{jsxref("ArrayBuffer/transferToFixedLength", "transferToFixedLength()")}} 메서드를 사용하여 메모리 소유권을 하나의 `ArrayBuffer`에서 다른 `ArrayBuffer`로 이전할 수도 있습니다.
 
 `ArrayBuffer`가 전송되면 원본은 더 이상 사용할 수 없게 되는 분리 상태가 됩니다. 어느 순간에든 실제로 메모리에 접근할 수 있는 `ArrayBuffer`의 복사본은 하나만 존재하게 됩니다. 분리된 버퍼는 다음과 같은 동작을 합니다.
 
