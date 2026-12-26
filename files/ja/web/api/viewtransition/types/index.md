@@ -3,7 +3,7 @@ title: "ViewTransition: types プロパティ"
 short-title: types
 slug: Web/API/ViewTransition/types
 l10n:
-  sourceCommit: 8f7fa9e7aef0399c7a7f8e5a20476a0c2f287640
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{APIRef("View Transition API")}}
@@ -27,59 +27,10 @@ l10n:
 ```html live-sample___basic_usage
 <p>これが私の初めてのコンテンツです。気に入っていただけるといいなぁ。</p>
 <div>
-  <button id="default">Default</button>
-  <button id="slide">Slide</button>
-  <button id="flip">Flip</button>
+  <button id="default">デフォルト</button>
+  <button id="slide">スライド</button>
+  <button id="flip">フリップ</button>
 </div>
-```
-
-#### JavaScript
-
-このスクリプトでは、ボタンと本文の参照を作成し、2 つの異なるコンテンツを2つの定数に格納するために使用します。
-
-```js live-sample___basic_usage
-const defaultBtn = document.getElementById("default");
-const slideBtn = document.getElementById("slide");
-const flipBtn = document.getElementById("flip");
-const content = document.querySelector("p");
-
-const first =
-  "これが私の初めてのコンテンツです。気に入っていただけるといいなぁ。";
-const second = "これが私の 2 つ目のコンテンツです。1 つ目より良いでしょう？";
-```
-
-次に、ボタンに `click` イベントのリスナーを追加します。ボタンがクリックされると、`changeContent()` 関数が実行されます。
-
-```js live-sample___basic_usage
-defaultBtn.addEventListener("click", changeContent);
-slideBtn.addEventListener("click", changeContent);
-flipBtn.addEventListener("click", changeContent);
-```
-
-最後に、`changeContent()` 関数を定義します。まず、{{domxref("Document.startViewTransition", "startViewTransition()")}} メソッドを呼び出してコンテンツを更新し、トランジションが始まるようにします。そして、返された `ViewTransition` オブジェクトを `vt` という定数に格納します。`startViewTransition()` 内では、`update` コールバックが、段落の `textContent` が `first` の文字列と等しいかどうかを調べます。等しい場合は、`second` の文字列に設定します。等しくない場合は、`first` の文字列に設定します。
-
-`changeContent()` 関数の後半では、`click` イベントの対象となる要素の値を調べます。
-
-- 「スライド」ボタンの場合は、`vt.types.add("slide")` を使用して、アクティブなビュー遷移の型に `slide` 型を追加します。
-- 「Flip」ボタンの場合は、`vt.types.add("flip")` を使用して、アクティブなビュー遷移の型に `flip` 型を追加します。
-- 「デフォルト」ボタンが押された場合は、何らかの処理を行いません。この場合、デフォルトのビュー遷移であるクロスフェードアニメーションを使用します。
-
-```js live-sample___basic_usage
-function changeContent(e) {
-  const vt = document.startViewTransition({
-    update() {
-      content.textContent === first
-        ? (content.textContent = second)
-        : (content.textContent = first);
-    },
-  });
-
-  if (e.target === slideBtn) {
-    vt.types.add("slide");
-  } else if (e.target === flipBtn) {
-    vt.types.add("flip");
-  }
-}
 ```
 
 #### CSS
@@ -184,11 +135,60 @@ html:active-view-transition-type(flip) {
 }
 ```
 
+#### JavaScript
+
+このスクリプトでは、ボタンと本文の参照を作成し、2 つの異なるコンテンツを 2 つの定数に格納します。
+
+```js live-sample___basic_usage
+const defaultBtn = document.getElementById("default");
+const slideBtn = document.getElementById("slide");
+const flipBtn = document.getElementById("flip");
+const content = document.querySelector("p");
+
+const first =
+  "これが私の初めてのコンテンツです。気に入っていただけるといいなぁ。";
+const second = "これが私の 2 つ目のコンテンツです。1 つ目より良いでしょう？";
+```
+
+次に、ボタンに `click` イベントリスナーを追加します。ボタンがクリックされると、`changeContent()` 関数が実行されます。
+
+```js live-sample___basic_usage
+defaultBtn.addEventListener("click", changeContent);
+slideBtn.addEventListener("click", changeContent);
+flipBtn.addEventListener("click", changeContent);
+```
+
+最後に、`changeContent()` 関数を定義します。まず、{{domxref("Document.startViewTransition", "startViewTransition()")}} メソッドを呼び出してコンテンツを更新し、遷移を開始し、返された `ViewTransition` オブジェクトを `vt` に格納します。`startViewTransition()` 内では、`update` コールバックが段落の `textContent` が `first` の文字列と等しいかを調べます。等しい場合は `second` の文字列に設定し、等しくない場合は `first` の文字列に設定します。
+
+`changeContent()` 関数の後半では、`click` イベントの対象となる要素を調べます。
+
+- 「スライド」ボタンの場合は、`vt.types.add("slide")` を使用して、アクティブなビュー遷移の型に `slide` 型を追加します。
+- 「フリップ」ボタンの場合は、`vt.types.add("flip")` を使用して、アクティブなビュー遷移の型に `flip` 型を追加します。
+- 「デフォルト」ボタンが押された場合は、何もしません。この場合、デフォルトのビュー遷移であるクロスフェードアニメーションを使用します。
+
+```js live-sample___basic_usage
+function changeContent(e) {
+  const vt = document.startViewTransition({
+    update() {
+      content.textContent === first
+        ? (content.textContent = second)
+        : (content.textContent = first);
+    },
+  });
+
+  if (e.target === slideBtn) {
+    vt.types.add("slide");
+  } else if (e.target === flipBtn) {
+    vt.types.add("flip");
+  }
+}
+```
+
 #### 結果
 
 この例は次のように表示されます。
 
-{{EmbedLiveSample("basic-usage", "100%", 200)}}
+{{EmbedLiveSample("basic_usage", "100%", 200)}}
 
 それぞれのボタンをクリックしてみて、DOM の変更内容はどの場合でも同じですが、アニメーションが異なることに注目してください。これは、どのボタンが押されたかによって異なる遷移型が設定されているためです（"Default" の場合は遷移型が設定されません）。
 

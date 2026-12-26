@@ -3,7 +3,7 @@ title: "Window: pageshow イベント"
 short-title: pageshow
 slug: Web/API/Window/pageshow_event
 l10n:
-  sourceCommit: 76bec44d5e9842f9ce4789303b989c36fd708cb8
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{APIRef("HTML DOM")}}
@@ -31,24 +31,23 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} のようなメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
 ```js-nolint
 addEventListener("pageshow", (event) => { })
+```
 
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
 onpageshow = (event) => { }
 ```
 
 ## イベント型
 
-{{domxref("HashChangeEvent")}} です。 {{domxref("Event")}} を継承しています。
+{{domxref("PageTransitionEvent")}} です。{{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("PageTransitionEvent")}}
-
-## イベントプロパティ
-
-- {{domxref("PageTransitionEvent.persisted")}} {{ReadOnlyInline}}
-  - : Indicates if the document is loading from a cache.
 
 ## イベントハンドラーの別名
 
@@ -62,6 +61,15 @@ onpageshow = (event) => { }
 
 この例は配列 `events` の中に列挙されたイベントのイベントハンドラーを設定します。ハンドラーである `eventLogger()` は、発生したイベントの種類と、 {{domxref("PageTransitionEvent.persisted", "persisted")}} フラグの値を `pageshow` および `pagehide` イベントの場合に含めてコンソールに出力します。
 
+### HTML
+
+```html
+<p>
+  コンソールを開き、このページに出入りしたときの出力を見てください。
+  このタブに新しいページを読み込んだり、履歴で前後に移動したりして、イベントのログへの出力を見てください。
+</p>
+```
+
 ### JavaScript
 
 ```js
@@ -72,25 +80,16 @@ const eventLogger = (event) => {
     case "pagehide":
     case "pageshow": {
       let isPersisted = event.persisted ? "persisted" : "not persisted";
-      console.log(`Event: ${event.type} - ${isPersisted}`);
+      console.log(`イベント: ${event.type} - ${isPersisted}`);
       break;
     }
     default:
-      console.log(`Event: ${event.type}`);
+      console.log(`イベント: ${event.type}`);
       break;
   }
 };
 
 events.forEach((eventName) => window.addEventListener(eventName, eventLogger));
-```
-
-### HTML
-
-```html
-<p>
-  コンソールを開き、このページに出入りしたときの出力を見てください。
-  このタブに新しいページを読み込んだり、履歴で前後に移動したりして、イベントのログへの出力を見てください。
-</p>
 ```
 
 ### 結果

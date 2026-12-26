@@ -3,7 +3,7 @@ title: "SpeechSynthesis: getVoices() メソッド"
 short-title: getVoices()
 slug: Web/API/SpeechSynthesis/getVoices
 l10n:
-  sourceCommit: b5437b737639d6952d18b95ebd1045ed73e4bfa7
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{APIRef("Web Speech API")}}
@@ -25,6 +25,12 @@ getVoices()
 {{domxref("SpeechSynthesisVoice")}} オブジェクトのリスト（配列）です。
 
 ## 例
+
+### HTML
+
+```html
+<select id="voiceSelect"></select>
+```
 
 ### JavaScript
 
@@ -57,12 +63,6 @@ if (
 ) {
   speechSynthesis.onvoiceschanged = populateVoiceList;
 }
-```
-
-### HTML
-
-```html
-<select id="voiceSelect"></select>
 ```
 
 {{EmbedLiveSample("例", 400, 25)}}
