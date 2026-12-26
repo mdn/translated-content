@@ -3,10 +3,10 @@ title: "Element: mouseenter イベント"
 short-title: mouseenter
 slug: Web/API/Element/mouseenter_event
 l10n:
-  sourceCommit: 5b20f5f4265f988f80f513db0e4b35c7e0cd70dc
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("UI Events")}}
 
 **`mouseenter`** イベントは、ポインティングデバイス（ふつうはマウス）のホットスポットが最初にイベントが発行された要素の中に移動したときにその要素 ({{domxref("Element")}}) に発行されます。
 
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("mouseenter", (event) => {});
+```js-nolint
+addEventListener("mouseenter", (event) => { })
+```
 
-onmouseenter = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onmouseenter = (event) => { }
 ```
 
 ## イベント型
@@ -28,64 +32,13 @@ onmouseenter = (event) => {};
 
 {{InheritanceDiagram("MouseEvent")}}
 
-## イベントプロパティ
-
-_親である {{domxref("UIEvent")}} および {{domxref("Event")}} から継承したプロパティもあります_。
-
-- {{domxref("MouseEvent.altKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>alt</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.button")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに押されていたボタンの番号です（もしあれば）。
-- {{domxref("MouseEvent.buttons")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに押されていたボタンです（もしあれば）。
-- {{domxref("MouseEvent.clientX")}} {{ReadOnlyInline}}
-  - : [ビューポート座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#ビューポート)におけるマウスポインターの X 座標です。
-- {{domxref("MouseEvent.clientY")}} {{ReadOnlyInline}}
-  - : [ビューポート座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#ビューポート)におけるマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.ctrlKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>control</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.layerX")}} {{Non-standard_inline}} {{ReadOnlyInline}}
-  - : このイベントの現在のレイヤーにおける相対の水平座標を返します。
-- {{domxref("MouseEvent.layerY")}} {{Non-standard_inline}} {{ReadOnlyInline}}
-  - : このイベントの現在のレイヤーにおける相対の垂直座標を返します。
-- {{domxref("MouseEvent.metaKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>meta</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.movementX")}} {{ReadOnlyInline}}
-  - : 前回の {{domxref("Element/mousemove_event", "mousemove")}} イベントの位置から相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.movementY")}} {{ReadOnlyInline}}
-  - : 前回の {{domxref("Element/mousemove_event", "mousemove")}} イベントの位置から相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.offsetX")}} {{ReadOnlyInline}}
-  - : 対象ノードのパディング辺からの相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.offsetY")}} {{ReadOnlyInline}}
-  - : 対象ノードのパディング辺からの相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.pageX")}} {{ReadOnlyInline}}
-  - : 文書全体からの相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.pageY")}} {{ReadOnlyInline}}
-  - : 文書全体からの相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.relatedTarget")}} {{ReadOnlyInline}}
-  - : もしあれば、イベントの副ターゲットです。
-- {{domxref("MouseEvent.screenX")}} {{ReadOnlyInline}}
-  - : [スクリーン座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#スクリーン)におけるマウスポインターの X 座標です。
-- {{domxref("MouseEvent.screenY")}} {{ReadOnlyInline}}
-  - : [スクリーン座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#スクリーン)におけるマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.shiftKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>shift</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.mozInputSource")}} {{non-standard_inline()}} {{ReadOnlyInline}}
-  - : イベントを発生させた機器の種類（`MOZ_SOURCE_*` 定数のいずれか）。
-    これにより、例えばマウスイベントが実際のマウスによって生成されたのか、タッチイベントによって生成されたのかを判断することができます（これはイベントに関連付けられた座標を解釈する精度に影響するかもしれません）。
-- {{domxref("MouseEvent.webkitForce")}} {{non-standard_inline()}} {{ReadOnlyInline}}
-  - : クリックしたときに適用された圧力です。
-- {{domxref("MouseEvent.x")}} {{ReadOnlyInline}}
-  - : {{domxref("MouseEvent.clientX")}} の別名です。
-- {{domxref("MouseEvent.y")}} {{ReadOnlyInline}}
-  - : {{domxref("MouseEvent.clientY")}} の別名です。
-
 ## 使用上の注意
 
-`mouseenter` は {{domxref("Element/mouseover_event", "mouseover")}} と似ていますが、[バブリング](/ja/docs/Web/API/Event/bubbles)しない点と、ポインターが子孫の物理的な空間から自分自身の物理的な空間に移動したときに、子孫には送信されない点が異なります。
+`mouseenter` は {{domxref("Element/mouseover_event", "mouseover")}} と似ていますが、[バブリング](/ja/docs/Web/API/Event/bubbles)しない点と、ポインターが子孫の物理的な空間から自分自身の物理的な空間に移動したときに、子孫には送信されない点が異なります。これ以外は、同じ状況における enter イベントと over イベントは、適切な場合に同時に配信されます。
 
 #### `mouseenter` イベントの動作
 
+これは、パディングやマージンのない 4 つの同心円状の div が受け取る mouseenter イベントを示しており、すべてのイベントが同時に発生します。
 ![mouseenter の動作図](mouseenter.png)
 要素の階層に入った場合、それぞれの要素に 1 つずつ `mouseenter` が送信されます。ここでポインターがテキストに達した時、階層の 4 つの要素に 4 つのイベントが送信されます。
 
@@ -124,7 +77,7 @@ DOM ツリーの最も深い要素に 1 つの `mouseover` イベントが送信
 #mouseTarget {
   box-sizing: border-box;
   width: 15rem;
-  border: 1px solid #333;
+  border: 1px solid #333333;
 }
 ```
 
@@ -143,7 +96,7 @@ mouseTarget.addEventListener("mouseenter", (e) => {
 });
 
 mouseTarget.addEventListener("mouseleave", (e) => {
-  mouseTarget.style.border = "1px solid #333";
+  mouseTarget.style.border = "1px solid #333333";
   leaveEventCount++;
   addListItem(`This is mouseleave event ${leaveEventCount}.`);
 });
@@ -187,3 +140,4 @@ function addListItem(text) {
 - {{domxref("Element/mouseout_event", "mouseout")}}
 - {{domxref("Element/mouseleave_event", "mouseleave")}}
 - {{domxref("Element/contextmenu_event", "contextmenu")}}
+- {{domxref("Element/pointerenter_event", "pointerenter")}}

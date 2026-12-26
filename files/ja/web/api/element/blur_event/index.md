@@ -3,16 +3,16 @@ title: "Element: blur イベント"
 short-title: blur
 slug: Web/API/Element/blur_event
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("UI Events")}}
 
 **`blur`** イベントは、要素がフォーカスを失ったときに発生します。このイベントはバブリングしませんが、続いて発生する関連する {{domxref("Element/focusout_event", "focusout")}} イベントはバブリングします。
 
 要素は他の要素が選択されるとフォーカスを失います。
 また、`hidden`のようなフォーカスを許可しないスタイルが適用された場合や、文書から要素が除去された場合もフォーカスを失います。どちらの場合も、フォーカスは `body` 要素（ビューポート）へ移動します。
-なお、フォーカスされた要素が文書から除去された場合には `blur` は発生しないことに注意してください。
+ブラウザーによって、フォーカスされた要素が文書から除去された場合の動作は異なります。Chromium ベースのブラウザーでは、フォーカスされた要素を除去すると `blur` イベントが発行されますが、Firefox では発行されません。
 
 <!-- Prior to FF110 elements did not lose focus if the style changed to hidden (say) -->
 
@@ -22,26 +22,23 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("blur", (event) => {});
+```js-nolint
+addEventListener("blur", (event) => { })
+```
 
-onblur = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onblur = (event) => { }
 ```
 
 ## イベント型
 
-{{domxref("FocusEvent")}} です。 {{domxref("Event")}} を継承しています。
+{{domxref("FocusEvent")}} です。{{domxref("UIEvent")}} および {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("FocusEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("UIEvent")}} および間接的に {{domxref("Event")}} から継承したプロパティもあります_。
-
-- {{domxref("FocusEvent.relatedTarget")}}
-  - : もしあれば、フォーカスを受け取った要素。
 
 ## 例
 

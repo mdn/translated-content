@@ -3,23 +3,29 @@ title: "Element: mouseout イベント"
 short-title: mouseout
 slug: Web/API/Element/mouseout_event
 l10n:
-  sourceCommit: 5b20f5f4265f988f80f513db0e4b35c7e0cd70dc
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("UI Events")}}
 
 **`mouseout`** イベントは、ポインティングデバイス（ふつうはマウス）を使ってカーソルを移動させ、要素やその子の中からカーソルが出たときに、その要素 ({{domxref("Element")}}) に発行されます。
 
 `mouseout` は、カーソルが子要素に入った場合にも要素に配信されますが、これは子要素が要素の可視領域を覆い隠すためです。
 
+対象要素に子要素がある場合、マウスがこれらの要素の境界を移動するときにも、対象要素自体だけでなく `mouseout` イベントや `mouseover` イベントが発生します。通常は、子要素への移動の影響を受けないため、{{domxref("Element/mouseenter_event", "mouseenter")}} イベントや {{domxref("Element/mouseleave_event", "mouseleave")}} イベントの動作の方が理にかなっています。
+
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("mouseout", (event) => {});
+```js-nolint
+addEventListener("mouseout", (event) => { })
+```
 
-onmouseout = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onmouseout = (event) => { }
 ```
 
 ## イベント型
@@ -27,58 +33,6 @@ onmouseout = (event) => {};
 {{domxref("MouseEvent")}} です。 {{domxref("UIEvent")}} および {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("MouseEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("UIEvent")}} および {{domxref("Event")}} から継承したプロパティもあります_。
-
-- {{domxref("MouseEvent.altKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>alt</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.button")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに押されていたボタンの番号です（もしあれば）。
-- {{domxref("MouseEvent.buttons")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに押されていたボタンです（もしあれば）。
-- {{domxref("MouseEvent.clientX")}} {{ReadOnlyInline}}
-  - : [ビューポート座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#ビューポート)におけるマウスポインターの X 座標です。
-- {{domxref("MouseEvent.clientY")}} {{ReadOnlyInline}}
-  - : [ビューポート座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#ビューポート)におけるマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.ctrlKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>control</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.layerX")}} {{Non-standard_inline}} {{ReadOnlyInline}}
-  - : このイベントの現在のレイヤーにおける相対の水平座標を返します。
-- {{domxref("MouseEvent.layerY")}} {{Non-standard_inline}} {{ReadOnlyInline}}
-  - : このイベントの現在のレイヤーにおける相対の垂直座標を返します。
-- {{domxref("MouseEvent.metaKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>meta</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.movementX")}} {{ReadOnlyInline}}
-  - : 前回の {{domxref("Element/mousemove_event", "mousemove")}} イベントの位置から相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.movementY")}} {{ReadOnlyInline}}
-  - : 前回の {{domxref("Element/mousemove_event", "mousemove")}} イベントの位置から相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.offsetX")}} {{ReadOnlyInline}}
-  - : 対象ノードのパディング辺からの相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.offsetY")}} {{ReadOnlyInline}}
-  - : 対象ノードのパディング辺からの相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.pageX")}} {{ReadOnlyInline}}
-  - : 文書全体からの相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.pageY")}} {{ReadOnlyInline}}
-  - : 文書全体からの相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.relatedTarget")}} {{ReadOnlyInline}}
-  - : もしあれば、イベントの副ターゲットです。
-- {{domxref("MouseEvent.screenX")}} {{ReadOnlyInline}}
-  - : [スクリーン座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#スクリーン)におけるマウスポインターの X 座標です。
-- {{domxref("MouseEvent.screenY")}} {{ReadOnlyInline}}
-  - : [スクリーン座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#スクリーン)におけるマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.shiftKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>shift</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.mozInputSource")}} {{non-standard_inline()}} {{ReadOnlyInline}}
-  - : イベントを発生させた機器の種類（`MOZ_SOURCE_*` 定数のいずれか）。
-    これにより、例えばマウスイベントが実際のマウスによって生成されたのか、タッチイベントによって生成されたのかを判断することができます（これはイベントに関連付けられた座標を解釈する精度に影響するかもしれません）。
-- {{domxref("MouseEvent.webkitForce")}} {{non-standard_inline()}} {{ReadOnlyInline}}
-  - : クリックしたときに適用された圧力です。
-- {{domxref("MouseEvent.x")}} {{ReadOnlyInline}}
-  - : {{domxref("MouseEvent.clientX")}} の別名です。
-- {{domxref("MouseEvent.y")}} {{ReadOnlyInline}}
-  - : {{domxref("MouseEvent.clientY")}} の別名です。
 
 ## 例
 
@@ -107,34 +61,26 @@ const test = document.getElementById("test");
 
 // マウスが <ul> を出るとリストを一時的に紫色にします
 // ときに 1 度だけ実行されます
-test.addEventListener(
-  "mouseleave",
-  (event) => {
-    // mouseleave の対象を強調
-    event.target.style.color = "purple";
+test.addEventListener("mouseleave", (event) => {
+  // mouseleave の対象を強調
+  event.target.style.color = "purple";
 
-    // 少し待ってから色をリセット
-    setTimeout(() => {
-      event.target.style.color = "";
-    }, 1000);
-  },
-  false,
-);
+  // 少し待ってから色をリセット
+  setTimeout(() => {
+    event.target.style.color = "";
+  }, 1000);
+});
 
 // マウスが出ると <li> を一時的にオレンジ色にします
-test.addEventListener(
-  "mouseout",
-  (event) => {
-    // highlight the mouseout target
-    event.target.style.color = "orange";
+test.addEventListener("mouseout", (event) => {
+  // mouseout の対象を強調
+  event.target.style.color = "orange";
 
-    // 少し待ってから色をリセット
-    setTimeout(() => {
-      event.target.style.color = "";
-    }, 500);
-  },
-  false,
-);
+  // 少し待ってから色をリセット
+  setTimeout(() => {
+    event.target.style.color = "";
+  }, 500);
+});
 ```
 
 #### 結果
@@ -161,3 +107,4 @@ test.addEventListener(
 - {{domxref("Element/mouseenter_event", "mouseenter")}}
 - {{domxref("Element/mouseleave_event", "mouseleave")}}
 - {{domxref("Element/contextmenu_event", "contextmenu")}}
+- {{domxref("Element/pointerout_event", "pointerout")}}

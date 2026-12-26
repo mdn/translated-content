@@ -3,7 +3,7 @@ title: "Element: beforeinput イベント"
 short-title: beforeinput
 slug: Web/API/Element/beforeinput_event
 l10n:
-  sourceCommit: ac7f589f2471fde8e5ee910a7fbd8a4bff931140
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
 {{APIRef("UI Events")}}
@@ -19,17 +19,21 @@ DOM の **`beforeinput`** イベントは、{{HTMLElement("input")}} または {
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使うか、イベントハンドラープロパティを代入するかします。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
 ```js-nolint
 addEventListener("beforeinput", (event) => { })
+```
 
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
 onbeforeinput = (event) => { }
 ```
 
 ## イベント型
 
-{{domxref("InputEvent")}} です。{{domxref("Event")}} から継承しています。
+{{domxref("InputEvent")}} です。{{domxref("UIEvent")}} から継承しています。
 
 {{InheritanceDiagram("InputEvent")}}
 

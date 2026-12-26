@@ -3,24 +3,29 @@ title: "Element: mousedown イベント"
 short-title: mousedown
 slug: Web/API/Element/mousedown_event
 l10n:
-  sourceCommit: 5b20f5f4265f988f80f513db0e4b35c7e0cd70dc
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("UI Events")}}
 
 **`mousedown`** イベントは、ポインターが要素の中にあるときにポインティングデバイスのボタンが押下されたとき、その要素 ({{domxref("Element")}}) に発行されます。
 
-> [!NOTE]
-> {{domxref("Element/click_event", "click")}} イベントとの違いは、 `click` イベントが完全なクリック操作の後、つまり、同じ要素内でマウスのボタンが押されて離された後で発行されることです。 `mousedown` はボタンが最初に押された時点で発行されます。
+{{domxref("Element/click_event", "click")}} イベントとの違いは、 `click` イベントが完全なクリック操作の後、つまり、同じ要素内でマウスのボタンが押されて離された後で発行されることです。 `mousedown` はボタンが最初に押された時点で発行されます。
+
+これは、{{domxref("Element/pointerdown_event", "pointerdown")}} イベントとは動作が異なります。物理的なマウスを使用する場合、マウスのボタンが押下されるたびに `mousedown` イベントが発行されます。一方、`pointerdown` イベントは最初のボタン押下時にのみ発行され、後続のボタン押下では発行されません。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("mousedown", (event) => {});
+```js-nolint
+addEventListener("mousedown", (event) => { })
+```
 
-onmousedown = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onmousedown = (event) => { }
 ```
 
 ## イベント型
@@ -28,58 +33,6 @@ onmousedown = (event) => {};
 {{domxref("MouseEvent")}} です。 {{domxref("UIEvent")}} および {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("MouseEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("UIEvent")}} および {{domxref("Event")}} から継承したプロパティもあります_。
-
-- {{domxref("MouseEvent.altKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>alt</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.button")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに押されていたボタンの番号です（もしあれば）。
-- {{domxref("MouseEvent.buttons")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに押されていたボタンです（もしあれば）。
-- {{domxref("MouseEvent.clientX")}} {{ReadOnlyInline}}
-  - : [ビューポート座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#ビューポート)におけるマウスポインターの X 座標です。
-- {{domxref("MouseEvent.clientY")}} {{ReadOnlyInline}}
-  - : [ビューポート座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#ビューポート)におけるマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.ctrlKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>control</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.layerX")}} {{Non-standard_inline}} {{ReadOnlyInline}}
-  - : このイベントの現在のレイヤーにおける相対の水平座標を返します。
-- {{domxref("MouseEvent.layerY")}} {{Non-standard_inline}} {{ReadOnlyInline}}
-  - : このイベントの現在のレイヤーにおける相対の垂直座標を返します。
-- {{domxref("MouseEvent.metaKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>meta</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.movementX")}} {{ReadOnlyInline}}
-  - : 前回の {{domxref("Element/mousemove_event", "mousemove")}} イベントの位置から相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.movementY")}} {{ReadOnlyInline}}
-  - : 前回の {{domxref("Element/mousemove_event", "mousemove")}} イベントの位置から相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.offsetX")}} {{ReadOnlyInline}}
-  - : 対象ノードのパディング辺からの相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.offsetY")}} {{ReadOnlyInline}}
-  - : 対象ノードのパディング辺からの相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.pageX")}} {{ReadOnlyInline}}
-  - : 文書全体からの相対的なマウスポインターの X 座標です。
-- {{domxref("MouseEvent.pageY")}} {{ReadOnlyInline}}
-  - : 文書全体からの相対的なマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.relatedTarget")}} {{ReadOnlyInline}}
-  - : もしあれば、イベントの副ターゲットです。
-- {{domxref("MouseEvent.screenX")}} {{ReadOnlyInline}}
-  - : [スクリーン座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#スクリーン)におけるマウスポインターの X 座標です。
-- {{domxref("MouseEvent.screenY")}} {{ReadOnlyInline}}
-  - : [スクリーン座標](/ja/docs/Web/API/CSSOM_view_API/Coordinate_systems#スクリーン)におけるマウスポインターの Y 座標です。
-- {{domxref("MouseEvent.shiftKey")}} {{ReadOnlyInline}}
-  - : このマウスイベントが発行されたときに <kbd>shift</kbd> キーが押されていた場合は `true` を返します。
-- {{domxref("MouseEvent.mozInputSource")}} {{non-standard_inline()}} {{ReadOnlyInline}}
-  - : イベントを発生させた機器の種類（`MOZ_SOURCE_*` 定数のいずれか）。
-    これにより、例えばマウスイベントが実際のマウスによって生成されたのか、タッチイベントによって生成されたのかを判断することができます（これはイベントに関連付けられた座標を解釈する精度に影響するかもしれません）。
-- {{domxref("MouseEvent.webkitForce")}} {{non-standard_inline()}} {{ReadOnlyInline}}
-  - : クリックしたときに適用された圧力です。
-- {{domxref("MouseEvent.x")}} {{ReadOnlyInline}}
-  - : {{domxref("MouseEvent.clientX")}} の別名です。
-- {{domxref("MouseEvent.y")}} {{ReadOnlyInline}}
-  - : {{domxref("MouseEvent.clientY")}} の別名です。
 
 ## 例
 
@@ -105,3 +58,4 @@ _親である {{domxref("UIEvent")}} および {{domxref("Event")}} から継承
 - {{domxref("Element/mouseenter_event", "mouseenter")}}
 - {{domxref("Element/mouseleave_event", "mouseleave")}}
 - {{domxref("Element/contextmenu_event", "contextmenu")}}
+- {{domxref("Element/pointerdown_event", "pointerdown")}}

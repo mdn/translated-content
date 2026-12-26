@@ -3,29 +3,27 @@ title: "Element: input イベント"
 short-title: input
 slug: Web/API/Element/input_event
 l10n:
-  sourceCommit: 72ca3d725e3e56b613de3ac9727bd0d6d619c38a
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("UI Events")}}
 
-**`input`** イベントは、 {{HTMLElement("input")}}, {{HTMLElement("select")}}, {{HTMLElement("textarea")}} の各要素の値 (`value`) が、ユーザーのアクション（テキストボックスに入力したり、チェックボックスを調べるなど）を直接的な原因変更された際に発行されます。
+**`input`** イベントは、{{HTMLElement("input")}}、{{HTMLElement("select")}}、{{HTMLElement("textarea")}} の各要素の `value` が、テキストボックスへの入力やチェックボックスの選択など、ユーザーの操作を直接の結果として変更された際に発行されます。
 
 このイベントは、 {{domxref("HTMLElement.contentEditable", "contenteditable")}} を有効にした要素、 {{domxref("Document.designMode", "designMode")}} を有効にしたすべての要素にも適用されます。 `contenteditable` や `designMode` の場合、イベントのターゲットは*編集ホスト*です。これらのプロパティが複数の要素に適用された場合、編集ホストは親が編集可能ではない直近の祖先要素になります。
 
-`<input>` 要素が `type=checkbox` または `type=radio` 型であった場合、 [HTML Living Standard 仕様書](https://html.spec.whatwg.org/multipage/input.html#the-input-element:event-input-2)によれば、 `input` イベントはユーザーがコントロールの状態を変更するたびに発生することになっています。しかし、歴史的に常にそうなるとは限りません。互換性に注意するか、これらの種類の要素では、代わりに {{domxref("HTMLElement/change_event", "change")}} イベントを使用するようにするかしてください。
-
-{{htmlelement("textarea")}} およびテキスト入力を受け入れる {{htmlelement("input")}} 要素（`type=text`、`type=tel`、など）では、インターフェイスは {{DOMxRef("InputEvent")}} です。それ以外の場合は、インターフェイスは {{DOMxRef("Event")}} になります。
-
-`input` イベントは、要素の `value` の値が変化するたびに発生します。これは、 {{domxref("HTMLElement/change_event", "change")}} イベントが Enter キーが押されたり、選択肢から値が選択されたりするような、値が決定したときに発生するのとは異なります。 JavaScript でプログラムにより要素の `value` を変更した場合、`input` イベントは発行されないことに注意してください。
-
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("input", (event) => {});
+```js-nolint
+addEventListener("input", (event) => { })
+```
 
-oninput = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+oninput = (event) => { }
 ```
 
 ## イベント型
@@ -34,18 +32,25 @@ oninput = (event) => {};
 
 {{InheritanceDiagram("InputEvent")}}
 
-## イベントプロパティ
+> [!NOTE]
+> {{htmlelement("textarea")}} およびテキスト入力を受け入れる {{htmlelement("input")}} 要素（`type=text`、`type=tel`など）では、インターフェイスは {{DOMxRef("InputEvent")}} です。それ以外の場合は、インターフェイスは {{DOMxRef("Event")}} です。
 
-_このインターフェイスは、親である {{DOMxRef("UIEvent")}}、{{DOMxRef("Event")}} のプロパティを継承しています。_
+## 解説
 
-- {{DOMxRef("InputEvent.data")}} {{ReadOnlyInline}}
-  - : 文字列で、挿入された文字を返します。変更により挿入されたテキストがない（例えば文字を削除した）場合は、空文字列になることがあります。
-- {{DOMxRef("InputEvent.dataTransfer")}} {{ReadOnlyInline}}
-  - : 編集可能なコンテンツに追加されたリッチテキストまたはプレーンテキストデータ、あるいは削除されたプレーンテキストデータに関する情報を保持する {{DOMxRef("DataTransfer")}} オブジェクトを返します。
-- {{DOMxRef("InputEvent.inputType")}} {{ReadOnlyInline}}
-  - : テキストの挿入、削除、書式設定など、編集可能なコンテンツに対する変更の種類を返します。
-- {{DOMxRef("InputEvent.isComposing")}} {{ReadOnlyInline}}
-  - : 論理値で、イベントが {{domxref("Element/compositionstart_event", "compositionstart")}} の後かつ {{domxref("Element/compositionend_event", "compositionend")}} の前に発生したかを示す値を返します。
+`<input>` 要素が `type=checkbox` または `type=radio` 型である場合、ユーザーがコントロールの状態を切り替えると常に `input` イベントが発生するはずです。しかし、歴史的には常にそうとは限りませんでした。互換性を確認するか、これらの種類の要素では代わりに {{domxref("HTMLElement/change_event", "change")}} イベントを使用してください。
+
+テキストコントロールでは、ユーザーが値を編集すると `input` イベントが発生します。これは、コントロールからフォーカスが外れるなど、値を確定したときにのみ発生する {{domxref("HTMLElement/change_event", "change")}} イベントとは異なります。
+
+リストボックスとして表示される `<select>` 要素（例えば `<select size="3">`）では、マウスで選択肢を選択すると、マウスボタンをまだ押したままでも `value` が変更されることがあります。`input` イベントと `change` イベントは、中間の選択ごとに発生するのではなく、マウスボタンが放されるまで延期されます。ユーザーが別の選択肢へドラッグし、ボタンを放す前に元の選択肢へ戻した場合、ドラッグ中の選択変更が報告されることもあれば報告されないこともあります。ブラウザーによって動作は異なります。
+
+一般に、自動入力を含め、ユーザーが開始した値の変更のみが `input` を発生させることが期待されています。コントロールの値の変更があっても、`input` イベントを発生させないものがあります。例えば次のものがあります。
+
+- 要素の `value` や `<select>` 要素の `selectedIndex` への代入など、プログラムによる値の設定。
+- `<select>` 要素から選択された `<option>` を削除するなど、コントロールの子要素を変更して値を変えること。
+- range 入力欄の `min` または `max` を変更して、現在の値が新しい範囲外になるような、ブラウザーが値を調整する属性の変更。
+- フォームのリセット。これは {{domxref("HTMLFormElement/reset_event", "reset")}} イベントのみを発生させます。
+- 履歴ナビゲーション中の保存済みフォーム値のブラウザーによる復元。ブラウザーによって、値が復元されるコントロールは異なる場合があります。
+- Chrome が、ユーザーが自動入力を使った後に Chrome からサインアウトした場合など、資格情報が利用できなくなったときに、編集されていない自動入力されたユーザー名とパスワードをクリアすること。
 
 ## 例
 
@@ -54,7 +59,7 @@ _このインターフェイスは、親である {{DOMxRef("UIEvent")}}、{{DOM
 ### HTML
 
 ```html
-<input placeholder="Enter some text" name="name" />
+<input placeholder="テキストを入力" name="name" />
 <p id="values"></p>
 ```
 

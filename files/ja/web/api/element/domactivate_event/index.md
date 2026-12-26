@@ -3,7 +3,7 @@ title: "Element: DOMActivate イベント"
 short-title: DOMActivate
 slug: Web/API/Element/DOMActivate_event
 l10n:
-  sourceCommit: bbf7f25f9cf95fb154e2740a9fdc9c02818981bf
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
 {{APIRef}}
@@ -12,64 +12,46 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("DOMActivate", (event) => {});
-
-onDOMActivate = (event) => {};
+```js-nolint
+addEventListener("DOMActivate", (event) => { })
 ```
+
+> [!NOTE]
+> このイベントには `onDOMActivate` イベントハンドラープロパティがありません。
 
 ## イベント型
 
-{{domxref("MouseEvent")}} です。 {{domxref("Event")}} を継承しています。
+{{domxref("UIEvent")}} です。{{domxref("Event")}} を継承しています。
 
-{{InheritanceDiagram("MouseEvent")}}
-
-## イベントプロパティ
-
-[...]
+{{InheritanceDiagram("UIEvent")}}
 
 ## 例
 
+この例では、{{HtmlElement("button")}} 要素の `DOMActivate` を待ち受け、その {{domxref("UIEvent/detail", "detail")}} を表示します。
+
+### HTML
+
 ```html
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  version="1.2"
-  baseProfile="tiny"
-  xmlns:ev="http://www.w3.org/2001/xml-events"
-  width="6cm"
-  height="5cm"
-  viewBox="0 0 600 500">
-  <desc>Example: invoke an ECMAScript function from a DOMActivate event</desc>
-
-  <!-- ECMAScript to change the radius -->
-  <script type="application/ecmascript">
-    <![CDATA[ function change(evt) { const circle = evt.target; const
-    currentRadius = circle.getFloatTrait("r"); if (currentRadius === 100) {
-    circle.setFloatTrait("r", currentRadius * 2); } else {
-    circle.setFloatTrait("r", currentRadius * 0.5); } } ]]>
-  </script>
-
-  <!-- Act on each DOMActivate event -->
-  <circle cx="300" cy="225" r="100" fill="red">
-    <handler type="application/ecmascript" ev:event="DOMActivate">
-      change(evt);
-    </handler>
-  </circle>
-
-  <text
-    x="300"
-    y="480"
-    font-family="Verdana"
-    font-size="35"
-    text-anchor="middle">
-    Activate the circle to change its size
-  </text>
-</svg>
+<button>クリック</button>
 ```
 
-{{EmbedLiveSample("Examples", 640, 200)}}
+### JavaScript
+
+```js
+const button = document.querySelector("button");
+
+button.addEventListener("DOMActivate", (event) => {
+  button.textContent = `クリック回数: ${event.detail}`;
+});
+```
+
+### 結果
+
+`DOMActivate` イベントの `detail` はブラウザー固有の動作をする場合があります。常に `0` の場合もあれば、{{domxref("Element/click_event", "click")}} イベントの `detail` と同様に連続クリック回数を示す場合もあります。
+
+{{EmbedLiveSample("Examples")}}
 
 ## 仕様書
 
@@ -81,7 +63,5 @@ onDOMActivate = (event) => {};
 
 ## 関連情報
 
-- {{domxref("MouseEvent")}}
-- {{domxref("Element/mousedown_event", "mousedown")}}
-- {{domxref("Element/mouseup_event", "mouseup")}}
-- {{domxref("Element/mousemove_event", "mousemove")}}
+- {{domxref("UIEvent")}}
+- {{domxref("Element/click_event", "click")}}

@@ -3,10 +3,10 @@ title: "Element: contentvisibilityautostatechange イベント"
 short-title: contentvisibilityautostatechange
 slug: Web/API/Element/contentvisibilityautostatechange_event
 l10n:
-  sourceCommit: 76717f752447b6eef25bf29c12272e407ee5cb6b
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef("CSS Containment")}}{{SeeCompatTable}}
+{{APIRef("CSS Containment")}}
 
 **`contentvisibilityautostatechange`** イベントは、{{cssxref("content-visibility", "content-visibility: auto")}} が設定されている要素に対して、[ユーザーとの関連](/ja/docs/Web/CSS/Guides/Containment/Using#ユーザーとの関連)、[コンテンツをスキップ](/ja/docs/Web/CSS/Guides/Containment/Using#コンテンツのスキップ)を開始または停止するときに発行されます。
 
@@ -17,15 +17,21 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("contentvisibilityautostatechange", (event) => {});
-oncontentvisibilityautostatechange = (event) => {};
+```js-nolint
+addEventListener("contentvisibilityautostatechange", (event) => { })
 ```
 
-> [!NOTE]
-> イベントオブジェクトの型は {{domxref("ContentVisibilityAutoStateChangeEvent")}} です。
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+oncontentvisibilityautostatechange = (event) => { }
+```
+
+## イベント型
+
+{{domxref("ContentVisibilityAutoStateChangeEvent")}} です。
 
 ## 例
 
@@ -43,12 +49,12 @@ function stateChanged(event) {
   }
 }
 
-// Call this when the canvas updates need to start.
+// キャンバスの更新を開始する必要がある場合に呼び出す。
 function startCanvasUpdates(canvas) {
   // …
 }
 
-// Call this when the canvas updates need to stop.
+// キャンバスの更新を停止する必要がある場合に呼び出す。
 function stopCanvasUpdates(canvas) {
   // …
 }
@@ -66,5 +72,5 @@ function stopCanvasUpdates(canvas) {
 
 - {{domxref("ContentVisibilityAutoStateChangeEvent")}}
 - [CSS Containment](/ja/docs/Web/CSS/Guides/Containment)
-- The {{cssxref("content-visibility")}} property
-- The {{cssxref("contain")}} property
+- {{cssxref("content-visibility")}} プロパティ
+- {{cssxref("contain")}} プロパティ
