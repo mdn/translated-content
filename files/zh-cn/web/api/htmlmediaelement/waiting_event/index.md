@@ -1,0 +1,90 @@
+---
+title: HTMLMediaElement：waiting 事件
+short-title: waiting
+slug: Web/API/HTMLMediaElement/waiting_event
+l10n:
+  sourceCommit: 500a87094bd8ca5e41a6dab23f733867b9c9570e
+---
+
+{{APIRef("HTMLMediaElement")}}
+
+当播放因数据临时不足而停止时，会触发 `waiting` 事件。
+
+此事件不可取消且不会冒泡。
+
+## 语法
+
+在 {{domxref("EventTarget/addEventListener", "addEventListener()")}} 中使用该事件名称：
+
+```js-nolint
+addEventListener("waiting", (event) => { })
+```
+
+或者，将其赋值给接口的[事件处理器属性](/zh-CN/docs/Web/API/Document_Object_Model/Events#使用_onevent_属性)：
+
+```js-nolint
+onwaiting = (event) => { }
+```
+
+## 事件类型
+
+一个通用的 {{domxref("Event")}}。
+
+## 示例
+
+这些示例为 HTMLMediaElement 的 `waiting` 事件添加事件监听器，并在该事件处理器响应事件触发后输出一条消息。
+
+使用 `addEventListener()`：
+
+```js
+const video = document.querySelector("video");
+
+video.addEventListener("waiting", (event) => {
+  console.log("视频正在等待更多数据。");
+});
+```
+
+使用 `onwaiting` 事件处理器属性（但请注意，如果有其他通过 `onwaiting` 添加的事件监听器的话，这会替换掉它们）：
+
+```js
+const video = document.querySelector("video");
+
+video.onwaiting = (event) => {
+  console.log("视频正在等待更多数据。");
+};
+```
+
+## 规范
+
+{{Specifications}}
+
+## 浏览器兼容性
+
+{{Compat}}
+
+## 相关事件
+
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.playing_event", 'playing')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.seeking_event", 'seeking')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.seeked_event", 'seeked')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.ended_event", 'ended')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.loadedmetadata_event", 'loadedmetadata')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.loadeddata_event", 'loadeddata')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.canplay_event", 'canplay')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.canplaythrough_event", 'canplaythrough')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.durationchange_event", 'durationchange')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.timeupdate_event", 'timeupdate')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.play_event", 'play')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.pause_event", 'pause')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.ratechange_event", 'ratechange')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.volumechange_event", 'volumechange')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.suspend_event", 'suspend')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.emptied_event", 'emptied')}} 事件
+- HTMLMediaElement 的 {{domxref("HTMLMediaElement.stalled_event", 'stalled')}} 事件
+
+## 参见
+
+- {{domxref("HTMLAudioElement")}}
+- {{domxref("HTMLVideoElement")}}
+- {{HTMLElement("audio")}}
+- {{HTMLElement("video")}}
