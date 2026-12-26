@@ -7,7 +7,7 @@ slug: Web/API/AudioDestinationNode
 
 `AudioDestinationNode` 은 주어진 컨택스트의 음원의 종착점을 나타냅니다. 보통 스피커를 가리킵니다. 이는 또한 `OfflineAudioContext` 를 사용해 데이터가 녹음되는 노드가 되기도 합니다.
 
-`AudioDestinationNode` has no output (as it _is_ the output, no more `AudioNode` can be linked after it in the audio graph) and one input. 입력받은 음원의 채널의 총 갯수는 반드시 0과 `maxChannelCount값의 사이에 있거나 예외(an exception is raised)가 발생한다.`
+`AudioDestinationNode` has no output (as it _is_ the output, no more `AudioNode` can be linked after it in the audio graph) and one input. 입력받은 음원의 채널의 총 개수는 반드시 0과 `maxChannelCount값의 사이에 있거나 예외(an exception is raised)가 발생한다.`
 
 주어진 `AudioContext` 의 `AudioDestinationNode` 는 {{domxref("AudioContext.destination")}}프로퍼티를 통해 검색이 된다.
 
@@ -23,7 +23,7 @@ slug: Web/API/AudioDestinationNode
 _Inherits properties from its parent,_ _{{domxref("AudioNode")}}_.
 
 - {{domxref("AudioDestinationNode.maxChannelCount")}}
-  - : `unsigned long 형의 물리적인 디바이스로 다룰수 있는 최대 채널의 갯수.`
+  - : `unsigned long 형의 물리적인 디바이스로 다룰수 있는 최대 채널의 개수.`
 
 ## Methods
 

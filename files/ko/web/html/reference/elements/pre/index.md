@@ -47,9 +47,9 @@ pre {
 이 요소는 [전역 특성](/ko/docs/Web/HTML/Reference/Global_attributes)만 포함합니다.
 
 - `cols` {{non-standard_inline}} {{deprecated_inline}}
-  - : 행에 포함되어야 하는 기본 문자 갯수입니다. [`width`](#width)의 비표준 동의어였습니다. 이러한 효과를 얻으려면 대신 CSS {{Cssxref("width")}}를 사용하십시오.
+  - : 행에 포함되어야 하는 기본 문자 개수입니다. [`width`](#width)의 비표준 동의어였습니다. 이러한 효과를 얻으려면 대신 CSS {{Cssxref("width")}}를 사용하십시오.
 - `width` {{deprecated_inline}} {{Non-standard_Inline}}
-  - : 행에 포함되어야 하는 기본 문자 갯수입니다. 기술적으로는 여전히 구현되어 있으나, 이 특성은 시각적 효과가 없습니다. 이러한 효과를 얻으려면 대신 CSS {{Cssxref("width")}}를 사용하십시오.
+  - : 행에 포함되어야 하는 기본 문자 개수입니다. 기술적으로는 여전히 구현되어 있으나, 이 특성은 시각적 효과가 없습니다. 이러한 효과를 얻으려면 대신 CSS {{Cssxref("width")}}를 사용하십시오.
 - `wrap` {{non-standard_inline}} {{Deprecated_Inline}}
   - : 오버플로가 어떤 식으로 발생해야 하는지 나타내는 힌트입니다. 최신 브라우저에서 이 힌트는 무시되어 시각적 효과가 나타나지 않습니다. 이러한 효과를 얻으려면 대신 CSS {{Cssxref("white-space")}}를 사용하십시오.
 

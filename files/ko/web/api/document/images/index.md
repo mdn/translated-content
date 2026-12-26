@@ -27,7 +27,7 @@ for (var i = 0; i < ilist.length; i++) {
 
 ## Notes
 
-`document.images.length` – 페이지의 이미지 갯수를 반환하는 속성
+`document.images.length` – 페이지의 이미지 개수를 반환하는 속성
 
 `document.images` 는 DOM HTML의 part이며, HTML documents 에서만 지원된다.
 

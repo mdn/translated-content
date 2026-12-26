@@ -106,7 +106,7 @@ for (const n of fibonacci().take(5).drop(2)) {
 // 5
 ```
 
-### drop 갯수의 상단과 하단
+### drop 개수의 상단과 하단
 
 `limit`가 음수거나 {{jsxref("NaN")}}일 경우 {{jsxref("RangeError")}}가 발생합니다.
 
