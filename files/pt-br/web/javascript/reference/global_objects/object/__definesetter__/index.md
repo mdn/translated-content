@@ -8,7 +8,7 @@ slug: Web/JavaScript/Reference/Global_Objects/Object/__defineSetter__
 > [!WARNING]
 > Esta funcionalidade está depreciada em favor da definição de setters usando a [sintaxe de inicialização de objeto](/pt-BR/docs/Web/JavaScript/Reference/Operators/Object_initializer) ou a API {{jsxref("Object.defineProperty()")}}.
 >
-> Entretando, como ele é largamente implementado e usado na Web, é bem improvável que os navegadores vão parar de implementá-lo.
+> Entretanto, como ele é largamente implementado e usado na Web, é bem improvável que os navegadores vão parar de implementá-lo.
 
 O método **`__defineSetter__`** vincula uma propriedade de um objeto a uma função a ser chamada quando é feita uma tentativa de atribuir algo a aquela propriedade.
 
