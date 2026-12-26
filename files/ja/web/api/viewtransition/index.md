@@ -2,7 +2,7 @@
 title: ViewTransition
 slug: Web/API/ViewTransition
 l10n:
-  sourceCommit: baf0cb6bfe8bf2418122300d3f93e3aa94f72dca
+  sourceCommit: 361dd9caf4ac5db8a73cc33e4d8ee43fa2e35fcc
 ---
 
 {{APIRef("View Transition API")}}
@@ -25,6 +25,8 @@ l10n:
   - : {{jsxref("Promise")}} で、遷移のアニメーションが完了し、新しいページビューがユーザーに表示され操作可能になると履行されます。
 - {{domxref("ViewTransition.ready")}} {{ReadOnlyInline}}
   - : {{jsxref("Promise")}} で、擬似要素ツリーが作成され、遷移のアニメーションが始まろうとすると履行されます。
+- {{domxref("ViewTransition.transitionRoot")}} {{ReadOnlyInline}} {{experimental_inline}}
+  - : ビュー遷移のスコープのルートである {{domxref("Element")}} への参照です。
 - {{domxref("ViewTransition.types")}} {{ReadOnlyInline}}
   - : {{domxref("ViewTransitionTypeSet")}} であり、ビュー遷移に設定された型を参照・変更することができます。
 - {{domxref("ViewTransition.updateCallbackDone")}} {{ReadOnlyInline}}
@@ -34,6 +36,8 @@ l10n:
 
 - {{domxref("ViewTransition.skipTransition", "skipTransition()")}}
   - : ビュー遷移のアニメーション部分をスキップします。ただし、 DOM を更新する {{domxref("Document.startViewTransition()", "document.startViewTransition()")}} コールバックの実行はスキップしません。
+- {{domxref("ViewTransition.waitUntil", "waitUntil()")}} {{experimental_inline}}
+  - : このメソッドに渡された {{jsxref("Promise")}} が解決するまで、ビュー遷移の終了と関連する擬似要素ツリーの破棄を遅らせます。
 
 ## 例
 
@@ -45,13 +49,13 @@ let lastClick;
 addEventListener("click", (event) => (lastClick = event));
 
 function spaNavigate(data) {
-  // この API に対応していないブラウザーのためのフォールバック
+  // この API に対応していないブラウザー向けの代替処理
   if (!document.startViewTransition) {
     updateTheDOMSomehow(data);
     return;
   }
 
-  // クリック位置を取得するか、画面の中央へフォールバックする
+  // クリック位置を取得するか、画面の中央を代替位置として使う
   const x = lastClick?.clientX ?? innerWidth / 2;
   const y = lastClick?.clientY ?? innerHeight / 2;
   // 最も遠いコーナーまでの距離を取得
