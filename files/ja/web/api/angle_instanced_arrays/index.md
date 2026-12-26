@@ -2,17 +2,18 @@
 title: ANGLE_instanced_arrays
 slug: Web/API/ANGLE_instanced_arrays
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: dd898d5f2411a1743936097781268b5d649acdf9
 ---
 
-{{APIRef("WebGL")}}
+{{APIRef("WebGL")}}{{AvailableInWorkers}}
 
-**`ANGLE_instanced_arrays`** 拡張機能は [WebGL API](/ja/docs/Web/API/WebGL_API) の一部であり、同じ頂点データ、プリミティブカウント、およびタイプを共有している同じオブジェクトまたは同様のオブジェクトのグループを複数回描画することができます。
+**`ANGLE_instanced_arrays`** 拡張機能は [WebGL API](/ja/docs/Web/API/WebGL_API) の一部であり、同じ頂点データ、プリミティブカウント、タイプを共有している同じオブジェクトまたは同様のオブジェクトのグループを複数回描画することができます。
 
-WebGL 拡張機能は {{domxref("WebGLRenderingContext.getExtension()")}} メソッドを使用することで利用できるようになります。詳しくは、 [WebGL チュートリアル](/ja/docs/Web/API/WebGL_API/Tutorial) の [拡張機能の使用](/ja/docs/Web/API/WebGL_API/Using_Extensions)も参照してください。
+WebGL 拡張機能は {{domxref("WebGLRenderingContext.getExtension()")}} メソッドを使用することで利用できるようになります。
+詳しくは、[WebGL 拡張機能の使用](/ja/docs/Web/API/WebGL_API/Using_Extensions)を参照してください。
 
 > [!NOTE]
-> この拡張機能は {{domxref("WebGLRenderingContext", "WebGL1", "", 1)}} のコンテキストでのみ利用可能です。 {{domxref("WebGL2RenderingContext", "WebGL2", "", 1)}} のコンテキストでは、この機能は既定で使用することができ、定数やメソッドは "`ANGLE`" 接尾辞なしで使用することができます。
+> この拡張機能は {{domxref("WebGLRenderingContext", "WebGL1", "", 1)}} のコンテキストでのみ利用可能です。 {{domxref("WebGL2RenderingContext", "WebGL2", "", 1)}} のコンテキストでは、この機能は既定で使用することができ、定数やメソッドは `ANGLE_` 接尾辞なしで使用することができます。
 >
 > "ANGLE" という名前ですが、この拡張機能は ANGLE ライブラリーを使用していれば、 Windows でなくてもハードウェアが対応していればあらゆる端末で動作します。 "ANGLE" は単に、この拡張機能が ANGLE ライブラリーの作者によって書かれたことを示しているだけです。
 
@@ -28,11 +29,11 @@ WebGL 拡張機能は {{domxref("WebGLRenderingContext.getExtension()")}} メソ
 この拡張機能は 3 つの新しいメソッドを公開します。
 
 - {{domxref("ANGLE_instanced_arrays.drawArraysInstancedANGLE()", "ext.drawArraysInstancedANGLE()")}}
-  - : {{domxref("WebGLRenderingContext.drawArrays()", "gl.drawArrays()")}} と同様に動作しますが、要素の範囲の複数のインスタンスが実行され、反復ごとにインスタンスが進む点が異なります。
+  - : {{domxref("WebGLRenderingContext.drawArrays()", "gl.drawArrays()")}} と同様に動作しますが、要素の範囲の複数のインスタンスが実行され、反復ごとにインスタンスが進みます。
 - {{domxref("ANGLE_instanced_arrays.drawElementsInstancedANGLE()", "ext.drawElementsInstancedANGLE()")}}
-  - : {{domxref("WebGLRenderingContext.drawArrays()", "gl.drawArrays()")}} と同様に動作しますが、要素のセットの複数のインスタンスが実行され、各セット間でインスタンスが進む点が異なります。
+  - : {{domxref("WebGLRenderingContext.drawElements()", "gl.drawElements()")}} と同様に動作しますが、要素のセットの複数のインスタンスが実行され、各セット間でインスタンスが進みます。
 - {{domxref("ANGLE_instanced_arrays.vertexAttribDivisorANGLE()", "ext.vertexAttribDivisorANGLE()")}}
-  - : プリミティブの複数のインスタンスを {{domxref("ANGLE_instanced_arrays.drawArraysInstancedANGLE()", "ext.drawArraysInstancedANGLE()")}} および {{domxref("ANGLE_instanced_arrays.drawElementsInstancedANGLE()", "ext.drawElementsInstancedANGLE()")}} で描画する際に一般頂点属性が進む速度を変更します。
+  - : プリミティブの複数のインスタンスを {{domxref("ANGLE_instanced_arrays.drawArraysInstancedANGLE()", "ext.drawArraysInstancedANGLE()")}} および {{domxref("ANGLE_instanced_arrays.drawElementsInstancedANGLE()", "ext.drawElementsInstancedANGLE()")}} で描画する際に、一般頂点属性が進む速度を変更します。
 
 ## 例
 
