@@ -3,10 +3,10 @@ title: "XSLTProcessor: XSLTProcessor() コンストラクター"
 short-title: XSLTProcessor()
 slug: Web/API/XSLTProcessor/XSLTProcessor
 l10n:
-  sourceCommit: 6788d086c530ae04793a497d12863db3d8adf040
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 **`XSLTProcessor()`** コンストラクターは、新しい {{domxref("XSLTProcessor")}} オブジェクトインスタンスを作成します。
 

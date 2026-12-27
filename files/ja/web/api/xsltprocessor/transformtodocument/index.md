@@ -3,10 +3,10 @@ title: "XSLTProcessor: transformToDocument() メソッド"
 short-title: transformToDocument()
 slug: Web/API/XSLTProcessor/transformToDocument
 l10n:
-  sourceCommit: 5a1a007bb35afdda0e46c4472d65a7610ab655fd
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 `transformToDocument()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、 `XSLTProcessor` に関連付けられた XSLT スタイルシートを使用して、指定された {{DOMxRef("Node")}} のソースを {{domxref("Document")}} に変換します。
 
@@ -23,7 +23,7 @@ transformToDocument(source)
 
 ### 返値
 
-{{domxref("Document")}} です。実際のインターフェイスは、このスタイルシートの[出力メソッド](https://www.w3.org/TR/1999/REC-xslt-19991116#output)によって異なります。
+{{domxref("Document")}} です。実際のインターフェイスは、[`<xsl:output>`](/ja/docs/Web/XML/XSLT/Reference/Element/output) 要素の `method` に指定されたスタイルシートの出力メソッドによって異なります。
 
 | 出力メソッド | 返値のインターフェイス                                                               |
 | ------------ | ------------------------------------------------------------------------------------ |
@@ -82,14 +82,14 @@ const xsltDoc = parser.parseFromString(xsltString, "application/xml");
 const xsltProcessor = new XSLTProcessor();
 xsltProcessor.importStylesheet(xsltDoc);
 
-// Perform the transformation, returning the result as a new XML document
+// 変換を実行し、結果を新しい XML 文書として返す
 const resultDoc = xsltProcessor.transformToDocument(xmlDoc);
 
-// Serialize the result document to a string
+// 結果の文書を文字列にシリアライズ
 const serializer = new XMLSerializer();
 const resultString = serializer.serializeToString(resultDoc);
 
-// Display the transformed XML in the page
+// ページに変換された XML を表示
 document.getElementById("result").textContent = resultString;
 ```
 

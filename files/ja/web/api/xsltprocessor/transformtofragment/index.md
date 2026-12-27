@@ -3,10 +3,10 @@ title: "XSLTProcessor: transformToFragment() メソッド"
 short-title: transformToFragment()
 slug: Web/API/XSLTProcessor/transformToFragment
 l10n:
-  sourceCommit: 523438dbaa2f80c46f89cd2e98782c9b86a6caa7
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 `transformToFragment()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、 `XSLTProcessor` に関連付けられた XSLT スタイルシートを使用して、指定された {{DOMxRef("Node")}} のソースを {{domxref("DocumentFragment")}} に変換します。
 
@@ -78,10 +78,10 @@ const xsltDoc = parser.parseFromString(xsltString, "application/xml");
 const xsltProcessor = new XSLTProcessor();
 xsltProcessor.importStylesheet(xsltDoc);
 
-// Perform the transformation, returning the result as a document fragment
+// 変換を実行し、結果を文書フラグメントとして返す
 const resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 
-// Insert the result into the page
+// 結果をページに挿入
 document.getElementById("result").appendChild(resultFragment);
 ```
 
