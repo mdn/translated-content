@@ -56,10 +56,6 @@ Vous rencontrerez différents types de validation de formulaires sur le Web :
   - la validation JavaScript, codée en JavaScript, entièrement personnalisable.
   - la validation de formulaire intégrée avec les fonctions de validation de formulaire HTML5. Elle ne nécessite généralement pas de JavaScript, a de meilleures performances, mais elle n'est pas aussi personnalisable.
 
-<!---->
-
-<!---->
-
 - La validation côté serveur est la validation opérée sur le serveur, après que les données ont été soumises — le code côté serveur est utilisé pour valider les données avant de les mettre dans la base de données. Si elles sont erronées, une réponse est envoyée au client pour dire à l'utilisateur ce qui a mal tourné. La validation côté serveur n'est pas aussi conviviale que la validation côté client, car elle nécessite un aller-retour vers le serveur, mais c'est la dernière ligne de défense de votre application contre les mauvaises données (c'est-à-dire les données incorrectes, voire malveillantes). Tous les modèles de canevas de vérification courants côté serveur ont des fonctions de validation et de nettoyage des données (ce qui les sécurise).
 
 Dans le monde réel, les développeurs ont tendance à utiliser une combinaison de validations côté client et côté serveur, pour être du côté sûr.
@@ -105,7 +101,7 @@ input:valid {
 
 Pour commencer, faites une copie de fruit-start.html dans un nouveau répertoire sur votre disque dur.
 
-### Attribut required
+### Attribut `required`
 
 La fonctionnalité de validation HTML5 la plus simple à utiliser est l'attribut [`required`](/fr/docs/Web/HTML/Reference/Elements/input#required) — si vous voulez rendre une entrée obligatoire, vous pouvez marquer l'élément en utilisant cet attribut. Lorsque cet attribut est mis, le formulaire ne sera pas soumis (et affichera un message d'erreur) si l'entrée est vide (l'entrée sera également considérée comme invalide).
 
@@ -135,9 +131,9 @@ L'entrée a une bordure en pointillés rouge vif lorsqu'elle n'est pas valide, e
 
 {{EmbedLiveSample("Attribut_required", "100%", 55)}}
 
-### Validation selon une expression régulière
+### Validation selon une expression rationnelle
 
-Une autre fonctionnalité de validation très courante est l'attribut [`pattern`](/fr/docs/Web/HTML/Reference/Elements/input#pattern), qui attend une [expression régulière](/fr/docs/Web/JavaScript/Guide/Regular_expressions) comme valeur. Une expression régulière (regex) est un modèle qui peut être utilisé pour faire correspondre des combinaisons de caractères dans des chaînes de texte, de sorte qu'elles sont idéales pour la validation de formulaires (ainsi que diverses autres utilisations en JavaScript). Les Regex sont assez complexes et nous n'avons pas l'intention de vous les enseigner de manière exhaustive dans cet article.
+Une autre fonctionnalité de validation très courante est l'attribut [`pattern`](/fr/docs/Web/HTML/Reference/Elements/input#pattern), qui attend une [expression rationnelle](/fr/docs/Web/JavaScript/Guide/Regular_expressions) comme valeur. Une expression rationnelle (RegExp) est un modèle qui peut être utilisé pour faire correspondre des combinaisons de caractères dans des chaînes de caractères de texte, de sorte qu'elles sont idéales pour la validation de formulaires (ainsi que diverses autres utilisations en JavaScript). Les Regex sont assez complexes et nous n'avons pas l'intention de vous les enseigner de manière exhaustive dans cet article.
 
 Vous trouverez ci-dessous quelques exemples pour vous donner une idée de base de leur fonctionnement :
 
@@ -352,11 +348,7 @@ Ces messages automatiques présentent deux inconvénients:
 - Il n'y a pas de façon standard de changer leur apparence avec CSS.
 - Ils dépendent des paramètres régionaux du navigateur, ce qui signifie que vous pouvez avoir une page dans une langue mais les messages d'erreurs affichés dans une autre.
 
-| Navigateur             | Affichage                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------ |
-| Firefox 17 (Windows 7) | ![Example of an error message with Firefox in French on an English page](error-firefox-win7.png) |
-| Chrome 22 (Windows 7)  | ![Example of an error message with Chrome in French on an English page](error-chrome-win7.png)   |
-| Opera 12.10 (Mac OSX)  | ![Example of an error message with Opera in French on an English page](error-opera-macos.png)    |
+![Exemple d'un message d'erreur avec Firefox en français sur une page en anglais](error-firefox-win7.png)
 
 Pour personnaliser l'apparence et le texte de ces messages, vous devez utiliser JavaScript ; il n'est pas possible de l'implémenter en utilisant uniquement HTML et CSS.
 

@@ -130,7 +130,7 @@ Les évènements [`beforeunload`](/fr/docs/Web/API/Window/beforeunload_event) et
 Certaines fonctionnalités de l'API qui créent des {{DOMxRef("FencedFrameConfig")}} comme {{DOMxRef("Navigator.runAdAuction()")}} ([API Protected Audience](https://privacysandbox.google.com/private-advertising/protected-audience?hl=fr)) et {{DOMxRef("WindowSharedStorage.selectURL()")}} ([API Shared Storage](/fr/docs/Web/API/Shared_Storage_API)), ainsi que d'autres fonctionnalités comme {{DOMxRef("Fence.reportEvent()")}}, nécessitent d'inscrire votre site dans un [processus d'inscription au privacy sandbox](/fr/docs/Web/Privacy/Guides/Privacy_sandbox#inscription). Sinon, les appels d'API échouent avec un avertissement dans la console.
 
 > [!NOTE]
-> Dans Chrome, vous pouvez tout de même tester votre code de cadre protégé localement sans inscription. Pour autoriser les tests locaux, activez le drapeau développeur Chrome suivant&nbsp;:
+> Dans Chrome, vous pouvez tout de même tester votre code de cadre protégé localement sans inscription. Pour autoriser les tests locaux, activez l'indicateur de développement Chrome suivant&nbsp;:
 >
 > `chrome://flags/#privacy-sandbox-enrollment-overrides`
 

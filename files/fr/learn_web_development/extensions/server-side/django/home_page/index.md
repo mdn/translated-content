@@ -392,7 +392,7 @@ TEMPLATES = [
 
 A ce niveau, nous avons créé l'ensemble des ressources nécessaires à l'affichage de la page d'accueil. Démarrez le serveur (`python3 manage.py runserver`) et accédez avec votre navigateur à la page d'accueil du site web <http://127.0.0.1:8000/>. Si tout va bien, vous devriez avoir une page qui ressemble à celle ci-dessous.
 
-![Page d'accueil en Français](index_fr_page_ok.png)
+![Page d'accueil pour le site LocalLibrary](index_page_ok.png)
 
 > [!NOTE]
 > Toutes les ressources n'ayant pas été encore créées les liens vers Tous les livres et Tous les auteurs ne fonctionnent pas encore.

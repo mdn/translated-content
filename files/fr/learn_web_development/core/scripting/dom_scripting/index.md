@@ -94,11 +94,11 @@ Vous pouvez voir ici que chaque élément et morceau de texte dans le document p
 
 Il est utile de vous familiariser avec ces termes avant de travailler avec le DOM, puisqu'un certain nombre de documentations les utilisent. Vous les avez peut-être déjà rencontrés si vous avez étudié le CSS (par exemple avec sélecteur descendant, sélecteur enfant).
 
-## Apprentissage actif&nbsp;: manipulations basiques du DOM
+## Manipulations simples du DOM
 
 Pour commencer l'apprentissage de la manipulation du DOM, commençons par un exemple concret.
 
-1. Faites une copie locale de la page [`dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example.html) et de l'[image](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dinosaur.png) qui l'accompagne.
+1. Faites une copie locale de la page [`dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example.html) et de [l'image](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dinosaur.png) qui l'accompagne.
 2. Ajoutez un élément `<script></script>` juste avant la balise fermante `</body>`.
 3. Pour manipuler un élément dans le DOM, vous allez d'abord sélectionner cet élément et stocker une référence à cet élément dans une variable. À l'intérieur de votre élément `<script>`, ajoutez la ligne suivante&nbsp;:
 
@@ -263,7 +263,7 @@ Dans les deux prochaines sections, nous verrons un exemple d'utilisation plus co
 > [!NOTE]
 > Vous pouvez trouver la [version finale de `dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example-manipulated.html) sur GitHub ([le voir en direct aussi](https://mdn.github.io/learning-area/javascript/apis/document-manipulation/dom-example-manipulated.html)).
 
-## Apprentissage actif&nbsp;: une liste de courses dynamique
+## Créer une liste de courses dynamique
 
 Pour clore cet article, nous aimerions vous proposer un petit challenge&nbsp;: nous voulons créer une liste de courses simple qui nous permette d'ajouter des articles à la liste de façon dynamique, le tout grâce à un champ de formulaire et un bouton. Quand vous ajoutez une valeur au champ et appuyez sur le bouton&nbsp;:
 
@@ -271,9 +271,61 @@ Pour clore cet article, nous aimerions vous proposer un petit challenge&nbsp;: n
 - Chaque article de la liste doit avoir un bouton qui, quand on le presse, supprime cet élément de la liste.
 - Le champ doit être vidé et reprendre le focus pour que vous puissiez entrer directement un nouvel article.
 
-La démo terminée doit ressembler à ça&nbsp;:
+La démonstration finale doit ressembler à ce qui suit — essayez-la avant de la construire&nbsp;!
 
-![](shopping-list.png)
+```html hidden live-sample___dynamic-shopping-list
+<h1>Ma liste de courses</h1>
+
+<form>
+  <label for="item">Entrer un nouvel article :</label>
+  <input type="text" name="item" id="item" />
+  <button>Ajouter</button>
+</form>
+
+<ul></ul>
+```
+
+```css hidden live-sample___dynamic-shopping-list
+li {
+  margin-bottom: 10px;
+}
+
+li button {
+  font-size: 12px;
+  margin-left: 20px;
+}
+```
+
+```js hidden live-sample___dynamic-shopping-list
+const list = document.querySelector("ul");
+const input = document.querySelector("input");
+const button = document.querySelector("button");
+
+button.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  const myItem = input.value;
+  input.value = "";
+
+  const listItem = document.createElement("li");
+  const listText = document.createElement("span");
+  const listBtn = document.createElement("button");
+
+  listItem.appendChild(listText);
+  listText.textContent = myItem;
+  listItem.appendChild(listBtn);
+  listBtn.textContent = "Delete";
+  list.appendChild(listItem);
+
+  listBtn.addEventListener("click", () => {
+    list.removeChild(listItem);
+  });
+
+  input.focus();
+});
+```
+
+{{EmbedLiveSample("dynamic-shopping-list", "100%", 300)}}
 
 Pour compléter l'exercice, suivez les étapes ci-dessous, et assurez-vous que votre exemple se comporte comme décrit ci-dessus.
 

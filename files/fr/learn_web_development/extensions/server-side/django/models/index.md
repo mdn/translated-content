@@ -52,7 +52,7 @@ Le choix du modèle étant posé, nous avons à considérer les relations entre 
 
 Avec ces éléments présents à l'esprit, le diagramme de classes UML ci-dessous décrit les objets de la bibliothèque.
 
-![LocalLibrary Model UML](local_library_model_uml.png)
+![Le modèle UML LocalLibrary avec multiplicité de l'auteur corrigée à l'intérieur de la classe Livre](local_library_model_uml.svg)
 
 Le modèle ainsi créé, décrit l'objet livre - _Book_ - avec une description générique d'un livre, la copie d'un livre - _BookInstance_ - avec l'état d'un copie physique d'un livre et de sa disponibilité, et l'objet auteur - _Author_. Les genres des collections pouvant varier, il est plus élégant de concevoir une classe d'objets dédiée comme pour les langues. Considérant que le statut de prêt ne changera pas, il est décidé que le traiter dans le code - `BookInstance:status` sera géré dans le code Django `LOAN_STATUS`. Dans le diagramme de classe, les caractéristiques de chacun des attributs et méthodes sont précisées pour plus de clarté du travail à réaliser.
 
