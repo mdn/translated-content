@@ -3,10 +3,10 @@ title: "XSLTProcessor: importStylesheet() メソッド"
 short-title: importStylesheet()
 slug: Web/API/XSLTProcessor/importStylesheet
 l10n:
-  sourceCommit: f8e4bb60080838e2283604c6f5ace423c7dc861e
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 `importStylesheet()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、プロセッサーに XSLT スタイルシートをインポートします。
 
@@ -19,7 +19,7 @@ importStylesheet(style)
 ### 引数
 
 - `style`
-  - : インポートするノード ({{DOMxRef("Node")}})。これは、 XML 文書（すなわち {{domxref("Document")}} のうち、 {{domxref("Document.doctype", "doctype")}} の {{domxref("DocumentType.name", "name")}} が `"xml"` であるもの）で、 XSLT スタイルシートまたは[リテラル結果要素変換](https://www.w3.org/TR/xslt/#result-element-stylesheet)を含むもの、または、 `<xsl:stylesheet>` or `<xsl:transform>` を表す要素 ({{domxref("Element")}}) です。
+  - : インポートするノード ({{DOMxRef("Node")}})。これは、 XML 文書（すなわち {{domxref("Document")}} のうち、 {{domxref("Document.doctype", "doctype")}} の {{domxref("DocumentType.name", "name")}} が `"xml"` であるもの）で、 XSLT スタイルシートまたは[リテラルの結果要素の変換](https://www.w3.org/TR/xslt-30/#literal-result-element)を含むもの、または `<xsl:stylesheet>` または `<xsl:transform>` を表す要素 ({{domxref("Element")}}) のいずれかです。
 
 ### 返値
 
@@ -65,13 +65,13 @@ const xsltDoc = parser.parseFromString(xsltString, "application/xml");
 
 const xsltProcessor = new XSLTProcessor();
 
-// Import the XSLT stylesheet into the XSLTProcessor
+// XSLT スタイルシートを XSLTProcessor にインポート
 xsltProcessor.importStylesheet(xsltDoc);
 
-// Perform the transformation from XML to HTML
+// XML から HTML への変換を実行
 const resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 
-// Display the transformed result in the page
+// ページに変換結果を表示
 document.getElementById("result").appendChild(resultFragment);
 ```
 

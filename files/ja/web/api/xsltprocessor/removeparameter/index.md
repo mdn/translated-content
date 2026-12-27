@@ -3,10 +3,10 @@ title: "XSLTProcessor: removeParameter() メソッド"
 short-title: removeParameter()
 slug: Web/API/XSLTProcessor/removeParameter
 l10n:
-  sourceCommit: 87440643d71bf81a5bf4b8fa21db9e3d56ead395
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 `removeParameter()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、このプロセッサーにインポートされたスタイルシートから、引数 (`<xsl:param>`) とその値を除去します。
 
@@ -55,7 +55,7 @@ const xsltString = `
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
   <xsl:param name="showItems" select="'yes'"/>
   <xsl:template match="/">
-    <!-- If showItems is 'yes', display the list of items -->
+    <!-- showItems が 'yes' の場合、項目のリストを表示 -->
     <xsl:if test="$showItems = 'yes'">
       <ul>
         <xsl:for-each select="items/item">
@@ -63,7 +63,7 @@ const xsltString = `
         </xsl:for-each>
       </ul>
     </xsl:if>
-    <!-- If showItems is 'no', display a message -->
+    <!-- showItems が 'no' の場合、メッセージを表示 -->
     <xsl:if test="$showItems = 'no'">
       <div>No content to show</div>
     </xsl:if>
@@ -78,16 +78,16 @@ const xsltDoc = parser.parseFromString(xsltString, "application/xml");
 const xsltProcessor = new XSLTProcessor();
 xsltProcessor.importStylesheet(xsltDoc);
 
-// Set 'showItems' to 'no' and perform the first transformation
+// 'showItems' を 'no' に設定し、最初の変換を実行
 xsltProcessor.setParameter(null, "showItems", "no");
 const resultContainer = document.getElementById("result");
 let resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 resultContainer.appendChild(resultFragment);
 
-// Add a horizontal rule to separate the results
+// 結果を区切るために水平線を追加
 resultContainer.appendChild(document.createElement("hr"));
 
-// Remove the 'showItems' parameter, reverting it to the default value ('yes')
+// 'showItems' 引数を除去し、既定値 ('yes') に戻す
 xsltProcessor.removeParameter(null, "showItems");
 resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 resultContainer.appendChild(resultFragment);
