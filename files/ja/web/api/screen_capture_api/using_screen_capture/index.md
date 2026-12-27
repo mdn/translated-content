@@ -2,7 +2,7 @@
 title: 画面キャプチャ API の使用
 slug: Web/API/Screen_Capture_API/Using_Screen_Capture
 l10n:
-  sourceCommit: 4f35a8237ee0842beb9cfef3354e05464ad7ce1a
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{DefaultAPISidebar("Screen Capture API")}}
@@ -87,7 +87,7 @@ function startCapture(displayMediaOptions) {
 
 {{domxref("MediaDevices.getDisplayMedia", "getDisplayMedia()")}} に渡される制約オブジェクトは、結果のストリームを設定するために使用されるオブジェクトです。
 
-options オブジェクトに渡す `video` と `audio` オブジェクトには、それらの映像トラックに特定の制約を追加することもできます。[共有画面トラックのプロパティ](/ja/docs/Web/API/MediaTrackConstraints#instance_properties_of_shared_screen_tracks)では、 {{domxref("MediaTrackConstraints")}}、{{domxref("MediaDevices.getSupportedConstraints()")}} が返す対応している制約、{{domxref("MediaTrackSettings")}} に追加された画面キャプチャストリームの構成に関する制約について参照できます。
+`video` と `audio` オブジェクトには、それらのトラックに特定の制約を追加することもできます。[共有画面トラックのプロパティ](/ja/docs/Web/API/MediaTrackConstraints#instance_properties_of_shared_screen_tracks)では、画面キャプチャストリームの構成に追加された制約を確認できます。制約は {{domxref("MediaTrackConstraints")}}、{{domxref("MediaDevices.getSupportedConstraints()")}} が返す対応している制約、{{domxref("MediaStreamTrack.getSettings()")}} が返す現在の設定で確認できます。
 
 キャプチャするコンテンツが選択されるまで、どのような制約も適用されません。制約は、結果のストリームに表示される内容を変更します。たとえば、動画に {{domxref("MediaTrackConstraints.width", "width")}} 制約を指定すると、ユーザーが共有する領域を選択した後に動画を拡大縮小することによって適用されます。ソース自体のサイズに制約を設けるものではありません。
 
@@ -165,6 +165,57 @@ const displayMediaOptions = {
 
 この例では、キャプチャした画面領域の内容を、同じページ内の {{HTMLElement("video")}} 要素にストリーミングしています。
 
+#### HTML
+
+HTML は簡単な紹介文から始まり、本題に入ります。
+
+```html
+<p>
+  この例では、ディスプレイの選択した部分の内容を表示します。
+  キャプチャ開始ボタンをクリックすると開始します。
+</p>
+
+<p>
+  <button id="start">キャプチャ開始</button>&nbsp;<button id="stop">
+    キャプチャ停止
+  </button>
+</p>
+
+<video id="video" autoplay></video>
+<br />
+
+<strong>ログ:</strong>
+<br />
+<pre id="log"></pre>
+```
+
+HTML の主要な部分は以下の通りです。
+
+1. 「キャプチャ開始」と書かれた {{HTMLElement("button")}} は、クリックされると `startCapture()` 関数を呼び出し、画面コンテンツへのアクセスを要求し、キャプチャを開始します。
+2. 「キャプチャ停止」というラベルの付いた 2 番目のボタンがあり、クリックされると `stopCapture()` を呼び出して画面コンテンツのキャプチャを終了します。
+3. キャプチャされた画面の内容がストリームされる {{HTMLElement("video")}}。
+4. インターセプトされた {{domxref("console")}} メソッドによってログが記録される {{HTMLElement("pre")}} ブロック。
+
+#### CSS
+
+この例では、CSS は完全に外観上のものです。動画には境界線が付けられ、その幅は利用可能な水平方向のスペースのほぼ全体を占めるように設定されています（`width: 98%`）。{{cssxref("max-width")}} には `860px` を設定し、動画のサイズに絶対的な上限を設定しています。
+
+```css
+#video {
+  border: 1px solid #999999;
+  width: 98%;
+  max-width: 860px;
+}
+
+#log {
+  width: 25rem;
+  height: 15rem;
+  border: 1px solid black;
+  padding: 0.5rem;
+  overflow: scroll;
+}
+```
+
 #### JavaScript
 
 この機能を実現するために必要なコードはそれほど多くありません。 {{domxref("MediaDevices.getUserMedia", "getUserMedia()")}} を使ってカメラから動画を取り込むことに慣れているなら、 {{domxref("MediaDevices.getDisplayMedia", "getDisplayMedia()")}} は非常に身近に感じることでしょう。
@@ -173,7 +224,7 @@ const displayMediaOptions = {
 
 まず、アクセスする必要のあるページ上の要素を参照するために、いくつかの定数が設定されます。キャプチャされた画面のコンテンツがストリームされる {{HTMLElement("video")}}、ログ出力が描かれるボックス、画面イメージのキャプチャをオン/オフする開始/停止ボタンがあります。
 
-オブジェクト `displayMediaOptions` には `getDisplayMedia()` に渡す制約が含まれています。ここでは {{domxref("MediaTrackConstraints.displaySurface", "displaySurface")}} プロパティを `always` に設定しており、マウスカーソルを常にキャプチャメディアに含めることを指定しています。
+オブジェクト `displayMediaOptions` には `getDisplayMedia()` に渡すオプションが含まれています。ここでは {{domxref("MediaTrackConstraints.displaySurface", "displaySurface")}} プロパティを `window` に設定しており、ウィンドウ全体をキャプチャすることを指定しています。
 
 最後に、イベントリスナーを設定して、スタートボタンとストップボタンに対するユーザーのクリックを検出します。
 
@@ -183,7 +234,7 @@ const logElem = document.getElementById("log");
 const startElem = document.getElementById("start");
 const stopElem = document.getElementById("stop");
 
-// Options for getDisplayMedia()
+// getDisplayMedia() のオプション
 
 const displayMediaOptions = {
   video: {
@@ -192,22 +243,14 @@ const displayMediaOptions = {
   audio: false,
 };
 
-// Set event listeners for the start and stop buttons
-startElem.addEventListener(
-  "click",
-  (evt) => {
-    startCapture();
-  },
-  false,
-);
+// 開始ボタンと停止ボタンのイベントリスナーを設定
+startElem.addEventListener("click", (evt) => {
+  startCapture();
+});
 
-stopElem.addEventListener(
-  "click",
-  (evt) => {
-    stopCapture();
-  },
-  false,
-);
+stopElem.addEventListener("click", (evt) => {
+  stopCapture();
+});
 ```
 
 ##### 内容のログ出力
@@ -278,62 +321,11 @@ function dumpOptionsInfo() {
 
 トラックリストは、キャプチャした画面の {{domxref("MediaStream")}} で {{domxref("MediaStream.getVideoTracks", "getVideoTracks()")}} を呼び出すことで取得します。現在有効な設定は {{domxref("MediaStreamTrack.getSettings", "getSettings()")}} で、設定されている制約は {{domxref("MediaStreamTrack.getConstraints", "getConstraints()")}} で取得されます。
 
-#### HTML
-
-HTML は簡単な紹介文から始まり、本題に入ります。
-
-```html
-<p>
-  この例では、ディスプレイの選択した部分の内容を表示します。
-  キャプチャ開始ボタンをクリックすると開始します。
-</p>
-
-<p>
-  <button id="start">キャプチャ開始</button>&nbsp;<button id="stop">
-    キャプチャ停止
-  </button>
-</p>
-
-<video id="video" autoplay></video>
-<br />
-
-<strong>Log:</strong>
-<br />
-<pre id="log"></pre>
-```
-
-HTML の主要な部分は以下の通りです。
-
-1. "Start Capture" と書かれた {{HTMLElement("button")}} は、クリックされると `startCapture()` 関数を呼び出し、画面コンテンツへのアクセスを要求し、キャプチャを開始します。
-2. "Stop Capture" というラベルの付いた 2 番目のボタンがあり、クリックされると `stopCapture()` を呼び出して画面のコンテンツのキャプチャを終了します。
-3. キャプチャされた画面の内容がストリームされる {{HTMLElement("video")}}。
-4. {{HTMLElement("pre")}} ブロック。この中では、インターセプトされた {{domxref("console")}} メソッドによってログが記録されます。
-
-#### CSS
-
-この例では、 CSS は完全に外観上のものです。動画には境界線が付けられ、その幅は利用可能な水平方向のスペースのほぼ全体を占めるように設定されています (`width: 98%`)。 {{cssxref("max-width")}} には `860px` を設定し、動画のサイズに絶対的な上限を設定しています。
-
-```css
-#video {
-  border: 1px solid #999;
-  width: 98%;
-  max-width: 860px;
-}
-
-#log {
-  width: 25rem;
-  height: 15rem;
-  border: 1px solid black;
-  padding: 0.5rem;
-  overflow: scroll;
-}
-```
-
 #### 結果
 
-最終的にはこのようになります。ブラウザーが画面キャプチャ API に対応している場合、"Start Capture" をクリックすると、共有する画面、ウィンドウ、タブを選択するための{{Glossary("user agent", "ユーザーエージェント")}}のインターフェイスが表示されます。
+最終的にはこのようになります。ブラウザーが画面キャプチャ API に対応している場合、「キャプチャ開始」をクリックすると、共有する画面、ウィンドウ、タブを選択するための{{Glossary("user agent", "ユーザーエージェント")}}のインターフェイスが表示されます。
 
-{{EmbedLiveSample("Streaming screen capture", 640, 800, "", "", "", "display-capture")}}
+{{EmbedLiveSample("単純な画面キャプチャ", 640, 800, "", "", "", "display-capture")}}
 
 ## セキュリティ
 
