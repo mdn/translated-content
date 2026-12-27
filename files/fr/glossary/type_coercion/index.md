@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-La _contrainte de type_ (<i lang="en">type coercion</i> en anglais) est la conversion automatique ou implicite de valeurs d'un type de données à un autre (par exemple&nbsp;: de chaîne de caractères à nombre). La _{{Glossary("type conversion", "conversion de type")}}_ est similaire à la _conversion de type_ puisque les deux convertissent des valeurs d'un type de données à un autre. La différence fondamentale entre elles est que la _contrainte de type_ est implicite alors que la _conversion _de type_ peut être implicite ou explicite.
+La _contrainte de type_ (<i lang="en">type coercion</i> en anglais) est la conversion automatique ou implicite de valeurs d'un type de données à un autre (par exemple&nbsp;: de chaîne de caractères à nombre). La _{{Glossary("type conversion", "conversion de type")}}_ est similaire à la _conversion de type_ puisque les deux convertissent des valeurs d'un type de données à un autre. La différence fondamentale entre elles est que la _contrainte de type_ est implicite alors que la _conversion de type_ peut être implicite ou explicite.
 
 ## Exemples
 
