@@ -1,22 +1,25 @@
 ---
-title: CSSConditionRule.conditionText
+title: "CSSConditionRule: conditionText プロパティ"
+short-title: conditionText
 slug: Web/API/CSSConditionRule/conditionText
+l10n:
+  sourceCommit: 63cbf204323f117a2a80c7aa6273e50253ab9d07
 ---
 
 {{ APIRef("CSSOM") }}
 
-**`conditionText`** は {{domxref("CSSConditionRule")}} インターフェイスのプロパティで、この CSS ルールのテキストを返したり設定したりします。
+**`conditionText`** は {{domxref("CSSConditionRule")}} インターフェイスの読み取り専用プロパティで、この CSS ルールのテキストを返します。
 
 ## 値
 
-{{jsxref("String")}} です。
+文字列です。
 
 ## 例
 
-次の例は、 `conditionText` の値を {{domxref("CSSMediaRule")}} インターフェイスを実装した {{domxref("CSSConditionRule")}} で取得・設定するデモを行います。
+次の例では、{{domxref("CSSMediaRule")}} で `conditionText` の値を読み取ります。これは{{domxref("CSSConditionRule")}} インターフェイスを実装しています。
 
 ```css
-@media (min-width: 500px) {
+@media (width >= 500px) {
   body {
     color: blue;
   }
@@ -24,11 +27,8 @@ slug: Web/API/CSSConditionRule/conditionText
 ```
 
 ```js
-let myRules = document.styleSheets[0].cssRules;
-let text = myRules[0].conditionText;
-console.log(text); // "(min-width: 500px)"
-text = "(min-width: 400px)";
-console.log(text); // "(min-width: 400px)"
+const targetRule = document.styleSheets[0].cssRules[0];
+console.log(targetRule.conditionText); // "(width >= 500px)"
 ```
 
 ## 仕様書
