@@ -1,18 +1,18 @@
 ---
-title: "`<small>` 附随コメント要素"
+title: "`<small>` 付随コメント要素"
 short-title: <small>
 slug: Web/HTML/Reference/Elements/small
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 87adaa5384b1015690f3435ce0ba64ac097764eb
 ---
 
-**`<small>`** は [HTML](/ja/docs/Web/HTML) の要素で、スタイルの表現とは独立して、著作権表示や法的表記のような、注釈や小さく表示される文を表します。既定では、 `small` から `x-small` のように、一段階小さいフォントでテキストが表示されます。
+**`<small>`** は [HTML](/ja/docs/Web/HTML) の要素で、スタイル設定とは独立して、著作権表示や法的表記のような、注釈や小さい文字の文を表します。デフォルトでは、`small` から `x-small` のように、一段階小さいフォントでテキストが表示されます。
 
 {{InteractiveExample("HTML デモ: &lt;small&gt;", "tabbed-shorter")}}
 
 ```html-nolint interactive-example
 <p>
-  MDN Web Docs は、ウェブ技術およびウェブを形作るソフトウェアについて学ぶプラットフォームです。
+  MDN Web Docs は、ウェブ技術およびウェブを支えるソフトウェアについて学ぶプラットフォームです。
 </p>
 
 <hr />
@@ -41,7 +41,7 @@ small {
 ```html
 <p>
   これは最初の文です。
-  <small>この文は小さい文字で表記されています。</small>
+  <small>この文全体が小さい文字で表記されています。</small>
 </p>
 ```
 
@@ -54,7 +54,7 @@ small {
 ```html
 <p>
   これは最初の文です。
-  <span class="small">この文は小さい文字で表記されています。</span>
+  <span class="small">この文全体が小さい文字で表記されています。</span>
 </p>
 ```
 
@@ -70,7 +70,7 @@ small {
 
 ## 注
 
-`<small>` 要素は {{htmlelement("b")}} 要素や {{htmlelement("i")}} 要素と同様に、構造と表現の分離の原則に反しますが、これら 3 つの要素は HTML で有効です。作者は `<small>` を使用するか CSS を使用するかを決める際に最良の判断を行うよう求められます。
+`<small>` 要素は {{htmlelement("b")}} 要素や {{htmlelement("i")}} 要素と同様に、構造と表現の分離原則に反するものと認識されることがありますが、これら 3 つの要素はすべて HTML で有効です。制作者は、`<small>` を使用するか CSS を使用するかを決定する際に、最善の判断を行うことが推奨されています。
 
 ## 技術的概要
 
