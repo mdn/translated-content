@@ -81,7 +81,7 @@ De nombreuses opérations intégrées qui attendent des booléens convertissent 
 > Un comportement historique fait que [`document.all`](/fr/docs/Web/API/Document/all) retourne `false` lorsqu'il est utilisé comme booléen, malgré le fait que c'est un objet. Cette propriété est historique et non standard et ne doit pas être utilisée.
 
 > [!NOTE]
-> Contrairement à d'autres conversions de type comme la [conversion en chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) ou la [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), la conversion booléenne n'essaie pas de [convertir les objets en valeurs primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) en appelant des méthodes définies par l'utilisateur·ice.
+> Contrairement à d'autres conversions de type comme la [conversion en chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) ou la [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), la conversion booléenne n'essaie pas de [convertir les objets en valeurs primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_primitive) en appelant des méthodes définies par l'utilisateur·ice.
 
 En d'autres termes, seules quelques valeurs sont converties en `false` — ce sont les [valeurs équivalentes à faux](/fr/docs/Glossary/Falsy). Toutes les autres valeurs sont des [valeurs équivalentes à vrai](/fr/docs/Glossary/Truthy). L'équivalence à vrai d'une valeur est importante lorsqu'elle est utilisée avec des opérateurs logiques, des instructions conditionnelles ou tout contexte booléen.
 

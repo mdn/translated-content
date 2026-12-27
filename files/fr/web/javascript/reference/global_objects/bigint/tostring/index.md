@@ -31,7 +31,7 @@ toString(radix)
 ### Paramètres
 
 - `radix` {{Optional_Inline}}
-  - : Un entier compris entre 2 et 36 spécifiant la base à utiliser pour représenter la valeur `BigInt`. La valeur par défaut est 10.
+  - : Un entier compris entre 2 et 36 définissant la base à utiliser pour représenter la valeur `BigInt`. La valeur par défaut est 10.
 
 ### Valeur de retour
 
@@ -48,11 +48,11 @@ L'objet {{JSxRef("BigInt")}} surcharge la méthode `toString` de {{JSxRef("Objec
 
 Pour les bases supérieures à 10, les lettres de l'alphabet indiquent les chiffres supérieurs à 9. Par exemple, pour les nombres hexadécimaux (base 16), les lettres de `a` à `f` sont utilisées.
 
-Si la valeur `BigInt` spécifiée est négative, le signe est conservé. C'est le cas même si la base est 2&nbsp;; la chaîne de caractères retournée est la représentation binaire positive de la valeur `BigInt` précédée d'un signe `-`, **et non** le complément à deux de la valeur `BigInt`.
+Si la valeur `BigInt` définie est négative, le signe est conservé. C'est le cas même si la base est 2&nbsp;; la chaîne de caractères retournée est la représentation binaire positive de la valeur `BigInt` précédée d'un signe `-`, **et non** le complément à deux de la valeur `BigInt`.
 
 La méthode `toString()` exige que sa valeur `this` soit un primitif ou un objet enveloppe `BigInt`. Elle lève une exception {{JSxRef("TypeError")}} pour d'autres valeurs de `this` sans tenter de les convertir en valeurs `BigInt`.
 
-Parce que `BigInt` ne possède pas de méthode [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive), JavaScript appelle automatiquement la méthode `toString()` lorsqu'un _objet_ `BigInt` est utilisé dans un contexte où une chaîne de caractères est attendue, comme dans un [littéral de gabarit](/fr/docs/Web/JavaScript/Reference/Template_literals). Cependant, les valeurs _primitives_ `BigInt` ne consultent pas la méthode `toString()` pour être [converties en chaînes de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#string_coercion) — elles sont directement converties en utilisant le même algorithme que l'implémentation initiale de `toString()`.
+Parce que `BigInt` ne possède pas de méthode [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive), JavaScript appelle automatiquement la méthode `toString()` lorsqu'un _objet_ `BigInt` est utilisé dans un contexte où une chaîne de caractères est attendue, comme dans un [littéral de gabarit](/fr/docs/Web/JavaScript/Reference/Template_literals). Cependant, les valeurs _primitives_ `BigInt` ne consultent pas la méthode `toString()` pour être [converties en chaînes de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) — elles sont directement converties en utilisant le même algorithme que l'implémentation initiale de `toString()`.
 
 ```js
 BigInt.prototype.toString = () => "Surchargé";
@@ -74,7 +74,7 @@ console.log(`${Object(1n)}`); // "Surchargé"
 
 ### Gestion du zéro négatif en `BigInt`
 
-Il n'existe pas de zéro négatif pour `BigInt` car les entiers ne gèrent pas de concept de zéro négatif. `-0.0` est un concept relatif à la représentation flottante IEEE et n'est présent que pour le type {{JSxRef("Number")}}.
+Il n'existe pas de zéro négatif pour `BigInt`, car les entiers ne gèrent pas de concept de zéro négatif. `-0.0` est un concept relatif à la représentation flottante IEEE et n'est présent que pour le type {{JSxRef("Number")}}.
 
 ```js
 (-0n).toString(); // '0'

@@ -79,6 +79,6 @@ console.log(0 && "dog");
 
 - Termes associés du glossaire&nbsp;:
   - {{Glossary("Truthy", "Valeur vraie")}}
-  - {{Glossary("Type_coercion", "Conversion de type")}}
+  - {{Glossary("Type_coercion", "Contrainte de type")}}
   - {{Glossary("Boolean", "Booléen")}}
 - [Conversion en booléen](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#conversion_en_booléen)

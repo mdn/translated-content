@@ -68,7 +68,7 @@ L'invocation de `Object.prototype.toString()` sur {{JSxRef("null")}} et {{JSxRef
 
 ### Surcharger la méthode `toString()` par défaut
 
-Vous pouvez créer une fonction qui est appelée à la place de la méthode `toString()` par défaut. La fonction `toString()` que vous créez doit retourner une valeur de type chaîne de caractères. Si elle retourne un objet et que la méthode est appelée implicitement lors d'une [conversion de type](/fr/docs/Web/JavaScript/Guide/Data_structures#type_coercion), alors son résultat est ignoré et la valeur d'une méthode connexe, {{JSxRef("Object/valueOf", "valueOf()")}}, est utilisée à la place, ou une `TypeError` est levée si aucune de ces méthodes ne retourne un primitif.
+Vous pouvez créer une fonction qui est appelée à la place de la méthode `toString()` par défaut. La fonction `toString()` que vous créez doit retourner une valeur de type chaîne de caractères. Si elle retourne un objet et que la méthode est appelée implicitement lors d'une [conversion de type](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_type), alors son résultat est ignoré et la valeur d'une méthode connexe, {{JSxRef("Object/valueOf", "valueOf()")}}, est utilisée à la place, ou une `TypeError` est levée si aucune de ces méthodes ne retourne un primitif.
 
 Le code qui suit définit une classe `Chien`.
 

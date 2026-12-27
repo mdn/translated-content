@@ -7,7 +7,7 @@ l10n:
 
 En {{Glossary("JavaScript")}}, une valeur est **équivalente à vrai** (<i lang="en">truthy</i> en anglais) lorsqu'elle est considérée comme vraie (`true`) quand elle est évaluée dans un contexte {{Glossary("Boolean", "booléen")}}. Toutes les valeurs sont équivalentes à vrai sauf si elles sont définies comme {{Glossary("Falsy", "équivalente à faux")}} (<i lang="en">falsy</i> en anglais). Autrement dit, toutes les valeurs sont _équivalentes à vrai_ sauf `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN` et {{DOMxRef("document.all")}}.
 
-{{Glossary("JavaScript")}} utilise la {{Glossary("Type_Coercion", "conversion de type")}} dans un contexte booléen.
+{{Glossary("JavaScript")}} utilise la {{Glossary("Type_Coercion", "contrainte de type")}} dans un contexte booléen.
 
 Exemples de valeurs équivalentes à vrai en JavaScript (qui sont converties en `true` dans un contexte booléen, ce qui exécute le bloc `if`)&nbsp;:
 
@@ -41,6 +41,6 @@ true && "chien"
 
 - Termes associés du glossaire&nbsp;:
   - {{Glossary("Falsy", "Valeurs équivalentes à faux")}}
-  - {{Glossary("Type_Coercion", "Conversion de type")}}
+  - {{Glossary("Type_Coercion", "Contrainte de type")}}
   - {{Glossary("Boolean", "Booléen")}}
 - [Conversion en booléen](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#conversion_en_booléen)

@@ -94,7 +94,7 @@ Ces propriétés sont définies sur `Temporal.PlainYearMonth.prototype` et parta
 - {{JSxRef("Temporal/PlainYearMonth/until", "Temporal.PlainYearMonth.prototype.until()")}}
   - : Retourne un nouvel objet {{JSxRef("Temporal.Duration")}} représentant la durée entre ce mois et cette année et un autre mois et année (sous une forme convertible par {{JSxRef("Temporal/PlainYearMonth/from", "Temporal.PlainYearMonth.from()")}}). La durée est positive si l'autre mois est après ce mois, et négative si avant.
 - {{JSxRef("Temporal/PlainYearMonth/valueOf", "Temporal.PlainYearMonth.prototype.valueOf()")}}
-  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainYearMonth` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainYearMonth` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 - {{JSxRef("Temporal/PlainYearMonth/with", "Temporal.PlainYearMonth.prototype.with()")}}
   - : Retourne un nouvel objet `Temporal.PlainYearMonth` représentant ce mois et cette année avec certains champs remplacés par de nouvelles valeurs.
 
