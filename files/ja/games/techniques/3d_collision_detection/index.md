@@ -2,27 +2,27 @@
 title: 三次元の衝突検出
 slug: Games/Techniques/3D_collision_detection
 l10n:
-  sourceCommit: cb132bc83b660e51be8959de5336c00b08030104
+  sourceCommit: 1a0be468b9e7c88a09ea3438a81341c4f6a619a6
 ---
 
-この記事では、三次元環境で衝突検出を実装するために使用されるさまざまなバウンディングボリューム手法の概要を説明します。後続の記事では、特定の 3D ライブラリーに搭載されたものを取り上げる予定です。
+この記事では、三次元環境で衝突検出を実装するために使用されるさまざまなバウンディングボリューム技術の概要を説明します。続く記事では、特定の三次元ライブラリーでの実装を取り上げます。
 
 ## 座標軸に沿ったバウンディングボックス
 
-二次元の衝突検出と同様に、**座標軸に沿ったバウンディングボックス**（axis-aligned bounding boxes、AABB）は、2つのゲームエンティティが重複しているかどうかを判断するための最も速いアルゴリズムです。 これは、ゲームエンティティを回転しない（つまり座標軸に沿った）ボックスで包み、三次元座標空間でこれらのボックスの位置をチェックして、それらが重なっているかどうかを確認することで構成されます。
+二次元の衝突検出と同様に、「座標軸に沿ったバウンディングボックス」（Axis-Aligned Bounding Boxes、AABB）は、2 つのゲームエンティティが重複しているかどうかを判断する最も高速なアルゴリズムです。ゲームエンティティを回転しない（つまり座標軸に沿った）ボックスで包み、三次元座標空間におけるこれらのボックスの位置を確認して、重なっているかどうかを判定します。
 
-![Two 3-D non-square objects floating in space encompassed by virtual rectangular boxes.](screen_shot_2015-10-16_at_15.11.21.png)
+![仮想的な長方形のボックスに包まれた、空間を浮遊する三次元の非正方形オブジェクト 2 つ。](screen_shot_2015-10-16_at_15.11.21.png)
 
-**軸配置の制約**があるのは、パフォーマンス上の理由からです。回転していない2つのボックスの間の重複領域は論理比較だけでチェックできますが、回転したボックスではさらに三角関数の演算を運営する必要があり、計算にかかる時間が長くなってしまいます。回転するエンティティがある場合、外接ボックスの寸法を変更してオブジェクトを包むようにするか、球などの別の外接ジオメトリー タイプ（回転に対して不変）を使用できます。以下のアニメーション GIF は、回転するエンティティにサイズを合わせる AABB のグラフィック例です。ボックスは常に寸法を変化させ、中に含まれるコンテナーの中にぴったりとフィットします。
+「軸に沿った制約」があるのは、パフォーマンス上の理由からです。回転していない 2 つのボックスの間の重複領域は論理比較だけで確認できますが、回転したボックスでは追加の三角関数演算が必要となり、計算に時間がかかります。回転するエンティティがある場合、バウンディングボックスの寸法を変更してオブジェクトを包むようにするか、球などの回転に対して不変な別のバウンディングジオメトリーを使用できます。以下のアニメーション GIF は、回転するエンティティに合わせてサイズが変化する AABB の例です。ボックスは常に寸法を変えて、内部のエンティティにぴったりフィットします。
 
-![Animated rotating knot showing the virtual rectangular box shrink and grow as the knots rotates within it. The box does not rotate.](rotating_knot.gif)
+![回転する結び目を包む仮想的な長方形のボックスが、結び目の回転に合わせて縮小または拡大するアニメーション。ボックスは回転しません。](rotating_knot.gif)
 
 > [!NOTE]
 > この手法の実際の実装については、[Three.js を使用したバウンディングボリューム](/ja/docs/Games/Techniques/3D_collision_detection/Bounding_volume_collision_detection_with_THREE.js)の記事を確認してください。
 
 ### 点 対 AABB
 
-点が AABB 内にあるかどうかを確認するのは非常に簡単です。 点の座標が、AABB 内にあるかどうかを確認する必要があります。 各座標軸を個別に検討します。 _P<sub>x</sub>_、_P<sub>y</sub>_、_P<sub>z</sub>_ を点の座標、_B<sub>minX</sub>_–_B<sub>maxX</sub>_、_B<sub>minY</sub>_–_B<sub>maxY</sub>_、_B<sub>minZ</sub>_–_B<sub>maxZ</sub>_ を AABB の各座標軸の範囲とすると、次の式を使用して、 2 つの間で衝突が発生したかどうかを計算できます。
+点が AABB 内にあるかどうかを確認するのは非常に簡単です。各座標軸を個別に検討し、点の座標が AABB 内にあるかどうかを確認します。P<sub>x</sub>、P<sub>y</sub>、P<sub>z</sub> を点の座標、B<sub>minX</sub>–B<sub>maxX</sub>、B<sub>minY</sub>–B<sub>maxY</sub>、B<sub>minZ</sub>–B<sub>maxZ</sub> を AABB の各座標軸の範囲とすると、次の式を使用して、2 つのオブジェクト間で衝突が発生したかどうかを判定できます。
 
 <!-- prettier-ignore-start -->
 <math display="block">
@@ -30,7 +30,7 @@ l10n:
 </math>
 <!-- prettier-ignore-end -->
 
-あるいは、 JavaScript では、次のようになります。
+または、JavaScript では、次のようになります。
 
 ```js
 function isPointInsideAABB(point, box) {
@@ -47,9 +47,9 @@ function isPointInsideAABB(point, box) {
 
 ### AABB 対 AABB
 
-AABB が別の AABB と交差するかどうかのチェックは、点のテストと同様です。 ボックスの境界を使用して、座標軸ごとに1つのテストを実行する必要があります。 次の図は、X 軸上で実行するテストを示しています。 基本的には、_A<sub>minX</sub>_–_A<sub>maxX</sub>_ と _B<sub>minX</sub>_–_B<sub>maxX</sub>_ の範囲は重複しているかです。
+AABB が別の AABB と交差するかどうかの確認は、点のテストと同様です。ボックスの境界を使用して、座標軸ごとに 1 つのテストを実行します。次の図は、X 軸上で実行するテストを示しています。基本的には、A<sub>minX</sub>–A<sub>maxX</sub> と B<sub>minX</sub>–B<sub>maxX</sub> の範囲が重複しているかを確認します。
 
-![Hand drawing of two rectangles showing the upper right corner of A overlapping the bottom left corner of B, as A's largest x coordinate is greater than B's smallest x coordinate.](aabb_test.png)
+![A の右上隅が B の左下隅と重なる、2 つの長方形の手描き図。A の最大 x 座標が B の最小 x 座標より大きくなっています。](aabb_test.png)
 
 数学的には、これは次のようになります。
 
@@ -76,15 +76,15 @@ function intersect(a, b) {
 
 ## バウンディングスフィア
 
-バウンディングスフィア（bounding spheres）を使用して衝突を検出することは、AABB よりも少し複雑ですが、それでもテストはかなり迅速です。 球の主な利点は、回転に対して不変であるため、包まれたエンティティが回転しても、バウンディングスフィアは同じままであるということです。 主な欠点は、包んでいるエンティティが実際に球形でない限り、包むのは通常適切ではないことです（つまり、バウンディングスフィアで人を包むと、多くの誤検知が発生しますので、AABB の方が適しています）。
+バウンディングスフィア（bounding spheres）を使用して衝突を検出することは、AABB よりも少し複雑ですが、テストはかなり高速です。球の主な利点は、回転に対して不変であることです。包まれたエンティティが回転しても、バウンディングスフィアは変わりません。主な欠点は、包むエンティティが実際に球形でない限り、バウンディングスフィアが適切な形状にならないことです。例えば、人をバウンディングスフィアで包むと誤検出が多くなるため、AABB の方が適しています。
 
 ### 点 対 球
 
-球に点が含まれているかどうかを確認するには、点と球の中心との間の距離を計算する必要があります。 この距離が球の半径以下の場合、点は球の内側にあります。
+球に点が含まれているかどうかを確認するには、点と球の中心との間の距離を計算します。この距離が球の半径以下の場合、点は球の内側にあります。
 
-![Hand drawing of a 2D projection of a sphere and a point in a Cartesian coordinate system. The point is outside of the circle, to the lower right of it. The distance is denoted by a dashed line, labeled D, from the circle's center to the point. A lighter line shows the radius, labeled R, going from the center of the circle to the border of the circle.](point_vs_sphere.png)
+![デカルト座標系における球と点の二次元投影図。点は円の外側右下にあります。円の中心から点までの距離は D とラベル付けされた破線で示されます。円の中心から円周までの半径は R とラベル付けされた細い線で示されます。](point_vs_sphere.png)
 
-2つの点 _A_ と _B_ の間のユークリッド距離が <math><semantics><msqrt><mrow><mo stretchy="false">(</mo><msub><mi>A</mi><mi>x</mi></msub><mo>−</mo><msub><mi>B</mi><mi>x</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>A</mi><mi>y</mi></msub><mo>−</mo><msub><mi>B</mi><mi>y</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>A</mi><mi>z</mi></msub><mo>−</mo><msub><mi>B</mi><mi>z</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><annotation encoding="TeX">\sqrt{(A_x - B_x)^2 + (A_y - B_y)^2 + (A_z - B_z)^2}</annotation></semantics></math> であることを考慮すると、点対球の衝突検出の式は次のようになります。
+2 つの点 _A_ と _B_ の間のユークリッド距離が <math><semantics><msqrt><mrow><mo stretchy="false">(</mo><msub><mi>A</mi><mi>x</mi></msub><mo>−</mo><msub><mi>B</mi><mi>x</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>A</mi><mi>y</mi></msub><mo>−</mo><msub><mi>B</mi><mi>y</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>A</mi><mi>z</mi></msub><mo>−</mo><msub><mi>B</mi><mi>z</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><annotation encoding="TeX">\sqrt{(A_x - B_x)^2 + (A_y - B_y)^2 + (A_z - B_z)^2}</annotation></semantics></math> であることを考慮すると、点対球の衝突検出の式は次のようになります。
 
 <!-- prettier-ignore-start -->
 <math display="block">
@@ -92,7 +92,7 @@ function intersect(a, b) {
 </math>
 <!-- prettier-ignore-end -->
 
-あるいは、 JavaScript では、次のようになります。
+または、JavaScript では、次のようになります。
 
 ```js
 function isPointInsideSphere(point, sphere) {
@@ -107,13 +107,13 @@ function isPointInsideSphere(point, sphere) {
 ```
 
 > [!NOTE]
-> 上記のコードは平方根を特徴としており、計算にコストがかかる可能性があります。 これを回避する簡単な最適化は、距離の2乗と半径の2乗を比較することで構成されているため、最適化された方程式には、代わりに `distanceSqr < sphere.radius * sphere.radius` が含まれます。
+> 上記のコードでは平方根を計算するため、コストがかかる場合があります。効果的な最適化方法は、距離の 2 乗と半径の 2 乗を比較することです。最適化された式では、代わりに `distanceSqr < sphere.radius * sphere.radius` を使用します。
 
 ### 球 対 球
 
-球対球のテストは、点対球のテストに似ています。 ここでテストする必要があるのは、球の中心間の距離がそれらの半径の合計以下であることです。
+球対球のテストは、点対球のテストと似ています。球の中心間の距離が、それらの半径の合計以下であることを確認します。
 
-![Hand drawing of two partially overlapping circles. Each circle (of different sizes) has a light radius line going from its center to its border, labeled R. The distance is denoted by a dotted line, labeled D, connecting the center points of both circles.](sphere_vs_sphere.png)
+![一部が重なっている 2 つの円の手描き図。大きさの異なる各円には、中心から円周までの明るい線があり、R とラベル付けされています。中心点を結ぶ点線には D とラベル付けされています。](sphere_vs_sphere.png)
 
 数学的には、これは次のようになります。
 
@@ -123,7 +123,7 @@ function isPointInsideSphere(point, sphere) {
 </math>
 <!-- prettier-ignore-end -->
 
-あるいは、 JavaScript では、次のようになります。
+または、JavaScript では、次のようになります。
 
 ```js
 function intersect(sphere, other) {
@@ -139,9 +139,9 @@ function intersect(sphere, other) {
 
 ### 球 対 AABB
 
-球と AABB が衝突しているかどうかのテストは少し複雑ですが、それでも単純で高速です。 論理的なアプローチは、AABB のすべての頂点をチェックし、それぞれに対して点対球のテストを実行することです。 ただし、これはやり過ぎです。 AABB の*最も近い点*（必ずしも頂点である必要はありません）と球の中心との間の距離を計算して、球の半径以下であるかどうかを確認するだけで済むため、すべての頂点をテストする必要はありません。 この値は、球の中心を AABB の限界にクランプすることで取得できます。
+球と AABB が衝突しているかどうかのテストは少し複雑ですが、単純で高速です。論理的なアプローチは、AABB のすべての頂点を確認し、それぞれに対して点対球のテストを実行することです。ただし、すべての頂点をテストする必要はありません。AABB の「最も近い点」（必ずしも頂点とは限りません）と球の中心との間の距離を計算し、球の半径以下であるかどうかを確認するだけです。この値は、球の中心を AABB の境界にクランプすることで取得できます。
 
-![Hand drawing of a square partially overlapping the top of a circle. The radius is denoted by a light line labeled R. The distance line goes from the circle's center to the closest point of the square.](sphere_vs_aabb.png)
+![円の上部と一部が重なっている四角形の手描き図。半径は R とラベル付けされた明るい線で示されています。距離線は円の中心から四角形の最も近い点まで伸びています。](sphere_vs_aabb.png)
 
 JavaScript では、次のようにこのテストを行います。
 
@@ -165,18 +165,18 @@ function intersect(sphere, box) {
 
 ## 物理エンジンの使用
 
-**3D 物理エンジン** (3D physics engines) は、衝突検出アルゴリズムを提供していますが、そのほとんどは、バウンディングボリュームにも基づいています。 物理エンジンが機能する方法は、通常はその視覚的表現に付属した**物理的なボディ** (physical body) を作成することです。 このボディには、速度、位置、回転、トルクなどのプロパティと、**物理的な形状** (physical shape) があります。 この形状は、衝突検出の計算で考慮されるものです。
+三次元物理エンジンは衝突検出アルゴリズムを提供し、そのほとんどはバウンディングボリュームに基づいています。物理エンジンは、通常は視覚的な表現に対応する「物理的なボディ」を作成することで動作します。このボディには、速度、位置、回転、トルクなどのプロパティと、「物理的な形状」があります。この形状が、衝突検出の計算で考慮されます。
 
-このような手法が実際に動作していることを確認できる[ライブ衝突検出デモ](http://mozdevs.github.io/gamedev-js-3d-aabb/physics.html)（[ソースコード](https://github.com/mozdevs/gamedev-js-3d-aabb)付き）を用意しました。 これは、オープンソースの 3D 物理エンジン [cannon.js](https://github.com/schteppe/cannon.js) を使用しています。
+このような技術が実際に動作していることを確認できる[ライブ衝突検出デモ](https://mozdevs.github.io/gamedev-js-3d-aabb/physics.html)（[ソースコード](https://github.com/mozdevs/gamedev-js-3d-aabb)付き）を用意しました。これは、オープンソースの三次元物理エンジン [cannon.js](https://github.com/schteppe/cannon.js) を使用しています。
 
 ## 関連情報
 
 MDN の関連記事
 
 - [Three.js によるバウンディングボリューム衝突検出](/ja/docs/Games/Techniques/3D_collision_detection/Bounding_volume_collision_detection_with_THREE.js)
-- [2D 衝突検出](/ja/docs/Games/Techniques/2D_collision_detection)
+- [二次元衝突検出](/ja/docs/Games/Techniques/2D_collision_detection)
 
 外部リソース
 
-- Gamasutra の[ゲームのための簡単な交点テスト](http://www.gamasutra.com/view/feature/3383/simple_intersection_tests_for_games.php)（英語）
-- ウィキペディアの[バウンディングボリューム](https://en.wikipedia.org/wiki/Bounding_volume)（英語）
+- Game Developer の[ゲームのための簡単な交点テスト](https://www.gamedeveloper.com/game-platforms/simple-intersection-tests-for-games)<sup>(英語)</sup>
+- [バウンディングボリューム](https://en.wikipedia.org/wiki/Bounding_volume) - Wikipedia<sup>(英語)</sup>
