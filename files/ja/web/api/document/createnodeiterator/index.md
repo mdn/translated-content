@@ -21,30 +21,35 @@ createNodeIterator(root, whatToShow, filter)
 ### 引数
 
 - `root`
-  - : {{ domxref("NodeIterator") }} の探索の開始地点になるルートノードです。
+  - : {{ domxref("NodeIterator") }} の走査を開始するルートノードです。
 
 - `whatToShow` {{optional_inline}}
-  - : オプションの `unsigned long` 値で、 [`NodeFilter`](https://www.w3.org/TR/DOM-Level-2-Traversal-Range/traversal.html#Traversal-NodeFilter) の定数プロパティを組み合わせて作られたビットマスクを表します。
+  - : オプションの `unsigned long` 値で、 `NodeFilter` の定数プロパティを組み合わせて作られたビットマスクを表します。
     これは特定の種類のノードを絞り込みするのに便利な方法です。既定値は `0xFFFFFFFF` で、 `SHOW_ALL` 定数を表します。
 
-    | 定数                                                     | 数値                                             | 説明                                                                                                                                                                                                                                                                                                              |
-    | -------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-    | `NodeFilter.SHOW_ALL`                                    | `4294967295` (すなわち `unsigned long` の最大値) | すべてのノードを表します。                                                                                                                                                                                                                                                                                        |
-    | `NodeFilter.SHOW_ATTRIBUTE` {{deprecated_inline}}        | `2`                                              | 属性 {{ domxref("Attr") }} ノードを表します。これは、 {{ domxref("Attr") }} ノードをルートとして {{ domxref("NodeIterator") }} を作成した場合にのみ意味を持ちます。この場合、その属性ノードが反復や探索の最初の位置に現れることを意味します。属性は他のノードの子ではないので、文書ツリーを探索しても現れません。 |
-    | `NodeFilter.SHOW_CDATA_SECTION` {{deprecated_inline}}    | `8`                                              | {{ domxref("CDATASection") }} ノードを表します。                                                                                                                                                                                                                                                                  |
-    | `NodeFilter.SHOW_COMMENT`                                | `128`                                            | {{ domxref("Comment") }} ノードを表します。                                                                                                                                                                                                                                                                       |
-    | `NodeFilter.SHOW_DOCUMENT`                               | `256`                                            | {{ domxref("Document") }} ノードを表します。                                                                                                                                                                                                                                                                      |
-    | `NodeFilter.SHOW_DOCUMENT_FRAGMENT`                      | `1024`                                           | {{ domxref("DocumentFragment") }} ノードを表します。                                                                                                                                                                                                                                                              |
-    | `NodeFilter.SHOW_DOCUMENT_TYPE`                          | `512`                                            | {{ domxref("DocumentType") }} ノードを表します。                                                                                                                                                                                                                                                                  |
-    | `NodeFilter.SHOW_ELEMENT`                                | `1`                                              | {{ domxref("Element") }} ノードを表します。                                                                                                                                                                                                                                                                       |
-    | `NodeFilter.SHOW_ENTITY` {{deprecated_inline}}           | `32`                                             | 古い値で、もう使用できません。                                                                                                                                                                                                                                                                                    |
-    | `NodeFilter.SHOW_ENTITY_REFERENCE` {{deprecated_inline}} | `16`                                             | 古い値で、もう使用できません。                                                                                                                                                                                                                                                                                    |
-    | `NodeFilter.SHOW_NOTATION` {{deprecated_inline}}         | `2048`                                           | 古い値で、もう使用できません。                                                                                                                                                                                                                                                                                    |
-    | `NodeFilter.SHOW_PROCESSING_INSTRUCTION`                 | `64`                                             | Shows {{ domxref("ProcessingInstruction") }} nodes.                                                                                                                                                                                                                                                               |
-    | `NodeFilter.SHOW_TEXT`                                   | `4`                                              | {{ domxref("Text") }} ノードを表します。                                                                                                                                                                                                                                                                          |
+    | 定数                                                     | 数値         | 説明                                                      |
+    | -------------------------------------------------------- | ------------ | --------------------------------------------------------- |
+    | `NodeFilter.SHOW_ALL`                                    | `0xFFFFFFFF` | すべてのノードを表示します。                              |
+    | `NodeFilter.SHOW_ATTRIBUTE`                              | `0x2`        | {{domxref("Attr")}} ノードを表示します。                  |
+    | `NodeFilter.SHOW_CDATA_SECTION`                          | `0x8`        | {{domxref("CDATASection")}} ノードを表示します。          |
+    | `NodeFilter.SHOW_COMMENT`                                | `0x80`       | {{domxref("Comment")}} ノードを表示します。               |
+    | `NodeFilter.SHOW_DOCUMENT`                               | `0x100`      | {{domxref("Document")}} ノードを表示します。              |
+    | `NodeFilter.SHOW_DOCUMENT_FRAGMENT`                      | `0x400`      | {{domxref("DocumentFragment")}} ノードを表示します。      |
+    | `NodeFilter.SHOW_DOCUMENT_TYPE`                          | `0x200`      | {{domxref("DocumentType")}} ノードを表示します。          |
+    | `NodeFilter.SHOW_ELEMENT`                                | `0x1`        | {{domxref("Element")}} ノードを表示します。               |
+    | `NodeFilter.SHOW_ENTITY` {{deprecated_inline}}           | `0x20`       | 古いもので、現在は無効です。                              |
+    | `NodeFilter.SHOW_ENTITY_REFERENCE` {{deprecated_inline}} | `0x10`       | 古いもので、現在は無効です。                              |
+    | `NodeFilter.SHOW_NOTATION` {{deprecated_inline}}         | `0x800`      | 古いもので、現在は無効です。                              |
+    | `NodeFilter.SHOW_PROCESSING_INSTRUCTION`                 | `0x40`       | {{domxref("ProcessingInstruction")}} ノードを表示します。 |
+    | `NodeFilter.SHOW_TEXT`                                   | `0x4`        | {{domxref("Text")}} ノードを表示します。                  |
+
+    > [!NOTE]
+    > `NodeFilter.SHOW_ATTRIBUTE` 定数は、ルートが属性ノードである場合にのみ有効です。`Attr` ノードの親は常に `null` であるため、{{DOMXref("TreeWalker.nextNode()")}} と {{DOMXref("TreeWalker.previousNode()")}} は `Attr` ノードを返しません。`Attr` ノードを走査するには、{{DOMXref("Element.attributes")}} を使用してください。
 
 - `filter` {{optional_inline}}
-  - : コールバック関数または `acceptNode()` メソッドを持つオブジェクトです。この関数またはメソッドは、この関数またはメソッドは、サブツリー内の各ノードのうち whatToShow フラグで含まれると受け入れられたノードに対して呼び出され、反復可能オブジェクトのリストに記載するかどうかを決定します。このメソッドは `NodeFilter.FILTER_ACCEPT`、`NodeFilter.FILTER_REJECT`、`NodeFilter.FILTER_SKIP` のいずれかを返す必要があります。[例](#例)を参照してください。
+  - : コールバック関数または `acceptNode()` メソッドを持つオブジェクトです。この関数またはメソッドは、ルートを基点とするサブツリー内の各ノードに対して、whatToShow フラグによって含まれると受け入れられたノードかどうかを判定するために呼び出され、反復可能ノードのリストに含めるかを決定します。このメソッドは `NodeFilter.FILTER_ACCEPT`、`NodeFilter.FILTER_REJECT`、`NodeFilter.FILTER_SKIP` のいずれかを返す必要があります。[例](#例)を参照してください。
+
+    `createNodeIterator` の場合、`NodeFilter.FILTER_REJECT` と `NodeFilter.FILTER_SKIP` の値は等価です。このノードは反復可能ノードのリストに含まれませんが、その子ノードは引き続き反復されます。
 
 ### 返値
 
