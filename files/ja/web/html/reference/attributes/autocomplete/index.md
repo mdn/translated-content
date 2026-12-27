@@ -6,17 +6,17 @@ l10n:
   sourceCommit: 87adaa5384b1015690f3435ce0ba64ac097764eb
 ---
 
-HTML の `autocomplete` 属性により、ウェブ開発者は入力欄にどの種類の情報が期待されているかをブラウザーに示唆することができるのに加え、{{Glossary("user agent", "ユーザーエージェント")}}がフォーム入力欄の値を埋めるための自動支援を提供する必要があることを指定することができます。
+HTML の `autocomplete` 属性により、ウェブ開発者は、{{Glossary("user agent", "ユーザーエージェント")}}がフォームフィールドの値を自動補完する範囲と、フィールドにどの種類の情報が期待されるかをブラウザーに指定することができます。
 
-入力値としてテキストまたは数値を取る {{HTMLElement("input")}} 要素、 {{HTMLElement("textarea")}} 要素、 {{HTMLElement("select")}} 要素、 {{HTMLElement("form")}} 要素で利用できます。
+入力値としてテキストまたは数値を取る {{HTMLElement("input")}} 要素、{{HTMLElement("textarea")}} 要素、{{HTMLElement("select")}} 要素、{{HTMLElement("form")}} 要素で利用できます。
 
 {{InteractiveExample("HTML デモ: autocomplete", "tabbed-shorter")}}
 
 ```html interactive-example
-<label for="lastName">苗字:</label>
+<label for="lastName">姓:</label>
 <input name="lastName" id="lastName" type="text" autocomplete="family-name" />
 
-<label for="firstName">名前:</label>
+<label for="firstName">名:</label>
 <input name="firstName" id="firstName" type="text" autocomplete="given-name" />
 
 <label for="email">メールアドレス:</label>
@@ -61,7 +61,7 @@ label {
 提案値の元となる情報は、通常はブラウザーに委ねられます。通常はユーザーが過去に入力した値が使用されますが、事前に設定された値が使用される場合もあります。例えば、ブラウザーはユーザーの名前、住所、電話番号、メールアドレスを自動入力用に保存することがあります。また、認証手続きを経た上で、暗号化されたクレジットカード情報を保存して自動入力を行う機能を提供することもあります。
 
 > [!NOTE]
-> Firefox は他のブラウザーと異なり、`autocomplete` 属性で、 `<input>` 要素、 `<textarea>` 要素、 `<form>` 全体の[動的な無効状態や動的なチェック状態を、ページの再読み込み後も保持](https://stackoverflow.com/questions/5985839/bug-with-firefox-disabled-attribute-of-input-not-resetting-when-refreshing)するかどうかを制御します。この保持機能は既定で有効です。 `autocomplete` 属性の値を `off` に設定すると、この機能は無効になります。これは、 `autocomplete` 属性が通常は適用されない `type` の場合でも動作します。 [Firefox バグ 654072](https://bugzil.la/654072)を参照してください。
+> Firefox は他のブラウザーと異なり、`autocomplete` 属性で、 `<input>` 要素、 `<textarea>` 要素、 `<form>` 全体の[動的な無効状態や動的なチェック状態を、ページの再読み込み後も保持](https://stackoverflow.com/questions/5985839/bug-with-firefox-disabled-attribute-of-input-not-resetting-when-refreshing)<sup>(英語)</sup>するかどうかを制御します。この保持機能は既定で有効です。 `autocomplete` 属性の値を `off` に設定すると、この機能は無効になります。これは、 `autocomplete` 属性が通常は適用されない `type` の場合でも動作します。 [Firefox バグ 654072](https://bugzil.la/654072)を参照してください。
 
 ## 値
 
@@ -181,8 +181,8 @@ label {
   - : 企業または団体の名前です。 "Acme Widget Company" や "Girl Scouts of America" など。
 - `street-address`
   - : 住所。複数行のテキストが使用でき、第 2 行政レベル（普通は市区町村）の中で完全に住所を識別できるものですが、市区町村名、郵便番号、国名は含めるべきではありません。
-- `address-line1`, `address-line2`, `address-line3`
-  - : 住所のそれぞれの行です。これらは `street-address` が存在しない場合のみ置くことができます。
+    - `address-line1`, `address-line2`, `address-line3`
+      - : 住所のそれぞれの行です。これらは `street-address` が存在しない場合のみ置くことができます。
 - `address-level4`
   - : 住所が 4 段階まである場合のもっとも細かい[行政レベル](#住所における行政レベル)です。
 - `address-level3`
@@ -190,7 +190,7 @@ label {
 - `address-level2`
   - : 少なくとも 2 段階の行政レベルがある住所において、 2 番目の[行政レベル](#住所における行政レベル)です。 2 つの行政レベルがある国では、これはふつう市区町村や、住所のあるその他の地域を表します。
 - `address-level1`
-  - : 住所の一番上[行政レベル](#住所における行政レベル)です。これはふつう、住所がある都道府県です。合衆国では州になります。スイスでは、カートンになります。イギリスでは、カウンティになります。
+  - : 住所の一番上の[行政レベル](#住所における行政レベル)です。これはふつう、住所がある都道府県です。アメリカ合衆国では州になります。スイスではカントンになります。イギリスではカウンティになります。
 - `country`
   - : 国コードです。
 - `country-name`
@@ -207,7 +207,7 @@ label {
     - `cc-family-name`
       - : クレジットカードなどの支払手段に指定された姓です。
 - `cc-number`
-  - : クレジットカードや番号や、口座番号などの支払手段を識別するその他の番号です。
+  - : クレジットカード番号や口座番号などの支払手段を識別するその他の番号です。
 - `cc-exp`
   - : 支払手段の有効期限で、ふつうは "MM/YY" または "MM/YYYY" の形です。
     - `cc-exp-month`
@@ -215,7 +215,7 @@ label {
     - `cc-exp-year`
       - : 支払手段の有効期限の年です。
 - `cc-csc`
-  - : 支払手段のセキュリティコードです。クレジットカードでは、カードの裏に書かれた3桁の認証番号です。
+  - : 支払手段のセキュリティコードです。クレジットカードでは、カードの裏に書かれた 3 桁の認証番号です。
 - `cc-type`
   - : 支払手段の種類です。 (例: "Visa" や "Master Card").
 - `transaction-currency`
@@ -244,13 +244,13 @@ label {
 {{htmlelement("input")}} と {{htmlelement("textarea")}} では、 `webauthn` トークンを最後に含めることで、ユーザーがコントロールとやりとりする際に、ユーザーエージェントが公開鍵認証情報を表示する必要があることを示すことができます。
 
 - `webauthn`
-  - : [ウェブ認証 API](/ja/docs/Web/API/Web_Authentication_API) によって、条件付きの {{domxref("CredentialsContainer.get()", "navigator.credentials.get()")}} 呼び出し（すなわち、 `mediation: 'conditional'` を含む呼び出し）によってリクエストされた、生成されたパスキー。詳しくは [Sign in with a passkey through form autofill](https://web.dev/articles/passkey-form-autofill) を参照してください。
+  - : [ウェブ認証 API](/ja/docs/Web/API/Web_Authentication_API) によって、条件付きの {{domxref("CredentialsContainer.get()", "navigator.credentials.get()")}} 呼び出し（すなわち、 `mediation: 'conditional'` を含む呼び出し）によってリクエストされた、生成されたパスキー。詳しくは [Sign in with a passkey through form autofill](https://web.dev/articles/passkey-form-autofill)<sup>(英語)</sup> を参照してください。
 
 ## アクセシビリティ
 
 適切な `autocomplete` 値を使用することで、認知障碍や運動機能障害、その他の状態にあるユーザーが、情報を入力したり記憶したりする手間を減らし、フォームをより迅速かつ正確に記入できるようになります。ブラウザーが `autocomplete` 値を通じてフォームフィールドの目的を識別できる場合、名前、住所、支払い情報などの保存データを提案することができます。これはすべてのユーザーにとって有益ですが、手動でのデータ入力が困難なユーザーにとっては特に重要です。
 
-有効な自動補完トークンを提供することは、[WCAG 2.2 達成基準 1.3.5: 入力の目的を特定する](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose)（レベル AA）の要件と同時に満たします。この基準では、ユーザー情報を収集する入力フィールドの目的が、プログラムによって判別可能であることが要求されています。これにより、ユーザーエージェントや支援技術は、フィールドの横に馴染みのあるアイコンを表示するなど、パーソナライズされた表示を適用し、ユーザーがフォームを理解して記入するのを支援できるようになります。
+有効な自動補完トークンを提供することは、[WCAG 2.2 達成基準 1.3.5: 入力の目的を特定する](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose)<sup>(英語)</sup>（レベル AA）の要件と同時に満たします。この基準では、ユーザー情報を収集する入力フィールドの目的が、プログラムによって判別可能であることが要求されています。これにより、ユーザーエージェントや支援技術は、フィールドの横に馴染みのあるアイコンを表示するなど、パーソナライズされた表示を適用し、ユーザーがフォームを理解して記入するのを支援できるようになります。
 
 ### 自動補完機能を無効にしない
 
