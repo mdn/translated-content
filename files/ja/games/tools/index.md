@@ -2,7 +2,7 @@
 title: ゲーム開発のためのツール
 slug: Games/Tools
 l10n:
-  sourceCommit: 06e6e54baef7032c4e81ca93291fde0a0585de8b
+  sourceCommit: b25798255cfb773885c94557b74179400ac7153d
 ---
 
 このページにはゲーム開発ツールに関する記事へのリンクがまとまっています。ゆくゆくはフレームワークやコンパイラー、デバッグ用ツールもカバーすることを目指しています。
@@ -101,7 +101,7 @@ l10n:
   - : ユーザーデータを各自のコンピューターや端末に格納します。
 - [JavaScript](/ja/docs/Web/JavaScript)
   - : ゲームのコードを書くための高速なウェブプログラミング言語です。
-    既存のゲームを簡単に移植するには、[Emscripten](https://github.com/emscripten-core/emscripten/wiki) または [Asm.js](http://asmjs.org/spec/latest/) をご利用ください。
+    既存のゲームを簡単に移植するには、[Emscripten](https://github.com/emscripten-core/emscripten/wiki) または [Asm.js](https://ja.wikipedia.org/wiki/Asm.js) をご利用ください。
 - [ポインターロック API](/ja/docs/Web/API/Pointer_Lock_API)
   - : ゲームのインターフェイス内に、マウスやその他のポインティングデバイスをロックします。
 - [SVG](/ja/docs/Web/SVG) (Scalable Vector Graphics)
