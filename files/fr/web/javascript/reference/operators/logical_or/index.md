@@ -163,5 +163,5 @@ est toujours équivalente à&nbsp;:
 
 - [L'opérateur de coalescence des nuls (`??`)](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
 - L'objet natif {{JSxRef("Boolean")}}
-- L'entrée de glossaire {{Glossary("Truthy", "Équivalent à vrai")}}
-- L'entrée de glossaire {{Glossary("Falsy", "Équivalent à faux")}}
+- L'entrée du glossaire {{Glossary("Truthy", "Équivalent à vrai")}}
+- L'entrée du glossaire {{Glossary("Falsy", "Équivalent à faux")}}

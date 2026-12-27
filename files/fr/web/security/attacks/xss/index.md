@@ -230,7 +230,7 @@ Ce qui est sûr dans un contexte peut être dangereux dans un autre. Il est donc
 
 ### Assainissement
 
-Les moteurs de création de modèles permettent généralement aux développeur·euse·s de désactiver l'encodage de sortie. Cela est nécessaire lorsque les développeur·euse·s veulent insérer du contenu non fiable comme du HTML et non comme du texte. Par exemple, dans Django, le filtre [`safe` <sup>(angl.)</sup>](https://docs.djangoproject.com/en/5.0/ref/templates/language/#how-to-turn-it-off) désactive l'encodage de sortie, et dans React, [`dangerouslySetInnerHTML` <sup>(angl.)</sup>](https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html) produit le même effet.
+Les moteurs de création de modèles permettent généralement aux développeur·euse·s de désactiver l'encodage de sortie. C'est nécessaire lorsque les développeur·euse·s veulent insérer du contenu non fiable comme du HTML et non comme du texte. Par exemple, dans Django, le filtre [`safe` <sup>(angl.)</sup>](https://docs.djangoproject.com/en/5.0/ref/templates/language/#how-to-turn-it-off) désactive l'encodage de sortie, et dans React, [`dangerouslySetInnerHTML` <sup>(angl.)</sup>](https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html) produit le même effet.
 
 Dans ce cas, il revient à un·e développeur·euse de s'assurer que le contenu est sûr en l'assainissant.
 
@@ -301,7 +301,7 @@ element.innerHTML = HTMLDeConfiance;
 ```
 
 > [!NOTE]
-> L'API des types de confiance ne fournit pas de fonction d'assainissement&nbsp;: il s'agit d'un cadriciel dans lequel un·e développeur·euse peut s'assurer qu'une fonction d'assainissement fournie par ses soins a été appelée. Dans l'exemple ci-dessus, un·e développeur·euse utilise DOMPurify comme assainisseur pour les points d'injection HTML, dans le cadriciel des types de confiance.
+> L'API des types de confiance ne fournit pas de fonction d'assainissement&nbsp;: il s'agit d'un cadriciel (<i lang="en">famework</i> en anglais) dans lequel un·e développeur·euse peut s'assurer qu'une fonction d'assainissement fournie par ses soins a été appelée. Dans l'exemple ci-dessus, un·e développeur·euse utilise DOMPurify comme assainisseur pour les points d'injection HTML, dans le cadriciel des types de confiance.
 
 L'API des types de confiance n'est pas encore correctement prise en charge par tous les navigateurs, mais sa prise en charge constitue une défense importante contre les attaques XSS fondées sur le DOM.
 

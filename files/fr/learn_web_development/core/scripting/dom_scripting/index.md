@@ -41,7 +41,7 @@ Dans cet article, nous allons principalement nous concentrer sur la manipulation
 
 ## Le modèle objet du document (<i lang="en">Document Object Model</i>)
 
-Le document chargé dans chaque onglet de votre navigateur, et donc son contenu, est accessible via un modèle objet du document — <i lang="en">Document Objet Model</i> en anglais, ou DOM. Il s'agit d'une structure arborescente créée par le navigateur et qui permet aux langages de programmation d'accéder facilement à la structure HTML — par exemple, le navigateur lui-même l'utilise pour appliquer différents styles aux éléments correspondants sur la page, tandis qu'un développeur comme vous et moi peut l'utiliser pour manipuler le DOM avec du JavaScript après que la page ait été chargée.
+Le document chargé dans chaque onglet de votre navigateur, et donc son contenu, est accessible par un modèle objet du document — <i lang="en">Document Objet Model</i> en anglais, ou DOM. Il s'agit d'une structure arborescente créée par le navigateur et qui permet aux langages de programmation d'accéder facilement à la structure HTML — par exemple, le navigateur lui-même l'utilise pour appliquer différents styles aux éléments correspondants sur la page, tandis qu'un développeur comme vous et moi peut l'utiliser pour manipuler le DOM avec du JavaScript après que la page ait été chargée.
 
 Nous avons créé une simple page d'exemple, [`dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example.html) ([voir en direct](https://mdn.github.io/learning-area/javascript/apis/document-manipulation/dom-example.html)). Essayez de l'ouvrir dans votre navigateur — c'est une page très simple qui contient un élément [`<section>`](/fr/docs/Web/HTML/Reference/Elements/section), à l'intérieur duquel se trouve une image et un paragraphe avec un lien. Le code source HTML ressemble à ça&nbsp;:
 
@@ -281,7 +281,7 @@ Pour compléter l'exercice, suivez les étapes ci-dessous, et assurez-vous que v
 2. Créez trois variables, contenant des références aux éléments de liste [`<ul>`](/fr/docs/Web/HTML/Reference/Elements/ul), de champ [`<input>`](/fr/docs/Web/HTML/Reference/Elements/input) et de bouton [`<button>`](/fr/docs/Web/HTML/Reference/Elements/button).
 3. Créez une [fonction](/fr/docs/Learn_web_development/Core/Scripting/Functions) qui sera déclenchée lorsqu'on clique sur le bouton.
 4. À l'intérieur du corps de la fonction, commencez par stocker la [valeur actuelle](/fr/docs/Web/API/HTMLInputElement#propriétés) (propriété `value`) du champ dans une variable.
-5. Ensuite, videz le champ en définissant sa valeur comme une chaîne vide — `''`.
+5. Ensuite, videz le champ en définissant sa valeur comme une chaîne de caractères vide — `''`.
 6. Créez trois nouveaux éléments&nbsp;: un élément de liste [`<li>`](/fr/docs/Web/HTML/Reference/Elements/li), un [`<span>`](/fr/docs/Web/HTML/Reference/Elements/span) et un bouton [`<button>`](/fr/docs/Web/HTML/Reference/Elements/button), et stockez-les chacun dans des variables.
 7. Attachez le `<span>` et le `<button>` comme enfants de `<li>`.
 8. Définissez le contenu texte du `<span>` comme égal à la valeur du champ que vous avez récupéré précédemment, et le contenu du bouton à «&nbsp;Supprimer&nbsp;».

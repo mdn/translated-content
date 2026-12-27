@@ -15,7 +15,7 @@ La syntaxe ne régit que l'ordre et la structure&nbsp;; les instructions doivent
 
 Le code doit avoir une syntaxe correcte pour {{Glossary("compile", "compiler")}} correctement, sinon une {{Glossary("syntax error", "erreur de syntaxe")}} se produit. Même de petites erreurs, comme une parenthèse manquante, peuvent empêcher le code source de se compiler avec succès.
 
-On dit qu'un framework a une syntaxe «&nbsp;propre&nbsp;» s'il produit des résultats simples, lisibles et concis. Si une base de code utilise «&nbsp;beaucoup de syntaxe&nbsp;», cela signifie qu'il faut plus de caractères pour obtenir la même fonctionnalité.
+On dit qu'un cadriciel (<i lang="en">famework</i> en anglais) a une syntaxe «&nbsp;propre&nbsp;» s'il produit des résultats simples, lisibles et concis. Si une base de code utilise «&nbsp;beaucoup de syntaxe&nbsp;», cela signifie qu'il faut plus de caractères pour obtenir la même fonctionnalité.
 
 ## Voir aussi
 

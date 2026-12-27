@@ -33,7 +33,7 @@ x--
 ### Paramètres
 
 - `x`
-  - : Une cible d'affectation valide, telle qu'un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accesseur de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors). Sa valeur actuelle est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une cible d'affectation valide, telle qu'un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accesseur de propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors). Sa valeur actuelle est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 
 ### Valeur de retour
 
@@ -41,7 +41,7 @@ Un nombre ou un grand entier. La forme suffixe (`x--`) retourne la valeur numér
 
 ## Description
 
-L'opérateur `--` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir l'opérande en valeur numérique](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique) et teste son type. Il effectue un décrément de grand entier si l'opérande devient un grand entier&nbsp;; sinon, il effectue un décrément de nombre.
+L'opérateur `--` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir l'opérande en valeur numérique](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) et teste son type. Il effectue un décrément de grand entier si l'opérande devient un grand entier&nbsp;; sinon, il effectue un décrément de nombre.
 
 Si utilisé en suffixe, avec l'opérateur après l'opérande (par exemple, `x--`), l'opérateur de décrément décrémente et retourne la valeur avant le décrément.
 

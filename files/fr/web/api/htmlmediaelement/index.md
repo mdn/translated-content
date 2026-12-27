@@ -78,7 +78,7 @@ _Cette interface hérite également des propriétés de ses ancêtres {{DOMxRef(
 - {{DOMxRef("HTMLMediaElement.seeking")}} {{ReadOnlyInline}}
   - : Retourne un booléen qui indique si le média est en cours de déplacement vers une nouvelle position.
 - {{DOMxRef("HTMLMediaElement.sinkId")}} {{ReadOnlyInline}} {{SecureContext_Inline}}
-  - : Retourne une chaîne de caractères qui est l'identifiant unique du périphérique audio délivrant la sortie, ou une chaîne vide si le périphérique audio par défaut de l'agent utilisateur est utilisé.
+  - : Retourne une chaîne de caractères qui est l'identifiant unique du périphérique audio délivrant la sortie, ou une chaîne de caractères vide si le périphérique audio par défaut de l'agent utilisateur est utilisé.
 - {{DOMxRef("HTMLMediaElement.src")}}
   - : Une chaîne de caractères qui reflète l'attribut HTML [`src`](/fr/docs/Web/HTML/Reference/Elements/video#src), qui contient l'URL d'une ressource média à utiliser.
 - {{DOMxRef("HTMLMediaElement.srcObject")}}
@@ -112,7 +112,7 @@ _Cette interface hérite également des méthodes de ses ancêtres {{DOMxRef("HT
 - {{DOMxRef("HTMLMediaElement.captureStream()")}}
   - : Retourne {{DOMxRef("MediaStream")}}, capture un flux du contenu média.
 - {{DOMxRef("HTMLMediaElement.canPlayType()")}}
-  - : Étant donné une chaîne de caractères définissant un type MIME de média (éventuellement avec le [paramètre `codecs`](/fr/docs/Web/Media/Guides/Formats/codecs_parameter) inclus), `canPlayType()` retourne la chaîne de caractères `probably` si le média doit pouvoir être lu, `maybe` s'il n'y a pas assez d'informations pour déterminer si le média sera lu ou non, ou une chaîne vide si le média ne peut pas être lu.
+  - : Étant donné une chaîne de caractères définissant un type MIME de média (éventuellement avec le [paramètre `codecs`](/fr/docs/Web/Media/Guides/Formats/codecs_parameter) inclus), `canPlayType()` retourne la chaîne de caractères `probably` si le média doit pouvoir être lu, `maybe` s'il n'y a pas assez d'informations pour déterminer si le média sera lu ou non, ou une chaîne de caractères vide si le média ne peut pas être lu.
 - {{DOMxRef("HTMLMediaElement.fastSeek()")}}
   - : Effectue rapidement un déplacement à l'instant donné avec une faible précision.
 - {{DOMxRef("HTMLMediaElement.getStartDate()")}}

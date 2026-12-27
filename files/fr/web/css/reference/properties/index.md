@@ -637,4 +637,4 @@ Les propriétés non standard préfixées par le navigateur comprennent&nbsp;:
 - [Pseudo-éléments](/fr/docs/Web/CSS/Reference/Selectors/Pseudo-elements)
 - [Extensions CSS de Mozilla (-moz-)](/fr/docs/Web/CSS/Reference/Mozilla_extensions)
 - [Extensions CSS de WebKit (-webkit-)](/fr/docs/Web/CSS/Reference/Webkit_extensions)
-- L'entrée de glossaire {{Glossary("Vendor prefix", "Préfixe vendeur")}}
+- L'entrée du glossaire {{Glossary("Vendor prefix", "préfixe fournisseur")}}

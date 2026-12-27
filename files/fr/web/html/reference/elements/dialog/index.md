@@ -274,7 +274,7 @@ closeButton.addEventListener("click", () => {
 
 Lorsque la boîte de dialogue bloquante est affichée, elle apparaît au-dessus de toutes les autres boîtes de dialogue éventuellement présentes. Tout ce qui se trouve en dehors de la boîte de dialogue bloquante est inerte et les interactions en dehors de cette dernière sont bloquées. Remarquez que lorsque la boîte de dialogue est ouverte, à l'exception d'elle-même, il n'est pas possible d'interagir avec le document&nbsp;; le bouton «&nbsp;Afficher la fenêtre&nbsp;» est en grande partie masqué par l'arrière-plan presque opaque de la boîte de dialogue et est inerte.
 
-### Traitement de la valeur de retour d'une boîte de dialogue
+### Gérer la valeur de retour d'une boîte de dialogue
 
 Cet exemple illustre la propriété [`returnValue`](/fr/docs/Web/API/HTMLDialogElement/returnValue) de l'élément `<dialog>` et la fermeture d'une boîte de dialogue bloquante à l'aide d'un formulaire. Par défaut, la valeur de retour est la chaîne de caractères vide ou la valeur du bouton qui envoie le formulaire dans l'élément `<dialog>`, s'il y en a un.
 

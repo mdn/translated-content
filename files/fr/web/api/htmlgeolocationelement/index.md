@@ -2,7 +2,7 @@
 title: HTMLGeolocationElement
 slug: Web/API/HTMLGeolocationElement
 l10n:
-  sourceCommit: 3712f845b54b2754b2b550c7d7dca18f0277c0ad
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
 {{APIRef("HTML DOM")}}{{SeeCompatTable}}
@@ -19,7 +19,7 @@ Cet élément est basé sur l'interface parente {{DOMxRef("HTMLElement")}}, dont
 ## Constructeur
 
 - {{DOMxRef("HTMLGeolocationElement.HTMLGeolocationElement", "HTMLGeolocationElement()")}} {{Experimental_Inline}}
-  - : Crée une nouvelle instance de l'objet `HTMLGeolocationElement`. Notez que ce constructeur n'est pas appelé directement, mais via une méthode DOM telle que {{DOMxRef("Document.createElement()")}}.
+  - : Crée une nouvelle instance de l'objet `HTMLGeolocationElement`. Notez que ce constructeur n'est pas appelé directement, mais avec une méthode DOM telle que {{DOMxRef("Document.createElement()")}}.
 
 ## Propriétés d'instance
 
@@ -29,12 +29,12 @@ _Hérite également des propriétés de son interface parente, {{DOMxRef("HTMLEl
   - : Une valeur booléenne indiquant si le navigateur doit demander immédiatement les données de localisation lorsque l'élément `<geolocation>` est affiché, à condition que l'autorisation ait été accordée auparavant. Reflète la valeur de l'attribut [`autolocate`](/fr/docs/Web/HTML/Reference/Elements/geolocation#autolocate) de l'élément `<geolocation>`.
 - {{DOMxRef("HTMLGeolocationElement.error", "error")}} {{ReadOnlyInline}} {{Experimental_Inline}}
   - : Un objet {{DOMxRef("GeolocationPositionError")}} représentant les informations d'erreur en cas d'échec de récupération des données.
-- {{DOMxRef("HTMLGeolocationElement.initialPermissionStatus", "initialPermissionStatus")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{DOMxRef("HTMLGeolocationElement.initialPermissionStatus", "initialPermissionStatus")}} {{ReadOnlyInline}} {{Experimental_Inline}} {{Deprecated_Inline}}
   - : Une valeur énumérée représentant l'état d'autorisation pour la fonctionnalité de géolocalisation lors du premier chargement de la page.
 - {{DOMxRef("HTMLGeolocationElement.invalidReason", "invalidReason")}} {{ReadOnlyInline}} {{Experimental_Inline}}
-  - : Une valeur énumérée représentant la raison pour laquelle l'élément `<geolocation>` est invalide ([bloqué](/fr/docs/Web/HTML/Reference/Elements/geolocation#blocage_de_geolocation)), le cas échéant.
+  - : Une valeur énumérée représentant la raison pour laquelle l'élément `<install>` est invalide.
 - {{DOMxRef("HTMLGeolocationElement.isValid", "isValid")}} {{ReadOnlyInline}} {{Experimental_Inline}}
-  - : Une valeur booléenne indiquant si l'élément `<geolocation>` est valide ou invalide (bloqué).
+  - : Une valeur booléenne indiquant si l'élément `<geolocation>` est valide ou invalide.
 - {{DOMxRef("HTMLGeolocationElement.permissionStatus", "permissionStatus")}} {{ReadOnlyInline}} {{Experimental_Inline}}
   - : Une chaîne de caractères représentant l'état actuel d'autorisation pour la fonctionnalité de géolocalisation.
 - {{DOMxRef("HTMLGeolocationElement.position", "position")}} {{ReadOnlyInline}} {{Experimental_Inline}}
@@ -57,7 +57,7 @@ _Hérite également des évènements de son interface parente, {{DOMxRef("HTMLEl
 - {{DOMxRef("HTMLGeolocationElement.promptdismiss_event", "promptdismiss")}} {{Experimental_Inline}}
   - : Déclenché chaque fois que l'utilisateur·ice active l'élément `<geolocation>` et ferme la boîte de dialogue qui s'affiche, en appuyant sur le bouton «&nbsp;fermer&nbsp;» ou la touche <kbd>Échap</kbd>.
 - {{DOMxRef("HTMLGeolocationElement.validationstatuschange_event", "validationstatuschange")}} {{Experimental_Inline}}
-  - : Déclenché chaque fois que la valeur {{DOMxRef("HTMLGeolocationElement.isValid", "isValid")}} de l'élément `<geolocation>` change.
+  - : Déclenché chaque fois que le statut de validation de l'élément {{HTMLElement("geolocation")}} change. Ce changement se reflète dans une modification de la propriété {{DOMxRef("HTMLGeolocationElement.invalidReason", "invalidReason")}} et, si l'élément est devenu valide ou invalide, également dans une modification de la propriété {{DOMxRef("HTMLGeolocationElement.isValid", "isValid")}}.
 
 ## Description
 
@@ -65,7 +65,7 @@ L'interface `HTMLGeolocationElement` représente l'élément HTML {{HTMLElement(
 
 Lorsque l'utilisateur·ice active le contrôle, une boîte de dialogue s'affiche pour demander l'autorisation de partager ses données de localisation. Si l'autorisation est accordée, le navigateur tente de récupérer les données de localisation de l'utilisateur·ice en utilisant l'API de géolocalisation en arrière-plan.
 
-Par défaut, le navigateur demande les données de localisation une seule fois, comme si la méthode {{DOMxRef("Geolocation.getCurrentPosition()")}} était appelée. Cependant, si l'attribut [`watch`](/fr/docs/Web/HTML/Reference/Elements/geolocation#watch) est défini sur `true`, le navigateur met à jour les données à chaque changement de position de l'appareil, comme si {{DOMxRef("Geolocation.watchPosition()")}} était appelée.
+Par défaut, le navigateur demande les données de localisation une seule fois, comme si la méthode {{DOMxRef("Geolocation.getCurrentPosition()")}} est appelée. Cependant, si l'attribut [`watch`](/fr/docs/Web/HTML/Reference/Elements/geolocation#watch) est défini sur `true`, le navigateur met à jour les données à chaque changement de position de l'appareil, comme si {{DOMxRef("Geolocation.watchPosition()")}} est appelée.
 
 Lorsque la demande de données aboutit, l'évènement {{DOMxRef("HTMLGeolocationElement.location_event", "location")}} est déclenché, ce qui permet de réagir, par exemple en récupérant les données et en affichant la localisation sur une carte.
 
@@ -74,7 +74,7 @@ Lorsque la demande de données aboutit, l'évènement {{DOMxRef("HTMLGeolocation
 
 Les évènements {{DOMxRef("HTMLGeolocationElement.promptaction_event", "promptaction")}} et {{DOMxRef("HTMLGeolocationElement.promptdismiss_event", "promptdismiss")}} permettent de réagir aux interactions de l'utilisateur·ice avec la boîte de dialogue `<geolocation>`, par exemple pour lui demander de faire un autre choix si l'accès aux données a été refusé.
 
-Lorsqu'un [bloqueur](/fr/docs/Web/HTML/Reference/Elements/geolocation#blocage_de_geolocation) est actif sur un élément {{HTMLElement("geolocation")}}, il est empêché de fonctionner (invalide), temporairement ou définitivement selon la raison. Vous pouvez vérifier s'il est invalide en consultant la propriété {{DOMxRef("HTMLGeolocationElement.isValid")}}. Vous pouvez aussi obtenir la raison de l'invalidité via la propriété {{DOMxRef("HTMLGeolocationElement.invalidReason")}} — voir cette page pour la liste complète des raisons possibles.
+Lorsque un élément {{HTMLElement("geolocation")}} est invalide (voir [invalidation et blocage](/fr/docs/Web/HTML/Guides/Permission_elements#validation_et_blocage)), il est empêché de fonctionner. Vous pouvez vérifier s'il est invalide en consultant la propriété {{DOMxRef("HTMLGeolocationElement.isValid")}}. Vous pouvez également obtenir la raison pour laquelle il est invalide en consultant la propriété {{DOMxRef("HTMLGeolocationElement.invalidReason")}}.
 
 ## Exemples
 
@@ -90,7 +90,7 @@ Cet exemple utilise l'élément `<geolocation>` pour récupérer votre position 
 
 #### HTML
 
-Nous incluons un élément `<geolocation>` avec l'attribut `autolocate` afin que le navigateur tente de récupérer automatiquement les données de localisation, à condition que l'autorisation ait été accordée auparavant. À l'intérieur de l'élément `<geolocation>`, nous imbriquons un bouton de secours {{HTMLElement("button")}}, qui sera affiché dans les navigateurs ne prenant pas en charge `<geolocation>` pour permettre la demande de localisation.
+Nous incluons un élément `<geolocation>` avec l'attribut `autolocate` afin que le navigateur tente de récupérer automatiquement les données de localisation, à condition que l'autorisation ait été accordée auparavant. À l'intérieur de l'élément `<geolocation>`, nous imbriquons un bouton de secours {{HTMLElement("button")}}, qui est affiché dans les navigateurs ne prenant pas en charge `<geolocation>` pour permettre la demande de localisation.
 
 ```html
 <geolocation autolocate>
@@ -134,7 +134,7 @@ Si `<geolocation>` est pris en charge, le bloc `if` s'exécute. Il commence par 
 const geo = document.querySelector("geolocation");
 ```
 
-Ensuite, nous ajoutons un écouteur d'évènement {{DOMxRef("HTMLGeolocationElement.location_event", "location")}} à l'objet `HTMLGeolocationElement` obtenu, pour détecter quand la demande de localisation est retournée. Si les données sont retournées avec succès, nous y accédons via la propriété {{DOMxRef("HTMLGeolocationElement.position")}}, et récupérons les valeurs de latitude et longitude. Nous les affichons dans la console, puis les traçons sur la carte en les passant à la fonction `drawMap()` (que nous définirons plus tard) avec une référence vers l'objet `HTMLGeolocationElement`. Si la demande échoue, nous accédons à l'erreur via la propriété {{DOMxRef("HTMLGeolocationElement.error")}} et affichons le message d'erreur dans la console.
+Ensuite, nous ajoutons un écouteur d'évènement {{DOMxRef("HTMLGeolocationElement.location_event", "location")}} à l'objet `HTMLGeolocationElement` obtenu, pour détecter quand la demande de localisation est retournée. Si les données sont retournées avec succès, nous y accédons avec la propriété {{DOMxRef("HTMLGeolocationElement.position")}}, et récupérons les valeurs de latitude et longitude. Nous les affichons dans la console, puis les traçons sur la carte en les passant à la fonction `drawMap()` (que nous définirons plus tard) avec une référence vers l'objet `HTMLGeolocationElement`. Si la demande échoue, nous accédons à l'erreur avec la propriété {{DOMxRef("HTMLGeolocationElement.error")}} et affichons le message d'erreur dans la console.
 
 ```js
 geo.addEventListener("location", () => {
@@ -156,7 +156,7 @@ geo.addEventListener("promptdismiss", notifyUserRetrySelection);
 geo.addEventListener("promptaction", notifyUserGrantPermission);
 ```
 
-Enfin, pour le bloc `if`, nous définissons les fonctions `notifyUserRetrySelection()` et `notifyUserGrantPermission()` référencées dans les deux écouteurs précédents. La première affiche un message dans le paragraphe d'état pour demander à l'utilisateur·ice d'appuyer à nouveau sur le bouton et d'autoriser la localisation, car dans ce cas, il faudra toujours réessayer. La seconde utilise la propriété {{DOMxRef("HTMLGeolocationElement.permissionStatus")}} pour vérifier si le statut d'autorisation est `denied` ou `prompt` et, le cas échéant, nous demandons à l'utilisateur·ice d'appuyer à nouveau sur le bouton et d'autoriser la localisation. Il n'est pas nécessaire de le demander si l'autorisation a déjà été accordée.
+Enfin, pour le bloc `if`, nous définissons les fonctions `notifyUserRetrySelection()` et `notifyUserGrantPermission()` référencées dans les deux écouteurs précédents. La première affiche un message dans le paragraphe d'état pour demander à l'utilisateur·ice d'appuyer à nouveau sur le bouton et d'autoriser la localisation, car dans ce cas, il faut toujours réessayer. La seconde utilise la propriété {{DOMxRef("HTMLGeolocationElement.permissionStatus")}} pour vérifier si le statut d'autorisation est `denied` ou `prompt` et, le cas échéant, nous demandons à l'utilisateur·ice d'appuyer à nouveau sur le bouton et d'autoriser la localisation. Il n'est pas nécessaire de le demander si l'autorisation a déjà été accordée.
 
 ```js
 function notifyUserRetrySelection() {

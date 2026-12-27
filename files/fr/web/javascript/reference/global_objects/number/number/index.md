@@ -25,7 +25,7 @@ Number(value)
 
 ### Valeur de retour
 
-Lorsque `Number()` est appelé en tant que fonction (sans {{JSxRef("new")}}), il retourne `value` [converti en primitive de type nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). En particulier, les valeurs de grand entier ({{JSxRef("BigInt")}}) sont converties en nombres au lieu de générer une erreur. Si `value` est absent, il devient `0`.
+Lorsque `Number()` est appelé en tant que fonction (sans {{JSxRef("new")}}), il retourne `value` [converti en primitive de type nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre). En particulier, les valeurs de grand entier ({{JSxRef("BigInt")}}) sont converties en nombres au lieu de générer une erreur. Si `value` est absent, il devient `0`.
 
 Lorsque `Number()` est appelé en tant que constructeur (avec `new`), il utilise le processus de coercition ci-dessus et retourne un objet {{JSxRef("Number")}} enveloppant, qui n'est **pas** une primitive.
 

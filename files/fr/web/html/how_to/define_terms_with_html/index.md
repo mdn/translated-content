@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
 ---
 
-HTML fournit plusieurs méthodes pour décrire la sémantique du contenu qu'on emploie (que ce soit intégré dans le texte ou dans un glossaire à part). Dans cet article, nous verrons comment correctement définir les termes utilisés au sein d'un document.
+HTML fournit plusieurs méthodes pour décrire la sémantique du contenu qu'on emploie (que ce soit intégré dans le texte ou dans un glossaire à part). Dans cet article, nous voyons comment correctement définir les termes utilisés au sein d'un document.
 
 <table class="standard-table">
   <tbody>
@@ -44,7 +44,7 @@ Pour gérer ces différents cas d'utilisation, {{Glossary("HTML")}} fournit diff
 
 Dans certains manuels, à la première occurrence d'un terme, celui-ci est placé en gras et défini immédiatement.
 
-On peut procéder de cette façon avec HTML. En revanche, HTML ne gère pas l'aspect visuel d'un document, uniquement son contenu. On utilisera l'élément {{HTMLElement("dfn")}} qui permet d'identifier la première occurrence d'un terme. Attention, `<dfn>` enveloppe le terme à définir et pas sa définition (qui elle s'étend sur le paragraphe courant)&nbsp;:
+On peut procéder de cette façon avec HTML. En revanche, HTML ne gère pas l'aspect visuel d'un document, uniquement son contenu. Nous utilisons l'élément {{HTMLElement("dfn")}} qui permet d'identifier la première occurrence d'un terme. Attention, `<dfn>` enveloppe le terme à définir et pas sa définition (qui elle s'étend sur le paragraphe courant)&nbsp;:
 
 ```html
 <p>
@@ -69,7 +69,7 @@ En ce qui concerne les abréviations, il est préférable [de les identifier sé
 ```
 
 > [!NOTE]
-> La spécification HTML [met en avant l'attribut `title` <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element) pour expliciter les termes de l'abréviation. Cependant, il reste nécessaire d'utiliser le texte classique pour fournir une explication car le contenu de l'attribut `title` ne sera pas montré aux utilisateurs, sauf si ceux-ci passent la souris au-dessus de l'abréviation. C'est également [ce qui est noté dans les spécifications <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/dom.html#attr-title).
+> La spécification HTML [met en avant l'attribut `title` <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element) pour expliciter les termes de l'abréviation. Cependant, il reste nécessaire d'utiliser le texte classique pour fournir une explication, car le contenu de l'attribut `title` n'est pas montré aux utilisateur·ice·s, sauf si ceux-ci passent la souris au-dessus de l'abréviation. C'est également [ce qui est noté dans les spécifications <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/dom.html#attr-title).
 
 ### Améliorer l'accessibilité
 
@@ -86,7 +86,7 @@ En ce qui concerne les abréviations, il est préférable [de les identifier sé
 </p>
 ```
 
-Les technologies d'assistance à la navigation pourront tirer parti de cet attribut pour fournir un texte alternatif pour un terme donné. `aria-describedby` peut être utilisé pour n'importe quelle balise contenant un mot-clé à définir (il n'est pas nécessaire que ce soit `<dfn>`). `aria-describedby` utilise une référence à l'[`id`](/fr/docs/Web/HTML/Reference/Global_attributes/id) de l'élément qui contient la description.
+Les technologies d'assistance à la navigation peuvent tirer parti de cet attribut pour fournir un texte alternatif pour un terme donné. `aria-describedby` peut être utilisé pour n'importe quelle balise contenant un mot-clé à définir (il n'est pas nécessaire que ce soit `<dfn>`). `aria-describedby` utilise une référence à un [`id`](/fr/docs/Web/HTML/Reference/Global_attributes/id) de l'élément qui contient la description.
 
 ## Comment construire une liste de descriptions
 
@@ -121,15 +121,15 @@ Voici un exemple simple qui dresse une liste de descriptions de plats&nbsp;:
 ```
 
 > [!NOTE]
-> La structure de base qu'on voit dans cet exemple alterne les termes (`<dt>`) et leurs descriptions (`<dd>`). Si deux (ou plusieurs) termes apparaissent les uns à la suite des autres, la description qui suit s'appliquera à tous ces termes. Si deux (ou plusieurs) descriptions se suivent, elles s'appliqueront au dernier terme.
+> La structure de base qu'on voit dans cet exemple alterne les termes (`<dt>`) et leurs descriptions (`<dd>`). Si deux (ou plusieurs) termes apparaissent les uns à la suite des autres, la description qui suit s'applique à tous ces termes. Si deux (ou plusieurs) descriptions se suivent, elles s'appliquent au dernier terme.
 
 ### Améliorer l'aspect visuel
 
-Voici comment un navigateur affichera la liste précédente&nbsp;:
+Voici comment un navigateur affiche la liste précédente&nbsp;:
 
 {{EmbedLiveSample("Un exemple simple", 600, 180)}}
 
-Si vous souhaitez que les termes soient plus visibles, vous pouvez les écrire en gras. Cela ne change rien au contenu, donc ce ne sera pas HTML qui sera utilisé. En revanche, cela modifie la mise en forme et nous allons donc utiliser CSS et plus particulièrement la propriété CSS {{CSSxRef("font-weight")}}&nbsp;:
+Si vous souhaitez que les termes soient plus visibles, vous pouvez les écrire en gras. Cela ne change rien au contenu, donc ce n'est pas HTML qui est utilisé. En revanche, cela modifie la mise en forme et nous allons donc utiliser CSS et plus particulièrement la propriété CSS {{CSSxRef("font-weight")}}&nbsp;:
 
 ```css
 dt {
@@ -137,7 +137,7 @@ dt {
 }
 ```
 
-Cela permettra d'obtenir le résultat suivant&nbsp;:
+Cela permet d'obtenir le résultat suivant&nbsp;:
 
 {{EmbedLiveSample("Comment construire une liste de descriptions", 600, 180)}}
 

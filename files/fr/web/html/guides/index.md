@@ -8,7 +8,7 @@ l10n:
 
 Cette page répertorie les guides d'usage de HTML.
 
-{{SubPagesWithSummaries}}
+{{SubpagesWithSummaries}}
 
 ## Voir aussi
 

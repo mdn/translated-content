@@ -28,7 +28,7 @@ Le [standard de partage inter-origine <sup>(angl.)</sup>](https://fetch.spec.wha
 - JavaScript&nbsp;:
   - Les invocations de `fetch()` ou `XMLHttpRequest`, comme discuté ci-dessus
   - [Textures WebGL](/fr/docs/Web/API/WebGL_API/Tutorial/Using_textures_in_WebGL)
-  - Images/vidéos dessinées sur un canevas en utilisant {{DOMxRef("CanvasRenderingContext2D.drawImage()", "drawImage()")}} sans [contaminer le canevas](/fr/docs/Web/HTML/How_to/CORS_enabled_image#security_and_tainted_canvases), permettant à ses données de pixels d'être lues ou exportées
+  - Images/vidéos dessinées sur un canevas en utilisant {{DOMxRef("CanvasRenderingContext2D.drawImage()", "drawImage()")}} sans [contaminer le canevas](/fr/docs/Web/HTML/How_to/CORS_enabled_image#canevas_corrompu_et_sécurité), permettant à ses données de pixels d'être lues ou exportées
 
 Si un site se contente _d'intégrer_ une ressource sans moyen de lire ses données, ou se contente _d'écrire_ sur la ressource externe, alors les données utilisateur·ice·s sur l'origine externe sont moins susceptibles de fuir, et de telles fonctionnalités peuvent ne pas nécessiter CORS. Cependant, les navigateurs sont de plus en plus prudents concernant les requêtes inter-origine en général, donc les nouvelles fonctionnalités web qui initient des requêtes nécessitent généralement CORS quelle que soit leur nature.
 
@@ -505,5 +505,5 @@ Des exemples d'utilisation se trouvent [ci‑dessus](#requêtes_préliminaires).
 - [Utiliser le CORS avec tous les navigateurs (modernes) <sup>(angl.)</sup>](https://www.telerik.com/blogs/using-cors-with-all-modern-browsers)
 - [Réponse sur Stack Overflow avec des «&nbsp;comment faire&nbsp;» pour résoudre les problèmes courants <sup>(angl.)</sup>](https://stackoverflow.com/questions/43871637/no-access-control-allow-origin-header-is-present-on-the-requested-resource-whe/43881141#43881141)&nbsp;:
   - Comment éviter les requêtes préliminaires
-  - Comment utiliser un mandataire CORS pour contourner _«&nbsp;No Access-Control-Allow-Origin header&nbsp;»_
-  - Comment corriger _«&nbsp;Access-Control-Allow-Origin header must not be the wildcard&nbsp;»_
+  - Comment utiliser un mandataire CORS pour contourner «&nbsp;<i lang="en">No Access-Control-Allow-Origin header</i>&nbsp;»
+  - Comment corriger «&nbsp;<i lang="en">Access-Control-Allow-Origin header must not be the wildcard</i>&nbsp;»

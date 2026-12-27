@@ -134,5 +134,5 @@ promise.then(
 - Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
 - La déclaration [`function`](/fr/docs/Web/JavaScript/Reference/Statements/function)
 - L'expression [`function`](/fr/docs/Web/JavaScript/Reference/Operators/function)
-- L'entrée de glossaire {{Glossary("IIFE")}}
+- L'entrée du glossaire {{Glossary("IIFE")}}
 - [Instruction étiquetée](/fr/docs/Web/JavaScript/Reference/Statements/label)

@@ -5,11 +5,11 @@ l10n:
   sourceCommit: 0c81cbce5f95a0be935724bcd936f5592774eb3a
 ---
 
-En {{Glossary("JavaScript")}}, une valeur est **équivalente à vrai** (<i lang="en">truthy</i> en anglais) lorsqu'elle est considérée comme vraie (`true`) quand elle est évaluée dans un contexte {{Glossary("Boolean", "booléen")}}. Toutes les valeurs sont équivalente à vrai sauf si elles sont définies comme {{Glossary("Falsy", "équivalente à faux")}} (<i lang="en">falsy</i> en anglais). Autrement dit, toutes les valeurs sont _équivalentes à vrai_ sauf `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN` et {{DOMxRef("document.all")}}.
+En {{Glossary("JavaScript")}}, une valeur est **équivalente à vrai** (<i lang="en">truthy</i> en anglais) lorsqu'elle est considérée comme vraie (`true`) quand elle est évaluée dans un contexte {{Glossary("Boolean", "booléen")}}. Toutes les valeurs sont équivalentes à vrai sauf si elles sont définies comme {{Glossary("Falsy", "équivalente à faux")}} (<i lang="en">falsy</i> en anglais). Autrement dit, toutes les valeurs sont _équivalentes à vrai_ sauf `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN` et {{DOMxRef("document.all")}}.
 
-{{Glossary("JavaScript")}} utilise la {{Glossary("Type_Coercion", "contrainte de type")}} dans un contexte booléen.
+{{Glossary("JavaScript")}} utilise la {{Glossary("Type_Coercion", "conversion de type")}} dans un contexte booléen.
 
-Exemples de valeurs équivalente à vrai en JavaScript (qui seront converties en `true` dans un contexte booléen, ce qui exécutera le bloc `if`)&nbsp;:
+Exemples de valeurs équivalentes à vrai en JavaScript (qui sont converties en `true` dans un contexte booléen, ce qui exécute le bloc `if`)&nbsp;:
 
 ```js
 if (true);
@@ -40,7 +40,7 @@ true && "chien"
 ## Voir aussi
 
 - Termes associés du glossaire&nbsp;:
-  - {{Glossary("Falsy", "Falsy (valeurs de type fausses)")}}
-  - {{Glossary("Type_Coercion", "Contrainte de type")}}
+  - {{Glossary("Falsy", "Valeurs équivalentes à faux")}}
+  - {{Glossary("Type_Coercion", "Conversion de type")}}
   - {{Glossary("Boolean", "Booléen")}}
-- [Contrainte booléenne](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#boolean_coercion)
+- [Conversion en booléen](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#conversion_en_booléen)

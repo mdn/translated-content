@@ -59,4 +59,4 @@ Content-Length: 1234
 ## Voir aussi
 
 - [Les codes de statut de réponse HTTP](/fr/docs/Web/HTTP/Reference/Status)
-- L'entrée de glossaire {{Glossary("URI")}}
+- L'entrée du glossaire {{Glossary("URI")}}

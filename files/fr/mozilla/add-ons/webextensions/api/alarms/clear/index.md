@@ -3,7 +3,7 @@ title: alarms.clear()
 slug: Mozilla/Add-ons/WebExtensions/API/alarms/clear
 ---
 
-Cette méthode supprime une alarme à partir du nom passé en argument. Il s'agit d'une fonction asynchrone qui renvoie une {{jsxref("Promise")}}.
+Cette méthode supprime une alarme à partir du nom passé en argument. Il s'agit d'une fonction asynchrone qui retourne une promesse ({{JSxRef("Promise")}}).
 
 ## Syntaxe
 
@@ -15,12 +15,12 @@ var clearAlarm = browser.alarms.clear(
 
 ### Paramètres
 
-- `name`{{optional_inline}}
-  - : `string`. Le nom de l'alarme à supprimer. Si le paramètre n'est pas fourni, c'est la chaîne vide "" qui sera utilisée.
+- `name` {{Optional_Inline}}
+  - : `string`. Le nom de l'alarme à supprimer. Si le paramètre n'est pas fourni, c'est la chaîne de caractères vide "" qui est utilisée.
 
 ### Valeur de retour
 
-Une promesse ({{jsxref("Promise")}}) qui sera tenue avec un booléen. Ce booléen vaudra `true` si l'alarme a bien été effacée et `false` sinon.
+Une promesse ({{JSxRef("Promise")}}) qui est tenue avec un booléen. Ce booléen vaut `true` si l'alarme a bien été effacée et `false` sinon.
 
 ## Exemples
 

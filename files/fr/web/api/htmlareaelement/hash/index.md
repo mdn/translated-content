@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`hash`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant un `"#"` suivi de l'identifiant de fragment du `href` de l'élément `<area>`. Si l'URL ne possède pas d'identifiant de fragment, cette propriété contient une chaîne vide, `""`.
+La propriété **`hash`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant un `"#"` suivi de l'identifiant de fragment du `href` de l'élément `<area>`. Si l'URL ne possède pas d'identifiant de fragment, cette propriété contient une chaîne de caractères vide, `""`.
 
 Voir {{DOMxRef("URL.hash")}} pour plus d'informations.
 

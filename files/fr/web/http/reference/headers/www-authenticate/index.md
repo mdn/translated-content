@@ -8,7 +8,7 @@ l10n:
 
 {{Glossary("request header", "L'en-tête de requête")}} HTTP **`WWW-Authenticate`** avertit le client des méthodes [d'authentification HTTP](/fr/docs/Web/HTTP/Guides/Authentication) qui peuvent être utilisées pour obtenir l'accès à une ressource spécifique (ou {{Glossary("challenge", "défi")}}).
 
-Cet en-tête fait partie du [cadriciel général d'authentification HTTP](/fr/docs/Web/HTTP/Guides/Authentication#cadriciel_général_dauthentification_http), qui peut être utilisé avec un certain nombre de [schémas d'authentification](/fr/docs/Web/HTTP/Guides/Authentication#schémas_dauthentification).
+Cet en-tête fait partie du [cadriciel (<i lang="en">famework</i> en anglais) général d'authentification HTTP](/fr/docs/Web/HTTP/Guides/Authentication#cadriciel_général_dauthentification_http), qui peut être utilisé avec un certain nombre de [schémas d'authentification](/fr/docs/Web/HTTP/Guides/Authentication#schémas_dauthentification).
 Chaque défi identifie un schéma pris en charge par le serveur et des paramètres supplémentaires définis pour ce type de schéma.
 
 Un serveur utilisant [l'authentification HTTP](/fr/docs/Web/HTTP/Guides/Authentication) répond avec une réponse {{HTTPStatus("401", "401 Unauthorized")}} à une requête pour une ressource protégée.

@@ -20,7 +20,7 @@ browser.pageAction.setPopup(
     - `tabId`
       - : `integer`. L'ID de l'onglet pour lequel vous souhaitez définir la fenêtre contextuelle.
     - `popup`
-      - : `string`. URL vers le fichier HTML à afficher dans un popup. Si elle est définie sur une chaîne vide (''), aucune fenêtre contextuelle n'est affichée.
+      - : `string`. URL vers le fichier HTML à afficher dans un popup. Si elle est définie sur une chaîne de caractères vide (''), aucune fenêtre contextuelle n'est affichée.
 
 ## Compatibilité des navigateurs
 

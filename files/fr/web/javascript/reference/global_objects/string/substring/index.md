@@ -38,7 +38,7 @@ Une nouvelle chaîne de caractères qui correspond à la section souhaitée de l
 
 `substring` extrait des caractères de la chaîne courante à partir de `indiceA` jusqu'à `indiceB` (non compris). On a notamment :
 
-- Si `indiceA` est égal à `indiceB`, `substring` retournera une chaîne vide.
+- Si `indiceA` est égal à `indiceB`, `substring` retournera une chaîne de caractères vide.
 - Si `indiceB` est omis, `substring` effectuera l'extraction des caractères jusqu'à la fin de la chaîne.
 - Si l'un des deux arguments est négatif ou vaut {{jsxref("NaN")}}, il sera traité comme 0.
 - Si l'un des deux arguments est plus grand que `str.length`, il sera traité comme `str.length`.
@@ -118,7 +118,7 @@ console.log(texte.substr(2, 3)); // => "zil"
 
 Les méthodes `substring()` et {{jsxref("String.slice", "slice()")}} sont très proches mais certaines différences les distinguent, notamment la façon de gérer les arguments négatifs.
 
-La méthode `substring()` échangera les deux arguments si `indiceA` est supérieur à `indiceB` et renverra donc une chaîne de caractères. La méthode {{jsxref("String.slice", "slice()")}} n'échange pas les arguments et renvoie donc une chaîne vide si le premier est supérieur au second :
+La méthode `substring()` échangera les deux arguments si `indiceA` est supérieur à `indiceB` et renverra donc une chaîne de caractères. La méthode {{jsxref("String.slice", "slice()")}} n'échange pas les arguments et renvoie donc une chaîne de caractères vide si le premier est supérieur au second :
 
 ```js
 var text = "Mozilla";

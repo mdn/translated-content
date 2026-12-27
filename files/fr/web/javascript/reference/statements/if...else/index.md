@@ -125,7 +125,7 @@ function verifierValeur(a, b) {
 }
 ```
 
-Attention à ne pas confondre les valeurs booléennes primitives `true` et `false` avec les valeurs construites avec un objet [`Boolean`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean) (par exemple `Boolean(false)` et `Boolean(true)`). Toute valeur qui n'est pas `false`, [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined), [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null), `0`, `-0`, [`NaN`](/fr/docs/Web/JavaScript/Reference/Global_Objects/NaN) ou la chaîne vide (`""`), et tout objet, y compris un objet `Boolean` dont la valeur est `false`, seront considérés comme équivalent à `true` dans une instruction conditionnelle `if`. Ainsi&nbsp;:
+Attention à ne pas confondre les valeurs booléennes primitives `true` et `false` avec les valeurs construites avec un objet [`Boolean`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean) (par exemple `Boolean(false)` et `Boolean(true)`). Toute valeur qui n'est pas `false`, [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined), {{JSxRef("null")}}, `0`, `-0`, [`NaN`](/fr/docs/Web/JavaScript/Reference/Global_Objects/NaN) ou la chaîne de caractères vide (`""`), et tout objet, y compris un objet `Boolean` dont la valeur est `false`, seront considérés comme équivalent à `true` dans une instruction conditionnelle `if`. Ainsi&nbsp;:
 
 ```js
 const b = new Boolean(false);

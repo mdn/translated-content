@@ -8,9 +8,9 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`formMethod`** de l'interface {{DOMxRef("HTMLButtonElement")}} correspond à la méthode {{Glossary("HTTP")}} utilisée pour soumettre le {{HTMLElement("form")}} si l'élément {{HTMLElement("button")}} est le contrôle qui soumet le formulaire. Elle reflète la valeur de l'attribut [`formmethod`](/fr/docs/Web/HTML/Reference/Elements/button#formmethod) de l'élément `<button>`.
+La propriété **`formMethod`** de l'interface {{DOMxRef("HTMLButtonElement")}} correspond à la méthode {{Glossary("HTTP")}} utilisée pour envoyer le {{HTMLElement("form")}} si l'élément {{HTMLElement("button")}} est le contrôle qui envoie le formulaire. Elle reflète la valeur de l'attribut [`formmethod`](/fr/docs/Web/HTML/Reference/Elements/button#formmethod) de l'élément `<button>`.
 
-La valeur remplace la propriété {{DOMxRef("HTMLFormElement.method", "method")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est soumis via le bouton. Cette propriété peut être lue ou définie. Si elle est définie avec une valeur vide ou invalide, la valeur par défaut invalide est `"get"`. Si elle n'est pas définie, la valeur est la chaîne vide (`""`).
+La valeur remplace la propriété {{DOMxRef("HTMLFormElement.method", "method")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est envoyé par le bouton. Cette propriété peut être lue ou définie. Si elle est définie avec une valeur vide ou invalide, la valeur par défaut invalide est `"get"`. Si elle n'est pas définie, la valeur est la chaîne de caractères vide (`""`).
 
 ## Valeur
 
