@@ -8,10 +8,10 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`value`** de l'interface {{DOMxRef("HTMLOutputElement")}} représente la valeur de l'élément HTML {{HTMLElement("output")}} sous forme d'une chaîne de caractères, ou une chaîne vide si aucune valeur n'est définie. Elle retourne ou définit le contenu de l'élément, de la même manière que la propriété {{DOMxRef("Node.textContent", "textContent")}}.
+La propriété **`value`** de l'interface {{DOMxRef("HTMLOutputElement")}} représente la valeur de l'élément HTML {{HTMLElement("output")}} sous forme d'une chaîne de caractères, ou une chaîne de caractères vide si aucune valeur n'est définie. Elle retourne ou définit le contenu de l'élément, de la même manière que la propriété {{DOMxRef("Node.textContent", "textContent")}}.
 
 > [!NOTE]
-> Lorsque la propriété `value` d'un élément `<output>` est définie, l'élément passe en mode valeur et la valeur par défaut n'est accessible que via la propriété {{DOMxRef("HTMLOutputElement.defaultValue")}}.
+> Lorsque la propriété `value` d'un élément `<output>` est définie, l'élément passe en mode valeur et la valeur par défaut n'est accessible que par la propriété {{DOMxRef("HTMLOutputElement.defaultValue")}}.
 
 ## Valeur
 

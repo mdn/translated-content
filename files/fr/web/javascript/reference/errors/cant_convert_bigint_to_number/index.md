@@ -27,7 +27,7 @@ TypeError: BigInt does not support >>> operator (Safari)
 
 Les deux opérandes d'un opérateur arithmétique doivent tous les deux être des grands entiers ou tous les deux être des nombres. Si une opération porte sur un mélange des deux, on ne sait pas si le résultat doit être un grand entier ou un nombre, car les deux cas causent une perte de précision.
 
-L'erreur se produit également lorsqu'un BigInt est implicitement converti en nombre par le processus de [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). Par exemple, si un BigInt est passé à une méthode intégrée qui attend un nombre.
+L'erreur se produit également lorsqu'un grand entier est implicitement converti en nombre par le processus de [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre). Par exemple, si un grand entier est passé à une méthode intégrée qui attend un nombre.
 
 L'erreur se produit également lorsque [l'opérateur de décalage non signé à droite (`>>>`)](/fr/docs/Web/JavaScript/Reference/Operators/Unsigned_right_shift) est utilisé entre deux valeurs `BigInt`. Dans Firefox, le message est le même&nbsp;: «&nbsp;can't convert BigInt to number&nbsp;».
 

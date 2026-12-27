@@ -7,7 +7,7 @@ l10n:
 
 Le **rendu côté client** (<abbr lang="en">CSR</abbr> pour <i lang="en">client-side rendering</i> en anglais) désigne la pratique consistant à générer le contenu HTML à l'aide de JavaScript dans le navigateur. Le CSR s'oppose au {{Glossary("SSR", "rendu côté serveur (RCS)")}}, où le serveur génère le contenu HTML. Les deux techniques ne sont pas exclusives et peuvent être utilisées ensemble dans une même application.
 
-Une application purement CSR peut renvoyer le contenu HTML suivant&nbsp;:
+Une application purement CSR peut retourner le contenu HTML suivant&nbsp;:
 
 ```html
 <!doctype html>
@@ -34,11 +34,11 @@ Les avantages du CSR incluent&nbsp;:
 
 Le <abbr title="Server Side Rendering" lang="en">SSR</abbr> et le CSR ont chacun leurs compromis de performance, et il est possible de combiner les deux pour profiter des avantages de chaque technique. Par exemple, le serveur peut générer un squelette de page avec des espaces vides, et le client peut ensuite récupérer des données supplémentaires et mettre à jour la page selon les besoins.
 
-Notez que les {{Glossary("SPA", "applications à page unique (SPA)")}} ne nécessitent pas forcément le CSR. Les frameworks modernes comme [React](/fr/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started), [Vue <sup>(angl.)</sup>](https://vuejs.org/) et [Svelte <sup>(angl.)</sup>](https://svelte.dev/) permettent de créer des <abbr title="Single Page Application" lang="en">SPA</abbr> avec des capacités CSR.
+Notez que les {{Glossary("SPA", "applications à page unique (SPA)")}} ne nécessitent pas forcément le CSR. Les cadriciels (<i lang="en">fameworks</i> en anglais) modernes comme [React](/fr/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started), [Vue <sup>(angl.)</sup>](https://vuejs.org/) et [Svelte <sup>(angl.)</sup>](https://svelte.dev/) permettent de créer des <abbr title="Single Page Application" lang="en">SPA</abbr> avec des capacités CSR.
 
 ## Voir aussi
 
-- [Introduction aux frameworks côté client&nbsp;: rendu côté serveur](/fr/docs/Learn_web_development/Core/Frameworks_libraries/Introduction#server-side_rendering)
+- [Introduction aux cadriciels côté client&nbsp;: rendu côté serveur](/fr/docs/Learn_web_development/Core/Frameworks_libraries/Introduction#server-side_rendering)
 - [Rendu côté client](https://fr.wikipedia.org/wiki/Page_web_dynamique) sur Wikipédia
 - {{Glossary("SSR", "Rendu côté serveur")}}
 - {{Glossary("SSG", "Générateur de site statique")}}

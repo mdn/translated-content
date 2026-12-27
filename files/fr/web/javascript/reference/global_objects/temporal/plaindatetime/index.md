@@ -134,7 +134,7 @@ Ces propriétés sont définies sur `Temporal.PlainDateTime.prototype` et partag
 - {{JSxRef("Temporal/PlainDateTime/until", "Temporal.PlainDateTime.prototype.until()")}}
   - : Retourne un nouvel objet {{JSxRef("Temporal.Duration")}} représentant la durée entre cette valeur de date et d'heure et une autre valeur de date et d'heure (sous une forme convertible par {{JSxRef("Temporal/PlainDateTime/from", "Temporal.PlainDateTime.from()")}}). La durée est positive si l'autre valeur de date et d'heure est après cette ca valeur de date et d'heure, et négative si elle est avant.
 - {{JSxRef("Temporal/PlainDateTime/valueOf", "Temporal.PlainDateTime.prototype.valueOf()")}}
-  - : Lève un objet {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainDateTime` d'être [implicitement converties en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+  - : Lève un objet {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainDateTime` d'être [implicitement converties en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 - {{JSxRef("Temporal/PlainDateTime/with", "Temporal.PlainDateTime.prototype.with()")}}
   - : Retourne un nouvel objet `Temporal.PlainDateTime` représentant cette valeur de date et d'heure avec certains champs remplacés par de nouvelles valeurs.
 - {{JSxRef("Temporal/PlainDateTime/withCalendar", "Temporal.PlainDateTime.prototype.withCalendar()")}}

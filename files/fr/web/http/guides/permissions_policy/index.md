@@ -200,7 +200,7 @@ Il convient de mentionner tout particulièrement la valeur `src`. Nous avons men
 
 Les {{HTMLElement("fencedframe")}} interagissent avec les politiques de permissions de la même manière que les `<iframe>`, mais dans une capacité beaucoup plus restreinte. Seules les fonctionnalités spécifiques conçues pour être utilisées dans les `<fencedframe>` peuvent être activées avec les politiques de permissions définies sur eux&nbsp;; les autres fonctionnalités contrôlées par la politique ne sont pas disponibles dans ce contexte.
 
-Voir [Politiques de permissions disponibles pour les cadres protégés](/fr/docs/Web/HTML/Reference/Elements/fencedframe#politiques_de_permissions_disponibles_pour_les_cadres_protégés) pour plus de détails.
+Voir [Politiques de d'autorisations disponibles pour les cadres protégés](/fr/docs/Web/HTML/Reference/Elements/fencedframe#politiques_dautorisations_disponibles_pour_les_cadres_protégés) pour plus de détails.
 
 ## Héritage des politiques pour le contenu embarqué
 

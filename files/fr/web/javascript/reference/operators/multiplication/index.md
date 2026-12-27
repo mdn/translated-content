@@ -32,9 +32,9 @@ x * y
 ### Paramètres
 
 - `x`
-  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 12 (multiplication) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 12 (multiplication) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 - `y`
-  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 13 (exponentiation) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 13 (exponentiation) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 
 ### Valeur de retour
 
@@ -42,7 +42,7 @@ Un nombre ou un grand entier représentant le produit de `x` et `y`.
 
 ## Description
 
-L'opérateur `*` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir les deux opérandes en valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique) et teste leurs types. Il effectue une multiplication de grands entiers si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue une multiplication de nombres. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
+L'opérateur `*` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir les deux opérandes en valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) et teste leurs types. Il effectue une multiplication de grands entiers si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue une multiplication de nombres. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
 
 Lorsque la multiplication numérique est effectuée, les résultats sont généralement cohérents avec les mathématiques (sauf pour les erreurs d'arrondi), y compris les interactions avec `Infinity` (par exemple, `Infinity` multiplié par tout nombre positif fini est toujours `Infinity`). Le signe du résultat est positif lorsque les deux opérandes ont le même signe, et négatif sinon (`0` et `-0` ont des signes différents). Quelques cas particuliers&nbsp;:
 

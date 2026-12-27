@@ -91,12 +91,12 @@ Les indications à faible entropie sont&nbsp;:
 
 - {{HTTPHeader("Save-Data")}},
 - {{HTTPHeader("Sec-CH-UA")}},
-- {{HTTPHeader("Sec-CH-UA-Mobile")}}, and
+- {{HTTPHeader("Sec-CH-UA-Mobile")}}, et
 - {{HTTPHeader("Sec-CH-UA-Platform")}}.
 
 ## Indications à forte entropie
 
-Les indications à forte entropie sont celles qui peuvent potentiellement révéler plus d'informations pouvant être utilisées pour l'empreinte d'un·e utilisateur·ice, et sont donc soumises à des restrictions permettant à l'agent utilisateur de décider s'il doit les fournir.
+Les indications à forte entropie sont celles qui peuvent potentiellement révéler plus d'informations pouvant être utilisées pour l'empreinte d'un·e utilisateur·ice, et sont donc envoyées à des restrictions permettant à l'agent utilisateur de décider s'il doit les fournir.
 La décision peut être basée sur les préférences de l'utilisateur·ice, une demande d'autorisation ou une [politique d'autorisation <sup>(angl.)</sup>](https://wicg.github.io/client-hints-infrastructure/#policy-controlled-features).
 Toutes les indications du client qui ne sont pas à faible entropie sont considérées comme à forte entropie.
 

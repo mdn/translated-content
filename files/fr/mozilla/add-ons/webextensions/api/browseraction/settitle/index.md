@@ -3,7 +3,7 @@ title: browserAction.setTitle()
 slug: Mozilla/Add-ons/WebExtensions/API/browserAction/setTitle
 ---
 
-Définit le titre de l'action du navigateur. Le titre est affiché dans une infobulle au-dessus de l'icône de l'action du navigateur. Vous pouvez passer un `tabId` dans ou une `windowId` comme paramètre optionnel — si vous le faites, le titre est changé seulement pour l'onglet donné ou la fenêtre donnée. Les onglets ou les fenêtres sans titre spécifique hériteront du texte du titre global, qui est par défaut à l'option [`default_title`](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) ou [`name`](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name) specifié dans le manifest.
+Définit le titre de l'action du navigateur. Le titre est affiché dans une infobulle au-dessus de l'icône de l'action du navigateur. Vous pouvez passer un `tabId` dans ou une `windowId` comme paramètre optionnel — si vous le faites, le titre est changé seulement pour l'onglet donné ou la fenêtre donnée. Les onglets ou les fenêtres sans titre spécifique hériteront du texte du titre global, qui est par défaut à l'option [`default_title`](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) ou [`name`](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name) défini dans le manifest.
 
 ## Syntaxe
 
@@ -20,16 +20,16 @@ browser.browserAction.setTitle(
     - `title`
       - : `string` ou `null`. La chaîne de caractères que l'action du navigateur doit afficher lorsqu'il y a une souris.
 
-        Si `title` est une chaîne vide, le titre utilisé sera le nom de l'extension, mais {{WebExtAPIRef("browserAction.getTitle")}} fournira toujours la chaîne vide.
+        Si `title` est une chaîne de caractères vide, le titre utilisé est le nom de l'extension, mais {{WebExtAPIRef("browserAction.getTitle")}} fournira toujours la chaîne de caractères vide.
 
         Si `title` est `null`:
-        - Si `tabId` est spécifié, et que l'onglet a un jeu de titres spécifiques aux onglets, alors l'onglet héritera du titre de la fenêtre à laquelle il appartient.
-        - Si `windowId` est spécifié, et que la fenêtre a un titre spécifique à la fenêtre, alors la fenêtre héritera du titre global.
-        - Sinon, le titre global sera réinitialisé au titre du manifest.
+        - Si `tabId` est défini, et que l'onglet a un jeu de titres spécifiques aux onglets, alors l'onglet héritera du titre de la fenêtre à laquelle il appartient.
+        - Si `windowId` est défini, et que la fenêtre a un titre spécifique à la fenêtre, alors la fenêtre héritera du titre global.
+        - Sinon, le titre global est réinitialisé au titre du manifest.
 
-    - `tabId`{{Optional_Inline}}
+    - `tabId` {{Optional_Inline}}
       - : `integer`. Définit le titre uniquement pour l'onglet donné.
-    - `windowId`{{Optional_Inline}}
+    - `windowId` {{Optional_Inline}}
       - : `integer`. Définit le titre de la fenêtre donnée.
 
 <!---->

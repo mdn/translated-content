@@ -70,7 +70,7 @@ Ces propriétés sont définies sur `Temporal.PlainMonthDay.prototype` et partag
 - {{JSxRef("Temporal/PlainMonthDay/toString", "Temporal.PlainMonthDay.prototype.toString()")}}
   - : Retourne une chaîne de caractères représentant ce mois et ce jour au format [RFC 9557](#format_rfc_9557).
 - {{JSxRef("Temporal/PlainMonthDay/valueOf", "Temporal.PlainMonthDay.prototype.valueOf()")}}
-  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances `Temporal.PlainMonthDay` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances `Temporal.PlainMonthDay` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 - {{JSxRef("Temporal/PlainMonthDay/with", "Temporal.PlainMonthDay.prototype.with()")}}
   - : Retourne un nouvel objet `Temporal.PlainMonthDay` représentant ce mois et ce jour avec certains champs remplacés par de nouvelles valeurs.
 

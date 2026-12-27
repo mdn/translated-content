@@ -5,14 +5,14 @@ l10n:
   sourceCommit: 0d155984425e8964c889efb63ec39593e11bbc14
 ---
 
-Un {{Glossary("vendor prefix", "préfixe vendeur")}} est utilisé pour indiquer qu'une fonctionnalité est spécifique à un certain navigateur.
+Un {{Glossary("vendor prefix", "préfixe fournisseur")}} est utilisé pour indiquer qu'une fonctionnalité est spécifique à un certain navigateur.
 Les agents utilisateurs basés sur WebKit ou Blink (tels que Safari et Chrome) prennent en charge plusieurs extensions de [CSS](/fr/docs/Web/CSS), qui sont préfixées par `-webkit-`.
 
 ## Propriétés préfixées par -webkit sans équivalents standard
 
 > [!NOTE]
 > Ces propriétés fonctionnent dans les navigateurs basés sur WebKit ou Blink, sauf indication contraire dans les notes de support.
-> Vous devriez éviter de les utiliser sur des sites web en production.
+> Vous devez éviter de les utiliser sur des sites web en production.
 
 ### A - C
 
@@ -82,7 +82,7 @@ Les agents utilisateurs basés sur WebKit ou Blink (tels que Safari et Chrome) p
 ## Propriétés préfixées par -webkit avec équivalents standard
 
 Plusieurs propriétés préfixées par `-webkit-` ont des équivalents standard.
-Même si le nom et la syntaxe peuvent être différents, elles ne devraient plus être utilisées.
+Même si le nom et la syntaxe peuvent être différents, elles ne doivent plus être utilisées.
 Pour chacune des propriétés ci-dessous, utilisez les équivalents standard.
 
 ### A-B
@@ -183,4 +183,4 @@ Si un pseudo-élément (mais pas une pseudo-classe) a un préfixe `-webkit-`, le
 ## Voir aussi
 
 - [Extensions CSS préfixées par le vendeur Firefox (-moz-)](/fr/docs/Web/CSS/Reference/Mozilla_extensions)
-- L'entrée du glossaire {{Glossary("Vendor Prefix", "Préfixe vendeur")}}.
+- L'entrée du glossaire {{Glossary("Vendor Prefix", "préfixe fournisseur")}}.

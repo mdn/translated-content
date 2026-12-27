@@ -60,4 +60,4 @@ Content-Type: text/html
 
 - [Les codes de statut de réponse HTTP](/fr/docs/Web/HTTP/Reference/Status)
 - Le code de statut HTTP {{HTTPStatus("414", "414 URI Too Long")}}
-- L'entrée de glossaire {{Glossary("Request header", "En-tête de requête")}}
+- L'entrée du glossaire {{Glossary("Request header", "En-tête de requête")}}

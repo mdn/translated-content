@@ -17,7 +17,7 @@ La propriété [CSS](/fr/docs/Web/CSS) **`scroll-target-group`** définit si un 
 scroll-target-group: none;
 scroll-target-group: auto;
 
-/* Valeurs globales² */
+/* Valeurs globales */
 scroll-target-group: inherit;
 scroll-target-group: initial;
 scroll-target-group: revert;
@@ -44,8 +44,8 @@ Tout élément HTML {{HTMLElement("a")}} avec des identifiants de fragment à l'
 
 Les conteneurs de groupe de marqueurs de défilement créés à l'aide de `scroll-target-group` se comportent de manière très similaire à ceux créés à l'aide de la propriété {{CSSxRef("scroll-marker-group")}}, avec quelques différences&nbsp;:
 
-- Avec `scroll-target-group`, vous devez créer votre propre balisage pour représenter le conteneur de groupe de marqueurs de défilement et les marqueurs de défilement, tandis que `scroll-marker-group` crée automatiquement un ensemble de pseudo-éléments pour représenter le conteneur ({{CSSxRef("::scroll-marker-group")}}) et les marqueurs (une ou plusieurs instances de {{CSSxRef("::scroll-marker")}}). Ceux-ci ont automatiquement les associations de navigation attendues avec le {{Glossary("scroll container", "conteneur de défilement")}} sur lequel ils sont générés. L'utilisation de `scroll-marker-group` offre une configuration plus rapide car vous n'avez pas besoin d'utiliser votre propre balisage. Cependant, créer votre propre balisage et le définir comme conteneur de groupe de marqueurs de défilement via `scroll-target-group` offre plus de contrôle et de flexibilité.
-- Les liens désignés comme marqueurs de défilement via `scroll-target-group` n'ont aucun comportement de navigation spécial, tandis que les marqueurs générés via `scroll-marker-group` ont automatiquement les sémantiques [`tablist`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/tablist_role)/[`tab`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role) appliquées, ce qui signifie qu'ils se comportent comme un seul élément dans l'ordre de tabulation, et les utilisateur·ice·s peuvent se déplacer entre les marqueurs de défilement avec les touches fléchées. Encore une fois, `scroll-marker-group` fournit un comportement par défaut utile, mais vous avez la flexibilité de fournir des sémantiques et un comportement alternatifs pour les marqueurs définis à l'aide de `scroll-target-group`.
+- Avec `scroll-target-group`, vous devez créer votre propre balisage pour représenter le conteneur de groupe de marqueurs de défilement et les marqueurs de défilement, tandis que `scroll-marker-group` crée automatiquement un ensemble de pseudo-éléments pour représenter le conteneur ({{CSSxRef("::scroll-marker-group")}}) et les marqueurs (une ou plusieurs instances de {{CSSxRef("::scroll-marker")}}). Ceux-ci ont automatiquement les associations de navigation attendues avec le {{Glossary("scroll container", "conteneur de défilement")}} sur lequel ils sont générés. L'utilisation de `scroll-marker-group` offre une configuration plus rapide, car vous n'avez pas besoin d'utiliser votre propre balisage. Cependant, créer votre propre balisage et le définir comme conteneur de groupe de marqueurs de défilement avec `scroll-target-group` offre plus de contrôle et de flexibilité.
+- Les liens désignés comme marqueurs de défilement avec `scroll-target-group` n'ont aucun comportement de navigation spécial, tandis que les marqueurs générés avec `scroll-marker-group` ont automatiquement les sémantiques [`tablist`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/tablist_role)/[`tab`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role) appliquées, ce qui signifie qu'ils se comportent comme un seul élément dans l'ordre de tabulation, et les utilisateur·ice·s peuvent se déplacer entre les marqueurs de défilement avec les touches fléchées. Encore une fois, `scroll-marker-group` fournit un comportement par défaut utile, mais vous avez la flexibilité de fournir des sémantiques et un comportement alternatifs pour les marqueurs définis à l'aide de `scroll-target-group`.
 
 ## Définition formelle
 
@@ -254,17 +254,17 @@ ol {
 
 #### Résultat
 
-Essayez de naviguer en activant les liens et en faisant défiler. Vous verrez que dans chaque cas, la mise en surbrillance rouge se déplace entre les liens pour correspondre à la section actuellement affichée.
+Essayez de naviguer en activant les liens et en faisant défiler. Vous voyez que dans chaque cas, la mise en surbrillance rouge se déplace entre les liens pour correspondre à la section actuellement affichée.
 
 {{EmbedLiveSample("basic-usage", "100%", 500)}}
 
 ### Carrousel CSS avec des marqueurs de défilement `scroll-target-group`
 
-Cet exemple montre comment créer des marqueurs de défilement pour un [carrousel CSS](/fr/docs/Web/CSS/Guides/Overflow/Carousels) en utilisant `scroll-target-group`. Le code pour cet exemple est similaire à notre exemple de [Carrousel avec des pages uniques](/fr/docs/Web/CSS/Guides/Overflow/Carousels#carousel_avec_des_pages_uniques)&nbsp;; nous expliquerons simplement les différences ci-dessous.
+Cet exemple montre comment créer des marqueurs de défilement pour un [carrousel CSS](/fr/docs/Web/CSS/Guides/Overflow/Carousels) en utilisant `scroll-target-group`. Le code pour cet exemple est similaire à notre exemple de [Carrousel avec des pages uniques](/fr/docs/Web/CSS/Guides/Overflow/Carousels#carousel_avec_des_pages_uniques)&nbsp;; nous expliquons simplement les différences ci-dessous.
 
 #### HTML
 
-Le balisage a des ID définis sur les éléments de la liste qui définissent chaque page, et une liste ordonnée ajoutée que nous transformerons en conteneur de groupe de marqueurs de défilement en utilisant CSS.
+Le balisage a des ID définis sur les éléments de la liste qui définissent chaque page, et une liste ordonnée ajoutée que nous transformons en conteneur de groupe de marqueurs de défilement en utilisant CSS.
 
 ```html live-sample___carousel
 <h1>Carrousel CSS avec un élément par page</h1>
@@ -432,7 +432,7 @@ ol a:focus,
 
 #### Résultat
 
-Essayez de naviguer de chacune de ces trois manières&nbsp;: en activant les liens de marqueurs de défilement, en faisant défiler horizontalement ou en appuyant sur les boutons de défilement de chaque côté. Vous verrez que dans chaque cas, la mise en surbrillance se déplace entre les liens pour correspondre à la section actuellement affichée.
+Essayez de naviguer de chacune de ces trois manières&nbsp;: en activant les liens de marqueurs de défilement, en faisant défiler horizontalement ou en appuyant sur les boutons de défilement de chaque côté. Vous voyez que dans chaque cas, la mise en surbrillance se déplace entre les liens pour correspondre à la section actuellement affichée.
 
 {{EmbedLiveSample("carousel", "100%", 500)}}
 

@@ -45,14 +45,14 @@ x < y
 
 Les opérandes sont comparées avec plusieurs étapes de coercition, qui peuvent être résumées comme suit&nbsp;:
 
-- Premièrement, les objets sont [convertis en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_primitive) en appelant leurs méthodes [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive) (avec `"number"` comme indice), {{JSxRef("Object/valueOf", "valueOf()")}} et {{JSxRef("Object/toString", "toString()")}}, dans cet ordre. L'opérande gauche est toujours converti avant l'opérande droit. Notez que bien que `[Symbol.toPrimitive]()` soit appelé avec l'indice `"number"` (ce qui signifie qu'il y a une légère préférence pour que l'objet devienne un nombre), la valeur de retour n'est pas [convertie en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique), car les chaînes de caractères sont toujours traitées de manière spéciale.
+- Premièrement, les objets sont [convertis en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_primitive) en appelant leurs méthodes [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive) (avec `"number"` comme indice), {{JSxRef("Object/valueOf", "valueOf()")}} et {{JSxRef("Object/toString", "toString()")}}, dans cet ordre. L'opérande gauche est toujours converti avant l'opérande droit. Notez que bien que `[Symbol.toPrimitive]()` soit appelé avec l'indice `"number"` (ce qui signifie qu'il y a une légère préférence pour que l'objet devienne un nombre), la valeur de retour n'est pas [convertie en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), car les chaînes de caractères sont toujours traitées de manière spéciale.
 - Si les deux valeurs sont des chaînes de caractères, elles sont comparées comme des chaînes de caractères, en fonction des valeurs des unités de code UTF-16 (et non des points de code Unicode) qu'elles contiennent.
 - Si une valeur est un grand entier et l'autre une chaîne de caractères, la chaîne de caractères est analysée comme un grand entier. Si l'analyse échoue, la comparaison retourne `false`.
 - Ou sinon, JavaScript tente de convertir les types non numériques en nombres&nbsp;:
   - Les valeurs booléennes `true` et `false` sont converties respectivement en 1 et 0.
   - `null` est converti en 0.
   - `undefined` est converti en `NaN`.
-  - Les chaînes de caractères sont [converties en nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). Une chaîne de caractères qui ne peut pas être analysée comme un nombre devient `NaN`.
+  - Les chaînes de caractères sont [converties en nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre). Une chaîne de caractères qui ne peut pas être analysée comme un nombre devient `NaN`.
 - Si l'une des valeurs est {{JSxRef("NaN")}}, l'opérateur retourne `false`.
 - Sinon, les valeurs sont comparées comme des valeurs numériques. Les valeurs de grand entier et de nombre peuvent être comparées ensemble.
 

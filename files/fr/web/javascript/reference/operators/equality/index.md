@@ -57,8 +57,8 @@ Les opérateurs d'égalité (`==` et `!=`) fournissent la sémantique [<i lang="
 4. À ce stade, les deux opérandes sont convertis en primitifs (l'un des types Chaîne de caractères, Nombre, Booléen, Symbole et Grand entier). Le reste de la conversion se fait au cas par cas.
    - S'ils sont du même type, comparez-les en utilisant l'étape 1.
    - Si l'un des opérandes est un Symbole mais que l'autre ne l'est pas, retourne `false`.
-   - Si l'un des opérandes est un Booléen mais que l'autre ne l'est pas, [convertir le booléen en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique)&nbsp;: `true` est converti en 1, et `false` est converti en 0. Ensuite, comparez à nouveau les deux opérandes selon l'égalité faible.
-   - Nombre à Chaîne de caractères&nbsp;: [convertir la chaîne de caractères en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). L'échec de la conversion entraîne `NaN`, ce qui garantit que l'égalité est `false`.
+   - Si l'un des opérandes est un Booléen mais que l'autre ne l'est pas, [convertir le booléen en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre)&nbsp;: `true` est converti en 1, et `false` est converti en 0. Ensuite, comparez à nouveau les deux opérandes selon l'égalité faible.
+   - Nombre à Chaîne de caractères&nbsp;: [convertir la chaîne de caractères en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre). L'échec de la conversion entraîne `NaN`, ce qui garantit que l'égalité est `false`.
    - Nombre à Grand entier&nbsp;: comparez par leur valeur mathématique. Si le nombre est ±Infinity ou `NaN`, retourne `false`.
    - Chaîne de caractères à Grand entier&nbsp;: convertissez la chaîne de caractères en Grand entier en utilisant le même algorithme que le constructeur {{JSxRef("BigInt/BigInt", "BigInt()")}}. Si la conversion échoue, retourne `false`.
 

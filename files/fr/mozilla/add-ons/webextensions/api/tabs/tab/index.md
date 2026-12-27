@@ -25,7 +25,7 @@ Les valeurs de ce type sont des objets. Ils contiennent les propriétés suivant
 - `discarded` {{optional_inline}}
   - : `boolean`. Si l'onglet est ignoré. Un onglet supprimé est celui dont le contenu a été déchargé de la mémoire, mais est toujours visible dans la bande d'onglets. Son contenu est rechargé la prochaine fois qu'il est activé.
 - `favIconUrl` {{optional_inline}}
-  - : `string`. L'URL de la favicon de l'onglet. Seulement présent si l'extension a la [permission](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) `"tabs"`. Il peut également s'agir d'une chaîne vide si l'onglet est en cours de chargement.
+  - : `string`. L'URL de la favicon de l'onglet. Seulement présent si l'extension a la [permission](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) `"tabs"`. Il peut également s'agir d'une chaîne de caractères vide si l'onglet est en cours de chargement.
 - `height` {{optional_inline}}
   - : `integer`. La hauteur de l'onglet en pixels.
 - `hidden`

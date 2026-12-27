@@ -130,9 +130,9 @@ Nous incluons un en-tête, un pied de page et une zone de contenu principale. La
 
 #### CSS
 
-Nous mettons en forme la zone principale en utilisant les fonctionnalités du module [de mise en page flexible](/fr/docs/Web/CSS/Guides/Flexible_box_layout)&nbsp;; en définissant {{CSSxRef("display")}} sur `flex`, l'élément HTML {{HTMLElement("main")}} devient un conteneur flex. Par défaut, cela crée des éléments flexible de taille verticale égale. Les barres latérales reçoivent toutes deux une {{CSSxRef("width")}} absolue, tandis que l'élément HTML {{HTMLElement("article")}} consomme tout [l'espace libre positif](/fr/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios#espace_libre_positif_et_négatif) avec un facteur {{CSSxRef("flex-grow")}} défini par le raccourci {{CSSxRef("flex")}}.
+Nous mettons en forme la zone principale en utilisant les fonctionnalités du module [de mise en page flexible](/fr/docs/Web/CSS/Guides/Flexible_box_layout)&nbsp;; en définissant {{CSSxRef("display")}} sur `flex`, l'élément HTML {{HTMLElement("main")}} devient un conteneur flexible. Par défaut, cela crée des éléments flexible de taille verticale égale. Les barres latérales reçoivent toutes deux une {{CSSxRef("width")}} absolue, tandis que l'élément HTML {{HTMLElement("article")}} consomme tout [l'espace libre positif](/fr/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios#espace_libre_positif_et_négatif) avec un facteur {{CSSxRef("flex-grow")}} défini par le raccourci {{CSSxRef("flex")}}.
 
-Nous définissons ensuite différentes valeurs de la propriété `order` sur chacun des trois enfants du conteneur flex&nbsp;; cela signifie que le CSS définit l'ordre visuel de ce composant plutôt que l'ordre dans lequel il apparaît dans le HTML.
+Nous définissons ensuite différentes valeurs de la propriété `order` sur chacun des trois enfants du conteneur flexible&nbsp;; cela signifie que le CSS définit l'ordre visuel de ce composant plutôt que l'ordre dans lequel il apparaît dans le HTML.
 
 ```css
 main {
@@ -173,4 +173,4 @@ L'élément `<article>` apparaît en premier dans l'ordre source mais est visuel
 - [Ordonner les éléments flexibles](/fr/docs/Web/CSS/Guides/Flexible_box_layout/Ordering_items)
 - [La disposition en grille et l'accessibilité](/fr/docs/Web/CSS/Guides/Grid_layout/Accessibility)
 - Le module [d'affichage CSS](/fr/docs/Web/CSS/Guides/Display)
-- L'entrée de glossaire {{Glossary("Reading order", "Ordre de lecture")}}
+- L'entrée du glossaire {{Glossary("Reading order", "Ordre de lecture")}}

@@ -27,7 +27,7 @@ L'une des valeurs suivantes&nbsp;:
   - : La cellule d'en-tête s'applique aux cellules suivantes de la même ligne (ou des lignes, si `rowspan` est également utilisé), jusqu'à la fin de la ligne ou jusqu'à ce qu'un autre `<th>` dans la même ligne établisse une nouvelle portée.
 - `rowgroup`
   - : La cellule d'en-tête s'applique à toutes les cellules du groupe de lignes courant qui n'ont pas déjà une portée appliquée. Cette valeur n'est autorisée que si la cellule se trouve dans un groupe de lignes.
-- La chaîne vide (`""`)
+- La chaîne de caractères vide (`""`)
   - : La cellule d'en-tête n'a pas de portée prédéfinie&nbsp;; l'agent utilisateur établira la portée en fonction des indices contextuels.
 
 ## Exemples

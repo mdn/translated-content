@@ -121,7 +121,7 @@ Ces propriétés sont définies sur `Temporal.PlainDate.prototype` et partagées
 - {{JSxRef("Temporal/PlainDate/until", "Temporal.PlainDate.prototype.until()")}}
   - : Retourne un nouvel objet {{JSxRef("Temporal.Duration")}} représentant la durée entre cette date et une autre date (sous une forme convertible par {{JSxRef("Temporal/PlainDate/from", "Temporal.PlainDate.from()")}}). La durée est positive si l'autre date est après cette date, et négative si elle est avant.
 - {{JSxRef("Temporal/PlainDate/valueOf", "Temporal.PlainDate.prototype.valueOf()")}}
-  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainDate` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#primitive_coercion) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainDate` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 - {{JSxRef("Temporal/PlainDate/with", "Temporal.PlainDate.prototype.with()")}}
   - : Retourne un nouvel objet `Temporal.PlainDate` représentant cette date avec certains champs remplacés par de nouvelles valeurs.
 - {{JSxRef("Temporal/PlainDate/withCalendar", "Temporal.PlainDate.prototype.withCalendar()")}}

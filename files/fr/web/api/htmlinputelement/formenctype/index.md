@@ -8,11 +8,11 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`formEnctype`** de l'interface {{DOMxRef("HTMLInputElement")}} correspond au {{Glossary("MIME_type", "type MIME")}} du contenu envoyé au serveur lorsque l'élément `<input>` avec `formEnctype` est utilisé pour la soumission du formulaire. Elle reflète la valeur de l'attribut [`formenctype`](/fr/docs/Web/HTML/Reference/Elements/input#formenctype) de l'élément HTML `<input>`.
+La propriété **`formEnctype`** de l'interface {{DOMxRef("HTMLInputElement")}} correspond au {{Glossary("MIME_type", "type MIME")}} du contenu envoyé au serveur lorsque l'élément `<input>` avec `formEnctype` est utilisé pour l'envoi du formulaire. Elle reflète la valeur de l'attribut [`formenctype`](/fr/docs/Web/HTML/Reference/Elements/input#formenctype) de l'élément HTML `<input>`.
 
 Cette propriété n'est valide que pour les éléments `<input>` de type [`submit`](/fr/docs/Web/HTML/Reference/Elements/input/submit) et [`image`](/fr/docs/Web/HTML/Reference/Elements/input/image).
 
-Sa valeur remplace la propriété {{DOMxRef("HTMLFormElement.enctype", "enctype")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est soumis via le champ de saisie. Cette propriété peut être lue ou modifiée. Si elle n'est pas définie, la valeur est une chaîne vide (`""`).
+Sa valeur remplace la propriété {{DOMxRef("HTMLFormElement.enctype", "enctype")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est envoyé par le champ de saisie. Cette propriété peut être lue ou modifiée. Si elle n'est pas définie, la valeur est une chaîne de caractères vide (`""`).
 
 ## Valeur
 

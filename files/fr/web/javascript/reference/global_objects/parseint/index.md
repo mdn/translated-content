@@ -58,7 +58,7 @@ La fonction `parseInt` [convertit son premier argument en chaîne de caractères
 
 Si la valeur retournée n'est pas `NaN`, elle correspond à l'entier obtenu en interprétant le premier argument comme un nombre selon la base `radix` définie. (Par exemple, une base `radix` égale à `10` correspond à un nombre décimal, `8` à un nombre octal, `16` à un nombre hexadécimal, et ainsi de suite.)
 
-L'argument `radix` est [converti en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). S'il n'est pas fourni, ou si sa valeur devient 0, `NaN` ou `Infinity` (`undefined` est converti en `NaN`), JavaScript suppose ce qui suit&nbsp;:
+L'argument `radix` est [converti en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre). S'il n'est pas fourni, ou si sa valeur devient 0, `NaN` ou `Infinity` (`undefined` est converti en `NaN`), JavaScript suppose ce qui suit&nbsp;:
 
 1. Si l'entrée `string`, avec suppression des espaces blancs et des signes `+`/`-` éventuels en début de ligne, commence par `0x` ou `0X` (un zéro suivi d'un X minuscule ou majuscule), la base `radix` est supposée être `16` et le reste de la chaîne de caractères est analysé comme un nombre hexadécimal.
 2. Si l'entrée `string` commence par n'importe quelle autre valeur, la base est `10` (décimale).

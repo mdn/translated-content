@@ -28,7 +28,7 @@ Enfin nous décrivons [des stratégies de déploiement d'une CSP](#tester_votre_
 
 Une CSP doit être transmise au navigateur par l'en‑tête de réponse {{HTTPHeader("Content-Security-Policy")}}. Elle doit être définie pour toutes les réponses à toutes les requêtes, pas seulement pour le document principal.
 
-On peut aussi la définir en utilisant l'attribut [`http-equiv`](/fr/docs/Web/HTML/Reference/Elements/meta/http-equiv) de l'élément HTML {{HTMLElement("meta")}} du document, cette option est utile dans certains cas, par exemple pour une {{Glossary("SPA", "application monopage")}} rendue côté client et ne contenant que des ressources statiques, car elle évite de dépendre d'une infrastructure serveur. Toutefois, cette option ne prend pas en charge toutes les fonctionnalités de la CSP.
+On peut aussi la définir en utilisant l'attribut [`http-equiv`](/fr/docs/Web/HTML/Reference/Elements/meta/http-equiv) de l'élément HTML {{HTMLElement("meta")}} du document, cette option est utile dans certains cas, par exemple pour une {{Glossary("SPA", "application à page unique")}} rendue côté client et ne contenant que des ressources statiques, car elle évite de dépendre d'une infrastructure serveur. Toutefois, cette option ne prend pas en charge toutes les fonctionnalités de la CSP.
 
 La stratégie est définie comme une série de _directives_, séparées par des points‑virgules. Chaque directive contrôle un aspect différent de la politique de sécurité. Une directive comporte un nom, suivi d'un espace, puis d'une valeur. Différentes directives peuvent avoir des syntaxes différentes.
 
@@ -63,7 +63,7 @@ Une attaque de script inter-site (XSS) est une attaque dans laquelle un·e attaq
 - accéder ou modifier le contenu du stockage local
 - effectuer des requêtes HTTP avec les identifiants de l'utilisateur·ice, lui permettant de se faire passer pour l'utilisateur·ice ou d'accéder à des données sensibles
 
-Une attaque XSS est possible lorsqu'un site web accepte des entrées qui pourraient avoir été conçues par un·e attaquant·e (par exemple, des paramètres d'URL ou un commentaire sur un blog) et les inclut ensuite dans la page sans les _assainisseurs_&nbsp;: c'est-à-dire sans s'assurer qu'elles ne peuvent pas être exécutées en tant que JavaScript.
+Une attaque XSS est possible lorsqu'un site web accepte des entrées qui peuvent avoir été conçues par un·e attaquant·e (par exemple, des paramètres d'URL ou un commentaire sur un blog) et les inclut ensuite dans la page sans les _assainisseurs_&nbsp;: c'est-à-dire sans s'assurer qu'elles ne peuvent pas être exécutées en tant que JavaScript.
 
 Les sites web doivent se protéger contre les XSS en assainissant ces entrées avant de les inclure dans la page.
 
@@ -81,7 +81,7 @@ Si l'assainissement échoue, le code malveillant injecté peut prendre diverses 
   <script src="https://vilain.example.com/hacker.js"></script>
   ```
 
-- Une balise `<script>` qui inclut du JavaScript en ligne&nbsp;:
+- Une balise `<script>` qui inclut du JavaScript en incise&nbsp;:
 
   ```html
   <script>
@@ -338,7 +338,7 @@ Si une directive contient des expressions de nombre unique ou de hash, alors le 
 
 Comme pour le JavaScript embarqué, si une CSP contient soit une directive `default-src`, soit une directive `script-src`, alors `eval()` et les API similaires ne sont pas autorisés à s'exécuter. Cela inclut, parmi d'autres API&nbsp;:
 
-- [`eval()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/eval) lui-même&nbsp;:
+- {{JSxRef("eval()")}} lui-même&nbsp;:
 
   ```js
   eval('console.log("bonjour depuis eval()")');
@@ -399,7 +399,7 @@ Les directives basées sur des nombres uniques sont plus faciles à maintenir si
 
 #### Le mot-clé `strict-dynamic`
 
-Comme présenté ci-dessus, la CSP stricte est difficile à mettre en œuvre lorsque vous utilisez des scripts qui ne sont pas sous votre contrôle. Si un script tiers charge des scripts supplémentaires ou utilise des scripts inline, ça échoue, car le script tiers ne transmet pas le nombre unique ou le hachage.
+Comme présenté ci-dessus, la CSP stricte est difficile à mettre en œuvre lorsque vous utilisez des scripts qui ne sont pas sous votre contrôle. Si un script tiers charge des scripts supplémentaires ou utilise des scripts en incise, ça échoue, car le script tiers ne transmet pas le nombre unique ou le hachage.
 
 Le mot-clé `strict-dynamic` est fourni pour aider à résoudre ce problème. C'est un mot-clé qui peut être inclus dans une directive de récupération, et il a pour effet que si un script a un nombre unique ou un hachage attaché, alors ce script est autorisé à charger d'autres scripts qui n'ont pas eux-mêmes de nombres uniques ou de hachages. Autrement dit, la confiance accordée à un script par un nombre unique ou un hachage est transmise aux scripts que le script original charge (et aux scripts qu'ils chargent, et ainsi de suite).
 

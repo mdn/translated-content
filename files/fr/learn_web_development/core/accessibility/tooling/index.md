@@ -79,7 +79,7 @@ Celles-ci ajoutent un onglet d'accessibilité aux outils de développement du na
 
 ![Capture d'écran des problèmes d'accessibilité identifiés par l'outil Axe.](axe-screenshot.png)
 
-aXe est aussi installable avec `npm`, et peut être intégré à des outils d'automatisation comme [Grunt <sup>(angl.)</sup>](https://gruntjs.com/) et [Gulp <sup>(angl.)</sup>](https://gulpjs.com/), des cadriciels d'automatisation comme [Selenium <sup>(angl.)</sup>](https://www.selenium.dev/) et [Cucumber <sup>(angl.)</sup>](https://cucumber.io/), des cadriciels de tests unitaires comme [Jasmine <sup>(angl.)</sup>](https://jasmine.github.io/), et bien d'autres (voir la [page principale de aXe <sup>(angl.)</sup>](https://www.deque.com/axe/) pour plus de détails).
+aXe est aussi installable avec `npm`, et peut être intégré à des outils d'automatisation comme [Grunt <sup>(angl.)</sup>](https://gruntjs.com/) et [Gulp <sup>(angl.)</sup>](https://gulpjs.com/), des cadriciels (<i lang="en">fameworks</i> en anglais) d'automatisation comme [Selenium <sup>(angl.)</sup>](https://www.selenium.dev/) et [Cucumber <sup>(angl.)</sup>](https://cucumber.io/), des cadriciels de tests unitaires comme [Jasmine <sup>(angl.)</sup>](https://jasmine.github.io/), et bien d'autres (voir la [page principale de aXe <sup>(angl.)</sup>](https://www.deque.com/axe/) pour plus de détails).
 
 ## Lecteurs d'écran
 
@@ -99,7 +99,7 @@ Il existe plusieurs lecteurs d'écran&nbsp;:
 - Certains sont gratuits, comme [NVDA <sup>(angl.)</sup>](https://www.nvaccess.org/) (Windows), [ChromeVox](https://support.google.com/chromebook/answer/7031755) (Chrome, Windows et macOS), et [Orca <sup>(angl.)</sup>](https://wiki.gnome.org/Projects/Orca) (Linux).
 - Certains sont intégrés au système d'exploitation, comme [VoiceOver](https://www.apple.com/fr/accessibility/features/?vision) (macOS et iOS), [ChromeVox](https://support.google.com/chromebook/answer/7031755) (sur Chromebook), et [TalkBack](https://play.google.com/store/apps/details?id=com.google.android.marvin.talkback) (Android).
 
-En général, les lecteurs d'écran sont des applications distinctes qui s'exécutent sur le système d'exploitation hôte et peuvent lire les pages web ainsi que le contenu d'autres applications (ce n'est pas toujours le cas&nbsp;; ChromeVox, par exemple, est une extension de navigateur). Les lecteurs d'écran peuvent présenter des différences de comportement et de commandes, il vous faudra donc consulter la documentation de celui que vous choisissez pour obtenir tous les détails. Cela dit, ils fonctionnent toutes et tous fondamentalement de la même manière.
+En général, les lecteurs d'écran sont des applications distinctes qui s'exécutent sur le système d'exploitation hôte et peuvent lire les pages web ainsi que le contenu d'autres applications (ce n'est pas toujours le cas&nbsp;; ChromeVox, par exemple, est une extension de navigateur). Les lecteurs d'écran peuvent présenter des différences de comportement et de commandes, il vous faut donc consulter la documentation de celui que vous choisissez pour obtenir tous les détails. Cela dit, ils fonctionnent toutes et tous fondamentalement de la même manière.
 
 Dans les prochaines sections, nous allons effectuer quelques tests avec différents lecteurs d'écran pour vous donner une idée générale de leur fonctionnement et de la façon de les tester.
 

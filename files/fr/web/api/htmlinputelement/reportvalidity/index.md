@@ -99,7 +99,7 @@ On ajoute un bouton «&nbsp;Corriger&nbsp;» au HTML de l'exemple précédent.
 
 #### JavaScript
 
-On reprend le JavaScript de l'exemple de base ci‑dessus en ajoutant une fonction qui utilise la méthode {{DOMxRef("HTMLInputElement.setCustomValidity()")}} pour fournir des messages d'erreur personnalisés. La fonction `validateAge()` ne met le message d'erreur à la chaîne vide que si l'entrée est valide ET si la variable `enableValidation` vaut `true`, avec `enableValidation` valant `false` tant que le bouton «&nbsp;Corriger&nbsp;» n'a pas été activé.
+On reprend le JavaScript de l'exemple de base ci‑dessus en ajoutant une fonction qui utilise la méthode {{DOMxRef("HTMLInputElement.setCustomValidity()")}} pour fournir des messages d'erreur personnalisés. La fonction `validateAge()` ne met le message d'erreur à la chaîne de caractères vide que si l'entrée est valide ET si la variable `enableValidation` vaut `true`, avec `enableValidation` valant `false` tant que le bouton «&nbsp;Corriger&nbsp;» n'a pas été activé.
 
 ```js
 const output = document.querySelector("#log");
@@ -132,7 +132,7 @@ function validateAge() {
   } else if (validityState.rangeOverflow) {
     ageInput.setCustomValidity("La valeur est trop élevée");
   } else if (enableValidation) {
-    // met la chaîne vide si la valeur est valide ET si enableValidation a été activé
+    // met la chaîne de caractères vide si la valeur est valide ET si enableValidation a été activé
     ageInput.setCustomValidity("");
   }
 }
@@ -142,7 +142,7 @@ function validateAge() {
 
 {{EmbedLiveSample("Custom error message", "100%", 120)}}
 
-Si vous activez le bouton «&nbsp;reportValidity()&nbsp;» avant d'indiquer un âge, la méthode `reportValidity()` renvoie `false` car la contrainte `required` n'est pas satisfaite. Cette méthode déclenche un évènement `invalid` sur l'élément et signale le problème à l'utilisateur·ice en affichant le message d'erreur personnalisé «&nbsp;Veuillez indiquer un âge (obligatoire)&nbsp;». Tant qu'un message d'erreur personnalisé est défini, l'activation du bouton «&nbsp;reportValidity()&nbsp;» continuera d'afficher une erreur même si vous sélectionnez un âge valide. Pour activer la validation, il faut réinitialiser le message d'erreur à la chaîne vide, ce qui est fait en cliquant sur le bouton «&nbsp;Corriger&nbsp;».
+Si vous activez le bouton «&nbsp;reportValidity()&nbsp;» avant d'indiquer un âge, la méthode `reportValidity()` renvoie `false` car la contrainte `required` n'est pas satisfaite. Cette méthode déclenche un évènement `invalid` sur l'élément et signale le problème à l'utilisateur·ice en affichant le message d'erreur personnalisé «&nbsp;Veuillez indiquer un âge (obligatoire)&nbsp;». Tant qu'un message d'erreur personnalisé est défini, l'activation du bouton «&nbsp;reportValidity()&nbsp;» continuera d'afficher une erreur même si vous sélectionnez un âge valide. Pour activer la validation, il faut réinitialiser le message d'erreur à la chaîne de caractères vide, ce qui est fait en cliquant sur le bouton «&nbsp;Corriger&nbsp;».
 
 ## Spécifications
 

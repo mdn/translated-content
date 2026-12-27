@@ -23,7 +23,7 @@ DataTransfer.clearData([format]);
 ### Paramètres
 
 - `format` {{optional_inline}}
-  - : Une chaîne de caractères [`DOMString`](/fr/docs/Web/JavaScript/Reference/Global_Objects/String) qui indique le type de données à retirer. Si ce paramètre est une chaîne vide ou qu'il n'est pas fourni, les données pour l'ensemble des types seront retirées.
+  - : Une chaîne de caractères [`DOMString`](/fr/docs/Web/JavaScript/Reference/Global_Objects/String) qui indique le type de données à retirer. Si ce paramètre est une chaîne de caractères vide ou qu'il n'est pas fourni, les données pour l'ensemble des types seront retirées.
 
 ## Exemple
 

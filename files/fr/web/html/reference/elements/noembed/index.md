@@ -6,7 +6,7 @@ l10n:
   sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
-L'élément [HTML](/fr/docs/Web/HTML) **`<noembed>`** est une manière obsolète et non standard de fournir un contenu alternatif ou «&nbsp;de repli&nbsp;» pour les navigateurs qui ne prennent pas en charge l'élément {{HTMLElement("embed")}} ou le type de [contenu embarqué](/fr/docs/Web/HTML/Guides/Content_categories#embedded_content) que l'auteur·ice souhaite utiliser. Cet élément a été déprécié dans HTML 4.01 et versions ultérieures au profit du placement du contenu de repli entre les balises ouvrante et fermante d'un élément {{HTMLElement("object")}}.
+L'élément [HTML](/fr/docs/Web/HTML) **`<noembed>`** est une manière obsolète et non standard de fournir un contenu alternatif ou «&nbsp;de repli&nbsp;» pour les navigateurs qui ne prennent pas en charge l'élément {{HTMLElement("embed")}} ou le type de [contenu embarqué](/fr/docs/Web/HTML/Guides/Content_categories#contenu_intégré) que l'auteur·ice souhaite utiliser. Cet élément a été obsolète dans HTML 4.01 et versions ultérieures au profit du placement du contenu de repli entre les balises ouvrante et fermante d'un élément {{HTMLElement("object")}}.
 
 > [!NOTE]
 > Bien que cet élément fonctionne encore dans de nombreux navigateurs, il est obsolète et ne doit pas être utilisé. Utilisez plutôt {{HTMLElement("object")}}, avec le contenu de repli entre les balises ouvrante et fermante de l'élément.
@@ -19,7 +19,7 @@ Le message à l'intérieur de la balise `<noembed>` n'apparaît que si votre nav
 
 ```html
 <embed
-  type="vide/webm"
+  type="video/webm"
   src="/media/examples/flower.mp4"
   width="200"
   height="200" />

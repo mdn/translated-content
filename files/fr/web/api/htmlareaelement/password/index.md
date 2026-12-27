@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`password`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant la partie mot de passe du `href` de l'élément `<area>`. Si l'URL ne contient pas de mot de passe, cette propriété contient une chaîne vide, `""`.
+La propriété **`password`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant la partie mot de passe du `href` de l'élément `<area>`. Si l'URL ne contient pas de mot de passe, cette propriété contient une chaîne de caractères vide, `""`.
 
 Cette propriété peut être définie pour modifier le mot de passe de l'URL. Si l'URL ne possède pas de {{DOMxRef("HTMLAreaElement.host", "host")}} ou si son schéma est `file:`, alors la modification de cette propriété n'a aucun effet.
 

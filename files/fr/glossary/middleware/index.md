@@ -5,9 +5,9 @@ l10n:
   sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-Intergiciel (_Middleware_) est un terme (défini vaguement) pour tout logiciel ou service permettant aux parties d'un système de communiquer et de gérer des données. C'est le logiciel qui gère la communication entre les composants et les entrées / sorties, de sorte que les développeurs peuvent se concentrer sur l'objectif spécifique de leur application.
+Intergiciel (_Middleware_) est un terme (défini vaguement) pour tout logiciel ou service permettant aux parties d'un système de communiquer et de gérer des données. C'est le logiciel qui gère la communication entre les composants et les entrées / sorties, de sorte que les développeur·euse·s peuvent se concentrer sur l'objectif spécifique de leur application.
 
-Dans les frameworks d'application web côté serveur, le terme est souvent plus spécifiquement utilisé pour désigner des composants logiciels préconstruits pouvant être ajoutés au pipeline de traitement des requêtes / réponses du framework, pour gérer des tâches telles que l'accès à la base de données.
+Dans les cadriciels (<i lang="en">fameworks</i> en anglais) d'application web côté serveur, le terme est souvent plus spécifiquement utilisé pour désigner des composants logiciels pré-construits pouvant être ajoutés à la file d'attente de traitement des requêtes / réponses du cadriciel, pour gérer des tâches telles que l'accès à la base de données.
 
 ## Voir aussi
 

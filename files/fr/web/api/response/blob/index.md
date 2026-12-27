@@ -21,7 +21,7 @@ blob()
 Aucun.
 
 > [!NOTE]
-> Si la {{DOMxRef("Response")}} a un {{DOMxRef("Response.type")}} égal à `"opaque"`, le {{DOMxRef("Blob")}} résultant aura une {{DOMxRef("Blob.size")}} de `0` et un {{DOMxRef("Blob.type")}} égal à une chaîne vide `""`, ce qui le rend _inutile_ pour des méthodes comme {{DOMxRef("URL.createObjectURL_static", "URL.createObjectURL()")}}.
+> Si la {{DOMxRef("Response")}} a un {{DOMxRef("Response.type")}} égal à `"opaque"`, le {{DOMxRef("Blob")}} résultant aura une {{DOMxRef("Blob.size")}} de `0` et un {{DOMxRef("Blob.type")}} égal à une chaîne de caractères vide `""`, ce qui le rend _inutile_ pour des méthodes comme {{DOMxRef("URL.createObjectURL_static", "URL.createObjectURL()")}}.
 
 ### Valeur de retour
 

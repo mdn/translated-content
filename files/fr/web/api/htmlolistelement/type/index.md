@@ -38,7 +38,7 @@ Les valeurs possibles sont listées dans la section [types de marqueurs](/fr/doc
 
 ```js
 const olElement = document.querySelector("#order-list");
-// Si type n'est pas défini, retourne une chaîne vide
+// Si type n'est pas défini, retourne une chaîne de caractères vide
 console.log(olElement.type); // Affiche : ""
 olElement.type = "i"; // Utilise le type chiffres romains
 console.log(olElement.type); // Affiche : "i"

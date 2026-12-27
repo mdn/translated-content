@@ -156,7 +156,7 @@ Une fois que vous avez appris les technologies standard et fondamentales utilis�
 
 - [Outils de développement](/fr/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools) intégrés dans les navigateurs modernes, qui peuvent être utilisés pour déboguer votre code.
 - [Outils de test](/fr/docs/Learn_web_development/Extensions/Testing) qui peuvent être utilisés pour exécuter des tests afin de vérifier si votre code se comporte comme prévu.
-- [Cadriciels et bibliothèques](/fr/docs/Learn_web_development/Core/Frameworks_libraries) construits au-dessus de JavaScript, qui permettent de créer certains types de sites web beaucoup plus rapidement et efficacement.
+- [Cadriciels (<i lang="en">fameworks</i> en anglais) et bibliothèques](/fr/docs/Learn_web_development/Core/Frameworks_libraries) construits au-dessus de JavaScript, qui permettent de créer certains types de sites web beaucoup plus rapidement et efficacement.
 - Les **éliminateurs de bourres** (ou <i lang="en">linters</i> en anglais) et **formateurs** (ou <i lang="en">formatters</i> en anglais), qui appliquent un ensemble de règles de style de code, analysent votre code et le mettent à jour pour suivre ces règles. Prettier, que vous avez rencontré plus tôt dans le cours ([voir ici](/fr/docs/Learn_web_development/Getting_started/Environment_setup/Code_editors#améliorer_votre_éditeur_avec_des_extensions)), est un exemple de formateur.
 
 ## Langages et cadriciels côté serveur
