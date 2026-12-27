@@ -578,7 +578,7 @@ var nom = "Robert",
 
 // On peut construire un préfixe HTTP
 // afin de construire plus facilement
-// des requêtes  des substitutions
+// des requêtes avec des substitutions
 POST`http://toto.org/truc?a=${a}&b=${b}
      Content-Type: application/json
      X-Credentials: ${credentials}
