@@ -2,10 +2,10 @@
 title: HTMLObjectElement
 slug: Web/API/HTMLObjectElement
 l10n:
-  sourceCommit: 7e6e5f5d4c1c984af3d4ebf9399042d19eccea1e
+  sourceCommit: e9b6cd1b7fa8612257b72b2a85a96dd7d45c0200
 ---
 
-{{ APIRef("HTML DOM") }}
+{{APIRef("HTML DOM")}}
 
 **`HTMLObjectElement`** インターフェイスは、外部リソースを表す {{HTMLElement("object")}} 要素のレイアウトや表示を操作するための特別なプロパティとメソッド（継承によって利用できる {{domxref("HTMLElement")}} インターフェイスのもの以外のもの）を提供するものです。
 
@@ -47,7 +47,7 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティがあ
   - : HTML の [`standby`](/ja/docs/Web/HTML/Reference/Elements/object#standby) 属性を反映した文字列で、オブジェクトの読み込み中に表示されるメッセージを指定します。
 - {{domxref("HTMLObjectElement.type")}}
   - : HTML の [`type`](/ja/docs/Web/HTML/Reference/Elements/object#type) 属性を反映した文字列で、リソースの MIME タイプを指定します。
-- {{domxref("HTMLObjectElement.useMap")}}
+- {{domxref("HTMLObjectElement.useMap")}} {{deprecated_inline}}
   - : HTML の [`usemap`](/ja/docs/Web/HTML/Reference/Elements/object#usemap) 属性を反映した文字列で、使用する {{HTMLElement("map")}} 要素を指定します。
 - {{domxref("HTMLObjectElement.validationMessage")}} {{ReadOnlyInline}}
   - : コントロールが満たしていない制約検証を説明する、ローカライズされたメッセージを（もしあれば）文字列で返します。コントロールが制約検証の候補でない場合（`willValidate` が `false` である場合）、あるいは制約を満たしている場合には、これは空文字列となります。
@@ -65,7 +65,11 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティがあ
 _親である {{domxref("HTMLElement")}} からメソッドを継承しています。_
 
 - {{domxref("HTMLObjectElement.checkValidity()")}}
-  - : `object` オブジェクトは制約検証の候補になることはないので、常に `true` となる論理値を返します。
+  - : {{HTMLElement("object")}} 要素は制約検証の候補にならないため、常に `true` を返します。
+- {{domxref("HTMLObjectElement.getSVGDocument()")}}
+  - : 埋め込まれた SVG を {{domxref("Document")}} として返します。
+- {{domxref("HTMLObjectElement.reportValidity()")}}
+  - : {{HTMLElement("object")}} 要素は制約検証の候補にならないため、常に `true` を返します。
 - {{domxref("HTMLObjectElement.setCustomValidity()")}}
   - : 要素の独自の有効性メッセージを設定します。このメッセージが空文字列でない場合、その要素は独自の有効性エラーが発生しており、検証が通りません。
 
