@@ -2,7 +2,7 @@
 title: HTMLFontElement
 slug: Web/API/HTMLFontElement
 l10n:
-  sourceCommit: 7e6e5f5d4c1c984af3d4ebf9399042d19eccea1e
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}

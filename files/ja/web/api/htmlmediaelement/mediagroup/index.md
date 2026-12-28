@@ -3,7 +3,7 @@ title: "HTMLMediaElement: mediaGroup プロパティ"
 short-title: mediaGroup
 slug: Web/API/HTMLMediaElement/mediaGroup
 l10n:
-  sourceCommit: 8beb479c558d4220932721e61b6a334d5b5c274a
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}{{Non-standard_Header}}
