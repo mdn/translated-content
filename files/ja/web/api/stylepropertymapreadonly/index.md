@@ -1,18 +1,20 @@
 ---
 title: StylePropertyMapReadOnly
 slug: Web/API/StylePropertyMapReadOnly
+l10n:
+  sourceCommit: 81a384e18b61c1d1b23d7f58f1fbd8ec3af45558
 ---
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`StylePropertyMapReadOnly`** は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Typed_OM_API) のインターフェイスで、 {{domxref("CSSStyleDeclaration")}} の代替となる読み取り専用の CSS 宣言ブロックの表現を提供します。このインターフェイスのインスタンスを取得するには、 {{domxref('Element.computedStyleMap','Element.computedStyleMap()')}} を使用してください。
 
-## プロパティ
+## インスタンスプロパティ
 
-- {{domxref('StylePropertyMapReadOnly.size')}}
-  - : `StylePropertyMapReadOnly` オブジェクトの大きさを、符号なし長整数値で返します。
+- {{domxref('StylePropertyMapReadOnly.size')}} {{ReadOnlyInline}}
+  - : `StylePropertyMapReadOnly` オブジェクトの大きさを表す符号なし整数を返します。
 
-## メソッド
+## インスタンスメソッド
 
 - {{domxref('StylePropertyMapReadOnly.entries()')}}
   - : このオブジェクト自身の列挙可能なプロパティ `[key, value]` の組を、 {{jsxref("Statements/for...in", "for...in")}} ループが提供するものと同じ順序で配列として返します（違いは、 for-in ループがプロトタイプチェーン内のプロパティも列挙することです）。
@@ -25,11 +27,13 @@ slug: Web/API/StylePropertyMapReadOnly
 - {{domxref('StylePropertyMapReadOnly.has()')}}
   - : 指定されたプロパティが `StylePropertyMapReadOnly` オブジェクトにあるかどうかを示します。
 - {{domxref('StylePropertyMapReadOnly.keys()')}}
-  - : `StylePropertyMapReadOnly` 内のそれぞれの項目のキーを含む新しい*配列イテレーター*を返します。
+  - : `StylePropertyMapReadOnly` 内のそれぞれの項目のキーを含む新しい配列イテレーターを返します。
 - {{domxref('StylePropertyMapReadOnly.values()')}}
-  - : `StylePropertyMapReadOnly` 内のそれぞれの項目の値を含む新しい*配列イテレーター*を返します。
+  - : `StylePropertyMapReadOnly` 内のそれぞれのインデックスの値を含む新しい配列イテレーターを返します。
 
 ## 例
+
+### 基本的な使い方
 
 観察するための要素を用意します。
 
@@ -42,14 +46,14 @@ slug: Web/API/StylePropertyMapReadOnly
 <dl id="output"></dl>
 ```
 
-出力をよりよくするに、カスタムプロパティで CSS を少々追加します。
+出力をよりよく示すため、カスタムプロパティの CSS を少々追加します。
 
 ```css
 p {
-  --someVariable: 1.6em;
-  --someOtherVariable: translateX(33vw);
-  --anotherVariable: 42;
-  line-height: var(--someVariable);
+  --some-variable: 1.6em;
+  --some-other-variable: translateX(33vw);
+  --another-variable: 42;
+  line-height: var(--some-variable);
 }
 ```
 
