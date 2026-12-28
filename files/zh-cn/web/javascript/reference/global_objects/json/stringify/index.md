@@ -8,7 +8,7 @@ l10n:
 
 **`JSON.stringify()`** 静态方法将一个 JavaScript 值转换为 JSON 字符串。如果指定了 replacer 函数，则可以选择性地替换值；如果指定了 replacer 数组，则可以选择性地只包含指定的属性。
 
-{{InteractiveExample("JavaScript Demo: JSON.stringify()", "taller")}}
+{{InteractiveExample("JavaScript 演示：JSON.stringify()", "taller")}}
 
 ```js interactive-example
 console.log(JSON.stringify({ x: 5, y: 6 }));
