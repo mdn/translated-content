@@ -3,7 +3,7 @@ title: "HTMLTableElement: bgColor プロパティ"
 short-title: bgColor
 slug: Web/API/HTMLTableElement/bgColor
 l10n:
-  sourceCommit: 595cba0e07c70eda7f08a12890e00ea0281933d3
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}
@@ -16,6 +16,8 @@ l10n:
 ## 値
 
 色の値を表す文字列です。
+
+`null` 値に設定すると、その `null` 値は空文字列 (`""`) に変換されるため、`elt.bgColor = null` は `elt.bgColor = ""` と等価になります。
 
 ## 例
 

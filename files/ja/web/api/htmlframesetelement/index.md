@@ -2,12 +2,12 @@
 title: HTMLFrameSetElement
 slug: Web/API/HTMLFrameSetElement
 l10n:
-  sourceCommit: 387d0d4d8690c0d2c9db1b85eae28ffea0f3ac1f
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLFrameSetElement`** インターフェイスは、(継承している普通の {{domxref("HTMLElement")}} インターフェイスに加えて) {{HTMLELEment("frameset")}} 要素を操作するための特別なプロパティを提供します。
+**`HTMLFrameSetElement`** インターフェイスは、（継承している通常の {{domxref("HTMLElement")}} インターフェイスに加えて）{{HTMLElement("frameset")}} 要素を操作するための特別なプロパティを提供します。
 
 {{InheritanceDiagram}}
 
@@ -81,4 +81,4 @@ _固有のメソッドはありませんが、親の {{domxref("HTMLElement")}} 
 ## 関連情報
 
 - このインターフェイスを実装している HTML 要素: {{HTMLElement("frameset")}}
-- フレーム外でこの要素に相当するもの: {{domxref("HTMLFrameSetElement")}}
+- フレーム外でこの要素に相当するもの: `HTMLFrameSetElement`
