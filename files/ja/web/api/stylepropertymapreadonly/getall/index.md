@@ -1,6 +1,9 @@
 ---
-title: StylePropertyMapReadOnly.getAll()
+title: "StylePropertyMapReadOnly: getAll() メソッド"
+short-title: getAll()
 slug: Web/API/StylePropertyMapReadOnly/getAll
+l10n:
+  sourceCommit: 285179734bb0505a755c76aa556b6cb12d81b643
 ---
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
@@ -9,13 +12,13 @@ slug: Web/API/StylePropertyMapReadOnly/getAll
 
 ## 構文
 
-```js
-var cssStyleValues[] = StylePropertyMapReadOnly.getAll(property)
+```js-nolint
+getAll(property)
 ```
 
 ### 引数
 
-- property
+- `property`
   - : すべての値を取得するプロパティの名前です。
 
 ### 返値
@@ -24,13 +27,15 @@ var cssStyleValues[] = StylePropertyMapReadOnly.getAll(property)
 
 ## 例
 
+### 基本的な使い方
+
 以下の例では、 `getAll()` を使用して {{cssxref('background-image')}} プロパティに対して使用しています。宣言されているそれぞれの背景画像の項目が入った {{jsxref('Array')}} を返します。
 
 ```js
 // button 要素を取得
 const buttonEl = document.querySelector("button");
 
-// `computedStyleMap` ですべての計算済みスタイルが取得できます
+// computedStyleMap() ですべての計算済みスタイルを取得
 const allComputedStyles = buttonEl.computedStyleMap();
 
 // getAll() を background-image プロパティに対して使用
