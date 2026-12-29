@@ -18,7 +18,7 @@ l10n:
 
 ## 例
 
-[`AudioWorkletNode.port`](/ja/docs/Web/API/AudioWorkletNode/port#examples) にサンプルコードがあります。
+[`AudioWorkletNode.port`](/ja/docs/Web/API/AudioWorkletNode/port#例) にサンプルコードがあります。
 
 ## 仕様書
 
