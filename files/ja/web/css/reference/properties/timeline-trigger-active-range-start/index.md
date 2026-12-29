@@ -59,7 +59,7 @@ timeline-trigger-active-range-start: unset;
 
 ## 解説
 
-`timeline-trigger-active-range-start` プロパティは、トリガーの[作動範囲](/ja/docs/Web/CSS/Reference/Properties/timeline-trigger-active-range#description)の先頭を、トリガーの有効化範囲の先頭を指定する {{cssxref("timeline-trigger-activation-range-start")}} と同じかタイムライン上でそれより前の値に明示的に設定するために使用できます。
+`timeline-trigger-active-range-start` プロパティは、トリガーの[作動範囲](/ja/docs/Web/CSS/Reference/Properties/timeline-trigger-active-range#解説)の先頭を、トリガーの有効化範囲の先頭を指定する {{cssxref("timeline-trigger-activation-range-start")}} と同じかタイムライン上でそれより前の値に明示的に設定するために使用できます。
 
 作動範囲は、有効化が発生した後にトリガーが作動状態を維持する範囲です。追跡対象の要素が有効化範囲に入ると有効化が発生し、作動範囲から出ると無効化が発生します。デフォルトでは、作動範囲は有効化範囲と同じ場所で始まります。このプロパティは緩衝地帯を作成し、ユーザーが有効化の開始位置を行き来したときにリセットが早すぎることを防ぐために使用します。追跡対象の要素が作動範囲から出た場合にのみ、トリガーは不活性になります。
 
