@@ -30,7 +30,7 @@ The script gets access to a number of objects that help the injected script inte
 - `inspect()`
   - : Given an object, if it is an DOM element in the page, selects it in the devtools Inspector, otherwise it creates an object preview in the webconsole.
 
-[See some examples.](#examples)
+[See some examples.](#例)
 
 ## 構文
 

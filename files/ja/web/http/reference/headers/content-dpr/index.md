@@ -55,7 +55,7 @@ Content-DPR: <number>
 
 ## 例
 
-[`DPR`](/ja/docs/Web/HTTP/Reference/Headers/DPR#examples) ヘッダーの例を参照してください。
+[`DPR`](/ja/docs/Web/HTTP/Reference/Headers/DPR#例) ヘッダーの例を参照してください。
 
 ## ブラウザーの互換性
 
