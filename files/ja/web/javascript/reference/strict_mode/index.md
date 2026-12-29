@@ -2,7 +2,7 @@
 title: 厳格モード
 slug: Web/JavaScript/Reference/Strict_mode
 l10n:
-  sourceCommit: 63fee14f8c716fb79d2b9a1bb95b7ebc95c21c58
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 > [!NOTE]
@@ -342,7 +342,7 @@ console.assert(fun.bind(true)() === true);
 
 #### 積み重ねプロパティの削除
 
-厳格モードでは、JavaScript のスタックを「渡り歩く」ことができなくなりました。多くの実装では、関数の上流での呼び出し側を検出することが可能な、いくつかの拡張機能を使用していました。関数 `fun` が呼び出されている途中にあるとき、[`fun.caller`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/caller) は直近の `fun` を呼び出した関数で、[`fun.arguments`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/arguments) はその `fun` の呼び出しのための `arguments` です。どちらの拡張も「安全な」 JavaScript にとって問題があります。なぜなら、「安全な」コードが「特権的な」関数とその（安全でない可能性のある）引数にアクセスすることを許してしまうからです。 `fun` が厳格モードの場合、 `fun.caller` と `fun.arguments` はどちらも削除不可能なプロパティで、設定されたり取得されたりすると例外が発生します。
+厳格モードでは、JavaScript のスタックを「渡り歩く」ことができなくなりました。多くの実装では、関数の上流での呼び出し側を検出することが可能な、いくつかの拡張機能を使用していました。関数 `fun` が呼び出されている途中にあるとき、[`fun.caller`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/caller) は直近の `fun` を呼び出した関数で、[`fun.arguments`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/arguments) はその `fun` の呼び出しのための `arguments` です。どちらの拡張も「安全な」 JavaScript にとって問題があります。なぜなら、「安全な」コードが「特権的な」関数とその（安全でない可能性のある）引数にアクセスすることを許してしまうからです。 `fun` が厳格モードの場合、 `fun.caller` と `fun.arguments` は設定または取得時に例外を発生するプロパティになります。
 
 ```js
 function restricted() {
@@ -396,7 +396,7 @@ f(); // TypeError が発生
 - [`with`](/ja/docs/Web/JavaScript/Reference/Statements/with) 文
 - [`delete`](/ja/docs/Web/JavaScript/Reference/Operators/delete) の変数名への使用 `delete myVariable`
 - [`eval`](/ja/docs/Web/JavaScript/Reference/Global_Objects/eval) や [`arguments`](/ja/docs/Web/JavaScript/Reference/Functions/arguments) を変数名や関数の引数名に使用
-- 新しい[予約語](/ja/docs/Web/JavaScript/Reference/Lexical_grammar#予約語)の使用（将来的な言語機能を見据えて）: `implements`, `interface`, `let`, `package`, `private`, `protected`, `public`, `static`, `yield`
+- 将来の言語機能に備えて、新しい[予約語](/ja/docs/Web/JavaScript/Reference/Lexical_grammar#予約語)を使用すること: `implements`, `interface`, `let`, `package`, `private`, `protected`, `public`, `static`, `yield`
 - 関数の 2 つの引数を同じ名前で定義 `function f(a, b, b) {}`
 - オブジェクトリテラルで、同じプロパティ名を二重に宣言 `{a: 1, b: 3, a: 7}`。この制限は後に取り除かれました（[バグ 1041128](https://bugzil.la/1041128)）。
 
@@ -418,7 +418,7 @@ JavaScript で使用される場合、これまでエラーとされるべき状
 - `this`
   - : 厳格モードでない場合、 `f()` wのような関数呼び出しを行うと、 `this` 値としてグローバルオブジェクトが渡されまていした。厳格モードでは、これが `undefined` になりました。 [`call`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/call) や [`apply`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/apply) で関数が呼び出されたとき、値がプリミティブな値だった場合、 `this` はオブジェクトにボックス化されていました（`undefined` や `null` の場合はグローバルオブジェクトになります）。厳格モードでは、値は変換されたりや置き換えられたりすることなく、直接渡されます。
 - `arguments`
-  - : 厳格モードでない場合、 `arguments` オブジェクトの値を変更すると、対応する名前付き引数が変更されます。このため、 JavaScript エンジンの最適化が複雑になり、コードが読みにくく、理解しにくくなっていました。厳格モードでは、 `arguments` オブジェクトは名前付き引数と同じ値で作成・初期化されますが、 `arguments` オブジェクトと名前付き引数のどちらを変更しても、お互いに反映されることはありません。
+  - : 厳格モードでない場合、 `arguments` オブジェクトの値を変更すると、対応する名前付き引数が変更されます。このため、 JavaScript エンジンの最適化が複雑になり、コードが読みにくく、理解しにくくなっていました。厳格モードでは、 `arguments` オブジェクトは名前付き引数と同じ値で作成および初期化されますが、 `arguments` オブジェクトと名前付き引数のどちらを変更しても、お互いに反映されることはありません。
 - `eval`
   - : 厳格モードのコードでは、 `eval` は呼び出されたスコープに新しい変数を作成することはありません。もちろん厳密モードでは、文字列は厳密モードの規則で評価されます。何も壊れないことを確認するために、徹底的なテストを行う必要があります。 eval が本当に必要でない場合には使用しない、というのも現実的な解決策かもしれません。
 - ブロックスコープ付き関数宣言

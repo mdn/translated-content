@@ -2,7 +2,7 @@
 title: set（セッター）
 slug: Web/JavaScript/Reference/Functions/set
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 **`set`** 構文は、あるオブジェクトプロパティを、プロパティに設定しようとしたときに呼び出される関数に結びつけます。これは[クラス](/ja/docs/Web/JavaScript/Reference/Classes)でも使用できます。
@@ -81,7 +81,7 @@ language.current = "FA";
 console.log(language.log); // ['EN', 'FA']
 ```
 
-`current` は定義されておらず、あらゆるアクセスを試みてもその結果は `undefined` になることに注意してください。
+`current` はゲッターを持たないため、あらゆるアクセスを試みても結果は `undefined` になります。
 
 ### クラス内でのセッターの使用
 

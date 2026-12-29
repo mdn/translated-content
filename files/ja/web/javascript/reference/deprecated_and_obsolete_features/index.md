@@ -2,10 +2,10 @@
 title: 非推奨の機能、廃止された機能
 slug: Web/JavaScript/Reference/Deprecated_and_obsolete_features
 l10n:
-  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
-このページのリストは JavaScript で廃止予定（まだ使用できるが削除する予定）とされた、あるいは既に廃止され使用不可となった機能の一覧です。
+このページでは、JavaScript で非推奨となった機能（まだ使用できますが使用すべきではありません）と、廃止された機能（もう使用できません）の一覧を示します。
 
 ## 非推奨の機能
 
@@ -61,7 +61,7 @@ console.log("b");
 
 - [先読みアサーション](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion)に[数量詞](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier)をつけること。
 - 既存のキャプチャグループを参照しない[後方参照](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Backreference)は、[古い 8 進数エスケープ](#エスケープシーケンス)となります。
-- [文字クラス](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class)において、一方の境界が文字クラスである文字の範囲を表す `-` 文字はリテラル文字になります。
+- [文字クラス](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class)において、一方の境界が文字クラスである文字範囲では、`-` がリテラル文字になります。
 - 認識されないエスケープシーケンスは[「同一エスケープ」](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)として扱われます。
 - [文字クラス](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class)内で、`\cX` （`X` は数字または `_` ）の形で形成されたエスケープシーケンスは、{{Glossary("ASCII")}} 文字の場合と同じ方法でデコードされます。`\c0` はモジュロ 32 を取ると `\cP` と同じです。加えて、`\cX` という形がどこかで検出され、`X` が認識された文字のいずれでもない場合、バックスラッシュはリテラル文字として扱われます。
 - `\k` シーケンスが[名前付きキャプチャグループ](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group)がない正規表現内に現れた場合、同一エスケープとして扱われます。
@@ -97,7 +97,7 @@ console.log("b");
 
 [`with`](/ja/docs/Web/JavaScript/Reference/Statements/with) 文は非推奨であり、厳格モードでは利用できません。
 
-[`for...in`](/ja/docs/Web/JavaScript/Reference/Statements/for...in) ループヘッダーの `var` 宣言での初期化子は非推奨であり、厳格モードでは[構文エラー](/ja/docs/Web/JavaScript/Reference/Errors/Invalid_for-in_initializer)になります。初期化子の式が評価され、変数に割り当てられますが、ループの最初の反復処理で値がすぐに再割り当てされます。
+[`for...in`](/ja/docs/Web/JavaScript/Reference/Statements/for...in) ループヘッダーの `var` 宣言での初期化子は非推奨であり、厳格モードでは[構文エラー](/ja/docs/Web/JavaScript/Reference/Errors/Invalid_for-in_initializer)になります。初期化子の式が評価され、変数に代入されますが、ループの最初の反復処理で値がすぐに再代入されます。
 
 通常、[`try...catch`](/ja/docs/Web/JavaScript/Reference/Statements/try...catch) 文の `catch` ブロックには、`catch()` でバインドされた変数と同じ名前の変数宣言を置くことはできません。拡張文法では、`catch` ブロックに `catch` でバインドされた識別子と同じ名前の宣言済み変数 [`var`](/ja/docs/Web/JavaScript/Reference/Statements/var) を置くことができます。ただし、`catch` のバインドが単純な識別子であり、[構造分解](/ja/docs/Web/JavaScript/Reference/Operators/Destructuring) ではない場合に限ります。ただし、この変数の初期化と割り当ては、上位のスコープ変数ではなく、`catch` にバインドされた識別子に対してのみ作用します。このため、動作がわかりにくい場合があります。
 
@@ -151,7 +151,7 @@ console.log(a); // 1
 | `__count__`                  | ユーザー定義オブジェクトで直接利用できる列挙可能なプロパティの数を返します。                | [`Object.keys()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/keys)                                                                                               |
 | `__parent__`                 | オブジェクトのコンテキストを指し示します。                                                  | 直接の置き換えなし                                                                                                                                                            |
 | `__iterator__`               | [旧形式のイテレーター](#旧形式のジェネレーターとイテレーター)と共に使用                     | [`Symbol.iterator`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator) および新しい[反復処理プロトコル](/ja/docs/Web/JavaScript/Reference/Iteration_protocols) |
-| `__noSuchMethod__`           | 存在しないプロパティがメソッドとして呼ばれたときに呼び出されるメソッド。                    | {{jsxref("Proxy")}}                                                                                                                                                           |
+| `__noSuchMethod__`           | 存在しないプロパティをメソッドとして呼び出したときに呼び出されるメソッド。                  | {{jsxref("Proxy")}}                                                                                                                                                           |
 | `Object.prototype.eval()`    | 指定したオブジェクトのコンテキスト内の JavaScript コードの文字列を評価します。              | 直接の置き換えなし                                                                                                                                                            |
 | `Object.observe()`           | オブジェクトに対する変更を非同期に監視します。                                              | {{jsxref("Proxy")}}                                                                                                                                                           |
 | `Object.unobserve()`         | オブザーバーを削除します。                                                                  | {{jsxref("Proxy")}}                                                                                                                                                           |
@@ -161,9 +161,9 @@ console.log(a); // 1
 
 ### String
 
-- 標準外の String の汎用メソッド、たとえば `String.slice(myStr, 0, 12)`, `String.replace(myStr, /./g, "!")` などは、 Firefox 1.5 (JavaScript 1.6) で導入され、Firefox 53 で非推奨となり、そして Firefox 68 で廃止されました。代わりに {{jsxref("String", "String.prototype", "#instance_methods")}} 上のメソッドを {{jsxref("Function.call")}} と共に使用することができます。
+- 標準外の String の汎用メソッド、たとえば `String.slice(myStr, 0, 12)`, `String.replace(myStr, /./g, "!")` などは、 Firefox 1.5 (JavaScript 1.6) で導入され、Firefox 53 で非推奨となり、Firefox 68 で削除されました。代わりに {{jsxref("String", "String.prototype", "#instance_methods")}} 上のメソッドを {{jsxref("Function.call")}} と共に使用することができます。
 - `String.prototype.quote` は Firefox 37 で削除されました。
-- 標準外の `flags` 引数は {{jsxref("String.prototype.search")}}, {{jsxref("String.prototype.match")}}, {{jsxref("String.prototype.replace")}} で廃止されました。
+- 標準外の `flags` 引数は {{jsxref("String.prototype.search")}}、{{jsxref("String.prototype.match")}}、{{jsxref("String.prototype.replace")}} で廃止されています。
 
 ### WeakMap
 

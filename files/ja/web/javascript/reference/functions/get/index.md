@@ -1,8 +1,8 @@
 ---
-title: get （ゲッター）
+title: get（ゲッター）
 slug: Web/JavaScript/Reference/Functions/get
 l10n:
-  sourceCommit: 9f46f08d20b21498293cbf6b84f508103272ec6f
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 **`get`** 構文は、オブジェクトのプロパティを関数に結びつけ、プロパティが参照された時に関数が呼び出されるようにします。これは[クラス](/ja/docs/Web/JavaScript/Reference/Classes)でも使用できます。

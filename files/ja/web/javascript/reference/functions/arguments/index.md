@@ -2,7 +2,7 @@
 title: arguments オブジェクト
 slug: Web/JavaScript/Reference/Functions/arguments
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 **`arguments`** は配列風 (array-like) オブジェクトであり、[関数](/ja/docs/Web/JavaScript/Guide/Functions)に渡された引数の値を含んでおり、関数内からアクセスすることができます。

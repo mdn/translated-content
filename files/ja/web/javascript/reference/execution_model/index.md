@@ -2,7 +2,7 @@
 title: JavaScript 実行モデル
 slug: Web/JavaScript/Reference/Execution_model
 l10n:
-  sourceCommit: 09d8ff096be97b28ea415fc4c68fb1cff0ff8af9
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 このページでは、JavaScript ランタイム環境の基本的な仕組みについて解説します。このモデルは主に理論的かつ抽象的なものであり、特定のプラットフォームや実装に関する詳細は含まれていません。現行の JavaScript エンジンは、ここで説明する意味づけを大幅に最適化しています。
@@ -118,7 +118,7 @@ function f() {
 }
 ```
 
-この場合、`g` への呼び出しはテールコールとなります。関数呼び出しが末尾の位置にある場合、エンジンは `g()` の呼び出し用に新しいフレームをスタックにプッシュするのではなく、現在の実行コンテキストを破棄し、それをテールコールのコンテキストに置き換える必要があります。つまり、テール再帰はスタックサイズの制限を受けません。
+この場合、`g` への呼び出しはテールコールとなります。[厳格モード](/ja/docs/Web/JavaScript/Reference/Strict_mode)のみ、関数呼び出しが末尾の位置にある場合、エンジンは `g()` の呼び出し用に新しいフレームをスタックにプッシュするのではなく、現在の実行コンテキストを破棄し、それをテールコールのコンテキストに置き換える必要があります。つまり、テール再帰はスタックサイズの制限を受けません。
 
 ```js
 function factorial(n, acc = 1) {
@@ -179,7 +179,7 @@ promise.then(() => {
 
 ## エージェントクラスターとメモリー共有
 
-複数のエージェントはメモリー共有を通じて通信し、**エージェントクラスター**を形成することができます。エージェントは、メモリーを共有できる場合に限り、同じクラスター内に存在します。2 つのエージェントクラスター間で情報を交換するための組み込みの仕組みは存在しないため、これらは完全に独立した実行モデルと見なされます。
+複数のエージェントはメモリー共有を通じて通信し、**エージェントクラスター**を形成することができます。エージェントは、メモリーを共有できる場合に限り、同じクラスター内に存在します。同じクラスターに属さないエージェントでも、`postMessage()` などの別のプロトコルを使用して情報を交換することができます。
 
 エージェントを作成する際（ワーカーの生成など）、それが現在のエージェントと同じクラスターに属するか、それとも新しいクラスターが作成されるかについては、いくつかの基準があります。例えば、以下のグローバルオブジェクトのペアは、それぞれ同じエージェントクラスター内に存在するため、互いにメモリーを共有することが可能です。
 
@@ -194,7 +194,7 @@ promise.then(() => {
 - `Window` オブジェクトと、それが作成した共有ワーカー。
 - ワーカー（任意の型）と、それが作成した共有ワーカー。
 - `Window` オブジェクトと、それが作成したサービスワーカー。
-- `Window` オブジェクト A と、A が作成した `iframe` 要素の `Window` オブジェクト（A と同一オリジンのドメインであってはなりません）。
+- `Window` オブジェクト A と、A が作成した `iframe` 要素の `Window` オブジェクト。ただし、A のエージェントクラスターがオリジンキー付きの場合、A はこの `iframe` とオリジンをまたぎます。
 - オープナーや祖先関係を持たない 2 つの `Window` オブジェクト。これは、2 つの `Window` オブジェクトが同一オリジンである場合でも当てはまります。
 
 正確なアルゴリズムについては、[HTML 仕様書](https://html.spec.whatwg.org/multipage/webappapis.html#integration-with-the-javascript-agent-cluster-formalism)を調べてください。
@@ -233,5 +233,6 @@ promise.then(() => {
 
 ## 関連情報
 
+- [エージェント間通信と調整](/ja/docs/Web/JavaScript/Guide/Agent_communication_and_coordination)
 - [Event loops](https://html.spec.whatwg.org/multipage/webappapis.html#event-loops) - HTML standard
 - [What is the Event Loop?](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick#what-is-the-event-loop) - Node.js ドキュメント
