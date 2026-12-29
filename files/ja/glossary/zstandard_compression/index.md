@@ -2,7 +2,7 @@
 title: Zstandard compression (Zstandard 圧縮)
 slug: Glossary/Zstandard_compression
 l10n:
-  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
+  sourceCommit: 2a563c927890794b513523649ccfbbe48d336465
 ---
 
 **Zstandard** は、汎用の可逆圧縮アルゴリズムです。
@@ -19,7 +19,7 @@ Zstandard (略称: `zstd`) は、zlib レベル以上の圧縮率でのリアル
   - {{glossary("Brotli compression", "Brotli 圧縮")}}
   - {{glossary("Gzip compression", "Gzip 圧縮")}}
 - [Zstandard RFC](https://datatracker.ietf.org/doc/html/rfc8878)
-- [Zstandard ホームページ](https://facebook.github.io/zstd/)
-- [Zstandard GitHub リポジトリー](https://github.com/facebook/zstd)
+- [Zstandard ホームページ](https://meta.github.io/zstd/)
+- [Zstandard GitHub リポジトリー](https://github.com/meta/zstd)
 - [ウィキペディアの Zstandard](https://ja.wikipedia.org/wiki/Zstandard)
 - [Can I use の Zstandard](https://caniuse.com/#feat=zstandard)

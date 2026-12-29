@@ -2,7 +2,7 @@
 title: JavaScript 技術概説
 slug: Web/JavaScript/Reference/JavaScript_technologies_overview
 l10n:
-  sourceCommit: 6722199b4d63fad3c33db1146af380fc98b6c202
+  sourceCommit: 2a563c927890794b513523649ccfbbe48d336465
 ---
 
 [HTML](/ja/docs/Web/HTML) がウェブページの構造と内容を定義し、[CSS](/ja/docs/Web/CSS) が書式と外観を定義しているのに対し、[JavaScript](/ja/docs/Web/JavaScript) はインタラクティブ機能をウェブページに追加し、豊かなウェブアプリケーションを作成します。
@@ -36,7 +36,7 @@ ECMAScript 第 6 版（ES6 と呼ばれる）以前は、仕様は数年ごと�
 
 委員会で承認された ECMA-262 の最新版は、Ecma International の [ECMA-262 言語仕様ページ](https://ecma-international.org/publications-and-standards/standards/ecma-262/)にて、PDF および HTML 書式で利用できます。ECMA-262 および ECMA-402 は、仕様編集者によって継続的に保守・更新されています。TC39 のウェブサイトは、最新の [ECMA-262](https://tc39.es/ecma262/) および [ECMA-402](https://tc39.es/ecma402/) のバージョンをホストしています。
 
-新しい構文や API の導入、既存の動作の見直しなど、言語の新機能については、提案という形で議論されます。それぞれの提案は [4 段階のプロセス](https://tc39.es/process-document/)を踏んで、通常はステージ 3 またはステージ 4 で JavaScript エンジンに実装され、一般に利用できる状態となります。
+新しい構文や API の導入、既存の動作の見直しなど、言語の新機能については、提案という形で議論されます。それぞれの提案は[段階的なプロセス](https://tc39.es/process-document/)を踏んで、通常はステージ 3 またはステージ 4 で JavaScript エンジンに実装され、一般に利用できる状態となります。
 
 ECMAScript の歴史に関する情報については、[ウィキペディアの ECMAScript の項目](https://ja.wikipedia.org/wiki/ECMAScript)をご覧ください。
 
@@ -70,7 +70,7 @@ ECMAScript から見た場合に、DOM 仕様で定義されるオブジェク�
 
 ### HTML DOM
 
-ウェブのマークアップ言語である [HTML](https://html.spec.whatwg.org/multipage/) は、DOM に関しても規定しています。HTML は DOM Core 内で定義された抽象概念の上位レイヤーを形成し、更に要素の意味も定義しています。HTML DOM には HTML 要素の `className` プロパティ、あるいは {{domxref("Document.body")}} といった API などが含まれます。
+ウェブのマークアップ言語である [HTML](https://html.spec.whatwg.org/multipage/) は、DOM に関しても規定しています。HTML は DOM Core 内で定義された抽象概念の上位レイヤーを形成し、さらに要素の意味も定義しています。HTML DOM には {{domxref("Document.body")}} や HTML 要素インターフェイスといった API が含まれます。
 
 HTML 仕様はドキュメント上の制約事項についても定義しています。例えば、「順序なしリストを意味する {{htmlelement("ul")}} 要素のすべての子は、そのリストアイテムを意味する {{htmlelement("li")}} 要素でなければならない」などです。一般に、標準で定義されていない要素や属性を使用することは禁止されています。
 
@@ -81,9 +81,9 @@ HTML 仕様はドキュメント上の制約事項についても定義してい
 - {{domxref("Window.setTimeout", "setTimeout()")}} や {{domxref("Window.setInterval", "setInterval()")}} 関数は、当初は HTML 標準の {{domxref("Window")}} インターフェイスによって規定されていました。
 - [XMLHttpRequest](https://xhr.spec.whatwg.org/) は非同期の HTTP リクエストを送ることを可能にする API です。
 - [フェッチ API](https://fetch.spec.whatwg.org/) は、ネットワークリクエストに対してより使いやすい抽象化を提供します。
-- [CSS オブジェクト モデル](https://dev.w3.org/csswg/cssom/) (CSSOM) は CSS のルールをオブジェクトとして抽象化したものです。
-- [WebWorkers](https://www.whatwg.org/specs/web-workers/current-work/) は並列処理を可能にする API です。
-- [WebSockets](https://www.whatwg.org/C/#network) は双方向通信を可能にする API です。
+- [CSS オブジェクトモデル](https://dev.w3.org/csswg/cssom/) (CSSOM) は CSS のルールをオブジェクトとして抽象化します。
+- [ウェブワーカー](https://www.whatwg.org/specs/web-workers/current-work/) を使用すると並列処理が可能になります。
+- [WebSockets](https://www.whatwg.org/C/#network) を使用すると低レベルの双方向通信が可能になります。
 - [Canvas 2D コンテキスト](https://www.whatwg.org/html/#2dcontext)は[`<canvas>`](/ja/docs/Web/HTML/Reference/Elements/canvas) 要素の描画 API です。
 - [WebAssembly インターフェイス](https://webassembly.github.io/spec/js-api/)は、JavaScript コードと [WebAssembly](/ja/docs/WebAssembly) モジュール間の通信を行うためのユーティリティを提供しています。
 
@@ -106,7 +106,7 @@ Node.js のようなブラウザー以外の環境では、文書とやり取り
 ブラウザー以外での用途に特化した JavaScript エンジンには、次のようなものがあります：
 
 - [Engine262](https://engine262.js.org/) は、JavaScript で記述されており、本質的にはこの言語のリファレンス実装として意図されています。
-- Meta の [Hermes](https://github.com/facebook/hermes) は、[React Native](https://reactnative.dev/docs/hermes) 向けに最適化されています。
+- Meta の [Hermes](https://github.com/meta/hermes) は、[React Native](https://reactnative.dev/docs/hermes) 向けに最適化されています。
 - Mozilla の [Rhino](<https://en.wikipedia.org/wiki/Rhino_(JavaScript_engine)>) は、Java で記述されています。
 - Oracle の [GraalJS](https://www.graalvm.org/) は、Java で記述され、GraalVM を基盤として構築されています。
 - [Moddable XS](https://www.moddable.com/) は、IoT／埋め込みシステム向けに意図されています。
@@ -124,14 +124,14 @@ JavaScript シェルを使用すれば、ウェブページを再読み込みす
 
 以下の JavaScript シェルは、Perl や Python と同様に、独立した実行環境です。
 
-- [Node.js](https://nodejs.org/) - Node.js は、高速でスケーラブルなネットワークアプリケーションを簡単に構築できるプラットフォームです。
-- [ShellJS](https://github.com/shelljs/shelljs) - Node.js 用のポータブル Unix シェルコマンドです。
+- [Node.js](https://nodejs.org/) - V8 ベースの JavaScript ランタイムです。
+- [Bun](https://bun.com/) - JavaScriptCore ベースの JavaScript ランタイムです。
 
 ### ブラウザーベースの JavaScript シェル
 
 以下の JavaScript シェルは、ブラウザーの JavaScript エンジンを通じてコードを実行します。
 
-- Firefox には、複数行の編集に対応した[組み込みの JavaScript コンソール](https://firefox-source-docs.mozilla.org/devtools-user/web_console/the_command_line_interpreter/index.html)が搭載されています。
+- Firefox には、複数行の編集に対応する[組み込みの JavaScript コンソール](https://firefox-source-docs.mozilla.org/devtools-user/web_console/the_command_line_interpreter/index.html)が搭載されています。
 - [Babel REPL](https://babeljs.io/repl) - ブラウザーベースの [REPL](https://en.wikipedia.org/wiki/REPL) で、次世代の JavaScript を試すことができます。
 - [TypeScript playground](https://www.typescriptlang.org/play/) — 新しい JavaScript の機能（tsc コンパイラー経由）と TypeScript の構文の両方を試すことができる、ブラウザーベースの実験環境です。
 
