@@ -13,7 +13,7 @@ Les cadriciels (<i lang="en">frameworks</i> en anglais) JavaScript modernes util
 
 L'effet net semble être une navigation pour l'utilisateur·ice (mais espérons-le plus rapide qu'une navigation dure), que le navigateur considère comme la même page.
 
-Les API {{DOMxRef("PerformanceSoftNavigation")}} et {{DOMxRef("InteractionContentfulPaint")}} permettent de mesurer les navigations douces en dehors d'un framework pour les métriques de performance.
+Les API {{DOMxRef("PerformanceSoftNavigation")}} et {{DOMxRef("InteractionContentfulPaint")}} permettent de mesurer les navigations douces en dehors d'un cadriciel pour les métriques de performance.
 
 ## Voir aussi
 
@@ -21,7 +21,7 @@ Les API {{DOMxRef("PerformanceSoftNavigation")}} et {{DOMxRef("InteractionConten
 - [Comprendre les cadriciels JavaScript côté client](/fr/docs/Learn_web_development/Core/Frameworks_libraries)
 - Termes de glossaire associés&nbsp;:
   - {{Glossary("SPA")}}
-- Cadriciels SPA populaires&nbsp;:
+- Cadriciels (<i lang="en">fameworks</i> en anglais) SPA populaires&nbsp;:
   - [React <sup>(angl.)</sup>](https://react.dev/)
   - [Angular <sup>(angl.)</sup>](https://angular.dev/)
   - [Vue.JS <sup>(angl.)</sup>](https://vuejs.org/)

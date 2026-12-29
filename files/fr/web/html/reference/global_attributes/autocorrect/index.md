@@ -22,7 +22,7 @@ La correction automatique est activée par défaut sur les éléments éditables
 
 Les valeurs possibles sont&nbsp;:
 
-- `on` ou `""` (la chaîne vide)
+- `on` ou `""` (la chaîne de caractères vide)
   - : Activer la correction automatique des fautes d'orthographe et de ponctuation.
 
 - `off`
@@ -58,7 +58,7 @@ On inclut deux éléments `<input>` de type texte avec des valeurs différentes 
 {{EmbedLiveSample("Exemple simple", "100%", 75)}}
 
 Saisissez un texte invalide dans les champs «&nbsp;fruit&nbsp;» et «&nbsp;légume&nbsp;» ci‑dessus.
-Si la correction automatique est prise en charge par votre navigateur et qu'un remplacement approprié est fourni par l'appareil sous‑jacent, une faute de frappe dans le champ du légume devrait être corrigée automatiquement.
+Si la correction automatique est prise en charge par votre navigateur et qu'un remplacement approprié est fourni par l'appareil sous‑jacent, une faute de frappe dans le champ du légume doit être corrigée automatiquement.
 Les fautes de frappe ne doivent pas être corrigées dans le champ du fruit.
 
 ### Activer et désactiver la correction automatique
@@ -69,8 +69,8 @@ Cet exemple montre comment activer et désactiver la correction automatique à l
 
 Le markup HTML définit un {{HTMLElement("button")}}, un élément {{HTMLElement("input")}} «&nbsp;nom&nbsp;» de [`type="text"`](/fr/docs/Web/HTML/Reference/Elements/input/text), un élément {{HTMLElement("textarea")}} «&nbsp;bio&nbsp;», et deux éléments {{HTMLElement("label")}}.
 
-L'élément «&nbsp;username&nbsp;» a `autocorrect="off"` car corriger automatiquement un nom serait gênant&nbsp;!
-Le champ bio ne précise pas de valeur pour `autocorrect`, ce qui signifie que la correction automatique est activée (on aurait pu définir n'importe quelle valeur autre que `off`).
+L'élément «&nbsp;username&nbsp;» a `autocorrect="off"`, car corriger automatiquement un nom est gênant&nbsp;!
+Le champ bio ne précise pas de valeur pour `autocorrect`, ce qui signifie que la correction automatique est activée (vous pouvez définir n'importe quelle valeur autre que `off`).
 
 ```html
 <button id="reset">Réinitialiser</button>

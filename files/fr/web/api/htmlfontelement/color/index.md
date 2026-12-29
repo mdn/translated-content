@@ -10,9 +10,9 @@ l10n:
 
 La propriété obsolète **`color`** de l'interface {{DOMxRef("HTMLFontElement")}} est une chaîne de caractères qui reflète l'attribut HTML [`color`](/fr/docs/Web/HTML/Reference/Elements/font#color), contenant soit un nom de couleur, soit une couleur définie au format hexadécimal #RRVVBB.
 
-Le format de la chaîne de caractères doit respecter l'une des microsyntaxes HTML suivantes (voir {{CSSxRef("color_value", "&lt;color&gt;")}})&nbsp;:
+Le format de la chaîne de caractères doit respecter l'une des micro-syntaxes HTML suivantes (voir {{CSSxRef("color_value", "&lt;color&gt;")}})&nbsp;:
 
-| Microsyntaxe             | Description                           | Exemples                  |
+| Micro-syntaxe            | Description                           | Exemples                  |
 | ------------------------ | ------------------------------------- | ------------------------- |
 | Nom de couleur valide    | _nameOfColor (insensible à la casse)_ | `Green`, `green`, `GREEN` |
 | Chaîne hexadécimale      | _#RRVVBB_                             | `#008000`                 |
@@ -22,7 +22,7 @@ Le format de la chaîne de caractères doit respecter l'une des microsyntaxes HT
 
 Une chaîne de caractères.
 
-Lorsqu'on lui assigne la valeur `null`, celle‑ci est convertie en chaîne vide (`""`), donc `elt.color = null` équivaut à `elt.color = ""`.
+Lorsqu'on lui assigne la valeur `null`, celle‑ci est convertie en chaîne de caractères vide (`""`), donc `elt.color = null` équivaut à `elt.color = ""`.
 
 ## Exemples
 

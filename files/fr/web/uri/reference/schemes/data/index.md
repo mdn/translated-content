@@ -119,9 +119,9 @@ beaucoup de texte…
 
 ## Voir_aussi
 
-- L'entrée de glossaire {{Glossary("Base64")}}
-- L'entrée de glossaire {{Glossary("Percent-encoding")}}
+- L'entrée du glossaire {{Glossary("Base64")}}
+- L'entrée du glossaire {{Glossary("Percent-encoding")}}
 - La méthode globale {{DOMxRef("WorkerGlobalScope.atob()", "atob()")}}
 - La méthode globale {{DOMxRef("WorkerGlobalScope.btoa()", "btoa()")}}
 - Le type de donnée CSS {{CSSxRef("url_value", "&lt;url&gt;")}}
-- L'entrée de glossaire {{Glossary("URI")}}
+- L'entrée du glossaire {{Glossary("URI")}}

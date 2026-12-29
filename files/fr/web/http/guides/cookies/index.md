@@ -58,7 +58,7 @@ Set-Cookie: savoureux_cookie=menthe
 ```
 
 > [!NOTE]
-> Pour savoir comment utiliser l'en-tête `Set-Cookie` dans différents langages/frameworks côté serveur&nbsp;: [PHP <sup>(angl.)</sup>](https://www.php.net/manual/en/function.setcookie.php), [Node.js <sup>(angl.)</sup>](https://nodejs.org/docs/latest-v19.x/api/http.html#responsesetheadername-value), [Python <sup>(angl.)</sup>](https://docs.python.org/3/library/http.cookies.html), [Ruby on Rails <sup>(angl.)</sup>](https://api.rubyonrails.org/classes/ActionDispatch/Cookies.html).
+> Pour savoir comment utiliser l'en-tête `Set-Cookie` dans différents langages/cadriciels (<i lang="en">fameworks</i> en anglais) côté serveur&nbsp;: [PHP <sup>(angl.)</sup>](https://www.php.net/manual/en/function.setcookie.php), [Node.js <sup>(angl.)</sup>](https://nodejs.org/docs/latest-v19.x/api/http.html#responsesetheadername-value), [Python <sup>(angl.)</sup>](https://docs.python.org/3/library/http.cookies.html), [Ruby on Rails <sup>(angl.)</sup>](https://api.rubyonrails.org/classes/ActionDispatch/Cookies.html).
 
 Lorsque qu'une nouvelle requête est effectuée, le navigateur envoie généralement les cookies précédemment stockés pour le domaine actuel au serveur dans un en-tête HTTP {{HTTPHeader("Cookie")}}&nbsp;:
 

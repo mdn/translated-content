@@ -53,7 +53,7 @@ import fs from "node:fs/promises";
 async function exemple() {
   await using file = await fs.open("exemple.txt", "r");
   console.log(await file.read());
-  // Avant que `file` ne sorte de la portée, il est libéré² en appelant `file[Symbol.asyncDispose]()` et en attendant.
+  // Avant que `file` ne sorte de la portée, il est libéré en appelant `file[Symbol.asyncDispose]()` et en attendant.
 }
 ```
 

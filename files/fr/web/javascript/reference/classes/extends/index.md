@@ -65,7 +65,7 @@ class ClasseModerne {
 class UneClasseEnfant extends ClasseModerne {}
 ```
 
-La propriété `prototype` de la `ClasseParente` doit être un {{JSxRef("Object")}} ou [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null), mais vous vous en souciez rarement en pratique, car un `prototype` non objet ne se comporte pas correctement de toute façon. (Il est ignoré par l'opérateur {{JSxRef("new")}}.)
+La propriété `prototype` de la `ClasseParente` doit être un {{JSxRef("Object")}} ou {{JSxRef("null")}}, mais vous vous en souciez rarement en pratique, car un `prototype` non objet ne se comporte pas correctement de toute façon. (Il est ignoré par l'opérateur {{JSxRef("new")}}.)
 
 ```js
 function ClasseParente() {}

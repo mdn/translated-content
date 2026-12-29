@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La méthode **`setCustomValidity()`** de l'interface {{DOMxRef("HTMLOutputElement")}} définit le message de validité personnalisé pour l'élément HTML {{HTMLElement("output")}}. Utilisez la chaîne vide pour indiquer que l'élément n'a _pas_ d'erreur de validité personnalisée.
+La méthode **`setCustomValidity()`** de l'interface {{DOMxRef("HTMLOutputElement")}} définit le message de validité personnalisé pour l'élément HTML {{HTMLElement("output")}}. Utilisez la chaîne de caractères vide pour indiquer que l'élément n'a _pas_ d'erreur de validité personnalisée.
 
 L'élément `<output>` n'est pas candidat à la validation de contraintes. La méthode {{DOMxRef("HTMLOutputElement.reportValidity()", "reportValidity()")}} n'affichera pas le message d'erreur personnalisé à l'utilisateur·ice, mais définira la propriété {{DOMxRef("ValidityState.customError", "customError")}} de l'objet {{DOMxRef("ValidityState")}} de l'élément à `true` et la propriété {{DOMxRef("ValidityState.valid", "valid")}} à `false`.
 
@@ -21,7 +21,7 @@ setCustomValidity(string)
 ### Paramètres
 
 - `string`
-  - : La chaîne de caractères contenant le message d'erreur. La chaîne vide supprime toute erreur de validité personnalisée.
+  - : La chaîne de caractères contenant le message d'erreur. La chaîne de caractères vide supprime toute erreur de validité personnalisée.
 
 ### Valeur de retour
 
@@ -29,7 +29,7 @@ Aucune ({{JSxRef("undefined")}}).
 
 ## Exemples
 
-Dans cet exemple, si la valeur ({{DOMxRef("HTMLOutputElement.value", "value")}}) de `<output>` n'est pas un nombre non nul, on définit un message d'erreur personnalisé. Si c'est un nombre, on définit l'erreur personnalisée à une chaîne vide&nbsp;:
+Dans cet exemple, si la valeur ({{DOMxRef("HTMLOutputElement.value", "value")}}) de `<output>` n'est pas un nombre non nul, on définit un message d'erreur personnalisé. Si c'est un nombre, on définit l'erreur personnalisée à une chaîne de caractères vide&nbsp;:
 
 ```js
 const cart = document.getElementById("cart-form");

@@ -32,9 +32,9 @@ x % y
 ### Paramètres
 
 - `x`
-  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 12 (multiplication) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 12 (multiplication) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 - `y`
-  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 13 (exponentiation) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 13 (exponentiation) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 
 ### Valeur de retour
 
@@ -42,7 +42,7 @@ Un nombre ou un grand entier représentant le reste de la division de `x` par `y
 
 ## Description
 
-L'opérateur `%` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir les deux opérandes en valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique) et teste leurs types. Il effectue le reste de grand entier si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue le reste de nombre. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
+L'opérateur `%` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir les deux opérandes en valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) et teste leurs types. Il effectue le reste de grand entier si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue le reste de nombre. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
 
 Pour l'opération `n % d`, `n` est appelé le numérateur et `d` est appelé le diviseur. L'opération retourne `NaN` si l'un des opérandes est `NaN`, si `n` est ±Infini, ou si `d` est ±0. Sinon, si `d` est ±Infini ou si `n` est ±0, le numérateur `n` est retourné.
 

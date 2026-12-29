@@ -14,7 +14,7 @@ Elle reflète l'attribut `href` de l'élément HTML {{HTMLElement("base")}}.
 
 ## Valeur de retour
 
-Une chaîne de caractères qui contient une URL, ou la chaîne vide (`""`) si l'élément `<base>` correspondant n'inclut pas l'attribut `href`.
+Une chaîne de caractères qui contient une URL, ou la chaîne de caractères vide (`""`) si l'élément `<base>` correspondant n'inclut pas l'attribut `href`.
 
 ## Exemples
 

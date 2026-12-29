@@ -97,7 +97,7 @@ Content-Encoding: gzip
 
 - L'en-tête {{HTTPHeader("Accept-Encoding")}}
 - L'en-tête {{HTTPHeader("Transfer-Encoding")}}
-- L'entrée de glossaire {{Glossary("Brotli compression", "Compression Brotli")}}
-- L'entrée de glossaire {{Glossary("GZip compression", "Compression GZip")}}
-- L'entrée de glossaire {{Glossary("Zstandard compression", "Compression Zstandard")}}
+- L'entrée du glossaire {{Glossary("Brotli compression", "Compression Brotli")}}
+- L'entrée du glossaire {{Glossary("GZip compression", "Compression GZip")}}
+- L'entrée du glossaire {{Glossary("Zstandard compression", "Compression Zstandard")}}
 - [Guide sur le transport de dictionnaire de compression](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport)

@@ -12,7 +12,7 @@ La propriété **`autocomplete`** de l'interface {{DOMxRef("HTMLInputElement")}}
 
 ## Valeur
 
-Une chaîne de caractères&nbsp;: la valeur de l'attribut `autocomplete` (`"on"`, `"off"`, une [`<token-list>`](/fr/docs/Web/HTML/Reference/Attributes/autocomplete#jetons_de_la_liste_de_jetons)), ou la chaîne vide `""` si non défini.
+Une chaîne de caractères&nbsp;: la valeur de l'attribut `autocomplete` (`"on"`, `"off"`, une [`<token-list>`](/fr/docs/Web/HTML/Reference/Attributes/autocomplete#jetons_de_la_liste_de_jetons)), ou la chaîne de caractères vide `""` si non défini.
 
 ## Exemples
 

@@ -3,7 +3,7 @@ title: String.prototype.indexOf()
 short-title: indexOf()
 slug: Web/JavaScript/Reference/Global_Objects/String/indexOf
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`indexOf()`** は {{jsxref("String")}} 値のメソッドで、この文字列を検索し、指定した部分文字列が最初に出現するインデックスを返します。 オプションで開始位置を取り、指定した数値以上のインデックスで指定した部分文字列が最初に出現するインデックスを返します。
@@ -17,7 +17,7 @@ const searchTerm = "dog";
 const indexOfFirst = paragraph.indexOf(searchTerm);
 
 console.log(`The index of the first "${searchTerm}" is ${indexOfFirst}`);
-// 予想される結果: "The index of the first "dog" is 15"
+// 予想される結果: 'The index of the first "dog" is 15'
 
 console.log(
   `The index of the second "${searchTerm}" is ${paragraph.indexOf(
@@ -25,7 +25,7 @@ console.log(
     indexOfFirst + 1,
   )}`,
 );
-// 予想される結果: "The index of the second "dog" is 38"
+// 予想される結果: 'The index of the second "dog" is 38'
 ```
 
 ## 構文

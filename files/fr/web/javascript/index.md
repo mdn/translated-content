@@ -30,8 +30,8 @@ Nos [modules principaux pour apprendre le développement web](/fr/docs/Learn_web
   - : Cet article propose une brève introduction à JavaScript et à son utilisation, destinée aux personnes totalement débutantes en développement web.
 - [Scripts dynamiques avec JavaScript](/fr/docs/Learn_web_development/Core/Scripting)
   - : Ce module se concentre sur l'essentiel du langage JavaScript, ainsi que sur quelques sujets clés autour&nbsp;: apprendre ces notions vous donne une base solide.
-- [Frameworks et bibliothèques JavaScript](/fr/docs/Learn_web_development/Core/Frameworks_libraries)
-  - : Les frameworks JavaScript sont essentiels dans le développement web moderne côté client, fournissant des outils éprouvés pour créer des applications web interactives et évolutives. Beaucoup d'entreprises les utilisent comme standard, et de nombreux emplois en développement exigent désormais une expérience des frameworks. Cette série d'articles constitue un point de départ confortable pour débuter avec les frameworks.
+- [Cadriciels et bibliothèques JavaScript](/fr/docs/Learn_web_development/Core/Frameworks_libraries)
+  - : Les cadriciels (<i lang="en">fameworks</i> en anglais) JavaScript sont essentiels dans le développement web moderne côté client, fournissant des outils éprouvés pour créer des applications web interactives et évolutives. Beaucoup d'entreprises les utilisent comme standard, et de nombreux emplois en développement exigent désormais une expérience des cadriciels. Cette série d'articles constitue un point de départ confortable pour débuter avec les cadriciels.
 
 ## Guides JavaScript
 

@@ -31,7 +31,7 @@ Notre guide sur la [sécurité opérationnelle](/fr/docs/Web/Security/Defenses/O
 
 ## Gérer les dépendances tierces
 
-Les dépendances tierces incluent non seulement les bibliothèques et cadriciels que votre code utilise, mais également tous les outils tiers impliqués dans le processus de développement, y compris les éditeurs, les IDE, les systèmes de contrôle de version, les gestionnaires de paquets et les outils de compilation.
+Les dépendances tierces incluent non seulement les bibliothèques et cadriciels (<i lang="en">fameworks</i> en anglais) que votre code utilise, mais également tous les outils tiers impliqués dans le processus de développement, y compris les éditeurs, les IDE, les systèmes de contrôle de version, les gestionnaires de paquets et les outils de compilation.
 
 Les attaquant·e·s peuvent compromettre votre projet en exploitant les faiblesses de ces dépendances. Notre guide sur la [sécurité opérationnelle](/fr/docs/Web/Security/Defenses/Operational_security#gérer_les_dépendances_tierces) décrit les pratiques pour contrer ces menaces, notamment&nbsp;:
 

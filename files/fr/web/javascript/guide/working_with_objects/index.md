@@ -40,7 +40,7 @@ let maVoiture = {
 };
 ```
 
-Les propriétés d'un objet qui n'ont pas été affectées auront la valeur [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined) (et non [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null)).
+Les propriétés d'un objet qui n'ont pas été affectées auront la valeur [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined) (et non {{JSxRef("null")}}).
 
 ```js
 maVoiture.color; // undefined
@@ -54,7 +54,7 @@ maVoiture["modèle"] = "Mustang";
 maVoiture["année"] = 1969;
 ```
 
-Le nom d'une propriété d'un objet peut être n'importe quelle chaîne JavaScript valide (ou n'importe quelle valeur qui puisse être convertie en une chaîne de caractères), y compris la chaîne vide. Cependant, n'importe quel nom de propriété qui n'est pas un identifiant valide (par exemple si le nom d'une propriété contient un tiret, un espace ou débute par un chiffre) devra être utilisé avec la notation à crochets. Cette notation s'avère également utile quand les noms des propriétés sont déterminés de façon dynamique (c'est-à-dire qu'on ne sait pas le nom de la propriété avant l'exécution). Par exemple :
+Le nom d'une propriété d'un objet peut être n'importe quelle chaîne JavaScript valide (ou n'importe quelle valeur qui puisse être convertie en une chaîne de caractères), y compris la chaîne de caractères vide. Cependant, n'importe quel nom de propriété qui n'est pas un identifiant valide (par exemple si le nom d'une propriété contient un tiret, un espace ou débute par un chiffre) devra être utilisé avec la notation à crochets. Cette notation s'avère également utile quand les noms des propriétés sont déterminés de façon dynamique (c'est-à-dire qu'on ne sait pas le nom de la propriété avant l'exécution). Par exemple :
 
 ```js
 // on crée quatre variables avec une même instruction
@@ -68,7 +68,7 @@ monObj["date created"] = "Chaîne avec un espace";
 monObj[str] = "Une valeur qui est une chaîne";
 monObj[rand] = "Nombre aléatoire";
 monObj[obj] = "Objet";
-monObj[""] = "Une chaîne vide";
+monObj[""] = "Une chaîne de caractères vide";
 
 console.log(monObj);
 ```

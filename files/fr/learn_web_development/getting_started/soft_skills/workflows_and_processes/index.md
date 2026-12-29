@@ -69,7 +69,7 @@ Sur MDN, nous nous concentrons surtout sur la partie front-end, mais même celle
 - Et ainsi de suite.
 
 > [!NOTE]
-> Vous entendez aussi parler de **schémas d'architecture**. Par exemple, [modèle-vue-contrôleur (MVC)](https://fr.wikipedia.org/wiki/Mod%C3%A8le-vue-contr%C3%B4leur) est un schéma suivi par de nombreux cadriciels JavaScript, tandis que [publish-subscribe (pub/sub) <sup>(angl.)</sup>](https://dev.to/willvelida/the-publisher-subscriber-pattern-pubsub-messaging-10in) est courant dans les applications de messagerie. Il n'est pas nécessaire de tout comprendre en détail, mais une certaine familiarité aide à appréhender un nouvel outil ou cadriciel.
+> Vous entendez aussi parler de **schémas d'architecture**. Par exemple, [modèle-vue-contrôleur (MVC)](https://fr.wikipedia.org/wiki/Mod%C3%A8le-vue-contr%C3%B4leur) est un schéma suivi par de nombreux cadriciels (<i lang="en">fameworks</i> en anglais) JavaScript, tandis que [publish-subscribe (pub/sub) <sup>(angl.)</sup>](https://dev.to/willvelida/the-publisher-subscriber-pattern-pubsub-messaging-10in) est courant dans les applications de messagerie. Il n'est pas nécessaire de tout comprendre en détail, mais une certaine familiarité aide à appréhender un nouvel outil ou cadriciel.
 
 Il existe aussi des outils hors de la pile technique elle-même pour vous aider à la gérer ou à créer des ressources pour le site&nbsp;:
 

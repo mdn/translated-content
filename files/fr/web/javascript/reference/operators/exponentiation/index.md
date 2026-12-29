@@ -32,9 +32,9 @@ x ** y
 ### Paramètres
 
 - `x`
-  - : Une incrémentation préfixée (`++x`), une décrémentation préfixée (`--x`), ou une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 15 (opérateurs en suffixe) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une incrémentation préfixée (`++x`), une décrémentation préfixée (`--x`), ou une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 15 (opérateurs en suffixe) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 - `y`
-  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 13 (exponentiation) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 13 (exponentiation) ou plus. Sa valeur est convertie en [nombre ou grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 
 ### Valeur de retour
 
@@ -42,7 +42,7 @@ Un nombre ou un grand entier représentant `x` élevé à la puissance `y`.
 
 ## Description
 
-L'opérateur `**` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir les deux opérandes en valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique) et teste leurs types. Il effectue l'exponentiation de grands entiers si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue l'exponentiation sur les nombres. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
+L'opérateur `**` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir les deux opérandes en valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) et teste leurs types. Il effectue l'exponentiation de grands entiers si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue l'exponentiation sur les nombres. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
 
 Pour les nombres et les grands entiers, `0` élevé à une puissance positive retourne `0`, et `0` élevé à une puissance de `0` retourne `1`. Pour les nombres, `0` élevé à un nombre négatif retourne `Infinity`, `-0` élevé à un entier impair négatif retourne `-Infinity`, et `-0` élevé à tout autre nombre négatif retourne `Infinity`.
 

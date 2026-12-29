@@ -8,7 +8,7 @@ l10n:
 
 L'attribut **`size`** définit la largeur de l'élément HTML {{HTMLElement("input")}} et la hauteur de l'élément {{HTMLElement("select")}}. Pour un élément `input`, il définit le nombre de caractères que l'agent utilisateur permet à l'utilisateur·ice de voir lors de la modification de la valeur. Pour un élément `select`, il définit le nombre d'options qui doivent être affichées à l'utilisateur·ice. Il doit s'agir d'un entier non négatif valide supérieur à zéro.
 
-Si aucun `size` n'est défini, ou si une valeur invalide est définie, l'entrée n'a pas de taille déclarée et le contrôle de formulaire aura la largeur par défaut selon l'agent utilisateur. Si du CSS cible l'élément avec des propriétés impactant la largeur, le CSS prévaut.
+Si aucun `size` n'est défini, ou si une valeur invalide est définie, l'entrée n'a pas de taille déclarée et le contrôle de formulaire a la largeur par défaut selon l'agent utilisateur. Si du CSS cible l'élément avec des propriétés impactant la largeur, le CSS prévaut.
 
 L'attribut `size` n'a aucun impact sur la validation des contraintes.
 

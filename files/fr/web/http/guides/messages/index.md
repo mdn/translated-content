@@ -9,8 +9,8 @@ l10n:
 Il existe deux types de messages&nbsp;: les **requêtes** envoyées par le client pour déclencher une action sur le serveur, et les **réponses**, la réponse que le serveur envoie suite à une requête.
 
 Les développeur·euse·s créent rarement, voire jamais, des messages HTTP à partir de zéro.
-Des applications telles qu'un navigateur, un proxy ou un serveur web utilisent des logiciels conçus pour créer des messages HTTP de manière fiable et efficace.
-La façon dont les messages sont créés ou transformés est contrôlée par des API dans les navigateurs, des fichiers de configuration pour les proxies ou serveurs, ou d'autres interfaces.
+Des applications telles qu'un navigateur, un mandataire ou un serveur web utilisent des logiciels conçus pour créer des messages HTTP de manière fiable et efficace.
+La façon dont les messages sont créés ou transformés est contrôlée par des API dans les navigateurs, des fichiers de configuration pour les mandataires ou serveurs, ou d'autres interfaces.
 
 Dans les versions du protocole HTTP jusqu'à HTTP/2, les messages sont basés sur du texte, et sont relativement simples à lire et à comprendre une fois que vous vous êtes familiarisé·e avec le format.
 Dans HTTP/2, les messages sont encapsulés dans un encadrement binaire, ce qui les rend un peu plus difficiles à lire.
@@ -64,7 +64,7 @@ La ligne de départ dans les requêtes HTTP/1.x (`POST /users HTTP/1.1` dans l'e
 - `<request-target>`
   - : La cible de la requête est généralement une {{Glossary("URL")}} absolue ou relative, et est caractérisée par le contexte de la requête.
     Le format de la cible dépend de la méthode HTTP utilisée et du contexte de la requête.
-    Cela est décrit plus en détail dans la section [Cibles de requête](#cibles_de_requête) ci-dessous.
+    C'est décrit plus en détail dans la section [Cibles de requête](#cibles_de_requête) ci-dessous.
 - `<protocol>`
   - : La _version HTTP_, qui définit la structure du reste du message, agissant comme un indicateur de la version attendue pour la réponse.
     Il s'agit presque toujours de `HTTP/1.1`, car `HTTP/0.9` et `HTTP/1.0` sont obsolètes.
@@ -76,14 +76,14 @@ Il existe plusieurs façons de décrire une cible de requête, mais la plus cour
 Voici une liste des types de cibles et quand elles sont utilisées&nbsp;:
 
 1. En _forme origin_, le destinataire combine un chemin absolu avec l'information de l'en-tête {{HTTPHeader("Host")}}.
-   Une chaîne de requête peut être ajoutée au chemin pour des informations supplémentaires (généralement au format `key=value`).
+   Une chaîne de caractères de requête peut être ajoutée au chemin pour des informations supplémentaires (généralement au format `key=value`).
    Ceci est utilisé avec les méthodes `GET`, `POST`, `HEAD` et `OPTIONS`&nbsp;:
 
    ```http
    GET /fr/docs/Web/HTTP/Guides/Messages HTTP/1.1
    ```
 
-2. La _forme absolue_ est une URL complète, incluant l'autorité, et est utilisée avec `GET` lors de la connexion à un proxy&nbsp;:
+2. La _forme absolue_ est une URL complète, incluant l'autorité, et est utilisée avec `GET` lors de la connexion à un mandataire&nbsp;:
 
    ```http
    GET https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Messages HTTP/1.1

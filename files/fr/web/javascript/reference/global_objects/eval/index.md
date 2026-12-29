@@ -76,7 +76,7 @@ eval(new String("2 + 2")); // retourne un objet String contenant "2 + 2"
 eval("2 + 2"); // retourne 4
 ```
 
-Pour contourner ce comportement de façon générique, vous pouvez [contraindre l'argument en chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#contrainte_de_chaîne_de_caractères) vous-même avant de le passer dans `eval()`.
+Pour contourner ce comportement de façon générique, vous pouvez [contraindre l'argument en chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) vous-même avant de le passer dans `eval()`.
 
 ```js
 const expression = new String("2 + 2");

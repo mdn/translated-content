@@ -54,7 +54,7 @@ _Hérite aussi des propriétés de son interface parente, {{DOMxRef("HTMLElement
 - {{DOMxRef("HTMLTextAreaElement.type", "type")}} {{ReadOnlyInline}}
   - : Retourne la chaîne de caractères `textarea`.
 - {{DOMxRef("HTMLTextAreaElement.validationMessage", "validationMessage")}} {{ReadOnlyInline}}
-  - : Retourne un message localisé qui décrit les contraintes de validation que le contrôle ne satisfait pas (le cas échéant). Il s'agit d'une chaîne vide si le contrôle n'est pas candidat à la validation de contrainte (`willValidate` vaut `false`), ou s'il satisfait ses contraintes.
+  - : Retourne un message localisé qui décrit les contraintes de validation que le contrôle ne satisfait pas (le cas échéant). Il s'agit d'une chaîne de caractères vide si le contrôle n'est pas candidat à la validation de contrainte (`willValidate` vaut `false`), ou s'il satisfait ses contraintes.
 - {{DOMxRef("HTMLTextAreaElement.validity", "validity")}} {{ReadOnlyInline}}
   - : Retourne l'état de validité de cet élément.
 - {{DOMxRef("HTMLTextAreaElement.value", "value")}}
@@ -75,7 +75,7 @@ _Hérite aussi des méthodes de son interface parente, {{DOMxRef("HTMLElement")}
 - {{DOMxRef("HTMLTextAreaElement.select", "select()")}}
   - : Sélectionne le contenu du contrôle.
 - {{DOMxRef("HTMLTextAreaElement.setCustomValidity", "setCustomValidity()")}}
-  - : Définit un message de validité personnalisé pour l'élément. Si ce message n'est pas une chaîne vide, alors l'élément présente une erreur de validité personnalisée et n'est pas validé.
+  - : Définit un message de validité personnalisé pour l'élément. Si ce message n'est pas une chaîne de caractères vide, alors l'élément présente une erreur de validité personnalisée et n'est pas validé.
 - {{DOMxRef("HTMLTextAreaElement.setRangeText", "setRangeText()")}}
   - : Remplace une plage de texte dans l'élément par un nouveau texte.
 - {{DOMxRef("HTMLTextAreaElement.setSelectionRange", "setSelectionRange()")}}

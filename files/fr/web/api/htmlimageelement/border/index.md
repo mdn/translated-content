@@ -14,9 +14,9 @@ Il est recommandé d'utiliser la propriété CSS {{CSSxRef("border")}} ou ses pr
 
 ## Valeur
 
-Une chaîne de caractères contenant une valeur entière qui définit l'épaisseur de la bordure entourant l'image, en pixels CSS. Une valeur de `0` ou une chaîne vide indique qu'aucune bordure ne doit être dessinée. La valeur par défaut de `border` est `0`.
+Une chaîne de caractères contenant une valeur entière qui définit l'épaisseur de la bordure entourant l'image, en pixels CSS. Une valeur de `0` ou une chaîne de caractères vide indique qu'aucune bordure ne doit être dessinée. La valeur par défaut de `border` est `0`.
 
-Si on assigne la valeur `null`, celle-ci est convertie en chaîne vide (`""`), donc `elt.border = null` est équivalent à `elt.border = ""`.
+Si on assigne la valeur `null`, celle-ci est convertie en chaîne de caractères vide (`""`), donc `elt.border = null` est équivalent à `elt.border = ""`.
 
 ## Exemples
 

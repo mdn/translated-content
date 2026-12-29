@@ -244,4 +244,4 @@ Dans cet exemple, nous plaçons le deuxième élément `<div>` dans un élément
 - [Effondrement des marges](/fr/docs/Web/CSS/Guides/Box_model/Margin_collapsing)
 - [Initial](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_initiale), [calculée](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_calculée), [valeurs utilisées](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_utilisée) et [valeurs réelles](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_réelle)
 - [Syntaxe de définition des valeurs](/fr/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
-- L'entrée de glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
+- L'entrée du glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}

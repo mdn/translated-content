@@ -196,7 +196,7 @@ Les styles embarqués ajoutés à un élément (par exemple, `style="font-weight
 
 La seule façon de remplacer les styles embarqués est d'utiliser `!important`.
 
-De nombreux <i lang="en">frameworks</i> et bibliothèques JavaScript ajoutent des styles embarqués. Utiliser `!important` avec un sélecteur très ciblé, comme un sélecteur d'attribut utilisant le style embarqué, est un moyen de remplacer ces styles embarqués.
+De nombreux cadriciels (<i lang="en">fameworks</i> en anglais) et bibliothèques JavaScript ajoutent des styles embarqués. Utiliser `!important` avec un sélecteur très ciblé, comme un sélecteur d'attribut utilisant le style embarqué, est un moyen de remplacer ces styles embarqués.
 
 ```html
 <p style="color: purple">…</p>
@@ -218,7 +218,7 @@ Si des déclarations de la même origine et de la même couche de la cascade ent
 
 Utiliser `!important` pour remplacer la spécificité est considéré comme une **mauvaise pratique** et doit être évité à cette fin. Comprendre et utiliser efficacement la spécificité et la cascade peut éliminer tout besoin du drapeau `!important`.
 
-Au lieu d'utiliser `!important` pour remplacer le CSS étranger (provenant de bibliothèques externes, comme Bootstrap ou normalize.css), importez les scripts tiers directement dans des [couches de cascade](/fr/docs/Web/CSS/Reference/At-rules/@layer). Si vous devez utiliser `!important` dans votre CSS, commentez votre utilisation afin que les futurs mainteneur·euse·s du code sachent pourquoi la déclaration a été marquée comme importante et sachent ne pas la remplacer. Mais surtout, n'utilisez pas `!important` lors de l'écriture de plugins ou de <i lang="en">frameworks</i> que d'autres développeur·euse·s doivent intégrer sans pouvoir les contrôler.
+Au lieu d'utiliser `!important` pour remplacer le CSS étranger (provenant de bibliothèques externes, comme Bootstrap ou normalize.css), importez les scripts tiers directement dans des [couches de cascade](/fr/docs/Web/CSS/Reference/At-rules/@layer). Si vous devez utiliser `!important` dans votre CSS, commentez votre utilisation afin que les futurs mainteneur·euse·s du code sachent pourquoi la déclaration a été marquée comme importante et sachent ne pas la remplacer. Mais surtout, n'utilisez pas `!important` lors de l'écriture de plugins ou de cadriciels que d'autres développeur·euse·s doivent intégrer sans pouvoir les contrôler.
 
 ### L'exception `:where()`
 

@@ -52,7 +52,7 @@ De plus, `x <= y` convertit `x` en primitif avant `y`, tandis que `y < x` conver
 
 `x <= y` est généralement équivalent à `x < y || x == y`, sauf dans quelques cas&nbsp;:
 
-- Lorsqu'une des valeurs `x` ou `y` est `null`, et que l'autre est quelque chose qui n'est pas `null` et devient 0 lorsqu'elle est [convertie en numérique](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique) (y compris `0`, `0n`, `false`, `""`, `"0"`, `new Date(0)`, etc.)&nbsp;: `x <= y` est `true`, tandis que `x < y || x == y` est `false`.
+- Lorsqu'une des valeurs `x` ou `y` est `null`, et que l'autre est quelque chose qui n'est pas `null` et devient 0 lorsqu'elle est [convertie en numérique](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) (y compris `0`, `0n`, `false`, `""`, `"0"`, `new Date(0)`, etc.)&nbsp;: `x <= y` est `true`, tandis que `x < y || x == y` est `false`.
 - Lorsqu'une des valeurs `x` ou `y` est `undefined`, et que l'autre est `null` ou `undefined`&nbsp;: `x <= y` est `false`, tandis que `x == y` est `true`.
 - Lorsque `x` et `y` sont le même objet qui devient `NaN` après la première étape de [l'opérateur d'inférieur strict](/fr/docs/Web/JavaScript/Reference/Operators/Less_than) (comme `new Date(NaN)`)&nbsp;: `x <= y` est `false`, tandis que `x == y` est `true`.
 - Lorsque `x` et `y` sont des objets différents qui deviennent la même valeur après la première étape de [l'opérateur d'inférieur strict](/fr/docs/Web/JavaScript/Reference/Operators/Less_than)&nbsp;: `x <= y` est `true`, tandis que `x < y || x == y` est `false`.

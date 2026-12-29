@@ -81,7 +81,7 @@ Dans cette section, on définit et on explique les termes spécifiques à l'API 
 Un dépôt d'informations, généralement composé d'un ou plusieurs [_magasins d'objets_](#magasins_d_objets). Chaque base de données doit avoir&nbsp;:
 
 - Un nom
-  - : Il identifie la base de données pour une origine donnée et il reste constant pendant la durée de vie de la base de données. Le nom peut être n'importe quelle chaîne de caractères (y compris la chaîne vide).
+  - : Il identifie la base de données pour une origine donnée et il reste constant pendant la durée de vie de la base de données. Le nom peut être n'importe quelle chaîne de caractères (y compris la chaîne de caractères vide).
 - Un numéro de [_version_](#version) courante
   - : Lorsqu'une base de données est initialement créée, son numéro de version est 1 si aucune autre valeur n'est fournie. Chaque base de données ne peut avoir qu'une seule version à un instant donné.
 
@@ -176,7 +176,7 @@ Chaque enregistrement a une valeur. Il peut s'agir de n'importe quelle valeur qu
 - [Un tableau](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array),
 - [Une expression rationnelle](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp),
 - [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined),
-- [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null).
+- {{JSxRef("null")}}.
 
 Lorsqu'un objet ou un tableau est enregistré, les propriétés et valeurs de cet objet ou de ce tableau peuvent également être n'importe quelle valeur valide.
 

@@ -3,7 +3,7 @@ title: String.prototype.trimStart()
 short-title: trimStart()
 slug: Web/JavaScript/Reference/Global_Objects/String/trimStart
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`trimStart()`** は {{jsxref("String")}} 値のメソッドで、元の文字列を変更せずに、文字列の先頭のホワイトスペースを削除した新しい文字列を返します。`trimLeft()` はこのメソッドの別名です。
@@ -14,10 +14,10 @@ l10n:
 const greeting = "   Hello world!   ";
 
 console.log(greeting);
-// 予想される結果: "   Hello world!   ";
+// 予想される結果: "   Hello world!   "
 
 console.log(greeting.trimStart());
-// 予想される結果: "Hello world!   ";
+// 予想される結果: "Hello world!   "
 ```
 
 ## 構文

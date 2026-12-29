@@ -11,7 +11,7 @@ l10n:
 Cet article explique comment créer des éléments HTML {{HTMLElement("select")}} entièrement personnalisés en utilisant des fonctionnalités expérimentales des navigateurs. Cela inclut un contrôle total sur la mise en forme du bouton de sélection, du menu déroulant, de l'icône de flèche, de la coche de sélection actuelle et de chaque élément HTML {{HTMLElement("option")}} individuellement.
 
 > [!WARNING]
-> Les fonctionnalités CSS et HTML présentées dans cet article sont actuellement prises en charge par un nombre limité de navigateurs&nbsp;; consultez les tableaux de compatibilité sur les pages de référence de chaque fonctionnalité pour plus de détails. Certains cadriciels JavaScript bloquent ces fonctionnalités&nbsp;; dans d'autres, elles provoquent des échecs d'hydratation lorsque le rendu côté serveur (SSR) est activé.
+> Les fonctionnalités CSS et HTML présentées dans cet article sont actuellement prises en charge par un nombre limité de navigateurs&nbsp;; consultez les tableaux de compatibilité sur les pages de référence de chaque fonctionnalité pour plus de détails. Certains cadriciels (<i lang="en">fameworks</i> en anglais) JavaScript bloquent ces fonctionnalités&nbsp;; dans d'autres, elles provoquent des échecs d'hydratation lorsque le rendu côté serveur (SSR) est activé.
 
 ## Contexte
 
@@ -116,7 +116,7 @@ Le balisage d'exemple est presque identique au balisage «&nbsp;classique&nbsp;�
 - Traditionnellement, les éléments `<option>` ne peuvent contenir que du texte, mais dans un sélecteur personnalisable vous pouvez inclure d'autres structures de balisage comme des images, d'autres éléments sémantiques de niveau texte non interactifs, et plus encore. Vous pouvez même utiliser les pseudo-éléments CSS {{CSSxRef("::before")}} et {{CSSxRef("::after")}} pour inclure d'autres contenus, bien que cela ne soit pas inclus dans la valeur envoyée. Dans notre exemple, chaque `<option>` contient deux éléments HTML {{HTMLElement("span")}} contenant respectivement une icône et un libellé, permettant à chacun d'être mis en forme et positionné indépendamment.
 
   > [!NOTE]
-  > Comme le contenu d'un `<option>` peut contenir des sous-arbres DOM à plusieurs niveaux, et pas seulement des nœuds de texte, il existe des règles concernant la façon dont le navigateur doit extraire la [valeur actuelle du `<select>`](/fr/docs/Web/API/HTMLSelectElement/value) via JavaScript. La valeur de la propriété {{DOMxRef("Node.textContent", "textContent")}} de l'élément `<option>` sélectionné est récupérée, {{JSxRef("String.prototype.trim", "trim()")}} est appliqué dessus, et le résultat est défini comme valeur du `<select>`.
+  > Comme le contenu d'un `<option>` peut contenir des sous-arbres DOM à plusieurs niveaux, et pas seulement des nœuds de texte, il existe des règles concernant la façon dont le navigateur doit extraire la [valeur actuelle du `<select>`](/fr/docs/Web/API/HTMLSelectElement/value) avec JavaScript. La valeur de la propriété {{DOMxRef("Node.textContent", "textContent")}} de l'élément `<option>` sélectionné est récupérée, {{JSxRef("String.prototype.trim", "trim()")}} est appliqué dessus, et le résultat est défini comme valeur du `<select>`.
 
 Cette conception permet aux navigateurs non compatibles de revenir à une expérience `<select>` classique. La structure `<button><selectedcontent></selectedcontent></button>` est complètement ignorée, et les contenus non textuels des `<option>` sont supprimés pour ne laisser que les nœuds de texte, mais le résultat reste fonctionnel.
 

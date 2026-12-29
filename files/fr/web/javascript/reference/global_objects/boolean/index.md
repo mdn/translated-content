@@ -64,13 +64,13 @@ const s = Boolean(myString); // s vaut true
 > [!WARNING]
 > Il est rarement nécessaire d'utiliser `Boolean` comme constructeur.
 
-### Coercition booléenne
+### Conversion en booléen
 
 De nombreuses opérations intégrées qui attendent des booléens convertissent d'abord leurs arguments en booléens. [L'opération <sup>(angl.)</sup>](https://tc39.es/ecma262/multipage/abstract-operations.html#sec-toboolean) peut être résumée ainsi&nbsp;:
 
 - Les booléens sont retournés tels quels.
 - [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined) devient `false`.
-- [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) devient `false`.
+- {{JSxRef("null")}} devient `false`.
 - `0`, `-0` et `NaN` deviennent `false`&nbsp;; les autres nombres deviennent `true`.
 - `0n` devient `false`&nbsp;; les autres [BigInts](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt) deviennent `true`.
 - La chaîne de caractères vide `""` devient `false`&nbsp;; les autres chaînes de caractères deviennent `true`.
@@ -81,7 +81,7 @@ De nombreuses opérations intégrées qui attendent des booléens convertissent 
 > Un comportement historique fait que [`document.all`](/fr/docs/Web/API/Document/all) retourne `false` lorsqu'il est utilisé comme booléen, malgré le fait que c'est un objet. Cette propriété est historique et non standard et ne doit pas être utilisée.
 
 > [!NOTE]
-> Contrairement à d'autres conversions de type comme la [conversion en chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) ou la [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), la conversion booléenne n'essaie pas de [convertir les objets en valeurs primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) en appelant des méthodes définies par l'utilisateur·ice.
+> Contrairement à d'autres conversions de type comme la [conversion en chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) ou la [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), la conversion booléenne n'essaie pas de [convertir les objets en valeurs primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_primitive) en appelant des méthodes définies par l'utilisateur·ice.
 
 En d'autres termes, seules quelques valeurs sont converties en `false` — ce sont les [valeurs équivalentes à faux](/fr/docs/Glossary/Falsy). Toutes les autres valeurs sont des [valeurs équivalentes à vrai](/fr/docs/Glossary/Truthy). L'équivalence à vrai d'une valeur est importante lorsqu'elle est utilisée avec des opérateurs logiques, des instructions conditionnelles ou tout contexte booléen.
 
@@ -172,6 +172,6 @@ const bObjProto = Boolean({});
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("Boolean", "Booléen")}}
+- L'entrée du glossaire {{Glossary("Boolean", "Booléen")}}
 - [Valeurs primitives booléennes](/fr/docs/Web/JavaScript/Guide/Data_structures#les_valeurs_primitives)
 - [Le type de données booléen](https://fr.wikipedia.org/wiki/Booléen) sur Wikipédia

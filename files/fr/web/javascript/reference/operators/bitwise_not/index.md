@@ -37,7 +37,7 @@ Un entier signé sur 32 bits ou un grand entier avec chaque bit de `x` inversé.
 
 ## Description
 
-L'opérateur `~` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Pour les nombres, l'opérateur retourne un entier sur 32 bits. Pour les grands entiers, l'opérateur retourne un grand entier. Il commence par [forcer l'opérande à une valeur numérique](/fr/docs/Web/JavaScript/Guide/Data_structures#numeric_coercion) et teste son type. Il effectue le NON sur grand entier si l'opérande devient un grand entier&nbsp;; sinon, il convertit l'opérande en un [entier sur 32 bits](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre_à_longueur_fixe) et effectue le NON binaire sur le nombre.
+L'opérateur `~` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Pour les nombres, l'opérateur retourne un entier sur 32 bits. Pour les grands entiers, l'opérateur retourne un grand entier. Il commence par [forcer l'opérande à une valeur numérique](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) et teste son type. Il effectue le NON sur grand entier si l'opérande devient un grand entier&nbsp;; sinon, il convertit l'opérande en un [entier sur 32 bits](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre_à_longueur_fixe) et effectue le NON binaire sur le nombre.
 
 L'opérateur agit sur les représentations binaires des opérandes en [complément à deux <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Two's_complement). L'opérateur est appliqué à chaque bit, et le résultat est construit bit par bit.
 

@@ -3,7 +3,7 @@ title: Map.groupBy()
 short-title: groupBy()
 slug: Web/JavaScript/Reference/Global_Objects/Map/groupBy
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 > [!NOTE]
@@ -30,7 +30,7 @@ const result = Map.groupBy(inventory, ({ quantity }) =>
   quantity < 6 ? restock : sufficient,
 );
 console.log(result.get(restock));
-// [{ name: "bananas", type: "fruit", quantity: 5 }]
+// 予想される結果: Array [Object { name: "bananas", type: "fruit", quantity: 5 }]
 ```
 
 ## 構文

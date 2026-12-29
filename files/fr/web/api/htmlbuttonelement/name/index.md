@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`name`** de l'interface {{DOMxRef("HTMLButtonElement")}} indique le nom de l'élément HTML {{HTMLElement("button")}} ou la chaîne vide si l'élément n'a pas de nom. Elle reflète l'attribut [`name`](/fr/docs/Web/HTML/Reference/Elements/button#name) de l'élément.
+La propriété **`name`** de l'interface {{DOMxRef("HTMLButtonElement")}} indique le nom de l'élément HTML {{HTMLElement("button")}} ou la chaîne de caractères vide si l'élément n'a pas de nom. Elle reflète l'attribut [`name`](/fr/docs/Web/HTML/Reference/Elements/button#name) de l'élément.
 
 ## Valeur
 

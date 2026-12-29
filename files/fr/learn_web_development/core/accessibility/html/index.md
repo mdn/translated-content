@@ -8,7 +8,7 @@ l10n:
 
 {{PreviousMenuNext("Learn_web_development/Core/Accessibility/Tooling","Learn_web_development/Core/Accessibility/Test_your_skills/HTML", "Learn_web_development/Core/Accessibility")}}
 
-Une grande partie du contenu web peut être rendue accessible simplement en s'assurant que les éléments Hypertext Markup Language corrects sont utilisés pour le bon objectif à tout moment. Cet article examine en détail comment HTML peut être utilisé pour garantir une accessibilité maximale.
+Une grande partie du contenu web peut être rendue accessible simplement en s'assurant que les éléments <i lang="en">Hypertext Markup Language</i> corrects sont utilisés pour le bon objectif à tout moment. Cet article examine en détail comment HTML peut être utilisé pour garantir une accessibilité maximale.
 
 <table>
   <tbody>
@@ -33,7 +33,7 @@ Une grande partie du contenu web peut être rendue accessible simplement en s'as
 
 ## HTML et accessibilité
 
-Au fur et à mesure que vous apprenez le HTML — que vous lisez davantage de ressources, que vous regardez plus d'exemples, etc. — vous constatez un thème récurrent&nbsp;: l'importance d'utiliser du HTML sémantique (parfois appelé POSH, ou Plain Old Semantic HTML). Cela signifie utiliser les éléments HTML corrects pour leur objectif prévu autant que possible.
+Au fur et à mesure que vous apprenez le HTML — que vous lisez davantage de ressources, que vous regardez plus d'exemples, etc. — vous constatez un thème récurrent&nbsp;: l'importance d'utiliser du HTML sémantique (parfois appelé <abbr lang="en">POSH</abbr>, ou <i lang="en">Plain Old Semantic HTML</i>). Cela signifie utiliser les éléments HTML corrects pour leur objectif prévu autant que possible.
 
 Vous pouvez vous demander pourquoi c'est si important. Après tout, vous pouvez utiliser une combinaison de CSS et de JavaScript pour faire fonctionner n'importe quel élément HTML de la manière que vous souhaitez. Par exemple, un bouton de lecture pour une vidéo sur votre site peut être codé ainsi&nbsp;:
 
@@ -59,9 +59,9 @@ Passons maintenant à l'examen du HTML accessible plus en détail.
 
 Nous avons déjà parlé de l'importance d'une sémantique appropriée et de la raison pour laquelle nous devons utiliser le bon élément HTML pour le travail. Cela ne peut pas être ignoré, car c'est l'un des principaux endroits où l'accessibilité est gravement compromise si elle n'est pas correctement gérée.
 
-Sur le web, la vérité est que les gens font parfois des choses très étranges avec le balisage HTML. Souvent, l'utilisation incorrecte du HTML est due à des pratiques héritées qui n'ont pas encore disparu, mais parfois cela se produit parce que les auteur·ice·s ne savent pas mieux faire. Quoi qu'il en soit, vous devez remplacer le mauvais code par un bon balisage sémantique autant que possible, à la fois dans les pages HTML statiques et dans le HTML généré dynamiquement à partir de code [côté serveur](/fr/docs/Learn_web_development/Extensions/Server-side) ou de [cadriciels JavaScript côté client](/fr/docs/Learn_web_development/Core/Frameworks_libraries) tels que React.
+Sur le web, la vérité est que les gens font parfois des choses très étranges avec le balisage HTML. Souvent, l'utilisation incorrecte du HTML est due à des pratiques héritées qui n'ont pas encore disparu, mais parfois cela se produit parce que les auteur·ice·s ne savent pas mieux faire. Quoi qu'il en soit, vous devez remplacer le mauvais code par un bon balisage sémantique autant que possible, à la fois dans les pages HTML statiques et dans le HTML généré dynamiquement à partir de code [côté serveur](/fr/docs/Learn_web_development/Extensions/Server-side) ou de [cadriciels (<i lang="en">fameworks</i> en anglais) JavaScript côté client](/fr/docs/Learn_web_development/Core/Frameworks_libraries) tels que React.
 
-Parfois, vous ne pouvez pas vous débarrasser d'un balisage médiocre — vos pages peuvent dépendre de code côté serveur ou de composants web/de cadriciel que vous ne contrôlez pas, ou vous pouvez avoir du contenu tiers sur votre page (comme des bannières publicitaires).
+Parfois, vous ne pouvez pas vous débarrasser d'un balisage médiocre — vos pages peuvent dépendre de code côté serveur ou de composants web/de cadriciel (<i lang="en">famework</i> en anglais) que vous ne contrôlez pas, ou vous pouvez avoir du contenu tiers sur votre page (comme des bannières publicitaires).
 
 Le but n'est pas «&nbsp;tout ou rien&nbsp;»&nbsp;; chaque amélioration que vous apportez contribue à l'accessibilité.
 
@@ -528,7 +528,7 @@ Si une icône est utilisée à la place du texte pour signifier ce type de compo
 
 - [WebAIM&nbsp;: liens et hypertexte - liens hypertextes <sup>(angl.)</sup>](https://webaim.org/techniques/hypertext/hypertext_links)
 - [Comprendre les règles WCAG de MDN, explications de la directive 3.2](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Understandable#guideline_3.2_—_predictable_make_web_pages_appear_and_operate_in_predictable_ways)
-- [G200&nbsp;: ouvrir de nouvelles fenêtres et de nouveaux onglets à partir d'un lien uniquement lorsque cela est nécessaire | Techniques W3C pour WCAG 2.0 <sup>(angl.)</sup>](https://www.w3.org/TR/WCAG20-TECHS/G200.html)
+- [G200&nbsp;: ouvrir de nouvelles fenêtres et de nouveaux onglets à partir d'un lien uniquement lorsque c'est nécessaire | Techniques W3C pour WCAG 2.0 <sup>(angl.)</sup>](https://www.w3.org/TR/WCAG20-TECHS/G200.html)
 - [G201&nbsp;: avertir les utilisateur·ice·s à l'avance lors de l'ouverture d'une nouvelle fenêtre | Techniques W3C pour WCAG 2.0 <sup>(angl.)</sup>](https://www.w3.org/TR/WCAG20-TECHS/G201.html)
 
 ### Skip links

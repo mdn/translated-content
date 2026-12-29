@@ -46,7 +46,7 @@ L'opérateur `+` est surchargé pour deux opérations distinctes&nbsp;: l'additi
 
 - Si l'un des côtés est une chaîne de caractères, l'autre opérande est également [converti en chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères), puis les deux chaînes de caractères sont concaténées.
 - Si les deux opérandes sont des [grands entiers](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt), une addition de grands entiers est effectuée. Si l'un des côtés est un grand entier, mais pas l'autre, une exception {{JSxRef("TypeError")}} est levée.
-- Sinon, les deux côtés sont [convertis en nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique), puis une addition numérique est effectuée.
+- Sinon, les deux côtés sont [convertis en nombres](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), puis une addition numérique est effectuée.
 
 Lorsque l'addition numérique est effectuée, les résultats sont généralement cohérents avec les mathématiques (sauf pour les erreurs d'arrondi), y compris les interactions avec `Infinity` (par exemple, `Infinity` plus tout nombre fini est toujours `Infinity`). Quelques cas particuliers&nbsp;:
 

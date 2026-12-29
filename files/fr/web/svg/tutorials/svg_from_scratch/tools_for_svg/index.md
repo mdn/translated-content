@@ -44,7 +44,7 @@ Il existe plusieurs projets qui permettent d'exporter une image tramée à parti
 
 URL: [raphaeljs.com](https://raphaeljs.com/)
 
-Raphaël est un framework javascript, qui propose une couche d'abstraction pour les différentes implémentations des navigateurs. Les vieilles versions d'Internet Explorer sont supportées grace à la génération de code VML, un langage de balisage vectoriel, qui est l'un des ancêtres de SVG et existe depuis IE 5.5.
+Raphaël est un cadriciel (<i lang="en">famework</i> en anglais) javascript, qui propose une couche d'abstraction pour les différentes implémentations des navigateurs. Les vieilles versions d'Internet Explorer sont supportées grace à la génération de code VML, un langage de balisage vectoriel, qui est l'un des ancêtres de SVG et existe depuis IE 5.5.
 
 ## Snap.svg
 

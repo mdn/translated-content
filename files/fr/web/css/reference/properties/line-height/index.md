@@ -76,7 +76,7 @@ Cette propriété est définie avec une seule valeur parmi la liste suivante&nbs
 - `normal`
   - : Le comportement dépend de l'agent utilisateur. Pour les navigateurs de bureau, l'agent utilisateur prend généralement une valeur environ égale à 1.2 selon la valeur de `font-family`.
 - {{CSSxRef("&lt;number&gt;")}} (sans unité)
-  - : La valeur utilisée est sans unité ({{CSSxRef("&lt;number&gt;")}}) et correspond à un facteur multiplicateur de la taille de fonte utilisée. La valeur calculée est la même que celle définie avec `<number>`. Dans la plupart des cas, c'est **la méthode qu'on privilégiera** pour définir `line-height` et éviter les effets de l'héritage.
+  - : La valeur utilisée est sans unité ({{CSSxRef("&lt;number&gt;")}}) et correspond à un facteur multiplicateur de la taille de fonte utilisée. La valeur calculée est la même que celle définie avec `<number>`. Dans la plupart des cas, c'est **la méthode privilégiée** pour définir `line-height` et éviter les effets de l'héritage.
 - {{CSSxRef("&lt;length&gt;")}}
   - : La valeur de longueur ({{CSSxRef("&lt;length&gt;")}}) est utilisée pour calculer la hauteur de la boîte de la ligne. Les différentes unités qui peuvent être utilisées sont décrites avec la page {{CSSxRef("&lt;length&gt;")}}. Les valeurs exprimées en `em` peuvent produire des résultats inattendus.
 - {{CSSxRef("&lt;percentage&gt;")}}
@@ -84,7 +84,7 @@ Cette propriété est définie avec une seule valeur parmi la liste suivante&nbs
 
 ## Accessibilité
 
-Il est nécessaire d'utiliser une valeur minimale de `1.5` pour la propriété `line-height` lorsqu'on l'applique sur le contenu des paragraphes principaux. Cela aidera les personnes ayant du mal à lire et les personnes dyslexiques. Utiliser une valeur sans unité permet de garantir une mise à l'échelle proportionnelle lorsqu'on zoome/dézoome.
+Il est nécessaire d'utiliser une valeur minimale de `1.5` pour la propriété `line-height` lorsqu'on l'applique sur le contenu des paragraphes principaux. Cela aide les personnes ayant du mal à lire et les personnes dyslexiques. Utiliser une valeur sans unité permet de garantir une mise à l'échelle proportionnelle lorsqu'on zoome/dézoome.
 
 [W3C Comprendre WCAG 2.2 <sup>(angl.)</sup>](https://w3c.github.io/wcag/guidelines/22/#visual-presentation)
 
@@ -140,7 +140,7 @@ Cet exemple montre pourquoi il vaut mieux utiliser des valeurs {{CSSxRef("&lt;nu
 #### HTML
 
 ```html
-<div class="box green">
+<div class="boite vert">
   <h1>
     Éviter des résultats inattendus en utilisant une valeur sans unité pour
     line-height
@@ -149,7 +149,7 @@ Cet exemple montre pourquoi il vaut mieux utiliser des valeurs {{CSSxRef("&lt;nu
   d'héritage peu fiable…
 </div>
 
-<div class="box red">
+<div class="boite rouge">
   <h1>
     Éviter des résultats inattendus en utilisant une valeur sans unité pour
     line-height
@@ -165,12 +165,12 @@ Cet exemple montre pourquoi il vaut mieux utiliser des valeurs {{CSSxRef("&lt;nu
 #### CSS
 
 ```css
-.green {
+.vert {
   line-height: 1.1;
   border: solid limegreen;
 }
 
-.red {
+.rouge {
   line-height: 1.1em;
   border: solid red;
 }
@@ -179,7 +179,7 @@ h1 {
   font-size: 30px;
 }
 
-.box {
+.boite {
   width: 18em;
   display: inline-block;
   vertical-align: top;
@@ -241,4 +241,4 @@ La propriété `line-height` peut être utilisée pour ajuster l'espacement entr
 ## Voir aussi
 
 - Les propriétés {{CSSxRef("font")}}, {{CSSxRef("font-size")}}
-- L'entrée de glossaire {{Glossary("Leading", "Interligne")}}
+- L'entrée du glossaire {{Glossary("Leading", "Interligne")}}

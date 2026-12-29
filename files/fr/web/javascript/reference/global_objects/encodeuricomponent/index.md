@@ -29,7 +29,7 @@ encodeURIComponent(uriComponent)
 ### Paramètres
 
 - `uriComponent`
-  - : Une chaîne de caractères à encoder comme composant d'URI (un chemin, une chaîne de requête, un fragment, etc.). Les autres valeurs sont [contrainte en chaînes de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#contrainte_de_chaîne_de_caractères).
+  - : Une chaîne de caractères à encoder comme composant d'URI (un chemin, une chaîne de requête, un fragment, etc.). Les autres valeurs sont [contrainte en chaînes de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères).
 
 ### Valeur de retour
 
