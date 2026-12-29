@@ -61,7 +61,7 @@ position-try-fallbacks: unset;
     - `flip-start`
       - : インライン軸とブロック軸の両方の値を反転させ、`start` プロパティ同士と `end` プロパティ同士を入れ替えます。
 - {{cssxref("position-area")}} 値
-  - : 暗黙の 3x3 [位置領域グリッド](/ja/docs/Web/CSS/Reference/Properties/position-area#description)の 1 つ以上のタイル上に位置指定要素を、指定された {{cssxref("position-area_value","&lt;position-area>")}} 値に基づいて配置することで、関連付けられたアンカー要素の端に対する相対位置を決定します。この効果は、{{cssxref("position-area")}} 記述子のみを含む独自の {{cssxref("@position-try")}} 代替オプションと同じです。
+  - : 暗黙の 3x3 [位置領域グリッド](/ja/docs/Web/CSS/Reference/Properties/position-area#解説)の 1 つ以上のタイル上に位置指定要素を、指定された {{cssxref("position-area_value","&lt;position-area>")}} 値に基づいて配置することで、関連付けられたアンカー要素の端に対する相対位置を決定します。この効果は、{{cssxref("position-area")}} 記述子のみを含む独自の {{cssxref("@position-try")}} 代替オプションと同じです。
 - {{cssxref("dashed-ident")}}
   - : 代替オプションリストにカスタムオプション {{cssxref("@position-try")}} を追加します。このオプションの識別名は指定された `dashed-ident` と一致します。その名前を持つカスタム位置オプションが存在しない場合、このオプションは無視されます。
 

@@ -56,7 +56,7 @@ timeline-trigger-activation-range-start: unset;
 
 ## 解説
 
-`timeline-trigger-activation-range-start` プロパティは、トリガーの[有効化範囲](/ja/docs/Web/CSS/Reference/Properties/timeline-trigger-activation-range#description)の先頭を明示的に指定するために使用できます。値は、タイムライン範囲、オフセット、またはその両方として指定します。
+`timeline-trigger-activation-range-start` プロパティは、トリガーの[有効化範囲](/ja/docs/Web/CSS/Reference/Properties/timeline-trigger-activation-range#解説)の先頭を明示的に指定するために使用できます。値は、タイムライン範囲、オフセット、またはその両方として指定します。
 
 トリガーの有効化範囲は、関連付けられたスクロールポートに沿った範囲で、その範囲内で [CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Animation_triggers/Using_scroll-triggered_animations)のトリガーが有効になります。追跡対象の要素が有効化範囲に入ると有効化が発生し、作動範囲から出ると無効化が発生します。
 
