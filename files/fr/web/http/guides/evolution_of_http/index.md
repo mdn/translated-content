@@ -148,7 +148,7 @@ Host: developer.mozilla.org
 
 L'établissement d'une connexion TCP est une étape coûteuse dans l'échange client-serveur, et la {{Glossary("TCP slow start")}} implique que les connexions de longue durée sont plus rapides que les connexions nouvellement créées.
 HTTP/1.1 permet de réutiliser une connexion TCP pour plusieurs requêtes et réponses, évitant ainsi de devoir créer une nouvelle connexion pour chaque requête.
-Cependant, les clients devaient toujours attendre que chaque ressource soit téléchargée avant de demander la suivante ({{Glossary("Head_of_line_blocking", "blocage en tête de ligne")}}).
+Cependant, les clients doivent toujours attendre que chaque ressource soit téléchargée avant de demander la suivante ({{Glossary("Head_of_line_blocking", "blocage en tête de ligne")}}).
 Pour contourner cela, la plupart des navigateurs autorisent jusqu'à six connexions TCP par site web (ou {{Glossary("origin", "origine")}}).
 Avec six connexions parallèles, les navigateurs peuvent récupérer plusieurs ressources simultanément selon le modèle HTTP/1.1, ce qui a permis d'importantes améliorations de performance.
 
@@ -205,7 +205,7 @@ L'extensibilité de HTTP continue de permettre l'ajout de nouvelles fonctionnali
 
 ## HTTP/3 - HTTP sur QUIC
 
-La prochaine version majeure de HTTP, HTTP/3, conserve la même sémantique que les versions précédentes mais utilise {{Glossary("QUIC")}} au lieu de {{Glossary("TCP")}} pour la couche de transport. En octobre 2022, [26&nbsp;% de tous les sites web utilisaient HTTP/3 <sup>(angl.)</sup>](https://w3techs.com/technologies/details/ce-http3).
+La prochaine version majeure de HTTP, HTTP/3, conserve la même sémantique que les versions précédentes mais utilise {{Glossary("QUIC")}} au lieu de {{Glossary("TCP")}} pour la couche de transport. En octobre 2022, [26% de tous les sites web utilisaient HTTP/3 <sup>(angl.)</sup>](https://w3techs.com/technologies/details/ce-http3).
 
 QUIC est conçu pour offrir une latence bien plus faible pour les connexions HTTP. Comme HTTP/2, c'est un protocole multiplexé, mais HTTP/2 fonctionne sur une seule connexion TCP, de sorte que la détection de perte de paquets et la retransmission gérées au niveau TCP peuvent bloquer tous les flux. QUIC fait transiter plusieurs flux sur {{Glossary("UDP")}} et gère la détection de perte de paquets et la retransmission indépendamment pour chaque flux, de sorte qu'en cas d'erreur, seul le flux contenant les données du paquet concerné est bloqué.
 
@@ -217,9 +217,9 @@ Défini dans le {{RFC("9114")}}, [HTTP/3 est pris en charge par la plupart des p
 - [Mécanisme de mise à niveau du protocole](/fr/docs/Web/HTTP/Guides/Protocol_upgrade_mechanism)
 - [Ressources et spécifications HTTP](/fr/docs/Web/HTTP/Reference/Resources_and_specifications)
 - Termes du glossaire&nbsp;:
-  - {{Glossary('HTTP')}}
-  - {{Glossary('HTTP_2', 'HTTP/2')}}
-  - {{Glossary('QUIC')}}
-  - {{Glossary('Round Trip Time', 'Temps aller-retour (RTT)')}}
-  - {{Glossary('TCP slow start', 'Démarrage lent TCP')}}
-  - {{Glossary('TCP', 'Transmission Control Protocol (TCP)')}}
+  - {{Glossary("HTTP")}}
+  - {{Glossary("HTTP_2", "HTTP/2")}}
+  - {{Glossary("QUIC")}}
+  - {{Glossary("Round Trip Time", "Temps aller-retour (RTT)")}}
+  - {{Glossary("TCP slow start", "Démarrage lent TCP")}}
+  - {{Glossary("TCP", "Transmission Control Protocol (TCP)")}}

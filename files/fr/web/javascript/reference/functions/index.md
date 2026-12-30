@@ -247,7 +247,7 @@ function maFonc({ a, b }, c = 1, ...rest) {
 Il y a certaines conséquences si l'une des syntaxes de paramètres non simples ci-dessus est utilisée&nbsp;:
 
 - Il est impossible d'appliquer `"use strict"` au corps de la fonction — cela provoque une [erreur de syntaxe](/fr/docs/Web/JavaScript/Reference/Errors/Strict_non_simple_params).
-- Même si la fonction n'est pas en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), certaines fonctionnalités des fonctions en mode strict s'appliquent, notamment que l'objet [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments) cesse de se synchroniser avec les paramètres nommés, que [`arguments.callee`](/fr/docs/Web/JavaScript/Reference/Functions/arguments/callee) génère une erreur lorsqu'il est accédé, et que les noms de paramètres en double ne sont pas autorisés.
+- Même si la fonction n'est pas en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), certaines fonctionnalités des fonctions en mode strict s'appliquent, notamment que l'objet [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments) cesse de se synchroniser avec les paramètres nommés, que [`arguments.callee`](/fr/docs/Web/JavaScript/Reference/Functions/arguments/callee) lève une erreur lorsqu'il est accédé, et que les noms de paramètres en double ne sont pas autorisés.
 
 ### L'objet `arguments`
 

@@ -11,7 +11,7 @@ l10n:
 La méthode **`checkValidity()`** de l'interface {{DOMxRef("HTMLTextAreaElement")}} retourne une valeur booléenne qui indique si l'élément respecte les règles de [validation de contrainte](/fr/docs/Web/HTML/Guides/Constraint_validation) qui lui sont appliquées. Si équivalent à faux, la méthode déclenche aussi un évènement {{DOMxRef("HTMLInputElement/invalid_event", "invalid")}} sur l'élément. Comme il n'y a pas de comportement par défaut du navigateur pour `checkValidity()`, annuler cet évènement `invalid` n'a aucun effet.
 
 > [!NOTE]
-> Un élément HTML {{HTMLElement("textarea")}} avec une {{DOMxRef("HTMLTextAreaElement.validationMessage", "validationMessage")}} non nulle est considéré comme non valide, correspondra à la pseudo-classe CSS {{CSSxRef(":invalid")}} et fera que `checkValidity()` retourne équivalent à faux. Utilisez la méthode {{DOMxRef("HTMLTextAreaElement.setCustomValidity()")}} pour définir la {{DOMxRef("HTMLTextAreaElement.validationMessage")}} sur une chaîne vide afin de rendre l'état {{DOMxRef("HTMLTextAreaElement.validity", "validity")}} valide.
+> Un élément HTML {{HTMLElement("textarea")}} avec une {{DOMxRef("HTMLTextAreaElement.validationMessage", "validationMessage")}} non nulle est considéré comme non valide, correspondra à la pseudo-classe CSS {{CSSxRef(":invalid")}} et fera que `checkValidity()` retourne équivalent à faux. Utilisez la méthode {{DOMxRef("HTMLTextAreaElement.setCustomValidity()")}} pour définir la {{DOMxRef("HTMLTextAreaElement.validationMessage")}} sur une chaîne de caractères vide afin de rendre l'état {{DOMxRef("HTMLTextAreaElement.validity", "validity")}} valide.
 
 ## Syntaxe
 

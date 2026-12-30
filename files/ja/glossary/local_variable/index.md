@@ -1,21 +1,22 @@
 ---
 title: Local variable (ローカル変数)
 slug: Glossary/Local_variable
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
-
-{{GlossarySidebar}}
 
 {{glossary("variable", "変数")}}のうち、その{{glossary("value","値")}}を指す名前が{{Glossary("local scope","ローカルスコープ")}}内にのみあるものです。
 
 ## 例
 
 ```js
-var global = 5; //is a global variable
+let global = 5; // グローバル変数
 
 function fun() {
-  var local = 10; //is a local variable
+  let local = 10; // ローカル変数
 }
 ```
 
-1. 一般知識
-   1. Wikipedia 上の[ローカル変数](https://ja.wikipedia.org/wiki/ローカル変数)
+## 関連情報
+
+- [ローカル変数](https://ja.wikipedia.org/wiki/ローカル変数) - ウィキペディア

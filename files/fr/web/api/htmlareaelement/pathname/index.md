@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`pathname`** est une chaîne de caractères contenant un `'/'` initial suivi du chemin de l'URL, sans inclure la chaîne de requête ni le fragment (ou une chaîne vide s'il n'y a pas de chemin).
+La propriété **`pathname`** est une chaîne de caractères contenant un `'/'` initial suivi du chemin de l'URL, sans inclure la chaîne de caractères de requête ni le fragment (ou une chaîne de caractères vide s'il n'y a pas de chemin).
 
 Le chemin est {{Glossary("Percent-encoding", "encodé en pourcentage")}} lors de l'écriture, mais n'est pas décodé lors de la lecture.
 

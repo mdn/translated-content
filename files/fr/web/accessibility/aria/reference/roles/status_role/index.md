@@ -2,7 +2,6 @@
 title: "ARIA : rôle status"
 short-title: status
 slug: Web/Accessibility/ARIA/Reference/Roles/status_role
-original_slug: Web/Accessibility/ARIA/Roles/status_role
 l10n:
   sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
 ---

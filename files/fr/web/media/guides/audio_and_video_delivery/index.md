@@ -318,7 +318,7 @@ mediaElement.load();
 
 En supprimant l'attribut `src` de l'élément et en invoquant la méthode `load()`, on libère les ressources associées à la vidéo, ce qui entraîne l'arrêt du téléchargement. Il est nécessaire d'invoquer `load()` après le retrait de l'attribut, car sa simple suppression ne relance pas l'algorithme chargement. Si l'élément `<video>` dispose également d'éléments descendants `<source>`, ceux-ci devraient également être supprimés avant l'appel à `load()`.
 
-Si on définit l'attribut `src` avec une chaîne vide, le navigateur considèrera la source comme un chemin relatif et cela déclenchera une tentative d'un autre téléchargement à partir d'une source qui n'est probablement pas une vidéo valide.
+Si on définit l'attribut `src` avec une chaîne de caractères vide, le navigateur considèrera la source comme un chemin relatif et cela déclenchera une tentative d'un autre téléchargement à partir d'une source qui n'est probablement pas une vidéo valide.
 
 ### Parcourir la piste du média
 
@@ -471,8 +471,8 @@ Un certain nombre de bibliothèques JavaScript audio et vidéo existent. Les plu
   - : À l'aide du lecteur vidéo mis en place sur l'article précédent, cet article montre comment fournir une mise en forme basique et responsive (en anglais)
 - [Les bases pour créer un lecteur audio fonctionnant sur tous les navigateurs (en anglais)](/fr/docs/Web/Media/Audio_and_video_delivery/Cross-browser_audio_basics)
   - : Cet article propose un guide de base pour créer un lecteur audio HTML5 qui fonctionne sur tous les navigateurs, avec une explication pour tous les attributs, propriétés et évènements associés, ainsi qu'un guide introduisant rapidement les contrôles personnalisés créés avec l'API Media (en anglais)
-- [Mise en tampon des fichiers médias, recherche et gestion des intervales de temps](/fr/docs/Web/Media/Guides/Audio_and_video_delivery/buffering_seeking_time_ranges)
-  - : Parfois, il est utile de savoir le temps de téléchargment et de lecture des éléments [`<audio>`](/fr/docs/Web/HTML/Reference/Elements/audio) ou [`<video>`](/fr/docs/Web/HTML/Reference/Elements/video) sans attendre — un bon exemple d'application est la barre de progression mise en mémoire tampon d'un fichier audio ou vidéo. Cet article présente la construction d'une barre de recherche et mise en mémoire tampon en utilisant l'API [TimeRanges](/fr/docs/Web/API/TimeRanges) ainsi que d'autres fonctionnalités de l'API `Media`.
+- [Mise en tampon des fichiers médias, recherche et gestion des intervalles de temps](/fr/docs/Web/Media/Guides/Audio_and_video_delivery/buffering_seeking_time_ranges)
+  - : Parfois, il est utile de savoir le temps de téléchargent et de lecture des éléments [`<audio>`](/fr/docs/Web/HTML/Reference/Elements/audio) ou [`<video>`](/fr/docs/Web/HTML/Reference/Elements/video) sans attendre — un bon exemple d'application est la barre de progression mise en mémoire tampon d'un fichier audio ou vidéo. Cet article présente la construction d'une barre de recherche et mise en mémoire tampon en utilisant l'API [TimeRanges](/fr/docs/Web/API/TimeRanges) ainsi que d'autres fonctionnalités de l'API `Media`.
 - [Explications concernant la propriété `playbackRate` proposée par HTML5](/fr/docs/Web/Media/Audio_and_video_delivery/WebAudio_playbackRate_explained)
   - : La propriété `playbackRate` permet de modifier la vitesse ou la fréquence à laquelle un morceau de fichier audio ou vidéo est joué. Cet article l'explique en détails.
 - [Utilisation de l'API Web Audio](/fr/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
@@ -481,22 +481,10 @@ Un certain nombre de bibliothèques JavaScript audio et vidéo existent. Les plu
 ## Tutoriels concernant la diffusion en direct (streaming)
 
 - [Diffusion en direct de fichiers audio et vidéo sur le web](/fr/docs/Web/Media/Guides/Audio_and_video_delivery/Live_streaming_web_audio_and_video)
-  - : Les technologies de diffusion en direct sont souvent employées pour diffuser en direct des évènements sportifs, des concerts et plus généralement des programmes télévisuels ou radiophoniques qui se déroulent en direct. Le terme est souvent raccourci en parlant de «&nbsp;direct&nbsp;» ou en anglais de
-
-    <i lang="en">streaming</i>
-
-    ou de
-
-    <i lang="en">live</i>
-
-    . Il s'agit du processus de transmission en direct d'une source média. Cela est plutôt complexe et sujet à de nombreux paramètres. Cet article fait une présentation générale du sujet et indique comment débuter.
+  - : Les technologies de diffusion en direct sont souvent employées pour diffuser en direct des évènements sportifs, des concerts et plus généralement des programmes télévisuels ou radiophoniques qui se déroulent en direct. Le terme est souvent raccourci en parlant de «&nbsp;direct&nbsp;» ou en anglais de <i lang="en">streaming</i> ou de <i lang="en">live</i>. Il s'agit du processus de transmission en direct d'une source média. C"est plutôt complexe et sujet à de nombreux paramètres. Cet article fait une présentation générale du sujet et indique comment débuter.
 
 - [Mettre en place une ressource média diffusée en direct adaptative](/fr/docs/Web/Media/Audio_and_video_delivery/Setting_up_adaptive_streaming_media_sources)
-  - : Si vous avez besoin de mettre en place une ressource média diffusée en direct et adaptative sur un serveur, et que cette ressource doit être consommée au sein d'un élément média HTML5, cet article explique comment faire. Il détaille les deux principaux formats, MPEG-DASH et HLS (
-
-    <i lang="en">HTTP Live Streaming</i>
-
-    )
+  - : Si vous avez besoin de mettre en place une ressource média diffusée en direct et adaptative sur un serveur, et que cette ressource doit être consommée au sein d'un élément média HTML5, cet article explique comment faire. Il détaille les deux principaux formats, MPEG-DASH et HLS (<i lang="en">HTTP Live Streaming</i>)
 
 - [Diffusion en direct et adaptative DASH pour les vidéos HTML5](/fr/docs/Web/API/Media_Source_Extensions_API/DASH_Adaptive_Streaming)
   - : Informations concernant la mise en place d'une diffusion en direct adaptative avec les formats DASH et WebM.

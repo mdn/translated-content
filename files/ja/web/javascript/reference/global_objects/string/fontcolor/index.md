@@ -3,7 +3,7 @@ title: String.prototype.fontcolor()
 short-title: fontcolor()
 slug: Web/JavaScript/Reference/Global_Objects/String/fontcolor
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`fontcolor()`** は {{jsxref("String")}} 値のメソッドで、この文字列を {{HTMLElement("font")}} 要素に埋め込み (`<font color="...">str</font>`)、この文字列が指定されたフォント色で表示されるようにする文字列を生成します。
@@ -20,7 +20,7 @@ fontcolor(color)
 ### 引数
 
 - `color`
-  - : 16 進数の RGB 値または文字列リテラルで色を表す文字列です。 [CSS 色リファレンス](/ja/docs/Web/CSS/Reference/Values/color_value)に、色名の文字列リテラルの一覧があります。
+  - : 16 進数の RGB 値または文字列リテラルで色を表す文字列です。[CSS 色リファレンス](/ja/docs/Web/CSS/Reference/Values/color_value)に、色名の文字列リテラルの一覧があります。
 
 ### 返値
 
@@ -67,7 +67,7 @@ document.getElementById("yourElemId").style.color = "red";
 
 ## 関連情報
 
-- [`String.prototype.fontcolor` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.fontcolor` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.fontcolor` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
 - [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
 - {{HTMLElement("font")}}

@@ -3,7 +3,7 @@ title: "`<template>` コンテンツテンプレート要素"
 short-title: <template>
 slug: Web/HTML/Reference/Elements/template
 l10n:
-  sourceCommit: a447d93f8c264d39c49e9f465ad780a81e92ed71
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 **`<template>`** は [HTML](/ja/docs/Web/HTML) の要素で、{{Glossary("HTML")}} フラグメントを保持するための仕組みとして機能します。これらのフラグメントは、後で JavaScript を通じて使用できます。また、即座に生成されてシャドウ DOM に挿入されます。あるいは、`<template for="..." >` を使用して、{{glossary("Out_of_order_patching", "順不同パッチ処理")}}で使用できます。
@@ -71,7 +71,9 @@ l10n:
 
 ## 使用上のメモ
 
-この要素には、許可されているコンテンツはありません。中に含まれる HTML ソースは、実際には `<template>` 要素の子になるわけではないからです。 `<template>` 要素の {{domxref("Node.childNodes")}} プロパティは常に空であり、内側のコンテンツのように見えるものにアクセスするには、特殊な {{domxref("HTMLTemplateElement.content", "content")}} プロパティを使用します。{{domxref("Node.appendChild()")}} または同様のメソッドを `<template>` 要素に対して呼び出すと、その `<template>` 要素自身の子を挿入することになり、コンテンツモデル違反となる上、実際には `content` プロパティから返される {{domxref("DocumentFragment")}} が更新されません。
+この要素には、許可されているコンテンツはありません。中に含まれる HTML ソースは、実際には `<template>` 要素の子になるわけではないからです。 `<template>` 要素の {{domxref("Node.childNodes")}} プロパティは常に空であり、内側のコンテンツのように見えるものにアクセスするには、特殊な {{domxref("HTMLTemplateElement.content", "content")}} プロパティを使用します。
+
+{{domxref("Node.appendChild()")}} または同様のメソッドを `<template>` 要素に対して呼び出すと、その `<template>` 要素自身の子を挿入することになり、コンテンツモデル違反となる上、実際には `content` プロパティから返される {{domxref("DocumentFragment")}} が更新されません。ただし、[HTML 無害化 API のメソッド](/ja/docs/Web/API/HTML_Sanitizer_API#無害化メソッド)を使用した場合は、これらのメソッドが `content` に正しく適用されます。
 
 `<template>` 要素の構文解析の仕組み上、テンプレート内の `<html>`、`<head>`、`<body>` の開始タグおよび終了タグは、すべてパーサーから構文エラーとして無視されます。したがって、`<template><head><title>Test</title></head></template>` は `<template><title>Test</title></template>` と同等です。
 
@@ -104,7 +106,7 @@ l10n:
 
 従来、HTML は順序通りに配信され、上から下へと読み込まれ、処理され、表示されます。この順序を変更するには、CSS を使って要素を非表示にしたり並び替えたりするか、JavaScript で HTML によって生成された DOM を後から更新することができます。しかし、多くのページは複数の部分で構成されており、それらはレンダリングの準備が整う時点が異なったり、ユーザーに早めに配信すべき重要な部分であったりする場合があります。
 
-`<template>` 要素を使用すると、HTML の{{glossary("Out_of_order_patching", "順不同パッチ処理")}}配信を行うことができます。これは、[処理命令](/ja/docs/Web/API/ProcessingInstruction)マーカーを `<template>` 要素のコンテンツに置き換えることを指します（**パッチ処理**とも呼ばれます）。
+`<template>` 要素を使用すると、HTML の{{glossary("Out_of_order_patching", "順不同パッチ処理")}}配信を行うことができます。これは、{{glossary("processing instruction", "処理命令")}}マーカーを `<template>` 要素のコンテンツに置き換えることを指します（**パッチ処理**とも呼ばれます）。
 
 例えば、`<?marker name="my-identifier">` という処理命令マーカーは、HTML のかなり後方に記述された `<template for="my-identifier">` 要素のコンテンツでパッチを当てることができます。詳細は、[パッチ処理における `<template for>` の使用](#using_template_for_for_patching) の例を参照してください。
 
@@ -126,8 +128,8 @@ HTML で記述する場合、処理命令は末尾に `?` を付けても付け�
 <table id="producttable">
   <thead>
     <tr>
-      <td>UPC_Code</td>
-      <td>Product_Name</td>
+      <th>UPC_Code</th>
+      <th>Product_Name</th>
     </tr>
   </thead>
   <tbody>
@@ -148,33 +150,26 @@ HTML で記述する場合、処理命令は末尾に `?` を付けても付け�
 表が生成され、テンプレートが定義されました。 JavaScript を使って、テンプレートを基に構築される各行を表に挿入します。
 
 ```js
-// template 要素の content 属性の有無を確認することで、
-// ブラウザーが HTML の template 要素に対応しているかテストします。
-if ("content" in document.createElement("template")) {
-  // 既存の HTML tbody と template の行を使って
-  // table をインスタンス生成します。
-  const tbody = document.querySelector("tbody");
-  const template = document.querySelector("#productrow");
+// 既存の HTML tbody と template の行を使って
+// table をインスタンス生成します。
+const tbody = document.querySelector("tbody");
+const template = document.querySelector("#productrow");
 
-  // 新しい行を複製して表に挿入します。
-  const clone = template.content.cloneNode(true);
-  let td = clone.querySelectorAll("td");
-  td[0].textContent = "1235646565";
-  td[1].textContent = "Stuff";
+// 新しい行を複製して表に挿入します。
+const clone = document.importNode(template.content, true);
+let td = clone.querySelectorAll("td");
+td[0].textContent = "1235646565";
+td[1].textContent = "Stuff";
 
-  tbody.appendChild(clone);
+tbody.appendChild(clone);
 
-  // 新しい行を複製して表に挿入します。
-  const clone2 = template.content.cloneNode(true);
-  td = clone2.querySelectorAll("td");
-  td[0].textContent = "0384928528";
-  td[1].textContent = "Acme Kidney Beans 2";
+// 新しい行を複製して表に挿入します。
+const clone2 = document.importNode(template.content, true);
+td = clone2.querySelectorAll("td");
+td[0].textContent = "0384928528";
+td[1].textContent = "Acme Kidney Beans 2";
 
-  tbody.appendChild(clone2);
-} else {
-  // HTML の template 要素に対応していないので
-  // 表に行を追加するほかの方法を探します。
-}
+tbody.appendChild(clone2);
 ```
 
 結果として、 JavaScript を通して、新しい行が追加された HTML の表ができます。
@@ -183,6 +178,8 @@ if ("content" in document.createElement("template")) {
 table {
   background: black;
 }
+
+table th,
 table td {
   background: white;
 }

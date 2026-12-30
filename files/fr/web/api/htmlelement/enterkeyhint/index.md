@@ -11,14 +11,14 @@ l10n:
 La propriété énumérée **`enterKeyHint`** de l'interface {{DOMxRef("HTMLElement")}} définit quelle étiquette d'action (ou icône) afficher pour la touche Entrée sur les claviers virtuels. Elle reflète l'attribut HTML universel [`enterkeyhint`](/fr/docs/Web/HTML/Reference/Global_attributes/enterkeyhint) et n'accepte que les valeurs suivantes sous forme de chaîne de caractères&nbsp;:
 
 - `'enter'` indique généralement l'insertion d'une nouvelle ligne.
-- `'done'` signifie généralement qu'il n'y a plus rien à saisir et que l'éditeur de méthode d'entrée (IME) sera fermé.
+- `'done'` signifie généralement qu'il n'y a plus rien à saisir et que l'éditeur de méthode d'entrée (IME) est fermé.
 - `'go'` signifie généralement amener l'utilisateur·ice vers la cible du texte saisi.
-- `'next'` signifie généralement passer au champ suivant qui acceptera du texte.
-- `'previous'` signifie généralement revenir au champ précédent qui acceptera du texte.
+- `'next'` signifie généralement passer au champ suivant qui accepte du texte.
+- `'previous'` signifie généralement revenir au champ précédent qui accepte du texte.
 - `'search'` signifie généralement afficher les résultats de la recherche du texte saisi.
 - `'send'` signifie généralement envoyer le texte à sa destination.
 
-Si aucune valeur `enterKeyHint` n'a été définie ou si une valeur différente de celles autorisées a été définie, la propriété retournera une chaîne vide.
+Si aucune valeur `enterKeyHint` n'a été définie ou si une valeur différente de celles autorisées a été définie, la propriété retourne une chaîne de caractères vide.
 
 ## Exemples
 

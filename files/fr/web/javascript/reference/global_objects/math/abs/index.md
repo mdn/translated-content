@@ -59,7 +59,7 @@ Math.abs(Infinity); // Infinity
 
 ### Conversion du paramètre
 
-`Math.abs()` [convertit son paramètre en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). Les valeurs non convertibles deviendront `NaN`, ce qui fait que `Math.abs()` retournera également `NaN`.
+`Math.abs()` [convertit son paramètre en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre). Les valeurs non convertibles deviendront `NaN`, ce qui fait que `Math.abs()` retournera également `NaN`.
 
 ```js
 Math.abs("-1"); // 1

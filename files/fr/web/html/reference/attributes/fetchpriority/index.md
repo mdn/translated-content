@@ -12,7 +12,7 @@ Cela permet au navigateur d'augmenter ou de diminuer la priorité, et potentiell
 Cet attribut peut être appliqué aux éléments HTML {{HTMLElement("img")}}, {{HTMLElement("link")}} et {{HTMLElement("script")}}. Il possède également un [équivalent SVG](/fr/docs/Web/SVG/Reference/Attribute/fetchpriority).
 
 La priorité de récupération peut compléter le mécanisme de [préchargement](/fr/docs/Web/HTML/Reference/Attributes/rel/preload), en permettant au développeur·euse d'augmenter la priorité d'une ressource importante par rapport à d'autres ressources moins critiques qui auraient une priorité par défaut plus élevée.
-Par exemple, si vous savez qu'une image contribue de manière significative au {{Glossary("Largest Contentful Paint")}} (LCP) d'une page, vous pouvez ajouter un [`<link rel="preload">`](/fr/docs/Web/HTML/Reference/Attributes/rel/preload) pour cette image puis renforcer sa priorité avec l'attribut `fetchpriority`.
+Par exemple, si vous savez qu'une image contribue de manière significative au {{Glossary("Largest Contentful Paint", "Plus grand rendu de contenu")}} (LCP) d'une page, vous pouvez ajouter un [`<link rel="preload">`](/fr/docs/Web/HTML/Reference/Attributes/rel/preload) pour cette image puis renforcer sa priorité avec l'attribut `fetchpriority`.
 
 Notez que la priorité interne d'une opération de récupération, ainsi que l'impact de `fetchpriority` sur cette priorité, dépendent entièrement du navigateur.
 

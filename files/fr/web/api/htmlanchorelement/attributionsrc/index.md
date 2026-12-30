@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("Attribution Reporting API")}}{{SecureContext_Header}}{{Non-standard_Header}}
 
-La propriété **`attributionSrc`** de l'interface {{DOMxRef("HTMLAnchorElement")}} permet d'obtenir et de définir l'attribut [`attributionsrc`](/fr/docs/Web/HTML/Reference/Elements/a#attributionsrc) sur un élément HTML {{HTMLElement("a")}} de façon programmatique, reflétant la valeur de cet attribut. `attributionsrc` indique que vous souhaitez que le navigateur envoie un en-tête {{HTTPHeader("Attribution-Reporting-Eligible")}}. Côté serveur, cela sert à déclencher l'envoi d'un en-tête {{HTTPHeader("Attribution-Reporting-Register-Source")}} dans la réponse, afin d'enregistrer une [source d'attribution basée sur la navigation](/fr/docs/Web/API/Attribution_Reporting_API/Registering_sources#navigation-based_attribution_sources).
+La propriété **`attributionSrc`** de l'interface {{DOMxRef("HTMLAnchorElement")}} permet d'obtenir et de définir l'attribut [`attributionsrc`](/fr/docs/Web/HTML/Reference/Elements/a#attributionsrc) sur un élément HTML {{HTMLElement("a")}} de façon programmatique, reflétant la valeur de cet attribut. `attributionsrc` indique que vous souhaitez que le navigateur envoie un en-tête {{HTTPHeader("Attribution-Reporting-Eligible")}}. Côté serveur, cela sert à déclencher l'envoi d'un en-tête {{HTTPHeader("Attribution-Reporting-Register-Source")}} dans la réponse, afin d'enregistrer une [source d'attribution basée sur la navigation](/fr/docs/Web/API/Attribution_Reporting_API/Registering_sources#sources_dattribution_basées_sur_la_navigation).
 
 Le navigateur stocke les données de la source associée à la source d'attribution basée sur la navigation (telles que fournies dans l'en-tête de réponse {{HTTPHeader("Attribution-Reporting-Register-Source")}}) lorsqu'il reçoit la réponse de navigation.
 
@@ -21,7 +21,7 @@ Voir [l'API Attribution Reporting](/fr/docs/Web/API/Attribution_Reporting_API) p
 
 Une chaîne de caractères. Il existe deux versions de cette propriété que vous pouvez obtenir et définir&nbsp;:
 
-- Chaîne vide, c'est-à-dire `aElem.attributionSrc=""`. Cela indique que vous souhaitez que l'en-tête {{HTTPHeader("Attribution-Reporting-Eligible")}} soit envoyé au même serveur que celui indiqué par l'attribut `href`. Cela convient lorsque vous gérez l'enregistrement de la source d'attribution sur le même serveur.
+- Chaîne de caractères vide, c'est-à-dire `aElem.attributionSrc=""`. Cela indique que vous souhaitez que l'en-tête {{HTTPHeader("Attribution-Reporting-Eligible")}} soit envoyé au même serveur que celui indiqué par l'attribut `href`. Cela convient lorsque vous gérez l'enregistrement de la source d'attribution sur le même serveur.
 - Valeur contenant une ou plusieurs URL, par exemple&nbsp;:
 
   ```js
@@ -54,8 +54,8 @@ aElem.attributionSrc = "";
 ```
 
 ```js
-// encoder les URL au cas où elles contiendraient des caractères spéciaux
-// comme '=' qui seraient mal interprétés.
+// encoder les URL au cas où elles contiennent des caractères spéciaux
+// comme '=' qui sont mal interprétés.
 const encodedUrlA = encodeURIComponent("https://a.exemple/register-source");
 const encodedUrlB = encodeURIComponent("https://b.exemple/register-source");
 

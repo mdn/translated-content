@@ -43,7 +43,7 @@ WWW-Authenticate: Bearer
 
 - [Les codes de statut de réponse HTTP](/fr/docs/Web/HTTP/Reference/Status)
 - [L'authentification HTTP](/fr/docs/Web/HTTP/Guides/Authentication)
-- L'entrée de glossaire {{Glossary("Challenge")}}
+- L'entrée du glossaire {{Glossary("Challenge")}}
 - L'en-tête HTTP {{HTTPHeader("WWW-Authenticate")}}
 - L'en-tête HTTP {{HTTPHeader("Authorization")}}
 - L'en-tête HTTP {{HTTPHeader("Proxy-Authorization")}}

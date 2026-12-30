@@ -3,7 +3,7 @@ title: Firefox 42 note de version pour les développeurs
 short-title: Firefox 42
 slug: Mozilla/Firefox/Releases/42
 l10n:
-  sourceCommit: 83f4e64da466670c3700110da364546253eae127
+  sourceCommit: 7e06373508609bf607639a2c63b70c7cf215b186
 ---
 
 [Pour tester les dernières fonctionnalités pour les développeur·euse·s de Firefox, installez Firefox Developer Edition <sup>(angl.)</sup>](https://www.firefox.com/en-US/channel/desktop/developer/)
@@ -56,16 +56,16 @@ Points forts&nbsp;:
 
 #### Service Workers
 
-- {{DOMxRef("Request.context")}} a été supprimé ([bogue Firefox 1188062 <sup>(angl.)</sup>](https://bugzil.la/1188062)).
+- `Request.context` a été supprimé ([bogue Firefox 1188062 <sup>(angl.)</sup>](https://bugzil.la/1188062)).
 - [L'API Push](/fr/docs/Web/API/Push_API) a été activée par défaut sur Firefox pour bureau ([bogue Firefox 1153499 <sup>(angl.)</sup>](https://bugzil.la/1153499)), mais uniquement sur les canaux Nightly/Dev Edition/Beta. Elle est désactivée par défaut dans le canal Release jusqu'à ce que l'UX grand public et les fonctionnalités de débogage aient été correctement ajoutées ([bogue Firefox 1207875 <sup>(angl.)</sup>](https://bugzil.la/1207875)). Vous pouvez toujours l'activer en activant la préférence `dom.push.enabled` dans about:config.
-- La méthode {{DOMxRef("PushManager.hasPermission()")}} a été désapprouvée dans la spécification et remplacée par la méthode {{DOMxRef("PushManager.permissionState()")}}. Firefox a mis à jour son implémentation pour refléter cela ([bogue Firefox 1183853 <sup>(angl.)</sup>](https://bugzil.la/1183853)).
+- La méthode `PushManager.hasPermission()` a été désapprouvée dans la spécification et remplacée par la méthode {{DOMxRef("PushManager.permissionState()")}}. Firefox a mis à jour son implémentation pour refléter cela ([bogue Firefox 1183853 <sup>(angl.)</sup>](https://bugzil.la/1183853)).
 - Des ajouts liés au service worker de [l'API Notifications](/fr/docs/Web/API/Notifications_API) ont été mis en œuvre ([bogue Firefox 1114554 <sup>(angl.)</sup>](https://bugzil.la/1114554)), mais sont désactivés dans cette version.
 
 #### L'API Web Animations
 
 Notre implémentation expérimentale de [l'API Web Animations](/fr/docs/Web/API/Web_Animations_API) a été étendue pour prendre en charge&nbsp;:
 
-- La propriété {{DOMxRef("AnimationPlayer.playbackRate")}} ([bogue Firefox 1127380 <sup>(angl.)</sup>](https://bugzil.la/1127380)).
+- La propriété {{DOMxRef("Animation/playbackRate", "AnimationPlayer.playbackRate")}} ([bogue Firefox 1127380 <sup>(angl.)</sup>](https://bugzil.la/1127380)).
 - Les interface {{DOMxRef("CSSAnimation")}} et {{DOMxRef("CSSTransition")}} ([bogue Firefox 1178186 <sup>(angl.)</sup>](https://bugzil.la/1178186)).
 - La méthode {{DOMxRef("Animation.reverse()")}} ([bogue Firefox 1150808 <sup>(angl.)</sup>](https://bugzil.la/1150808)).
 - L'interface {{DOMxRef("AnimationPlaybackEvent")}} a été ajoutée et {{DOMxRef("Animation/cancel_event", "cancel")}} et {{DOMxRef("Animation/finish_event", "finish")}} sont maintenant déclenchés sur {{DOMxRef("Animation")}} ([bogue Firefox 1178664 <sup>(angl.)</sup>](https://bugzil.la/1178664)).
@@ -91,14 +91,14 @@ Notre implémentation expérimentale du [DOM d'ombre](/fr/docs/Web/API/Web_compo
 
 #### Nouvelles API
 
-- L'interface {{DOMxRef("ImageBitmap")}} et la méthode {{DOMxRef("ImageBitmapFactories.createImageBitmap", "createImageBitmap()")}} ont été ajoutées. Ils sont disponibles sur les scripts de fenêtre standard et dans les Web workers et permettent un affichage efficace des images entre les contextes fenêtre et worker ([bogue Firefox 1044102 <sup>(angl.)</sup>](https://bugzil.la/1044102)).
+- L'interface {{DOMxRef("ImageBitmap")}}, la méthode {{DOMxRef("Window.createImageBitmap()")}} et la méthode {{DOMxRef("WorkerGlobalScope.createImageBitmap()")}} ont été implémentées. Ils sont disponibles sur les scripts de fenêtre standard et dans les Web workers et permettent un affichage efficace des images entre les contextes fenêtre et worker ([bogue Firefox 1044102 <sup>(angl.)</sup>](https://bugzil.la/1044102)).
 
 #### Divers
 
 - L'interface {{DOMxRef("IDBCursorWithValue")}} est désormais disponible dans les [Web workers](/fr/docs/Web/API/Web_Workers_API) ([bogue Firefox 1188115 <sup>(angl.)</sup>](https://bugzil.la/1188115)).
 - Les évènements d'erreur envoyés dans les [Web workers](/fr/docs/Web/API/Web_Workers_API) ne bouillonnent plus ([bogue Firefox 1188141 <sup>(angl.)</sup>](https://bugzil.la/1188141)).
 - [Media Source Extensions](/fr/docs/Web/API/Media_Source_Extensions_API) (MSE) a été activé pour tous les sites Web, et pas plus pour une liste blanche de sites ([bogue Firefox 1185611 <sup>(angl.)</sup>](https://bugzil.la/1185611)).
-- Le {{DOMxRef("Window.mozRequestAnimationFrame()")}} non standard et obsolète a été supprimé ([bogue Firefox 909154 <sup>(angl.)</sup>](https://bugzil.la/909154)). Utilisez plutôt le standard {{DOMxRef("Window.requestAnimationFrame()")}}.
+- La méthode non standard et obsolète `Window.mozRequestAnimationFrame()` a été supprimée ([bogue Firefox 909154 <sup>(angl.)</sup>](https://bugzil.la/909154)). Utilisez plutôt la méthode standard {{DOMxRef("Window.requestAnimationFrame()")}}.
 - La synthèse vocale (text-to-speech) a été ajoutée dans Firefox Desktop pour Windows, cachée derrière l'indicateur `media.webspeech.synth.enabled` dans `about:config` ([bogue Firefox 1003457 <sup>(angl.)</sup>](https://bugzil.la/1003457)). Voir [l'API Web Speech](/fr/docs/Web/API/Web_Speech_API) pour plus d'informations.
 
 ### MathML
@@ -115,7 +115,7 @@ _Pas de changement._
 
 ## HTTP
 
-- Firefox 41 et les versions antérieures acceptaient à tord les champs de pseudo-en-tête non définis ou non valides dans les réponses HTTP/2 . Ceci est maintenant corrigé et le seul champ pseudo-en-tête accepté depuis Firefox 42 est le&nbsp;: _statut_ selon la spécification. Les en-têtes de réponse contenant des champs arbitraires sont considérés comme mal formés. ([bogue Firefox 1136727 <sup>(angl.)</sup>](https://bugzil.la/1136727))
+- Firefox 41 et les versions antérieures acceptaient à tord les champs de pseudo-en-tête non définis ou non valides dans les réponses HTTP/2. Ceci est maintenant corrigé et le seul champ pseudo-en-tête accepté depuis Firefox 42 est le&nbsp;: _statut_ selon la spécification. Les en-têtes de réponse contenant des champs arbitraires sont considérés comme mal formés. ([bogue Firefox 1136727 <sup>(angl.)</sup>](https://bugzil.la/1136727))
 
 ## La mise en réseau
 

@@ -58,4 +58,4 @@ if (typeof trustedTypes !== "undefined") {
   - [le mot-clé `trusted-types-eval`](/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#trusted-types-eval)
 - [L'API Trusted Types](/fr/docs/Web/API/Trusted_Types_API)
   - [L'interface des puits d'injection](/fr/docs/Web/API/Trusted_Types_API#interfaces_des_puits_dinjection)
-- L'entrée de glossaire [Cross-Site Scripting (XSS)](/fr/docs/Glossary/Cross-site_scripting)
+- L'entrée du glossaire [Cross-Site Scripting (XSS)](/fr/docs/Glossary/Cross-site_scripting)

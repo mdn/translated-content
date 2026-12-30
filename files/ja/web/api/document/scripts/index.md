@@ -3,12 +3,12 @@ title: "Document: scripts プロパティ"
 short-title: scripts
 slug: Web/API/Document/scripts
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-**`scripts`** は {{domxref("Document")}} インターフェイスのプロパティで、文書中の {{HTMLElement("script")}} 要素のリストを返します。返されるオブジェクトは単一の {{domxref("HTMLCollection")}} オブジェクトです。
+**`scripts`** は {{domxref("Document")}} インターフェイスの読み取り専用プロパティで、文書中の {{HTMLElement("script")}} 要素のリストを返します。返されるオブジェクトは単一の {{domxref("HTMLCollection")}} オブジェクトです。
 
 ## 値
 

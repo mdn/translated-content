@@ -3,7 +3,7 @@ title: String.prototype.toWellFormed()
 short-title: toWellFormed()
 slug: Web/JavaScript/Reference/Global_Objects/String/toWellFormed
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`toWellFormed()`** は {{jsxref("String")}} 値のメソッドで、この文字列のすべての[孤立サロゲート](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_文字、unicode_コードポイント、書記素クラスター)を Unicode 置換文字 U+FFFD に置き換えた文字列を返します。
@@ -20,7 +20,7 @@ toWellFormed()
 
 ### 返値
 
-この文字列のコピーで、孤立サロゲートをすべて Unicode 置換文字 U+FFFD に置き換えた新しい文字列です。 もし `str` が[整形式](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/isWellFormed) であれば、やはり新しい文字列が返されます（基本的には `str` のコピーです）。
+この文字列のコピーで、孤立サロゲートをすべて Unicode 置換文字 U+FFFD に置き換えた新しい文字列です。もし `str` が[整形式](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/isWellFormed)であれば、やはり新しい文字列が返されます（基本的には `str` のコピーです）。
 
 ## 解説
 
@@ -50,7 +50,7 @@ const strings = [
 for (const str of strings) {
   console.log(str.toWellFormed());
 }
-// Logs:
+// 出力:
 // "ab�"
 // "ab�c"
 // "�ab"
@@ -85,7 +85,7 @@ console.log(encodeURI(illFormed.toWellFormed())); // "https://example.com/search
 
 ## 関連情報
 
-- [`String.prototype.toWellFormed` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#well-formed-unicode-strings)
+- [`String.prototype.toWellFormed` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.toWellFormed` のポリフィル](https://www.npmjs.com/package/string.prototype.towellformed)
 - {{jsxref("String.prototype.isWellFormed()")}}
 - {{jsxref("String.prototype.normalize()")}}

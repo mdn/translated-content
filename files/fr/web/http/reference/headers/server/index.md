@@ -3,7 +3,7 @@ title: En-tête Server
 short-title: Server
 slug: Web/HTTP/Reference/Headers/Server
 l10n:
-  sourceCommit: 13ef67a4ffbdb929415dfa1b3d65ab1aa9ebe5da
+  sourceCommit: a4ff34eef85ccb654c5c3af7974caba396e8adcf
 ---
 
 {{Glossary("response header", "L'en-tête de réponse")}} HTTP **`Server`** décrit le logiciel utilisé par le serveur d'origine qui a traité la requête et généré une réponse.
@@ -57,4 +57,4 @@ Server: Apache/2.4.1 (Unix)
 
 - L'en-tête {{HTTPHeader("Allow")}}
 - [L'observatoire HTTP](/fr/observatory)
-- [Prévenir la divulgation d'informations avec les en-têtes HTTP <sup>(angl.)</sup>](https://owasp.github.io/www-project-secure-headers/best-practices/#prevent-information-disclosure-via-http-headers) - Projet de sécurité des en-têtes OWASP
+- [Prévenir la divulgation d'informations avec les en-têtes HTTP <sup>(angl.)</sup>](https://secure-headers-project.owasp.org/best-practices/#prevent-information-disclosure-via-http-headers) - Projet de sécurité des en-têtes OWASP

@@ -72,7 +72,7 @@ Pour les envois de formulaire, le jeton CSRF est généralement inclus dans un c
 
 Pour une API JavaScript comme `fetch()`, le jeton peut être placé dans un cookie ou intégré à la page, puis JavaScript extrait la valeur et l'envoie dans un en‑tête supplémentaire.
 
-Les cadriciels web modernes proposent généralement une prise en charge intégrée des jetons CSRF&nbsp;: par exemple, [Django <sup>(angl.)</sup>](https://www.djangoproject.com/) permet de protéger les formulaires à l'aide de la balise [`csrf_token` <sup>(angl.)</sup>](https://docs.djangoproject.com/en/stable/ref/csrf/). Cette balise génère un champ de formulaire caché supplémentaire contenant le jeton, que le cadriciel vérifie ensuite côté serveur.
+Les cadriciels (<i lang="en">fameworks</i> en anglais) web modernes proposent généralement une prise en charge intégrée des jetons CSRF&nbsp;: par exemple, [Django <sup>(angl.)</sup>](https://www.djangoproject.com/) permet de protéger les formulaires à l'aide de la balise [`csrf_token` <sup>(angl.)</sup>](https://docs.djangoproject.com/en/stable/ref/csrf/). Cette balise génère un champ de formulaire caché supplémentaire contenant le jeton, que le cadriciel vérifie ensuite côté serveur.
 
 Pour tirer parti de cette protection, vous devez comprendre tous les endroits de votre site où vous utilisez des requêtes HTTP modifiant l'état et vous assurer d'utiliser la défense fournie par votre cadriciel choisi.
 

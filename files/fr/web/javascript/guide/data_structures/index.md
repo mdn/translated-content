@@ -41,7 +41,7 @@ Un booléen représente le résultat d'une assertion logique et peut avoir deux 
 
 ### Le type nul
 
-Le type nul ne possède qu'une valeur&nbsp;: `null`. Voir [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) et [la page du glossaire](/fr/docs/Glossary/Null) pour plus d'informations.
+Le type nul ne possède qu'une valeur&nbsp;: `null`. Voir {{JSxRef("null")}} et [la page du glossaire](/fr/docs/Glossary/Null) pour plus d'informations.
 
 ### Le type indéfini
 

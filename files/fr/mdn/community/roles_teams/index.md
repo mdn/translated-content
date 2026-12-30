@@ -3,7 +3,7 @@ title: MDN Web Docs les rôles et les équipes
 short-title: Rôles et équipes
 slug: MDN/Community/Roles_teams
 l10n:
-  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
+  sourceCommit: 98e7116b463d915a006f9e7211f56b1a29b66fb0
 ---
 
 Le succès et la croissance du projet MDN Web Docs sont en grande partie dus à notre communauté de contributeur·ice·s. Certain·e·s contributeur·ice·s consacrent une partie de leur temps pour aider aux tâches quotidiennes liées à MDN Web Docs. Les modifications du site, y compris les tâches de maintenance, sont réalisées par des employé·e·s, des prestataires et un réseau de partenaires, tous·tes engagé·e·s pour la santé, la croissance et la maintenance de MDN Web Docs. Le projet s'appuie fortement sur les [rôles](#roles) et les [équipes](#equipes) de [l'organisation MDN sur GitHub <sup>(angl.)</sup>](https://github.com/mdn) pour gérer et intégrer les changements de ces différents groupes. La liste des membres actuels de l'organisation est disponible sur [github.com/orgs/mdn <sup>(angl.)</sup>](https://github.com/orgs/mdn/people).
@@ -287,15 +287,16 @@ Nous gérons les équipes à l'aide de la fonctionnalité [équipes GitHub](http
 
 Les équipes de [l'organisation MDN sur GitHub <sup>(angl.)</sup>](https://github.com/orgs/mdn/teams) incluent&nbsp;:
 
-- `@Core`&nbsp;: équipe principale MDN Web Docs
+- `@mdn-team`&nbsp;: équipe principale MDN Web Docs
 - `@mdn-community-engagement`&nbsp;: personnes responsables de l'engagement communautaire sur nos dépôts
 - `@mdn-product`&nbsp;: personnes responsables du produit MDN Plus
 - `@localization-team-leads`&nbsp;: responsables des équipes de localisation
 - `@OWD`&nbsp;: contributeur·ice·s de l'organisation à but non lucratif Open Web Docs
 - `@sre`&nbsp;: ingénieur·e·s fiabilité du site MDN Web Docs
-- `@content`&nbsp;: équipe principale de relecture du contenu MDN Web Docs
-  - Il existe des sous-équipes pour chaque domaine (accessibilité, modules complémentaires, CSS, HTML, HTTP, JavaScript, SVG, Web API, WebAssembly). Par exemple, `@content-css` et `@content-svg`.
-  - Il existe aussi des sous-équipes pour chaque langue (portugais brésilien, chinois, français, japonais, coréen, russe, espagnol). Par exemple, `@content-fr` et `@content-ko`.
+- `@content-reviewers`&nbsp;: équipe principale de relecture du contenu MDN Web Docs
+  - Il existe des sous-équipes pour chaque domaine (accessibilité, modules complémentaires, CSS, HTML, HTTP, JavaScript, Learn, MathML, Web API, WebAssembly). Par exemple, `@css` et `@web-api`.
+- `@localization`&nbsp;: équipe de soutien pour nos efforts de localisation
+  - Il existe une sous-équipe pour chaque langue&nbsp;: allemand, chinois, coréen, espagnol, français, italien, japonais, portugais brésilien et russe. Par exemple, `@fr-content` et `@ko-content`.
 
 Pour devenir membre d'une équipe, vous devez&nbsp;:
 

@@ -181,7 +181,7 @@ Les deux ensembles de rayures ci-dessous sont floutés de la même manière, et 
 
 {{EmbedLiveSample("Interpoler la couleur", "100%", 150)}}
 
-## Les primitives de filtre
+## Éléments de primitives de filtre
 
 Il existe environ vingt éléments `fe*`. Les regrouper en fonction de ce qu'ils font facilite la recherche de celui dont un effet a besoin&nbsp;:
 
@@ -194,7 +194,7 @@ Il existe environ vingt éléments `fe*`. Les regrouper en fonction de ce qu'ils
 
 `feImage` peut référencer une image externe ou un élément du même document, mais la seconde forme n'est pas prise en charge partout. Voir le [tableau de compatibilité des navigateurs](/fr/docs/Web/SVG/Reference/Element/feImage#compatibilité_des_navigateurs) pour `feImage`.
 
-La page propre à chaque élément documente les attributs qui le contrôlent, et la section [primitives de filtre](/fr/docs/Web/SVG/Reference/Element#éléments_primitives_de_filtre) de la référence des éléments contient la liste complète.
+La page propre à chaque élément documente les attributs qui le contrôlent, et la section [primitives de filtre](/fr/docs/Web/SVG/Reference/Element#éléments_de_primitives_de_filtre) de la référence des éléments contient la liste complète.
 
 ## Recettes
 
@@ -347,7 +347,7 @@ Le choix n'est pas exclusif&nbsp;: la propriété accepte une liste séparée pa
 
 - {{SVGElement("filter")}}&nbsp;: l'élément qui définit un filtre
 - {{SVGAttr("in")}}, {{SVGAttr("result")}}, {{SVGAttr("color-interpolation-filters")}}&nbsp;: les attributs qui relient les étapes d'un filtre
-- [Les éléments primitifs de filtre](/fr/docs/Web/SVG/Reference/Element#filter_primitive_elements)&nbsp;: référence pour les éléments `fe*`
+- [Les éléments de primitives de filtre](/fr/docs/Web/SVG/Reference/Element#éléments_primitives_de_filtre)&nbsp;: référence pour les éléments `fe*`
 - {{CSSxRef("filter")}}&nbsp;: la propriété CSS qui applique un filtre à SVG ou HTML
 - [Utiliser les effets de filtre](/fr/docs/Web/CSS/Guides/Filter_effects/Using)&nbsp;: guide CSS des fonctions de filtre
 - [Les effets de filtre](/fr/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)&nbsp;: chapitre sur les filtres du tutoriel SVG

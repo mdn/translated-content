@@ -113,5 +113,5 @@ console.log(tony);
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("Recursion", "Récursion")}}
+- L'entrée du glossaire {{Glossary("Recursion", "Récursion")}}
 - [Les fonctions récursives](/fr/docs/Web/JavaScript/Guide/Functions#la_récursivité)

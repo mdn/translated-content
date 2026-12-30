@@ -8,11 +8,11 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`formTarget`** de l'interface {{DOMxRef("HTMLInputElement")}} correspond à l'onglet, la fenêtre ou l'iframe où la réponse du {{HTMLElement("form")}} soumis doit s'afficher. Elle reflète la valeur de l'attribut [`formtarget`](/fr/docs/Web/HTML/Reference/Elements/input#formtarget) de l'élément HTML {{HTMLElement("input")}}.
+La propriété **`formTarget`** de l'interface {{DOMxRef("HTMLInputElement")}} correspond à l'onglet, la fenêtre ou l'iframe où la réponse du {{HTMLElement("form")}} envoyée doit s'afficher. Elle reflète la valeur de l'attribut [`formtarget`](/fr/docs/Web/HTML/Reference/Elements/input#formtarget) de l'élément HTML {{HTMLElement("input")}}.
 
 Cette propriété n'est valide que pour les éléments `<input>` de type [`submit`](/fr/docs/Web/HTML/Reference/Elements/input/submit) et [`image`](/fr/docs/Web/HTML/Reference/Elements/input/image).
 
-Sa valeur remplace la propriété {{DOMxRef("HTMLFormElement.target", "target")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est soumis via le champ de saisie. Cette propriété peut être lue ou modifiée. Si elle n'est pas définie, la valeur est une chaîne vide (`""`).
+Sa valeur remplace la propriété {{DOMxRef("HTMLFormElement.target", "target")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est envoyé par le champ de saisie. Cette propriété peut être lue ou modifiée. Si elle n'est pas définie, la valeur est une chaîne de caractères vide (`""`).
 
 ## Valeur
 

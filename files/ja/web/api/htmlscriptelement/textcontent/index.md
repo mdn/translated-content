@@ -3,7 +3,7 @@ title: "HTMLScriptElement: textContent プロパティ"
 short-title: textContent
 slug: Web/API/HTMLScriptElement/textContent
 l10n:
-  sourceCommit: 051d02b402b7f76c2078b12283aa18318c34c38b
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{APIRef("DOM")}}
@@ -15,7 +15,7 @@ l10n:
 > このリスクを軽減するには、文字列の代わりに常に {{domxref("TrustedScript")}} オブジェクトを割り当て、[信頼型の適用](/ja/docs/Web/API/Trusted_Types_API#csp_を使用した信頼型の強制)を行うようにしてください。
 > 詳しくは、[セキュリティの注意事項](#セキュリティの注意事項)を参照してください。
 
-**`innerText`** は {{domxref("HTMLScriptElement")}} インターフェイスのプロパティで、{{HTMLElement("script")}} 要素のインラインテキストコンテンツを表します。
+**`textContent`** は {{domxref("HTMLScriptElement")}} インターフェイスのプロパティで、{{HTMLElement("script")}} 要素のインラインテキストコンテンツを表します。
 その動作は、{{domxref("HTMLScriptElement.text","text")}} および {{domxref("HTMLScriptElement.innerText","innerText")}} プロパティと同様です。
 
 ## 値
@@ -26,7 +26,7 @@ l10n:
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : [信頼型](/ja/docs/Web/API/Trusted_Types_API)が [CSP によって強制されている](/ja/docs/Web/API/Trusted_Types_API#csp_を使用した信頼型の強制)場合で、かつデフォルトのポリシーが定義されていないときに、プロパティが文字列に設定されると、この例外が発生します。
 
 ## 解説

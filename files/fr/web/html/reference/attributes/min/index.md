@@ -69,7 +69,7 @@ Cet attribut est valable pour les types de saisie suivants&nbsp;: `{{HTMLElement
 </table>
 
 > [!NOTE]
-> Lorsque les données saisies par l'utilisateur·ice ne respectent pas la valeur minimale définie, la valeur est considérée comme non valide dans la validation des contraintes et correspondra aux pseudo-classes {{CSSxRef(":invalid")}} et {{CSSxRef(":out-of-range")}}.
+> Lorsque les données saisies par l'utilisateur·ice ne respectent pas la valeur minimale définie, la valeur est considérée comme non valide dans la validation des contraintes et correspond aux pseudo-classes {{CSSxRef(":invalid")}} et {{CSSxRef(":out-of-range")}}.
 
 Voir la [validation côté client](/fr/docs/Web/HTML/Guides/Constraint_validation) et {{DOMxRef("ValidityState.rangeUnderflow", "rangeUnderflow")}} pour plus d'informations.
 
@@ -111,13 +111,13 @@ input:invalid {
 }
 ```
 
-Nous définissons ensuite une entrée avec une valeur minimale de 7,2, en omettant l'attribut « step », qui a la valeur 1 par défaut.
+Nous définissons ensuite une entrée avec une valeur minimale de 7,2, en omettant l'attribut `step`, qui a la valeur 1 par défaut.
 
 ```html
 <input id="myNumber" name="myNumber" type="number" min="7.2" value="8" />
 ```
 
-Comme `step` a pour valeur 1 par défaut, les valeurs valides comprennent `7,2`, `8,2`, `9,2`, et ainsi de suite. La valeur 8 n'est pas valide. Comme nous avons inclus une valeur non valide, les navigateurs compatibles afficheront la valeur comme non valide.
+Comme `step` a pour valeur 1 par défaut, les valeurs valides comprennent `7,2`, `8,2`, `9,2`, et ainsi de suite. La valeur 8 n'est pas valide. Comme nous avons inclus une valeur non valide, les navigateurs compatibles affichent la valeur comme non valide.
 
 {{EmbedLiveSample("Impact sur `step`", 200, 55)}}
 

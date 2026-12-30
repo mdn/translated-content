@@ -336,7 +336,7 @@ section {
 
 ## flex-flow 简写
 
-到这里，应当注意到存在 {{cssxref("flex-direction")}} 和 {{cssxref("flex-wrap")}} 的的简写形式：{{cssxref("flex-flow")}}。比如，你可以将
+到这里，应当注意到存在 {{cssxref("flex-direction")}} 和 {{cssxref("flex-wrap")}} 的简写形式：{{cssxref("flex-flow")}}。比如，你可以将
 
 ```css
 flex-direction: row;

@@ -16,19 +16,19 @@ Elle reflète la valeur de l'attribut HTML universel [`virtualkeyboardpolicy`](/
 
 Une valeur énumérée&nbsp;; les valeurs possibles sont&nbsp;:
 
-- `"auto"` ou une chaîne vide (`""`)
+- `"auto"` ou une chaîne de caractères vide (`""`)
   - : Le navigateur affiche automatiquement le clavier virtuel lorsque l'utilisateur·ice appuie ou sélectionne l'élément.
 - `"manual"`
   - : Le navigateur n'affiche pas automatiquement le clavier virtuel&nbsp;: l'affichage/masquage du clavier virtuel est géré manuellement par le script.
 
 ## Exemples
 
-L'exemple suivant montre comment contrôler le comportement du clavier virtuel à l'écran via un script&nbsp;:
+L'exemple suivant montre comment contrôler le comportement du clavier virtuel à l'écran avec un script&nbsp;:
 
 ```js
 const element = document.querySelector("input");
 
-// le comportement du clavier virtuel à l'écran sera contrôlé manuellement par le script
+// le comportement du clavier virtuel à l'écran est contrôlé manuellement par le script
 element.virtualKeyboardPolicy = "manual";
 ```
 

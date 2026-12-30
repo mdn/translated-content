@@ -1,11 +1,12 @@
 ---
-title: scroll-padding-left
+title: "`scroll-padding-left` プロパティ"
+short-title: scroll-padding-left
 slug: Web/CSS/Reference/Properties/scroll-padding-left
 l10n:
-  sourceCommit: a14f56b06eabf3b182ae4bc0e02634a8ccc01f20
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-`scroll-padding-left` プロパティは、スクロールポートの*最適表示領域*の左のオフセットを定義します。ユーザーのビュー内でものを配置するためのターゲット領域として使用される領域です。これにより、他のコンテンツ（固定位置のツールバーやサイドバーなど）によって隠されているスクロールポートの領域を除外したり、単にターゲット要素とスクロールポートの端との間により多くの余裕を持たせたりすることができます。
+`scroll-padding-left` プロパティは、スクロールポートの最適表示領域の左端のオフセットを定義します。この領域は、ユーザーの表示範囲内に要素を配置するためのターゲット領域として使われます。このプロパティにより、他のコンテンツ（固定位置のツールバーやサイドバーなど）で隠されるスクロールポートの領域を除外したり、ターゲット要素とスクロールポートの端との間に余裕を持たせたりできます。
 
 {{InteractiveExample("CSS デモ: scroll-padding-left")}}
 
@@ -117,4 +118,4 @@ scroll-padding-left: unset;
 ## 関連情報
 
 - [CSS スクロールスナップ](/ja/docs/Web/CSS/Guides/Scroll_snap)モジュール
-- [Well-controlled scrolling with CSS scroll snap](https://web.dev/articles/css-scroll-snap)
+- [Well-controlled scrolling with CSS scroll snap](https://web.dev/articles/css-scroll-snap)<sup>(英語)</sup> - web.dev (2018)

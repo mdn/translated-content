@@ -1,8 +1,9 @@
 ---
-title: <time>
+title: "`<time>` データ型"
+short-title: <time>
 slug: Web/CSS/Reference/Values/time
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
 **`<time>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、時間の値を秒単位またはミリ秒単位で表現します。これは {{cssxref("animation")}} や {{cssxref("transition")}} および関連するプロパティで使用されています。
@@ -28,21 +29,21 @@ l10n:
 
 ### 有効な時間
 
-```
+```plain example-good
 12s         正の整数
 -456ms      負の整数
 4.3ms       整数でない数値
-14mS        単位では大文字小文字が区別されませんが、大文字は推奨されません。
-+0s         先導する + と単位を伴うゼロです
--0ms        先導する - と単位を伴うゼロです
+14mS        単位では大文字小文字が区別されないが、大文字は非推奨
++0s         先頭に + と単位を付けたゼロ
+-0ms        先頭に - と単位を付けたゼロ
 ```
 
 ### 無効な時間
 
 ```plain example-bad
-0           単位なしのゼロは <length> では使えますが、他のすべての単位では無効です。
-12.0        これは <number> であり、 <time> ではありません。単位が必須です。
-7 ms        数値と単位との間に空白を置いてはいけません。
+0           単位のないゼロは <length> では使えるが、<time> では無効。
+12.0        これは <number> であり、 <time> ではない。単位が必須。
+7 ms        数値と単位との間に空白を置いてはいけない。
 ```
 
 ## 仕様書

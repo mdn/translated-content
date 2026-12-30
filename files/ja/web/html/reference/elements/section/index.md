@@ -1,8 +1,9 @@
 ---
-title: "<section>: 汎用セクション要素"
+title: "`<section>` 汎用セクション要素"
+short-title: <section>
 slug: Web/HTML/Reference/Elements/section
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
 ---
 
 **`<section>`** は [HTML](/ja/docs/Web/HTML) の要素で、文書の自立した一般的なセクション（区間）を表します。そのセクションを表現するより意味的に具体的な要素がない場合に使用します。少数の例外を除いて、セクションには見出しを置いてください。

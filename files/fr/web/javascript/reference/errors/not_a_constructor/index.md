@@ -100,5 +100,5 @@ function rejectAlways() {
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("constructor")}}
+- L'entrée du glossaire {{Glossary("constructor")}}
 - L'opérateur {{JSxRef("new")}}

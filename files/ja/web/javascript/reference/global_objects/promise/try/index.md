@@ -3,10 +3,10 @@ title: Promise.try()
 short-title: try()
 slug: Web/JavaScript/Reference/Global_Objects/Promise/try
 l10n:
-  sourceCommit: a6a2daec3965d85ef6dfc06cfd3507c1b2f886e2
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`Promise.try()`** 静的メソッドは、あらゆる種類のコールバック（復帰か例外か、同期的か非同期的にかかわらず）を受け取り、その結果を {{jsxref("Promise")}} に変換します。
+**`Promise.try()`** 静的メソッドは、あらゆる種類のコールバック（値を返すかエラーを発生させるか、同期的か非同期的かにかかわらず）を受け取り、その結果を {{jsxref("Promise")}} に[解決](/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve)します。
 
 ## 構文
 
@@ -34,7 +34,7 @@ Promise.try(func, arg1, arg2, /* …, */ argN)
 
 ## 解説
 
-コールバックを受け取る API もあります。 コールバックは同期または非同期のどちらでも可能です。 結果をプロミスでラップすることで、すべてを統一的に処理したい場合、最もわかりやすい方法は、{{jsxref("Promise/resolve", "Promise.resolve(func())")}} でしょう。 問題は、`func()` で同期的にエラーが発生した場合、このエラーが補足されず、拒否されたプロミスに変換されないことです。
+コールバックを受け取る API もあります。コールバックは同期または非同期のどちらでも可能です。結果をプロミスでラップすることで、すべてを統一的に処理したい場合、最も簡単な方法は、{{jsxref("Promise/resolve", "Promise.resolve(func())")}} でしょう。問題は、`func()` で同期的にエラーが発生した場合、このエラーが捕捉されず、拒否されたプロミスに変換されないことです。
 
 この式を `try...catch` で囲むことが可能です。
 
@@ -63,9 +63,6 @@ new Promise((resolve) => resolve(func()));
 Promise.try(func);
 ```
 
-> [!NOTE]
-> `Promise.try()` は当初、`new Promise()` と同様に、無条件に新しいプロミスを作成するように仕様化され、実装されていましたが、現在はそうではなくなりました。詳細は[ブラウザーの互換性](#ブラウザーの互換性)を参照してください。
-
 なお、`Promise.try()` はこれと非常に似ていますが、同等ではありません。
 
 ```js
@@ -90,7 +87,7 @@ Promise.try(func, arg1, arg2);
 
 これらは同等ですが、後者は余分なクロージャの作成を避け、より効率的です。
 
-`Promise.try()` は汎用的であり、サブクラス化に対応しています。つまり、`Promise` のサブクラスに対して呼び出すことができ、その結果にはそのサブクラスの型のプロミスが含まれます。これを行うには、サブクラスのコンストラクターが [`Promise()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise) コンストラクターと同じシグネチャを実装している必要があります。つまり、`resolve` および `reject` コールバックを引数として呼び出すことができる単一の `executor` 関数を受け入れる必要があります。
+`Promise.try()` は汎用的であり、サブクラス化に対応しています。つまり、`Promise` のサブクラスに対して呼び出すことができ、その結果にはそのサブクラスの型のプロミスが含まれます。これを行うには、サブクラスのコンストラクターが [`Promise()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise) コンストラクターと同じ呼び出し形式を実装している必要があります。つまり、`resolve` および `reject` コールバックを引数として呼び出すことができる単一の `executor` 関数を受け入れる必要があります。
 
 ## 例
 
@@ -136,7 +133,7 @@ async function doSomething(action) {
 
 ### Promise 以外のコンストラクターにおける try() の呼び出し
 
-`Promise.try()` は汎用メソッドです。これは、`Promise()` コンストラクターと同じシグネチャを実装する任意のコンストラクターで呼び出すことができます。
+`Promise.try()` は汎用メソッドです。これは、`Promise()` コンストラクターと同じ呼び出し形式を実装する任意のコンストラクターで呼び出すことができます。
 
 以下は、実際の `Promise.try()` にやや忠実な近似表現です（ただし、やはりこれはポリフィルとして使用すべきではありません）。
 
@@ -178,7 +175,7 @@ const p2 = NotPromise.try(() => {
   throw new Error("oops");
 });
 // 出力: Rejected Error: oops
-// p は NotPromise インスタンス
+// p2 は NotPromise インスタンス
 ```
 
 ## 仕様書
@@ -191,7 +188,7 @@ const p2 = NotPromise.try(() => {
 
 ## 関連情報
 
-- [`Promise.try` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#promisetry)
+- [`Promise.try` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/promise)
 - [es-shims による `Promise.try` のポリフィル](https://www.npmjs.com/package/promise.try)
 - [プロミスの使用](/ja/docs/Web/JavaScript/Guide/Using_promises)ガイド
 - {{jsxref("Promise")}}

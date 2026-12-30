@@ -3,7 +3,7 @@ title: MathML の属性値
 short-title: 属性値
 slug: Web/MathML/Reference/Values
 l10n:
-  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
+  sourceCommit: 8f0171397993605739530a8d32f24a804d06f882
 ---
 
 ## MathML 固有の型

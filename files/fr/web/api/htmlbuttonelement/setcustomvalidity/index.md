@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La méthode **`setCustomValidity()`** de l'interface {{DOMxRef("HTMLButtonElement")}} définit le message de validité personnalisé pour l'élément HTML {{HTMLElement("button")}}. Utilisez la chaîne vide pour indiquer que l'élément n'a _pas_ d'erreur de validité personnalisée.
+La méthode **`setCustomValidity()`** de l'interface {{DOMxRef("HTMLButtonElement")}} définit le message de validité personnalisé pour l'élément HTML {{HTMLElement("button")}}. Utilisez la chaîne de caractères vide pour indiquer que l'élément n'a _pas_ d'erreur de validité personnalisée.
 
 ## Syntaxe
 
@@ -19,7 +19,7 @@ setCustomValidity(string)
 ### Paramètres
 
 - `string`
-  - : La chaîne de caractères contenant le message d'erreur. La chaîne vide supprime toute erreur de validité personnalisée.
+  - : La chaîne de caractères contenant le message d'erreur. La chaîne de caractères vide supprime toute erreur de validité personnalisée.
 
 ### Valeur de retour
 

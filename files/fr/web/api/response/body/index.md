@@ -12,7 +12,7 @@ La propriété en lecture seule **`body`** de l'interface {{DOMxRef("Response")}
 
 ## Valeur
 
-Un {{DOMxRef("ReadableStream")}}, ou [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) pour tout objet `Response` [créé](/fr/docs/Web/API/Response/Response) avec une propriété [`body`](/fr/docs/Web/API/Response/Response#body) nulle, ou pour toute [réponse HTTP](/fr/docs/Web/HTTP/Guides/Messages#réponses_http) réelle qui n'a pas de [corps](/fr/docs/Web/HTTP/Guides/Messages#corps_de_la_réponse).
+Un {{DOMxRef("ReadableStream")}}, ou {{JSxRef("null")}} pour tout objet `Response` [créé](/fr/docs/Web/API/Response/Response) avec une propriété [`body`](/fr/docs/Web/API/Response/Response#body) nulle, ou pour toute [réponse HTTP](/fr/docs/Web/HTTP/Guides/Messages#réponses_http) réelle qui n'a pas de [corps](/fr/docs/Web/HTTP/Guides/Messages#corps_de_la_réponse).
 
 Le flux est un [flux d'octets lisible](/fr/docs/Web/API/Streams_API/Using_readable_byte_streams), qui prend en charge la lecture sans copie à l'aide d'un {{DOMxRef("ReadableStreamBYOBReader")}}.
 

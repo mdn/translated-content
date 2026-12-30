@@ -3,7 +3,7 @@ title: Uint8Array.prototype.setFromBase64()
 short-title: setFromBase64()
 slug: Web/JavaScript/Reference/Global_Objects/Uint8Array/setFromBase64
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`setFromBase64()`** は {{jsxref("Uint8Array")}} インスタンスのメソッドで、この `Uint8Array` オブジェクトに [base64](/ja/docs/Glossary/Base64) エンコードされた文字列のバイト列を格納し、読み込んだバイト数と書き込んだバイト数を示すオブジェクトを返します。
@@ -132,7 +132,7 @@ console.log(decoder.decode(""));
 
 ## 関連情報
 
-- [`Uint8Array.prototype.setFromBase64` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#uint8array-to--from-base64-and-hex)
+- [`Uint8Array.prototype.setFromBase64` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [es-shims による `Uint8Array.prototype.setFromBase64` のポリフィル](https://www.npmjs.com/package/es-arraybuffer-base64)
 - {{jsxref("Uint8Array")}}
 - {{jsxref("Uint8Array.fromBase64()")}}

@@ -26,20 +26,20 @@ l10n:
     <tr>
       <th scope="row">通路 1</th>
       <td tabindex="0">
-        <button id="1a" tabindex="-1">1A</button>
+        <button id="btn-1a" tabindex="-1">1A</button>
       </td>
       <td tabindex="-1">
-        <button id="1b" tabindex="-1">1B</button>
+        <button id="btn-1b" tabindex="-1">1B</button>
       </td>
       <!-- その他の列 -->
     </tr>
     <tr>
       <th scope="row">通路 2</th>
       <td tabindex="-1">
-        <button id="2a" tabindex="-1">2A</button>
+        <button id="btn-2a" tabindex="-1">2A</button>
       </td>
       <td tabindex="-1">
-        <button id="2b" tabindex="-1">2B</button>
+        <button id="btn-2b" tabindex="-1">2B</button>
       </td>
       <!-- その他の列 -->
     </tr>

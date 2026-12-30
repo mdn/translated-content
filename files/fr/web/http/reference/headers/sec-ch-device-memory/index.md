@@ -3,10 +3,10 @@ title: En-tête Sec-CH-Device-Memory
 short-title: Sec-CH-Device-Memory
 slug: Web/HTTP/Reference/Headers/Sec-CH-Device-Memory
 l10n:
-  sourceCommit: b304d8d3c870fba028df550a51f5b4258ab3ac08
+  sourceCommit: 076ee5b53d5e933e7fc2fd5eff68304f9691148e
 ---
 
-{{SecureContext_Header}}{{SeeCompatTable}}
+{{SecureContext_Header}}{{SeeCompatTable}}{{Non-standard_Header}}
 
 {{Glossary("request header", "L'en-tête de requête")}} HTTP **`Sec-CH-Device-Memory`** est utilisé dans les [indices client pour les appareils](/fr/docs/Web/HTTP/Guides/Client_hints#indications_du_client_sur_lappareil) pour indiquer la quantité approximative de RAM disponible sur l'appareil client, en gigaoctets.
 L'en-tête fait partie de {{DOMxRef("Device Memory API", "l'API Device Memory", "", "nocode")}}.

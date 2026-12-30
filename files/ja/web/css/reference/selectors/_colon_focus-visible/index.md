@@ -1,11 +1,14 @@
 ---
-title: :focus-visible
+title: "`:focus-visible` 擬似クラス"
+short-title: :focus-visible
 slug: Web/CSS/Reference/Selectors/:focus-visible
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: c6309d2f8bbdaf08095d8c2cc8bb9c16b6a94acc
 ---
 
-**`:focus-visible`** 擬似クラスは、要素が {{CSSxRef(":focus")}} 擬似クラスに一致している時で、{{glossary("User Agent", "ユーザーエージェント")}}が要素にフォーカスを明示するべきであると推測的に判断した場合に適用されます。（多くのブラウザーではこの場合、既定で「フォーカスリング」を表示します。）
+**`:focus-visible`** は、要素が {{CSSxRef(":focus")}} 擬似クラスに一致し、{{glossary("User Agent", "ユーザーエージェント")}}がヒューリスティックに基づいて、その要素のフォーカスを視覚的に示すべきだと判断した場合に適用されます。（多くのブラウザーではこの場合、デフォルトで「フォーカスリング」を表示します。）
+
+このセレクターは、ユーザーの入力方法（マウスなのかキーボードなのか）によって異なるフォーカス表示を提供したい場合に便利です。
 
 {{InteractiveExample("CSS デモ: :focus-visible", "tabbed-shorter")}}
 
@@ -28,22 +31,18 @@ select:focus-visible {
 ```
 
 ```html interactive-example
-<form>
-  <p>どの風味をご注文されますか？</p>
-  <label>氏名: <input name="firstName" type="text" /></label>
-  <label
-    >風味:
-    <select name="flavor">
-      <option>さくらんぼ</option>
-      <option>緑茶</option>
-      <option>ムーストラック</option>
-      <option>ミントチップ</option>
-    </select>
-  </label>
-</form>
+<p>どの風味をご注文されますか？</p>
+<label>氏名: <input name="firstName" type="text" /></label>
+<label
+  >風味:
+  <select name="flavor">
+    <option>さくらんぼ</option>
+    <option>緑茶</option>
+    <option>ムーストラック</option>
+    <option>ミントチップ</option>
+  </select>
+</label>
 ```
-
-このセレクターは、ユーザーの入力方法（マウスなのかキーボードなのか）によって異なるフォーカス表示を提供したい場合に便利です。
 
 ## 構文
 
@@ -118,41 +117,6 @@ button {
 これは、 `:focus-visible` によって、デザイナーがフォーカスリングをいつ示すべきかを決定する際に、ブラウザーのロジックに従うことができることを示しています。
 
 {{EmbedLiveSample("Comparing :focus and :focus-visible", "100%", 300)}}
-
-### :focus の代替の適用
-
-もしコードを `:focus-visible` に対応していない古いブラウザーで動作させる必要がある場合は、 `:focus-visible` の対応を {{cssxref("@supports")}} で調べ、同じフォーカススタイル設定を `:focus` ルールの中で繰り返してください。なお、 `:focus` に何も指定しなくても、古いブラウザーでは単にネイティブの輪郭線が表示されます。
-
-```html-nolint
-<button class="button with-fallback" type="button">代替のあるボタン</button>
-<button class="button without-fallback" type="button">
-  代替のないボタン
-</button>
-```
-
-```css
-.button {
-  margin: 10px;
-  border: 2px solid darkgray;
-  border-radius: 4px;
-}
-
-.button:focus-visible {
-  /* :focus-visible に対応している場合、フォーカスを描画 */
-  outline: 3px solid deepskyblue;
-  outline-offset: 3px;
-}
-
-@supports not selector(:focus-visible) {
-  .button.with-fallback:focus {
-    /* :focus-visible に対応していないブラウザー向けの代替 */
-    outline: 3px solid deepskyblue;
-    outline-offset: 3px;
-  }
-}
-```
-
-{{EmbedLiveSample("Selectively_showing_the_focus_indicator", "100%", 72)}}
 
 ## 仕様書
 

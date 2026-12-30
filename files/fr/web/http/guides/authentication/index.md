@@ -30,7 +30,7 @@ Les informations contenues dans les en-têtes et leur mode de codage changent be
 ### Authentification par procuration
 
 Le même mécanisme de défi-réponse peut être utilisé pour _l'authentification par procuration_.
-Comme l'authentification des ressources et l'authentification par procuration peuvent coexister, un autre jeu d'en-têtes et de codes de réponse est nécessaire. Dans le cas des proxys, le code de statut de défi est {{HTTPStatus(407, "407 Proxy Authentication Required")}}, l'en-tête de réponse {{HTTPHeader("Proxy-Authenticate")}} contient au moins un défi applicable au mandataire, et l'en-tête de requête {{HTTPHeader("Proxy-Authorization")}} est utilisé pour fournir les informations d'identification au serveur mandataire.
+Comme l'authentification des ressources et l'authentification par procuration peuvent coexister, un autre jeu d'en-têtes et de codes de réponse est nécessaire. Dans le cas des mandataires, le code de statut de défi est {{HTTPStatus(407, "407 Proxy Authentication Required")}}, l'en-tête de réponse {{HTTPHeader("Proxy-Authenticate")}} contient au moins un défi applicable au mandataire, et l'en-tête de requête {{HTTPHeader("Proxy-Authorization")}} est utilisé pour fournir les informations d'identification au serveur mandataire.
 
 ### Accès interdit
 

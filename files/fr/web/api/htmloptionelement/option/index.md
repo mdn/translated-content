@@ -23,7 +23,7 @@ new Option(text, value, defaultSelected, selected)
 ### Paramètres
 
 - `text` {{Optional_Inline}}
-  - : Une chaîne de caractères représentant le contenu de l'élément, c'est-à-dire le texte affiché. Si ce paramètre n'est pas défini, la valeur par défaut sera `""` (chaîne vide).
+  - : Une chaîne de caractères représentant le contenu de l'élément, c'est-à-dire le texte affiché. Si ce paramètre n'est pas défini, la valeur par défaut sera `""` (chaîne de caractères vide).
 - `value` {{Optional_Inline}}
   - : Une chaîne de caractères représentant la valeur de {{DOMxRef("HTMLOptionElement")}}, c'est-à-dire l'attribut HTML `value` de l'élément {{HTMLElement("option")}}. Si ce paramètre n'est pas défini, la valeur de `text` est utilisée comme valeur, par exemple pour la valeur de l'élément {{HTMLElement("select")}} associé lorsque le formulaire est envoyé au serveur.
 - `defaultSelected` {{Optional_Inline}}

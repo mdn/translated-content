@@ -1,11 +1,14 @@
 ---
-title: visibility
+title: "`visibility` プロパティ"
+short-title: visibility
 slug: Web/CSS/Reference/Properties/visibility
 l10n:
-  sourceCommit: 0b5859108411e47d228a4bb9f30a5556ab17f63c
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`visibility`** は CSS のプロパティで、文書のレイアウトを変更することなく要素を表示したり非表示にしたりします。このプロパティは {{HTMLElement("table")}} の行や列を隠すこともできます。
+
+要素を非表示にし、文書のレイアウトからも除去するには、 `visibility` を使用する代わりに {{cssxref("display")}} プロパティを `none` に設定してください。
 
 {{InteractiveExample("CSS デモ: visibility")}}
 
@@ -52,8 +55,6 @@ visibility: collapse;
   border: 3px solid rebeccapurple;
 }
 ```
-
-要素を不可視にしてレイアウトから除去するには、 `visibility` を使用する代わりに {{cssxref("display")}} プロパティを `none` に設定してください。
 
 ## 構文
 

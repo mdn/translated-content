@@ -3,7 +3,7 @@ title: Number.isNaN()
 short-title: isNaN()
 slug: Web/JavaScript/Reference/Global_Objects/Number/isNaN
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Number.isNaN()`** は静的メソッドで、渡された値が数値型の {{jsxref("NaN")}} であるかどうかを判定します。入力が数値型でなかった場合は `false` を返します。元となるグローバルの {{jsxref("isNaN()")}} よりも堅牢な版です。
@@ -103,7 +103,7 @@ isNaN(" "); // false、これは 0 に変換される
 
 ## 関連情報
 
-- [`Number.isNaN` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-number)
+- [`Number.isNaN` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims による `Number.isNaN` のポリフィル](https://www.npmjs.com/package/number.isnan)
 - {{jsxref("Number")}}
 - {{jsxref("isNaN()")}}

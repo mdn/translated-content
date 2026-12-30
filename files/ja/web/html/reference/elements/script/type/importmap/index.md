@@ -3,7 +3,7 @@ title: '`<script type="importmap">` 属性値'
 short-title: importmap
 slug: Web/HTML/Reference/Elements/script/type/importmap
 l10n:
-  sourceCommit: bf5017c389132af39b50106cf1763fa7106e87b4
+  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
 ---
 
 **`importmap`** の値を [`<script>` 要素](/ja/docs/Web/HTML/Reference/Elements/script)の [`type`](/ja/docs/Web/HTML/Reference/Elements/script/type) 属性に設定すると、要素の本体がインポートマップであることを示します。
@@ -14,7 +14,7 @@ JSON オブジェクトは、[JSON のインポートマップ表現](#json_の�
 インポートマップは、静的インポートや動的インポートのモジュール指定子を解決するために使用されるため、マップ内で宣言された指定子を使用してモジュールをインポートする `<script>` 要素の前に宣言し、処理する必要があります。
 インポートマップは、 [`import` 文](/ja/docs/Web/JavaScript/Reference/Statements/import)または文書内の読み込まれたモジュール用の [`import()` 演算子](/ja/docs/Web/JavaScript/Reference/Operators/import)にあるのモジュール指定子にのみ適用されることに注意してください。 `<script>` 要素の `src` 属性で指定されたパスや、ワーカーまたはワークレットに読み込まれたモジュールには適用されません。
 
-詳しい情報は、JavaScript モジュールガイドの[インポートマップを使用したモジュールのインポート](/ja/docs/Web/JavaScript/Guide/Modules#importing_modules_using_import_maps)の節を参照してください。
+詳しい情報は、ウェブモジュールの使用ガイドの[インポートマップを使用したモジュールのインポート](/ja/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#インポートマップを使用したモジュールのインポート)の節を参照してください。
 
 ## 構文
 
@@ -28,7 +28,7 @@ JSON オブジェクトは、[JSON のインポートマップ表現](#json_の�
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : インポートマップの定義が JSON オブジェクトでない、`importmap` のキーは定義されているがその値が JSON オブジェクトでない、`scopes` のキーは定義されているが、その値が JSON オブジェクトでない。
 
 ブラウザーは、インポートマップの JSON が[インポートマップ](#json_のインポートマップ表現)スキーマに適合していない他の場合、コンソール警告を生成します。
@@ -332,7 +332,7 @@ import { name as circleName } from "shapes/circle.js";
 
 ## 関連情報
 
-- [JavaScript モジュール > インポートマップを使用したモジュールのインポート](/ja/docs/Web/JavaScript/Guide/Modules#importing_modules_using_import_maps)
+- [ウェブモジュールの使用 > インポートマップを使用したモジュールのインポート](/ja/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#インポートマップを使用したモジュールのインポート)
 - [HTML の `<script>` 要素の `type` 属性](/ja/docs/Web/HTML/Reference/Elements/script/type)
 - [`import` 文](/ja/docs/Web/JavaScript/Reference/Statements/import)
 - [`import()` 演算子](/ja/docs/Web/JavaScript/Reference/Operators/import)

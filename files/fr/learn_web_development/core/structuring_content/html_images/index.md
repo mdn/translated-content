@@ -3,7 +3,7 @@ title: Les images en HTML
 short-title: Les images
 slug: Learn_web_development/Core/Structuring_content/HTML_images
 l10n:
-  sourceCommit: 2066cc916dfdcbb782340bf0ce562b230e947cba
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Structuring_a_page_of_content", "Learn_web_development/Core/Structuring_content/Test_your_skills/Images", "Learn_web_development/Core/Structuring_content")}}
@@ -294,7 +294,7 @@ Explorez les liens fournis plus haut dans cette section pour en savoir plus sur 
 
 Les œuvres publiées dans le domaine public sont parfois appelées «&nbsp;aucun droit réservé&nbsp;» — aucun droit d'auteur·ice ne s'applique, et elles peuvent être utilisées sans autorisation et sans avoir à respecter des conditions de licence. Une œuvre peut entrer dans le domaine public par divers moyens, tels que l'expiration du droit d'auteur·ice ou la renonciation spécifique aux droits.
 
-L'une des façons les plus efficaces de placer une œuvre dans le domaine public est de la licencier sous [CC0 <sup>(angl.)</sup>](https://wiki.creativecommons.org/wiki/CC0), une licence Creative Commons spécifique qui fournit un outil juridique clair et sans ambigüité à cet effet.
+L'une des façons les plus efficaces de placer une œuvre dans le domaine public est de la licencier sous [CC0 <sup>(angl.)</sup>](https://wiki.creativecommons.org/CC0), une licence Creative Commons spécifique qui fournit un outil juridique clair et sans ambigüité à cet effet.
 
 Lors de l'utilisation d'images du domaine public, obtenez une preuve que l'image est bien dans le domaine public et conservez cette preuve pour vos dossiers. Par exemple, prenez une capture d'écran de la source originale avec le statut de licence clairement affiché, et envisagez d'ajouter une page à votre site Web avec une liste des images acquises ainsi que leurs exigences de licence.
 

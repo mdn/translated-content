@@ -87,7 +87,7 @@ Ces tutoriels sont créés par des entreprises et des développeur·euse·s web 
 - [Codecademy <sup>(angl.)</sup>](https://www.codecademy.com/)
   - : Codecademy est une façon simple d'apprendre à coder en JavaScript. C'est interactif et vous pouvez le faire avec vos ami·e·s.
 - [freeCodeCamp <sup>(angl.)</sup>](https://www.freecodecamp.org/)
-  - : freeCodeCamp enseigne divers langages et cadriciels pour le développement web. Il propose aussi un [forum <sup>(angl.)</sup>](https://forum.freecodecamp.org/), une [radio en ligne <sup>(angl.)</sup>](https://coderadio.freecodecamp.org/) et un [blog <sup>(angl.)</sup>](https://www.freecodecamp.org/news).
+  - : freeCodeCamp enseigne divers langages et cadriciels (<i lang="en">fameworks</i> en anglais) pour le développement web. Il propose aussi un [forum <sup>(angl.)</sup>](https://forum.freecodecamp.org/), une [radio en ligne <sup>(angl.)</sup>](https://coderadio.freecodecamp.org/) et un [blog <sup>(angl.)</sup>](https://www.freecodecamp.org/news).
 
 ### Sujets JavaScript intermédiaires
 

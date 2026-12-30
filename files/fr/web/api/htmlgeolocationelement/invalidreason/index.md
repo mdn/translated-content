@@ -16,7 +16,7 @@ Vous pouvez interroger la propriété {{DOMxRef("HTMLGeolocationElement.isValid"
 
 ## Valeur
 
-La chaîne vide (`""`) si l'élément n'a pas de bloqueur actif, ou l'une des valeurs suivantes (par ordre de priorité)&nbsp;:
+La chaîne de caractères vide (`""`) si l'élément n'a pas de bloqueur actif, ou l'une des valeurs suivantes (par ordre de priorité)&nbsp;:
 
 - `illegal_subframe`
   - : L'élément HTML `<geolocation>` est imbriqué dans un élément HTML {{HTMLElement("fencedframe")}}.
@@ -54,7 +54,7 @@ La chaîne vide (`""`) si l'élément n'a pas de bloqueur actif, ou l'une des va
     Bloqueur temporaire.
 
 Ces raisons d'invalidité sont listées par ordre de priorité, de la plus haute à la plus basse.
-Si plusieurs bloqueurs sont actifs, la valeur `invalidReason` retournée sera celle représentant le bloqueur actif de plus haute priorité.
+Si plusieurs bloqueurs sont actifs, la valeur `invalidReason` retournée est celle représentant le bloqueur actif de plus haute priorité.
 
 Notez également que les descriptions ci-dessus incluent un «&nbsp;type de bloqueur&nbsp;» pour chaque raison d'invalidité, qui peut être&nbsp;:
 
@@ -85,7 +85,7 @@ Dans cet exemple, nous proposons un contrôle de formulaire pour appliquer diff�
 
 #### HTML
 
-Nous commençons par inclure un élément `<geolocation>` et un élément HTML {{HTMLElement("div")}} qui pourra ensuite être affiché au-dessus de l'élément `<geolocation>`.
+Nous commençons par inclure un élément `<geolocation>` et un élément HTML {{HTMLElement("div")}} qui peut ensuite être affiché au-dessus de l'élément `<geolocation>`.
 
 ```html
 <geolocation>
@@ -95,7 +95,7 @@ Nous commençons par inclure un élément `<geolocation>` et un élément HTML {
 <div id="cover">Élément de couverture</div>
 ```
 
-Ensuite, nous ajoutons un élément HTML {{HTMLElement("p")}} qui affichera la raison d'invalidité générée par chaque ensemble de styles.
+Ensuite, nous ajoutons un élément HTML {{HTMLElement("p")}} qui affiche la raison d'invalidité générée par chaque ensemble de styles.
 
 ```html
 <p id="reason"></p>
@@ -166,7 +166,7 @@ Ensuite, nous mettons en forme notre `<div>` `#cover` avec `position: absolute` 
 }
 ```
 
-Nous définissons maintenant trois styles de classe qui seront appliqués à l'élément `<geolocation>` lorsque les différentes options du `<select>` sont choisies par l'utilisateur·ice. `.move-behind` le déplace derrière le `<div>` `#cover`, `.move-out` le déplace hors écran, et `.bad-contrast` lui donne un mauvais [contraste de couleur](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast). Ces trois styles rendent l'élément `<geolocation>` invalide.
+Nous définissons maintenant trois styles de classe qui sont appliqués à l'élément `<geolocation>` lorsque les différentes options du `<select>` sont choisies par l'utilisateur·ice. `.move-behind` le déplace derrière le `<div>` `#cover`, `.move-out` le déplace hors écran, et `.bad-contrast` lui donne un mauvais [contraste de couleur](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast). Ces trois styles rendent l'élément `<geolocation>` invalide.
 
 ```css
 .move-behind {

@@ -19,7 +19,7 @@ str:concat(ensembleNœud)
 
 ### Retourne
 
-Une chaîne dont la valeur correspond à toutes les valeurs des chaînes des nœuds de `ensembleNœud` concaténées ensembles. Si `ensembleNœud` est vide, une chaîne vide est retournée.
+Une chaîne dont la valeur correspond à toutes les valeurs des chaînes des nœuds de `ensembleNœud` concaténées ensembles. Si `ensembleNœud` est vide, une chaîne de caractères vide est retournée.
 
 ### Définition
 

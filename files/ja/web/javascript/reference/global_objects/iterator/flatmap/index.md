@@ -3,7 +3,7 @@ title: Iterator.prototype.flatMap()
 short-title: flatMap()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/flatMap
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`flatMap()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)を返します。これは元のイテレーターのそれぞれの要素を取り、それをマッピング関数によって走査し、マッピング関数から返される（他のイテレーターや反復可能オブジェクトに含まれている）要素を返します。
@@ -17,7 +17,7 @@ flatMap(callbackFn)
 ### 引数
 
 - `callbackFn`
-  - : このイテレーターが生成するすべての要素に対して実行する関数です。これは `flatMap()` から返される要素を発生させるイテレーターまたは反復可能オブジェクトを返します。なお、 {{jsxref("Array.prototype.flatMap()")}} の場合とは異なり、イテレーターまたは反復可能オブジェクトでない単一の値を返してはいけません。この関数は、以下の引数とともに呼び出されます。
+  - : このイテレーターが生成するすべての要素に対して実行する関数です。これは `flatMap()` から返される要素を生成するイテレーターまたは反復可能オブジェクトを返します。なお、{{jsxref("Array.prototype.flatMap()")}} の場合とは異なり、イテレーターまたは反復可能オブジェクトでない単一の値を返してはいけません。この関数は、以下の引数とともに呼び出されます。
     - `element`
       - : 処理中の現在の要素です。
     - `index`
@@ -144,5 +144,5 @@ new Map([map1, map2].flatMap((x) => x)); // Map(1) {undefined => undefined}
 
 ## 関連情報
 
-- [`Iterator.prototype.flatMap` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-helpers)
+- [`Iterator.prototype.flatMap` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.flatMap` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)

@@ -69,14 +69,14 @@ Dans tous les cas, le navigateur stocke une URL contenant l'emplacement cible du
 > [!NOTE]
 > `FencedFrameConfig` possède une méthode {{DOMxRef("FencedFrameConfig.setSharedStorageContext", "setSharedStorageContext()")}} qui permet de transmettre des données du document parent au stockage partagé du `<fencedframe>`. Cela peut par exemple être utilisé dans un {{DOMxRef("Worklet")}} avec le `<fencedframe>` pour générer un rapport. Voir [l'API Shared Storage](https://privacysandbox.google.com/private-advertising/shared-storage?hl=fr) pour plus de détails.
 
-### Accès aux fonctionnalités fenced frame avec l'objet `Fence`
+### Accès aux fonctionnalités des cadres protégés avec l'objet `Fence`
 
-Dans les documents intégrés dans des `<fencedframe>`, JavaScript a accès à la propriété {{DOMxRef("Window.fence")}}, qui retourne une instance de {{DOMxRef("Fence")}} pour ce document. Cet objet contient plusieurs fonctions spécifiques à l'API fenced frame.
-Par exemple, {{DOMxRef("Fence.reportEvent()")}} permet de déclencher l'envoi de données de rapport avec un [signal](/fr/docs/Web/API/Beacon_API) vers une ou plusieurs URL spécifiées, afin de signaler les affichages et clics publicitaires.
+Dans les documents intégrés dans des `<fencedframe>`, JavaScript a accès à la propriété {{DOMxRef("Window.fence")}}, qui retourne une instance de {{DOMxRef("Fence")}} pour ce document. Cet objet contient plusieurs fonctions spécifiques à l'API Fenced Frame.
+Par exemple, {{DOMxRef("Fence.reportEvent()")}} permet de déclencher l'envoi de données de rapport avec un [signal](/fr/docs/Web/API/Beacon_API) vers une ou plusieurs URL définies, afin de signaler les affichages et clics publicitaires.
 
 ### Politique d'autorisations
 
-Seules certaines fonctionnalités conçues pour être utilisées dans les `<fencedframe>` peuvent être activées avec des politiques d'autorisations définies sur eux&nbsp;; les autres fonctionnalités contrôlées par politique ne sont pas disponibles dans ce contexte. Voir les [Politiques d'autorisations disponibles pour les cadres protégés](/fr/docs/Web/HTML/Reference/Elements/fencedframe#politiques_dautorisations_disponibles_pour_les_fenced_frames) pour plus de détails.
+Seules certaines fonctionnalités conçues pour être utilisées dans les `<fencedframe>` peuvent être activées avec des politiques d'autorisations définies sur eux&nbsp;; les autres fonctionnalités contrôlées par politique ne sont pas disponibles dans ce contexte. Voir les [Politiques d'autorisations disponibles pour les cadres protégés](/fr/docs/Web/HTML/Reference/Elements/fencedframe#politiques_dautorisations_disponibles_pour_les_cadres_protégés) pour plus de détails.
 
 ### En-têtes HTTP
 
@@ -130,7 +130,7 @@ Les évènements [`beforeunload`](/fr/docs/Web/API/Window/beforeunload_event) et
 Certaines fonctionnalités de l'API qui créent des {{DOMxRef("FencedFrameConfig")}} comme {{DOMxRef("Navigator.runAdAuction()")}} ([API Protected Audience](https://privacysandbox.google.com/private-advertising/protected-audience?hl=fr)) et {{DOMxRef("WindowSharedStorage.selectURL()")}} ([API Shared Storage](/fr/docs/Web/API/Shared_Storage_API)), ainsi que d'autres fonctionnalités comme {{DOMxRef("Fence.reportEvent()")}}, nécessitent d'inscrire votre site dans un [processus d'inscription au privacy sandbox](/fr/docs/Web/Privacy/Guides/Privacy_sandbox#inscription). Sinon, les appels d'API échouent avec un avertissement dans la console.
 
 > [!NOTE]
-> Dans Chrome, vous pouvez tout de même tester votre code de cadre protégé localement sans inscription. Pour autoriser les tests locaux, activez le drapeau développeur Chrome suivant&nbsp;:
+> Dans Chrome, vous pouvez tout de même tester votre code de cadre protégé localement sans inscription. Pour autoriser les tests locaux, activez l'indicateur de développement Chrome suivant&nbsp;:
 >
 > `chrome://flags/#privacy-sandbox-enrollment-overrides`
 

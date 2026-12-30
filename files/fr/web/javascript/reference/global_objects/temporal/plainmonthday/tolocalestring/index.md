@@ -58,7 +58,7 @@ Une utilisation simple de cette méthode sans définir de `locale` retourne une 
 
 ```js
 // On notera que la simple spécification de "08-01" utilise par défaut le
-// calendrier ISO 8601, ce qui génère une erreur si le calendrier par
+// calendrier ISO 8601, ce qui lève une erreur si le calendrier par
 // défaut du locale n'est pas ISO 8601.
 const md = Temporal.PlainMonthDay.from("2021-08-01[u-ca=gregory]");
 

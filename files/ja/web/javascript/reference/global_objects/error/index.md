@@ -2,14 +2,14 @@
 title: Error
 slug: Web/JavaScript/Reference/Global_Objects/Error
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Error`** オブジェクトは、実行時エラーが発生した時に発生します。 `Error` オブジェクトは、ユーザー定義の例外の基底オブジェクトとして使用することもできます。標準の組み込みエラー型については下記を参照してください。
 
 ## 解説
 
-実行時エラーが発生すると、新しい `Error` オブジェクトが生成されスローされます。
+実行時エラーが発生すると、新しい `Error` オブジェクトが生成されて発生します。
 
 `Error` は{{Glossary("serializable object", "シリアライズ可能オブジェクト")}}なので、 {{DOMxRef("Window.structuredClone", "structuredClone()")}} で複製したり、[ワーカー](/ja/docs/Web/API/Worker)間で {{domxref("Worker/postMessage()", "postMessage()")}} を使用してコピーしたりすることができます。
 
@@ -119,9 +119,9 @@ try {
 
 ### 類似するエラーと区別する
 
-異なる対処が必要な原因で失敗するにもかかわらず、コードブロックが非常によく似たエラー（すなわち同じ型やメッセージ）を投げることがあります。
+異なる対処が必要な原因で失敗するにもかかわらず、コードブロックが非常によく似たエラー（すなわち同じ型やメッセージ）を発生させることがあります。
 
-発生した元のエラーが管理下にない場合、エラーを捕捉してより詳細なメッセージを持つ新しい `Error` オブジェクトを投げることが一つの選択肢となります。
+発生した元のエラーが管理下にない場合、エラーを捕捉してより詳細なメッセージを持つ新しい `Error` オブジェクトを発生させることが一つの選択肢となります。
 元のエラーは新しい `Error` のコンストラクターの [`options`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Error/Error#options) パラメーターの `cause` プロパティに渡すべきです。これによって、上位の try/catch ブロックが元のエラーとスタックトレースを利用できることを保証します。
 
 以下の例は、似たエラーで失敗する 2 つのメソッドを示しています（`doFailSomeWay()` と `doFailAnotherWay()`）。
@@ -221,7 +221,7 @@ try {
 
 ## 関連情報
 
-- [`Error` の `cause` 対応のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-error)
+- [`Error` の `cause` 対応のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/error)
 - [es-shims による Error `cause` のポリフィル](https://www.npmjs.com/package/error-cause)
 - {{jsxref("Statements/throw", "throw")}}
 - {{jsxref("Statements/try...catch", "try...catch")}}

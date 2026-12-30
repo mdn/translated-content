@@ -1,19 +1,21 @@
 ---
 title: アドオンバー
 slug: Mozilla/Firefox/Releases/4/The_add-on_bar
+l10n:
+  sourceCommit: 1d3d0c10ebf5c8c55f75b9adce74d1e5001866c6
 ---
 
-Firefox 4 よりウィンドウの下部に新しいツールバーを実装する為、ブラウザーウィンドウの下部からステータスバーが削除されます。この新しいツールバーは ID "addon-bar" を持った、標準の XUL `<toolbar>` です。アドオンはこのバーにコンテンツを挿入することが可能であり、また、ユーザーはツールバーのカスタマイズ中にボタンをアドオンバーにドラッグすることができます。これがアドオンバーと旧ステータスバーの間の主な相違点です。標準のツールバーであるため、どの XUL 要素でもアドオンバーに配置することができます。
+Firefox 4では、ブラウザーウィンドウの下部に新しいツールバーを追加するため、ウィンドウの下部にあるステータスバーが削除されました。この新しいツールバーは、ID が "addon-bar" の標準の XUL `<toolbar>` です。アドオンはこのバーにコンテンツを挿入でき、ユーザーはツールバーのカスタマイズ時にボタンをアドオンバーへドラッグすることができます。これがアドオンバーと旧ステータスバーの主な違いです。標準のツールバーなので、任意の XUL 要素をアドオンバーに配置できます。
 
 > [!NOTE]
-> 当面は、Firefox にはステータスバーが存在することを期待するアドオンがうまく動作するようにするためのシムが噛ませてあります。但しこれは一時的な措置であり、じきに削除されます。アドオンをアップデートしてください。
+> 当面の間、ステータスバーを存在するものとして期待するアドオンが動作するよう、ステータスバーのシムが用意されています。
 
-## アドオンバーに要素を加える
+## アドオンバーに要素を追加する
 
-アドオンバーは ID "addon-bar" を持つ XUL ツールバーです。次のコードは、一番最近使われたウィンドウを探し出し、XUL `<label>` 要素を用いて単に "Hello world!" のテキストを表示する新しいアイテムをアドオンバーに加えます。
+アドオンバーは、ID が "addon-bar" の XUL ツールバーです。次のコードは、最近使用されたウィンドウを探し、XUL の `<label>` 要素を使用して "Hello world!" のテキストを表示する新しいアイテムをアドオンバーに追加します。
 
 ```js
-// 一番最近使われたウィンドウを探す
+// 最近使用されたウィンドウを探す
 
 var mediator = Components.classes[
   "@mozilla.org/appshell/window-mediator;1"
@@ -27,23 +29,23 @@ var addonBar = doc.getElementById("addon-bar");
 var newItem = doc.createElement("toolbaritem");
 var itemLabel = doc.createElement("label");
 
-// アイテムをツールバーに追加しテキストラベルをセットする
+// アイテムをツールバーに追加し、テキストラベルを設定する
 newItem.appendChild(itemLabel);
 addonBar.appendChild(newItem);
 itemLabel.value = "Hello world!";
 ```
 
-To add the button only once create a bool pref to check if it is the first run. [For example](https://stackoverflow.com/questions/4978188/how-do-i-detect-a-first-run-in-firefox-a-addon/4978512#4978512):
+ボタンを一度だけ追加するには、初回実行かどうかを確認する論理値プリファレンスを作成します。[例](https://stackoverflow.com/questions/4978188/how-do-i-detect-a-first-run-in-firefox-a-addon/4978512#4978512)を参照してください。
 
 ```js
-var firstrun = Services.prefs.getBoolPref("extensions.YOUREXT.firstrun");
+var firstRun = Services.prefs.getBoolPref("extensions.YOUREXT.firstRun");
 
 var curVersion = "0.0.0";
 
-if (firstrun) {
-  Services.prefs.setBoolPref("extensions.YOUREXT.firstrun", false);
+if (firstRun) {
+  Services.prefs.setBoolPref("extensions.YOUREXT.firstRun", false);
   Services.prefs.setCharPref("extensions.YOUREXT.installedVersion", curVersion);
-  /* Code related to firstrun */
+  /* 初回実行時のコード */
 } else {
   try {
     var installedVersion = Services.prefs.getCharPref(
@@ -54,37 +56,36 @@ if (firstrun) {
         "extensions.YOUREXT.installedVersion",
         curVersion,
       );
-      /* Code related to upgrade */
+      /* アップグレード時のコード */
     }
   } catch (ex) {
-    /* Code related to a reinstall */
+    /* 再インストール時のコード */
   }
 }
 ```
 
-## Firefox の各バージョンでのオーバーレイの使用方法
+## Firefox の各バージョンでオーバーレイを使用する方法
 
-Firefox 3.6 とそれ以前のバージョンとの互換性を保持したままアドオンバーのサポートを追加するには、2 つのオーバーレイを使用する必要があります。
-The [chrome.manifest](/ja/docs/Chrome_Registration) file can specify which file is used by which Firefox version by using [manifest flags](/ja/docs/Chrome_Registration#Manifest_flags):
+Firefox 3.6以前との互換性を保ちながらアドオンバーのサポートを追加するには、2 つのオーバーレイを使用する必要があります。[chrome.manifest](https://web.archive.org/web/20191029205045/https://developer.mozilla.org/en-US/docs/Mozilla/Chrome_Registration)<sup>(英語)</sup> ファイルでは、[マニフェストフラグ](https://web.archive.org/web/20191029205045/https://developer.mozilla.org/en-US/docs/Mozilla/Chrome_Registration#Manifest_Flags)<sup>(英語)</sup>を使用して、Firefox のバージョンごとに使用するファイルを指定できます。
 
-```
-overlay chrome://browser/content/browser.xul chrome://myaddon/content/myaddon/overlayold.xul application={ec8030f7-c20a-464f-9b0e-13a3a9e97384} appversion<4.0
+```plain
+overlay chrome://browser/content/browser.xul chrome://myaddon/content/myaddon/overlay-old.xul application={ec8030f7-c20a-464f-9b0e-13a3a9e97384} appversion<4.0
 overlay chrome://browser/content/browser.xul chrome://myaddon/content/myaddon/overlay.xul application={ec8030f7-c20a-464f-9b0e-13a3a9e97384} appversion>=4.0
 ```
 
-注記: the appversion has to be at least 2 digits long or it won't work with versions of Gecko before 1.8.0.13 and 1.8.1.5.
+注記: appversion は 2 桁以上の長さで指定する必要があります。そうしないと、Gecko 1.8.0.13 および 1.8.1.5 より前のバージョンでは動作しません。
 
-### デフォルトでボタンを追加
+### デフォルトでボタンを追加する
 
-参照 : [Adding a button by default](/ja/docs/orphaned/Code_snippets/Toolbar#adding_button_by_default)
+参照: [デフォルトでボタンを追加する](https://web.archive.org/web/20191010115941/https://developer.mozilla.org/en-US/docs/Archive/Add-ons/Code_snippets/Toolbar#Adding_button_by_default)<sup>(英語)</sup>
 
-## 見た目の違い
+## 外観上の違い
 
-- ブラウザーがステータス情報によりバー領域の大半を占拠することがなくなるので、すべての領域をアドオンが使えるようになります。
-- 既定ではアドオンバーは空 (empty) であり、隠されています (hidden) 。ユーザーがこれを可視状態にするには、明示的にそうしなければなりません。
-- 再起動不要のアドオンがアドオンバーに直接インストールされたとき、アドオンバーが可視でなければアドオンバーは自動的に可視になります。
-- 再起動不要のアドオンがアンインストールされてアドオンバー内のアイテムの数がゼロになったときには、アドオンバーは自動的に隠されます。
+- ブラウザーがステータス情報にバー領域の大部分を占有しなくなるため、アドオンが使用できる領域全体が利用可能になります。
+- アドオンバーは既定では空であり、非表示になっています。ユーザーが明示的に表示する必要があります。
+- 再起動不要のアドオンがアドオンバーへ直接インストールされ、バーがすでに表示されていない場合、バーは自動的に表示されます。
+- 再起動不要のアドオンをアンインストールしたことによりアドオンバー内のアイテム数がゼロになった場合、バーは自動的に非表示になります。
 
 ## 関連情報
 
-- [Firefox 4 add-on bar for developers](http://mike.kaply.com/2011/01/25/the-firefox-4-add-on-bar-for-developers) by Mike Kaply
+- [Firefox 4 アドオンバー開発者向け情報](https://web.archive.org/web/20110129042912/https://mike.kaply.com/2011/01/25/the-firefox-4-add-on-bar-for-developers) (Mike Kaply)

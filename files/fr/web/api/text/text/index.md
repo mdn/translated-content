@@ -24,7 +24,7 @@ new Text(string)
 
 ### Valeur de retour
 
-Un nouvel objet {{DOMxRef("Text")}} avec le contenu du paramètre `string`, ou la chaîne vide si aucun paramètre n'est fourni.
+Un nouvel objet {{DOMxRef("Text")}} avec le contenu du paramètre `string`, ou la chaîne de caractères vide si aucun paramètre n'est fourni.
 
 ## Exemple
 

@@ -8,11 +8,11 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`formMethod`** de l'interface {{DOMxRef("HTMLInputElement")}} est la méthode {{Glossary("HTTP")}} utilisée pour soumettre le {{HTMLElement("form")}} si l'élément HTML {{HTMLElement("input")}} est le contrôle qui soumet le formulaire. Elle reflète la valeur de l'attribut [`formmethod`](/fr/docs/Web/HTML/Reference/Elements/input#formmethod) de l'élément HTML `<input>`.
+La propriété **`formMethod`** de l'interface {{DOMxRef("HTMLInputElement")}} est la méthode {{Glossary("HTTP")}} utilisée pour envoyer le {{HTMLElement("form")}} si l'élément HTML {{HTMLElement("input")}} est le contrôle qui envoie le formulaire. Elle reflète la valeur de l'attribut [`formmethod`](/fr/docs/Web/HTML/Reference/Elements/input#formmethod) de l'élément HTML `<input>`.
 
 Cette propriété n'est valide que pour les éléments [`submit`](/fr/docs/Web/HTML/Reference/Elements/input/submit) et [`image`](/fr/docs/Web/HTML/Reference/Elements/input/image) `<input>`.
 
-Sa valeur remplace la propriété {{DOMxRef("HTMLFormElement.method", "method")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est soumis via le champ de saisie. Cette propriété peut être lue ou modifiée. Si elle est définie avec une valeur vide ou invalide, la valeur par défaut invalide est `"get"`. Si elle n'est pas définie, la valeur est une chaîne vide (`""`).
+Sa valeur remplace la propriété {{DOMxRef("HTMLFormElement.method", "method")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est envoyé par le champ de saisie. Cette propriété peut être lue ou modifiée. Si elle est définie avec une valeur vide ou invalide, la valeur par défaut invalide est `"get"`. Si elle n'est pas définie, la valeur est une chaîne de caractères vide (`""`).
 
 ## Valeur
 

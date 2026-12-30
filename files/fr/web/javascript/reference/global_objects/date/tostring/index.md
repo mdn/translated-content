@@ -34,7 +34,7 @@ Une chaîne de caractères représentant la date indiquée (voir la description 
 
 ## Description
 
-La méthode `toString()` fait partie du [protocole de contrainte de type](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_type). Comme `Date` possède une méthode [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive), cette méthode prend toujours le dessus sur `toString()` lorsqu'un objet `Date` est implicitement contraint en une chaîne de caractères. Cependant, `Date.prototype[Symbol.toPrimitive]()` appelle toujours `this.toString()` en interne.
+La méthode `toString()` fait partie du [protocole de contrainte de type](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_type). Comme `Date` possède une méthode [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive), cette méthode prend toujours le dessus sur `toString()` lorsqu'un objet `Date` est implicitement contraint en une chaîne de caractères. Cependant, `Date.prototype[Symbol.toPrimitive]()` appelle toujours `this.toString()` en interne.
 
 L'objet {{JSxRef("Date")}} remplace la méthode {{JSxRef("Object/toString", "toString()")}} de {{JSxRef("Object")}}. `Date.prototype.toString()` retourne une chaîne de caractères représentant la date interprétée dans le fuseau horaire local, contenant à la fois la date et l'heure — elle concatène la représentation textuelle définie dans {{JSxRef("Date/toDateString", "toDateString()")}} et {{JSxRef("Date/toTimeString", "toTimeString()")}}, en ajoutant un espace entre les deux. Par exemple&nbsp;: «&nbsp;Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)&nbsp;».
 

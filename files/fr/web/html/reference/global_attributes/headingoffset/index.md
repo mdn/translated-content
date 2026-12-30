@@ -3,10 +3,8 @@ title: "Attribut HTML universel : `headingoffset`"
 short-title: headingoffset
 slug: Web/HTML/Reference/Global_attributes/headingoffset
 l10n:
-  sourceCommit: f398f522d05bb8bfe739ac2417b00712b7888494
+  sourceCommit: 5ddc5e59411055f915a53fe524059a29a979d2f6
 ---
-
-{{SeeCompatTable}}
 
 [L'attribut universel](/fr/docs/Web/HTML/Reference/Global_attributes) **`headingoffset`** augmente le niveau de titre calculé des [éléments de titre](/fr/docs/Web/HTML/Reference/Elements/Heading_Elements) à l'intérieur de l'élément sur lequel il est défini, sans modifier les éléments utilisés pour les écrire.
 
@@ -16,7 +14,7 @@ Un entier positif valide compris entre `0` et `8`, inclus. Une valeur qui ne peu
 
 ## Description
 
-Chaque élément de titre a un **niveau de titre calculé**, qui est le niveau que les technologies d'assistance exposent aux utilisateur·ice·s. Sans `headingoffset`, ce niveau correspond au numéro dans le nom de l'élément&nbsp;: `1` pour [`<h1>`](/fr/docs/Web/HTML/Reference/Elements/Heading_Elements), `2` pour `<h2>`, et ainsi de suite.
+Chaque élément de titre a un **niveau de titre calculé**. Les technologies d'assistance exposent la valeur [`aria-level`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) d'un titre si elle est définie, et son niveau de titre calculé sinon. Sans `headingoffset`, le niveau de titre calculé correspond au numéro dans le nom de l'élément&nbsp;: `1` pour [`<h1>`](/fr/docs/Web/HTML/Reference/Elements/Heading_Elements), `2` pour `<h2>`, et ainsi de suite.
 
 L'attribut `headingoffset` s'ajoute à ce nombre. Pour trouver le décalage d'un titre, le navigateur commence par l'élément de titre lui-même, remonte à travers ses ancêtres — en traversant les limites de l'ombre jusqu'à l'hôte de l'ombre — et additionne chaque valeur `headingoffset` qu'il trouve. Les décalages s'accumulent&nbsp;: un `<h1>` à l'intérieur d'un élément avec `headingoffset="1"` qui est lui-même à l'intérieur d'un élément avec `headingoffset="2"` a un niveau de titre calculé de 4.
 
@@ -24,13 +22,15 @@ Comme la marche commence à l'élément de titre, un décalage sur le titre lui-
 
 La marche s'arrête au premier élément qui possède l'attribut [`headingreset`](/fr/docs/Web/HTML/Reference/Global_attributes/headingreset), après avoir ajouté le `headingoffset` de cet élément.
 
-Le niveau de titre calculé ne dépasse jamais `9`, même dans les cas où les décalages s'additionnent pour donner un nombre supérieur. Comme HTML n'a pas d'élément de titre au-dessus de `<h6>`, les niveaux de titre 7, 8 et 9 ne peuvent être produits que par l'attribut `headingoffset` ou par l'attribut [`aria-level`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level).
+Le niveau de titre calculé ne dépasse jamais `9`, même dans les cas où les décalages s'additionnent pour donner un nombre supérieur. Comme HTML n'a pas d'élément de titre au-dessus de `<h6>`, les niveaux de titre calculés de 7, 8 et 9 ne peuvent être produits que par l'attribut `headingoffset`. L'attribut `aria-level` peut également donner à un titre un niveau supérieur à 6, mais cela définit le niveau rapporté, et non le niveau de titre calculé.
 
 Cet attribut n'affecte que le niveau de titre calculé. Il ne change pas les éléments suivants&nbsp;:
 
-- Le nom de l'élément, de sorte que les sélecteurs CSS tels que `h1` correspondent toujours, et le style par défaut du titre reste inchangé.
+- Le nom de l'élément, de sorte que les sélecteurs CSS tels que `h1` correspondent toujours.
 - Le [rôle ARIA](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/heading_role) de l'élément, qui reste `heading`.
 - Un attribut `aria-level` explicite sur le titre, qui prévaut sur le niveau de titre calculé.
+
+Comme les styles par défaut des titres dans le navigateur utilisent le niveau de titre calculé, un décalage modifie effectivement la taille de police et les marges par défaut d'un titre. Par exemple, un `<h1>` avec un niveau de titre calculé de 2 a le même style par défaut qu'un `<h2>`.
 
 Comme le décalage provient du titre et de ses ancêtres, un composant réutilisable peut toujours utiliser le même balisage de titre, comme un `<h1>` pour son titre. Vous pouvez ensuite utiliser le même balisage à n'importe quelle profondeur d'une page sans modifier ses titres. Cela évite également le problème d'accessibilité causé par le choix d'un élément de titre en fonction de sa taille de police.
 
@@ -106,6 +106,7 @@ Un élément avec l'attribut [`headingreset`](/fr/docs/Web/HTML/Reference/Global
 
 ## Voir aussi
 
+- La propriété API {{DOMxRef("HTMLElement.headingOffset")}} qui reflète cet attribut
 - L'attribut universel [`headingreset`](/fr/docs/Web/HTML/Reference/Global_attributes/headingreset)
 - Les éléments [`<h1>`—`<h6>`](/fr/docs/Web/HTML/Reference/Elements/Heading_Elements)
 - L'attribut [`aria-level`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level)

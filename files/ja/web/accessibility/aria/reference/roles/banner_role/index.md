@@ -3,12 +3,12 @@ title: "ARIA: banner ロール"
 short-title: banner
 slug: Web/Accessibility/ARIA/Reference/Roles/banner_role
 l10n:
-  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 `banner` ロールは、サイト全体で共通のヘッダーを定義します。通常、ロゴ、会社名、検索機能、場合によってはグローバルナビゲーションやスローガンを含み、ページの最上部に配置されます。
 
-デフォルトで、HTML の {{htmlelement("header")}} 要素は、{{htmlelement("aside")}}、{{htmlelement("article")}}、{{htmlelement("main")}}、{{htmlelement("nav")}}、{{htmlelement("section")}} の子孫でない限り、バナー `banner` ランドマークと同じ意味を持ちます。子孫である場合は {{htmlelement("header")}} 要素は [`generic`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role) ロールを公開し、サイト全体のバナーの相当品にはなりません。
+デフォルトで、HTML の {{htmlelement("header")}} 要素は、{{htmlelement("aside")}}、{{htmlelement("article")}}、{{htmlelement("main")}}、{{htmlelement("nav")}}、{{htmlelement("section")}} の子孫でない限り、バナー `banner` ランドマークと同じ意味を持ちます。子孫である場合は {{htmlelement("header")}} 要素は [`sectionheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) ロールを公開し、サイト全体のバナーの相当品にはなりません。
 
 ## 解説
 

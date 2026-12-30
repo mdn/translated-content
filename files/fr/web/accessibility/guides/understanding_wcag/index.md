@@ -2,7 +2,6 @@
 title: Comprendre les Directives pour l'accessibilité du contenu Web (WCAG)
 short-title: Comprendre les WCAG
 slug: Web/Accessibility/Guides/Understanding_WCAG
-original_slug: Web/Accessibility/Understanding_WCAG
 l10n:
   sourceCommit: c1564acf160ef4b320fb7b89ab65211b9c50cf1b
 ---
@@ -17,7 +16,7 @@ WCAG 2.2 est la version la plus récente des directives, mais WCAG 2.1 et 2.0 so
 
 Les WCAG sont globalement divisées en quatre principes&nbsp;: ce sont les grands axes que le contenu web **doit respecter** pour être considéré comme accessible (voir [Comprendre les quatre principes d'accessibilité <sup>(angl.)</sup>](https://www.w3.org/WAI/WCAG22/Understanding/intro#understanding-the-four-principles-of-accessibility) pour les définitions officielles).
 
-Chacun des liens ci-dessous vous mènera vers des pages qui détaillent ces domaines, avec des conseils pratiques pour rédiger votre contenu web afin qu'il respecte les critères de succès définis dans les quatre grands principes des WCAG 2.
+Chacun des liens ci-dessous vous mène vers des pages qui détaillent ces domaines, avec des conseils pratiques pour rédiger votre contenu web afin qu'il respecte les critères de succès définis dans les quatre grands principes des WCAG 2.
 
 - [Perceptible](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable)&nbsp;: Les utilisateur·ice·s doivent pouvoir percevoir le contenu d'une manière ou d'une autre, en utilisant un ou plusieurs de leurs sens.
 - [Utilisable](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Operable)&nbsp;: Les utilisateur·ice·s doivent pouvoir contrôler les éléments de l'interface (par exemple, les boutons doivent être cliquables d'une manière ou d'une autre&nbsp;: souris, clavier, commande vocale, etc.).

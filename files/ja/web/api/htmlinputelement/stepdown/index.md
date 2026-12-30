@@ -3,12 +3,12 @@ title: "HTMLInputElement: stepDown() メソッド"
 short-title: stepDown()
 slug: Web/API/HTMLInputElement/stepDown
 l10n:
-  sourceCommit: ce85e3fb7865330e4ac2a6dad25db5cf5d27ea74
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLInputElement.stepDown([n])`** メソッドは、数値型の {{HTMLElement("input")}} 要素の値を [`step`](/ja/docs/Web/HTML/Reference/Attributes/step) 属性の値、または引数として数値が渡された場合は step 属性の最大 `n` 倍の値だけ減少させるものです。
+**`HTMLInputElement.stepDown()`** メソッドは、数値型の {{HTMLElement("input")}} 要素の値を [`step`](/ja/docs/Web/HTML/Reference/Attributes/step) 属性の値、または引数として数値が渡された場合は step 属性の最大 `n` 倍の値だけ減少させるものです。
 
 このメソッドを呼び出すと、 [`value`](/ja/docs/Web/HTML/Reference/Elements/input#value) は ([`step`](/ja/docs/Web/HTML/Reference/Elements/input#step) \* n) だけ減少します。ここで、n は指定されなかった場合、既定で 1 となり、[`step`](/ja/docs/Web/HTML/Reference/Attributes/step) が指定されなかった場合、 `step` の既定値となります。
 
@@ -58,13 +58,6 @@ console.log(input2.value); // "16:45"
 
 フォームコントロールが時刻、日付、数値以外のもので、 `step` 属性に対応していない場合（前述の対応している入力型のリストを参照）、または `step` 値が `any` に設定されている場合、 `InvalidStateError` 例外が発生します。
 
-- {{domxref("HTMLInputElement.stepDown()")}}
-  - : [`value`](/ja/docs/Web/HTML/Reference/Elements/input#value) を（[`step`](/ja/docs/Web/HTML/Reference/Elements/input#step) \* n だけ）減少させます。ここで n が指定されなかった場合は、既定で 1 になります。次の場合は例外 `InvalidStateError` が発生します。
-    - このメソッドが現在の [`type`](/ja/docs/Web/HTML/Reference/Elements/input#type) の値に適切ではない場合
-    - この要素に [`step`](/ja/docs/Web/HTML/Reference/Elements/input#step) の値がなかった場合
-    - [`value`](/ja/docs/Web/HTML/Reference/Elements/input#value) が数値に変換できなかった場合
-    - 結果の値が [`max`](/ja/docs/Web/HTML/Reference/Elements/input#max) を超えたり、 [`min`](/ja/docs/Web/HTML/Reference/Elements/input#min) を下回ったりした場合
-
 ## 構文
 
 ```js-nolint
@@ -83,6 +76,15 @@ stepDown(stepDecrement)
 
 なし ({{jsxref("undefined")}})。
 
+## 例外
+
+- `InvalidStateError` {{domxref("DOMException")}}
+  - : 次のいずれかの場合に発生します。
+    - 現在の [`type`](/ja/docs/Web/HTML/Reference/Elements/input#type) の値にはこのメソッドを適用できない場合
+    - 要素に [`step`](/ja/docs/Web/HTML/Reference/Elements/input#step) の値がない場合
+    - [`value`](/ja/docs/Web/HTML/Reference/Elements/input#value) を数値に変換できない場合
+    - 結果の値が [`max`](/ja/docs/Web/HTML/Reference/Elements/input#max) を超えるか、[`min`](/ja/docs/Web/HTML/Reference/Elements/input#min) を下回る場合
+
 ## 例
 
 この例のボタンをクリックすると、 {{HTMLElement("input/number", "number")}} 入力型の値が減少します。
@@ -98,34 +100,11 @@ stepDown(stepDecrement)
 </p>
 <p>
   <label for="decrementButton">
-    減少させたい段階の数を入力するか、空欄のままにしてください。
+    減少させたい段階数を入力するか、空欄のままにしてください。
   </label>
   <input type="number" step="1" id="decrementInput" min="-2" max="15" />
 </p>
-<input type="button" value="Decrement" id="theButton" />
-```
-
-### JavaScript
-
-```js
-/* 関数を呼び出すボタンを生成 */
-let button = document.getElementById("theButton");
-button.addEventListener("click", () => {
-  stepOnDown();
-});
-
-function stepOnDown() {
-  let input = document.getElementById("theNumber");
-  let val = document.getElementById("decrementInput").value;
-
-  if (val) {
-    // 引数付きで減算
-    input.stepDown(val);
-  } else {
-    // 引数なしで減算。 0, 5, -2 などを試してください。
-    input.stepDown();
-  }
-}
+<input type="button" value="減少" id="theButton" />
 ```
 
 ### CSS
@@ -133,6 +112,29 @@ function stepOnDown() {
 ```css
 input:invalid {
   border: red solid 3px;
+}
+```
+
+### JavaScript
+
+```js
+// 関数を呼び出すボタンを作成
+const button = document.getElementById("theButton");
+button.addEventListener("click", () => {
+  stepOnDown();
+});
+
+function stepOnDown() {
+  const input = document.getElementById("theNumber");
+  const val = document.getElementById("decrementInput").value;
+
+  if (val) {
+    // 引数付きで減少
+    input.stepDown(val);
+  } else {
+    // 引数なしで減少。0、5、-2 などを試してください
+    input.stepDown();
+  }
 }
 ```
 

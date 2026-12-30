@@ -8,9 +8,9 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La méthode **`setCustomValidity()`** de l'interface {{DOMxRef("HTMLFieldSetElement")}} définit le message de validité personnalisé pour l'élément HTML {{HTMLElement("fieldset")}}. Utilisez la chaîne vide pour indiquer que l'élément n'a _pas_ d'erreur de validité personnalisée.
+La méthode **`setCustomValidity()`** de l'interface {{DOMxRef("HTMLFieldSetElement")}} définit le message de validité personnalisé pour l'élément HTML {{HTMLElement("fieldset")}}. Utilisez la chaîne de caractères vide pour indiquer que l'élément n'a _pas_ d'erreur de validité personnalisée.
 
-L'élément `<fieldset>` n'est pas candidat à la validation par contrainte. La méthode {{DOMxRef("HTMLFieldSetElement.reportValidity()", "reportValidity()")}} ne provoquera pas l'affichage du message d'erreur personnalisé à l'utilisateur·ice, mais elle définit la propriété {{DOMxRef("ValidityState.customError", "customError")}} de l'objet {{DOMxRef("ValidityState")}} de l'élément à `true` et la propriété {{DOMxRef("ValidityState.valid", "valid")}} à `false`.
+L'élément `<fieldset>` n'est pas candidat à la validation par contrainte. La méthode {{DOMxRef("HTMLFieldSetElement.reportValidity()", "reportValidity()")}} ne provoque pas l'affichage du message d'erreur personnalisé à l'utilisateur·ice, mais elle définit la propriété {{DOMxRef("ValidityState.customError", "customError")}} de l'objet {{DOMxRef("ValidityState")}} de l'élément à `true` et la propriété {{DOMxRef("ValidityState.valid", "valid")}} à `false`.
 
 ## Syntaxe
 
@@ -21,7 +21,7 @@ setCustomValidity(string)
 ### Paramètres
 
 - `string`
-  - : Une chaîne de caractères contenant le message d'erreur. La chaîne vide supprime toute erreur de validité personnalisée.
+  - : Une chaîne de caractères contenant le message d'erreur. La chaîne de caractères vide supprime toute erreur de validité personnalisée.
 
 ### Valeur de retour
 

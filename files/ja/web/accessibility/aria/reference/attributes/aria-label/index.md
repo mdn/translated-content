@@ -1,21 +1,23 @@
 ---
-title: aria-label
+title: "ARIA: aria-label 属性"
+short-title: aria-label
 slug: Web/Accessibility/ARIA/Reference/Attributes/aria-label
-original_slug: Web/Accessibility/ARIA/Attributes/aria-label
 l10n:
-  sourceCommit: 7e1956dbec8369ae5533be89e21cbce2d5a2ae1c
+  sourceCommit: f81599343ec5bd4571b3adaa1c6e4d5ded60b8e1
 ---
 
-`aria-label` 属性は対話型要素にラベル付けする文字列値を定義します。
+`aria-label` 属性は、要素のロールが[名前付けを禁止していない](#関連するロール)限り、要素に名前を付けるために使用できる文字列値を定義します。
 
 ## 解説
 
-要素の既定の [アクセシブル名](https://w3c.github.io/accname/#dfn-accessible-name) がなかったり、その内容を正確に記述していなかったりして、オブジェクトに意味を与えるために関連付けることができるコンテンツが DOM に表示されていないことがあります。よくある例は、 SVG や[アイコンフォント（使用すべきではない）](https://www.youtube.com/watch?v=9xXBYcWgCHA)を含む、テキストのないボタンです。
+要素のデフォルトの{{Glossary("accessible_name", "アクセシブル名")}}がない場合、またはアクセシブル名が要素の内容を正確に記述しておらず、オブジェクトに意味を与えるために DOM 内の関連付け可能なコンテンツがない場合があります。よくある例は、テキストがなく SVG アイコンを含むボタンです。
 
-対話型要素にアクセシブル名がないか、または正確でないアクセシブル名があり、 [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) 属性で参照できるコンテンツが DOM にない場合、`aria-label` 属性を使用して、設定する対話型要素にラベル付けする文字列を定義することができます。これは要素にアクセシビリティ名を提供します。
+[禁止ロールの一覧](#関連するロール)に含まれず、アクセシブル名がないか正確でない要素で、 [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) 属性で参照できる DOM 内のコンテンツがない場合、`aria-label` 属性を使用して、設定する対話型要素にラベル付けする文字列を定義できます。これにより要素にアクセシブル名が提供されます。
+
+以下のコードは、`<button>` 要素にアクセシブル名を提供するために `aria-label` 属性を使用する例です。この例のボタンには SVG グラフィックが含まれていてテキストがないため、スクリーンリーダーのユーザーがボタンの機能（この場合は「閉じる」）を理解できるようにするために `aria-label` が必要です。
 
 ```html
-<button aria-label="Close" onclick="myDialog.close()">
+<button aria-label="Close">
   <svg
     aria-hidden="true"
     focusable="false"
@@ -24,58 +26,66 @@ l10n:
     xmlns="http://www.w3.org/2000/svg">
     <path
       d="m.967 14.217 5.8-5.906-5.765-5.89L3.094.26l5.783 5.888L14.66.26l2.092 2.162-5.766 5.889 5.801 5.906-2.092 2.162-5.818-5.924-5.818 5.924-2.092-2.162Z"
-      fill="#000" />
+      fill="black" />
   </svg>
 </button>
 ```
 
-> [!NOTE]
-> `aria-label`は、DOMにラベルとして参照する適切なテキストがない場合に、対話型要素、または他の ARIA 宣言によって対話するように作られた要素に使用することができます。
-
-ほとんどのコンテンツは、それを直接囲む要素のテキストコンテンツから生成されるアクセシブル名を持っています。アクセシブル名は、特定の属性や関連要素によって作成することもできます。
-
-既定では、ボタンのアクセシブル名は {{HTMLElement('button')}} の開始タグと終了タグの間のコンテンツであり、画像のアクセシブル名はその [`alt`](/ja/docs/Web/HTML/Reference/Elements/img#alt) 属性のコンテンツであり、フォーム入力のアクセシブル名は関連付けられた {{HTMLElement('label')}} 要素のコンテンツです。
-
-これらのオプションが利用できない場合、または既定のアクセシブル名が適切でない場合は、 `aria-label` 属性を使用して要素のアクセシブル名を定義します。
-
-`aria-label` は、要素にラベル付けできるテキストが見えない場合に使用することができます。要素をラベル付けする可視テキストがある場合、代わりに [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用してください。
-
-`aria-label` の目的は `aria-labelledby` と同じです。どちらも要素にアクセシビリティ名を指定します。参照する要素に目に見える名前がない場合、 `aria-label` を使用してユーザーに認識可能なアクセシビリティ名を提供することができます。ラベルテキストが DOM で利用でき、 DOM のコンテンツを参照し、使い勝手も受け入れられる場合は、 `aria-labelledby` を使用することを推奨します。両方を記載しないでください。同じ要素に両方が存在する場合、 `aria-labelledby` が `aria-label` よりも優先されます。
+```js
+document.querySelector("button").addEventListener("click", () => {
+  myDialog.close();
+});
+```
 
 > [!NOTE]
-> `aria-label` はアクセシビリティ名を持つことができる任意の要素で使用することができますが、実際には、 `aria-label` は対話型要素、ウィジェット、ランドマーク、画像、 iframe でのみ対応しています。
+> `aria-label` は、暗黙的または明示的なロールによる名前付けが禁止されていない要素に名前を付けるためのものです。要素に名前を付けるための参照先となる可視ラベルがある場合は、`aria-label` よりも `aria-labelledby` の使用を優先することを強く推奨します。
 
-`aria-label` 属性は通常の意味づけされた HTML 要素で使用することができます。 [ARIA `role`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles) が割り当てられている要素に限定されません。
+ほとんどのコンテンツは、直接の親要素のテキストコンテンツからアクセシブル名を生成します。特定の属性や関連要素によってアクセシブル名を作成することもできます。
 
-`aria-label` を「使いすぎない」ようにしてください。例えば、 `aria-label` ではなく、 `aria-describedby` や `aria-description` で可視テキストを使用し、追加の指示を提供したり、 U Iを明確にしたりしてください。常に覚えておいてほしいのは、スクリーンリーダーだけを対象にして指示を出す必要はないということです。もし指示が必要であれば、すべての人に提供しましょう（できれば、 UI をより直感的なものにしましょう）。
+既定では、ボタンのアクセシブル名は {{HTMLElement('button')}} の開始タグと終了タグの間のコンテンツで、画像のアクセシブル名は [`alt`](/ja/docs/Web/HTML/Reference/Elements/img#alt) 属性の内容で、フォーム入力のアクセシブル名は関連付けられた {{HTMLElement('label')}} 要素の内容です。
 
-すべての要素にアクセシブル名を指定できるわけではありません。 `aria-label` や `aria-labelledby` は、非対話型要素や、`code`、`term`、`emphasis` などのインライン構造ロールや、 `presentation`、`none`、`hidden` などのアクセシビリティ API に意味づけが割り当てられないロールでは使用しないでください。 `aria-label` 属性は対話型要素のみを意図しています。リンク、動画、フォームコントロール、[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles)、[ウィジェットロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#2._widget_roles)のようなすべての対話型要素の DOM で何も表示されていないときに、アクセシブル名が指定されるようにするには `aria-label` を使用してください。
-
-もし {{HTMLElement('iframe')}} に `title`、画像に `alt` 属性、入力に関連する {{HTMLElement('label')}} を与えた場合、 `aria-label` は必要ありません。しかし、 `aria-label` が存在する場合、`iframe`、画像、入力のアクセシブル名として、それぞれ `title`、`alt`、`<label>`よりも優先されます。
+これらのオプションが利用できない場合、または既定のアクセシブル名が適切でない場合は、`aria-label` 属性を使用して要素のアクセシブル名を定義します。
 
 > [!NOTE]
-> `aria-label` は支援技術にしか「見えません」。もしその情報が AT ユーザーに追加するほど重要なものであれば、すべてのユーザーに見えるようにすることを検討してください。
+> `aria-label` はアクセシブル名を持つことができる任意の要素で使用できますが、実際には対話型要素、[ウィジェット](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#2._ウィジェットロール)、[ランドマーク](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)、画像、iframe でのみ対応しています。
+
+`aria-label` を使用する場合は、[`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) も考慮してください。
+
+- 要素にラベル付けできるテキストが表示されていない場合に `aria-label` を使用できます。要素にラベル付けする可視テキストがある場合は、代わりに `aria-labelledby` を使用してください。
+- `aria-label` と `aria-labelledby` の目的は同じです。どちらも要素のアクセシブル名を提供します。参照できる可視名がない場合は、`aria-label` を使用してユーザーが認識できるアクセシブル名を提供します。ラベルテキストが DOM にあり、参照することで適切な使い勝手を得られる場合は、`aria-labelledby` の使用を優先してください。同じ要素に両方を使用しないでください。両方が設定されている場合は、`aria-labelledby` が `aria-label` より優先されます。
+
+`aria-label` を使用する場合は、次の追加ガイドラインにも留意してください。
+
+- `aria-label` 属性は通常の意味的な HTML 要素で使用できます。[ARIA `role`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles) が割り当てられている要素に限定されません。
+- `aria-label` を「使いすぎない」でください。これは主に支援技術向けのものです。追加の指示を提供したり UI を明確にしたりするには、`aria-label` ではなく、可視テキストと `aria-describedby` または [`aria-description`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description) を使用してください。指示はスクリーンリーダーのユーザーだけでなく、すべてのユーザーが利用できるべきです（より望ましくは、UI をより直感的にしましょう）。
+
+  > [!NOTE]
+  > `aria-label` の内容は支援技術以外には表示されないため、重要な情報はすべてのユーザーに見えるようにすることを検討してください。
+
+- すべての要素にアクセシブル名を指定できるわけではありません。`aria-label` と `aria-labelledby` は、`code`、`term`、`emphasis` などのインライン構造ロールや、`none` を含むアクセシビリティ API に割り当てられないロールには使用しないでください。`aria-label` 属性は、リンク、動画、フォームコントロール、および[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)や[ウィジェットロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#2._ウィジェットロール)を持つ要素など、DOM に可視ラベルがない場合にアクセシブル名を提供するためのものです。
+- {{HTMLElement('iframe')}} に `title` を指定し、{{HTMLElement('img')}} に `alt` 属性を定義し、{{HTMLElement('input')}} に {{HTMLElement('label')}} を関連付ける場合は、`aria-label` は必要ありません。ただし、`aria-label` 属性が存在する場合は、iframe の `title`、画像の `alt`、入力の `<label>` テキストより優先され、その要素のアクセシブル名になります。
 
 ## 値
 
 - `<string>`
   - : オブジェクトのアクセシブル名となる文字列。
 
-## 関連インターフェイス
+## 関連するインターフェイス
 
 - {{domxref("Element.ariaLabel")}}
-  - : [`ariaLabel`](/ja/docs/Web/API/Element/ariaLabel) プロパティは {{domxref("Element")}} インターフェイスの一部で、 `aria-label` 属性の値を反映します。
+  - : {{domxref("Element")}} インターフェイスの [`ariaLabel`](/ja/docs/Web/API/Element/ariaLabel) プロパティは、`aria-label` 属性の値を反映します。
 - {{domxref("ElementInternals.ariaLabel")}}
-  - : [`ariaLabel`](/ja/docs/Web/API/ElementInternals/ariaLabel) プロパティは {{domxref("ElementInternals")}} インターフェイスの一部で、 `aria-label` 属性の値を反映します。
+  - : {{domxref("ElementInternals")}} インターフェイスの [`ariaLabel`](/ja/docs/Web/API/ElementInternals/ariaLabel) プロパティは、`aria-label` 属性の値を反映します。
 
 ## 関連するロール
 
 作者がアクセシブル名を提供できないロールを**除く**ほとんどすべてのロールで使用します。
 
-`aria-label` に対応して**いない**ものは次の通りです。
+`aria-label` は次のロールでは対応して**いません**。
 
-- [`code`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`caption`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [`code`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [`definition`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`deletion`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`emphasis`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`generic`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role)
@@ -85,13 +95,10 @@ l10n:
 - [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) / [`none`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/none_role)
 - [`strong`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`subscript`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [`superscript`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`suggestion`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/suggestion_role)
+- [`superscript`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
 - [`term`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/term_role)
 - [`time`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-
-> [!NOTE]
-> `aria-label`属性は対話型要素のみを意図しています。掲載されているような非対話型要素に配置すると、読まれなかったり、対話型要素のように振る舞う非対話型要素としてユーザーを混乱させるかもしれません。
 
 ## 仕様書
 
@@ -100,10 +107,6 @@ l10n:
 ## 関連情報
 
 - {{HTMLElement('label')}} 要素
+- [`aria-description`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description)
 - [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
-- [Using HTML landmark roles to improve accessibility](/en-US/blog/aria-accessibility-html-landmark-roles/) (MDN blog, 2023)
-
-<section id="Quick_links">
-<strong><a href="/ja/docs/Web/Accessibility/ARIA/Reference/Attributes">WAI-ARIA 状態とプロパティ</a></strong>
-{{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/aria/Attributes")}}
-</section>
+- [Using HTML landmark roles to improve accessibility](/ja/blog/aria-accessibility-html-landmark-roles/) (MDN blog, 2023)

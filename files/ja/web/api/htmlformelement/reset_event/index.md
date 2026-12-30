@@ -3,21 +3,25 @@ title: "HTMLFormElement: reset イベント"
 short-title: reset
 slug: Web/API/HTMLFormElement/reset_event
 l10n:
-  sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
 **`reset`** イベントは {{HTMLElement("form")}} がリセットされたときに発行されます。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを使用するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("reset", (event) => {});
+```js-nolint
+addEventListener("reset", (event) => { })
+```
 
-onreset = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onreset = (event) => { }
 ```
 
 ## イベント型
@@ -26,15 +30,15 @@ onreset = (event) => {};
 
 ## 例
 
-この例は {{domxref("EventTarget.addEventListener()")}} を使用してフォームがリセットされるのを、実行されたときに現在の {{domxref("Event.timeStamp")}} をログ出力します。
+この例では、{{domxref("EventTarget.addEventListener()")}} を使用してフォームのリセットを待ち受けます。リセットされるたびに現在の {{domxref("Event.timeStamp")}} を記録します。
 
 ### HTML
 
 ```html
 <form id="form">
-  <label>Test field: <input type="text" /></label>
+  <label>テスト用チェックボックス: <input type="checkbox" /></label>
   <br /><br />
-  <button type="reset">Reset form</button>
+  <button type="reset">フォームをリセット</button>
 </form>
 <p id="log"></p>
 ```
@@ -42,12 +46,13 @@ onreset = (event) => {};
 ### JavaScript
 
 ```js
-function logReset(event) {
-  log.textContent = `Form reset! Timestamp: ${event.timeStamp}`;
-}
-
 const form = document.getElementById("form");
 const log = document.getElementById("log");
+
+function logReset(event) {
+  log.textContent = `フォームがリセットされました。タイムスタンプ: ${event.timeStamp}`;
+}
+
 form.addEventListener("reset", logReset);
 ```
 

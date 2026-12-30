@@ -2,7 +2,7 @@
 title: String
 slug: Web/JavaScript/Reference/Global_Objects/String
 l10n:
-  sourceCommit: 1ddd95504b4507beeda0f08bd772eb167922b86a
+  sourceCommit: 199cd27836629da8adca0fc32d10aefc2ec3ccab
 ---
 
 **`String`** オブジェクトは文字の並びを表したり操作したりするために使用されます。
@@ -28,11 +28,13 @@ const string4 = new String("文字列オブジェクト");
 文字列プリミティブと文字列オブジェクトは多くの動作を共有していますが、その他に重要な相違点と注意点があります。
 下記の「[文字列プリミティブと String オブジェクト](#文字列プリミティブと_string_オブジェクト)」を参照してください。
 
-文字列リテラルは単一引用符または二重引用符を使用して指定することができ、どちらでも同様に扱われますが、逆引用符文字 <kbd>`</kbd> を使用することもできます。最後の形は[テンプレートリテラル](/ja/docs/Web/JavaScript/Reference/Template_literals)を指定しています。この形式では式を補完することができます。文字列リテラルの構文については、[字句文法](/ja/docs/Web/JavaScript/Reference/Lexical_grammar#文字列リテラル)を参照してください。
+文字列リテラルは単一引用符または二重引用符を使用して指定することができ、どちらでも同様に扱われますが、逆引用符文字 <kbd>`</kbd> を使用することもできます。
+最後の形は[テンプレートリテラル](/ja/docs/Web/JavaScript/Reference/Template_literals)を指定しています。この形式では式を補完することができます。文字列リテラルの構文については、[字句文法](/ja/docs/Web/JavaScript/Reference/Lexical_grammar#文字列リテラル)を参照してください。
 
 ### 文字へのアクセス
 
-文字列内の個々の文字へのアクセス方法には、2 通りの方法があります。そのひとつは {{jsxref("String/charAt", "charAt()")}} メソッドです。
+文字列内の個々の文字へのアクセス方法には、2 通りの方法があります。
+そのひとつは {{jsxref("String/charAt", "charAt()")}} メソッドです。
 
 ```js
 "ねこ".charAt(1); // "こ" が返される
@@ -44,7 +46,9 @@ const string4 = new String("文字列オブジェクト");
 "ねこ"[1]; // "こ" が返される。
 ```
 
-ブラケット記法を使用した文字アクセスでは、これらのプロパティに値を設定したり削除したりすることはできません。関連するプロパティを書き込んだり設定したりすることもできません。（より詳細な情報は {{jsxref("Object.defineProperty()")}} を参照してください。）
+ブラケット記法を使用した文字アクセスでは、これらのプロパティに値を設定したり削除したりすることはできません。
+関連するプロパティを書き込んだり設定したりすることもできません。
+（より詳細な情報は {{jsxref("Object.defineProperty()")}} を参照してください。）
 
 ### 文字列の比較
 
@@ -190,6 +194,16 @@ Unicode 文字の上に、書記素クラスターと呼ばれる 1 つの視覚
 // すべての国旗の絵文字は、2 文字の地域識別文字を結合することで構成されている
 ```
 
+### String.prototype オブジェクト
+
+過去との互換性のため、`String.prototype` は値 `""` をラップする `String` オブジェクトです。値 `0` の {{jsxref("String/length", "length")}} プロパティを持っています。
+
+```js
+console.log(String.prototype.valueOf()); // "" （エラーが発生すると想定）
+console.log(String(String.prototype)); // "" （通常のオブジェクトでは [object Object] を想定）
+console.log(String.prototype.length); // 0
+```
+
 ## コンストラクター
 
 - {{jsxref("String/String", "String()")}}
@@ -239,7 +253,7 @@ Unicode 文字の上に、書記素クラスターと呼ばれる 1 つの視覚
 - {{jsxref("String.prototype.lastIndexOf()")}}
   - : この文字列内で、`searchValue` が最後に現れる位置を返します。見つからない場合は `-1` を返します。
 - {{jsxref("String.prototype.localeCompare()")}}
-  - : 参照文字列 `compareString` が、並べ替え順において、与えられた文字列の前になるか後になるか、あるいは、同じかどうかを示す数値を返します。
+  - : この文字列が、並べ替え順において、与えられた文字列の前になるか後になるか、あるいは、同じかどうかを示す数値を返します。
 - {{jsxref("String.prototype.match()")}}
   - : 文字列に対して正規表現 `regexp` を一致させるために使用されます。
 - {{jsxref("String.prototype.matchAll()")}}

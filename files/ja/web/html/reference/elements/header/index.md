@@ -3,7 +3,7 @@ title: "`<header>` ヘッダー要素"
 short-title: <header>
 slug: Web/HTML/Reference/Elements/header
 l10n:
-  sourceCommit: 4b8ea679f2d55adbc1234f44583ca23a9729fbdc
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 **`<header>`** は [HTML](/ja/docs/Web/HTML) の要素で、導入的なコンテンツ、ふつうは導入部やナビゲーション補助のグループを表します。見出し要素だけでなく、ロゴ、検索フォーム、著者名、その他の要素を含むこともできます。
@@ -18,7 +18,7 @@ l10n:
 <article>
   <header>
     <h1>ビーグル犬</h1>
-    <time>2014年12月8日</time>
+    <time>2014 年 12 月 8 日</time>
   </header>
   <p>
     ビーグル犬が<em>本当に</em>大好き！本当に、大好きなの。かわいいし、耳は本当にふわふわで柔らかいんだ！
@@ -68,7 +68,9 @@ header > time {
 
 `<header>` 要素が [`banner`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) ランドマークを定義するのは、そのコンテキストが {{HTMLElement('body')}} 要素のときです。
 
-{{HTMLElement('article')}}、{{HTMLElement('main')}}、{{HTMLElement('section')}}、{{HTMLElement('nav')}}、{{HTMLElement('aside')}}、またはこれらの要素の暗黙の ARIA ロールと同じ ARIA ロールを持つ要素内に配置された場合、`<header>` 要素は代わりに [`generic`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role) ロールを持ち、ランドマークとはみなされなくなります。この場合、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) や [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) でラベル付けすることはできません。
+{{HTMLElement("main")}} 要素、{{HTMLElement("article")}}、{{HTMLElement("section")}}、{{HTMLElement("nav")}}、{{HTMLElement("aside")}} などの区分要素、またはこれらの要素と同じ暗黙の ARIA ロールを持つ要素の内部に配置された場合、`<header>` 要素は代わりに [`sectionheader`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) ロールを持ち、ランドマークとはみなされなくなります。この場合、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) または [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用してラベルを付けることができます。
+
+ブラウザーと支援技術では、アクセス可能な名前がなく、フォーカス可能でなく、ほかのグローバル ARIA 属性もない `<header>` の `sectionheader` ロールを公開しない場合があります。
 
 ## 例
 
@@ -183,8 +185,8 @@ header > time {
             >region</a
           ></code
         > ロールの要素の子孫である場合は
-        <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role"
-          >generic</a
+        <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role"
+          >sectionheader</a
         >
       </td>
     </tr>

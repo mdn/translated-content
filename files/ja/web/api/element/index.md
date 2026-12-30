@@ -2,7 +2,7 @@
 title: Element
 slug: Web/API/Element
 l10n:
-  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{APIRef("DOM")}}
@@ -63,7 +63,7 @@ _`Element` は、親インターフェイスである {{DOMxRef("Node")}}、お�
   - : `Element` で、ツリー上で自身の直後の要素を表します。兄弟ノードがなければ `null` になります。
 - {{DOMxRef("Element.outerHTML")}}
   - : 文字列で、その要素の内容を含むマークアップを表します。値が設定された場合、その文字列から解釈されたノードでその要素を置換します。
-- {{DOMxRef("Element.part")}}
+- {{DOMxRef("Element.part")}} {{ReadOnlyInline}}
   - : 要素のパート識別子 (すなわち、 `part` 属性を使用して設定されるもの) が、 {{domxref("DOMTokenList")}} として返されます。
 - {{DOMxRef("Element.prefix")}} {{ReadOnlyInline}}
   - : 文字列で、要素の名前空間接頭辞を表します。接頭辞が指定されていない場合は `null` です。
@@ -109,7 +109,7 @@ _`Element` インターフェイスには、以下のプロパティもありま
 - {{domxref("Element.ariaColIndex")}}
   - : 文字列で、[`aria-colindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindex) 属性を反映し、テーブル、グリッド、ツリーグリッド内の列の総数に対する要素の列インデックスまたは位置を定義します。
 - {{domxref("Element.ariaColIndexText")}}
-  - : 文字列で、[`aria-colindextext`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindextext) 属性を反映します。これは aria-colindex の代替となる読み取り可能なテキストを定義します。
+  - : 文字列で、[`aria-colindextext`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colindextext) 属性を反映します。これは aria-colindex の代替となる、人間が読めるテキストを定義します。
 - {{domxref("Element.ariaColSpan")}}
   - : 文字列で、[`aria-colspan`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-colspan) 属性を反映し、テーブル、グリッド、ツリーグリッド内のセルまたはグリッドセルがカバーする列数を定義します。
 - {{domxref("Element.ariaCurrent")}}
@@ -136,7 +136,7 @@ _`Element` インターフェイスには、以下のプロパティもありま
   - : 文字列で、[`aria-live`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live) 属性を反映し、この要素が更新されること、ユーザーエージェント、支援技術、ユーザーがライブ領域から期待できる更新の種類を記述します。
 - {{domxref("Element.ariaModal")}}
   - : 文字列で、[`aria-modal`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-modal) 属性を反映し、要素が表示されたときにモーダルであるかどうかを示します。
-- {{domxref("Element.ariaMultiline")}}
+- {{domxref("Element.ariaMultiLine")}}
   - : 文字列で、[`aria-multiline`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-multiline) 属性を反映し、テキストボックスが複数行の入力を受け入れるか、一行のみを受け入れるかを示します。
 - {{domxref("Element.ariaMultiSelectable")}}
   - : 文字列で、[`aria-multiselectable`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-multiselectable) 属性を反映し、ユーザーが現在の選択可能な子孫から複数の項目を選択できることを示します。
@@ -161,7 +161,7 @@ _`Element` インターフェイスには、以下のプロパティもありま
 - {{domxref("Element.ariaRowIndex")}}
   - : 文字列で、[`aria-rowindex`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex) 属性を反映し、テーブル、グリッド、ツリーグリッド内の行の総数に対する要素の行インデックスまたは位置を定義します。
 - {{domxref("Element.ariaRowIndexText")}}
-  - : 文字列で、[`aria-rowindextext`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindextext) 属性を反映し、aria-rowindex の代替となる人間に読み取り可能なテキストを定義します。
+  - : 文字列で、[`aria-rowindextext`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindextext) 属性を反映し、aria-rowindex の代替となる、人間が読めるテキストを定義します。
 - {{domxref("Element.ariaRowSpan")}}
   - : 文字列で、[`aria-rowspan`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowspan) 属性を反映し、テーブル、グリッド、ツリーグリッド内のセルまたはグリッドセルがカバーする行数を定義します。
 - {{domxref("Element.ariaSelected")}}
@@ -217,16 +217,28 @@ _`Element` は親である {{DOMxRef("Node")}}、およびその親である {{D
 
 - {{DOMxRef("Element.after()")}}
   - : {{domxref("Node")}} オブジェクトまたは文字列を、この `Element` の親の子ノードリストの中、 `Element` の直後に追加します。
+- {{DOMxRef("Element.afterHTML()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して無害化し、文書フラグメントに変換します。それをこの `Element` の親の子リストの中、`Element` の直後に挿入します。
+- {{DOMxRef("Element.afterHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して文書フラグメントに変換し、それをこの `Element` の親の子リストの中、`Element` の直後に挿入します。構文解析時に入力を任意で[無害化](/ja/docs/Web/API/HTML_Sanitizer_API)できます。
 - {{DOMxRef("Element.animate()")}}
   - : この要素でアニメーションを作成および実行するためのショートカットメソッドです。作成した Animation オブジェクトのインスタンスを返します。
 - {{DOMxRef("Element.ariaNotify()")}}
   - : 指定されたテキスト文字列をスクリーンリーダーで読み上げさせるように指定します。
 - {{DOMxRef("Element.append()")}}
   - : この要素の最後の子の後に、一連の {{domxref("Node")}} オブジェクトまたは文字列を挿入します。
+- {{DOMxRef("Element.appendHTML()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して無害化し、文書フラグメントに変換します。それをこの要素の最後の子の後に挿入します。
+- {{DOMxRef("Element.appendHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して文書フラグメントに変換し、それをこの要素の最後の子の後に挿入します。構文解析時に入力を任意で[無害化](/ja/docs/Web/API/HTML_Sanitizer_API)できます。
 - {{DOMxRef("Element.attachShadow()")}}
   - : 指定した要素にシャドウ DOM ツリーを結びつけて、その {{DOMxRef("ShadowRoot")}} への参照を返します。
 - {{DOMxRef("Element.before()")}}
   - : {{domxref("Node")}} オブジェクトまたは文字列をこの `Element` の親の子ノードリストの中、 `Element` の直前に追加します。
+- {{DOMxRef("Element.beforeHTML()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して無害化し、文書フラグメントに変換します。それをこの `Element` の親の子リストの中、`Element` の直前に挿入します。
+- {{DOMxRef("Element.beforeHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して文書フラグメントに変換し、それをこの `Element` の親の子リストの中、`Element` の直前に挿入します。構文解析時に入力を任意で[無害化](/ja/docs/Web/API/HTML_Sanitizer_API)できます。
 - {{DOMxRef("Element.checkVisibility()")}}
   - : 構成可能な検査に基づいて、要素が可視になることが期待されているかどうかを返します。
 - {{DOMxRef("Element.closest()")}}
@@ -279,6 +291,10 @@ _`Element` は親である {{DOMxRef("Node")}}、およびその親である {{D
   - : 指定された {{domxref("Node")}} を、呼び出し元ノード内で直接の子として、指定された参照ノードの前に移動します。ノードは除去される前に再挿入されることはありません。
 - {{DOMxRef("Element.prepend()")}}
   - : この要素の最初の子の前に、一連の {{domxref("Node")}} オブジェクトまたは文字列を挿入します。
+- {{DOMxRef("Element.prependHTML()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して無害化し、文書フラグメントに変換します。それをこの要素の最初の子の前に挿入します。
+- {{DOMxRef("Element.prependHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して文書フラグメントに変換し、それをこの要素の最初の子の前に挿入します。構文解析時に入力を任意で[無害化](/ja/docs/Web/API/HTML_Sanitizer_API)できます。
 - {{DOMxRef("Element.pseudo()")}} {{experimental_inline}}
   - : {{domxref("CSSPseudoElement")}} オブジェクトを返します。これは、指定された型の、その要素に関連付けられた [CSS](/ja/docs/Web/CSS) の[擬似要素](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-elements)を表します。
 - {{DOMxRef("Element.querySelector()")}}
@@ -299,6 +315,10 @@ _`Element` は親である {{DOMxRef("Node")}}、およびその親である {{D
   - : {{domxref("Node")}} の既存の子を指定された新しい一連の子に置き換えます。
 - {{DOMxRef("Element.replaceWith()")}}
   - : 親の子リストの要素を、一連の {{domxref("Node")}} オブジェクトまたは文字列で置き換えます。
+- {{DOMxRef("Element.replaceWithHTML()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して無害化し、文書フラグメントに変換します。それで DOM 内のこの要素を置き換えます。
+- {{DOMxRef("Element.replaceWithHTMLUnsafe()")}} {{Experimental_Inline}}
+  - : HTML の文字列を構文解析して文書フラグメントに変換し、それで DOM 内のこの要素を置き換えます。構文解析時に入力を任意で[無害化](/ja/docs/Web/API/HTML_Sanitizer_API)できます。
 - {{DOMxRef("Element.requestFullscreen()")}}
   - : 要素を全画面表示するよう、ブラウザーへ非同期的に要求します。
 - {{DOMxRef("Element.requestPointerLock()")}}
@@ -323,10 +343,10 @@ _`Element` は親である {{DOMxRef("Node")}}、およびその親である {{D
   - : 現在ノードに、指定された名前と名前空間を持つ属性値を設定します。
 - {{DOMxRef("Element.setCapture()")}} {{Non-standard_Inline}} {{Deprecated_Inline}}
   - : マウスイベントキャプチャーを設定し、すべてのマウスイベントをこの要素にリダイレクトします。
-- {{DOMxRef("Element.setHTML()")}} {{SecureContext_Inline}}
-  - : HTML の文字列を解釈し、[サニタイズ](/ja/docs/Web/API/HTML_Sanitizer_API)して文書フラグメントに変換し、 DOM 内の要素の元のサブツリーを置き換えます。
+- {{DOMxRef("Element.setHTML()")}}
+  - : HTML の文字列を構文解析し、[無害化](/ja/docs/Web/API/HTML_Sanitizer_API)して文書フラグメントに変換し、DOM 内の要素の元のサブツリーを置き換えます。
 - {{DOMxRef("Element.setHTMLUnsafe()")}}
-  - : HTML の文字列を無害化せずに構文解析して文書フラグメントに入れ、DOM 内の要素の元サブツリーを置き換えます。HTML 文字列は宣言的なシャドウルートを入れることができますが、[`Element.innerHTML`](/ja/docs/Web/API/Element/innerHTML) を使用して HTML を設定した場合は、テンプレート要素として解釈されます。
+  - : HTML の文字列を構文解析して文書フラグメントに変換し、DOM 内の要素の元のサブツリーを置き換えます。構文解析時に入力を任意で[無害化](/ja/docs/Web/API/HTML_Sanitizer_API)できます。
 - {{DOMxRef("Element.setPointerCapture()")}}
   - : 指定された要素を、以降の[ポインターイベント](/ja/docs/Web/API/Pointer_events)のキャプチャ対象として指定します。
 - {{DOMxRef("Element.startViewTransition()")}} {{experimental_inline}}

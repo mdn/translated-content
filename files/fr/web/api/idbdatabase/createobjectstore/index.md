@@ -22,7 +22,7 @@ var objectStore = db.createObjectStore(name, optionalParameters);
 ## Paramètres
 
 - `name`
-  - : Le nom du magasin d'objet à ajouter. Il est possible d'ajouter un magasin d'objet dont le nom est la chaîne vide (!).
+  - : Le nom du magasin d'objet à ajouter. Il est possible d'ajouter un magasin d'objet dont le nom est la chaîne de caractères vide (!).
 - `optionalParameters` {{optional_inline}}
   - : Un objet qui permet de décrire plus finement le magasin d'objets avec ces propriétés :
 
@@ -43,7 +43,7 @@ var objectStore = db.createObjectStore(name, optionalParameters);
 - `InvalidStateError`
   - : Cette exception {{domxref("DOMException")}} est levée si la méthode n'est pas appelée lors d'une transaction en mode `versionchange`. Pour les anciens navigateurs basés sur WebKit, il faut d'abord appeler {{domxref("IDBVersionChangeRequest.setVersion")}}.
 - `TransactionInactiveError`
-  - : Cette exception {{domxref("DOMException")}} est levée si la méthode est appelée sur une base de données qui n'existe pas (elle a par exemple été effacée). Dans les versions antérieures à Firefox 41, ce dernier levait une erreur `InvalidStateError`, cela est désormais corrigé (cf. [bug Firefox 1176165](https://bugzil.la/1176165)).
+  - : Cette exception {{domxref("DOMException")}} est levée si la méthode est appelée sur une base de données qui n'existe pas (elle a par exemple été effacée). Dans les versions antérieures à Firefox 41, ce dernier levait une erreur `InvalidStateError`, c'est désormais corrigé (cf. [bug Firefox 1176165](https://bugzil.la/1176165)).
 - `ConstraintError`
   - : Un magasin d'objet portant le même nom (la casse est importante) existe déjà dans cette base de donnée.
 - `InvalidAccessError`

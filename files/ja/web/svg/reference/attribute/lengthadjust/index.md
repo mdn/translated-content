@@ -2,7 +2,7 @@
 title: lengthAdjust
 slug: Web/SVG/Reference/Attribute/lengthAdjust
 l10n:
-  sourceCommit: 7c03abf6c6abaf0013f6606cae9cb97717415cce
+  sourceCommit: fde1db177713e51507e342f3d56794aaeaef5cef
 ---
 
 lengthAdjust 属性は、テキストが {{SVGAttr("textLength")}} 属性で定義された長さにどのように引き伸ばされるかを制御します。

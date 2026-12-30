@@ -15,7 +15,7 @@ La propriété **`frameElement`** de l'interface {{DOMxRef("Window")}} retourne 
 
 ## Valeur
 
-L'élément dans lequel la fenêtre est intégrée. Si la fenêtre n'est pas intégrée dans un autre document, ou si le document dans lequel elle est intégrée a une {{Glossary("origin", "origine")}} différente, la valeur est [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) à la place.
+L'élément dans lequel la fenêtre est intégrée. Si la fenêtre n'est pas intégrée dans un autre document, ou si le document dans lequel elle est intégrée a une {{Glossary("origin", "origine")}} différente, la valeur est {{JSxRef("null")}} à la place.
 
 ## Exemples
 

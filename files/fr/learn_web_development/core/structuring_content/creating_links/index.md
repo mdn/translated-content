@@ -2,7 +2,7 @@
 title: Création d'hyperliens
 slug: Learn_web_development/Core/Structuring_content/Creating_links
 l10n:
-  sourceCommit: 0d59135676db5a372b4dd692f0686e6bdfc13b51
+  sourceCommit: 72b6fc7cba022cba6453c42e5d166bdb5fde6591
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Structuring_documents", "Learn_web_development/Core/Structuring_content/Test_your_skills/Links", "Learn_web_development/Core/Structuring_content")}}
@@ -33,7 +33,6 @@ Cet article montre la syntaxe requise pour créer un lien et discute des bonnes 
           <li>L'attribut <code>href</code>.</li>
           <li>Les chemins absolus et relatifs, et quand les utiliser.</li>
           <li>La syntaxe des chemins en détail — barres obliques, point unique et double point.</li>
-          <li>Les états des liens et pourquoi ils sont importants — <code>:hover</code>, <code>:focus</code>, <code>:visited</code>, et <code>:active</code>.</li>
           <li>Les liens en ligne et les liens de niveau bloc.</li>
           <li>Comprendre les avantages de rédiger un bon texte de lien, tels qu'une meilleure accessibilité pour les utilisateur·ice·s de lecteurs d'écran et des effets SEO potentiellement positifs.</li>
         </ul>
@@ -233,7 +232,7 @@ Les cibles des liens sont des URL. Une URL, ou Uniform Resource Locator, est une
 Un [serveur web](/fr/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server) reçoit des requêtes pour des URL et répond avec la ressource appropriée. La plupart des ressources sont stockées sous forme de fichiers dans le système de fichiers du serveur, donc les URL de ces ressources ressemblent souvent à des chemins de fichiers.
 
 > [!NOTE]
-> Les chemins de fichiers et les URL ne sont pas la même chose, mais pour l'instant, nous allons en parler comme si c'était le cas pour faciliter la compréhension. Nous discuterons plus en détail des différences dans la section [comment les URL se traduisent-elles en chemins de fichiers&nbsp;?](#comment_les_url_sont-elles_traduites_en_chemins_de_fichiers).
+> Les chemins de fichiers et les URL ne sont pas la même chose, mais pour l'instant, nous allons en parler comme si c'est le cas pour faciliter la compréhension. Nous discutons plus en détail des différences dans la section [comment les URL se traduisent-elles en chemins de fichiers&nbsp;?](#comment_les_url_sont-elles_traduites_en_chemins_de_fichiers).
 
 Regardons un exemple de structure de répertoires sur un serveur&nbsp;:
 
@@ -373,7 +372,7 @@ Vous pouvez même utiliser une référence au fragment de document seul pour fai
 
 ```html
 <p>
-  Vous trouverez <a href="#contact_mail">notre adresse</a> au bas de cette page.
+  Vous trouvez <a href="#contact_mail">notre adresse</a> au bas de cette page.
 </p>
 ```
 
@@ -568,6 +567,6 @@ Voici quelques autres exemples d'URL `mailto`&nbsp;:
 
 ## Résumé
 
-C'est tout pour les liens, du moins pour l'instant&nbsp;! Vous reviendrez sur les liens plus loin dans le cours lorsque vous commencerez à voir comment les mettre en forme. Ensuite, nous vous proposerons quelques tests pour vérifier à quel point vous avez compris et retenu les informations que nous avons fournies sur les liens.
+C'est tout pour les liens, du moins pour l'instant&nbsp;! Vous revenez sur les liens plus loin dans le cours lorsque vous commencez à voir comment les mettre en forme. Ensuite, nous vous proposons quelques tests pour vérifier à quel point vous avez compris et retenu les informations que nous avons fournies sur les liens.
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Headings_and_paragraphs", "Learn_web_development/Core/Structuring_content/Advanced_text_features", "Learn_web_development/Core/Structuring_content")}}
