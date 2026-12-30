@@ -2,7 +2,7 @@
 title: stroke-dasharray
 slug: Web/SVG/Reference/Attribute/stroke-dasharray
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
 ---
 
 **`stroke-dasharray`** 属性は、図形の描線を描くのに用いるダッシュとすき間のパターンを定義するプレゼンテーション属性です。
@@ -21,7 +21,6 @@ l10n:
 - {{SVGElement('rect')}}
 - {{SVGElement('text')}}
 - {{SVGElement('textPath')}}
-- {{SVGElement('tref')}}
 - {{SVGElement('tspan')}}
 
 ## 例
@@ -72,7 +71,7 @@ svg {
       <td><code>none</code> | <code>&#x3C;dasharray></code></td>
     </tr>
     <tr>
-      <th scope="row">既定値</th>
+      <th scope="row">デフォルト値</th>
       <td><code>none</code></td>
     </tr>
     <tr>

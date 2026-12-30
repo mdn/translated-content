@@ -2,7 +2,7 @@
 title: テキストフラグメント
 slug: Web/URI/Reference/Fragment/Text_fragments
 l10n:
-  sourceCommit: a267b5378025c50bd722e90c6a1969c41bb80bb1
+  sourceCommit: 0ab30893d12c3217f2d57d5b3c68d3a11c642840
 ---
 
 **テキストフラグメント**は、ページ作成者が ID を追加しなくても、ウェブページ内の特定のテキストに直接リンクできます。URL フラグメントで特殊な構文を使用します。この機能により、制御できないコンテンツへのディープリンクを作成することができます。また、特定の語句を直接指すことで、ユーザーがリンクを共有する際により有用なリンクを作成できます。ブラウザーによって、リンクされたテキストへの注意を引く方法は異なることがあります。通常は、テキストが表示領域にスクロールして色で強調表示されます。
@@ -72,7 +72,7 @@ https://example.com#:~:text=[prefix-,]textStart[,textEnd][,-suffix]
 
 ### textStart によるテキストフラグメント
 
-- [https://example.com/#:~:text=use](https://example.com/#:~:text=use) は、文書中の `use` という最初のテキストにスクロールし強調表示します。
+- [https://example.com/#:~:text=for](https://example.com/#:~:text=for) は、文書中の `for` という最初のテキストにスクロールし強調表示します。
 - [https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/a#:~:text=自然](/ja/docs/Web/HTML/Reference/Elements/a#:~:text=自然) は、文書中の `自然` という最初のテキストにスクロールし強調表示します。
 - [https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/a#:~:text=リンクされた%20URL](/ja/docs/Web/HTML/Reference/Elements/a#:~:text=リンクされた%20URL) は、文書中の `リンクされた URL` という最初のテキストにスクロールし強調表示します。
 
@@ -83,7 +83,7 @@ https://example.com#:~:text=[prefix-,]textStart[,textEnd][,-suffix]
 
 ### prefix- や -suffix の例
 
-- [https://example.com/#:~:text=avoid-,use](https://example.com/#:~:text=avoid-,use) は、文書中の `use` というテキストのうち 2 番目に出現するテキストにスクロールし強調表示します。
+- [https://example.com/#:~:text=it-,for](https://example.com/#:~:text=it-,for) は、文書中の `for` というテキストのうち 2 番目に出現するテキストにスクロールし強調表示します。
 - [https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/a#:~:text=送信される-,リファラー](/ja/docs/Web/HTML/Reference/Elements/a#:~:text=送信される-,リファラー) は、`送信される` というテキストが直前にある `リファラー` というテキストのうち最初のものにスクロールし強調表示します。これは文書中の 2 番目の `リファラー` という文字列です。接頭辞がない場合は、最初のものが強調表示されます。
 - [https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/a#:~:text=リンク先の%20URL,-を表示](/ja/docs/Web/HTML/Reference/Elements/a#:~:text=リンク先の%20URL,-を表示) は、`リンク先の URL` というテキストの直後に `を表示` というテキストがある最初のものにスクロールし強調表示します。これは文書中の 4 番目の `リンク先の URL` という文字列です。接尾辞がない場合は、最初のものが強調表示されます。
 - [https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/a#:~:text=downgrade:-,referer,ヘッダー,-は](/ja/docs/Web/HTML/Reference/Elements/a#:~:text=downgrade:-,referer,ヘッダー,-は) は、`Referrer ヘッダー` というテキストのうち、直前に `downgrade:` というテキストがあり、直後に `は` というテキストがあるものにスクロールし強調表示します。この例は、接頭辞/接尾辞を使用して、リンクしたい具体的なテキストインスタンスを絞り込む、より複雑な例を示しています。例えば接頭辞を削除して、何が一致するか試してみてください。

@@ -3,7 +3,7 @@ title: String.prototype.repeat()
 short-title: repeat()
 slug: Web/JavaScript/Reference/Global_Objects/String/repeat
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`repeat()`** は {{jsxref("String")}} 値のメソッドで、呼び出し元の文字列を指定した数だけコピーして結合した新しい文字列を構築して返します。
@@ -63,6 +63,6 @@ repeat(count)
 
 ## 関連情報
 
-- [`String.prototype.repeat` のポリフィル )(`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.repeat` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.repeat` のポリフィル](https://www.npmjs.com/package/string.prototype.repeat)
 - {{jsxref("String.prototype.concat()")}}

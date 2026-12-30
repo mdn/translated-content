@@ -1,20 +1,22 @@
 ---
-title: vide
+title: Instruction vide
 slug: Web/JavaScript/Reference/Statements/Empty
+l10n:
+  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
 ---
 
-Une **instruction vide** est utilisée pour ne fournir aucune instruction là où JavaScript en attendrait une.
+Une **instruction vide** est utilisée pour ne fournir aucune instruction là où la syntaxe JavaScript en attend une.
 
-{{InteractiveExample("JavaScript Demo: Statement - Empty")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: Instruction vide")}}
 
 ```js interactive-example
-const array1 = [1, 2, 3];
+const array = [1, 2, 3];
 
-// Assign all array values to 0
-for (let i = 0; i < array1.length; array1[i++] = 0 /* empty statement */);
+// Affecte toutes les valeurs du tableau à 0
+for (let i = 0; i < array.length; array[i++] = 0 /* instruction vide */);
 
-console.log(array1);
-// Expected output: Array [0, 0, 0]
+console.log(array);
+// Résultat attendu : Array [0, 0, 0]
 ```
 
 ## Syntaxe
@@ -25,40 +27,35 @@ console.log(array1);
 
 ## Description
 
-L'instruction vide est représentée par un point-virgule (;) qui indique qu'il n'y a aucune instruction à exécuter, même si JavaScript requiert une instruction à cet emplacement. Le comportement réciproque, où on souhaite exécuter plusieurs instructions là où JavaScript en attend une est possible grâce [à l'instruction bloc](/fr/docs/JavaScript/Reference/Instructions/block) qui permet de combiner plusieurs instructions en une seule.
+L'instruction vide est un point-virgule (`;`) indiquant qu'aucune instruction n'est exécutée, même si la syntaxe JavaScript en requiert une.
+
+Le comportement inverse, où l'on souhaite exécuter plusieurs instructions là où JavaScript n'en autorise qu'une, est possible grâce à un [bloc d'instructions](/fr/docs/Web/JavaScript/Reference/Statements/block), qui combine plusieurs instructions en une seule.
 
 ## Exemples
 
-L'instruction vide peut être utilisée dans les boucles. Par exemple, ici on a un corps de boucle totalement vide :
+### Corps de boucle vide
 
-```js
-var arr = [1, 2, 3];
+L'instruction vide est parfois utilisée avec les instructions de boucle. Voir l'exemple suivant avec un corps de boucle vide&nbsp;:
 
-// Affecter 0 pour toutes les valeurs du tableau
-for (i = 0; i < arr.length; arr[i++] = 0 /* instruction vide */);
+```js-nolint
+const tab = [1, 2, 3];
 
-console.log(arr);
+// Affecte toutes les valeurs du tableau à 0
+for (let i = 0; i < tab.length; tab[i++] = 0) /* instruction vide */ ;
+
+console.log(tab);
 // [0, 0, 0]
 ```
 
-> [!NOTE]
-> Cela peut être raisonnable que de commenter l'utilisation d'une instruction vide pour la rendre visible et l'expliciter. Par exemple, dans le code qui suit, le point-virgule ne semble pas intentionnel :
+### Utilisation non intentionnelle
 
-```js
-if (condition); // Attention, ce "if" ne fait rien !
-finDuMonde(); // Cette méthode est donc toujours lancée !!!
-```
+Il est conseillé de commenter l'utilisation _intentionnelle_ de l'instruction vide, car il n'est pas vraiment évident de la distinguer d'un point-virgule normal.
 
-Un autre exemple avec une instruction {{jsxref("Statements/if...else")}} sans accolade (`{}`). Si `trois` vaut `true`, rien ne sera exécuté, peu importera la valeur de `quatre`, la fonction `chargerFusée()` ne sera pas exécutée.
+Dans l'exemple suivant, l'utilisation n'est probablement pas intentionnelle&nbsp;:
 
-```js
-if (un) faire1èreEtape();
-else if (deux) faire4èmeEtape();
-else if (trois);
-else if (quatre)
-  // rien ici
-  faire4èmeEtape();
-else chargerFusée();
+```js-nolint example-bad
+if (condition);  // Attention, ce « if » ne fait rien !
+  tuerUnivers(); // Cette fonction est donc toujours exécutée !!!
 ```
 
 ## Spécifications
@@ -71,4 +68,4 @@ else chargerFusée();
 
 ## Voir aussi
 
-- {{jsxref("Statements/block", "L'instruction de bloc","",1)}}
+- [Le bloc d'instructions](/fr/docs/Web/JavaScript/Reference/Statements/block)

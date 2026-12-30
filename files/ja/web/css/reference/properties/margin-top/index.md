@@ -8,7 +8,7 @@ l10n:
 
 **`margin-top`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の上側の[マージン領域](/ja/docs/Web/CSS/Guides/Box_model/Introduction#マージン領域)を設定します。正の数を指定すると、隣との間が遠くなるように配置され、負の数を指定すると、近くなるように配置します。
 
-このプロパティは、{{glossary("Replaced elements", "置換要素")}}ではないインライン要素、例えば {{HTMLElement("span")}} や {{HTMLElement("code")}} には効果がありません。
+このプロパティは、[置換要素](/ja/docs/Glossary/Replaced_elements)でないインライン要素、例えば {{HTMLElement("span")}} や {{HTMLElement("code")}} には効果がありません。
 
 {{InteractiveExample("CSS デモ: margin-top")}}
 

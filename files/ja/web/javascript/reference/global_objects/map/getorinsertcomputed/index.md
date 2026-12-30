@@ -3,7 +3,7 @@ title: Map.prototype.getOrInsertComputed()
 short-title: getOrInsertComputed()
 slug: Web/JavaScript/Reference/Global_Objects/Map/getOrInsertComputed
 l10n:
-  sourceCommit: af88df72d0ee1da6fd1be412f615e8b4caf98e70
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`getOrInsertComputed()`** は {{jsxref("Map")}} インスタンスのメソッドで、この対応表 (`Map`) 内で指定されたキーに対応する値を返します。キーが存在しない場合、指定されたコールバックから計算されたデフォルト値と共にキーを持つ新しい項目を挿入し、挿入された値を返します。
@@ -74,7 +74,7 @@ map.getOrInsertComputed("bar", defaultCreator); // 出力なし
 
 ## 関連情報
 
-- [`Map.prototype.getOrInsertComputed` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#map-upsert)
+- [`Map.prototype.getOrInsertComputed` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-map)
 - [es-shims による `Map.prototype.getOrInsertComputed` のポリフィル](https://www.npmjs.com/package/map.prototype.getorinsertcomputed)
 - {{jsxref("Map")}}
 - {{jsxref("Map.prototype.get()")}}

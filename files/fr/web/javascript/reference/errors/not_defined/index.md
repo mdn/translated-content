@@ -69,6 +69,6 @@ console.log(nombres()); // 5
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("Scope", "Portée")}}
+- L'entrée du glossaire {{Glossary("Scope", "Portée")}}
 - Le guide [de déclaration de variables JavaScript](/fr/docs/Web/JavaScript/Guide/Grammar_and_types#déclaration_de_variables)
 - Le guide [de la portée des fonctions dans JavaScript](/fr/docs/Web/JavaScript/Guide/Functions#portées_des_fonctions_et_fermetures)

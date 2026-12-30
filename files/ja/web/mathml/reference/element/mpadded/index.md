@@ -2,7 +2,7 @@
 title: <mpadded>
 slug: Web/MathML/Reference/Element/mpadded
 l10n:
-  sourceCommit: 06bb5f22d50ff3579a12aebf7e8c9f02cfa2468b
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<mpadded>`** は [MathML](/ja/docs/Web/MathML) の要素で、余白を追加したり、囲まれたコンテンツの位置やサイズの全体的な調整を設定したりするために使用します。
@@ -54,7 +54,7 @@ mpadded {
 }
 ```
 
-{{ EmbedLiveSample('dimensions_and_offsets_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('dimensions_and_offsets', 700, 200, "", "") }}
 
 ### 古い構文
 
@@ -97,7 +97,7 @@ mpadded:nth-child(4) {
 }
 ```
 
-{{ EmbedLiveSample('legacy_syntax_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('legacy_syntax_2', 700, 200, "", "") }}
 
 ## 技術的概要
 

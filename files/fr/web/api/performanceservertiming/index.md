@@ -14,7 +14,7 @@ Cette interface est limitée à la même origine, mais vous pouvez utiliser l'en
 ## Propriétés
 
 - [`PerformanceServerTiming.description`](/fr/docs/Web/API/PerformanceServerTiming/description){{readonlyInline}}
-  - : Une chaîne de caractères [`DOMString`](/fr/docs/Web/JavaScript/Reference/Global_Objects/String) décrivant la métrique spécifiée par le serveur, ou une chaîne vide.
+  - : Une chaîne de caractères [`DOMString`](/fr/docs/Web/JavaScript/Reference/Global_Objects/String) décrivant la métrique spécifiée par le serveur, ou une chaîne de caractères vide.
 - [`PerformanceServerTiming.duration`](/fr/docs/Web/API/PerformanceServerTiming/duration){{readonlyInline}}
   - : Un double qui contient la durée de la métrique spécifiée par le serveur, ou la valeur `0.0`.
 - [`PerformanceServerTiming.name`](/fr/docs/Web/API/PerformanceServerTiming/name){{readonlyInline}}
@@ -50,7 +50,7 @@ function requestHandler(request, response) {
 http.createServer(requestHandler).listen(3000).on("error", console.error);
 ```
 
-Les entrées `PerformanceServerTiming` sont désormais observables depuis JavaScript via la propriété [`PerformanceResourceTiming.serverTiming`](/fr/docs/Web/API/PerformanceResourceTiming/serverTiming) :
+Les entrées `PerformanceServerTiming` sont désormais observables depuis JavaScript avec la propriété [`PerformanceResourceTiming.serverTiming`](/fr/docs/Web/API/PerformanceResourceTiming/serverTiming) :
 
 ```js
 let entries = performance.getEntriesByType("resource");

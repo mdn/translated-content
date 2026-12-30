@@ -1,13 +1,14 @@
 ---
-title: <text-edge>
+title: "`<text-edge>` データ型"
+short-title: <text-edge>
 slug: Web/CSS/Reference/Values/text-edge
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-**`<text-edge>`** は{{glossary("enumerated", "列挙")}}[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、フォントのブロックの先頭と末尾の端の特定の領域を表すフォントメトリックを指定するキーワードを定義します。各キーワードは、フォントの上端や下端の端の位置を指定します。
+**`<text-edge>`** は{{glossary("enumerated", "列挙")}}[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、フォントのブロックの先頭と末尾の端の特定の領域を表すフォントメトリクスを指定するキーワードを定義します。各キーワードは、フォントの上端や下端の位置を指定します。
 
-`<text-edge>` の値は、 {{cssxref("text-box-edge")}} プロパティで使用され、テキスト要素のブロックコンテナーのブロックの先頭端および末尾端から切り取る空間の大きさを指定します。
+`<text-edge>` の値は、{{cssxref("text-box-edge")}} プロパティで使用され、テキスト要素のブロックコンテナーのブロック先頭端およびブロック末尾端から切り取る空間の量を指定します。
 
 ## 構文
 
@@ -24,7 +25,7 @@ l10n:
   - : フォントの上端と下端は、そのテキストオーバーベースライン/テキストアンダーベースラインです。これには、フォントのアセンダーとディセンダーが含まれますが、テキストに設定されている[半行送り](/ja/docs/Glossary/Leading)は含まれません。
 
     > [!NOTE]
-    > テキスト要素に含まれる半行の量は、{{cssxref("line-height")}} プロパティを使用して制御できます。
+    > テキスト要素に含まれる半行送りの量は、{{cssxref("line-height")}} プロパティを使用して制御できます。
 
 > [!NOTE]
 > `ideographic` および `ideographic-ink` のキーワードは、 [CJK 言語](https://ja.wikipedia.org/wiki/CJKV)の文字に固有の上端と下端の位置を指定するために用意されています。現在、これらのキーワードの正確な動作については議論が分かれており、どのブラウザーも対応していません。

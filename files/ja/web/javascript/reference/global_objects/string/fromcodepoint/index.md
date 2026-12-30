@@ -3,7 +3,7 @@ title: String.fromCodePoint()
 short-title: fromCodePoint()
 slug: Web/JavaScript/Reference/Global_Objects/String/fromCodePoint
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`String.fromCodePoint()`** 静的メソッドは指定されたコードポイントの並びを使って生成された文字列を返します。
@@ -12,7 +12,7 @@ l10n:
 
 ```js interactive-example
 console.log(String.fromCodePoint(9731, 9733, 9842, 0x2f804));
-// 予想される結果: "☃★♲你"
+// 予想される結果: "☃★♲你"
 ```
 
 ## 構文
@@ -72,7 +72,7 @@ String.fromCodePoint(NaN); // RangeError
 
 ### fromCharCode() との比較
 
-{{jsxref("String.fromCharCode()")}} では補助文字（すなわち `0x010000` – `0x10FFFF`）のコードポイントを指定することで返すことができません。補助文字を返すためには、 UTF-16 のサロゲートペアでが必要です。
+{{jsxref("String.fromCharCode()")}} では補助文字（すなわち `0x010000` – `0x10FFFF`）のコードポイントを指定することで返すことができません。補助文字を返すためには、 UTF-16 のサロゲートペアが必要です。
 
 ```js
 String.fromCharCode(0xd83c, 0xdf03); // Code Point U+1F303 "Night with
@@ -95,7 +95,7 @@ String.fromCodePoint(0x1f303); // または 10 進数で 127747
 
 ## 関連情報
 
-- [`String.fromCodePoint` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.fromCodePoint` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.fromCodePoint` のポリフィル](https://www.npmjs.com/package/string.fromcodepoint)
 - {{jsxref("String.fromCharCode()")}}
 - {{jsxref("String.prototype.charAt()")}}

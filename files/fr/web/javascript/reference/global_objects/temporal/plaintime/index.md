@@ -84,7 +84,7 @@ Ces propriétés sont définies sur `Temporal.PlainTime.prototype` et partagées
 - {{JSxRef("Temporal/PlainTime/until", "Temporal.PlainTime.prototype.until()")}}
   - : Retourne un nouvel objet {{JSxRef("Temporal.Duration")}} représentant la durée entre cette heure et une autre heure (sous une forme convertible par {{JSxRef("Temporal/PlainTime/from", "Temporal.PlainTime.from()")}}). La durée est positive si l'autre heure est après cette heure, et négative si elle est avant.
 - {{JSxRef("Temporal/PlainTime/valueOf", "Temporal.PlainTime.prototype.valueOf()")}}
-  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainTime` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.PlainTime` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 - {{JSxRef("Temporal/PlainTime/with", "Temporal.PlainTime.prototype.with()")}}
   - : Retourne un nouvel objet `Temporal.PlainTime` représentant cette heure avec certains champs remplacés par de nouvelles valeurs.
 

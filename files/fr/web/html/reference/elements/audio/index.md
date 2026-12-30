@@ -41,7 +41,7 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
     > Les sites qui lancent automatiquement de l'audio (ou des vidéos avec une piste audio) peuvent être désagréables pour les utilisateur·ice·s et doivent donc être évités dans la mesure du possible.
     > Si vous devez proposer une fonctionnalité de lecture automatique, rendez-la optionnelle (l'utilisateur·ice doit l'activer explicitement).
     > Cependant, cela peut être utile lors de la création d'éléments médias dont la source est définie ultérieurement, sous le contrôle de l'utilisateur·ice.
-    > Consultez notre [guide sur la lecture automatique](/fr/docs/Web/Media/Guides/Autoplay) pour obtenir des informations supplémentaires sur la manière d'utiliser correctement la fonction _autoplay_.
+    > Consultez notre [guide sur la lecture automatique](/fr/docs/Web/Media/Guides/Autoplay) pour obtenir des informations supplémentaires sur la manière d'utiliser correctement la fonction _de lecture automatique_.
 
     > [!NOTE]
     > L'audio avec l'attribut [`loading="lazy"`](#loading) défini ne commence pas à se télécharger et à se lire automatiquement tant que les contrôles pour le média ne sont pas proches ou dans la zone d'affichage de la fenêtre. L'audio chargé paresseusement sans l'attribut `controls` n'est pas lu automatiquement.
@@ -57,11 +57,11 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 - [`crossorigin`](/fr/docs/Web/HTML/Reference/Attributes/crossorigin)
   - : Cet attribut [énuméré](/fr/docs/Glossary/Enumerated) indique s'il faut utiliser CORS pour récupérer le fichier audio associé. Les [ressources compatibles CORS](/fr/docs/Web/HTML/How_to/CORS_enabled_image) peuvent être réutilisées dans l'élément {{HTMLElement("canvas")}} sans être _contaminées_. Les valeurs autorisées sont&nbsp;:
     - `anonymous`
-      - : Envoie une requête cross-origin sans information d'identification. Autrement dit, il envoie l'en-tête HTTP `Origin:` sans cookie, certificat X.509 ou authentification HTTP Basic. Si le serveur ne fournit pas d'identifiants au site d'origine (en ne définissant pas l'en-tête HTTP `Access-Control-Allow-Origin:`), la ressource est _contaminée_ et son utilisation est restreinte.
+      - : Envoie une requête inter-origine sans information d'identification. Autrement dit, il envoie l'en-tête HTTP `Origin:` sans cookie, certificat X.509 ou authentification HTTP Basic. Si le serveur ne fournit pas d'identifiants au site d'origine (en ne définissant pas l'en-tête HTTP `Access-Control-Allow-Origin:`), la ressource est _contaminée_ et son utilisation est restreinte.
     - `use-credentials`
-      - : Envoie une requête cross-origin avec information d'identification. Autrement dit, il envoie l'en-tête HTTP `Origin:` avec un cookie, un certificat ou une authentification HTTP Basic. Si le serveur ne fournit pas d'identifiants au site d'origine (avec l'en-tête HTTP `Access-Control-Allow-Credentials:`), la ressource est _contaminée_ et son utilisation est restreinte.
+      - : Envoie une requête inter-origine avec information d'identification. Autrement dit, il envoie l'en-tête HTTP `Origin:` avec un cookie, un certificat ou une authentification HTTP Basic. Si le serveur ne fournit pas d'identifiants au site d'origine (avec l'en-tête HTTP `Access-Control-Allow-Credentials:`), la ressource est _contaminée_ et son utilisation est restreinte.
 
-    Si l'attribut n'est pas présent, la ressource est récupérée sans requête CORS (c'est-à-dire sans envoyer l'en-tête HTTP `Origin:`), ce qui empêche son utilisation non contaminée dans les éléments {{HTMLElement("canvas")}}. Si la valeur est invalide, elle est traitée comme si le mot-clé énuméré **anonymous** était utilisé. Voir [attributs de configuration CORS](/fr/docs/Web/HTML/Reference/Attributes/crossorigin) pour plus d'informations.
+    Si l'attribut n'est pas présent, la ressource est récupérée sans requête CORS (c'est-à-dire sans envoyer l'en-tête HTTP `Origin:`), ce qui empêche son utilisation non contaminée dans les éléments {{HTMLElement("canvas")}}. Si la valeur est invalide, elle est traitée comme si le mot-clé énuméré **anonymous** est utilisé. Voir [attributs de configuration CORS](/fr/docs/Web/HTML/Reference/Attributes/crossorigin) pour plus d'informations.
 
 - `disableremoteplayback`
   - : Un attribut booléen utilisé pour désactiver la capacité de lecture à distance sur les appareils connectés avec des technologies filaires (HDMI, DVI, etc.) ou sans fil (Miracast, Chromecast, DLNA, AirPlay, etc.). Voir la [spécification de l'API Remote Playback <sup>(angl.)</sup>](https://w3c.github.io/remote-playback/#the-disableremoteplayback-attribute) pour plus d'informations.
@@ -82,7 +82,7 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 
         L'audio chargé de manière différée et situé dans la zone d'affichage visuelle peut ne pas encore être téléchargé lorsque l'évènement {{DOMxRef("Window.load_event", "load")}} de la fenêtre est déclenché. Cela s'explique par le fait que l'évènement est déclenché uniquement en fonction de l'audio chargé de manière anticipée — l'audio chargé de manière différée n'est pas pris en compte, même s'il se trouve dans la zone d'affichage visuelle lors du chargement initial de la page.
 
-        Le chargement différé n'est activé que lorsque JavaScript est activé. Il s'agit d'une mesure anti-tracking, car si un agent utilisateur prenait en charge le chargement différé lorsque le script est désactivé, il est encore possible pour un site de suivre la position de défilement approximative d'un·e utilisateur·ice tout au long d'une session, en plaçant stratégiquement de l'audio dans le balisage d'une page de manière à ce qu'un serveur puisse suivre combien de requêtes audio sont effectuées et quand.
+        Le chargement différé n'est activé que lorsque JavaScript est activé. Il s'agit d'une mesure anti-suivi, car si un agent utilisateur prend en charge le chargement différé lorsque le script est désactivé, il est encore possible pour un site de suivre la position de défilement approximative d'un·e utilisateur·ice tout au long d'une session, en plaçant stratégiquement de l'audio dans le balisage d'une page de manière à ce qu'un serveur puisse suivre combien de requêtes audio sont effectuées et quand.
 
         > [!NOTE]
         > L'attribut `loading="lazy"` impacte également l'attribut [`autoplay`](#autoplay) comme décrit dans cette section de la page.
@@ -256,7 +256,7 @@ Les éléments audio contenant des dialogues parlés doivent fournir des sous-ti
 
 Si un service de sous-titre automatique est utilisé, il est nécessaire de vérifier le contenu généré afin de s'assurer qu'il correspond correctement à la source audio.
 
-L'élément `<audio>` ne prend pas directement en charge le WebVTT. Vous devez trouver une bibliothèque ou un framework qui vous offre cette capacité, ou écrire le code pour afficher les sous-titres vous-même. Une option consiste à lire votre audio à l'aide d'un élément {{HTMLElement("video")}}, qui prend en charge WebVTT.
+L'élément `<audio>` ne prend pas directement en charge le WebVTT. Vous devez trouver une bibliothèque ou un cadriciel (<i lang="en">famework</i> en anglais) qui vous offre cette capacité, ou écrire le code pour afficher les sous-titres vous-même. Une option consiste à lire votre audio à l'aide d'un élément {{HTMLElement("video")}}, qui prend en charge WebVTT.
 
 En plus des dialogues parlés, les sous-titres et les transcriptions doivent également identifier la musique et les effets sonores qui communiquent des informations importantes. Cela inclut l'émotion et le ton. Par exemple, dans le WebVTT ci-dessous, notez l'utilisation de crochets pour donner un ton et un aperçu émotionnel au spectateur&nbsp;; cela peut aider à établir l'ambiance autrement fournie par la musique, les sons non verbaux et les effets sonores cruciaux, et ainsi de suite.
 

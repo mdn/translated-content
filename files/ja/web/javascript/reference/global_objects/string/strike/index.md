@@ -3,13 +3,13 @@ title: String.prototype.strike()
 short-title: strike()
 slug: Web/JavaScript/Reference/Global_Objects/String/strike
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`strike()`** は {{jsxref("String")}} 値のメソッドで、この文字列を {{HTMLElement("strike")}} 要素に埋め込んだ文字列 (`<strike>str</strike>`) を生成し、この文字列が取り消されたテキストとして表示されるようにします。
 
 > [!NOTE]
-> [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)はすべて非推奨となっており、互換性目的のみで標準化されています。`strike(` の場合、`<strike>` 要素自体が HTML 仕様から除去されたため、使用すべきではありません。ウェブ開発者は、削除されたコンテンツには {{HTMLElement("del")}}、正確でなくなった、または関連性がなくなったコンテンツには {{HTMLElement("s")}} を使用しましょう。
+> [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)はすべて非推奨となっており、互換性目的のみで標準化されています。`strike()` の場合、`<strike>` 要素自体が HTML 仕様から除去されたため、使用すべきではありません。ウェブ開発者は、削除されたコンテンツには {{HTMLElement("del")}}、正確でなくなった、または関連性がなくなったコンテンツには {{HTMLElement("s")}} を使用しましょう。
 
 ## 構文
 
@@ -65,7 +65,7 @@ document.body.appendChild(elem);
 
 ## 関連情報
 
-- [`String.prototype.strike` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
-- {{jsxref("String.prototype.blink()")}}
-- {{jsxref("String.prototype.bold()")}}
-- {{jsxref("String.prototype.italics()")}}
+- [`String.prototype.strike` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
+- [es-shims による `String.prototype.strike` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
+- [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
+- {{HTMLElement("strike")}}

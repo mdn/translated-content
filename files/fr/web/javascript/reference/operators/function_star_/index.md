@@ -1,55 +1,84 @@
 ---
-title: Expression function*
+title: L'expression function*
 slug: Web/JavaScript/Reference/Operators/function*
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
 Le mot-clé **`function*`** peut être utilisé pour définir une fonction génératrice à l'intérieur d'une expression.
 
-{{InteractiveExample("JavaScript Demo: Expressions - function* expression")}}
+Vous pouvez également définir des fonctions génératrices grâce à la [déclaration `function*`](/fr/docs/Web/JavaScript/Reference/Statements/function*).
+
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'expression function*", "taller")}}
 
 ```js interactive-example
-const foo = function* () {
+const toto = function* () {
   yield "a";
   yield "b";
   yield "c";
 };
 
 let str = "";
-for (const val of foo()) {
-  str = str + val;
+for (const val of toto()) {
+  str += val;
 }
 
 console.log(str);
-// Expected output: "abc"
+// Résultat attendu : "abc"
 ```
 
 ## Syntaxe
 
-```js
-function* [nom]([param1[, param2[, …, paramN]]]) {
-  instructions
+```js-nolint
+function* (param0) {
+  statements
+}
+function* (param0, param1) {
+  statements
+}
+function* (param0, param1, /* …, */ paramN) {
+  statements
+}
+
+function* name(param0) {
+  statements
+}
+function* name(param0, param1) {
+  statements
+}
+function* name(param0, param1, /* …, */ paramN) {
+  statements
 }
 ```
 
+> [!NOTE]
+> Une [instruction d'expression](/fr/docs/Web/JavaScript/Reference/Statements/Expression_statement) ne peut pas commencer par le mot-clé `function` afin d'éviter toute ambiguïté avec une [déclaration `function*`](/fr/docs/Web/JavaScript/Reference/Statements/function*). Le mot-clé `function` ne commence une expression que lorsqu'il apparaît dans un contexte qui ne peut pas accepter d'instructions.
+
 ### Paramètres
 
-- `nom`
-  - : Le nom de la fonction. Ce paramètre est optionnel, auquel cas la fonction sera une fonction _anonyme_. Le nom sera local par rapport au corps de la fonction.
-- `paramN`
-  - : Le nom d'un argument à passer à la fonction. Une fonction peut avoir jusqu'à 255 arguments.
-- `instructions`
-  - : Les instructions qui forment le corps de la fonction.
+- `name` {{Optional_Inline}}
+  - : Le nom de la fonction. Peut être omis, auquel cas la fonction est _anonyme_. Le nom n'est accessible que dans le corps de la fonction.
+- `paramN` {{Optional_Inline}}
+  - : Le nom d'un paramètre formel pour la fonction. Pour la syntaxe des paramètres, consultez la [référence sur les fonctions](/fr/docs/Web/JavaScript/Guide/Functions#paramètres_des_fonctions).
+- `statements` {{Optional_Inline}}
+  - : Les instructions constituant le corps de la fonction.
+
+### Valeur de retour
+
+Un objet {{JSxRef("GeneratorFunction")}}.
 
 ## Description
 
-Une expression `function*` est très semblable à une instruction {{jsxref('Statements/function*', 'function*')}}, elle possède également une syntaxe similaire. La différence principale entre une expression `function*` et une instruction `function*` est le nom de la fonction. En effet, dans les expressions, le nom peut être omis pour créer une fonction génératrice _anonyme_. Voir également le chapitre sur les [fonctions](/fr/docs/Web/JavaScript/Reference/Functions) pour plus d'informations.
+Une expression `function*` est très semblable à une instruction {{JSxRef("Statements/function*", "function*")}}, elle possède également une syntaxe similaire. La différence principale entre une expression `function*` et une instruction `function*` est le nom de la fonction. En effet, dans les expressions, le nom peut être omis pour créer une fonction génératrice _anonyme_. Une expression `function*` peut être utilisée comme une {{Glossary("IIFE")}} (<i lang="en">Immediately Invoked Function Expression</i>) qui s'exécute dès qu'elle est définie, ce qui permet de créer un [objet itérable itérateur](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_») ad hoc. Voir également le chapitre sur les [fonctions](/fr/docs/Web/JavaScript/Reference/Functions) pour plus d'informations.
 
 ## Exemples
 
-L'exemple qui suit illustre comment définir une génératrice anonyme et l'affecter à une variable `x`. Cette fonction génèrera le carré de son argument :
+### Utiliser une expression `function*`
+
+L'exemple suivant définit une fonction génératrice non nommée et l'affecte à `x`. La fonction génère le carré de son argument&nbsp;:
 
 ```js
-var x = function* (y) {
+const x = function* (y) {
   yield y * y;
 };
 ```
@@ -64,12 +93,10 @@ var x = function* (y) {
 
 ## Voir aussi
 
-- L'instruction {{jsxref("Statements/function*", "function*")}}
-- L'objet {{jsxref("GeneratorFunction")}}
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
+- La déclaration {{JSxRef("Statements/function*", "function*")}}
+- L'objet natif {{JSxRef("GeneratorFunction")}}
 - [Le protocole itérateur](/fr/docs/Web/JavaScript/Reference/Iteration_protocols)
-- {{jsxref("Operators/yield", "yield")}}
-- {{jsxref("Operators/yield*", "yield*")}}
-- L'objet {{jsxref("Function")}}
-- L'instruction {{jsxref("Statements/function", "function")}}
-- L'expression {{jsxref("Operators/function", "function")}}
-- {{jsxref("Functions", "Fonctions et portée des fonctions","",1)}}
+- L'opérateur {{JSxRef("Operators/yield", "yield")}}
+- L'opérateur {{JSxRef("Operators/yield*", "yield*")}}

@@ -3,7 +3,7 @@ title: Installation des outils de base
 short-title: Installation des outils
 slug: Learn_web_development/Getting_started/Environment_setup/Installing_software
 l10n:
-  sourceCommit: d50a52075711e21da27bce5ee24f6334b56cf0f3
+  sourceCommit: 51f9f1329e9d05233d39daaa9d5e4f89d77e57b5
 ---
 
 {{NextMenu("Learn_web_development/Getting_started/Environment_setup/Browsing_the_web", "Learn_web_development/Getting_started/Environment_setup")}}

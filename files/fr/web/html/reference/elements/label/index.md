@@ -3,7 +3,7 @@ title: "Élément HTML `<label>` : l'élément de libellé"
 short-title: <label>
 slug: Web/HTML/Reference/Elements/label
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<label>`** représente une légende pour un élément d'une interface utilisateur.
@@ -76,7 +76,7 @@ Ces deux méthodes sont équivalentes, mais il existe quelques points à consid�
 
 - Bien que les combinaisons courantes de navigateurs et de {{Glossary("screen reader", "lecteur d'écran")}} prennent en charge l'association implicite, toutes les technologies d'assistance ne le font pas.
 - Selon votre conception, le type d'association peut avoir un impact sur la mise en forme. Faire des éléments `<label>` et du contrôle de formulaire des éléments placés côte à côte plutôt que parent-enfant signifie qu'ils sont séparés, ce qui permet une mise en page plus personnalisable, par exemple en les alignant avec des méthodes de grille ou de flex.
-- L'association explicite exige que le contrôle de formulaire ait un attribut `id`, qui doit être unique dans tout le document. Cela peut être difficile, surtout dans une application composée de composants. Les frameworks proposent souvent leurs propres solutions, comme [`useId()`](https://fr.react.dev/reference/react/useId) de React, mais cela nécessite tout de même une orchestration supplémentaire pour bien fonctionner.
+- L'association explicite exige que le contrôle de formulaire ait un attribut `id`, qui doit être unique dans tout le document. Cela peut être difficile, surtout dans une application composée de composants. Les cadriciels (<i lang="en">fameworks</i> en anglais) proposent souvent leurs propres solutions, comme [`useId()`](https://fr.react.dev/reference/react/useId) de React, mais cela nécessite tout de même une orchestration supplémentaire pour bien fonctionner.
 
 En général, il est recommandé d'utiliser l'association explicite avec l'attribut `for` afin d'assurer la compatibilité avec les outils externes et les technologies d'assistance. En fait, il est possible d'imbriquer _et_ de fournir `id`/`for` simultanément pour une compatibilité maximale.
 

@@ -127,7 +127,7 @@ Cette propriété est définie comme l'un des mots-clés suivants&nbsp;:
 - `static`
   - : L'élément est positionné selon le [flux normal](/fr/docs/Learn_web_development/Core/CSS_layout/Introduction#normal_layout_flow) du document. Les propriétés {{CSSxRef("top")}}, {{CSSxRef("right")}}, {{CSSxRef("bottom")}}, {{CSSxRef("left")}} et {{CSSxRef("z-index")}} n'ont _aucun effet_. C'est la valeur par défaut.
 - `relative`
-  - : L'élément est positionné selon le flux normal du document, puis décalé _par rapport à lui-même_ en fonction des valeurs de `top`, `right`, `bottom` et `left`. Le décalage n'affecte pas la position des autres éléments&nbsp;; ainsi, l'espace réservé à l'élément dans la mise en page de la page est le même que si la position était `static`.
+  - : L'élément est positionné selon le flux normal du document, puis décalé _par rapport à lui-même_ en fonction des valeurs de `top`, `right`, `bottom` et `left`. Le décalage n'affecte pas la position des autres éléments&nbsp;; ainsi, l'espace réservé à l'élément dans la mise en page de la page est le même que si la position est `static`.
 
     Cette valeur crée un nouveau [contexte d'empilement](/fr/docs/Web/CSS/Guides/Positioned_layout/Stacking_context) lorsque la valeur de `z-index` n'est pas `auto`. Son effet sur les éléments `table-*-group`, `table-row`, `table-column`, `table-cell` et `table-caption` est indéfini.
 
@@ -188,15 +188,15 @@ Les éléments défilants contenant du contenu `fixed` ou `sticky` peuvent cause
 
 ### Positionnement relatif
 
-Les éléments positionnés relativement sont décalés d'une certaine distance par rapport à leur position normale dans le document, mais sans que ce décalage n'affecte les autres éléments. Dans l'exemple ci-dessous, notez comment les autres éléments sont placés comme si «&nbsp;Deux&nbsp;» occupait l'espace de sa position normale.
+Les éléments positionnés relativement sont décalés d'une certaine distance par rapport à leur position normale dans le document, mais sans que ce décalage n'affecte les autres éléments. Dans l'exemple ci-dessous, notez comment les autres éléments sont placés comme si «&nbsp;Deux&nbsp;» occupe l'espace de sa position normale.
 
 #### HTML
 
 ```html
-<div class="box" id="un">Un</div>
-<div class="box" id="deux">Deux</div>
-<div class="box" id="trois">Trois</div>
-<div class="box" id="quatre">Quatre</div>
+<div class="boite" id="un">Un</div>
+<div class="boite" id="deux">Deux</div>
+<div class="boite" id="trois">Trois</div>
+<div class="boite" id="quatre">Quatre</div>
 ```
 
 #### CSS
@@ -206,7 +206,7 @@ Les éléments positionnés relativement sont décalés d'une certaine distance 
   box-sizing: border-box;
 }
 
-.box {
+.boite {
   display: inline-block;
   width: 100px;
   height: 100px;
@@ -214,7 +214,7 @@ Les éléments positionnés relativement sont décalés d'une certaine distance 
   color: white;
 }
 
-#two {
+#deux {
   position: relative;
   top: 20px;
   left: 20px;
@@ -228,7 +228,7 @@ Les éléments positionnés relativement sont décalés d'une certaine distance 
 
 ### Positionnement absolu
 
-Les éléments positionnés relativement restent dans le flux normal du document. En revanche, un élément positionné de manière absolue est retiré du flux&nbsp;; ainsi, les autres éléments sont positionnés comme s'il n'existait pas. L'élément positionné de manière absolue est positionné par rapport à son _ancêtre positionné le plus proche_ (c'est-à-dire l'ancêtre le plus proche qui n'est pas `static`). Si aucun ancêtre positionné n'existe, il est positionné par rapport au ICB ([initial containing block <sup>(angl.)</sup>](https://drafts.csswg.org/css-display/#initial-containing-block)), qui est le bloc englobant de l'élément racine du document.
+Les éléments positionnés relativement restent dans le flux normal du document. En revanche, un élément positionné de manière absolue est retiré du flux&nbsp;; ainsi, les autres éléments sont positionnés comme s'il n'existe pas. L'élément positionné de manière absolue est positionné par rapport à son _ancêtre positionné le plus proche_ (c'est-à-dire l'ancêtre le plus proche qui n'est pas `static`). Si aucun ancêtre positionné n'existe, il est positionné par rapport au ICB ([initial containing block <sup>(angl.)</sup>](https://drafts.csswg.org/css-display/#initial-containing-block)), qui est le bloc englobant de l'élément racine du document.
 
 #### HTML
 
@@ -240,7 +240,7 @@ Les éléments positionnés relativement restent dans le flux normal du document
   nouvelles lignes en dessous.
 </p>
 
-<p class="positioned">
+<p class="positionne">
   Par défaut, on occupe 100% de la largeur de l'élément parent et on est aussi
   grand que notre contenu.
 </p>
@@ -283,7 +283,7 @@ span {
   border: 1px solid black;
 }
 
-.positioned {
+.positionne {
   position: absolute;
   background: yellow;
   inset-block-start: 30px;
@@ -302,7 +302,7 @@ Le positionnement fixe est similaire au positionnement absolu, à la différence
 #### HTML
 
 ```html
-<div class="outer">
+<div class="exterieur">
   <p>
     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam congue tortor
     eget pulvinar lobortis. Vestibulum ante ipsum primis in faucibus orci luctus
@@ -329,7 +329,7 @@ Le positionnement fixe est similaire au positionnement absolu, à la différence
     finibus lectus nec ante congue rutrum. Curabitur quam quam, accumsan id
     ultrices ultrices, tempor et tellus.
   </p>
-  <div class="box" id="un">Un</div>
+  <div class="boite" id="un">Un</div>
 </div>
 ```
 
@@ -340,7 +340,7 @@ Le positionnement fixe est similaire au positionnement absolu, à la différence
   box-sizing: border-box;
 }
 
-.box {
+.boite {
   width: 100px;
   height: 100px;
   background: red;
@@ -354,7 +354,7 @@ Le positionnement fixe est similaire au positionnement absolu, à la différence
   background: blue;
 }
 
-.outer {
+.exterieur {
   width: 500px;
   height: 300px;
   overflow: scroll;
@@ -541,7 +541,7 @@ Lorsque vous placez les deux ampoules à leur place correcte, vous pouvez remarq
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("Inset properties", "Propriétés d'encart")}}
+- L'entrée du glossaire {{Glossary("Inset properties", "Propriétés d'encart")}}
 - [Apprendre&nbsp;: Le positionnement](/fr/docs/Learn_web_development/Core/CSS_layout/Positioning)
 - [Propriétés d'encart pour la disposition positionnée](/fr/docs/Web/CSS/Guides/Logical_properties_and_values/Floating_and_positioning#exemple_des_propriétés_inset_pour_les_dispositions_positionnées)
 - Le module [de disposition positionnée CSS](/fr/docs/Web/CSS/Guides/Positioned_layout)

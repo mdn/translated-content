@@ -1,11 +1,12 @@
 ---
-title: SourceBuffer.removeAsync()
+title: "SourceBuffer: removeAsync() メソッド"
+short-title: removeAsync()
 slug: Web/API/SourceBuffer/removeAsync
 l10n:
-  sourceCommit: 16e398809d62247dbadc89ff4024a0ffa4781f0e
+  sourceCommit: 1573959d78591b4079500af13019f901faaaca02
 ---
 
-{{APIRef("Media Source Extensions")}}{{Non-standard_Header}}{{SeeCompatTable}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}{{Non-standard_Header}}{{SeeCompatTable}}
 
 **`removeAsync()`** は {{domxref("SourceBuffer")}} インターフェイスのメソッドで、特定の時間範囲内で見つかった `SourceBuffer` のメディアセグメントから非同期的に削除するプロセスを開始します。 指定された時間範囲のバッファーが削除されたときに履行される {{jsxref("Promise")}} が返されます。
 

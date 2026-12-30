@@ -3,7 +3,7 @@ title: DisposableStack.prototype[Symbol.dispose]()
 short-title: "[Symbol.dispose]()"
 slug: Web/JavaScript/Reference/Global_Objects/DisposableStack/Symbol.dispose
 l10n:
-  sourceCommit: 11449f5f9b7c64af49c2a1c54e3332e473ace92b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`[Symbol.dispose]()`** は {{jsxref("DisposableStack")}} インスタンスのメソッドで、「破棄可能プロトコル」を実装しており、{{jsxref("Statements/using", "using")}} または {{jsxref("Statements/await_using", "await using")}} とともに使用したときにオブジェクトを破棄できるようにします。これは、{{jsxref("DisposableStack/dispose", "dispose()")}} メソッドの別名です。

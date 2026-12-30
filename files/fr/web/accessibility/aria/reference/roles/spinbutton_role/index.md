@@ -3,7 +3,7 @@ title: "ARIA : rôle spinbutton"
 short-title: spinbutton
 slug: Web/Accessibility/ARIA/Reference/Roles/spinbutton_role
 l10n:
-  sourceCommit: e73d98a3d66c8c6c7dd60780f58136be04d9bfdf
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `spinbutton` définit un type de plage où l'utilisateur·ice doit sélectionner une valeur parmi des choix discrets.
@@ -91,6 +91,14 @@ Certaines catégories de composants d'interface utilisateur, lorsqu'elles sont r
 
 Pour les touches optionnelles <kbd>Page suivante</kbd> et <kbd>Page précédente</kbd>, le changement de valeur du spinbutton doit de préférence être supérieur à celui effectué par les flèches.
 
+## Bonnes pratiques
+
+L'élément HTML `<input type="number">` possède implicitement le rôle `spinbutton`. L'élément HTML `<input type="date">` possède trois `spinbutton` imbriqués, un pour le mois, un pour le jour et un pour l'année. Lorsque vous utilisez des éléments de formulaire HTML sémantiques pour leur usage prévu, n'utilisez pas les attributs `aria-valuemax` ou `aria-valuemin`&nbsp;: utilisez plutôt `min` et `max`. Les autres attributs globaux `aria-*` et tous les attributs `aria-*` applicables au rôle `spinbutton` peuvent être utilisés.
+
+### Privilégier le HTML sémantique
+
+Il est recommandé d'utiliser l'élément natif {{HTMLElement("input")}} de type `number` `{{HTMLElement("input/number", "&lt;input type=\"number\"&gt;")}}`) plutôt que le rôle `spinbutton`.
+
 ## Exemples
 
 Dans l'exemple ci‑dessous, le rôle `spinbutton` est défini pour permettre à l'utilisateur·ice de sélectionner un jour du mois&nbsp;:
@@ -128,17 +136,9 @@ Cela peut aussi s'écrire en HTML sémantique, sans CSS ni JavaScript, et sans a
   id="day" />
 ```
 
-{{EmbedLiveSample("avec_du_html_sémantique", 50, 50)}}
+{{EmbedLiveSample("Avec du HTML sémantique", 50, 50)}}
 
 Dans ce cas, le seul JavaScript nécessaire est de mettre à jour `aria-valuetext` lorsque la valeur du champ change, ce qui est vraiment une fonctionnalité optionnelle ici.
-
-## Bonnes pratiques
-
-L'élément HTML `<input type="number">` possède implicitement le rôle `spinbutton`. L'élément HTML `<input type="date">` possède trois `spinbutton` imbriqués, un pour le mois, un pour le jour et un pour l'année. Lorsque vous utilisez des éléments de formulaire HTML sémantiques pour leur usage prévu, n'utilisez pas les attributs `aria-valuemax` ou `aria-valuemin`&nbsp;: utilisez plutôt `min` et `max`. Les autres attributs globaux `aria-*` et tous les attributs `aria-*` applicables au rôle `spinbutton` peuvent être utilisés.
-
-### Préférer le HTML sémantique
-
-Il est recommandé d'utiliser l'élément natif {{HTMLElement("input")}} de type `number` `{{HTMLElement("input/number", "&lt;input type=\"number\"&gt;")}}`) plutôt que le rôle `spinbutton`.
 
 ## Spécifications
 

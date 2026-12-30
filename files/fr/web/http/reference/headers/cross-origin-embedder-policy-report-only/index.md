@@ -3,7 +3,7 @@ title: En-tête Cross-Origin-Embedder-Policy-Report-Only (COEP)
 short-title: Cross-Origin-Embedder-Policy-Report-Only
 slug: Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy-Report-Only
 l10n:
-  sourceCommit: 2d0aa21573c6ceb33aeadf94ce6cd84588b74123
+  sourceCommit: 6d2e3efdf9ac0f62935d504c1fe87f5128e81f37
 ---
 
 {{Glossary("response header", "L'en-tête de réponse")}} HTTP **`Cross-Origin-Embedder-Policy-Report-Only`** (COEP) définit la politique _rapport seulement_ du document actuel pour le chargement et l'intégration de ressources inter-origines demandées en mode `no-cors`.
@@ -46,10 +46,10 @@ La valeur `<token>` peut être l'une des suivantes&nbsp;:
 - `require-corp`
   - : Un document ne peut charger des ressources demandées en mode `no-cors` que depuis la même origine, ou des ressources qui ont explicitement défini l'en-tête {{HTTPHeader("Cross-Origin-Resource-Policy")}} à une valeur qui permet leur intégration.
 
-    Le chargement de ressources inter-origines sera bloqué par COEP sauf si&nbsp;:
+    Le chargement de ressources inter-origines est bloqué par COEP sauf si&nbsp;:
     - La ressource est demandée en mode `no-cors` et la réponse inclut un en-tête {{HTTPHeader("Cross-Origin-Resource-Policy")}} qui permet de la charger dans l'origine du document.
     - La ressource est demandée en mode `cors`&nbsp;; par exemple, en HTML en utilisant l'attribut [`crossorigin`](/fr/docs/Web/HTML/Reference/Attributes/crossorigin), ou en JavaScript en effectuant une requête avec [`{mode="cors"}`](/fr/docs/Web/API/RequestInit#cors).
-      Notez que les requêtes effectuées en mode `cors` ne seront pas bloquées par COEP ni ne déclencheront des violations COEP, mais doivent toujours être autorisées par CORS.
+      Notez que les requêtes effectuées en mode `cors` ne sont pas bloquées par COEP ni ne déclenchent des violations COEP, mais doivent toujours être autorisées par CORS.
 
 - `credentialless`
   - : Un document peut charger des ressources inter-origines demandées en mode [`no-cors`](/fr/docs/Web/API/Request/mode) **sans** donner une permission explicite par l'en-tête {{HTTPHeader("Cross-Origin-Resource-Policy")}}.
@@ -61,7 +61,7 @@ La valeur `<token>` peut être l'une des suivantes&nbsp;:
 Le `<parameter>` est optionnel et peut être l'un des suivants&nbsp;:
 
 - `report-to <endpoint_name>` {{Optional_Inline}}
-  - : `<endpoint_name>` est le nom du point de terminaison vers lequel les violations de la politique seront envoyées.
+  - : `<endpoint_name>` est le nom du point de terminaison vers lequel les violations de la politique sont envoyées.
     La correspondance entre le nom et un point de terminaison particulier est définie séparément dans l'en-tête HTTP {{HTTPHeader("Reporting-Endpoints")}}.
 
 ## Spécifications

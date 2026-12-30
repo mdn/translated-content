@@ -164,7 +164,7 @@ Lors de la modification d'une propriété existante, la configuration actuelle d
 
 #### Attribut `writable`
 
-Lorsque la propriété `writable` a la valeur `false`, on dit que la propriété «&nbsp;n'est pas modifiable&nbsp;». Elle ne peut pas être réinitialisée. Tenter d'écrire dans une propriété non modifiable ne la modifie pas et génère une erreur en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode).
+Lorsque la propriété `writable` a la valeur `false`, on dit que la propriété «&nbsp;n'est pas modifiable&nbsp;». Elle ne peut pas être réinitialisée. Tenter d'écrire dans une propriété non modifiable ne la modifie pas et lève une erreur en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode).
 
 ```js
 const o = {}; // On crée un nouvel objet

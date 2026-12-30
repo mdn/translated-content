@@ -3,7 +3,7 @@ title: "Element: scrollsnapchanging イベント"
 short-title: scrollsnapchanging
 slug: Web/API/Element/scrollsnapchanging_event
 l10n:
-  sourceCommit: f5e710f5c620c8d3c8b179f3b062d6bbdc8389ec
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
 {{APIRef}}{{SeeCompatTable}}
@@ -12,15 +12,19 @@ l10n:
 
 仕様上、このイベントはスクロールジェスチャー中に発生します。ユーザーが新しいスナップターゲット候補の上に移動するたびに発生します。例えば、ユーザーはタッチ画面端末で指をドラッグしてゆっくりとスクロールしたり、スクロールバーのマウスボタンを押したままマウスを移動させたりすることができます。そのため、 `scrollsnapchanging` は、各スクロールジェスチャーに対して複数回発行される可能性があります。
 
-ただし、複数のスナップ対象にスクロールジェスチャーが移される可能性がある場合、すべてに対して発行されるわけではありません。 むしろ、スナップが潜在的に最後に落ち着く対象に対してのみ発行されます。
+ただし、複数のスナップ対象にスクロールジェスチャーが移される可能性がある場合、すべてに対して発行されるわけではありません。むしろ、スナップが潜在的に最後に落ち着く対象に対してのみ発行されます。
 
 ## 構文
 
-{{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドでイベント名を使用するか、イベントハンドラープロパティを設定します。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
 ```js-nolint
 addEventListener("scrollsnapchanging", (event) => { })
+```
 
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
 onscrollsnapchanging = (event) => { }
 ```
 

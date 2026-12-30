@@ -1,5 +1,5 @@
 ---
-title: "`fill` プロパティ (CSS)"
+title: "`fill` プロパティ"
 short-title: fill
 slug: Web/CSS/Reference/Properties/fill
 l10n:
@@ -13,7 +13,7 @@ SVG の図形やテキストの輪郭の内部領域は塗りつぶされます�
 サブパスが開いている場合、`fill` は描画前にパスを閉じます。これは、サブパスの終点と最初の点を結ぶ "closepath" コマンドが含まれているかのように動作します。言い換えれば、`fill` は `path` 要素（つまり、closepath コマンドのないサブパス）および `polyline` 要素内の開いたサブパスに適用されます。
 
 > [!NOTE]
-> `fill`プロパティは、{{SVGElement("svg")}} 内に含まれる, {{SVGElement('ellipse')}}、{{SVGElement('path')}}、{{SVGElement('polygon')}}、{{SVGElement('polyline')}}、{{SVGElement('rect')}}、{{SVGElement('text')}}、{{SVGElement('textPath')}}、{{SVGElement('tspan')}} の各要素にのみ適用されます。その他の SVG、HTML、擬似要素には適用されません。
+> `fill` プロパティは、{{SVGElement("svg")}} 内に含まれる {{SVGElement("circle")}}、{{SVGElement("ellipse")}}、{{SVGElement("path")}}、{{SVGElement("polygon")}}、{{SVGElement("polyline")}}、{{SVGElement("rect")}}、{{SVGElement("text")}}、{{SVGElement("textPath")}}、{{SVGElement("tspan")}} の各要素にのみ適用されます。その他の SVG、HTML、擬似要素には適用されません。
 
 ## 構文
 
@@ -78,7 +78,7 @@ fill: unset;
 
 #### HTML
 
-SVG には、2 巣の複雑な図形を、 {{SVGElement("polygon")}} および {{SVGElement("path")}} 要素を使用して定義してあります。両方の `fill` 属性は既定では `black` に設定されています。濃い灰色 (`#666666`) のストロークを SVG の {{SVGAttr("stroke")}} 属性を使用して追加していますが、代わりに {{CSSXRef("stroke")}} プロパティを使用することができます。
+SVG には、2 つの複雑な図形を {{SVGElement("polygon")}} および {{SVGElement("path")}} 要素を使用して定義してあります。両方の `fill` 属性はデフォルトで `black` に設定されています。濃い灰色 (`#666666`) のストロークを SVG の {{SVGAttr("stroke")}} 属性を使用して追加していますが、代わりに {{CSSXRef("stroke")}} プロパティを使用することができます。
 
 ```html
 <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">

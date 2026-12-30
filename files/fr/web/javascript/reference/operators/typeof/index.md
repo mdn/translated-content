@@ -1,9 +1,8 @@
 ---
-title: L'opérateur typeof
-short-title: typeof
+title: typeof
 slug: Web/JavaScript/Reference/Operators/typeof
 l10n:
-  sourceCommit: d19713a0df638c5a46deecd8b8075d27146c7bea
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
 L'opérateur **`typeof`** retourne une chaîne de caractères indiquant le type de la valeur de son opérande.
@@ -12,16 +11,16 @@ L'opérateur **`typeof`** retourne une chaîne de caractères indiquant le type 
 
 ```js interactive-example
 console.log(typeof 42);
-// Sortie attendue : "number"
+// Résultat attendu : "number"
 
 console.log(typeof "blubber");
-// Sortie attendue : "string"
+// Résultat attendu : "string"
 
 console.log(typeof true);
-// Sortie attendue : "boolean"
+// Résultat attendu : "boolean"
 
 console.log(typeof undeclaredVariable);
-// Sortie attendue : "undefined"
+// Résultat attendu : "undefined"
 ```
 
 ## Syntaxe
@@ -30,14 +29,14 @@ console.log(typeof undeclaredVariable);
 typeof operand
 ```
 
-### Paramètre
+### Paramètres
 
 - `operand`
-  - : Une expression représentant l'objet ou la valeur {{Glossary("primitive")}} dont on souhaite obtenir le type.
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 14 (préfixe des opérateurs) ou plus représentant l'objet ou la valeur {{Glossary("primitive")}} dont on souhaite obtenir le type.
 
-## Description
+### Valeur de retour
 
-Le tableau qui suit liste les résultats possibles de l'opérateur `typeof`. Pour plus d'informations sur les types et valeurs primitives en JavaScript, voir la page sur [les types et structures de données JavaScript](/fr/docs/Web/JavaScript/Guide/Data_structures).
+Une chaîne de caractères indiquant le type de `operand`.
 
 | Type                                                                                                                                                                                                             | Résultat                            |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
@@ -73,7 +72,7 @@ typeof 42n === "bigint";
 // Les chaînes de caractères
 typeof "" === "string";
 typeof "bla" === "string";
-typeof `gabarit de chaîne` === "string";
+typeof `gabarit de chaîne de caractères` === "string";
 typeof "1" === "string"; // on a ici un nombre écrit sous forme d'une chaîne de caractères
 typeof typeof 1 === "string"; // typeof retourne toujours une chaîne de caractères
 typeof String(1) === "string"; // String convertit n'importe quelle valeur en chaîne de caractères
@@ -118,7 +117,7 @@ typeof Math.sin === "function";
 ### `typeof null`
 
 ```js
-// Cela est valable depuis les commencements de JavaScript
+// C'est valable depuis les commencements de JavaScript
 typeof null === "object";
 ```
 
@@ -128,7 +127,7 @@ Une correction a été proposée pour ECMAScript (avec une option à activer), m
 
 ### Utiliser l'opérateur `new`
 
-Tous les constructeurs appelés avec [`new`](/fr/docs/Web/JavaScript/Reference/Operators/new) retourneront des valeurs non primitives (`"object"` ou `"function"`). La plupart retournent des objets, à l'exception notable de [`Function`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function), qui retourne une fonction.
+Tous les constructeurs appelés avec {{JSxRef("new")}} retournent des valeurs non primitives (`"object"` ou `"function"`). La plupart retournent des objets, à l'exception notable de {{JSxRef("Function")}}, qui retourne une fonction.
 
 ```js
 const str = new String("String");
@@ -144,7 +143,7 @@ typeof func; // "function"
 
 ### Nécessité des parenthèses dans la syntaxe
 
-L'opérateur `typeof` a une [priorité](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence) plus élevée que les opérateurs binaires tels que l'addition (`+`). Par conséquent, des parenthèses sont nécessaires pour évaluer le type d'un résultat d'addition.
+L'opérateur `typeof` a une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence) plus élevée que les opérateurs binaires tels que l'addition (`+`). Par conséquent, des parenthèses sont nécessaires pour évaluer le type d'un résultat d'addition.
 
 ```js
 // Les parenthèses peuvent être utilisées pour déterminer le type de données des expressions.
@@ -162,7 +161,7 @@ typeof (uneDonnee + " toto"); // "string"
 typeof variableNonDeclaree; // "undefined"
 ```
 
-Cependant, utiliser `typeof` sur des déclarations lexicales ({{JSxRef("Statements/let", "let")}} {{JSxRef("Statements/const", "const")}}, {{JSxRef("Statements/using", "using")}} {{JSxRef("Statements/await_using", "await using")}} et {{JSxRef("Statements/class", "class")}}) dans le même bloc avant le lieu de déclaration générera une {{JSxRef("ReferenceError")}}. Les variables à portée de bloc se trouvent dans une _[zone morte temporelle](/fr/docs/Web/JavaScript/Reference/Statements/let#zone_morte_temporaire_temporal_dead_zone_tdz)_ depuis le début du bloc jusqu'à ce que l'initialisation soit traitée, période pendant laquelle une erreur sera levée si elles sont accessibles.
+Cependant, utiliser `typeof` sur des déclarations lexicales ({{JSxRef("Statements/let", "let")}} {{JSxRef("Statements/const", "const")}}, {{JSxRef("Statements/using", "using")}} {{JSxRef("Statements/await_using", "await using")}} et {{JSxRef("Statements/class", "class")}}) dans le même bloc avant le lieu de déclaration lève une {{JSxRef("ReferenceError")}}. Les variables à portée de bloc se trouvent dans une _[zone morte temporelle](/fr/docs/Web/JavaScript/Reference/Statements/let#zone_morte_temporaire_temporal_dead_zone_tdz)_ depuis le début du bloc jusqu'à ce que l'initialisation soit traitée, période pendant laquelle une erreur est levée si elles sont accessibles.
 
 ```js example-bad
 typeof newLetVariable; // ReferenceError
@@ -184,13 +183,13 @@ Tous les navigateurs actuels exposent un objet hôte non standard {{DOMxRef("Doc
 typeof document.all === "undefined";
 ```
 
-Bien que `document.all` soit également {{Glossary("falsy", "équivalent à faux")}} et [égal à `undefined` de manière lâche](/fr/docs/Web/JavaScript/Reference/Operators/Equality), il n'est pas [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined). Le cas de `document.all` ayant le type `"undefined"` est classé dans les standards web comme une «&nbsp;violation volontaire&nbsp;» de la norme ECMAScript originale pour la compatibilité web.
+Bien que `document.all` soit également {{Glossary("falsy", "équivalent à faux")}} et [égal à `undefined` de manière lâche](/fr/docs/Web/JavaScript/Reference/Operators/Equality), il n'est pas {{JSxRef("undefined")}}. Le cas de `document.all` ayant le type `"undefined"` est classé dans les standards web comme une «&nbsp;violation volontaire&nbsp;» de la norme ECMAScript originale pour la compatibilité web.
 
 ### Méthode personnalisée qui obtient un type plus spécifique
 
 `typeof` est très utile, mais il n'est pas aussi polyvalent que nécessaire. Par exemple, `typeof []` est `"object"`, tout comme `typeof new Date()`, `typeof /abc/`, etc.
 
-Pour une plus grande spécificité dans la vérification des types, nous présentons une fonction personnalisée `type(value)`, qui imite en grande partie le comportement de `typeof`, mais pour les non-primitifs (c'est-à-dire les objets et les fonctions), elle retourne un nom de type plus granulaire lorsque cela est possible.
+Pour une plus grande spécificité dans la vérification des types, nous présentons une fonction personnalisée `type(value)`, qui imite en grande partie le comportement de `typeof`, mais pour les non-primitifs (c'est-à-dire les objets et les fonctions), elle retourne un nom de type plus granulaire lorsque c'est possible.
 
 ```js
 function type(value) {
@@ -203,7 +202,7 @@ function type(value) {
     return baseType;
   }
 
-  // Symbol.toStringTag définit souvent le "nom d'affichage" de la
+  // Symbol.toStringTag définit souvent le « nom d'affichage » de la
   // classe de l'objet. Il est utilisé dans Object.prototype.toString().
   const tag = value[Symbol.toStringTag];
   if (typeof tag === "string") {
@@ -231,7 +230,7 @@ function type(value) {
 }
 ```
 
-Pour vérifier des variables potentiellement inexistantes qui autrement déclencheraient une {{JSxRef("ReferenceError")}}, utilisez `typeof nonExistentVar === "undefined"` car ce comportement ne peut pas être imité avec du code personnalisé.
+Pour vérifier des variables potentiellement inexistantes qui autrement lèvent une {{JSxRef("ReferenceError")}}, utilisez `typeof nonExistentVar === "undefined"`, car ce comportement ne peut pas être imité avec du code personnalisé.
 
 ## Spécifications
 

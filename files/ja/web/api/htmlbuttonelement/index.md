@@ -59,7 +59,7 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティもあ
 _親である {{domxref("HTMLElement")}} から継承したメソッドもあります_。
 
 - {{domxref("HTMLButtonElement.checkValidity()")}}
-  - : この要素の値に懸賞の問題ない場合は `true` を返します。それ以外の場合は `false` を返します。
+  - : この要素の値に検証の問題がない場合は `true` を返します。それ以外の場合は `false` を返します。
 - {{domxref("HTMLButtonElement.reportValidity()")}}
   - : `checkValidity()` と同じ処理を行いますが、 `invalid` イベントがキャンセルされなかった場合は、ユーザーにも結果を報告します。
 

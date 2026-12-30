@@ -8,9 +8,9 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`formEnctype`** de l'interface {{DOMxRef("HTMLButtonElement")}} correspond au {{Glossary("MIME_type", "type MIME")}} du contenu envoyé au serveur lors de la soumission du formulaire. Elle reflète la valeur de l'attribut [`formenctype`](/fr/docs/Web/HTML/Reference/Elements/button#formenctype) de l'élément `<button>`.
+La propriété **`formEnctype`** de l'interface {{DOMxRef("HTMLButtonElement")}} correspond au {{Glossary("MIME_type", "type MIME")}} du contenu envoyé au serveur lors de l'envoi du formulaire. Elle reflète la valeur de l'attribut [`formenctype`](/fr/docs/Web/HTML/Reference/Elements/button#formenctype) de l'élément `<button>`.
 
-La valeur remplace la propriété {{DOMxRef("HTMLFormElement.enctype", "enctype")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est soumis via le bouton de soumission. Cette propriété peut être lue ou définie. Si elle n'est pas définie, la valeur est la chaîne vide (`""`).
+La valeur remplace la propriété {{DOMxRef("HTMLFormElement.enctype", "enctype")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est envoyé par le bouton d'envoi. Cette propriété peut être lue ou définie. Si elle n'est pas définie, la valeur est la chaîne de caractères vide (`""`).
 
 ## Valeur
 

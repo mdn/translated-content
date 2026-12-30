@@ -3,7 +3,7 @@ title: "Élément HTML `<template>` : l'élément de modèle de contenu"
 short-title: <template>
 slug: Web/HTML/Reference/Elements/template
 l10n:
-  sourceCommit: a447d93f8c264d39c49e9f465ad780a81e92ed71
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<template>`** sert de mécanisme pour contenir des fragments {{Glossary("HTML")}}, qui peuvent être utilisés plus tard avec JavaScript, générés immédiatement et insérés dans un DOM d'ombre, ou utilisés dans le cadre de {{Glossary("Out_of_order_patching", "la mise à jour hors séquence")}} avec `<template for="...">`.
@@ -71,7 +71,9 @@ Cet élément inclut [les attributs universels](/fr/docs/Web/HTML/Reference/Glob
 
 ## Notes d'utilisation
 
-Cet élément n'a pas de contenu autorisé, car tout ce qui est imbriqué à l'intérieur dans le code source HTML ne devient pas réellement enfant de l'élément `<template>`. La propriété {{DOMxRef("Node.childNodes")}} de l'élément `<template>` est toujours vide, et vous ne pouvez accéder à ce contenu imbriqué que avec la propriété spéciale {{DOMxRef("HTMLTemplateElement.content", "content")}}. Cependant, si vous appelez {{DOMxRef("Node.appendChild()")}} ou des méthodes similaires sur l'élément `<template>`, vous insérez des enfants dans l'élément `<template>` lui-même, ce qui transgresse son modèle de contenu et ne met pas à jour le {{DOMxRef("DocumentFragment")}} retourné par la propriété `content`.
+Cet élément n'a pas de contenu autorisé, car tout ce qui est imbriqué à l'intérieur dans le code source HTML ne devient pas réellement enfant de l'élément `<template>`. La propriété {{DOMxRef("Node.childNodes")}} de l'élément `<template>` est toujours vide, et vous ne pouvez accéder à ce contenu imbriqué que avec la propriété spéciale {{DOMxRef("HTMLTemplateElement.content", "content")}}.
+
+Si vous appelez {{DOMxRef("Node.appendChild()")}} ou des méthodes similaires sur l'élément `<template>`, vous insérez des enfants dans l'élément `<template>` lui-même, ce qui transgresse son modèle de contenu et ne met pas à jour le {{DOMxRef("DocumentFragment")}} retourné par la propriété `content`. Cependant, si vous utilisez les [méthodes de l'API HTML Sanitizer](/fr/docs/Web/API/HTML_Sanitizer_API#méthodes_dassainissement), elles sont correctement appliquées au `content`.
 
 En raison de la façon dont l'élément `<template>` est analysé, toutes les balises `<html>`, `<head>` et `<body>` ouvrantes et fermantes à l'intérieur du template sont des erreurs de syntaxe et sont ignorées par l'analyseur, donc `<template><head><title>Test</title></head></template>` équivaut à `<template><title>Test</title></template>`.
 
@@ -104,7 +106,7 @@ D'autres attributs préfixés par `shadowroot` permettent une personnalisation d
 
 De manière traditionnelle, le HTML est livré dans l'ordre et lu, traité et affiché de haut en bas. Pour changer cet ordre, vous pouvez soit masquer ou réorganiser les éléments avec CSS, soit mettre à jour le DOM produit par le HTML par la suite avec JavaScript. Cependant, de nombreuses pages sont composées de plusieurs parties qui peuvent être prêtes à être rendues à différents moments, ou qui peuvent être plus importantes à livrer à l'utilisateur·ice plus tôt.
 
-L'élément `<template>` permet de livrer du HTML {{Glossary("Out_of_order_patching", "hors séquence")}}, ce qui implique de remplacer les marqueurs [d'instruction de traitement](/fr/docs/Web/API/ProcessingInstruction) par le contenu de l'élément `<template>` (également appelé **correction**).
+L'élément `<template>` permet de livrer du HTML {{Glossary("Out_of_order_patching", "hors séquence")}}, ce qui implique de remplacer les marqueurs {{Glossary("processing instruction", "d'instruction de traitement")}} par le contenu de l'élément `<template>` (également appelé **correction**).
 
 Par exemple, un marqueur d'instruction de traitement `<?marker name="my-identifier">` peut être corrigé avec le contenu d'un élément `<template for="my-identifier">` fourni beaucoup plus tard dans le HTML. Voir l'exemple [Utiliser `<template for>` pour la correction](#utiliser_template_for_pour_la_correction).
 
@@ -126,8 +128,8 @@ Nous commençons d'abord par la partie HTML de l'exemple.
 <table id="producttable">
   <thead>
     <tr>
-      <td>UPC_Code</td>
-      <td>Product_Name</td>
+      <th>UPC_Code</th>
+      <th>Product_Name</th>
     </tr>
   </thead>
   <tbody>
@@ -149,33 +151,25 @@ Au début, on a un tableau HTML pour lequel on insère du contenu plus tard grâ
 Avec le tableau créé et le template défini, on utilise JavaScript pour insérer des lignes dans le tableau dont chacune est construite à partir du _template_.
 
 ```js
-// On vérifie si le navigateur prend en charge
-// l'élément HTML template en vérifiant la présence
-// de l'attribut content pour l'élément template.
-if ("content" in document.createElement("template")) {
-  // On prépare une ligne pour le tableau
-  const tbody = document.querySelector("tbody");
-  const template = document.querySelector("#productrow");
+// On prépare une ligne pour le tableau
+const tbody = document.querySelector("tbody");
+const template = document.querySelector("#productrow");
 
-  // On clone la ligne et on l'insère dans le tableau
-  const clone = document.importNode(template.content, true);
-  let td = clone.querySelectorAll("td");
-  td[0].textContent = "1235646565";
-  td[1].textContent = "Pistolet à portails";
+// On clone la ligne et on l'insère dans le tableau
+const clone = document.importNode(template.content, true);
+let td = clone.querySelectorAll("td");
+td[0].textContent = "1235646565";
+td[1].textContent = "Pistolet à portails";
 
-  tbody.appendChild(clone);
+tbody.appendChild(clone);
 
-  // On fait de même pour une autre ligne
-  const clone2 = document.importNode(template.content, true);
-  td = clone2.querySelectorAll("td");
-  td[0].textContent = "0384928528";
-  td[1].textContent = "Compagnon cube";
+// On fait de même pour une autre ligne
+const clone2 = document.importNode(template.content, true);
+td = clone2.querySelectorAll("td");
+td[0].textContent = "0384928528";
+td[1].textContent = "Compagnon cube";
 
-  tbody.appendChild(clone2);
-} else {
-  // Une autre méthode pour ajouter les lignes,
-  // car l'élément HTML n'est pas pris en charge.
-}
+tbody.appendChild(clone2);
 ```
 
 Le résultat correspond au tableau HTML original avec deux lignes supplémentaires qui ont été ajoutées grâce au code JavaScript&nbsp;:
@@ -184,6 +178,8 @@ Le résultat correspond au tableau HTML original avec deux lignes supplémentair
 table {
   background: black;
 }
+
+table th,
 table td {
   background: white;
 }

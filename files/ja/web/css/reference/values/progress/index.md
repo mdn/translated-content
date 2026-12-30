@@ -3,7 +3,7 @@ title: "`progress()` 関数"
 short-title: progress()
 slug: Web/CSS/Reference/Values/progress
 l10n:
-  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`progress()`** は [CSS](/ja/docs/Web/CSS) の[関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、2 つの値（進捗開始値と進捗終了値）に対する進捗値の位置を表す {{cssxref("number")}} 値を返します。

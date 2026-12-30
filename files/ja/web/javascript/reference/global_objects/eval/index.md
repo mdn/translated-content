@@ -2,7 +2,7 @@
 title: eval()
 slug: Web/JavaScript/Reference/Global_Objects/eval
 l10n:
-  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 > [!WARNING]
@@ -22,7 +22,7 @@ console.log(eval("2 + 2"));
 // 予想される結果: 4
 
 console.log(eval(new String("2 + 2")));
-// 予想される結果: 2 + 2
+// 予想される結果: String { "2 + 2" }
 
 console.log(eval("2 + 2") === eval("4"));
 // 予想される結果: true

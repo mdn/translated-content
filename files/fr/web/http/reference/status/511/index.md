@@ -53,4 +53,4 @@ Content-Type: text/html
 ## Voir aussi
 
 - [Les codes de statut de réponse HTTP](/fr/docs/Web/HTTP/Reference/Status)
-- L'entrée de glossaire {{Glossary("Proxy server", "Serveur mandataire")}}
+- L'entrée du glossaire {{Glossary("Proxy server", "Serveur mandataire")}}

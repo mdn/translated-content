@@ -5,7 +5,7 @@ l10n:
   sourceCommit: fb6aa6056407ba69d96da0fe140a1ae2320f0fb2
 ---
 
-_Get Timeouts_ [コマンド](/ja/docs/Web/WebDriver/Reference/Classic/Commands)は [WebDriver](/ja/docs/Web/WebDriver) API に所属し、現在のセッションに関連付けられているタイムアウトを返します。[セッションのタイムアウト](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts)は、[スクリプトの注入](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts#script)、[文書のナビゲーション](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts#pageload)、[要素の検索](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts#implicit)などの動作を制御します。
+_Get Timeouts_ [コマンド](/ja/docs/Web/WebDriver/Reference/Classic/Commands)は [WebDriver](/ja/docs/Web/WebDriver) API に属し、現在のセッションに関連付けられているタイムアウトを返します。[セッションのタイムアウト](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts)は、[スクリプトの注入](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts#script)、[文書のナビゲーション](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts#pageload)、[要素の検索](/ja/docs/Web/WebDriver/Reference/Classic/Timeouts#implicit)などの動作を制御します。
 
 ## 構文
 

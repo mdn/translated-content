@@ -19,7 +19,7 @@ console.log(window.navigator.userAgent);
 // Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:138.0) Gecko/20100101 Firefox/138.0
 ```
 
-Il peut être tentant d'analyser la chaîne de caractères AU (parfois appelée «&nbsp;analyseur d'agent utilisateur&nbsp;») et de modifier le comportement de votre site en fonction des valeurs de cette chaîne de caractères, mais cela est très difficile à faire de manière fiable et est souvent une source de bogues.
+Il peut être tentant d'analyser la chaîne de caractères AU (parfois appelée «&nbsp;analyseur d'agent utilisateur&nbsp;») et de modifier le comportement de votre site en fonction des valeurs de cette chaîne de caractères, mais c'est très difficile à faire de manière fiable et est souvent une source de bogues.
 
 Ce document décrit les pièges courants de l'utilisation de la chaîne de caractères AU pour la détection du navigateur et les alternatives recommandées.
 À la fin, nous fournissons quelques conseils pour la détection de l'AU en utilisant la chaîne de caractères, mais vous ne devez le faire que si c'est absolument nécessaire&nbsp;!
@@ -186,7 +186,7 @@ Si vous envisagez encore la détection du navigateur au lieu de la détection de
     Si le problème est rare, il vaut la peine de vérifier si ce bogue a été signalé au fournisseur du navigateur avec des systèmes de suivi des bogues ([Mozilla <sup>(angl.)</sup>](https://bugzilla.mozilla.org/); [WebKit <sup>(angl.)</sup>](https://bugs.webkit.org/); [Blink <sup>(angl.)</sup>](https://www.chromium.org/issue-tracking/); [Opera <sup>(angl.)</sup>](https://bugs.opera.com/)).
     Les fabricants de navigateurs prêtent attention aux rapports de bogues, et le vôtre peut aider à corriger ou à fournir des solutions de contournement plus fiables pour un problème.
 - **Servir un HTML différent en fonction du navigateur du/de la visiteur·euse**
-  - : C'est généralement une mauvaise idée, mais il existe de rares cas où cela est nécessaire.
+  - : C'est généralement une mauvaise idée, mais il existe de rares cas où c'est nécessaire.
     Pouvez-vous l'éviter en ajoutant des éléments non sémantiques {{HTMLElement("div")}} ou {{HTMLElement("span")}}&nbsp;?
     Considérez s'il y a réellement un problème avec votre conception&nbsp;: pouvez-vous utiliser l'amélioration progressive ou des mises en page fluides pour aider à supprimer votre besoin de le faire&nbsp;?
     L'effort nécessaire pour appliquer une détection précise de l'agent utilisateur par rapport à la refonte de votre HTML doit être un facteur décisif.

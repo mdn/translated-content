@@ -2,7 +2,7 @@
 title: <math>
 slug: Web/MathML/Reference/Element/math
 l10n:
-  sourceCommit: 6b01bafc68dffb3a50f70882d2ba24cd6f9d886f
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<math>`** は最上位の [MathML](/ja/docs/Web/MathML) 要素で、1 つの数式を記述するのに使われます。これは[フローコンテンツ](/ja/docs/Web/HTML/Guides/Content_categories#フローコンテンツ)が許可されている HTML コンテンツに置くことができます。
@@ -132,7 +132,7 @@ body {
 </p>
 ```
 
-{{ EmbedLiveSample('math_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
 
 ## 技術的概要
 

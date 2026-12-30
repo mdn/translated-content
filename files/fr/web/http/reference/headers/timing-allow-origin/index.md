@@ -3,10 +3,18 @@ title: En-tête Timing-Allow-Origin
 short-title: Timing-Allow-Origin
 slug: Web/HTTP/Reference/Headers/Timing-Allow-Origin
 l10n:
-  sourceCommit: 7f6778934020a9b5b82b4dd8ca79a99bc9950c2a
+  sourceCommit: e8712755654ac056f2fb02282177e13d7b9ce780
 ---
 
-{{Glossary("response Header", "L'en-tête de réponse")}} HTTP **`Timing-Allow-Origin`** définit les origines qui sont autorisées à voir les valeurs des attributs récupérés avec les fonctionnalités de [l'API Resource Timing](/fr/docs/Web/API/Performance_API/Resource_timing), qui sont autrement signalées comme nulles en raison des restrictions inter-origine.
+{{Glossary("response Header", "L'en-tête de réponse")}} HTTP **`Timing-Allow-Origin`** définit les origines qui sont autorisées à voir les valeurs des attributs récupérés avec les fonctionnalités de [l'API Resource Timing](/fr/docs/Web/API/Performance_API/Resource_timing) qui sont autrement restreintes pour les ressources inter-origine.
+Sans cet en-tête, le navigateur signale ces valeurs comme étant nulles, une chaîne de caractères vide ou un tableau vide.
+Pour la liste des propriétés affectées, voir [Restrictions inter-origine](/fr/docs/Web/API/PerformanceResourceTiming#cross-origin_restrictions) dans la référence {{DOMxRef("PerformanceResourceTiming")}}.
+
+Le navigateur vérifie cet en-tête sur les réponses inter-origine&nbsp;: les ressources de même origine exposent les informations de temporisation complètes sans celui-ci.
+
+Cet en-tête est indépendant de [CORS](/fr/docs/Web/HTTP/Guides/CORS).
+Réussir la vérification CORS ne donne pas accès aux informations de temporisation détaillées.
+Inversement, `Timing-Allow-Origin` n'expose pas les propriétés qui décrivent la réponse elle-même, telles que la taille de son corps, le type de contenu ou le code d'état.
 
 <table class="properties">
   <tbody>
@@ -57,6 +65,7 @@ Timing-Allow-Origin: https://developer.mozilla.org
 
 ## Voir aussi
 
+- L'interface {{DOMxRef("PerformanceResourceTiming")}}
 - [L'API Resource Timing](/fr/docs/Web/API/Performance_API/Resource_timing)
 - L'en-tête {{HTTPHeader("Server-Timing")}}
 - L'en-tête {{HTTPHeader("Vary")}}

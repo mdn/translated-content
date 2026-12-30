@@ -3,7 +3,7 @@ title: Symbol.split
 short-title: split
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/split
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Symbol.split`** は静的データプロパティで、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.split` を表します。{{jsxref("String.prototype.split()")}} メソッドは、最初の引数でこのシンボルを検索し、現在のオブジェクトと一致するインデックスで文字列を分割するメソッドを呼び出します。
@@ -61,7 +61,7 @@ console.log("Another one bites the dust".split(new ReverseSplit()));
 
 ## 関連情報
 
-- [`Symbol.split` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
+- [`Symbol.split` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - {{jsxref("Symbol.match")}}
 - {{jsxref("Symbol.matchAll")}}
 - {{jsxref("Symbol.replace")}}

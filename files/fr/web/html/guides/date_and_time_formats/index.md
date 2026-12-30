@@ -109,11 +109,11 @@ Avant de détailler plus, voyons quelques exemples de chaînes de caractères ut
 
 ## Notions essentielles
 
-Avant d'examiner les différents formats de chaînes de caractères de date et d'heure utilisés par les éléments HTML, il est utile de comprendre quelques faits fondamentaux sur la façon dont ils sont définis. HTML utilise une variante de la norme [ISO 8601](https://fr.wikipedia.org/wiki/ISO_8601) pour ses chaînes de date et d'heure. Il est recommandé de relire les descriptions des formats que vous utilisez afin de vous assurer que vos chaînes sont bien compatibles avec HTML, car la spécification HTML inclut des algorithmes d'analyse de ces chaînes qui sont en réalité plus précis que ISO 8601, ce qui peut entraîner des différences subtiles dans la façon dont les chaînes de date et d'heure doivent être écrites.
+Avant d'examiner les différents formats de chaînes de caractères de date et d'heure utilisés par les éléments HTML, il est utile de comprendre quelques faits fondamentaux sur la façon dont ils sont définis. HTML utilise une variante de la norme [ISO 8601](https://fr.wikipedia.org/wiki/ISO_8601) pour ses chaînes de caractères de date et d'heure. Il est recommandé de relire les descriptions des formats que vous utilisez afin de vous assurer que vos chaînes de caractères sont bien compatibles avec HTML, car la spécification HTML inclut des algorithmes d'analyse de ces chaînes de caractères qui sont en réalité plus précis que ISO 8601, ce qui peut entraîner des différences subtiles dans la façon dont les chaînes de caractères de date et d'heure doivent être écrites.
 
 ### Jeu de caractères
 
-En HTML, les chaînes qui représentent des dates et des heures manipulent uniquement des caractères {{Glossary("ASCII")}}.
+En HTML, les chaînes de caractères qui représentent des dates et des heures manipulent uniquement des caractères {{Glossary("ASCII")}}.
 
 ### Numérotation des années
 
@@ -218,11 +218,11 @@ Les mois numérotés 1, 3, 5, 7, 8, 10 et 12 possèdent 31 jours. Les mois 4, 6,
 
 ## Représentation des semaines
 
-Une chaîne de caractères représentant une semaine correspondra à une semaine d'une année donnée. Aussi, une chaîne de caractères **valide** pour représenter une semaine se compose de 4 chiffres représentant l'année, suivis d'un tiret ("`-`" ou U+002D), suivi de la lettre majuscule "`W`" (U+0057), suivie d'un numéro de semaine sur deux chiffres.
+Une chaîne de caractères représentant une semaine correspond à une semaine d'une année donnée. Aussi, une chaîne de caractères **valide** pour représenter une semaine se compose de 4 chiffres représentant l'année, suivis d'un tiret (`-` ou U+002D), suivi de la lettre majuscule `W` (U+0057), suivie d'un numéro de semaine sur deux chiffres.
 
 Le numéro de la semaine est une chaîne de caractères, avec deux chiffres, entre `01` et `53`. Chaque semaine commence un lundi et se termine un dimanche. Il est ainsi possible que les premiers jours de janvier fassent partie de la dernière semaine de l'année précédente et que les derniers jours fassent partie de la première semaine de l'année suivante. La première semaine de l'année est celle qui contient _le premier jeudi de l'année_. Ainsi, le premier jeudi de 1953 était le 1er janvier et la semaine contenant ce jour est donc considérée la première semaine de l'année. Ainsi, le 30 décembre 1952 appartient à la semaine `1953-W01`.
 
-Une année aura 53 semaines si&nbsp;:
+Une année a 53 semaines si&nbsp;:
 
 - Le premier jour de l'année calendaire (le premier janvier) est un jeudi **ou**
 - Le premier jour de l'année calendaire (le premier janvier) est un mercredi et que l'année est une [année bissextile](#années_bissextiles).
@@ -238,7 +238,7 @@ Les autres années contiennent 52 semaines.
 | `0531-W16`           | Semaine 16 de l'année 531 (entre le 13 avril et le 19 avril 531)            |
 | `0042-W04`           | Semaine 4 de l'année 42 (entre le 21 et le 27 janvier 42)                   |
 
-On notera que les deux composantes pour l'année et pour la semaine sont complétées avec des zéros à gauche afin que l'année soit exprimée sur 4 chiffres et que la semaine soit exprimée sur 2 chiffres.
+Notez que les deux composantes pour l'année et pour la semaine sont complétées avec des zéros à gauche afin que l'année soit exprimée sur 4 chiffres et que la semaine soit exprimée sur 2 chiffres.
 
 ## Représentation des mois
 
@@ -254,7 +254,7 @@ Une **chaîne de caractères de mois valide** consiste en un [numéro d'année](
 | `0571-04`            | Le mois d'avril de l'année 571        |
 | `0001-07`            | Le mois de juillet de l'an 1          |
 
-On notera que les années sont exprimées sur au moins 4 chiffres et que les années antérieures à 1000 sont préfixées de 0.
+Notez que les années sont exprimées sur au moins 4 chiffres et que les années antérieures à 1000 sont préfixées de 0.
 
 ## Représentation des dates
 
@@ -334,7 +334,7 @@ Lorsqu'on définit la valeur de l'attribut [`value`](/fr/docs/Web/HTML/Reference
 
 ## Représentation des dates et heures universelles
 
-Une chaîne de caractères exprimant une date et une heure universelles spécifie une date et une heure ainsi que le fuseau horaire dans lequel elles se produisent. Une **chaîne de caractères valide représentant une date et une heure universelles** est au même format qu'une [chaîne de caractères représentant une date et une heure locales](#représentation_des_dates_et_heures_locales), sauf qu'elle a une chaîne de caractères de fuseau horaire ajoutée à la fin, après l'heure.
+Une chaîne de caractères exprimant une date et une heure universelles définit une date et une heure ainsi que le fuseau horaire dans lequel elles se produisent. Une **chaîne de caractères valide représentant une date et une heure universelles** est au même format qu'une [chaîne de caractères représentant une date et une heure locales](#représentation_des_dates_et_heures_locales), sauf qu'elle a une chaîne de caractères de fuseau horaire ajoutée à la fin, après l'heure.
 
 ### Chaîne de caractères exprimant un décalage de fuseau horaire
 
@@ -343,7 +343,7 @@ Une chaîne de caractères représentant le décalage horaire indique le décala
 - Pour les dates postérieures à la création du [Temps universel coordonné <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) (UTC) au début des années 1960, la base de temps est `Z` et le décalage indique l'écart d'un fuseau horaire par rapport à l'heure au méridien de référence situé à la longitude 0º (qui passe par l'Observatoire royal de Greenwich, en Angleterre).
 - Pour les dates antérieures à UTC, la base de temps est exprimée en termes de [UT1 <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/UT1), qui correspond au temps solaire contemporain au méridien de référence.
 
-La chaîne de caractères de fuseau horaire est ajoutée immédiatement après l'heure dans la chaîne de caractères de date et d'heure. Vous pouvez spécifier `Z` comme chaîne de caractères de décalage de fuseau horaire pour indiquer que l'heure est spécifiée en UTC. Sinon, la chaîne de caractères de fuseau horaire est construite comme suit&nbsp;:
+La chaîne de caractères de fuseau horaire est ajoutée immédiatement après l'heure dans la chaîne de caractères de date et d'heure. Vous pouvez définir `Z` comme chaîne de caractères de décalage de fuseau horaire pour indiquer que l'heure est définie en UTC. Sinon, la chaîne de caractères de fuseau horaire est construite comme suit&nbsp;:
 
 1. Un caractère indiquant le signe du décalage&nbsp;: le caractère plus (`+`, ou U+002B) pour les fuseaux situés à l'est du méridien de référence ou le caractère moins (`-`, ou U+002D) pour les fuseaux situés à l'ouest.
 2. Un nombre sur deux chiffres d'heures indiquant le décalage du fuseau horaire par rapport au méridien de référence. Cette valeur doit être comprise entre `00` et `23`.
@@ -392,18 +392,18 @@ En raison de problèmes de stockage des données et de précision, il peut être
 
 ### Le problème de l'an 2038 (souvent côté serveur)
 
-JavaScript utilise des nombres à virgule flottante en double précision pour stocker les dates, comme pour tous les nombres, ce qui signifie que le code JavaScript ne subira pas le problème de l'an 2038 sauf si des contraintes sur les entiers ou des manipulations de bits sont utilisées, car tous les opérateurs de bits JavaScript utilisent des entiers signés sur 32 bits en complément à deux.
+JavaScript utilise des nombres à virgule flottante en double précision pour stocker les dates, comme pour tous les nombres, ce qui signifie que le code JavaScript ne subit pas le problème de l'an 2038 sauf si des contraintes sur les entiers ou des manipulations de bits sont utilisées, car tous les opérateurs de bits JavaScript utilisent des entiers signés sur 32 bits en complément à deux.
 
-Le problème concerne le côté serveur&nbsp;: le stockage de dates supérieures à 2^31 - 1. Pour résoudre ce problème, il faut stocker toutes les dates en utilisant soit des entiers non signés sur 32 bits, des entiers signés sur 64 bits, ou des nombres à virgule flottante en double précision sur le serveur. Si votre serveur est écrit en PHP, la correction peut nécessiter la mise à jour de PHP vers une version plus récente, ainsi que la mise à jour du matériel vers x86_64 ou IA64. Si vous êtes bloqué·e avec un autre matériel, vous pouvez essayer d'émuler du matériel 64 bits dans une machine virtuelle 32 bits, mais la plupart des machines virtuelles ne prennent pas en charge ce type de virtualisation, car la stabilité peut en pâtir et les performances seront fortement dégradées.
+Le problème concerne le côté serveur&nbsp;: le stockage de dates supérieures à 2^31 - 1. Pour résoudre ce problème, il faut stocker toutes les dates en utilisant soit des entiers non signés sur 32 bits, des entiers signés sur 64 bits, ou des nombres à virgule flottante en double précision sur le serveur. Si votre serveur est écrit en PHP, la correction peut nécessiter la mise à jour de PHP vers une version plus récente, ainsi que la mise à jour du matériel vers x86_64 ou IA64. Si vous êtes bloqué·e avec un autre matériel, vous pouvez essayer d'émuler du matériel 64 bits dans une machine virtuelle 32 bits, mais la plupart des machines virtuelles ne prennent pas en charge ce type de virtualisation, car la stabilité peut en pâtir et les performances sont fortement dégradées.
 
 ### Le problème de l'an 10000 (souvent côté client)
 
-Sur de nombreux serveurs, les dates sont stockées sous forme de nombres plutôt que de chaînes de caractères — des nombres de taille fixe et indépendants du format (à l'exception de l'endianness). Après l'an 10 000, ces nombres seront simplement un peu plus grands qu'avant, donc de nombreux serveurs ne rencontreront pas de problèmes avec les formulaires soumis après l'an 10 000.
+Sur de nombreux serveurs, les dates sont stockées sous forme de nombres plutôt que de chaînes de caractères — des nombres de taille fixe et indépendants du format (à l'exception de l'endianness). Après l'an 10 000, ces nombres sont simplement un peu plus grands qu'avant, donc de nombreux serveurs ne rencontrent pas de problèmes avec les formulaires envoyés après l'an 10 000.
 
 Le problème concerne le côté client&nbsp;: l'analyse des dates comportant plus de 4 chiffres pour l'année.
 
 ```html
-<!-- minuit du 1er janvier 10000 : moment exact du bug de l'an 10000 -->
+<!-- minuit du 1er janvier 10000 : moment exact du bogue de l'an 10000 -->
 <input type="datetime-local" value="+010000-01-01T05:00" />
 ```
 
@@ -416,12 +416,12 @@ function setValue(element, date) {
 }
 ```
 
-Pourquoi se soucier du problème de l'an 10000 s'il ne surviendra que plusieurs siècles après votre mort&nbsp;? Justement parce que vous serez déjà mort·e, donc les entreprises utilisant votre logiciel seront coincées avec sans personne connaissant suffisamment bien le système pour venir le corriger.
+Pourquoi se soucier du problème de l'an 10000 s'il ne survient que plusieurs siècles après votre mort&nbsp;? Justement parce que vous êtes déjà mort·e, donc les entreprises utilisant votre logiciel sont coincées sans personne connaissant suffisamment bien le système pour venir le corriger.
 
 ## Voir aussi
 
 - L'élément {{HTMLElement("input")}}
-- {{HTMLElement("ins")}} et {{HTMLElement("del")}}&nbsp;: voir l'attribut `datetime`, qui spécifie soit une date, soit une date et une heure locales auxquelles le contenu a été inséré ou supprimé
+- {{HTMLElement("ins")}} et {{HTMLElement("del")}}&nbsp;: voir l'attribut `datetime`, qui définit soit une date, soit une date et une heure locales auxquelles le contenu a été inséré ou supprimé
 - [La spécification ISO 8601 <sup>(angl.)</sup>](https://www.iso.org/iso-8601-date-and-time-format.html)
 - [Représentation des dates et heures](/fr/docs/Web/JavaScript/Guide/Representing_dates_times) dans le [Guide JavaScript](/fr/docs/Web/JavaScript/Guide)
 - L'objet JavaScript {{JSxRef("Date")}}

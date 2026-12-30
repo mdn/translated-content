@@ -3,26 +3,26 @@ title: "Window: parent プロパティ"
 short-title: parent
 slug: Web/API/Window/parent
 l10n:
-  sourceCommit: cc070123f72376faec06e36622c4fc723a75325f
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
-**`Window.parent`** プロパティは、現在のウィンドウ、または、サブフレームの親への参照を返します。
+**`parent`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、現在のウィンドウまたはサブフレームの親への参照です。
 
-ウィンドウが親を持たない場合、`parent` プロパティは、それ自身への参照となります。
+ウィンドウが親を持たない場合、`parent` プロパティはそれ自身への参照になります。
 
-ウィンドウが {{htmlelement("iframe")}} 、{{htmlelement("object")}} 、あるいは、{{htmlelement("frame")}} で読み込まれた場合、その親ウィンドウは、ウィンドウを埋め込んだ要素が存在するウィンドウとなります。
+ウィンドウが {{htmlelement("iframe")}}、{{htmlelement("object")}}、{{htmlelement("frame")}} の中に読み込まれる場合、その親ウィンドウはウィンドウを埋め込んだ要素が存在するウィンドウです。
 
 ## 値
 
-`Window` または {{htmlelement("iframe")}} です。
+`Window` オブジェクトまたは {{htmlelement("iframe")}} オブジェクトです。
 
 ## 例
 
 ```js
 if (window.parent !== window.top) {
-  // 1 段下より深いところ
+  // 1 段より深い階層
 }
 ```
 

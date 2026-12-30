@@ -3,7 +3,7 @@ title: DataView.prototype.setFloat16()
 short-title: setFloat16()
 slug: Web/JavaScript/Reference/Global_Objects/DataView/setFloat16
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`setFloat16()`** は {{jsxref("DataView")}} インスタンスのメソッドで、数値を受け取り、16 ビット浮動小数点数として、この `DataView` の指定されたバイトオフセットから始まる 2 バイトに格納します。アラインメント制約はなく、マルチバイトの値は範囲内の任意のオフセットに格納できます。
@@ -28,7 +28,7 @@ setFloat16(byteOffset, value)
 setFloat16(byteOffset, value, littleEndian)
 ```
 
-### Parameters
+### 引数
 
 - `byteOffset`
   - : データを格納するビューの先頭からのバイト単位のオフセットです。
@@ -67,7 +67,7 @@ dataview.getFloat16(1); // 0
 
 ## 関連情報
 
-- [`DataView.prototype.setFloat16` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#float16-methods)
+- [`DataView.prototype.setFloat16` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("DataView")}}
 - {{jsxref("ArrayBuffer")}}

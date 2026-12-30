@@ -43,8 +43,8 @@ Les balises auto-fermantes sont requises pour les éléments vides en {{Glossary
 En SVG et MathML, un élément sans nœuds enfants peut être marqué comme auto-fermant en ajoutant une barre oblique à la fin de sa balise ouvrante. Si la balise ouvrante d'un élément est marquée comme auto-fermante, l'élément ne doit pas avoir de balise fermante.
 
 > [!NOTE]
-> Si une barre oblique `/` est présente dans la balise ouvrante et directement précédée (sans espace) par une valeur d'attribut sans quotes, la barre oblique fait alors partie de la valeur de l'attribut plutôt que d'être ignorée par l'analyseur syntaxique. Ainsi, si on écrit `<img src=http://www.example.com/logo.svg/>`, cela signifie que l'attribut `src` contient la valeur `http://www.example.com/logo.svg/` et l'URL ainsi construite est invalide.
+> Si une barre oblique `/` est présente dans la balise ouvrante et directement précédée (sans espace) par une valeur d'attribut sans guillemets, la barre oblique fait alors partie de la valeur de l'attribut plutôt que d'être ignorée par l'analyseur syntaxique. Ainsi, si on écrit `<img src=http://www.example.com/logo.svg/>`, cela signifie que l'attribut `src` contient la valeur `http://www.example.com/logo.svg/` et l'URL ainsi construite est invalide.
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("Replaced elements", "Les éléments remplacés")}}
+- L'entrée du glossaire {{Glossary("Replaced elements", "Les éléments remplacés")}}

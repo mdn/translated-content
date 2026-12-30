@@ -1,20 +1,21 @@
 ---
-title: WorkerNavigator.appCodeName
+title: "WorkerNavigator: appCodeName プロパティ"
+short-title: appCodeName
 slug: Web/API/WorkerNavigator/appCodeName
 l10n:
-  sourceCommit: f7dae62645a2c735ed6f6ed63f664bf279fdfc4b
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{AvailableInWorkers("worker")}}
 
-**`WorkerNavigator.appCodeName`** プロパティの値は、どのブラウザーでも常に "`Mozilla`" となります。このプロパティは互換性のためにのみ残されています。
+**`appCodeName`** は {{domxref("WorkerNavigator")}} インターフェイスの読み取り専用プロパティで、どのブラウザーでも常に `"Mozilla"` となります。このプロパティは互換性のためにのみ残されています。
 
 > [!NOTE]
-> このプロパティが実際の製品名を返すことに頼らないでください。すべてのブラウザーが、このプロパティの値として "`Mozilla`" を返します。
+> このプロパティが実際の製品名を返すことを期待しないでください。すべてのブラウザーが、このプロパティの値として `"Mozilla"` を返します。
 
 ## 値
 
-文字列 "`Mozilla`" です。
+文字列 `"Mozilla"` です。
 
 ## 仕様書
 

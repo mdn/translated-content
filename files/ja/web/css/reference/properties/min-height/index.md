@@ -1,11 +1,14 @@
 ---
-title: min-height
+title: "`min-height` プロパティ"
+short-title: min-height
 slug: Web/CSS/Reference/Properties/min-height
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`min-height`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の最小高を設定します。これは {{cssxref("height")}} プロパティの[使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)が、`min-height` で指定した値を下回ることを防ぎます。
+
+`min-height` の値が {{cssxref("max-height")}} または {{cssxref("height")}} より大きい場合は、要素の高さが `min-height` の値に設定されます。
 
 {{InteractiveExample("CSS デモ: min-height")}}
 
@@ -43,8 +46,6 @@ min-height: 10px;
   color: white;
 }
 ```
-
-`min-height` の値が {{cssxref("max-height")}} および {{cssxref("height")}} の値より大きい場合は、`min-height` の値が要素の高さになります。
 
 ## 構文
 

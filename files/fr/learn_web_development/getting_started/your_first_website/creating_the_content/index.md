@@ -3,12 +3,12 @@ title: "HTML : Créer le contenu"
 short-title: Créer le contenu
 slug: Learn_web_development/Getting_started/Your_first_website/Creating_the_content
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like", "Learn_web_development/Getting_started/Your_first_website/Styling_the_content", "Learn_web_development/Getting_started/Your_first_website")}}
 
-HTML (pour <i lang="en">HyperText Markup Language</i> en anglais, qu'on peut traduire en «&nbsp;langage de balisage hypertexte&nbsp;») est le langage utilisé pour structurer une page web et son contenu. On peut par exemple organiser le contenu en un ensemble de paragraphes, une liste d'éléments, utiliser des images ou des tableaux de données. Dans cet article, nous verrons les notions de base pour comprendre HTML et ses fonctionnalités.
+HTML (pour <i lang="en">HyperText Markup Language</i> en anglais, qu'on peut traduire en «&nbsp;langage de balisage hypertexte&nbsp;») est le langage utilisé pour structurer une page web et son contenu. On peut par exemple organiser le contenu en un ensemble de paragraphes, une liste d'éléments, utiliser des images ou des tableaux de données. Dans cet article, nous voyons les notions de base pour comprendre HTML et ses fonctionnalités.
 
 <table>
   <tbody>
@@ -128,7 +128,7 @@ Affichons maintenant votre image.
 3. Remplacez la valeur de l'attribut `alt` — «&nbsp;Mon image de test&nbsp;» — par un texte qui décrit mieux votre image.
 4. Ouvrez votre fichier `index.html` dans un navigateur web. Vous devez voir votre image s'afficher. Si ce n'est pas le cas, vérifiez votre élément `<img>` avec notre code&nbsp;: assurez-vous qu'il ne manque aucune partie de la syntaxe, comme les guillemets. Vérifiez aussi que le nom du fichier image est correct.
 
-Si l'image est très grande et ne rentre pas à l'écran, ne vous inquiétez pas. Nous corrigerons ce problème dans l'article suivant.
+Si l'image est très grande et ne rentre pas à l'écran, ne vous inquiétez pas. Nous corrigeons ce problème dans l'article suivant.
 
 > [!NOTE]
 > Pour en savoir plus sur l'utilisation de l'attribut `alt` pour les images dans différentes situations, consultez notre [tutoriel sur l'accessibilité des contenus multimédias](/fr/docs/Learn_web_development/Core/Accessibility/Multimedia) et [l'arbre de décision pour l'attribut alt <sup>(angl.)</sup>](https://www.w3.org/WAI/tutorials/images/decision-tree/).
@@ -138,7 +138,7 @@ Si l'image est très grande et ne rentre pas à l'écran, ne vous inquiétez pas
 Cette section décrit certains des éléments HTML essentiels pour baliser et structurer le texte d'un document.
 
 > [!NOTE]
-> Le parcours Scrimba [Les bases du langage HTML sémantique <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xid?via=mdn) de Scrimba <sup>[partenaire d'apprentissage MDN](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> est une leçon interactive qui fournit une description utile de HTML, en insistant particulièrement sur l'importance de l'aspect _sémantique_.
+> Le parcours Scrimba [Les bases du langage HTML sémantique <sup>(angl.)</sup>](https://scrimba.com/frontend-path-c0j/~0xid?via=mdn) de Scrimba <sup>[partenaire d'apprentissage MDN](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> est une leçon interactive qui fournit une description utile de HTML, en insistant particulièrement sur l'importance de l'aspect _sémantique_.
 
 ### Titres
 
@@ -205,7 +205,7 @@ Essayez d'ajouter une liste ordonnée ou non-ordonnée à votre page d'exemple.
 
 Les liens sont importants, ce sont eux qui forment la toile qu'est le Web&nbsp;! Pour ajouter un lien, on utilise un élément {{HTMLElement("a")}} («&nbsp;a&nbsp;» correspondant à «&nbsp;ancre&nbsp;»). Pour placer un lien dans votre paragraphe, suivez les étapes suivantes&nbsp;:
 
-1. Identifiez le texte voulu (ici nous prendrons le texte «&nbsp;Manifeste Mozilla&nbsp;»).
+1. Identifiez le texte voulu (ici nous prenons le texte «&nbsp;Manifeste Mozilla&nbsp;»).
 2. Entourez-le avec les balises ouvrantes et fermantes d'un élément {{HTMLElement("a")}} comme suit&nbsp;:
 
    ```html
@@ -239,7 +239,7 @@ Si vous avez suivi l'ensemble des instructions de cet article, vous devez obteni
 
 Si vous coincez, vous pouvez toujours comparer votre travail avec [le code de notre exemple finalisé sur GitHub <sup>(angl.)</sup>](https://github.com/mdn/beginner-html-site/blob/gh-pages/index.html).
 
-Nous n'avons fait qu'effleurer la surface de HTML. Vous en apprendrez beaucoup plus dans notre module principal [Structurer le contenu avec HTML](/fr/docs/Learn_web_development/Core/Structuring_content) plus loin dans le cours.
+Nous n'avons fait qu'effleurer la surface de HTML. Vous en apprenez beaucoup plus dans notre module principal [Structurer le contenu avec HTML](/fr/docs/Learn_web_development/Core/Structuring_content) plus loin dans le cours.
 
 ## Voir aussi
 

@@ -300,7 +300,7 @@ class BookDetailView(generic.DetailView):
     model = Book
 ```
 
-다됬습니다! 이제 해야될 일은 **/locallibrary/catalog/templates/catalog/book_detail.html** template를 만들면, view는 template에 URL mapper에 의해 찾고자 하는 데이터베이스에 있는 특정 `Book` 레코드의 정보를 전달할 겁니다. template 안에서 template 변수 `object` 또는 `book`(즉, 일반적으로는 "해당\_모델\_명") 으로 책 목록에 접근할 수 있습니다.
+다 됐습니다! 이제 해야될 일은 **/locallibrary/catalog/templates/catalog/book_detail.html** template를 만들면, view는 template에 URL mapper에 의해 찾고자 하는 데이터베이스에 있는 특정 `Book` 레코드의 정보를 전달할 겁니다. template 안에서 template 변수 `object` 또는 `book`(즉, 일반적으로는 "해당\_모델\_명") 으로 책 목록에 접근할 수 있습니다.
 
 만약 필요하다면, 사용하고 있는 template 또는 template 안에서 book을 참조하는 데 사용되는 context object의 이름을 바꿀 수 있습니다. 또한, 예를 들어 context에 정보를 추가하는 식으로, 메서드를 오버라이드 할 수도 있습니다.
 
@@ -495,7 +495,7 @@ class BookListView(generic.ListView):
 
 pagination 링크를 만들기 위해 우리는 `\{{ request.path }}` 를 이용하여 현재 페이지의 URL을 가져오도록 할 겁니다. 우리가 pagination을 하는 객체와 독립적이기 때문에 유용합니다.
 
-다됬네요!
+다 됐네요!
 
 ### 어떻게 보일 까요?
 

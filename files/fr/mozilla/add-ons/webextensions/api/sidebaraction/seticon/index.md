@@ -63,7 +63,7 @@ var settingIcon = browser.sidebarAction.setIcon(
 
         Le navigateur choisira l'image à utiliser en fonction de la densité de pixels de l'écran. Voir [Choosir les tailles d'icônes](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action#choosing_icon_sizes) pour plus d'informations à ce sujet.
 
-        si `path` est une chaîne vide, le navigateur utilisera l'icône par défaut.
+        si `path` est une chaîne de caractères vide, le navigateur utilisera l'icône par défaut.
 
         si `path` n'est pas vide mais ne pointe pas vers un fichier d'icône, l'icône est masquée.
 

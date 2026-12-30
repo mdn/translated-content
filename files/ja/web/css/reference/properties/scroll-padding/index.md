@@ -1,11 +1,12 @@
 ---
-title: scroll-padding
+title: "`scroll-padding` プロパティ"
+short-title: scroll-padding
 slug: Web/CSS/Reference/Properties/scroll-padding
 l10n:
-  sourceCommit: 57b9e55cd708d8ff4bfd9dc65c568bdee4089453
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-**`scroll-padding`** は[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素のすべての辺に一度にスクロールパディングを設定します。{{glossary("scroll container", "スクロールコンテナー")}}内におけるスクロールポートの最適表示領域を定義するオフセットを指定します。
+**`scroll-padding`** は、[CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素のすべての辺に一度にスクロールパディングを設定します。{{glossary("scroll container", "スクロールコンテナー")}}内におけるスクロールポートの最適表示領域を定義するオフセットを指定します。
 
 {{InteractiveExample("CSS デモ: scroll-padding")}}
 
@@ -119,6 +120,98 @@ scroll-padding: unset;
 ## 形式文法
 
 {{csssyntax}}
+
+## 例
+
+### 固定ヘッダーにコンテンツが隠れないようにする
+
+`scroll-padding` の一般的な使用例として、スクロールするコンテンツが固定配置されたヘッダーに隠れないようにすることが挙げられます。この例では、そのための `scroll-padding` の使い方を示します。
+
+#### HTML
+
+ヘッダーには、ページ内の 3 つのセクションへのリンクがあります。
+
+```html
+<header>
+  <nav>
+    <a href="#section-1">セクション 1</a>
+    <a href="#section-2">セクション 2</a>
+    <a href="#section-3">セクション 3</a>
+  </nav>
+</header>
+<main>
+  <section id="section-1">
+    <h2>セクション 1</h2>
+    <p>ヘッダーのリンクを使って、別のセクションに移動してみてください。</p>
+  </section>
+  <section id="section-2">
+    <h2>セクション 2</h2>
+    <p>この見出しは固定ヘッダーの下に表示されたままになります。</p>
+  </section>
+  <section id="section-3">
+    <h2>セクション 3</h2>
+    <p>この見出しも固定ヘッダーの下に表示されたままになります。</p>
+  </section>
+</main>
+```
+
+#### CSS
+
+```css hidden
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #eeeeee;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+section {
+  box-sizing: border-box;
+  padding: 1rem;
+  min-height: 60vh;
+}
+
+h2 {
+  margin-top: 0;
+}
+```
+
+ヘッダーはビューポートの上部に固定され、高さは `60px` です。セクションへスクロールする際にビューポート上部の `60px` を空け、ほかの辺にはオフセットを設定しないよう、ルート要素に `scroll-padding` を設定します。
+
+```css
+html {
+  --navbar-height: 60px;
+
+  scroll-padding: var(--navbar-height) 0 0;
+  scroll-behavior: smooth;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  height: var(--navbar-height);
+  width: 100%;
+}
+```
+
+初回読み込み時に最初のセクションがヘッダーの下から始まるよう、`main` 要素にパディングを追加します。
+
+```css
+main {
+  padding-top: var(--navbar-height);
+}
+```
+
+#### 結果
+
+ヘッダー内のリンクをクリックして、セクション間を移動してみてください。各セクションは見出しが見える状態でヘッダーの下に表示されます。この例をプレイグラウンドで開き、`scroll-padding` の行を削除してから、もう一度リンクをクリックすると、ヘッダーが見出しを隠す様子を確認できます。
+
+{{EmbedLiveSample("固定ヘッダーにコンテンツが隠れないようにする", "100%", 300)}}
 
 ## 仕様書
 

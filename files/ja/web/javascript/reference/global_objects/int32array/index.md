@@ -2,7 +2,7 @@
 title: Int32Array
 slug: Web/JavaScript/Reference/Global_Objects/Int32Array
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Int32Array`** は型付き配列で、プラットフォームのバイト順による 2 の補数形式の 32 ビット符号付き整数値の配列を表します。バイト順の制御が必要な場合は、代わりに {{jsxref("DataView")}} を使用してください。初期化データが明示的に指定されていない限り、内容は `0` に初期化されます。生成されると、配列内の要素はそのオブジェクトのメソッドを使用するか、配列の標準的な添字構文（すなわち、ブラケット記法）を使用するかして参照することができます。
@@ -34,7 +34,7 @@ _親である {{jsxref("TypedArray")}} から継承したインスタンスプ�
 - {{jsxref("TypedArray/BYTES_PER_ELEMENT", "Int32Array.prototype.BYTES_PER_ELEMENT")}}
   - : 要素の大きさを数値で返します。`Int32Array` の場合は `4` です。
 - {{jsxref("Object/constructor", "Int32Array.prototype.constructor")}}
-  - : このインスタンスオブジェクトを構築したコンストラクター関数です。 `Int32Array` インスタンスの場合、初期値は {{jsxref("Int32Array/Int32Array", "Int32Array")}} コンストラクターです。
+  - : このインスタンスオブジェクトを構築したコンストラクター関数です。`Int32Array` インスタンスの場合、初期値は {{jsxref("Int32Array/Int32Array", "Int32Array")}} コンストラクターです。
 
 ## インスタンスメソッド
 
@@ -84,7 +84,7 @@ console.log(int32FromIterable);
 
 ## 関連情報
 
-- [`Int32Array` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [`Int32Array` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("TypedArray")}}
 - {{jsxref("ArrayBuffer")}}

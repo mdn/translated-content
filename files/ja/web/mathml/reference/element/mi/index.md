@@ -2,7 +2,7 @@
 title: <mi>
 slug: Web/MathML/Reference/Element/mi
 l10n:
-  sourceCommit: 6b01bafc68dffb3a50f70882d2ba24cd6f9d886f
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<mi>`** は [MathML](/ja/docs/Web/MathML) の要素で、内容を関数名、変数、記号定数などの**識別子**としてレンダリングすべきであることを示します。
@@ -85,7 +85,7 @@ l10n:
 </math>
 ```
 
-{{ EmbedLiveSample('mi_example', 400, 100) }}
+{{ EmbedLiveSample('examples', 400, 100) }}
 
 ## 技術的概要
 

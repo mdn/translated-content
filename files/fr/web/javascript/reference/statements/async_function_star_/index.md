@@ -2,15 +2,17 @@
 title: async function*
 slug: Web/JavaScript/Reference/Statements/async_function*
 l10n:
-  sourceCommit: 1be604140d8179f54bc180af6cd4bc27576219de
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
-Une déclaration **`async function*`** définit _une fonction génératrice asynchrone_, qui renvoie un objet [`AsyncGenerator`](/fr/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator).
+La déclaration **`async function*`** crée une {{Glossary("binding", "liaison")}} d'une nouvelle fonction génératrice asynchrone à un nom donné.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Async Function Asterisk", "taller")}}
+Vous pouvez également définir des fonctions génératrices asynchrones à l'aide de [l'expression `async function*`](/fr/docs/Web/JavaScript/Reference/Operators/async_function*).
+
+{{InteractiveExample("Démonstration JavaScript&nbsp;: déclaration async function*", "taller")}}
 
 ```js interactive-example
-async function* foo() {
+async function* toto() {
   yield await Promise.resolve("a");
   yield await Promise.resolve("b");
   yield await Promise.resolve("c");
@@ -19,55 +21,56 @@ async function* foo() {
 let str = "";
 
 async function generate() {
-  for await (const val of foo()) {
-    str = str + val;
+  for await (const val of toto()) {
+    str += val;
   }
   console.log(str);
 }
 
 generate();
-// Expected output: "abc"
+// Résultat attendu : "abc"
 ```
-
-Il est aussi possible de définir des fonctions génératrices asynchrones à l'aide du constructeur [`AsyncGeneratorFunction()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/AsyncGeneratorFunction) ou [d'une expression `async function*`](/fr/docs/Web/JavaScript/Reference/Operators/async_function*).
 
 ## Syntaxe
 
-```js
-async function* nom(param0) {
-  instructions;
+```js-nolint
+async function* name(param0) {
+  statements
 }
-async function* nom(param0, param1) {
-  instructions;
+async function* name(param0, param1) {
+  statements
 }
-async function* nom(param0, param1, /* … ,*/ paramN) {
-  instructions;
+async function* name(param0, param1, /* …, */ paramN) {
+  statements
 }
 ```
 
 > [!NOTE]
-> Il n'existe pas de notation équivalente aux fonctions fléchées pour les fonctions génératrices asynchrones.
+> Les fonctions génératrices asynchrones n'ont pas d'équivalent sous forme de fonction fléchée.
+
+> [!NOTE]
+> `function` et `*` sont des jetons séparés, ils peuvent donc être séparés par des [espaces ou des terminaisons de ligne](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#espaces_blancs). Cependant, il ne peut pas y avoir de terminaison de ligne entre `async` et `function`, sinon un point-virgule est [inséré automatiquement](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#insertion_automatique_de_points-virgules), ce qui fait que `async` devient un identifiant et que le reste devient une déclaration `function*`.
 
 ### Paramètres
 
-- `nom`
+- `name`
   - : Le nom de la fonction.
-- `param` {{optional_inline}}
-  - : Le nom d'un paramètre formel pour la fonction.
-- `instructions` {{optional_inline}}
-  - : Les instructions formant le corps de la fonction.
+- `param` {{Optional_Inline}}
+  - : Le nom d'un paramètre formel pour la fonction. Pour la syntaxe des paramètres, voir la [référence sur les fonctions](/fr/docs/Web/JavaScript/Guide/Functions#paramètres_des_fonctions).
+- `statements` {{Optional_Inline}}
+  - : Les instructions qui composent le corps de la fonction.
 
 ## Description
 
-Une fonction génératrice asynchrone combine les fonctionnalités des [fonctions asynchrones](/fr/docs/Web/JavaScript/Reference/Statements/async_function) et des [fonctions génératrices](/fr/docs/Web/JavaScript/Reference/Statements/function*). Les deux mots-clés [`await`](/fr/docs/Web/JavaScript/Reference/Operators/await) et [`yield`](/fr/docs/Web/JavaScript/Reference/Operators/yield) peuvent être utilisés dans le corps d'une telle fonction. Cela permet de gérer des tâches asynchrones de façon concise avec `await`, tout en profitant de l'exécution à la demande permise par les fonctions génératrices.
+Une déclaration `async function*` crée un objet {{JSxRef("AsyncGeneratorFunction")}}. Chaque fois qu'une fonction génératrice asynchrone est appelée, elle retourne un nouvel objet {{JSxRef("AsyncGenerator")}}, qui respecte [le protocole itérable asynchrone](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#les_protocoles_itérateur_et_itérable_asynchrones). Chaque appel à `next()` retourne une promesse ({{JSxRef("Promise")}}) qui est résolue avec l'objet résultat de l'itérateur.
 
-À la différence des fonctions génératrices normales déclarées avec `function*`, une fonction génératrice asynchrone renvoie un objet [`AsyncGenerator`](/fr/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator) qui suit [le protocole itérable asynchrone](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#les_protocoles_itérateur_et_itérable_asynchrones). Chaque appel à `next()` renvoie [une promesse](/fr/docs/Web/JavaScript/Reference/Global_Objects/Promise) qui est résolue avec l'objet résultant de l'itérateur.
+Une fonction génératrice asynchrone combine les fonctionnalités des [fonctions asynchrones](/fr/docs/Web/JavaScript/Reference/Statements/async_function) et des [fonctions génératrices](/fr/docs/Web/JavaScript/Reference/Statements/function*). Vous pouvez utiliser à la fois les mots-clés {{JSxRef("await")}} et {{JSxRef("yield")}} dans le corps de la fonction. Cela vous permet de gérer les tâches asynchrones de manière ergonomique avec `await`, tout en tirant parti de la nature paresseuse des fonctions génératrices.
 
-Lorsqu'une promesse est déclenchée depuis un générateur asynchrone, l'état de la promesse qui est le résultat de l'itérateur correspondra à celui de la promesse déclenchée. On aura par exemple&nbsp;:
+Lorsque une promesse est produite par une fonction génératrice asynchrone, l'état final de la promesse résultat de l'itérateur correspond à celui de la promesse produite. Par exemple&nbsp;:
 
 ```js
 async function* toto() {
-  yield Promise.reject(1);
+  yield Promise.reject(new Error("échoué"));
 }
 
 toto()
@@ -75,13 +78,15 @@ toto()
   .catch((e) => console.error(e));
 ```
 
-Qui affichera `1` dans la console, car la promesse ainsi générée déclenche une erreur et le résultat dans l'itérateur déclenche une erreur également. La propriété `value` du résultat d'un générateur asynchrone résolu ne sera pas une autre promesse.
+`Error: échoué` est journalisé, car si la promesse produite est rompue, le résultat de l'itérateur est également rompu. La propriété `value` du résultat résolu d'une fonction génératrice asynchrone n'est pas une autre promesse.
+
+Les déclarations `async function*` se comportent de manière similaire aux déclarations {{JSxRef("Statements/function", "function")}} — elles sont {{Glossary("Hoisting", "remontées")}} en haut de leur portée et peuvent être appelées n'importe où dans leur portée, et elles ne peuvent être redéclarées que dans certains contextes.
 
 ## Exemples
 
 ### Déclarer une fonction génératrice asynchrone
 
-Les fonctions génératrices asynchrones produisent toujours des promesses comme résultat, même si chaque étape `yield` est synchrone.
+Les fonctions génératrices asynchrones produisent toujours des promesses de résultats — même lorsque chaque étape `yield` est synchrone.
 
 ```js
 async function* monGenerateur(etape) {
@@ -112,19 +117,23 @@ gen
   });
 ```
 
-### Utiliser une fonction génératrice asynchrone afin de lire un ensemble de fichiers
+### Utiliser une fonction génératrice asynchrone pour lire une série de fichiers
 
-Dans cet exemple, on lit une suite de fichiers en accédant à leur contenu uniquement lorsqu'on le demande, en utilisant le module Node.js [`fs/promises`](https://nodejs.org/dist/latest-v18.x/docs/api/fs.html).
+Dans cet exemple, nous lisons une série de fichiers et n'accédons à leur contenu que lorsqu'il est demandé, en utilisant le module [`fs/promises` <sup>(angl.)</sup>](https://nodejs.org/dist/latest-v18.x/docs/api/fs.html) de Node.
 
 ```js
+import fs from "node:fs/promises";
+import path from "node:path";
+
 async function* readFiles(directory) {
   const files = await fs.readdir(directory);
   for (const file of files) {
-    const stats = await fs.stat(file);
+    const fullPath = path.join(directory, file);
+    const stats = await fs.stat(fullPath);
     if (stats.isFile()) {
       yield {
         name: file,
-        content: await fs.readFile(file, "utf8"),
+        content: await fs.readFile(fullPath, "utf8"),
       };
     }
   }
@@ -132,9 +141,9 @@ async function* readFiles(directory) {
 
 const files = readFiles(".");
 console.log((await files.next()).value);
-// Exemple de sortie : { name: 'fichier1.txt', content: '...' }
+// Résultat possible : { name: 'file1.txt', content: '...' }
 console.log((await files.next()).value);
-// Exemple de sortie : { name: 'fichier2.txt', content: '...' }
+// Résultat possible : { name: 'file2.txt', content: '...' }
 ```
 
 ## Spécifications
@@ -147,11 +156,15 @@ console.log((await files.next()).value);
 
 ## Voir aussi
 
-- L'expression [`async function*`](/fr/docs/Web/JavaScript/Reference/Operators/async_function*)
-- L'objet [`AsyncGeneratorFunction`](/fr/docs/Web/JavaScript/Reference/Global_Objects/AsyncGeneratorFunction)
-- [Le protocole itérateur](/fr/docs/Web/JavaScript/Reference/Iteration_protocols)
-- L'objet [`GeneratorFunction`](/fr/docs/Web/JavaScript/Reference/Global_Objects/GeneratorFunction)
-- [`yield`](/fr/docs/Web/JavaScript/Reference/Operators/yield)
-- [`yield*`](/fr/docs/Web/JavaScript/Reference/Operators/yield*)
-- L'objet [`Function`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function)
-- [Les fonctions en JavaScript](/fr/docs/Web/JavaScript/Reference/Functions)
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- Le guide [des itérateurs et des générateurs](/fr/docs/Web/JavaScript/Guide/Iterators_and_generators)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
+- L'objet natif {{JSxRef("AsyncGeneratorFunction")}}
+- [L'expression `async function*`](/fr/docs/Web/JavaScript/Reference/Operators/async_function*)
+- La déclaration {{JSxRef("Statements/function", "function")}}
+- La déclaration {{JSxRef("Statements/function*", "function*")}}
+- La déclaration {{JSxRef("Statements/async_function", "async function")}}
+- [Les protocoles d'itération](/fr/docs/Web/JavaScript/Reference/Iteration_protocols)
+- L'opérateur {{JSxRef("Operators/yield", "yield")}}
+- L'opérateur {{JSxRef("Operators/yield*", "yield*")}}
+- L'objet natif {{JSxRef("AsyncGenerator")}}

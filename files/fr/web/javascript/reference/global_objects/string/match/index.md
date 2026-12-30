@@ -37,7 +37,7 @@ match(regexp)
 
 ### Valeur de retour
 
-Un tableau ({{JSxRef("Array")}}) dont le contenu dépend de la présence ou de l'absence de l'indicateur global (`g`), ou [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) si aucune correspondance n'est trouvée.
+Un tableau ({{JSxRef("Array")}}) dont le contenu dépend de la présence ou de l'absence de l'indicateur global (`g`), ou {{JSxRef("null")}} si aucune correspondance n'est trouvée.
 
 - Si l'indicateur `g` est utilisé, tous les résultats correspondant à l'expression rationnelle complète sont retournés, mais les groupes capturant ne sont pas inclus.
 - Si l'indicateur `g` n'est pas utilisé, seule la première correspondance complète et ses groupes capturant associés sont retournés. Dans ce cas, `match()` retourne le même résultat que {{JSxRef("RegExp.prototype.exec()")}} (un tableau avec certaines propriétés supplémentaires).

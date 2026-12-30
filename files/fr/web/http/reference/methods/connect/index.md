@@ -104,7 +104,7 @@ Proxy-Authorization: basic aGVsbG86d29ybGQ=
 - [Méthodes de requête HTTP](/fr/docs/Web/HTTP/Reference/Methods)
 - [Codes de statut de réponse HTTP](/fr/docs/Web/HTTP/Reference/Status)
 - [En-têtes HTTP](/fr/docs/Web/HTTP/Reference/Headers)
-- L'entrée de glossaire {{Glossary("Proxy server", "Serveur mandataire")}}
+- L'entrée du glossaire {{Glossary("Proxy server", "Serveur mandataire")}}
 - L'en-tête {{HTTPHeader("Proxy-Authorization")}}
 - [L'API WebSockets](/fr/docs/Web/API/WebSockets_API)
 - [L'API WebTransport](/fr/docs/Web/API/WebTransport_API)

@@ -1,8 +1,9 @@
 ---
-title: "<p>: 段落要素"
+title: "`<p>` 段落要素"
+short-title: <p>
 slug: Web/HTML/Reference/Elements/p
 l10n:
-  sourceCommit: a1765c2cad20118be0dad322d3548908787b5791
+  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
 ---
 
 **`<p>`** は [HTML](/ja/docs/Web/HTML) の要素で、テキストの段落を表します。段落は視覚メディアにおいては、ふつう隣接するブロックと上下の空白や最初の行の字下げによって隔てられたテキストのブロックとして表現されますが、HTML の段落は画像やフォーム欄などの関連するコンテンツを構造的にまとめることができます。

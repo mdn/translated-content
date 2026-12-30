@@ -1,11 +1,10 @@
 ---
-title: <corner-shape-value>
+title: "`<corner-shape-value>` データ型"
+short-title: <corner-shape-value>
 slug: Web/CSS/Reference/Values/corner-shape-value
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 54134480731aef3ceae9145dc52010ec6007704e
 ---
-
-{{SeeCompatTable}}
 
 **`<corner-shape-value>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、コンテナーの角の形状を記述します。これは {{cssxref("corner-shape")}} 一括指定プロパティと、その[構成要素のプロパティ](/ja/docs/Web/CSS/Reference/Properties/corner-shape#構成要素のプロパティ)で使用され、影響を受けるコンテナーの角に適用される形状を指定します。
 
@@ -24,9 +23,9 @@ l10n:
     - `notch`
       - : 90 度の凹んだ正方形の角を定義します。`notch` キーワードは `superellipse(-infinity)` と同等です。
     - `round`
-      - : 標準的な丸みのある角を定義します。これは、`corner-shape` が適用されていない状態で {{cssxref("border-radius")}} によって作成される、通常の凸の楕円です。`round` キーワードは `superellipse(1)` と同等です。これがすべての `corner-shape` プロパティの既定値です。
+      - : 標準的な丸みのある角を定義します。これは、`corner-shape` が適用されていない状態で {{cssxref("border-radius")}} によって作成される、通常の凸の楕円です。`round` キーワードは `superellipse(1)` と同等です。これがすべての `corner-shape` プロパティのデフォルト（初期）値です。
     - `scoop`
-      - : 凹んだ通常の楕円を定義します。`scoop`キーワードは`superellipse(-1)`と同等です。
+      - : 凹んだ通常の楕円を定義します。`scoop` キーワードは `superellipse(-1)` と同等です。
     - `square`
       - : 90 度の凸角を持つ角を定義します。これは、`border-radius`（または `border-radius: 0`）が適用されていない場合のデフォルトの角の形状です。`square` キーワードは `superellipse(infinity)` と同等です。
     - `squircle`
@@ -50,9 +49,9 @@ l10n:
 ```html hidden live-sample___value-comparison
 <form>
   <div>
-    <label for="corner-shape-choice">corner-shape 値を選択:</label>
+    <label for="corner-shape-choice">corner-shape の値を選択:</label>
     <select id="corner-shape-choice">
-      <optgroup label="Keywords">
+      <optgroup label="キーワード">
         <option value="square">square | superellipse(infinity)</option>
         <option selected value="squircle">squircle | superellipse(2)</option>
         <option value="round">round | superellipse(1)</option>
@@ -60,7 +59,7 @@ l10n:
         <option value="scoop">scoop | superellipse(-1)</option>
         <option value="notch">notch | superellipse(-infinity)</option>
       </optgroup>
-      <optgroup label="Functions">
+      <optgroup label="関数">
         <option>superellipse(3)</option>
         <option>superellipse(1.5)</option>
         <option>superellipse(0.5)</option>
@@ -71,7 +70,7 @@ l10n:
     </select>
   </div>
   <div>
-    <label for="radius-slider">border-radius 値を選択:</label>
+    <label for="radius-slider">border-radius の値を選択:</label>
     <input
       type="range"
       id="radius-slider"

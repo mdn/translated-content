@@ -1,11 +1,13 @@
 ---
-title: bloc
+title: Bloc d'instructions
 slug: Web/JavaScript/Reference/Statements/block
+l10n:
+  sourceCommit: b6a36de3428f4b42c7707c8f190a349db13bf531
 ---
 
-Une **instruction de bloc** est utilisée afin de grouper zéro ou plusieurs instructions. Le bloc est délimité par une paire d'accolades. On peut éventuellement « étiqueter » un bloc avec un [label](/fr/docs/Web/JavaScript/Reference/Statements/label).
+Un **bloc d'instructions** est utilisé afin de grouper de zéro à plusieurs instructions. Le bloc est délimité par une paire d'accolades («&nbsp;{}&nbsp;») et contient une liste de zéro ou plusieurs instructions et déclarations.
 
-{{InteractiveExample("JavaScript Demo: Statement - Block", "taller")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: Bloc d'instructions", "taller")}}
 
 ```js interactive-example
 var x = 1;
@@ -17,101 +19,147 @@ if (true) {
 }
 
 console.log(x);
-// Expected output: 2
+// Résultat attendu : 2
 
 console.log(y);
-// Expected output: 1
+// Résultat attendu : 1
 ```
 
 ## Syntaxe
 
-### Instruction de bloc
-
-```js
+```js-nolint
 {
-  instruction_1;
-  instruction_2;
-  ...
-  instruction_n;
+  StatementList
 }
 ```
 
-### Instruction de bloc étiquetée
-
-```js
-// ou, avec une étiquette :
-label: {
-  instruction_1;
-  instruction_2;
-  ...
-  instruction_n;
-}
-```
-
-- `instruction_1`, `instruction_2`, `instruction_n`
-  - : Les instructions qu'on souhaite regrouper au sein du bloc.
-- `label` {{optional_inline}}
-  - : Une [étiquette](/fr/docs/Web/JavaScript/Reference/Statements/label) qui permet une identification visuelle de la cible d'une instruction [`break`](/fr/docs/Web/JavaScript/Reference/Statements/break).
+- `StatementList`
+  - : Instructions et déclarations regroupées au sein du bloc d'instructions.
 
 ## Description
 
-Cette instruction est le plus souvent utilisée avec les instructions de contrôle (ex. [`if…else`](/fr/docs/Web/JavaScript/Reference/Statements/if...else), [`for`](/fr/docs/Web/JavaScript/Reference/Statements/for), [`while`](/fr/docs/Web/JavaScript/Reference/Statements/while)). On verra ainsi :
+Le bloc d'instructions est souvent appelé _instruction composée_ dans d'autres langages. Il permet d'utiliser plusieurs instructions là où JavaScript n'en attend qu'une seule. Combiner des instructions en blocs est une pratique courante en JavaScript, en particulier lorsqu'elle est utilisée en association avec des instructions de contrôle de flux comme {{JSxRef("Statements/if...else", "if...else")}} et {{JSxRef("for")}}. Le comportement inverse est possible en utilisant une [instruction vide](/fr/docs/Web/JavaScript/Reference/Statements/Empty), où vous ne fournissez aucune instruction, bien qu'une soit requise.
+
+De plus, combinées avec des déclarations à portée de bloc comme {{JSxRef("let")}}, {{JSxRef("const")}}, et {{JSxRef("Statements/class", "class")}}, les blocs d'instructions peuvent empêcher les variables temporaires de polluer l'espace de noms global, tout comme le font les {{Glossary("IIFE")}}.
+
+### Règles de portée des blocs avec `var` ou déclaration de fonction hors mode strict
+
+Les variables déclarées avec `var` ou créées par des [déclarations de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function) hors mode strict **n'ont pas** de portée de bloc. Les variables introduites dans un bloc sont portées à la fonction ou au script contenant, et les effets de leur affectation persistent au-delà du bloc lui-même. Par exemple&nbsp;:
 
 ```js
-while (x < 10) {
-  x++;
-}
-```
-
-On peut voir dans cet exemple que cette instruction se termine sans point-virgule.
-
-L'instruction de bloc est souvent appelée **instruction composée (_compound statement_)** dans d'autres langages. En effet, elle permet d'utiliser plusieurs instructions là où JavaScript n'attend qu'une instruction. C'est une pratique courante que de combiner plusieurs instructions grâce aux blocs. À l'opposé, on peut utiliser une [instruction vide](/fr/docs/Web/JavaScript/Reference/Statements/Empty) pour ne rien faire là où JavaScript attend une instruction.
-
-## Exemples
-
-### Règles de portée pour var ou les déclarations de fonction en mode non-strict
-
-Les variables déclarées avec `var` ou créées avec [une déclaration de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function) en mode non-strict **n'ont pas une portée limitée au bloc**. Les variables introduites dans un bloc auront la portée de la fonction ou du script englobant ce bloc. Les variables pourront alors être utilisées en dehors du bloc. Autrement dit, une instruction de bloc n'introduit pas une portée :
-
-```js example-bad
 var x = 1;
 {
   var x = 2;
 }
-console.log(x); // affiche 2 dans la console
+console.log(x); // 2
 ```
 
-On voit 2 dans la console, car l'instruction `var x` contenue dans le bloc appartient à la même portée que l'instruction `var x` située avant le bloc.
+Cela affiche 2, car l'instruction `var x` à l'intérieur du bloc est dans la même portée que l'instruction `var x` avant le bloc.
 
-En mode non-strict, les déclarations de fonction à l'intérieur des blocs peuvent se comporter étrangement, il est déconseillé de les utiliser.
+En dehors du mode strict, les déclarations de fonction à l'intérieur des blocs se comportent de manière étrange. Ne les utilisez pas.
 
-### Règles de portée pour let, const ou les déclarations de fonction en mode strict
+### Règles de portée des blocs avec `let`, `const`, `class` ou déclaration de fonction en mode strict
 
-En revanche, les identifiants déclarés avec [`let`](/fr/docs/Web/JavaScript/Reference/Statements/let) et [`const`](/fr/docs/Web/JavaScript/Reference/Statements/const) **possèdent une portée limitée au bloc** :
+En revanche, les identifiants déclarés avec {{JSxRef("let")}}, {{JSxRef("const")}}, et {{JSxRef("Statements/class", "class")}} ont une portée de bloc&nbsp;:
 
 ```js
 let x = 1;
 {
   let x = 2;
 }
-console.log(x); // affiche 1 dans la console
+console.log(x); // 1
 ```
 
-L'instruction `x = 2` est limitée à la portée du bloc dans laquelle elle est présente.
+La variable `x = 2` est limitée à la portée du bloc dans lequel elle a été définie.
 
-Il en va de même pour `const`:
+Il en va de même pour `const`&nbsp;:
 
 ```js
 const c = 1;
 {
   const c = 2;
 }
-console.log(c); // affiche 1, ne déclenche pas de SyntaxError
+console.log(c); // 1 ; ne lève pas de SyntaxError
 ```
 
-L'instruction `const c = 2` _ne déclenche pas_ `SyntaxError: Identifier 'c' has already been declared`, car cet identifiant est bien unique pour ce bloc.
+Notez que le `const c = 2` à portée de bloc _ne_ lève _pas_ de `SyntaxError: Identifier 'c' has already been declared`, car il peut être déclaré de manière unique à l'intérieur du bloc.
 
-En [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), à partir de ES2015, les fonctions à l'intérieur des blocs ont une portée qui correspond à ce bloc. Avant ES2015, les fonctions de bloc étaient interdites.
+En [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), les déclarations de fonction à l'intérieur des blocs ont une portée limitée à ce bloc et sont remontées en haut du bloc.
+
+```js
+"use strict";
+
+{
+  toto(); // Journalise "toto"
+  function toto() {
+    console.log("toto");
+  }
+}
+
+toto(); // ReferenceError: toto is not defined
+```
+
+## Exemples
+
+### Utiliser un bloc d'instructions comme corps d'une boucle `for`
+
+Une boucle {{JSxRef("for")}} n'accepte qu'une seule instruction comme corps.
+
+```js
+for (let i = 0; i < 10; i++) console.log(i);
+```
+
+Si vous souhaitez utiliser plusieurs instructions dans le corps de la boucle, vous pouvez les regrouper dans un bloc d'instructions&nbsp;:
+
+```js
+for (let i = 0; i < 10; i++) {
+  console.log(i);
+  console.log(i ** 2);
+}
+```
+
+### Utiliser un bloc d'instructions pour encapsuler des données
+
+Les déclarations `let` et `const` sont limitées à la portée du bloc contenant. Cela permet de masquer des données depuis la portée globale sans les encapsuler dans une fonction.
+
+```js
+let secteur;
+{
+  // Ces variables sont limitées à la portée de ce bloc et ne sont pas
+  // accessibles après le bloc
+  const angle = Math.PI / 3;
+  const rayon = 10;
+  secteur = {
+    rayon,
+    angle,
+    aire: (angle / 2) * rayon ** 2,
+    perimetre: 2 * rayon + angle * rayon,
+  };
+}
+console.log(secteur);
+// {
+//   rayon: 10,
+//   angle: 1.0471975511965976,
+//   aire: 52.35987755982988,
+//   perimetre: 30.471975511965976
+// }
+console.log(typeof rayon); // "undefined"
+```
+
+### Déclarations `using` dans un bloc
+
+Vous pouvez déclarer des variables avec {{JSxRef("using")}} ou {{JSxRef("Statements/await_using", "await using")}} dans un bloc, ce qui entraîne la libération de l'objet stocké dans la variable lorsque le contrôle quitte le bloc. Pour plus d'informations, voir [gestion des ressources](/fr/docs/Web/JavaScript/Guide/Resource_management).
+
+```js
+{
+  using lecteur1 = stream1.getReader();
+  using lecteur2 = stream2.getReader();
+
+  // faire quelque chose avec lecteur1 et lecteur2
+
+  // Avant de quitter le bloc, lecteur1 et lecteur2 sont automatiquement libérés
+}
+```
 
 ## Spécifications
 
@@ -123,6 +171,6 @@ En [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), à partir de ES
 
 ## Voir aussi
 
-- [`while`](/fr/docs/Web/JavaScript/Reference/Statements/while)
-- [`if...else`](/fr/docs/Web/JavaScript/Reference/Statements/if...else)
-- [`let`](/fr/docs/Web/JavaScript/Reference/Statements/let)
+- La déclaration {{JSxRef("while")}}
+- L'instruction {{JSxRef("Statements/if...else", "if...else")}}
+- La déclaration {{JSxRef("let")}}

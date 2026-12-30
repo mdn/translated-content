@@ -168,4 +168,4 @@ globalThis.isDirectEval = false;
 ## Voir aussi
 
 - L'instruction {{JSxRef("for")}}
-- L'entrée de glossaire {{Glossary("IIFE")}}
+- L'entrée du glossaire {{Glossary("IIFE")}}

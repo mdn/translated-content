@@ -3,7 +3,7 @@ title: En-tête Permissions-Policy
 short-title: Permissions-Policy
 slug: Web/HTTP/Reference/Headers/Permissions-Policy
 l10n:
-  sourceCommit: 75b6c08573c39a7d6557c911502912f1a3c7da9f
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
 {{SeeCompatTable}}
@@ -53,15 +53,15 @@ Les entrées pour chaque directive sont séparées par des virgules.
     - `self`
       - : La fonctionnalité est autorisée dans ce document, ainsi que dans tous les contextes de navigation imbriqués (`<iframe>`) de même origine uniquement. La fonctionnalité n'est pas autorisée dans les documents d'origine croisée dans les contextes imbriqués. `self` peut être considéré comme un raccourci pour `https://votre-site.example.com`. L'équivalent pour l'attribut `allow` d'un `<iframe>` est `self`.
     - `src`
-      - : La fonctionnalité est autorisée dans ce `<iframe>`, tant que le document chargé provient de la même origine que l'URL de son attribut `{{HTMLElement('iframe','src','#attributs')}}`. Cette valeur n'est utilisée que dans l'attribut `allow` d'un `<iframe>`, et est la valeur _par défaut_ de `allowlist` dans les `<iframe>`.
+      - : La fonctionnalité est autorisée dans ce `<iframe>`, tant que le document chargé provient de la même origine que l'URL de son attribut `{{HTMLElement('iframe','src','#attributs')}}`. Cette valeur n'est utilisée que dans l'attribut `allow` d'un `<iframe>`, et est la valeur _par défaut_ pour une fonctionnalité listée sans valeur de liste d'autorisations explicite — par exemple, `allow="geolocation"` est équivalent à `allow="geolocation 'src'"`.
     - `"<origin>"`
       - : La fonctionnalité est autorisée pour des origines spécifiques (par exemple, `"https://a.example.com"`). Les origines doivent être séparées par des espaces. Notez que les origines dans les attributs `allow` de `<iframe>` ne sont pas entre guillemets.
 
     Les valeurs `*` et `()` ne peuvent être utilisées qu'isolément, tandis que `self` et `src` peuvent être utilisées en combinaison avec une ou plusieurs origines.
 
     > [!NOTE]
-    > Les directives ont une liste d'autorisations par défaut, qui est toujours l'une de `*`, `self` ou `none` pour l'en-tête HTTP `Permissions-Policy`, et détermine le comportement par défaut si elles ne sont pas explicitement listées dans une politique.
-    > Celles-ci sont précisées sur les différentes [pages de référence des directives](#directives). Pour les attributs `allow` de `<iframe>`, le comportement par défaut est toujours `src`.
+    > Les directives ont une liste d'autorisations par défaut, qui s'applique lorsque la directive n'est pas explicitement listée dans une politique&nbsp;; la valeur par défaut spécifique pour chaque directive est donnée sur sa [page de référence des directives](#directives).
+    > Voir [Listes d'autorisations par défaut](/fr/docs/Web/HTTP/Guides/Permissions_Policy#listes_dautorisations_par_défaut) pour savoir comment cela interagit avec l'en-tête `Permissions-Policy` et l'attribut `allow` des `<iframe>`.
 
 - `report-to=<endpoint>` {{Optional_Inline}}
   - : Le paramètre `report-to` peut être utilisé pour indiquer le nom d'un point de terminaison de signalement où les rapports sont envoyés en cas de violation de la politique pour la directive associée.
@@ -122,6 +122,12 @@ Vous pouvez définir&nbsp;:
 - {{HTTPHeader("Permissions-Policy/ch-ua-high-entropy-values", "ch-ua-high-entropy-values")}} {{Experimental_Inline}}
   - : Contrôle si le document est autorisé à utiliser la méthode {{DOMxRef("NavigatorUAData.getHighEntropyValues()")}} pour récupérer des données de user-agent à haute entropie.
     Si l'autorisation n'est pas accordée, la méthode ne retourne que les données à faible entropie `brands`, `mobile` et `platform`.
+
+- {{HTTPHeader("Permissions-Policy/clipboard-read", "clipboard-read")}} {{Non-standard_Inline}} {{Experimental_Inline}}
+  - : Contrôle si le document courant est autorisé à lire des données depuis le presse-papiers système en utilisant les méthodes {{DOMxRef("Clipboard.read", "read()")}} et {{DOMxRef("Clipboard.readText", "readText()")}} de [l'API Clipboard](/fr/docs/Web/API/Clipboard_API) sans demander d'autorisation supplémentaire à l'utilisateur·ice.
+
+- {{HTTPHeader("Permissions-Policy/clipboard-write", "clipboard-write")}} {{Non-standard_Inline}} {{Experimental_Inline}}
+  - : Contrôle si le document courant est autorisé à écrire des données dans le presse-papiers système en utilisant les méthodes {{DOMxRef("Clipboard.write", "write()")}} et {{DOMxRef("Clipboard.writeText", "writeText()")}} de [l'API Clipboard](/fr/docs/Web/API/Clipboard_API) sans demander d'autorisation supplémentaire à l'utilisateur·ice.
 
 - {{HTTPHeader("Permissions-Policy/compute-pressure", "compute-pressure")}} {{Experimental_Inline}}
   - : Contrôle l'accès à [l'API Compute Pressure](/fr/docs/Web/API/Compute_Pressure_API).
@@ -238,6 +244,9 @@ Vous pouvez définir&nbsp;:
 - {{HTTPHeader("Permissions-Policy/usb", "usb")}} {{Experimental_Inline}}
   - : Contrôle si le document courant est autorisé à utiliser [l'API WebUSB](/fr/docs/Web/API/WebUSB_API).
 
+- {{HTTPHeader("Permissions-Policy/web-app-installation", "web-app-installation")}} {{Experimental_Inline}}
+  - : Contrôle si le document courant est autorisé à installer une [progressive web app (PWA)](/fr/docs/Glossary/Progressive_web_apps) avec la méthode {{DOMxRef("Navigator.install()")}} ou l'élément HTML {{HTMLElement("install")}}.
+
 - {{HTTPHeader("Permissions-Policy/web-share", "web-share")}} {{Experimental_Inline}}
   - : Contrôle si le document courant est autorisé à utiliser {{DOMxRef("Navigator.share","Navigator.share()")}} de [l'API Web Share](/fr/docs/Web/API/Web_Share_API) pour partager du texte, des liens, des images et d'autres contenus vers des destinations arbitraires choisies par l'utilisateur·ice (par exemple, des applications mobiles).
 
@@ -279,7 +288,9 @@ Permissions-Policy: camera=*
 
 #### Cadres intégrés
 
-Pour qu'une fonctionnalité soit activée dans un `<iframe>`, son domaine autorisé doit aussi être présent dans la liste d'autorisation de la page parente. En raison de ce [comportement d'héritage](/fr/docs/Web/HTTP/Guides/Permissions_Policy#héritage_des_politiques_pour_le_contenu_intégré), il est conseillé de définir le support le plus large possible pour une fonctionnalité dans l'en-tête HTTP, puis de définir le sous-ensemble de support nécessaire dans chaque `<iframe>`.
+L'en-tête `Permissions-Policy` pour une fonctionnalité définit le sur-ensemble des origines qui sont potentiellement autorisées à accéder à la fonctionnalité.
+L'attribut `allow` d'un `<iframe>` accorde une fonctionnalité aux origines qu'il nomme, à condition qu'elles soient présentes dans ce sur-ensemble.
+En raison de ce [comportement d'héritage](/fr/docs/Web/HTTP/Guides/Permissions_Policy#héritage_des_politiques_pour_le_contenu_intégré), il est conseillé de définir le support le plus large possible pour une fonctionnalité dans l'en-tête HTTP, puis de définir le sous-ensemble de support nécessaire dans chaque `<iframe>`.
 
 Pour autoriser tous les domaines à accéder à la géolocalisation&nbsp;:
 

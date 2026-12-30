@@ -236,4 +236,4 @@ Cet exemple utilise la pseudo-classe `:checked` pour permettre à l'utilisateur�
 - [Table de compatibilité des propriétés pour les composants de formulaire](/fr/docs/Learn_web_development/Extensions/Forms)
 - [Mise en forme des formulaires](/fr/docs/Learn_web_development/Extensions/Forms/Styling_web_forms)
 - Les éléments HTML associés&nbsp;: [`<input type="checkbox">`](/fr/docs/Web/HTML/Reference/Elements/input/checkbox), [`<input type="radio">`](/fr/docs/Web/HTML/Reference/Elements/input/radio), {{HTMLElement("select")}} et {{HTMLElement("option")}}
-- L'entrée de glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
+- L'entrée du glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}

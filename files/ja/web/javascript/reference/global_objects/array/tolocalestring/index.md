@@ -3,7 +3,7 @@ title: Array.prototype.toLocaleString()
 short-title: toLocaleString()
 slug: Web/JavaScript/Reference/Global_Objects/Array/toLocaleString
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`toLocaleString()`** は {{jsxref("Array")}} インスタンスのメソッドで、配列の要素を表す文字列を返します。配列の要素は、それぞれの `toLocaleString` メソッドを使い、ロケール固有の文字列に変換されます（例えばカンマ "," など）。
@@ -15,7 +15,7 @@ const array = [1, "a", new Date("21 Dec 1997 14:12:00 UTC")];
 const localeString = array.toLocaleString("en", { timeZone: "UTC" });
 
 console.log(localeString);
-// 予想される結果: "1,a,12/21/1997, 2:12:00 PM",
+// 予想される結果: "1,a,12/21/1997, 2:12:00 PM"
 // "en" ロケールおよび UTC タイムゾーンを想定したもの。結果は異なることがある
 ```
 

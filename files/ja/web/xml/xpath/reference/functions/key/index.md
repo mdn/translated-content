@@ -2,7 +2,7 @@
 title: key
 slug: Web/XML/XPath/Reference/Functions/key
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
 `key` 関数は、指定されたキーに対して指定された値を持つノードのノード集合を返します。
@@ -26,13 +26,13 @@ key( keyname, value )
 
 ## 解説
 
-- [`xsl:key`](/ja/docs/Web/XML/XSLT/Reference/Element/key) 要素は、指定された要素がキーと一致するために使用される属性を定義します
+- [`xsl:key`](/ja/docs/Web/XML/XSLT/Reference/Element/key) 要素は、指定された要素のどの属性をキーとの照合に使用するかを定義します。
 
 この関数は XPath への XSLT 固有の追加です。コア XPath 関数ライブラリーの一部ではありません。
 
 ## 仕様書
 
-[XSLT 1.0 12.2](https://www.w3.org/TR/1999/REC-xslt-19991116/#function-key)
+[XSLT 1.0 12.2](https://www.w3.org/TR/xslt-10/#function-key)<sup>(英語)</sup>
 
 ## Gecko の対応
 

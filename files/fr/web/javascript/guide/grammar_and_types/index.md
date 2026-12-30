@@ -7,7 +7,7 @@ slug: Web/JavaScript/Guide/Grammar_and_types
 
 Ce chapitre décrit les bases de la grammaire et des types de données JavaScript.
 
-## Les bases du langage
+## Les bases
 
 JavaScript emprunte la plupart des éléments de sa syntaxe à Java, C et C++ mais sa syntaxe est également influencée par Awk, Perl et Python.
 
@@ -125,7 +125,7 @@ var n = null;
 console.log(n * 32); // Le log affichera 0
 ```
 
-### Les portées de variables
+### Portée des variables
 
 Lorsqu'une variable est déclarée avec `var` en dehors des fonctions, elle est appelée variable *global*e car elle est disponible pour tout le code contenu dans le document. Lorsqu'une variable est déclarée dans une fonction, elle est appelée variable _locale_ car elle n'est disponible qu'au sein de cette fonction.
 
@@ -147,7 +147,7 @@ if (true) {
 console.log(y); // ReferenceError: y is not defined
 ```
 
-### Remontée de variables (_hoisting_)
+### Remontée de variables
 
 Une autre chose peut paraître étrange en JavaScript : il est possible, sans recevoir d'exception, de faire référence à une variable qui est déclarée plus tard. Ce concept est appelé « remontée » (_hoisting_ en anglais) car, d'une certaine façon, les variables sont remontées en haut de la fonction ou de l'instruction. En revanche, les variables qui n'ont pas encore été initialisées renverront la valeur `undefined`. Ainsi, même si on déclare une variable et qu'on l'initialise après l'avoir utilisée ou y avoir fait référence, la valeur utilisée « la plus haute » sera toujours `undefined`.
 
@@ -489,15 +489,15 @@ console.log(voiture.plusieursVoitures.b); // Jeep
 console.log(voiture[7]); // Mazda
 ```
 
-Les noms des propriétés d'objets peuvent être n'importe quelle chaîne de caractères, y compris la chaîne vide. Si le nom de la propriété n'est pas un [identifiant](/fr/docs/Web/JavaScript/Guide/Grammar_and_types#variables) valide, il faudra qu'il soit placé entre guillemets. Les noms de propriétés qui ne sont pas des identifiants valides ne peuvent pas être utilisés pour accéder à la valeur en utilisant la notation pointée (objet.propriété). En revanche, il est possible d'y accéder avec la notation utilisant les crochets ("`[]`") comme pour les tableaux.
+Les noms des propriétés d'objets peuvent être n'importe quelle chaîne de caractères, y compris la chaîne de caractères vide. Si le nom de la propriété n'est pas un [identifiant](/fr/docs/Web/JavaScript/Guide/Grammar_and_types#variables) valide, il faudra qu'il soit placé entre guillemets. Les noms de propriétés qui ne sont pas des identifiants valides ne peuvent pas être utilisés pour accéder à la valeur en utilisant la notation pointée (objet.propriété). En revanche, il est possible d'y accéder avec la notation utilisant les crochets ("`[]`") comme pour les tableaux.
 
 ```js
 var nomsBizarres = {
-  "": "Chaîne vide",
+  "": "chaîne de caractères vide",
   "!": "Bang !"
 }
 console.log(nomsBizarres."");   // SyntaxError: Unexpected string
-console.log(nomsBizarres[""]);  // Chaîne vide
+console.log(nomsBizarres[""]);  // chaîne de caractères vide
 console.log(nomsBizarres.!);    // SyntaxError: Unexpected token !
 console.log(nomsBizarres["!"]); // Bang !
 ```
@@ -578,7 +578,7 @@ var nom = "Robert",
 
 // On peut construire un préfixe HTTP
 // afin de construire plus facilement
-// des requêtes via des substitutions
+// des requêtes avec des substitutions
 POST`http://toto.org/truc?a=${a}&b=${b}
      Content-Type: application/json
      X-Credentials: ${credentials}

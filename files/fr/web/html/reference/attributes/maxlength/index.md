@@ -10,11 +10,11 @@ L'attribut **`maxlength`** définit la [longueur maximale de chaîne de caractè
 
 La longueur est mesurée en {{Glossary("UTF-16", "unités de code UTF-16")}}, ce qui correspond souvent, mais pas toujours, au nombre de caractères. Si aucun `maxlength` n'est défini, ou si une valeur invalide est définie, la saisie n'a pas de longueur maximale.
 
-Toute valeur de `maxlength` doit être supérieure ou égale à la valeur de [`minlength`](/fr/docs/Web/HTML/Reference/Attributes/minlength), si elle est présente et valide. Le champ échouera à la validation des contraintes si la longueur du texte saisi dépasse le nombre d'unités de code UTF-16 autorisé par `maxlength`. La validation des contraintes n'est appliquée que lorsque la valeur est modifiée par l'utilisateur·ice.
+Toute valeur de `maxlength` doit être supérieure ou égale à la valeur de [`minlength`](/fr/docs/Web/HTML/Reference/Attributes/minlength), si elle est présente et valide. Le champ échoue à la validation des contraintes si la longueur du texte saisi dépasse le nombre d'unités de code UTF-16 autorisé par `maxlength`. La validation des contraintes n'est appliquée que lorsque la valeur est modifiée par l'utilisateur·ice.
 
 ## Validation des contraintes
 
-Bien que le navigateur empêche généralement l'utilisateur·ice de saisir plus de texte que ne l'autorise l'attribut `maxlength`, si la longueur est supérieure à ce dernier, la propriété en lecture seule {{DOMxRef("ValidityState.tooLong")}} d'un objet {{DOMxRef("ValidityState")}} sera vraie.
+Bien que le navigateur empêche généralement l'utilisateur·ice de saisir plus de texte que ne l'autorise l'attribut `maxlength`, si la longueur est supérieure à ce dernier, la propriété en lecture seule {{DOMxRef("ValidityState.tooLong")}} d'un objet {{DOMxRef("ValidityState")}} est vraie.
 
 {{InteractiveExample("Démonstration HTML&nbsp;: maxlength", "tabbed-shorter")}}
 

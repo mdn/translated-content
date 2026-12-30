@@ -47,7 +47,7 @@ setTimeout(func, delay, param1, param2, /* …, */ paramN)
     - Le délai réel peut être plus long que celui défini.
       Par exemple, définir `delay` à 0 exécute dans le cycle d'évènement suivant plutôt que «&nbsp;immédiatement&nbsp;».
       Voir [Raisons pour lesquelles les délais peuvent être plus longs que définis](#raisons_pour_lesquelles_les_délais_peuvent_être_plus_longs_que_prévu) pour plus d'informations.
-    - Si la valeur n'est pas un nombre, une [coercition de type](/fr/docs/Glossary/Type_coercion) implicite est effectuée silencieusement sur la valeur pour la convertir en nombre.
+    - Si la valeur n'est pas un nombre, une {{Glossary("Type_Coercion", "contrainte de type")}} implicite est effectuée silencieusement sur la valeur pour la convertir en nombre.
       Cela peut entraîner des résultats inattendus et surprenants — voir [Les valeurs de délai non numériques sont silencieusement converties en nombres](#les_valeurs_de_délai_non_numériques_sont_converties_en_nombres_silencieusement) pour un exemple.
     - Les valeurs négatives se comportent de la même manière que 0.
 
@@ -173,7 +173,7 @@ Pour contourner ce problème, vous devez vous assurer que la fonction transmise 
    }
    ```
 
-3. Si vous souhaitez éviter les wrappers de fonction supplémentaires (qui augmentent l'utilisation de la mémoire) tout en définissant explicitement le contexte `this`, vous pouvez utiliser la méthode [`Function.prototype.bind()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) pour créer une nouvelle fonction avec le contexte `this` correct&nbsp;:
+3. Si vous souhaitez éviter les enveloppes de fonction supplémentaires (qui augmentent l'utilisation de la mémoire) tout en définissant explicitement le contexte `this`, vous pouvez utiliser la méthode [`Function.prototype.bind()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) pour créer une nouvelle fonction avec le contexte `this` correct&nbsp;:
 
    ```js
    setTimeout(compteur.compter.bind(compteur), 1000, "truc");
@@ -181,7 +181,7 @@ Pour contourner ce problème, vous devez vous assurer que la fonction transmise 
 
 ### Les valeurs de délai non numériques sont converties en nombres silencieusement
 
-Si la fonction `setTimeout()` est appelée avec une valeur [_d'attente_](#delay) qui n'est pas un nombre, une [conversion de type](/fr/docs/Glossary/Type_coercion) implicite est effectuée en arrière-plan sur cette valeur afin de la convertir en nombre.
+Si la fonction `setTimeout()` est appelée avec une valeur [_d'attente_](#delay) qui n'est pas un nombre, une {{Glossary("Type_Coercion", "contrainte de type")}} implicite est effectuée en arrière-plan sur cette valeur afin de la convertir en nombre.
 Par exemple, le code suivant utilise à tort la chaîne de caractères `"1000"` pour la valeur _d'attente_, au lieu du nombre `1000` — mais il fonctionne néanmoins, car lors de l'exécution du code, la chaîne de caractères est convertie en nombre `1000`, et le code s'exécute donc 1 seconde plus tard.
 
 ```js example-bad

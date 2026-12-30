@@ -1,8 +1,9 @@
 ---
-title: :user-valid
+title: "`:user-valid` 擬似クラス"
+short-title: :user-valid
 slug: Web/CSS/Reference/Selectors/:user-valid
 l10n:
-  sourceCommit: c52ed787442db9d65b21f5c2874fa6bfd08a253a
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:user-valid`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、[制約検証](/ja/docs/Web/HTML/Guides/Constraint_validation)に基づき値の検証が正しく行われた有効なフォーム要素を表します。ただし、 {{cssxref(":valid")}} とは異なり、ユーザーが操作した後にのみ一致します。
@@ -35,16 +36,9 @@ l10n:
 メールアドレスを他の有効なメールに変更して、その動作を確認してみてください。
 
 ```html
-<form>
-  <label for="email">Email *: </label>
-  <input
-    id="email"
-    name="email"
-    type="email"
-    value="test@example.com"
-    required />
-  <span></span>
-</form>
+<label for="email">メールアドレス（必須）:</label>
+<input id="email" name="email" type="email" value="test@example.com" required />
+<span></span>
 ```
 
 ```css

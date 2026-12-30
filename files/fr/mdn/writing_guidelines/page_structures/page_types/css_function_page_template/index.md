@@ -2,7 +2,7 @@
 title: Modèle de page de fonction CSS
 slug: MDN/Writing_guidelines/Page_structures/Page_types/CSS_function_page_template
 l10n:
-  sourceCommit: 8f0171397993605739530a8d32f24a804d06f882
+  sourceCommit: 6617bef91f128f6642ec754d25a82d9803f90abd
 ---
 
 > [!NOTE]
@@ -82,6 +82,19 @@ Cela doit idéalement être une ou deux phrases courtes.
 Cette section est générée par la macro `InteractiveExample`.
 Cela inclut le titre de la section «&nbsp;Exemple interactif&nbsp;» et l'éditeur de code.
 Voir la section [Exemples interactifs](/fr/docs/MDN/Writing_guidelines/Page_structures/Code_examples#exemples_interactifs) de nos _Règles d'écritures_ pour plus d'informations.
+
+## Propriétés et fonctions associées
+
+Incluez la liste des propriétés et fonctions CSS qui acceptent la fonction dans leurs définitions de valeur (ou en tant que paramètre).
+
+Par exemple&nbsp;:
+
+```md
+Cette fonction est acceptée dans les valeurs des propriétés CSS suivantes&nbsp;:
+
+- \{{CSSxRef("filter")}}
+- \{{CSSxRef("backdrop-filter")}}
+```
 
 ## Syntaxe
 
