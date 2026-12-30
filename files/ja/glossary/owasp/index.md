@@ -1,14 +1,12 @@
 ---
 title: OWASP
 slug: Glossary/OWASP
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**OWASP**（Open Web Application Security Project: オープンウェブアプリケーションセキュリティプロジェクト）は、自由ソフトウェアのセキュリティ、特にウェブ上のセキュリティに取り組む非営利団体であり、世界規模のネットワークでもあります。
 
-**OWASP** (Open Web Application Security Project: オープンウェブアプリケーションセキュリティプロジェクト) は、特にウェブ上で、無償ソフトウェアのセキュリティのために活動する非営利団体や国際的なネットワークを持つ団体です。
+## 関連情報
 
-## 詳細情報
-
-### 一般知識
-
-- [公式ウェブサイト](http://www.owasp.org)
+- [公式ウェブサイト](https://owasp.org/)<sup>(英語)</sup>

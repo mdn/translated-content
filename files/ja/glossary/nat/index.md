@@ -1,15 +1,13 @@
 ---
-title: NAT
+title: NAT (ネットワークアドレス変換)
 slug: Glossary/NAT
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**NAT**（Network Address Translation: ネットワークアドレス変換）は、複数のコンピューターで IP アドレスを共有するための技術です。NAT はローカルネットワーク上の各コンピューターに一意のアドレスを割り当て、データを正しい場所に届けるために、送受信されるネットワークトラフィックを調整します。
 
-**NAT** (Network Address Translation: ネットワークアドレス変換) は、複数のコンピューターで IP アドレスを共有するための技術です。NAT は一意のアドレスをローカルネットワーク上のコンピューターへ割り当て、正しい場所へデータを届けるために、ネットワークトラフィックを調整します。
-
-## 詳細情報
-
-### 一般知識
+## 関連情報
 
 - [WebRTC プロトコル](/ja/docs/Web/API/WebRTC_API/Protocols)
-- Wikipedia 上の「[NAT](https://ja.wikipedia.org/wiki/ネットワークアドレス変換)」の記事
+- [ネットワークアドレス変換](https://ja.wikipedia.org/wiki/ネットワークアドレス変換) - ウィキペディア

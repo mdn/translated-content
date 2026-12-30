@@ -1,18 +1,13 @@
 ---
 title: Operator (演算子)
 slug: Glossary/Operator
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+演算子は、句読点や英数字からなる予約**構文**で、組み込み機能を実行します。例えば、JavaScript の加算演算子 ("+") は数値を加算し、文字列を連結します。一方、否定演算子 ("!") は式の論理否定を行います。例えば、`true` となる式に適用すると、`false` になります。
 
-記号や英数字によって構成された**予約語**で、内蔵の機能を実行します。例えば、 JavaScript では加算演算子（"+"）は複数の数値を加算したり文字列を結合したりします。「否定」演算子（"!"）は式を否定し、例えば、 `true` を表す式では `false` を返します。
+## 関連情報
 
-## 詳細情報
-
-### 一般的な知識
-
-- Wikipedia の[ja:演算子](https://ja.wikipedia.org/wiki/ja:演算子)の記事
-
-### 技術リファレンス
-
+- [演算子](https://ja.wikipedia.org/wiki/演算子) - ウィキペディア
 - [JavaScript の演算子](/ja/docs/Web/JavaScript/Reference/Operators)

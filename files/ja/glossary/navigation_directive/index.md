@@ -1,32 +1,25 @@
 ---
 title: Navigation directive (ナビゲーションディレクティブ)
 slug: Glossary/Navigation_directive
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**{{Glossary("CSP")}} のナビゲーションディレクティブ**は {{HTTPHeader("Content-Security-Policy")}} ヘッダーで使用され、ユーザーが移動できる場所やフォームの送信先を制御します。
 
-**{{Glossary("CSP")}} のナビゲーションディレクティブ**は {{HTTPHeader("Content-Security-Policy")}} ヘッダーで使用され、たとえば、ユーザーがどの場所に移動したり、フォームを送信したりすることができるかを管理します。
+ナビゲーションディレクティブが指定されていない場合、{{CSP("default-src")}} ディレクティブを代替として使用することはありません。
 
-ナビゲーションディレクティブは {{CSP("default-src")}} ディレクティブで代替されません。
+完全な一覧は[ナビゲーションディレクティブ](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#ナビゲーションディレクティブ)を参照してください。
 
-完全な一覧は[ナビゲーションディレクティブ](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#navigation_directives)を参照してください。
+## 関連情報
 
-## 関連項目
-
-- <https://www.w3.org/TR/CSP/#directives-navigation>
+- [ナビゲーションディレクティブ](https://w3c.github.io/webappsec-csp/#directives-navigation)仕様書<sup>(英語)</sup>
 - 他の種類のディレクティブ:
   - {{Glossary("Fetch directive","フェッチディレクティブ")}}
   - {{Glossary("Document directive","文書ディレクティブ")}}
   - {{Glossary("Reporting directive", "報告ディレクティブ")}}
   - [`block-all-mixed-content`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/block-all-mixed-content)
   - [`upgrade-insecure-requests`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/upgrade-insecure-requests)
-  - [`require-sri-for`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy)
   - [`trusted-types`](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types)
 
 - {{HTTPHeader("Content-Security-Policy")}}
-
-1. 関連用語:
-   1. {{Glossary("CSP")}}
-   2. {{Glossary("Fetch directive", "フェッチディレクティブ")}}
-   3. {{Glossary("Document directive", "文書ディレクティブ")}}
-   4. {{Glossary("Reporting directive", "報告ディレクティブ")}}
