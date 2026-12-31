@@ -3,12 +3,12 @@ title: "`-webkit-touch-callout` プロパティ (CSS)"
 short-title: -webkit-touch-callout
 slug: Web/CSS/Reference/Properties/-webkit-touch-callout
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_header}}
 
-`-webkit-touch-callout` は [CSS](/ja/docs/Web/CSS) のプロパティで、対象を長押しすることで現れるコールアウト表示を制御します。
+`-webkit-touch-callout` は [CSS](/ja/docs/Web/CSS) のプロパティで、タッチ対象を長押ししたときに表示されるデフォルトのコールアウト表示を制御します。
 
 iOS 上で対象が長押しされたとき、 Safari はそのリンクに関する情報をコールアウトで表示します。このプロパティではそういった挙動を無効にできます。
 
@@ -29,8 +29,10 @@ iOS 上で対象が長押しされたとき、 Safari はそのリンクに関�
 
 ### 値
 
+このプロパティは、次のキーワード値のうち 1 つを指定します。
+
 - `default`
-  - : 既定のコールアウトが表示されます。
+  - : デフォルトのコールアウトが表示されます。
 - `none`
   - : コールアウト表示が無効になります。
 
@@ -44,7 +46,7 @@ iOS 上で対象が長押しされたとき、 Safari はそのリンクに関�
 
 ## 例
 
-### タッチ時のコールアウトをオフにする
+### タッチ時のコールアウトを無効にする
 
 ```css
 .example {

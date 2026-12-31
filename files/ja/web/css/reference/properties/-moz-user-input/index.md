@@ -1,13 +1,14 @@
 ---
-title: -moz-user-input
+title: "`-moz-user-input` プロパティ"
+short-title: -moz-user-input
 slug: Web/CSS/Reference/Properties/-moz-user-input
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_Header}}
 
-Mozilla アプリケーションでは、 **`-moz-user-input`** はある要素がユーザーの入力を受け付けるかどうかを決定します。
+Mozilla アプリケーションでは、**`-moz-user-input`** は要素がユーザー入力を受け付けるかどうかを決定します。
 
 Firefox 60 以降、このプロパティは、通常はユーザー入力を受け入れない要素にその機能を与えることはできなくなりました。ユーザー入力を無効化するためにのみ使用できます。
 
@@ -28,6 +29,8 @@ Firefox 60 以降、このプロパティは、通常はユーザー入力を受
 
 ### 値
 
+このプロパティは、次のキーワード値のうち 1 つを指定します。
+
 - `auto`
   - : {{HTMLElement("textarea")}} のように、通常ユーザー入力を受け付ける要素は、ユーザー入力に応答します。
 - `none`
@@ -47,7 +50,7 @@ Firefox 60 以降、このプロパティは、通常はユーザー入力を受
 
 ```css
 input.example {
-  /* ユーザーはテキストの選択はできますが変更はできません。 */
+  /* ユーザーはテキストを選択できますが、変更はできません。 */
   -moz-user-input: none;
 }
 ```
