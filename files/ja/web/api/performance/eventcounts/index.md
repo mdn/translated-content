@@ -3,12 +3,12 @@ title: "Performance: eventCounts プロパティ"
 short-title: eventCounts
 slug: Web/API/Performance/eventCounts
 l10n:
-  sourceCommit: 312081aabba3885b35a81107b3c2fc53428896c5
+  sourceCommit: 343a52cdc2920899bce227571c6b30075937d431
 ---
 
 {{APIRef("Performance API")}}
 
-読み取り専用の `performance.eventCounts` は {{domxref("EventCounts")}} マップで、イベント型ごとに配信されたイベントの数を含みます。
+読み取り専用の `performance.eventCounts` プロパティは、{{domxref("EventCounts")}} マップで、ページ読み込み以降にイベント型ごとに配信されたイベントの数を含みます。
 
 すべてのイベント型が公開されているわけではありません。 {{domxref("PerformanceEventTiming")}} インターフェイスで対応しているイベント型のみカウントを取得することができます。
 
@@ -25,9 +25,7 @@ l10n:
 
 ```js
 // 公開されるイベントをすべて報告
-for (entry of performance.eventCounts.entries()) {
-  const type = entry[0];
-  const count = entry[1];
+for (const [type, count] of performance.eventCounts.entries()) {
   // sendToEventAnalytics(type, count);
 }
 
