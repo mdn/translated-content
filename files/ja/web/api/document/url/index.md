@@ -3,7 +3,7 @@ title: "Document: URL プロパティ"
 short-title: URL
 slug: Web/API/Document/URL
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: b9569fcd65bb09ea7e032ef0938185eccdc2d9c4
 ---
 
 {{APIRef("DOM")}}
@@ -16,12 +16,6 @@ l10n:
 
 ## 例
 
-### JavaScript
-
-```js
-document.getElementById("url").textContent = document.URL;
-```
-
 ### HTML
 
 ```html
@@ -29,6 +23,12 @@ document.getElementById("url").textContent = document.URL;
   URL:<br />
   <span id="url">URL がここに表示されます</span>
 </p>
+```
+
+### JavaScript
+
+```js
+document.getElementById("url").textContent = document.URL;
 ```
 
 ### 結果

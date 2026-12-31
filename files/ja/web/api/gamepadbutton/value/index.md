@@ -3,10 +3,10 @@ title: "GamepadButton: value プロパティ"
 short-title: value
 slug: Web/API/GamepadButton/value
 l10n:
-  sourceCommit: b6984118ac9482e683a654edfefa4b426ca3c7ca
+  sourceCommit: b9569fcd65bb09ea7e032ef0938185eccdc2d9c4
 ---
 
-{{APIRef("Gamepad API")}}
+{{APIRef("Gamepad API")}}{{SecureContext_Header}}
 
 **`GamepadButton.value`** は {{domxref("GamepadButton")}} インターフェイスのプロパティで、トリガーなど、現代の多くのゲームパッドにおけるアナログボタンの現在の状態を表すために使用する double 値を返します。
 
@@ -24,7 +24,7 @@ if (gp.buttons[0].value > 0) {
 
 ## 値
 
-A double.
+倍精度浮動小数点数です。
 
 ## 仕様書
 
