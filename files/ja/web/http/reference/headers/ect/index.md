@@ -10,13 +10,13 @@ l10n:
 
 HTTP の **`ECT`** {{Glossary("request header", "リクエストヘッダー")}}は、[クライアントヒント](/ja/docs/Web/HTTP/Guides/Client_hints)で{{Glossary("effective connection type", "有効接続種別")}}を示すために使用されます。値は `slow-2g`、`2g`、`3g`、`4g` のいずれかです。
 
-この値は、データ転送に実際に使用される仕組みではなく、接続のレイテンシーと帯域幅に最もよく一致する「ネットワークプロファイル」を表します。
-例えば、`2g` はレイテンシーが高く帯域幅が小さい遅い Wi-Fi 接続を表すために使用されることがあり、`4g` は高速な光ファイバーブロードバンドネットワークを表すことがあります。
+この値は、データ転送に実際に使用される仕組みではなく、接続の待ち時間と帯域幅に最も近い「ネットワークプロファイル」を表します。
+例えば、`2g` は待ち時間が長く帯域幅が狭い低速の Wi-Fi 接続を表すために使用される場合があります。一方、`4g` は高速な光ファイバーのブロードバンドネットワークを表す場合があります。
 
-このヒントにより、サーバーはネットワークの大まかな特性に基づいて、送信する情報を選択できます。例えば、サーバーは性能の低い接続では小さいバージョンの画像やその他のリソースを送信することを選択できます。この値は、送信する情報を判断するための出発点として使用することもでき、{{HTTPHeader("RTT")}} および {{HTTPHeader("Downlink")}} ヒントの情報を使用してさらに絞り込むことができます。
+このヒントにより、サーバーはネットワークの大まかな特性に基づいて送信する情報を選択できます。例えば、サーバーは能力の低い接続では、画像やその他のリソースの小さい版を送信することを選択できます。この値は、送信する情報を決定するための開始点として使用される場合もあり、さらに {{HTTPHeader("RTT")}} ヒントと {{HTTPHeader("Downlink")}} ヒントの情報を使用して絞り込むことができます。
 
 > [!NOTE]
-> {{HTTPHeader("Accept-CH")}} で `ECT` を指定するサーバーは、異なる ECT 値ごとにレスポンスをキャッシュすべきことを示すために、{{HTTPHeader("Vary")}} でもそれを指定することがあります。
+> サーバーが {{HTTPHeader("Accept-CH")}} で `ECT` を指定する場合、異なる ECT 値ごとにレスポンスをキャッシュする必要があることを示すために、{{HTTPHeader("Vary")}} でも指定することがあります。
 
 <table class="properties">
   <tbody>
@@ -43,17 +43,17 @@ ECT: <value>
 ## ディレクティブ
 
 - `<value>`
-  - : {{Glossary("effective connection type", "有効接続種別")}}を示す値。`slow-2g`、`2g`、`3g`、`4g` のいずれかです。
+  - : {{Glossary("effective connection type", "有効接続種別")}}を示す値です。`slow-2g`、`2g`、`3g`、`4g` のいずれかになります。
 
 ## 例
 
-サーバーはまず、`ECT` を含む {{HTTPHeader("Accept-CH")}} レスポンスヘッダーを送信して、`ECT` ヘッダーを受信することを選択する必要があります。
+サーバーは、`ECT` を含む {{HTTPHeader("Accept-CH")}} レスポンスヘッダーを送信して、`ECT` ヘッダーの受信にオプトインする必要があります。
 
 ```http
 Accept-CH: ECT
 ```
 
-その後、以降のリクエストでクライアントは `ECT` ヘッダーを返送することがあります。
+その後、そのクライアントは後続のリクエストで `ECT` ヘッダーを送信する場合があります。
 
 ```http
 ECT: 2g
@@ -69,7 +69,7 @@ ECT: 2g
 
 ## 関連情報
 
-- [Improving user privacy and developer experience with User-Agent Client Hints](https://developer.chrome.com/docs/privacy-security/user-agent-client-hints) (developer.chrome.com)
+- [Improving user privacy and developer experience with User-Agent Client Hints](https://developer.chrome.com/docs/privacy-security/user-agent-client-hints)<sup>(英語)</sup>
 - ネットワーククライアントヒント
   - {{HTTPHeader("Downlink")}}
   - {{HTTPHeader("RTT")}}
