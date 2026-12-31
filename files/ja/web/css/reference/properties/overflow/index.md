@@ -1,9 +1,9 @@
 ---
-title: "`overflow` プロパティ (CSS)"
+title: "`overflow` プロパティ"
 short-title: overflow
 slug: Web/CSS/Reference/Properties/overflow
 l10n:
-  sourceCommit: c0c85c3dc0d6ff4247c85b0144149e584d74b625
+  sourceCommit: 0e4db835c8abee4ec3813eb29414edd1189d463c
 ---
 
 **`overflow`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、コンテンツが要素のパディングボックスに収まらない（オーバーフローする）場合に、水平方向および垂直方向の望ましい動作を設定します。
@@ -354,6 +354,10 @@ body {
 
 最新のブラウザーの対応状況に関する情報については、[ブラウザーの互換性](#ブラウザーの互換性)の表をご覧ください。
 
+## アクセシビリティ
+
+ブラウザーによっては、スクロール可能なコンテンツ領域がキーボードフォーカスを受け取らないため、キーボードのみを使用するユーザーはスクロールできません。キーボードのみを使用するすべてのユーザーがコンテナーをスクロールすることができるようにするには、[`tabindex="0"`](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex) をコンテナーに設定して要素がフォーカスを受け取れるようにする必要があります。コンテナーがフォーカスを受け取った際に、スクリーンリーダーのユーザーにコンテキストを伝えるため、コンテナーに適切な [WAI-ARIA ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles)（`role="region"` など）とアクセシブル名（[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) または [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用して）を指定してください。
+
 ## 公式定義
 
 {{cssinfo}}
@@ -361,10 +365,6 @@ body {
 ## 形式文法
 
 {{csssyntax}}
-
-## アクセシビリティ
-
-ブラウザーによっては、スクロール可能なコンテンツ領域がキーボードフォーカスを受け取らないため、キーボードのみを使用するユーザーはスクロールできません。キーボードのみを使用するすべてのユーザーがコンテナーをスクロールすることができるようにするには、[`tabindex="0"`](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex) をコンテナーに設定して要素がフォーカスを受け取れるようにする必要があります。コンテナがフォーカスを受け取った際に、スクリーンリーダーのユーザーにコンテキストを伝えるため、コンテナーに適切な [WAI-ARIA ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles)（`role="region"` など）とアクセシブル名（[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) または [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用して）を指定してください。
 
 ## 例
 
