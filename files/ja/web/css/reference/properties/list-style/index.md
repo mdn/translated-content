@@ -1,11 +1,12 @@
 ---
-title: list-style
+title: "`list-style` プロパティ"
+short-title: list-style
 slug: Web/CSS/Reference/Properties/list-style
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: c2375c58cf5a6f0fd7053f3cee7cba8bd88a2bbe
 ---
 
-**`list-style`** は CSS の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、リストのすべてのスタイルプロパティを設定します。
+**`list-style`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、リストのすべてのスタイルプロパティを設定します。
 
 {{InteractiveExample("CSS デモ: list-style")}}
 
@@ -84,8 +85,6 @@ hr {
 }
 ```
 
-このプロパティの値はリストアイテム、すなわち {{HTMLElement("li")}} 要素や `{{cssxref("display")}}: list-item;` が設定された要素に適用されます。このプロパティは継承されるので、親要素（ふつうは {{HTMLElement("ol")}} または {{HTMLElement("ul")}}）に設定すれば、同じリストスタイルを内部のすべてのアイテムに適用できます。
-
 ## 構成要素のプロパティ
 
 このプロパティは以下の CSS プロパティの一括指定です。
@@ -129,21 +128,56 @@ list-style: unset;
 ### 値
 
 - {{cssxref("list-style-type")}}
-  - : `<counter-style>`、{{cssxref("string")}}、`none` のいずれかです。一括指定で省略された場合は、既定値の `disc` の値が使用されます。 {{cssxref("list-style-type")}} を参照して下さい。
+  - : `<counter-style>`、{{cssxref("string")}}、`none` のいずれかです。一括指定で省略された場合は、既定値の `disc` に設定されます。 {{cssxref("list-style-type")}} を参照して下さい。
 - {{cssxref("list-style-image")}}
-  - : {{cssxref("image")}} または `none` です。省略された場合、既定値の `none` が使用されます。 {{cssxref("list-style-image")}} を参照して下さい。
+  - : {{cssxref("image")}} または `none` です。省略された場合は、既定値の `none` に設定されます。 {{cssxref("list-style-image")}} を参照して下さい。
 - {{cssxref("list-style-position")}}
-  - : `inside` か `outside` のどちらかです。省略された場合、{{cssxref("list-style-position")}} を参照して下さい。
+  - : `inside` か `outside` のどちらかです。省略された場合は、既定値の `outside` に設定されます。
 - `none`
   - : リストスタイルは使用されません。
 
-## 公式定義
+## 解説
 
-{{cssinfo}}
+`list-style` プロパティは、リストアイテムの表示方法をカスタマイズします。このプロパティの値は、{{HTMLElement("li")}} 要素や `{{cssxref("display")}}: list-item;` が設定された要素を含むリストアイテムに適用されます。
 
-## 形式文法
+### リストスタイルの継承
 
-{{csssyntax}}
+個別指定プロパティの {{cssxref("list-style-type")}} は継承されるため、親要素（通常は {{HTMLElement("ol")}} または {{HTMLElement("ul")}}）に `list-style` を設定すると、そのリストアイテムに同じリストスタイルを適用できます。ただし、ユーザーエージェントスタイルシートは `<ul>`、`<ol>`、{{HTMLElement("menu")}} 要素に `list-style-type` を設定するため、入れ子のリストは祖先リストの `list-style` を継承せず、これらの既定値を使用します。{{cssxref("list-style-position")}} と {{cssxref("list-style-image")}} の値は、通常、入れ子のリストに継承されます。入れ子のリストにもマーカー型を継承させるには、入れ子のリスト要素に `list-style` または `list-style-type` の値として `inherit` を設定します。
+
+例えば、次のような場合です。
+
+```html live-sample___list-style-inherit
+<ul>
+  <li>One</li>
+  <li>Two</li>
+  <li>
+    Three
+    <ul>
+      <li>Four</li>
+      <li>Five</li>
+      <li>Six</li>
+    </ul>
+  </li>
+</ul>
+```
+
+外側のリストにカスタムスタイルが設定されています。
+
+```css live-sample___list-style-inherit
+body > ul {
+  list-style: square;
+}
+```
+
+内側のリストは、`inherit` を設定しない限りカスタムスタイルを継承しません。
+
+```css live-sample___list-style-inherit
+ul ul {
+  list-style: inherit;
+}
+```
+
+{{embedlivesample("list-style-inherit", "100%", "200")}}
 
 ## アクセシビリティ
 
@@ -178,6 +212,14 @@ ul li::before {
 - [VoiceOver and list-style-type: none](https://gerardkcohen.me/writing/2017/voiceover-list-style-type.html) (2017)
 - [MDN "WCAG を理解する ― ガイドライン 1.3 の解説"](/ja/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#ガイドライン_1.3_—_さまざまな方法で提示できるコンテンツの作成)
 - [Understanding success criterion 1.3.1: Info and relationships | WCAG 2.1](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html)
+
+## 公式定義
+
+{{cssinfo}}
+
+## 形式文法
+
+{{csssyntax}}
 
 ## 例
 
