@@ -3,7 +3,7 @@ title: "Request: Request() コンストラクター"
 short-title: Request()
 slug: Web/API/Request/Request
 l10n:
-  sourceCommit: f6e66d18205c93fcaeb2ea9ad51541b5b4d7d2b1
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{APIRef("Fetch API")}}{{AvailableInWorkers}}
@@ -46,13 +46,17 @@ new Request(input, options)
 ### 例外
 
 - `NotAllowedError` {{domxref("DOMException")}}
+  - : [プライベートステートトークン API](/ja/docs/Web/API/Private_State_Token_API) の操作の使用が、仕様上、{{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} または {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} の[権限ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)によって明示的に禁止されており、かつ `privateToken` オプションが指定され、許可されていない `privateToken.operation` 型が含まれている場合に発生します。
+- {{jsxref("TypeError")}}
   - : 次の場合に発生します。
-    - [トピック API](/ja/docs/Web/API/Topics_API) の使用が、仕様上、{{httpheader('Permissions-Policy/browsing-topics','browsing-topics')}} [権限ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)によって明示的に禁止されており、`browsingTopics` が `true` に設定されている場合。
-    - [プライベートステートトークン API](/ja/docs/Web/API/Private_State_Token_API)の使用が、仕様上、{{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} または {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} を含む[権限ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)によって明示的に禁止されており、かつ `privateToken` オプションが指定され、その中に許可されていない `privateToken.operation` 型が含まれている場合。
-- `TypeError`
-  - : 次の場合に発生します。
-    - URL に `http://user:password@example.com` のように資格情報が入っていたり、解釈できなかったりした場合。
-    - `privateToken` 初期化オプションが指定されており、`privateToken.operation` の型が `send-redemption-record` となっているにもかかわらず、`privateToken.issues` 配列が空であるか設定されていないか、あるいは指定された `issuers` のうち 1 つ以上が信頼できない HTTPS URL である。
+    - URL に `http://user:password@example.com` のように資格情報が含まれているか、解析できない場合。
+    - メソッドが `GET` または `HEAD` で、リクエストに本体がある場合（`body` オプションが `null` 以外の値に設定されているか、`input` が本体を持つ `Request` の場合）。
+    - `body` オプションが {{domxref("ReadableStream")}} で、次のいずれかに該当する場合。
+      - `duplex` オプションが設定されていない。
+      - `mode` オプションが `no-cors` である。
+      - `keepalive` オプションが `true` である。
+      - ストリームが[ロックまたは妨害されている](/ja/docs/Web/API/Fetch_API/Using_Fetch#ロックされ妨害されたストリーム)。
+    - `privateToken` オプションが指定され、`privateToken.operation` の型が `send-redemption-record` であるにもかかわらず、`privateToken.issuers` 配列が空または未設定であるか、指定された `issuers` のうち 1 つ以上が信頼できない HTTPS URLである場合。
 
 ## 例
 

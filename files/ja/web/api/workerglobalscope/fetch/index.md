@@ -2,18 +2,20 @@
 title: "WorkerGlobalScope: fetch() メソッド"
 slug: Web/API/WorkerGlobalScope/fetch
 l10n:
-  sourceCommit: e8fe043f7d2ad7cd9804d1bf96e0310949f1dac7
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{APIRef("Fetch API")}}{{AvailableInWorkers("worker")}}
 
-{{domxref("WorkerGlobalScope")}} インターフェイスの **`fetch()`** メソッドは、ネットワークからリソースをフェッチする処理を開始し、レスポンスが利用可能になると解決するプロミスを返します。
+**`fetch()`** は {{domxref("WorkerGlobalScope")}} インターフェイスのメソッドで、ネットワークからリソースをフェッチする処理を開始し、レスポンスが利用可能になると履行されるプロミスを返します。
 
 このプロミスは、リクエストに対するレスポンスを表す {{domxref("Response")}} オブジェクトで解決します。
 
-`fetch()` のプロミスは、リクエストを送る URL の書式が不正だったり、ネットワークエラーが発生したりなど、リクエストに失敗したときのみ拒否されます。`fetch()` のプロミスは、サーバーがエラーを表す HTTP ステータスコード (`404` や `504` など) で応答した場合は拒否 _されません_。かわりに、`then()` のハンドラーは {{domxref("Response.ok")}} や {{domxref("Response.status")}} プロパティをチェックしなければなりません。
+`fetch()` のプロミスは、リクエストを送る URL の書式が不正だったり、ネットワークエラーが発生したりなど、リクエストに失敗したときのみ拒否されます。
+`fetch()` のプロミスは、サーバーがエラーを表す HTTP ステータスコード (`404` や `504` など) で応答した場合は拒否されません。
+かわりに、`then()` のハンドラーは {{domxref("Response.ok")}} や {{domxref("Response.status")}} プロパティをチェックしなければなりません。
 
-`fetch()` メソッドは、取得しようとしているリソースのディレクティブではなく、[Content Security Policy](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) の `connect-src` ディレクティブにより制御されます。
+`fetch()` メソッドは、取得しようとしているリソースのディレクティブではなく、[コンテンツセキュリティポリシー](/ja/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) の `connect-src` ディレクティブにより制御されます。
 
 > [!NOTE]
 > `fetch()` メソッドの引数は、{{domxref("Request.Request","Request()")}} コンストラクターの引数と同一です。
@@ -44,9 +46,12 @@ fetch(resource, options)
 - `AbortError` {{domxref("DOMException")}}
   - : リクエストは {{domxref("AbortController")}} の {{domxref("AbortController.abort", "abort()")}} メソッドの呼び出しにより中止されました。
 - `NotAllowedError` {{domxref("DOMException")}}
-  - : [Topics API](/ja/docs/Web/API/Topics_API) の使用が {{httpheader('Permissions-Policy/browsing-topics','browsing-topics')}} [機能ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)により明示的に禁止されているとき、`fetch()` によるリクエストが `browsingTopics: true` を指定して行われると投げられます。
+  - : [プライベートステートトークン API](/ja/docs/Web/API/Private_State_Token_API) の操作が、仕様上、{{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} または {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} の[権限ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)によって明示的に禁止されており、かつ `privateToken` オプションが指定され、許可されていない `privateToken.operation` 型が含まれている場合に発生します。
+- `TimeoutError` {{domxref("DOMException")}}
+  - : {{domxref("AbortSignal.timeout_static", "AbortSignal.timeout()")}} を使用して作成されたシグナルのタイムアウトが経過したため、リクエストが中止された場合。
 - {{jsxref("TypeError")}}
-  - : フェッチ操作を行えなかったときのエラーです。このエラーが起こりうる理由の一覧は、{{domxref("Window.fetch()")}} の例外を参照してください。
+  - : フェッチ操作を行えなかったときのエラーです。
+    このエラーが起こりうる理由の一覧は、{{domxref("Window.fetch()")}} の例外を参照してください。
 
 ## 例
 

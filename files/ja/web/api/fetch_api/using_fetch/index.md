@@ -2,7 +2,7 @@
 title: フェッチ API の使用
 slug: Web/API/Fetch_API/Using_Fetch
 l10n:
-  sourceCommit: fe1d7fb9b67ce826c4a748ce00e7b35ac4a54c7f
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{DefaultAPISidebar("Fetch API")}}
@@ -69,13 +69,16 @@ const response = await fetch("https://example.org/post", {
 
 ### 本体の設定
 
-リクエスト本体はリクエストの内容です。クライアントがサーバーに送るものです。`GET` リクエストでは本体を含めることはできませんが、{{httpmethod("POST")}} や {{httpmethod("PUT")}} リクエストのようにサーバーにコンテンツを送信するリクエストでは有益です。例えば、サーバーにファイルをアップロードしたい場合、`POST` リクエストを行い、リクエスト本体にファイルを含めることができます。
+リクエスト本体はリクエストの内容です。クライアントがサーバーに送るものです。`GET` または `HEAD` リクエストでは本体を含めることはできませんが、{{httpmethod("POST")}} や {{httpmethod("PUT")}} リクエストのようにサーバーにコンテンツを送信するリクエストでは有益です。例えば、サーバーにファイルをアップロードしたい場合、`POST` リクエストを行い、リクエスト本体にファイルを含めることができます。
 
 リクエスト本体を設定するには、`body` オプションとして渡します。
 
 ```js
 const response = await fetch("https://example.org/post", {
   method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
   body: JSON.stringify({ username: "example" }),
   // …
 });
@@ -91,16 +94,24 @@ const response = await fetch("https://example.org/post", {
 - {{domxref("File")}}
 - {{domxref("URLSearchParams")}}
 - {{domxref("FormData")}}
-- {{domxref("ReadableStream")}}
+- {{domxref("ReadableStream")}}（[リクエスト本体のストリーミング](#リクエスト本体のストリーミング)を参照）
 
-それ以外のオブジェクトは、`toString()` メソッドを使用して文字列に変換されます。例えば、{{domxref("URLSearchParams")}} オブジェクトを使用してフォームデータをエンコードすることができます（詳細については[ヘッダーの設定](#ヘッダーの設定)を参照してください）。
+それ以外のオブジェクトは、`toString()` メソッドを使用して文字列に変換されます。
+
+{{httpheader("Content-Type")}} ヘッダーを設定しない場合、ブラウザーは一部の本体の型に対してヘッダーを設定します。
+
+- 文字列: `text/plain;charset=UTF-8`
+- {{domxref("URLSearchParams")}}: `application/x-www-form-urlencoded;charset=UTF-8`
+- {{domxref("FormData")}}: 境界文字列を持つ `multipart/form-data` （境界文字列が各パートを区切ります）
+- {{domxref("Blob")}} または {{domxref("File")}}: オブジェクトが {{domxref("Blob.type", "type")}} を持つ場合はその値
+
+`ArrayBuffer` や `ReadableStream` などのその他の本体の型では、[ヘッダーを自分で設定](#ヘッダーの設定)しない限り、リクエストに `Content-Type` ヘッダーはありません。既定値がデータを説明しない場合は、ヘッダーを設定する必要があります。例えば、JSON 文字列はヘッダーを `application/json` に設定しない限り、`text/plain` として送信されます。
+
+例えば、{{domxref("URLSearchParams")}} オブジェクトを使用してフォームデータを送信することができます。この場合、ブラウザーが `Content-Type` ヘッダーを設定します。
 
 ```js
 const response = await fetch("https://example.org/post", {
   method: "POST",
-  headers: {
-    "Content-Type": "application/x-www-form-urlencoded",
-  },
   // 自動的に "username=example&password=password" に変換される
   body: new URLSearchParams({ username: "example", password: "password" }),
   // …
@@ -141,6 +152,39 @@ console.log(response2.status);
 ```
 
 詳しくは、[ロックされ妨害されたストリーム](#ロックされ妨害されたストリーム)を参照してください。
+
+### リクエスト本体のストリーミング
+
+文字列や {{domxref("Blob")}} など、ほとんどの本体の型では、リクエスト開始前にすべてのデータが存在します。一方、{{domxref("ReadableStream")}} を本体として渡すと、リクエスト送信中にコードが一度に 1 チャンクずつデータを供給できます。これにより、すべてのデータが揃う前に送信を開始でき、本体全体をメモリーに保持する必要もありません。
+
+リクエスト本体をストリーミングするには、[`duplex`](/ja/docs/Web/API/RequestInit#duplex) オプションを `"half"` に設定しなければなりません。半二重とは、ブラウザーがレスポンスの処理を開始する前にリクエスト全体を送信することを意味します。`duplex` を設定しない場合、`fetch()` は {{jsxref("TypeError")}} を発生させて拒否します。
+
+ストリームが生成するチャンクは、それぞれ {{jsxref("Uint8Array")}} でなければなりません。ストリームがそれ以外のものを生成した場合、ブラウザーはリクエストの送信を停止し、`fetch()` は `TypeError` を発生させて拒否します。テキストを送信する場合は、文字列を `Uint8Array` チャンクに変換する {{domxref("TextEncoderStream")}} を最初にストリームへ通すことができます。
+
+次の例では、`uploadCompressed()` 関数がファイルをアップロードしながら圧縮します。ファイルの {{domxref("Blob.stream()", "stream()")}} メソッドはファイル内容のストリームを返し、{{domxref("ReadableStream.pipeThrough()")}} はそのストリームを {{domxref("CompressionStream")}} に通します。それぞれのチャンクが圧縮されて送信される間、残りのファイルを読み続けるため、圧縮ファイル全体を一度にメモリーに保持する必要はありません。
+
+```js
+async function uploadCompressed(file) {
+  const response = await fetch("https://example.org/upload", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/gzip",
+    },
+    body: file.stream().pipeThrough(new CompressionStream("gzip")),
+    duplex: "half",
+  });
+  if (!response.ok) {
+    throw new Error(`レスポンスステータス: ${response.status}`);
+  }
+}
+```
+
+ストリーミングされたリクエスト本体には、いくつかの制約があります。
+
+- リクエストは {{glossary("HTTP 2", "HTTP/2")}} または {{glossary("HTTP 3", "HTTP/3")}} を介して送信しなければなりません。サーバーが HTTP/1.x のみをサポートする場合、`fetch()` は `TypeError` を発生させて拒否します。ブラウザーは HTTPS URL に対してのみ HTTP/2 と HTTP/3 を使用するため、平文の HTTP ではストリーミングできません。
+- ストリームは一度しか読み取れないため、ブラウザーはストリーミングされた本体を 2 回目に送信できません。つまり、サーバーがリダイレクトで応答し、[`redirect`](/ja/docs/Web/API/RequestInit#redirect) オプションが既定値の `follow` の場合、`fetch()` は `TypeError` を発生させて拒否します。例外は本体のない `GET` リクエストでブラウザーが従う {{httpstatus("303", "303 See Other")}} リダイレクトです。
+- [`mode`](/ja/docs/Web/API/RequestInit#mode) オプションを `no-cors` に設定することはできません。ストリーミング本体を持つオリジン間リクエストは常に{{glossary("preflight request", "CORSプリフライトリクエスト")}}付きで送信されるため、ブラウザーが本体を送信する前にサーバーはプリフライトを受け入れなければなりません。
+- [`keepalive`](/ja/docs/Web/API/RequestInit#keepalive) オプションを `true` に設定することはできません。
 
 ### ヘッダーの設定
 

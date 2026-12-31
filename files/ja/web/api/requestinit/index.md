@@ -2,7 +2,7 @@
 title: RequestInit
 slug: Web/API/RequestInit
 l10n:
-  sourceCommit: c807b72777506cd8aaa8d888b7a187dbc6079ca1
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{APIRef("Fetch API")}}
@@ -22,10 +22,10 @@ l10n:
     - `triggerEligible`
       - : 論理値。`true` に設定すると、このリクエストのレスポンスは帰属トリガーの登録の対象となります。`false` に設定すると、対象になりません。
 
-    詳しくは [Attribution Reporting API](/ja/docs/Web/API/Attribution_Reporting_API) を参照してください。
+    詳しくは[帰属レポート API](/ja/docs/Web/API/Attribution_Reporting_API) を参照してください。
 
 - `body` {{optional_inline}}
-  - : サーバーに送信する内容を含むリクエスト本体です。例えば {{httpmethod("POST")}} または {{httpmethod("PUT")}} リクエストで使用されます。 以下のいずれかの型のインスタンスとして指定します。
+  - : サーバーに送信する内容を含むリクエスト本体です。例えば {{httpmethod("POST")}} または {{httpmethod("PUT")}} リクエストで使用されます（`GET` または `HEAD` メソッドを使用するリクエストには本体を含めることはできません）。以下のいずれかの型のインスタンスとして指定します。
     - 文字列
     - {{jsxref("ArrayBuffer")}}
     - {{domxref("Blob")}}
@@ -35,6 +35,10 @@ l10n:
     - {{jsxref("TypedArray")}}
     - {{domxref("URLSearchParams")}}
     - {{domxref("ReadableStream")}}
+
+    その他のオブジェクトは、`toString()` メソッドを使用して文字列に変換されます。JavaScript オブジェクトを JSON として送信するには、最初に {{jsxref("JSON.stringify()")}} を使用して変換し、{{httpheader("Content-Type")}} ヘッダーを `application/json` に設定してください。
+
+    本体が {{domxref("ReadableStream")}} の場合、[`duplex`](#duplex) オプションも `"half"` に設定しなければなりません。その他の制約については、[リクエスト本体のストリーミング](/ja/docs/Web/API/Fetch_API/Using_Fetch#リクエスト本体のストリーミング)を参照してください。
 
     詳しくは[本体の設定](/ja/docs/Web/API/Fetch_API/Using_Fetch#本体の設定)を参照してください。
 

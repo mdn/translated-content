@@ -3,16 +3,15 @@ title: "Request: keepalive プロパティ"
 short-title: keepalive
 slug: Web/API/Request/keepalive
 l10n:
-  sourceCommit: 4d929bb0a021c7130d5a71a4bf505bcb8070378d
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
-{{APIRef("Fetch API")}}
+{{APIRef("Fetch API")}}{{AvailableInWorkers}}
 
-**`keepalive`** は {{domxref("Request")}} インターフェイスの読み取り専用プロパティで、リクエストの `keepalive` 設定（`true` または `false`）が含まれており、これは、リクエストが完全に完了する前にそのリクエストを開始したページが読み込まれなくなった場合に、関連するリクエストをブラウザーが維持するかどうかを示します。
+**`keepalive`** は {{domxref("Request")}} インターフェイスの読み取り専用プロパティで、リクエストを開始したページがリクエストの完了前にアンロードされた場合でもブラウザーがリクエストを維持するかどうかを示す論理値を返します。
 
 これにより、例えば、ユーザーがページから離れたり閉じたりした場合でも、 {{domxref('Window.fetch','fetch()')}} リクエストによってセッションの終わりに分析データを送信することができます。
-これは、同じ目的で {{domxref("Navigator.sendBeacon()")}} を使用するよりも、 [`POST`](/ja/docs/Web/HTTP/Reference/Methods/POST) 以外の HTTP メソッドを使用できる、リクエストプロパティをカスタマイズできる、フェッチのプロミス ({{jsxref("Promise")}}) が履行されるサーバーレスポンスにアクセスできる、といった利点があります。
-[サービスワーカー](/ja/docs/Web/API/Service_Worker_API)でも利用できます。
+これは、同じ目的で {{domxref("Navigator.sendBeacon()")}} を使用するよりも、[`POST`](/ja/docs/Web/HTTP/Reference/Methods/POST) 以外の HTTP メソッドを使用できる、リクエストプロパティをカスタマイズできる、フェッチのプロミス ({{jsxref("Promise")}}) の履行を介してサーバーレスポンスにアクセスできる、といった利点があります。
 
 ## 値
 
@@ -20,7 +19,7 @@ l10n:
 
 ## 例
 
-### keepalive のリクエストを作成
+### keepalive を指定してリクエストを作成
 
 次のスニペットでは、新しいリクエストを {{domxref("Request.Request", "Request()")}} コンストラクターで `keepalive` を `true` に設定して作成してから、変数へそのリクエストの `keepalive` の値を保存します。
 

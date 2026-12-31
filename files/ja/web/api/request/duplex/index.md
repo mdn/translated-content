@@ -3,12 +3,14 @@ title: "Request: duplex プロパティ"
 short-title: duplex
 slug: Web/API/Request/duplex
 l10n:
-  sourceCommit: 8d9cda4e9080e9c324a521f40c7e0704ef94ce07
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
-{{APIRef("Fetch API")}}{{SeeCompatTable}}
+{{APIRef("Fetch API")}}{{AvailableInWorkers}}
 
-**`duplex`** は {{domxref("Request")}} インターフェイスの読み取り専用のプロパティで、双方向通信モードを返します。このモードは、ブラウザーがレスポンスを処理する前にリクエスト全体を送信する必要があるかどうかを決定します。
+**`duplex`** は {{domxref("Request")}} インターフェイスの読み取り専用プロパティで、リクエストの双方向通信モードを返します。
+
+仕様では半二重リクエストのみ許可されています。つまり、ブラウザーはレスポンスを処理する前にリクエスト全体を送信しなければなりません。
 
 ## 値
 
@@ -16,10 +18,6 @@ l10n:
 
 - `"half"`
   - : ブラウザーはレスポンスを処理する前にリクエスト全体を送信しなければなりません。
-
-## メモ
-
-`duplex` は `Request` オブジェクトの構築時にオプションとして渡すことができますが、現時点ではすべてのブラウザーにおいて、結果オブジェクト上で読み取り可能なプロパティとして公開されることはありません。
 
 ## 例
 
@@ -49,4 +47,4 @@ console.log(request.duplex); // "half"
 - [フェッチ API](/ja/docs/Web/API/Fetch_API)
 - {{domxref("Request.Request", "Request()")}} コンストラクター
 - [`RequestInit.duplex`](/ja/docs/Web/API/RequestInit#duplex) （リクエストオプション）
-- [フェッチをストリームとして消費する](/ja/docs/Web/API/Streams_API/Using_readable_streams#フェッチをストリームとして消費する)
+- [リクエストボディのストリーミング](/ja/docs/Web/API/Fetch_API/Using_Fetch#リクエストボディのストリーミング)

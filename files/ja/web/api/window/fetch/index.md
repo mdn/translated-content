@@ -3,7 +3,7 @@ title: "Window: fetch() メソッド"
 short-title: fetch()
 slug: Web/API/Window/fetch
 l10n:
-  sourceCommit: f6e66d18205c93fcaeb2ea9ad51541b5b4d7d2b1
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{APIRef("Fetch API")}}
@@ -45,19 +45,29 @@ fetch(resource, options)
 ### 例外
 
 - `AbortError` {{domxref("DOMException")}}
-  - : {{domxref("AbortController")}} の {{domxref("AbortController.abort", "abort()")}} メソッドの呼び出しによりリクエストが中止された。
+  - : {{domxref("AbortController")}} の {{domxref("AbortController.abort", "abort()")}} メソッドの呼び出しによりリクエストが中止された場合。
 - `NotAllowedError` {{domxref("DOMException")}}
-  - : 次の場合に発生します。
-    - [トピック API](/ja/docs/Web/API/Topics_API) を使用することが、[権限ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)の {{httpheader('Permissions-Policy/browsing-topics','browsing-topics')}} によって特別に禁止されており、`browsingTopics` が `true` に設定されていたとき。
-    - [プライベートステートトークン API](/ja/docs/Web/API/Private_State_Token_API) の操作は、仕様上、{{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} または {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} を含む[権限ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)によって明示的に禁止されており、かつ `privateToken` オプションが指定され、その中に許可されていない `privateToken.operation` の種類が含まれている場合です。
+  - : [プライベートステートトークン API](/ja/docs/Web/API/Private_State_Token_API) の操作が、仕様上、{{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} または {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} の[権限ポリシー](/ja/docs/Web/HTTP/Guides/Permissions_Policy)によって明示的に禁止されており、かつ `privateToken` オプションが指定され、許可されていない `privateToken.operation` 型が含まれている場合に発生します。
+- `TimeoutError` {{domxref("DOMException")}}
+  - : {{domxref("AbortSignal.timeout_static", "AbortSignal.timeout()")}} を使用して作成されたシグナルのタイムアウトが経過したため、リクエストが中止された場合。
 - {{jsxref("TypeError")}}
   - : 以下の理由で発生する可能性があります。
     - リクエストされた URL が無効である。
     - リクエストされた URL に資格情報（ユーザー名とパスワード）が含まれている。
     - `options` の値として渡された {{domxref("RequestInit")}} オブジェクトに、無効な値を持つプロパティが含まれている。
-    - リクエストが権限ポリシーによってブロックされている。
-    - ネットワークエラーが発生している（例えば、端末がネットワークに接続していないため）。
-    - `privateToken` 初期化オプションが指定されており、`privateToken.operation` の種類が `send-redemption-record` であるにもかかわらず、`privateToken.issues` 配列が空であるか設定されていないか、または指定された `issuers` のうち 1 つ以上が信頼できない HTTPS URL であるため。
+    - リクエストがブロックされている（例えば、[コンテンツセキュリティポリシー](/ja/docs/Web/HTTP/Guides/CSP)または[混在コンテンツ](/ja/docs/Web/Security/Defenses/Mixed_content)による場合）。
+    - ネットワークエラーが発生している（例えば、端末がネットワークに接続していない場合）。
+    - メソッドが `GET` または `HEAD` で、リクエストに本体がある場合（`body` オプションが `null` 以外の値に設定されているか、`resource` が本体を持つ `Request` の場合）。
+    - `body` オプションが {{domxref("ReadableStream")}} で、次のいずれかに該当する場合。
+      - `duplex` オプションが設定されていない。
+      - `mode` オプションが `no-cors` である。
+      - `keepalive` オプションが `true` である。
+      - ストリームが[ロックまたは妨害されている](/ja/docs/Web/API/Fetch_API/Using_Fetch#ロックされ妨害されたストリーム)。
+      - サーバーへの接続に HTTP/1.x を使用している。
+      - サーバーが {{httpstatus("303")}}以外のリダイレクトで応答し、[`redirect`](/ja/docs/Web/API/RequestInit#redirect) オプションが既定値の `follow` である。
+      - ストリームが {{jsxref("Uint8Array")}} ではないチャンクを生成する。
+      - リクエスト送信中にストリームでエラーが発生する。
+    - `privateToken` オプションが指定され、`privateToken.operation` の型が `send-redemption-record` であるにもかかわらず、`privateToken.issuers` 配列が空または未設定であるか、指定された `issuers` のうち 1 つ以上が信頼できない HTTPS URLである場合。
 
 ## 例
 
