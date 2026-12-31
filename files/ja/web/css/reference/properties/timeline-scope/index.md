@@ -1,5 +1,5 @@
 ---
-title: "`timeline-scope` プロパティ (CSS)"
+title: "`timeline-scope` プロパティ"
 short-title: timeline-scope
 slug: Web/CSS/Reference/Properties/timeline-scope
 l10n:
@@ -32,7 +32,7 @@ timeline-scope: unset;
 このプロパティは、キーワード、またはカンマ区切りの独自のタイムライン名のリストとして指定します。
 
 - `none`
-  - : タイムラインの範囲に変更を加えません。これがデフォルトの設定です。
+  - : タイムラインのスコープに変更を加えません。これがデフォルトです。
 - `all`
   - : その要素またはそのサブツリーに設定されたタイムライン名は、同じサブツリー内の要素とのみ一致するようにスコープを設定します。
 - `<dashed-ident>`
@@ -40,7 +40,7 @@ timeline-scope: unset;
 
 ## 解説
 
-`timeline-scope`プロパティは、名前付きアニメーションタイムラインのスコープを変更します。デフォルトでは、[名前付きタイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#アニメーションタイムライン)（つまり {{cssxref("scroll-timeline-name")}} または {{cssxref("view-timeline-name")}} を使って宣言されたもの）は、直接の子孫要素の制御タイムラインとしてのみ設定することができます（つまり、タイムライン名を値として {{cssxref("animation-timeline")}} を設定することで）。これはタイムラインの既定の「スコープ」です。
+`timeline-scope` プロパティは、名前付きアニメーションタイムラインのスコープを変更します。デフォルトでは、[名前付きタイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#アニメーションタイムライン)（つまり {{cssxref("scroll-timeline-name")}} または {{cssxref("view-timeline-name")}} を使って宣言されたもの）は、直接の子孫要素の制御タイムラインとしてのみ設定することができます（つまり、タイムライン名を値として {{cssxref("animation-timeline")}} を設定することで）。これはタイムラインの既定の「スコープ」です。
 
 `timeline-scope` の値は、子孫要素に定義されたタイムラインの名前です。これにより、タイムラインの範囲が対象要素とその子孫要素を含むように変更されます。言い換えれば、`timeline-scope` プロパティが定義された要素とそのすべての子孫要素は、そのタイムラインを使用して制御できます。
 
@@ -74,7 +74,7 @@ HTML はアニメーション用の要素とスクロール用の要素を含み
 
 ### CSS
 
-スクロール要素に対して、`--my-scroller` という名前付きのスクロールタイムラインが、{{cssxref("scroll-timeline-name")}} プロパティを使用して定義するものである。このスクロールタイムライン名は他の 2 箇所で使用されます。アニメーション対象要素には {{cssxref("animation-timeline")}} として適用され、スクロール要素とアニメーションする要素の両方の祖先要素には`timeline-scope`として適用され、スコープを拡大します。
+スクロール要素に対して、{{cssxref("scroll-timeline-name")}} プロパティを使用して、`--my-scroller` という名前付きスクロールタイムラインを定義します。このスクロールタイムライン名は、ほかの 2 箇所で使用されます。アニメーション対象要素の {{cssxref("animation-timeline")}} に指定し、スクロール要素とアニメーションする要素の両方の祖先要素に `timeline-scope` として指定してスコープを拡大します。
 
 まず、 `<body>` の高さを `100vh` に設定し、その 2 つの子要素をフレックスボックスを使って 2 等分の列としてレイアウトします。タイムラインのスコープを `<div class="scroller">` 要素から `<body>` 全体に拡大するため、`timeline-scope: --my-scroller` を設定します。これにより、`--my-scroller` タイムラインを `<body>` またはその内部の要素に設定されたアニメーションの制御用タイムラインとして指定することが可能になります。
 
