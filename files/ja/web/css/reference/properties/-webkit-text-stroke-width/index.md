@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-**`-webkit-text-stroke-width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、テキストの線の太さを指定します。
+**`-webkit-text-stroke-width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、テキストの輪郭線の太さを指定します。
 
 ## 構文
 
@@ -35,7 +35,7 @@ l10n:
 このプロパティには、次の値を指定します。
 
 - `<line-width>`
-  - : 線の太さ。
+  - : 輪郭線の太さ。
 
 ## 公式定義
 
@@ -47,7 +47,7 @@ l10n:
 
 ## 例
 
-### 線の幅を変更
+### 輪郭線の太さを変更
 
 #### HTML
 
