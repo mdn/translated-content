@@ -12,7 +12,7 @@ HTTP の **`Cross-Origin-Embedder-Policy-Report-Only`** (COEP) {{Glossary("respo
 これにより、強制適用をより緩やかに導入できます。
 
 ポリシー違反は、[Reporting API](/ja/docs/Web/API/Reporting_API) を使用して報告できます。
-レポートは、ポリシーを設定するページで [`ReportingObserver`](/en-US/docs/Web/API/ReportingObserver) を使用して観測でき、{{HTTPHeader("Reporting-Endpoints")}} HTTP レスポンスヘッダーで定義され、[`report-to`](#report-to_endpoint_name) パラメーターで選択されたサーバーエンドポイントへ送信できます。
+レポートは、ポリシーを設定するページで [`ReportingObserver`](/ja/docs/Web/API/ReportingObserver) を使用して観測でき、{{HTTPHeader("Reporting-Endpoints")}} HTTP レスポンスヘッダーで定義され、[`report-to`](#report-to_endpoint_name) パラメーターで選択されたサーバーエンドポイントへ送信できます。
 詳しくは {{domxref("COEPViolationReport")}} を参照してください。
 
 <table class="properties">
