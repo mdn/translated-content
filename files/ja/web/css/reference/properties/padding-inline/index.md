@@ -1,8 +1,9 @@
 ---
-title: padding-inline
+title: "`padding-inline` プロパティ"
+short-title: padding-inline
 slug: Web/CSS/Reference/Properties/padding-inline
 l10n:
-  sourceCommit: f28f4c26a3d95e41d01a505af3388881abd6e49c
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
 **`padding-inline`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、論理的なインライン方向の先頭と末尾のパディングを設定します。これは要素の書字方向やテキストの向きに応じて物理的なパディングに対応づけられます。
@@ -53,8 +54,8 @@ direction: rtl;
 
 このプロパティは以下の CSS プロパティの一括指定です。
 
-- [`padding-inline-end`](/ja/docs/Web/CSS/Reference/Properties/padding-inline-end)
-- [`padding-inline-start`](/ja/docs/Web/CSS/Reference/Properties/padding-inline-start)
+- {{cssxref("padding-inline-end")}}
+- {{cssxref("padding-inline-start")}}
 
 ## 構文
 
@@ -82,7 +83,7 @@ padding-inline: unset;
 - {{cssxref("&lt;length&gt;")}}
   - : パディングの寸法を固定値で指定します。負の値は指定できません。
 - {{cssxref("&lt;percentage&gt;")}}
-  - : パディングの寸法を[包含ブロック](/ja/docs/Web/CSS/Guides/Display/Containing_block)のインラインサイズ（{{cssxref("writing-mode")}} で横書き言語と定義されている場合は _width_）に対するパーセント値で示したものです。負の数であってはいけません。
+  - : パディングの寸法を[包含ブロック](/ja/docs/Web/CSS/Guides/Display/Containing_block)のインラインサイズ（{{cssxref("writing-mode")}} で横書き言語と定義されている場合は _width_）に対するパーセント値で示したものです。負の値であってはいけません。
 
 ## 解説
 

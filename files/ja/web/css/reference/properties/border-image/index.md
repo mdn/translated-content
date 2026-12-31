@@ -1,11 +1,12 @@
 ---
-title: border-image
+title: "`border-image` プロパティ"
+short-title: border-image
 slug: Web/CSS/Reference/Properties/border-image
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`border-image`** は [CSS](/ja/docs/Web/CSS) のプロパティで、指定された要素の周りに画像を描きます。これは要素の通常の[境界](/ja/docs/Web/CSS/Reference/Properties/border)を置き換えます。
+**`border-image`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、指定された要素の周りに画像を描きます。これは要素の通常の[境界](/ja/docs/Web/CSS/Reference/Properties/border)を置き換えます。
 
 > [!NOTE]
 > 境界画像の読み込みに失敗したときのために、 {{cssxref("border-style")}} を指定してください。仕様では厳密には要求されていませんが、{{cssxref("border-style")}} が `none` または {{cssxref("border-width")}} が `0` の場合、境界画像を描画しないブラウザーもあります。
@@ -67,6 +68,8 @@ border-image: repeating-linear-gradient(30deg, #4d9f0c, #9198e5, #4d9f0c 20px)
 - {{cssxref("border-image-slice")}}
 - {{cssxref("border-image-source")}}
 - {{cssxref("border-image-width")}}
+
+この一括指定プロパティは、個別指定プロパティをすべて初期値に設定する CSS の {{cssxref("border")}} 一括指定プロパティによってリセットされます。
 
 ## 構文
 

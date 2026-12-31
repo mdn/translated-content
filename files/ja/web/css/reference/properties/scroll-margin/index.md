@@ -1,11 +1,12 @@
 ---
-title: scroll-margin
+title: "`scroll-margin` プロパティ"
+short-title: scroll-margin
 slug: Web/CSS/Reference/Properties/scroll-margin
 l10n:
-  sourceCommit: a14f56b06eabf3b182ae4bc0e02634a8ccc01f20
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`scroll-margin`** は[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、ちょうど {{cssxref("margin")}} プロパティが要素のマージンを値を割り当てるように、要素のすべてのスクロールマージンを一度に値を割り当てます。
+**`scroll-margin`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、{{cssxref("margin")}} プロパティが要素のマージンに値を割り当てるのと同じように、要素のすべてのスクロールマージンを一度に割り当てます。
 
 {{InteractiveExample("CSS デモ: scroll-margin")}}
 
@@ -96,13 +97,13 @@ scroll-margin: unset;
 ### 値
 
 - {{cssxref("&lt;length&gt;")}}
-  - : スクロールコンテナーの辺からの張り出し部分です。
+  - : スクロールコンテナーの対応する辺からの張り出し量です。
 
 ## 解説
 
 `scroll-margin` の効果は、例のコンテンツの 2 つの「ページ」の間の一部の位置にスクロールすることで見ることができます。`scroll-margin` に指定された値は、主に[スナップポート](/ja/docs/Glossary/Scroll_snap#スナップポート)の外側にあるページのうち、どれだけの部分を表示したままにするかを決定します。
 
-`scroll-margin` の値はこのボックスをスナップポートに割り当てるために使用されるスクロールスナップ領域の定義の張り出し部分を表します。スクロールスナップ領域は、変換された境界ボックスを取り、その矩形の境界ボックス (スクロールコンテナーの座標空間内で軸方向に配置) を割り当てて、指定された張り出し部分を追加することによって決定されます。
+`scroll-margin` の値は、このボックスをスナップポートにスナップさせるために使用されるスクロールスナップ領域を定義する張り出し量を表します。スクロールスナップ領域は、変換された境界ボックスを基準にして、その矩形の境界ボックス (スクロールコンテナーの座標空間において軸に沿ったもの) を求め、指定された張り出し量を追加することで決定されます。
 
 ## 公式定義
 
@@ -150,7 +151,7 @@ CSS を一通り見てみましょう。外側のコンテナーは次のよう�
 }
 ```
 
-スクロールスナップに関連する主な部品は、`overflow-x: scroll` で、コンテンツがスクロールしても隠れないようにしています。また、`scroll-snap-type: x mandatory` で、スクロールのスナップは水平軸に沿って行わなければならず、スクロールは常にスナップ点で静止するようになっています。
+スクロールスナップに関連する主な部分は、コンテンツがスクロールしても隠れないようにする `overflow-x: scroll` と、スクロールスナップを水平軸に沿って強制し、スクロールが常にスナップ点で停止するようにする `scroll-snap-type: x mandatory` です。
 
 子要素のスタイルは次のようになっています。
 

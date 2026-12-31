@@ -1,11 +1,20 @@
 ---
-title: vertical-align
+title: "`vertical-align` プロパティ"
+short-title: vertical-align
 slug: Web/CSS/Reference/Properties/vertical-align
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`vertical-align`** は [CSS](/ja/docs/Web/CSS) のプロパティで、インラインボックス、インラインブロック、表セルボックスの垂直方向の配置を設定します。
+**`vertical-align`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、インラインボックス、インラインブロック、表セルボックスの垂直方向の配置を設定します。
+
+## 構成要素のプロパティ
+
+このプロパティは、以下の CSS プロパティの一括指定です。
+
+- {{cssxref("alignment-baseline")}}
+- {{cssxref("baseline-source")}}
+- {{cssxref("baseline-shift")}}
 
 {{InteractiveExample("CSS デモ: vertical-align")}}
 
@@ -36,7 +45,7 @@ vertical-align: text-top;
 ```html interactive-example
 <section class="default-example" id="default-example">
   <p>
-    Align the star:
+    星の配置：
     <img id="example-element" src="/shared-assets/images/examples/star2.png" />
   </p>
 </section>
@@ -55,6 +64,8 @@ vertical-align: text-top;
 
 - その中の行ボックスの中で、インラインレベル要素のボックスの垂直方向の配置を決める場合。例えば、[テキストの行の中で画像の垂直位置を決める](#行ボックス内での垂直方向の配置)ために使用することができます。
 - [表のセルの内容](#表のセル内での垂直方向の配置)の垂直方向の配置を決める場合。
+
+個別にカスケードする必要がある場合、または (SVG 要素では) 古い SVG 実装に対応する必要がある場合を除き、対応するロングハンドプロパティではなく、この一括指定プロパティ (`vertical-align`) を使用してください。
 
 `vertical-align` はインライン要素、インラインブロック要素、表のセル要素だけに適用されることに注意してください。つまり、[ブロックレベル要素](/ja/docs/Glossary/Block-level_content)の垂直方向の配置には使用できません。
 
@@ -97,15 +108,15 @@ vertical-align: unset;
 - `baseline`
   - : 要素のベースラインを親要素のベースラインに揃えます。一部の{{ glossary("replaced elements", "置換要素")}}、例えば {{HTMLElement("textarea")}} などのベースラインは HTML 仕様で未定義です。このため、このキーワードの挙動はブラウザーにより異なるかもしれません。
 - `sub`
-  - : 要素のベースラインを親要素の subscript-baseline に揃えます。
+  - : 要素のベースラインを親要素の下付き文字のベースラインに揃えます。
 - `super`
-  - : 要素のベースラインを親要素の superscript-baseline に揃えます。
+  - : 要素のベースラインを親要素の上付き文字のベースラインに揃えます。
 - `text-top`
   - : 要素の上端を親要素のフォントの上端に揃えます。
 - `text-bottom`
   - : 要素の下端を親要素のフォントの下端に揃えます。
 - `middle`
-  - : 要素の中央を親要素のベースラインに x-height の半分を加えた位置に揃えます。
+  - : 要素の中央を親要素のベースラインにエックスハイトの半分を加えた位置に揃えます。
 - {{cssxref("&lt;length&gt;")}}
   - : 要素のベースラインを、親要素のベースラインの指定値分上に揃えます。負の値を使えます。
 - {{cssxref("&lt;percentage&gt;")}}
@@ -151,16 +162,16 @@ vertical-align: unset;
 
 ```html-nolint live-sample___basic_example
 <div>
-  画像 <img src="frame_image.svg" alt="link" width="32" height="32" /> に既定の配置を設定しています。
+  画像 <img src="frame_image.svg" alt="リンク" width="32" height="32" /> に既定の配置を設定しています。
 </div>
 <div>
-  画像 <img class="top" src="frame_image.svg" alt="link" width="32" height="32" /> に text-top の配置を設定しています。
+  画像 <img class="top" src="frame_image.svg" alt="リンク" width="32" height="32" /> に text-top の配置を設定しています。
 </div>
 <div>
-  画像 <img class="bottom" src="frame_image.svg" alt="link" width="32" height="32" /> に text-bottom の配置を設定しています。
+  画像 <img class="bottom" src="frame_image.svg" alt="リンク" width="32" height="32" /> に text-bottom の配置を設定しています。
 </div>
 <div>
-  画像 <img class="middle" src="frame_image.svg" alt="link" width="32" height="32" /> に middle の配置を設定しています。
+  画像 <img class="middle" src="frame_image.svg" alt="リンク" width="32" height="32" /> に middle の配置を設定しています。
 </div>
 ```
 
@@ -188,20 +199,20 @@ img.middle {
 
 ```html-nolint live-sample___vertical_alignment_in_a_line_box
 <p>
-top:         <img style="vertical-align: top" src="star.png" alt="star"/>
-middle:      <img style="vertical-align: middle" src="star.png" alt="star"/>
-bottom:      <img style="vertical-align: bottom" src="star.png" alt="star"/>
-super:       <img style="vertical-align: super" src="star.png" alt="star"/>
-sub:         <img style="vertical-align: sub" src="star.png" alt="star"/>
+top:         <img style="vertical-align: top" src="star.png" alt="星"/>
+middle:      <img style="vertical-align: middle" src="star.png" alt="星"/>
+bottom:      <img style="vertical-align: bottom" src="star.png" alt="星"/>
+super:       <img style="vertical-align: super" src="star.png" alt="星"/>
+sub:         <img style="vertical-align: sub" src="star.png" alt="星"/>
 </p>
 
 <p>
-text-top:    <img style="vertical-align: text-top" src="star.png" alt="star"/>
-text-bottom: <img style="vertical-align: text-bottom" src="star.png" alt="star"/>
-0.2em:       <img style="vertical-align: 0.2em" src="star.png" alt="star"/>
--1em:        <img style="vertical-align: -1em" src="star.png" alt="star"/>
-20%:         <img style="vertical-align: 20%" src="star.png" alt="star"/>
--100%:       <img style="vertical-align: -100%" src="star.png" alt="star"/>
+text-top:    <img style="vertical-align: text-top" src="star.png" alt="星"/>
+text-bottom: <img style="vertical-align: text-bottom" src="star.png" alt="星"/>
+0.2em:       <img style="vertical-align: 0.2em" src="star.png" alt="星"/>
+-1em:        <img style="vertical-align: -1em" src="star.png" alt="星"/>
+20%:         <img style="vertical-align: 20%" src="star.png" alt="星"/>
+-100%:       <img style="vertical-align: -100%" src="star.png" alt="星"/>
 </p>
 ```
 
@@ -244,11 +255,11 @@ p {
 <table>
   <tbody>
     <tr class="bottom">
-      <td class="baseline">baseline</td>
-      <td class="top">top</td>
-      <td class="middle">middle</td>
-      <td>bottom</td>
-      <td>Row's style</td>
+      <td class="baseline">ベースライン</td>
+      <td class="top">上端</td>
+      <td class="middle">中央</td>
+      <td>下端</td>
+      <td>行のスタイル</td>
       <td>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse
         pretium felis eu sem mattis vulputate.

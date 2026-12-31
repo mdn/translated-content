@@ -3,10 +3,10 @@ title: "`columns` プロパティ (CSS)"
 short-title: columns
 slug: Web/CSS/Reference/Properties/columns
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`columns`** は [CSS](/ja/docs/Web/CSS) 一括指定プロパティで、要素のコンテンツを描画する際に使用する列の最大数、および要素の列の最小幅と最大高さを設定します。
+**`columns`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素のコンテンツを描画する際に使用する列の最大数、および要素の列の最小幅と最大高さを設定します。
 
 {{InteractiveExample("CSS デモ: columns")}}
 
@@ -23,7 +23,7 @@ columns: 12em;
 ```
 
 ```css interactive-example-choice
-columns: 3;
+columns: 2 / 5em;
 ```
 
 ```html-nolint interactive-example

@@ -1,11 +1,12 @@
 ---
-title: text-wrap
+title: "`text-wrap` プロパティ"
+short-title: text-wrap
 slug: Web/CSS/Reference/Properties/text-wrap
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`text-wrap`** は [CSS](/ja/docs/Web/CSS) の一括指定プロパティで、要素内のテキストの折り返し方法を制御します。様々な値により、次のことを制御します。
+**`text-wrap`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素内のテキストの折り返し方法を制御します。さまざまな値は次のことを提供します。
 
 - 組版の改善、例えば見出しの行の長さのバランスの改善。
 - テキストの折り返しを完全にオフにする方法。
@@ -85,9 +86,9 @@ text-wrap: revert-layer;
 text-wrap: unset;
 ```
 
-`text-wrap` プロパティは下記の値の一覧から選ばれた単一のキーワードを指定します。
-
 ### 値
+
+このプロパティは、次のキーワード値のうち 1 つを指定します。
 
 - `wrap`
   - : テキストは適切な文字（例えば英語のように区切り文字を使用する言語では空白文字）で行をまたがって折り返し、オーバーフローを最小限に抑えます。これが既定値です。
@@ -110,7 +111,7 @@ text-wrap: unset;
 
 テキストの長い節には `text-wrap: pretty` を使用することができます。 `pretty` はパフォーマンスに悪影響を与えるので、長いテキストブロックの場合は、速度よりもレイアウトを重視する場合にのみ使用しましょう。
 
-`stable` の値は、[`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable) であるコンテンツに使用すると、ユーザーの使い勝手を改善します。この値は、ユーザーがテキストを編集しているとき、編集されている領域の前回行が安定したままであることを確実にします。
+`stable` の値は、[`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable) であるコンテンツで使用すると、使い勝手を向上できます。この値は、ユーザーがテキストを編集中に、編集中の領域より前の行を安定した状態に保ちます。
 
 ## 公式定義
 
