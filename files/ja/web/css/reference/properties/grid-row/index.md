@@ -1,11 +1,12 @@
 ---
-title: grid-row
+title: "`grid-row` プロパティ"
+short-title: grid-row
 slug: Web/CSS/Reference/Properties/grid-row
 l10n:
   sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
 ---
 
-**`grid-row`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、{{glossary("grid row", "グリッド行")}}の中におけるグリッドアイテムの寸法と位置を指定します。グリッド配置に線や区間を指定したり、何も指定しなかったり（自動）することで、{{glossary("grid areas", "グリッド領域")}}のインライン方向の先頭と末尾の端を指定します。
+**`grid-row`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、{{glossary("grid row", "グリッド行")}}内におけるグリッドアイテムの寸法と位置を指定します。グリッド配置に線や区間を指定するか、何も指定せずに自動配置するかによって、グリッドアイテムが占める{{glossary("grid areas", "グリッド領域")}}のインライン軸方向の先頭と末尾を決定します。
 
 {{InteractiveExample("CSS デモ: grid-row")}}
 
