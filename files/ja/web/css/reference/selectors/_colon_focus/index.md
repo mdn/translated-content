@@ -58,7 +58,7 @@ select:focus {
 
 ### `:focus { outline: none; }`
 
-[WCAG 2.1 SC 1.4.11 Non-Text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)<sup>(英語)</sup> のコントラスト要件を満たす別のフォーカスの輪郭線に置き換えずに、フォーカスの輪郭線（視覚的なフォーカスインジケーター）を削除しないでください。
+[WCAG 2.1 SC 1.4.11 Non-Text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)<sup>(英語)</sup> のコントラスト要件を満たす別のフォーカスの囲み線に置き換えずに、フォーカスの囲み線（視覚的なフォーカスインジケーター）を削除しないでください。
 
 - ちょっとしたヒント: [Never remove CSS outlines](https://www.a11yproject.com/posts/never-remove-css-outlines/)<sup>(英語)</sup>
 

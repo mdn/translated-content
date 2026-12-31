@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
 ---
 
-**`outline-offset`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の辺や境界線と[輪郭線](/ja/docs/Web/CSS/Reference/Properties/outline)との空間の量を設定します。
+**`outline-offset`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の辺や境界線と[囲み線](/ja/docs/Web/CSS/Reference/Properties/outline)との空間の量を設定します。
 
 {{InteractiveExample("CSS デモ: outline-offset")}}
 
@@ -25,7 +25,7 @@ outline: 5px dashed blue;
 ```html interactive-example
 <section class="default-example" id="default-example">
   <div class="transition-all" id="example-element">
-    これは周囲に輪郭線があるボックスです。
+    これは周囲に囲み線があるボックスです。
   </div>
 </section>
 ```
@@ -58,11 +58,11 @@ outline-offset: unset;
 ### 値
 
 - {{cssxref("&lt;length&gt;")}}
-  - : 要素とその輪郭線との空間の幅です。負の値を指定すると輪郭線は要素の内側に表示されます。 `0` を指定すると輪郭線は要素との隙間を置かずに表示されます。
+  - : 要素とその囲み線との空間の幅です。負の値を指定すると囲み線は要素の内側に表示されます。 `0` を指定すると囲み線は要素との隙間を置かずに表示されます。
 
 ## 解説
 
-輪郭線 (outline) は要素の周囲、境界線 (border) の外側に描かれる線です。要素とその輪郭線の間は透明です。つまり、親要素の背景と同じになります。
+囲み線 (outline) は要素の周囲、境界線 (border) の外側に描かれる線です。要素とその囲み線の間は透明です。つまり、親要素の背景と同じになります。
 
 ## 公式定義
 
@@ -74,7 +74,7 @@ outline-offset: unset;
 
 ## 例
 
-### 輪郭線のオフセットをピクセル数で設定
+### 囲み線のオフセットをピクセル数で設定
 
 #### HTML
 

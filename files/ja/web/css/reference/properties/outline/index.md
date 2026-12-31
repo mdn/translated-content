@@ -6,7 +6,7 @@ l10n:
   sourceCommit: d1cf7346516383565b51a125c064ae3d5d893526
 ---
 
-**`outline`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素の輪郭線 (outline) のスタイル、色、幅を設定します。
+**`outline`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素の囲み線 (outline) のスタイル、色、幅を設定します。
 
 {{InteractiveExample("CSS デモ: outline")}}
 
@@ -34,7 +34,7 @@ border-radius: 2rem;
 ```html interactive-example
 <section class="default-example" id="default-example">
   <div class="transition-all" id="example-element">
-    これは周囲に輪郭線があるボックスです。
+    これは周囲に囲み線があるボックスです。
   </div>
 </section>
 ```
@@ -83,23 +83,23 @@ outline: unset;
 このプロパティは、以下のリストから 1 ～ 3 個の値で指定します。
 
 - `<'outline-width'>`
-  - : 輪郭線の太さを設定する {{cssxref("line-width")}} 値です。未指定の場合のデフォルト値は `medium` です。 {{cssxref("outline-width")}} を参照してください。
+  - : 囲み線の太さを設定する {{cssxref("line-width")}} 値です。未指定の場合のデフォルト値は `medium` です。 {{cssxref("outline-width")}} を参照してください。
 - `<'outline-style'>`
-  - : 輪郭線の種類を設定します。未指定の場合のデフォルト値は `none` です。 {{cssxref("outline-style")}} を参照してください。
+  - : 囲み線の種類を設定します。未指定の場合のデフォルト値は `none` です。 {{cssxref("outline-style")}} を参照してください。
 - `<'outline-color'>`
-  - : 輪郭線の色を設定します。デフォルト値は、対応しているブラウザーでは `invert` で、それ以外では `currentColor` です。 {{cssxref("outline-color")}} を参照してください。
+  - : 囲み線の色を設定します。デフォルト値は、対応しているブラウザーでは `invert` で、それ以外では `currentColor` です。 {{cssxref("outline-color")}} を参照してください。
 
 ## 解説
 
-`outline` 一括指定プロパティは、要素の輪郭線のスタイル、色、幅を設定します。1 ～ 3 個の値で指定できます。値の順序は問いません。省略された部分値は、それぞれの[初期値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#初期値)に設定されます。
+`outline` 一括指定プロパティは、要素の囲み線のスタイル、色、幅を設定します。1 ～ 3 個の値で指定できます。値の順序は問いません。省略された部分値は、それぞれの[初期値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#初期値)に設定されます。
 
-多くの要素では、スタイルを定義しないと輪郭線は表示されません。これは、スタイルのデフォルト値が `none` であるためです。特筆すべき例外は `input` 要素で、ブラウザーがデフォルトのスタイルを与えます。
+多くの要素では、スタイルを定義しないと囲み線は表示されません。これは、スタイルのデフォルト値が `none` であるためです。特筆すべき例外は `input` 要素で、ブラウザーがデフォルトのスタイルを与えます。
 
-輪郭線は要素の[境界線](/ja/docs/Web/CSS/Reference/Properties/border)の外側の線です。輪郭線はボックスの他の領域とは異なり、空間を取らないので、文書内のレイアウトに影響を与えません。
+囲み線は要素の[境界線](/ja/docs/Web/CSS/Reference/Properties/border)の外側の線です。囲み線はボックスの他の領域とは異なり、空間を取らないので、文書内のレイアウトに影響を与えません。
 
-輪郭線の外観に影響を与えるプロパティはいくつかあります。スタイル、色、幅は `outline` プロパティを使用し、境界線からの距離は {{cssxref("outline-offset")}} プロパティを使用し、角の丸みは {{cssxref("border-radius")}} プロパティを使用することで変更することが可能です。
+囲み線の外観に影響を与えるプロパティはいくつかあります。スタイル、色、幅は `outline` プロパティを使用し、境界線からの距離は {{cssxref("outline-offset")}} プロパティを使用し、角の丸みは {{cssxref("border-radius")}} プロパティを使用することで変更することが可能です。
 
-輪郭線は長方形であるとは限りません。複数行のテキストを扱う場合、ブラウザーによっては各行ごとに輪郭線を描画するものもあれば、テキスト全体を単一の輪郭線で囲むものもあります。
+囲み線は長方形であるとは限りません。複数行のテキストを扱う場合、ブラウザーによっては各行ごとに囲み線を描画するものもあれば、テキスト全体を単一の囲み線で囲むものもあります。
 
 ## アクセシビリティ
 
@@ -118,7 +118,7 @@ outline: unset;
 
 ## 例
 
-### 輪郭線を使用してフォーカスのスタイルを設定
+### 囲み線を使用してフォーカスのスタイルを設定
 
 #### HTML
 

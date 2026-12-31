@@ -6,9 +6,9 @@ l10n:
   sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
-**`outline-style`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の輪郭線のスタイルを設定します。輪郭線とは要素の周りに描かれる線のことで、{{cssxref("border")}} よりも外側です。
+**`outline-style`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の囲み線のスタイルを設定します。囲み線とは要素の周りに描かれる線のことで、{{cssxref("border")}} よりも外側です。
 
-輪郭線の見た目を定義する場合は、たいてい一括指定プロパティの {{cssxref("outline")}} を使用したほうが便利です。
+囲み線の見た目を定義する場合は、たいてい一括指定プロパティの {{cssxref("outline")}} を使用したほうが便利です。
 
 {{InteractiveExample("CSS デモ: outline-style")}}
 
@@ -35,7 +35,7 @@ outline-style: inset;
 ```html interactive-example
 <section class="default-example" id="default-example">
   <div class="transition-all" id="example-element">
-    これは周囲に輪郭線があるボックスです。
+    これは周囲に囲み線があるボックスです。
   </div>
 </section>
 ```
@@ -77,25 +77,25 @@ outline-style: unset;
 このプロパティは、次の値のいずれかを指定します。
 
 - `auto`
-  - : ユーザーエージェントに輪郭線の描画を任せます。
+  - : ユーザーエージェントに囲み線の描画を任せます。
 - `none`
-  - : 輪郭線を描きません。
+  - : 囲み線を描きません。
 - `dotted`
-  - : 点線の輪郭線です。
+  - : 点線の囲み線です。
 - `dashed`
-  - : 破線の輪郭線です。
+  - : 破線の囲み線です。
 - `solid`
-  - : 1 本の実線の輪郭線です。
+  - : 1 本の実線の囲み線です。
 - `double`
-  - : 2 本の実線の輪郭線です。{{cssxref("outline-width")}} は 2 本の線とその隙間の合計です。
+  - : 2 本の実線の囲み線です。{{cssxref("outline-width")}} は 2 本の線とその隙間の合計です。
 - `groove`
-  - : ページに刻まれたかのように見える輪郭線です。
+  - : ページに刻まれたかのように見える囲み線です。
 - `ridge`
-  - : `groove` の逆で、ページから押し出されたように見える輪郭線です。
+  - : `groove` の逆で、ページから押し出されたように見える囲み線です。
 - `inset`
-  - : 領域がページに埋め込まれたかのように見える輪郭線です。
+  - : 領域がページに埋め込まれたかのように見える囲み線です。
 - `outset`
-  - : `inset` の逆で、領域がページから隆起しているように見える輪郭線です。
+  - : `inset` の逆で、領域がページから隆起しているように見える囲み線です。
 
 ## 公式定義
 
@@ -107,9 +107,9 @@ outline-style: unset;
 
 ## 例
 
-### 輪郭線のスタイルを auto に設定
+### 囲み線のスタイルを auto に設定
 
-`auto` の値は、輪郭線のスタイルが独自のものであることを表します。[仕様書](https://drafts.csswg.org/css-ui/#outline-style)によれば、「典型的には、プラットフォーム用のユーザーインターフェイスの既定のスタイル、または、CSS で詳細に記述できるスタイルよりも表現豊かなスタイル 、例えば、輝いて見える半透明の外郭を持つ、輪郭の丸い輪郭線」となっています。
+`auto` の値は、囲み線のスタイルが独自のものであることを表します。[仕様書](https://drafts.csswg.org/css-ui/#outline-style)によれば、「典型的には、プラットフォーム用のユーザーインターフェイスの既定のスタイル、または、CSS で詳細に記述できるスタイルよりも表現豊かなスタイル 、例えば、輝いて見える半透明の外郭を持つ、輪郭の丸い囲み線」となっています。
 
 #### HTML
 
@@ -137,7 +137,7 @@ outline-style: unset;
 
 {{ EmbedLiveSample('Setting_outline_style_to_auto') }}
 
-### 輪郭線を dashed と dotted に設定
+### 囲み線を dashed と dotted に設定
 
 #### HTML
 
@@ -170,7 +170,7 @@ outline-style: unset;
 
 {{ EmbedLiveSample('Setting_outline_style_to_dashed_and_dotted') }}
 
-### 輪郭線のスタイルを solid と double に設定
+### 囲み線のスタイルを solid と double に設定
 
 #### HTML
 
@@ -203,7 +203,7 @@ outline-style: unset;
 
 {{ EmbedLiveSample('Setting_outline_style_to_solid_and_double') }}
 
-### 輪郭線のスタイルを groove と ridge に設定
+### 囲み線のスタイルを groove と ridge に設定
 
 #### HTML
 
@@ -236,7 +236,7 @@ outline-style: unset;
 
 {{ EmbedLiveSample('Setting_outline_style_to_groove_and_ridge') }}
 
-### 輪郭線のスタイルを inset と outset に設定
+### 囲み線のスタイルを inset と outset に設定
 
 #### HTML
 

@@ -6,9 +6,9 @@ l10n:
   sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
-[CSS](/ja/docs/Web/CSS) の **`outline-width`** プロパティは、要素の輪郭線の太さを設定します。輪郭線とは要素の周りに描かれる線のことで、 {{cssxref("border")}} よりも外側です。
+[CSS](/ja/docs/Web/CSS) の **`outline-width`** プロパティは、要素の囲み線の太さを設定します。囲み線とは要素の周りに描かれる線のことで、 {{cssxref("border")}} よりも外側です。
 
-輪郭線の見た目を定義する場合は、たいてい一括指定プロパティの {{cssxref("outline")}} を使用したほうが便利です。
+囲み線の見た目を定義する場合は、たいてい一括指定プロパティの {{cssxref("outline")}} を使用したほうが便利です。
 
 {{InteractiveExample("CSS デモ: outline-width")}}
 
@@ -31,7 +31,7 @@ outline-width: thick;
 ```html interactive-example
 <section class="default-example" id="default-example">
   <div class="transition-all" id="example-element">
-    これは周囲に輪郭線があるボックスです。
+    これは周囲に囲み線があるボックスです。
   </div>
 </section>
 ```
@@ -70,7 +70,7 @@ outline-width: unset;
 このプロパティは、1 個の `<line-width>` 値で指定します。
 
 - {{cssxref("&lt;line-width&gt;")}}
-  - : 輪郭線の幅を、負でない具体的な {{cssxref("&lt;length&gt;")}} または `thin`、`medium`、`thick` のキーワードで定義します。デフォルト値は `medium` です。
+  - : 囲み線の幅を、負でない具体的な {{cssxref("&lt;length&gt;")}} または `thin`、`medium`、`thick` のキーワードで定義します。デフォルト値は `medium` です。
 
 ## 公式定義
 
@@ -82,7 +82,7 @@ outline-width: unset;
 
 ## 例
 
-### 要素の輪郭線の幅の設定
+### 要素の囲み線の幅の設定
 
 #### HTML
 
