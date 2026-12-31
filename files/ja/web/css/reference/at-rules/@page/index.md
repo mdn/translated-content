@@ -103,7 +103,7 @@ l10n:
 |                      | margin-bottom         |
 |                      | margin-left           |
 |                      | margin                |
-| 輪郭線プロパティ     | outline-width         |
+| 囲み線プロパティ     | outline-width         |
 |                      | outline-style         |
 |                      | outline-color         |
 |                      | outline               |
@@ -247,7 +247,7 @@ l10n:
 |                      | margin-bottom         |
 |                      | margin-left           |
 |                      | margin                |
-| 輪郭線プロパティ     | outline-width         |
+| 囲み線プロパティ     | outline-width         |
 |                      | outline-style         |
 |                      | outline-color         |
 |                      | outline               |
