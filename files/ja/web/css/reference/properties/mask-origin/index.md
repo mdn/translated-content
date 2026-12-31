@@ -1,8 +1,9 @@
 ---
-title: mask-origin
+title: "`mask-origin` プロパティ"
+short-title: mask-origin
 slug: Web/CSS/Reference/Properties/mask-origin
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 1474534461893381d54c502e655f334b5568e597
 ---
 
 **`mask-origin`** は [CSS](/ja/docs/Web/CSS) のプロパティで、マスクの原点を設定します。このプロパティは、マスクの位置決め領域、つまりマスク画像が配置される領域を決定します。 HTML 要素は、コンテンツの境界ボックス、パディングボックス、またはコンテンツボックス内にマスクを含めることができますが、 SVG 要素（関連付けられた CSS レイアウトボックスを持たないもの）は、塗りつぶし、ストローク、またはビューボックス内にマスクを含めることができます。
@@ -44,7 +45,7 @@ mask-origin: unset;
 - `fill-box`
   - : 位置がオブジェクトの囲みボックスからの相対位置になります。
 - `stroke-box`
-  - : 位置が輪郭線の囲みボックスからの相対位置になります。
+  - : 位置が囲み線の囲みボックスからの相対位置になります。
 - `view-box`
   - : 直近の SVG ビューポートを参照ボックスとして使用します。 {{svgattr("viewBox")}} 属性が SVG ビューポートを作成している要素に指定されると、参照ボックスは `viewBox` 属性で示された座標系の原点に配置され、参照ボックスの寸法は `viewBox` 属性の幅と高さに設定されます。
 
@@ -52,9 +53,9 @@ mask-origin: unset;
 
 ## 解説
 
-`mask-origin` プロパティは、{{cssxref("background-origin")}} プロパティとよく似ていますが、値のセットと初期値が異なります。初期値は、関連付けられた CSS レイアウトボックスがあるかどうかによって異なります。ある場合、既定値は `border-box` です。これに対し、 `background-origin` の既定値は `padding-box` です。
+`mask-origin` プロパティは、{{cssxref("background-origin")}} プロパティとよく似ていますが、値のセットと初期値が異なります。初期値は、関連付けられた CSS レイアウトボックスがあるかどうかによって異なります。ある場合、デフォルト値は `border-box`です。これに対し、`background-origin` のデフォルト値は `padding-box` です。
 
-関連付けられた CSS レイアウトボックスのない SVG 要素の場合、`content-box`、`padding-box`、および `border-box`（既定値）の値は `fill-box` として計算されます。これは、位置がオブジェクトの境界ボックスを基準としていることを意味します。HTML 要素の場合、SVG 関連の `fill-box`、`stroke-box`、または `view-box` の値が設定されていると、その値は `border-box` として計算されます。
+関連付けられた CSS レイアウトボックスのない SVG 要素の場合、`content-box`、`padding-box`、および `border-box` (デフォルト値) の値は `fill-box` として計算されます。つまり、位置はオブジェクトの境界ボックスを基準にします。HTML 要素の場合、SVG 関連の `fill-box`、`stroke-box`、または `view-box` の値が設定されると、その値は `border-box` として計算されます。
 
 1 つの要素には複数のマスクレイヤーが適用できます。レイヤーの数は、{{cssxref("mask-image")}} プロパティの値にカンマで区切られた値の数によって決まります（その値のうち 1 つ以上が `none` である場合でも同様です）。 `mask-origin` のカンマで区切られたリスト内のそれぞれの値は、同じ順序でカンマで区切られた `mask-image` 値と対応付けられます。
 
