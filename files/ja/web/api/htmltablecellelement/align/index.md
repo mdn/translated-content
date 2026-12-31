@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-**`align`** は {{domxref("HTMLTableCellElement")}} インターフェイスのプロパティで、{{htmlelement("th")}} または {{htmlelement("td")}} による表のセル内で、テキストを水平方向にに配置する方法を示す文字列です。
+**`align`** は {{domxref("HTMLTableCellElement")}} インターフェイスのプロパティで、{{htmlelement("th")}} または {{htmlelement("td")}} による表のセル内で、テキストを水平方向に配置する方法を示す文字列です。
 
 > [!NOTE]
 > このプロパティは非推奨となっており、セル内のテキストを水平方向に揃えるには CSS を使用すべきです。優先度が高い CSS の {{cssxref("text-align")}} プロパティを使用して、セル内のテキストを水平方向に揃えてください。
