@@ -177,7 +177,7 @@ async function setUpBidirectional() {
 }
 ```
 
-`WebTransportReceiveStream` からの読み取りがは、次のように行うことができます。
+`WebTransportReceiveStream` からの読み取りは、次のように行うことができます。
 
 ```js
 async function readData(readable) {
