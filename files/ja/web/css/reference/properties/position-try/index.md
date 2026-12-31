@@ -1,11 +1,12 @@
 ---
-title: position-try
+title: "`position-try` プロパティ"
+short-title: position-try
 slug: Web/CSS/Reference/Properties/position-try
 l10n:
-  sourceCommit: f28f4c26a3d95e41d01a505af3388881abd6e49c
+  sourceCommit: 6354422058e438a2599e4eab71eaec8eb40850fa
 ---
 
-**`position-try`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{cssxref("position-try-order")}} プロパティと {{cssxref("position-try-fallbacks")}} プロパティに対応する一括指定です。
+**`position-try`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、{{cssxref("position-try-order")}} プロパティと {{cssxref("position-try-fallbacks")}} プロパティに対応します。
 
 ## 構成要素のプロパティ
 
@@ -49,9 +50,20 @@ position-try: unset;
 
 ### 値
 
-値の説明は {{cssxref("position-try-order")}} と {{cssxref("position-try-fallbacks")}} を参照してください。
+このプロパティは、以下の値を 1 つまたは両方指定します。
 
-`position-try` 一括指定は `position-try-fallbacks` の値、または `position-try-order` および `position-try-fallbacks` の値をその順序で指定することができます。`position-try-order` が省略された場合、プロパティの初期値、すなわち `normal` が設定されますので、位置指定試行代替オプションはプロパティに現れる順に試行されます。
+- {{cssxref("position-try-order")}} {{optional_inline}}
+  - : position-try フォールバックオプションの優先順位を指定するキーワードです。省略された場合は `normal` が既定になります。
+- {{cssxref("position-try-fallbacks")}}
+  - : キーワード `none`、または `<position-area>` 値、`<try-tactic>` オプション、カスタム位置をカンマ区切りで列挙したリストです。
+
+## 解説
+
+`position-try` 一括指定プロパティは、単一の宣言で {{cssxref("position-try-order")}} と {{cssxref("position-try-fallbacks")}} を指定するために使用できます。この順序で、すなわち `position-try-order`、次に `position-try-fallbacks` を指定します。`position-try-order` の部分を省略した場合は、既定値の `normal` に設定されます。
+
+`position-try-fallbacks` は、アンカー位置指定要素を関連付けられたアンカー要素との相対位置に配置するための代替位置指定オプションを 1 つ以上カンマ区切りで列挙したリストです。要素がインセット変更後の包含ブロックからオーバーフローする場合、ブラウザーは指定された順序でこれらの代替位置を試し、コンテナーまたはビューポートからオーバーフローしなくなる位置が見つかるまで試行します。
+
+`position-try-order` は、アンカー位置指定要素を初めてレンダリングする際に適用する `position-try-fallbacks` オプションを、指定された方向で要素の周囲にどれだけの空間を確保できるかに基づいて優先します。省略された場合は、このプロパティの初期値である `normal` に設定されます。つまり、position-try フォールバックオプションはプロパティに現れる順序で試行されます。
 
 ## 公式定義
 

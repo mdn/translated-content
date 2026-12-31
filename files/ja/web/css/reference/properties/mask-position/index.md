@@ -1,8 +1,9 @@
 ---
-title: mask-position
+title: "`mask-position` プロパティ"
+short-title: mask-position
 slug: Web/CSS/Reference/Properties/mask-position
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 6354422058e438a2599e4eab71eaec8eb40850fa
 ---
 
 **`mask-position`** は [CSS](/ja/docs/Web/CSS) プロパティで、定義されたマスク画像それぞれについて、 {{cssxref("mask-origin")}} で設定されたマスク位置レイヤーに対する初期位置を設定します。
@@ -57,7 +58,7 @@ mask-position: unset;
 
 ### 値
 
-1 つ以上の `<position>` 値をカンマで区切ったものです。
+このプロパティは、カンマ区切りの値のリストとして指定します。それぞれの値は次の型になります。
 
 - {{cssxref("&lt;position&gt;")}}
   - : 要素ボックスの辺からの 2 次元の位置を表す 1 つから 4 つの値です。相対または絶対オフセットを与えることができます。
@@ -103,7 +104,7 @@ mask-position: unset;
 
 2 つの値で構成される `<position>` は、マスク位置指定領域内のマスク画像の位置を指定します。長さ値とパーセント値は、領域の `left` および `top` からのオフセットを指定します。
 
-2 つの値が {{cssxref("&lt;length&gt;")}} 値、 {{cssxref("&lt;percentage&gt;")}} 値、またはキーワード `center` の場合、最初の値はマスクの位置指定領域の左端からのオフセットとして水平位置を表し、2 つ目の値は、その上端からのオフセットとして垂直位置を表します。パーセント値は、その次元のマスクのサイズによってオフセットされます（パーセント値を参照）。
+2 つの値が {{cssxref("&lt;length&gt;")}} 値、 {{cssxref("&lt;percentage&gt;")}} 値、またはキーワード `center` の場合、最初の値はマスクの位置指定領域の左端からのオフセットとして水平位置を表し、2 つ目の値は、その上端からのオフセットとして垂直位置を表します。パーセント値は、その方向のマスクの寸法によってオフセットされます（パーセント値を参照）。
 
 さらに、 {{cssxref("&lt;percentage&gt;")}} 値が指定されている場合、最初の値は左端を基準とした水平位置の値であり、2 つ目の値は上端を基準とした垂直位置の値でもあります。
 

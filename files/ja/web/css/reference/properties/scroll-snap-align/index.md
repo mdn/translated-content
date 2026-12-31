@@ -1,11 +1,12 @@
 ---
-title: scroll-snap-align
+title: "`scroll-snap-align` プロパティ"
+short-title: scroll-snap-align
 slug: Web/CSS/Reference/Properties/scroll-snap-align
 l10n:
-  sourceCommit: a14f56b06eabf3b182ae4bc0e02634a8ccc01f20
+  sourceCommit: 6354422058e438a2599e4eab71eaec8eb40850fa
 ---
 
-`scroll-snap-align` プロパティは、ボックスのスナップ位置を、そのスナップコンテナーのスナップポート（つまり{{glossary("alignment container", "配置コンテナー")}}）の中における[スナップ領域](/ja/docs/Glossary/Scroll_snap#スナップ領域)（つまり {{glossary("alignment subject", "配置対象物")}}）の配置として指定します。
+**`scroll-snap-align`** は [CSS](/ja/docs/Web/CSS) プロパティで、ボックスのスナップ位置を、ボックスの[スナップ領域](/ja/docs/Glossary/Scroll_snap#スナップ領域)に対する位置として指定します。
 
 {{InteractiveExample("CSS デモ: scroll-snap-align")}}
 
@@ -95,7 +96,7 @@ scroll-snap-align: unset;
 
 ### 値
 
-`scroll-snap-align` プロパティには、1 つまたは 2 つの値が指定できます。 1 つの値が設定されている場合、その値はブロック軸とインライン軸の両方に適用されます。 2 つの値が設定されている場合、 1 つ目の値はブロック軸を制御し、 2 つ目の値はインライン軸を制御します。
+このプロパティは、空白で区切った次のキーワード値を 1 つまたは 2 つ指定します。
 
 - `none`
   - : このボックスでは、その軸のスナップ位置を定義しません。
@@ -105,6 +106,12 @@ scroll-snap-align: unset;
   - : このスクロールコンテナーのスナップポートの中で、このボックスのスクロールスナップ領域の末尾位置がこの軸のスナップ位置になります。
 - `center`
   - : このスクロールコンテナーのスナップポートの中で、このボックスのスクロールスナップ領域の中央位置がこの軸のスナップ位置になります。
+
+## 解説
+
+`scroll-snap-align` プロパティは、ボックスのスナップ位置を、そのスナップコンテナーのスナップポート ({{glossary("alignment container", "配置コンテナー")}}) 内における[スナップ領域](/ja/docs/Glossary/Scroll_snap#スナップ領域) ({{glossary("alignment subject", "配置対象物")}}) の配置として指定します。
+
+1 つまたは 2 つの値を指定できます。1 つの値を設定した場合は、ブロック軸とインライン軸の両方に適用されます。2 つの値を設定した場合は、最初の値がブロック軸を、2 つ目の値がインライン軸を制御します。
 
 ## 公式定義
 

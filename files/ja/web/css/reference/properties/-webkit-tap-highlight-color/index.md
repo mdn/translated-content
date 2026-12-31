@@ -3,12 +3,12 @@ title: "`-webkit-tap-highlight-color` プロパティ (CSS)"
 short-title: -webkit-tap-highlight-color
 slug: Web/CSS/Reference/Properties/-webkit-tap-highlight-color
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 6354422058e438a2599e4eab71eaec8eb40850fa
 ---
 
 {{Non-standard_header}}
 
-**`-webkit-tap-highlight-color`** は CSS の標準外のプロパティで、リンクがタップされている間に表示される強調色を設定します。強調は、ユーザーがタップしたことが正常に認識されていることを示し、またどの要素がタップされているかを示します。
+**`-webkit-tap-highlight-color`** は CSS の標準外のプロパティで、リンクをタップしている間に表示される強調色を設定します。この強調表示は、ユーザーのタップが正常に認識されたことを示すとともに、どの要素をタップしているかを示します。
 
 ## 構文
 
@@ -26,7 +26,10 @@ l10n:
 
 ### 値
 
-{{Cssxref("&lt;color&gt;")}} です。
+このプロパティは、次の値で指定します。
+
+- {{Cssxref("&lt;color&gt;")}}
+  - : 強調表示の色を定義します。
 
 ## 公式定義
 
@@ -38,7 +41,7 @@ l10n:
 
 ## 仕様書
 
-標準には含まれていません。 Apple では [Safari Web Content Guide での説明](https://developer.apple.com/library/mac/documentation/AppleApplications/Reference/SafariWebContent/AdjustingtheTextSize/AdjustingtheTextSize.html#//apple_ref/doc/uid/TP40006510-SW5)があります。
+標準には含まれていません。Apple は [Safari Web Content Guide の説明](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/AdjustingtheTextSize/AdjustingtheTextSize.html#//apple_ref/doc/uid/TP40006510-SW5)を提供しています。
 
 ## ブラウザーの互換性
 
