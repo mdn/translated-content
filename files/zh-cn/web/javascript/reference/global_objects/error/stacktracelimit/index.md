@@ -2,8 +2,6 @@
 title: Error.stackTraceLimit
 short-title: stackTraceLimit
 slug: Web/JavaScript/Reference/Global_Objects/Error/stackTraceLimit
-status:
-  - non-standard
 l10n:
   sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
 ---
