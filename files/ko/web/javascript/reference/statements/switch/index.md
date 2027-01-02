@@ -2,10 +2,8 @@
 title: switch
 slug: Web/JavaScript/Reference/Statements/switch
 l10n:
-  sourceCommit: 9645d14f12d9b93da98daaf25a443bb6cac3f2a6
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
-
-{{jsSidebar("Statements")}}
 
 **`switch`** 문은 [표현식](/ko/docs/Web/JavaScript/Guide/Expressions_and_operators)을 평가하고, 그 결과값과 일치하는 `case` 절을 찾아 해당 절부터 `break` 문을 만날 때까지의 [문](/ko/docs/Web/JavaScript/Reference/Statements)을 실행합니다. 일치하는 `case`가 없으면 `default` 절이 실행됩니다.
 
