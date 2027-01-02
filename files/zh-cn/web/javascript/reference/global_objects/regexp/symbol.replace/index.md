@@ -27,11 +27,11 @@ regexp[Symbol.replace](str, replacement)
 ### 参数
 
 - `str`
-  - : 正则替换的目标字符串。
-- `newSubStr (replacement)`
-  - : 类型为 {{jsxref("String")}} 的替换器。支持大多数特殊的替换匹配模式；见 `String.prototype.replace()` 的[指定字符串作为替换项](/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replace#指定字符串作为替换项)部分。
-- `function (replacement)`
-  - : 生成新的子字符串的回调函数替换器。作用于该函数的参数的详细描述见 `String.prototype.replace()` 的[指定函数作为替换项](/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replace#指定函数作为替换项)部分。
+  - : 作为替换目标的 {{jsxref("String")}}。
+- `replacement`
+  - : 可以是字符串或函数。
+    - 如果是字符串，它会替换当前正则表达式匹配到的子字符串。支持若干特殊的替换模式；详见 `String.prototype.replace` 中[将字符串作为替换值](/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replace#将字符串作为替换项)一节。
+    - 如果是函数，它会对每个匹配都调用一次，并将返回值作为替换文本。传给该函数的参数见 `String.prototype.replace` 中[指定一个函数作为替换](/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replace#指定一个函数作为替换)一节。
 
 ### 返回值
 
