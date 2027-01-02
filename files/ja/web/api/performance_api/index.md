@@ -2,7 +2,7 @@
 title: パフォーマンス API
 slug: Web/API/Performance_API
 l10n:
-  sourceCommit: 5b20f5f4265f988f80f513db0e4b35c7e0cd70dc
+  sourceCommit: 0b2661ac2d31bc9b55943989c2e4937423c63aef
 ---
 
 {{DefaultAPISidebar("Performance API")}}{{AvailableInWorkers}}
@@ -17,7 +17,7 @@ l10n:
 
 パフォーマンス項目のほとんどは、何もしなくても記録され、{{domxref("Performance.getEntries()")}} または {{domxref("PerformanceObserver")}} からアクセスできます。例えば、 {{domxref("PerformanceEventTiming")}} の項目は、設定された閾値より時間がかかるイベントに対して記録されます。しかし、パフォーマンス API では {{domxref("PerformanceMark")}} や {{domxref("PerformanceMeasure")}} インターフェイスを使用して、自分自身でカスタムイベントを定義したり記録したりすることも可能です。
 
-主となる {{domxref("Performance")}} インターフェイスは {{domxref("Window.performance", "Window")}} および {{domxref("WorkerGlobalScope.performance", "Worker")}} グローバルスコープの両方にあり、独自のパフォーマンス項目を追加したり、パフォーマンス項目をクリアしたり、パフォーマンス項目を取得したりすることが可能です。
+主となる {{domxref("Performance")}} インターフェイスは {{domxref("Window.performance", "Window")}} および {{domxref("WorkerGlobalScope.performance", "Worker")}} グローバルスコープの両方にあり、独自のパフォーマンス項目を追加したり、パフォーマンス項目をクリアしたり、パフォーマンス項目を取得したりすることが可能です。オーディオワークレットでは代わりに {{domxref("WorkletPerformance")}} インターフェイスを使用します。これは {{domxref("AudioWorkletGlobalScope.performance")}} を通して高精度タイムスタンプを提供するものです。
 
 このインターフェイスでは、さまざまな種類のパフォーマンス項目が記録されるときに、それを待ち受けするために使用することができます。
 
@@ -31,19 +31,23 @@ l10n:
 
 - {{domxref("EventCounts")}}
   - : {{domxref("performance.eventCounts")}} によって返される、イベント種別毎に発送されたイベント数を保持する読み取り専用のマップです。
+- {{domxref("InteractionContentfulPaint")}} {{Experimental_Inline}}
+  - : インタラクションに起因する{{glossary("contentful paint", "コンテンツフルペイント")}}のレンダリング時刻を測定します。
 - {{domxref("LargestContentfulPaint")}}
   - : ビューポート内に表示される最大の画像またはテキストブロックのレンダリング時間を、ページの最初の読み込みを開始した時点から記録して測定します。
-- {{domxref("LayoutShift")}}
+- {{domxref("LayoutShift")}} {{Experimental_Inline}}
   - : ページ上の要素の動きに基づいて、ウェブページのレイアウトの安定性に関する調査結果を提供します。
-- {{domxref("LayoutShiftAttribution")}}
-  - : シフトした要素に関するデバッグ情報を提供します。
-- {{domxref("NotRestoredReasonDetails")}}
-  - : ナビゲートされたページが、後方/前方キャッシュ ({{Glossary("bfcache")}}) を使用できない単一の理由を表します。
-- {{domxref("NotRestoredReasons")}}
-  - : ナビゲートされたページが、後方/前方キャッシュ ({{Glossary("bfcache")}}) を使用できない理由を含むレポートデータを提供します。
+- {{domxref("LayoutShiftAttribution")}} {{Experimental_Inline}}
+  - : シフトした要素に関するデバッグ情報を提供します。これは {{domxref("LayoutShift")}} 項目から利用できます。
+- {{domxref("NotRestoredReasonDetails")}} {{Experimental_Inline}}
+  - : ナビゲートされたページが、後方/前方キャッシュ ({{Glossary("bfcache")}}) を使用できない単一の理由を表します。これは {{domxref("NotRestoredReasons")}} 項目から利用できます。
+- {{domxref("NotRestoredReasons")}} {{Experimental_Inline}}
+  - : ナビゲートされたページが、後方/前方キャッシュ ({{Glossary("bfcache")}}) を使用できない理由を含むレポートデータを提供します。これは {{domxref("PerformanceNavigationTiming")}} 項目から利用できます。
 - {{domxref("Performance")}}
   - : パフォーマンス測定にアクセスするためのメインインターフェイスです。ウィンドウとワーカーのコンテキストで {{domxref("Window.performance")}} または {{domxref("WorkerGlobalScope.performance")}} を使用することで利用することができます。
-- {{domxref("PerformanceElementTiming")}}
+- {{domxref("PerformanceContainerTiming")}} {{Experimental_Inline}}
+  - : 複数の要素を含む特定のコンテナーのレンダリングタイムスタンプを測定します。
+- {{domxref("PerformanceElementTiming")}} {{Experimental_Inline}}
   - : 特定の要素のレンダリングタイムスタンプを測定します。
 - {{domxref("PerformanceEntry")}}
   - : 単一のパフォーマンス指標をカプセル化したパフォーマンスタイムライン上の項目です。すべてのパフォーマンス指標はこのインターフェイスを継承します。
@@ -67,14 +71,18 @@ l10n:
   - : ウェブページ構築時のレンダリング処理を測定します。
 - {{domxref("PerformanceResourceTiming")}}
   - : 画像、スクリプト、フェッチ呼び出しなどのリソースのリダイレクト開始・終了時刻、フェッチ開始時刻、 DNS ルックアップ開始・終了時刻、レスポンス開始・終了時刻などのネットワーク負荷の指標を測定します。
-- {{domxref("PerformanceScriptTiming")}}
+- {{domxref("PerformanceScriptTiming")}} {{Experimental_Inline}}
   - : [長時間アニメーションフレーム (LoAF)](/ja/docs/Web/API/Performance_API/Long_animation_frame_timing#what_is_a_long_animation_frame) の発生原因となる個々のスクリプトに関する指標を提供します。
 - {{domxref("PerformanceServerTiming")}}
-  - : HTTP の {{HTTPHeader("Server-Timing")}} ヘッダーのレスポンスで送られてくるサーバー指標を示します。
-- {{domxref("TaskAttributionTiming")}}
-  - : タスクの種類と、長時間のタスクを担当するコンテナーを特定します。
+  - : レスポンスの {{HTTPHeader("Server-Timing")}} HTTP ヘッダーで送られてくるサーバー指標を示します。これは {{domxref("PerformanceNavigationTiming")}} 項目と {{domxref("PerformanceResourceTiming")}} 項目から利用できます。
+- {{domxref("PerformanceSoftNavigation")}} {{Experimental_Inline}}
+  - : {{glossary("Soft Navigation", "ソフトナビゲーション")}}が発生した時点を測定します。
+- {{domxref("TaskAttributionTiming")}} {{Experimental_Inline}}
+  - : タスクの種類と、{{glossary("long task")}}を担当するコンテナーを特定します。これは {{domxref("PerformanceLongTaskTiming")}} 項目から利用できます。
 - {{domxref("VisibilityStateEntry")}}
   - : ページの可視状態が変化した時点を測定します。例えば、タブがフォアグラウンドからバックグラウンド、またはその逆に切り替わった時点です。
+- {{domxref("WorkletPerformance")}} {{Experimental_Inline}}
+  - : オーディオワークレット内で実行されるコードに高精度タイムスタンプを提供します。これは {{domxref("AudioWorkletGlobalScope.performance")}} を通して利用できます。
 
 ## ガイド
 
