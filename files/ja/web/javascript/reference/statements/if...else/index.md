@@ -2,7 +2,7 @@
 title: if...else
 slug: Web/JavaScript/Reference/Statements/if...else
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`if...else`** 文は、指定された条件が{{Glossary("truthy", "真値")}}ならば文を実行します。条件が{{Glossary("falsy", "偽値")}}なら、オプションの `else` 節にあるもう一方の文を実行します。
@@ -59,6 +59,8 @@ else if (condition3)
 else
   statementN
 ```
+
+条件は順番に評価され、いずれかが `true` と評価されると、対応する文が実行され、それ以降の `else if` 節はスキップされます。
 
 これがどのように動作するか理解するために、ネストが適切にインデントされていたらどのように見えるかを示します。
 
@@ -122,7 +124,9 @@ function checkValue(a, b) {
 }
 ```
 
-プリミティブの論理値である `true` および `false` を {{jsxref("Boolean")}} オブジェクトの真性や偽性と混同しないでください。 `false`, `undefined`, `null`, `0`, `-0`, `NaN`, 空文字列 (`""`) のいずれでもない値、および任意のオブジェクトは（`false` の値を持つ Boolean オブジェクトを含め）、条件として使用されたときに{{Glossary("truthy", "真値")}}と解釈されます。例えば以下のような場合です。
+プリミティブの論理値である `true` および `false` を、{{jsxref("Boolean")}} オブジェクトの真値性や偽値性と混同しないでください。`false`、`undefined`、`null`、`0`、`-0`、`0n`、`NaN`、空文字列 (`""`) のいずれでもない値は、条件として使用されると{{Glossary("truthy", "真値")}}と解釈されます。これには、値が `false` の Boolean オブジェクトを含むすべてのオブジェクトが含まれます。
+
+例えば以下のような場合です。
 
 ```js
 const b = new Boolean(false);

@@ -307,7 +307,7 @@ void clearData(
 
 ### getData()
 
-Récupère les données du type spécifié, ou une chaîne vide si les données de ce type n'existe pas ou le transfert de données ne contient aucune donnée.
+Récupère les données du type spécifié, ou une chaîne de caractères vide si les données de ce type n'existe pas ou le transfert de données ne contient aucune donnée.
 
 Une erreur de sécurité se produira si vous tentez de récupérer des données lors d'un glisser qui a été spécifié à partir d'un domaine différent ou auquel l'appelant n'a pas accès. Ces données ne seront disponibles qu'à l'issue du déposer au cours d'un événement drop.
 
@@ -441,7 +441,7 @@ void mozSetDataAt(
 
 ### mozTypesAt()
 
-Contient une liste des types de format des données qui sont stockées pour un élément à l'index spécifié. Si l'index n'est pas dans compris entre 0 et le nombre d'éléments moins un, une liste de chaîne vide est retournée.
+Contient une liste des types de format des données qui sont stockées pour un élément à l'index spécifié. Si l'index n'est pas dans compris entre 0 et le nombre d'éléments moins un, une liste de chaîne de caractères vide est retournée.
 
 > [!NOTE]
 > Cette méthode est spécifique à Gecko.

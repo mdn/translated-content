@@ -2,7 +2,7 @@
 title: <polyline>
 slug: Web/SVG/Reference/Element/polyline
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<polyline>`** は [SVG](/ja/docs/Web/SVG) の要素で、複数の点を結ぶ直線を作成する SVG の基本図形です。一般的に `polyline` は開いた図形を作成するために用いられます。最後の点は最初の点に接続されている必要はないからです。閉じた図形については {{SVGElement("polygon")}} 要素を参照してください。
@@ -13,12 +13,23 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
+
 - {{SVGAttr('points')}}
   - : この属性は、連続線を描画するのに必要な点（x,y の絶対座標の組）のリストを定義します。
     _値の型_: [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number)+; _デフォルト値_: `""`; _アニメーション_: **可**
 - {{SVGAttr("pathLength")}}
   - : この属性は、パスの全長をユーザー単位で指定します。
-    _値の型_: [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: _なし_; _アニメーション_: **可**
+    _値の型_: [**\<number>**](/ja/docs/Web/SVG/Guides/Content_type#number); _デフォルト値_: なし; _アニメーション_: **可**
 
 ## DOM インターフェイス
 

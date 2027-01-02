@@ -3,12 +3,12 @@ title: En-tête Integrity-Policy
 short-title: Integrity-Policy
 slug: Web/HTTP/Reference/Headers/Integrity-Policy
 l10n:
-  sourceCommit: 6720d579bd658f02c56363805e97e69f93dc79f1
+  sourceCommit: ea7722e995404f47bfaa0d7d0c011472d85aa972
 ---
 
 {{Glossary("response header", "L'en-tête de réponse")}} HTTP **`Integrity-Policy`** permet aux administrateur·ice·s de site web de s'assurer que toutes les ressources chargées par l'agent utilisateur (d'un certain type) bénéficient des garanties de [l'intégrité des sous-ressources](/fr/docs/Web/Security/Defenses/Subresource_Integrity).
 
-Lorsqu'il est défini, l'agent utilisateur bloquera les requêtes sur les [destinations de requête](#blocked-destinations) définies qui omettent les métadonnées d'intégrité, et bloquera également les requêtes en mode [no-cors](/fr/docs/Web/API/Request/mode#no-cors) avant même qu'elles ne soient effectuées.
+Lorsqu'il est défini, l'agent utilisateur bloque les requêtes sur les [destinations de requête](#blocked-destinations) définies qui omettent les métadonnées d'intégrité, et bloque également les requêtes en mode [no-cors](/fr/docs/Web/API/Request/mode#no-cors) avant même qu'elles ne soient effectuées.
 
 Ceci aide à se prémunir contre la manipulation de contenu des sous-ressources récupérées.
 
@@ -51,7 +51,7 @@ Les valeurs de l'en-tête sont définies comme des dictionnaires de champs struc
         Comme il s'agit de la valeur par défaut et de la seule valeur, omettre `sources` équivaut à définir `sources=(inline)`.
 
 - `endpoints` {{Optional_Inline}}
-  - : Une liste de [noms de points de terminaison de rapport](/fr/docs/Web/HTTP/Reference/Headers/Reporting-Endpoints#endpoint) qui indiquent où les rapports seront envoyés.
+  - : Une liste de [noms de points de terminaison de rapport](/fr/docs/Web/HTTP/Reference/Headers/Reporting-Endpoints#endpoint) qui indiquent où les rapports sont envoyés.
     Les points de terminaison de rapport doivent être définis dans un en-tête {{HTTPHeader("Reporting-Endpoints")}}.
 
 ## Exemples
@@ -67,19 +67,23 @@ Reporting-Endpoints: integrity-endpoint="https://example.com/integrity", backup-
 Integrity-Policy: blocked-destinations=(script), endpoints=(integrity-endpoint backup-integrity-endpoint)
 ```
 
-La [charge utile du rapport](/fr/docs/Web/API/Reporting_API#points_de_terminaison_du_serveur_de_rapports) pourrait ressembler à ceci.
+La [charge utile du rapport](/fr/docs/Web/API/Reporting_API#points_de_terminaison_du_serveur_de_rapports) peut ressembler à ceci.
 
 ```json
-{
-  "type": "integrity-violation",
-  "url": "https://example.com",
-  "body": {
-    "documentURL": "https://example.com",
-    "blockedURL": "https://example.com/main.js",
-    "destination": "script",
-    "reportOnly": false
+[
+  {
+    "age": 176279,
+    "type": "integrity-violation",
+    "url": "https://example.com",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+    "body": {
+      "documentURL": "https://example.com",
+      "blockedURL": "https://example.com/main.js",
+      "destination": "script",
+      "reportOnly": false
+    }
   }
-}
+]
 ```
 
 ## Spécifications

@@ -1,8 +1,9 @@
 ---
-title: aria-readonly
+title: "ARIA: aria-readonly 属性"
+short-title: aria-readonly
 slug: Web/Accessibility/ARIA/Reference/Attributes/aria-readonly
 l10n:
-  sourceCommit: 914aed57175ede3f47784029e620d51b92b7bce2
+  sourceCommit: 96758f3d8ce1e5fbd9d58053bdef103eec1de108
 ---
 
 `aria-readonly` 属性は、要素が編集はできないが、それ以外の操作は可能であることを示します。
@@ -19,7 +20,7 @@ l10n:
 - スプレッドシートの行ヘッダーと列ヘッダー。
 - ショッピングカート内の合計金額。
 
-変更不可能な値がフォーカスを受け取れないようにする場合は、代わりに [`aria-disabled`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled) を使用します。
+要素が操作に利用できない場合は、代わりに [`aria-disabled`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled) を使用します。
 
 > [!NOTE]
 > セマンティック HTML フォームコントロールを使用する場合、`readonly` 属性を設定すると、`aria-readonly="true"` を含める必要はありません。
@@ -27,14 +28,14 @@ l10n:
 > [!NOTE]
 > `<input type="checkbox">` の値は編集できないため、`readonly` は関係ありません。ただし、`role="checkbox"` でチェックボックスを作成する場合は、`aria-readonly` 属性がサポートされます。
 
-## 価
+## 値
 
 - `true`
   - : 要素は読み取り専用です。
 - `false` (既定値)
   - : 要素は読み取り専用ではありません。
 
-## 関連インターフェイス
+## 関連するインターフェイス
 
 - {{domxref("Element.ariaReadOnly")}}
   - : {{domxref("Element")}} インターフェイスの一部である [`ariaReadOnly`](/ja/docs/Web/API/Element/ariaReadOnly) プロパティは、`aria-readonly` 属性の値を反映します。

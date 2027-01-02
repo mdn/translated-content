@@ -10,7 +10,7 @@ l10n:
 
 La propriété **`label`** de l'interface {{DOMxRef("HTMLOptionElement")}} représente le texte affiché pour une option dans un élément HTML {{HTMLElement("select")}} ou comme partie d'une liste de suggestions dans un élément HTML {{HTMLElement("datalist")}}. Elle reflète l'attribut HTML [`label`](/fr/docs/Web/HTML/Reference/Elements/option#label) de l'élément {{HTMLElement("option")}}.
 
-Si l'attribut est omis ou une chaîne vide, la propriété `label` retourne le contenu {{DOMxRef("HTMLOptionElement.text", "text")}} de l'élément.
+Si l'attribut est omis ou une chaîne de caractères vide, la propriété `label` retourne le contenu {{DOMxRef("HTMLOptionElement.text", "text")}} de l'élément.
 
 ## Valeur
 

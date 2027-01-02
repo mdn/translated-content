@@ -368,7 +368,7 @@ Des bibliothèques existent actuellement pour les formats suivants:
 - Vorbis: [vorbis.js](https://github.com/audiocogs/vorbis.js)
 
 > [!NOTE]
-> Sur AudioCogs, vous pouvez [essayer quelques démos](http://audiocogs.org/codecs/); Audiocogs fournit également un Framework, [Aurora.js](http://audiocogs.org/codecs/), qui est destiné à vous aider à créer vos propres codecs en JavaScript.
+> Sur AudioCogs, vous pouvez [essayer quelques démos](http://audiocogs.org/codecs/); Audiocogs fournit également un cadriciel, [Aurora.js](http://audiocogs.org/codecs/), qui est destiné à vous aider à créer vos propres codecs en JavaScript.
 
 ## Tutoriels
 

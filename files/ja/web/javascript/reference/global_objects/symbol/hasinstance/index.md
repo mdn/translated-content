@@ -31,7 +31,7 @@ console.log([] instanceof Array1);
 
 `instanceof` 演算子は、`object instanceof constructor` の返値を計算するために以下のアルゴリズムを使用します。
 
-1. `constructor` に `[Symbol.hasInstance]()` メソッドがあった場合、`object` を最初のオブジェクトとして呼び出し、結果を[論理値に変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean##論理値への型強制)して返します。`constructor` がオブジェクトでない場合、または `constructor[Symbol.hasInstance]` が `null`、`undefined`、関数のいずれでもでない場合、{{jsxref("TypeError")}} が発生します。
+1. `constructor` に `[Symbol.hasInstance]()` メソッドがあった場合、`object` を最初の引数として呼び出し、結果を[論理値に変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)して返します。`constructor` がオブジェクトでない場合、または `constructor[Symbol.hasInstance]` が `null`、`undefined`、関数のいずれでもない場合、{{jsxref("TypeError")}} が発生します。
 2. それ以外の場合、`constructor` に `[Symbol.hasInstance]()` メソッドがない場合（`constructor[Symbol.hasInstance]` が `null` または `undefined`）、 [`Function.prototype[Symbol.hasInstance]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/Symbol.hasInstance) と同じアルゴリズムを使用して結果を決定します。`constructor` が関数でない場合、{{jsxref("TypeError")}} が発生します。
 
 Because all functions inherit from `Function.prototype` by default, most of the time, the [`Function.prototype[Symbol.hasInstance]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Function/Symbol.hasInstance) method specifies the behavior of `instanceof` when the right-hand side is a function.

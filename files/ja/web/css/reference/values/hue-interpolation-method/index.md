@@ -1,20 +1,31 @@
 ---
-title: CSS `<hue-interpolation-method>` データ型
+title: "`<hue-interpolation-method>` データ型"
 short-title: <hue-interpolation-method>
 slug: Web/CSS/Reference/Values/hue-interpolation-method
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: 42994d9657fd9771d5c45579521d947ba5babc05
 ---
 
-**`<hue-interpolation-method>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、 {{cssxref("hue")}} 値間の補間に用いるアルゴリズムを表します。
-補間方法は、色相環に基づいて 2 つの色相値の中間点を探す方法を指定します。
-これは {{CSSXref("&lt;color-interpolation-method&gt;")}} データ型の成分として使用します。
+**`<hue-interpolation-method>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、{{cssxref("hue")}} 値間の補間に用いるアルゴリズムを表します。
 
-`<hue>` 値を補間する場合、色相補間アルゴリズムは [`shorter`](#shorter) がデフォルト値です。
+## 関連するプロパティと関数
+
+このデータ型は、次の CSS プロパティの値として使用できます。
+
+- {{cssxref("color-interpolation")}}
+
+また、次の CSS 関数の引数としても使用できます。
+
+- {{cssxref("color-mix()")}}
+- {{cssxref("conic-gradient()")}}
+- {{cssxref("linear-gradient()")}}
+- {{cssxref("font-palette/palette-mix","palette-mix()")}}
+- {{cssxref("radial-gradient()")}}
+- {{cssxref("repeating-conic-gradient()")}}
+- {{cssxref("repeating-linear-gradient()")}}
+- {{cssxref("repeating-radial-gradient()")}}
 
 ## 構文
-
-`<hue-interpolation-method>` 値は色相補間アルゴリズムの名前にリテラルトークン `hue` が続くものです。
 
 ```plain
 shorter hue
@@ -25,57 +36,87 @@ decreasing hue
 
 ### 値
 
-任意の色相角の組は{{Glossary("color wheel", "色相環")}}上の 2 つの半径に対応し、円周を補間可能な 2 つの弧に切り分けます。どちらの弧も最初の半径で始まり 2 つ目の半径で終わりますが、一方は時計回りに、もう一方は反時計回りに進みます。
+このデータ型は、色相補間アルゴリズムの名前の後にリテラルトークン `hue` を続けて指定します。値は次のとおりです。
+
+- `shorter hue`
+  - : 短い方の弧を使用します。これがデフォルトです。
+
+- `longer hue`
+  - : 長い方の弧を使用します。
+
+- `increasing hue`
+  - : 時計回りの弧を使用します。
+
+- `decreasing hue`
+  - : 反時計回りの弧を使用します。
+
+## 解説
+
+`<hue-interpolation-method>` データ型は、{{cssxref("hue")}} 値間の補間に用いるアルゴリズムを指定します。補間方法は、色相環に基づいて 2 つの色相値の中間点を探す方法を指定します。
+これは {{CSSXref("&lt;color-interpolation-method&gt;")}} データ型の成分として使用します。
+
+`<hue-interpolation-method>` 値は、色相補間アルゴリズム名（`longer`、`shorter`、`increasing`、`decreasing` のいずれか）の後にリテラルトークン `hue` を続けて指定します。`<hue>` 値を補間する場合、色相補間アルゴリズムは [`shorter`](#shorter-hue) がデフォルトです。
+
+### 色相アルゴリズム
+
+任意の色相角の組は{{Glossary("color wheel", "色相環")}}上の 2 つの半径に対応し、円周を補間可能な 2 つの弧に切り分けます。どちらの弧も最初の半径で始まり、2 つ目の半径で終わりますが、一方は時計回りに、もう一方は反時計回りに進みます。
+
+範囲 `[0deg, 360deg)` に正規化した色相角 `θ1` と `θ2` の組に対して、`θ1` から `θ2` への補間にどの弧を使用するかを決めるアルゴリズムが 4 つあります。
 
 > [!NOTE]
-> 以下の説明と図は、色相角が時計回りに増加する色相環に基づいています。角度の増加が反時計回りの操作になる色相環があることに注意してください。
+> 以下の説明と図は、色相角が時計回りに増加する色相環に基づいています。角度の増加が反時計回りになる色相環もあることに注意してください。
 
-色相角 `θ1` と `θ2` のペアは範囲 `[0deg, 360deg)` に正規化され、 `θ1` から `θ2` への補間時にどの円弧を使用するかを決定するアルゴリズムが 4 つあります。
+#### `shorter hue`
 
-- `shorter`
-  - : 短い方の弧を使用します。 2 つの角が一致すると、弧は単一の点に収れんします。両方の円弧の長さが同じ場合は次のようになります。
-    - `θ1 < θ2` の場合は、時計回りの弧を使用します。
-    - `θ1 > θ2` の場合は、反時計回りの弧を使用します。
+`shorter hue` が指定された場合、またはデフォルトで選択された場合は、短い方の弧を使用します。この場合、2 つの半径が一致すると、弧は一点に収れんします。2 つの弧の長さが同じ場合は、次のようになります。
 
-    | `θ1 = 45deg`, `θ2 = 135deg`                                   | `θ1 = 135deg`, `θ2 = 45deg`                                   |
-    | ------------------------------------------------------------- | ------------------------------------------------------------- |
-    | ![θ1 = 45deg と θ2 = 135deg の短い方](shorter_increasing.png) | ![θ1 = 135deg と θ2 = 45deg の短い方](shorter_decreasing.png) |
+- `θ1 < θ2` の場合は、時計回りの弧を使用します。
 
-- `longer`
-  - : 長い方の弧を使用します。 2 つの角が一致した場合は次のようになります。
-    - `θ1 ≤ θ2`の場合、弧は時計回りの方向で全周となります。
-    - `θ1 > θ2` の場合、弧は反時計回りの方向で全周となります。
+- `θ1 > θ2` の場合は、反時計回りの弧を使用します。
 
-    両方の弧の長さが同じである場合は次のようになります。
-    - `θ1 < θ2` の場合は、時計回りの弧を使用します。
-    - `θ1 > θ2` の場合は、反時計回りの弧を使用します。
+| `θ1 = 45deg`, `θ2 = 135deg`                                 | `θ1 = 135deg`, `θ2 = 45deg`                                 |
+| ----------------------------------------------------------- | ----------------------------------------------------------- |
+| ![shorter、θ1 = 45deg、θ2 = 135deg](shorter_increasing.png) | ![shorter、θ1 = 135deg、θ2 = 45deg](shorter_decreasing.png) |
 
-    | `θ1 = 45deg`, `θ2 = 135deg`                                  | `θ1 = 135deg`, `θ2 = 45deg`                                  |
-    | ------------------------------------------------------------ | ------------------------------------------------------------ |
-    | ![θ1 = 45deg と θ2 = 135deg の長い方](longer_decreasing.png) | ![θ1 = 135deg と θ2 = 45deg の長い方](longer_increasing.png) |
+#### `longer hue`
 
-- `increasing`
-  - : 時計回りの弧を使用します。 2 つの角が一致すると、弧は単一の点に収れんします。
+`longer hue` が指定された場合は、長い方の弧を使用します。この場合、2 つの半径が一致し、`θ1 > θ2` であれば、弧は反時計回りに全周します。
 
-    | `θ1 = 45deg`, `θ2 = 135deg`                                     | `θ1 = 135deg`, `θ2 = 45deg`                                    |
-    | --------------------------------------------------------------- | -------------------------------------------------------------- |
-    | ![θ1 = 45deg から θ2 = 135deg への増加](shorter_increasing.png) | ![θ1 = 135deg から θ2 = 45deg への増加](longer_increasing.png) |
+2 つの弧の長さが同じ場合は、次のようになります。
 
-- `decreasing`
-  - : 反時計回りの弧を使用します。 2 つの角が一致すると、弧は単一の点に収れんします。
+- `θ1 < θ2` の場合は、時計回りの弧を使用します。
+- `θ1 > θ2` の場合は、反時計回りの弧を使用します。
 
-    | `θ1 = 45deg`, `θ2 = 135deg`                                    | `θ1 = 135deg`, `θ2 = 45deg`                                     |
-    | -------------------------------------------------------------- | --------------------------------------------------------------- |
-    | ![θ1 = 45deg から θ2 = 135deg への減少](longer_decreasing.png) | ![θ1 = 135deg から θ2 = 45deg への減少](shorter_decreasing.png) |
+| `θ1 = 45deg`, `θ2 = 135deg`                               | `θ1 = 135deg`, `θ2 = 45deg`                               |
+| --------------------------------------------------------- | --------------------------------------------------------- |
+| ![longer、θ1 = 45deg、θ2 = 135deg](longer_decreasing.png) | ![longer、θ1 = 135deg、θ2 = 45deg](longer_increasing.png) |
 
-選べる弧が 2 つしかないため、これらのアルゴリズムはある状況下では対等です。特に次の場合です。
+#### `increasing hue`
 
-- `0deg < θ2 - θ1 < 180deg` または `θ2 - θ1 < -180deg` ならば、 `shorter` と `increasing` は等価で、`longer` と `decreasing` は等価です。
+`increasing hue` が指定された場合は、時計回りの弧を使用します。この場合、2 つの半径が一致すると、弧は一点に収れんします。
+
+| `θ1 = 45deg`, `θ2 = 135deg`                                    | `θ1 = 135deg`, `θ2 = 45deg`                                   |
+| -------------------------------------------------------------- | ------------------------------------------------------------- |
+| ![increasing、θ1 = 45deg、θ2 = 135deg](shorter_increasing.png) | ![increasing、θ1 = 135deg、θ2 = 45deg](longer_increasing.png) |
+
+#### `decreasing hue`
+
+`decreasing hue` が指定された場合は、反時計回りの弧を使用します。この場合、2 つの半径が一致すると、弧は一点に収れんします。
+
+| `θ1 = 45deg`, `θ2 = 135deg`                                   | `θ1 = 135deg`, `θ2 = 45deg`                                    |
+| ------------------------------------------------------------- | -------------------------------------------------------------- |
+| ![decreasing、θ1 = 45deg、θ2 = 135deg](longer_decreasing.png) | ![decreasing、θ1 = 135deg、θ2 = 45deg](shorter_decreasing.png) |
+
+### アルゴリズム間の等価性
+
+選べる弧が 2 つしかないため、これらのアルゴリズムはある状況下では互いに等価です。具体的には次のとおりです。
+
+- `0deg < θ2 - θ1 < 180deg` または `θ2 - θ1 < -180deg` ならば、`shorter` と `increasing` は等価で、`longer` と `decreasing` は等価です。
 - `-180deg < θ2 - θ1 < 0deg` または `θ2 - θ1 > 180deg` ならば、`shorter` と `decreasing` は等価で、`longer` と `increasing` は等価です。
 
-`increasing` と `decreasing` の特筆すべき特性は、トランジションやアニメーション中に色相角の差が `180deg` を通って変化したとき、 `shorter` と `longer` のように弧が反対側にならないことです。
+`increasing` と `decreasing` の特筆すべき特性は、トランジションやアニメーション中に色相角の差が `180deg` を通過しても、`shorter` や `longer` のように弧が反対側に切り替わらないことです。
 
-### 形式文法
+## 形式文法
 
 {{CSSSyntax}}
 
@@ -83,7 +124,7 @@ decreasing hue
 
 ### 色相補間アルゴリズムの比較
 
-次の例は、 {{CSSXref("gradient/linear-gradient", "linear-gradient()")}} で様々な色相補間アルゴリズムを使用した場合の効果を示しています。
+次の例は、{{CSSXref("gradient/linear-gradient", "linear-gradient()")}} でさまざまな色相補間アルゴリズムを使用した場合の効果を示しています。
 
 #### HTML
 
@@ -92,22 +133,22 @@ decreasing hue
   <p>HSL</p>
 </div>
 <div class="hsl-increasing">
-  <p>HSL increasing</p>
+  <p>HSL（色相増加）</p>
 </div>
 <div class="hsl-decreasing">
-  <p>HSL decreasing</p>
+  <p>HSL（色相減少）</p>
 </div>
 <div class="hsl-shorter">
-  <p>HSL shorter</p>
+  <p>HSL（短い方の弧）</p>
 </div>
 <div class="hsl-longer">
-  <p>HSL longer</p>
+  <p>HSL（長い方の弧）</p>
 </div>
 <div class="hsl-named">
-  <p>HSL named</p>
+  <p>HSL（色名）</p>
 </div>
 <div class="hsl-named-longer">
-  <p>HSL named (longer)</p>
+  <p>HSL（色名、長い方の弧）</p>
 </div>
 ```
 
@@ -125,7 +166,7 @@ p {
   margin: 6px;
 }
 
-/* Fallback styles */
+/* 代替スタイル */
 .hsl,
 .hsl-shorter,
 .hsl-named {
@@ -220,7 +261,7 @@ p {
 
 #### 結果
 
-{{EmbedLiveSample("comparing_hue_interpolation_methods", "100%", 500)}}
+{{EmbedLiveSample("色相補間アルゴリズムの比較", "100%", 500)}}
 
 ## 仕様書
 

@@ -3,7 +3,7 @@ title: String.raw()
 short-title: raw()
 slug: Web/JavaScript/Reference/Global_Objects/String/raw
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`String.raw()`** 静的メソッドは、[テンプレートリテラル](/ja/docs/Web/JavaScript/Reference/Template_literals)のためのタグ関数です。この関数は Python の文字列リテラルの `r` 接頭辞や C# の文字列リテラルの `@` 接頭辞に似ています。この関数は、テンプレートリテラルの生の文字列形式を取得するために使用されます。つまり、置換（`${foo}` など）は行われますが、エスケープ（`\n` など）は実行されません。
@@ -45,11 +45,11 @@ String.raw`templateString`
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : 第 1 引数に `raw` プロパティが含まれていなかったり、`raw` プロパティが `undefined` または `null` 出会ったりした場合に発生します。
+  - : 第一引数に `raw` プロパティが含まれていなかったり、`raw` プロパティが `undefined` または `null` であったりした場合に発生します。
 
 ## 解説
 
-ほとんどの場合、`String.raw()` はテンプレートリテラルとともに使用されます。前述の最初の構文は、滅多に使用されません。JavaScript エンジンが（他の[タグ関数](/ja/docs/Web/JavaScript/Reference/Template_literals#タグ付きテンプレート)のように）適切な引数で呼び出すからです。
+ほとんどの場合、`String.raw()` はテンプレートリテラルとともに使用されます。前述の最初の構文は、めったに使用されません。JavaScript エンジンが（他の[タグ関数](/ja/docs/Web/JavaScript/Reference/Template_literals#タグ付きテンプレート)のように）適切な引数で呼び出すからです。
 
 `String.raw()` はテンプレートリテラルの唯一の組み込みタグ関数です。既定のテンプレート関数のように動作し、連結を行います。通常の JavaScript コードで再実装することができます。
 
@@ -81,6 +81,43 @@ String.raw`Hi\n${name}!`;
 
 String.raw`Hi \${name}!`;
 // 'Hi \\${name}!' です。ドル記号がエスケープされます。補間は行われません。
+```
+
+### テンプレートリテラル構文を含む生文字列
+
+`String.raw` は関数であるため、逆引用符を区切り記号、置換を示す `${` などの基本的なテンプレートリテラル構文を回避することはできません。これらの文字を出力文字列に含めたい場合は、バックスラッシュでエスケープする必要があります。ただし、`String.raw` は生文字列を出力するため、バックスラッシュは出力に保持されます。
+
+```js
+String.raw`Hi \${name}!`;
+// 'Hi \\${name}!' です。ドル記号がエスケープされ、補間は行われません。
+// ただし、バックスラッシュは出力文字列に残ります。
+
+String.raw`This is a backtick: \``;
+// 'This is a backtick: \\`' です。バックスラッシュは残ります。
+
+String.raw`A trailing backslash: \\`;
+// 'A trailing backslash: \\\\' です。両方のバックスラッシュが残ります。
+// 単一のバックスラッシュを末尾で使用すると、終了する逆引用符がエスケープされ、
+// 後続のコードが文字列に含まれます。
+```
+
+これを回避するには、置換を使用してこれらの文字を挿入できます。
+
+```js
+String.raw`Hi ${"$"}{name}!`;
+// 'Hi ${name}!' です。置換によりドル記号 1 個が挿入されます。
+String.raw`This is a backtick: ${"`"}`;
+// 'This is a backtick: `' です。置換により逆引用符 1 個が挿入されます。
+String.raw`A trailing backslash: ${"\\"}`;
+// 'A trailing backslash: \\' です。置換によりバックスラッシュ 1 個が挿入されます。
+```
+
+これは、`String.raw` が生文字列と置換を連結するだけなので機能します。一般に残念なことに、テンプレートリテラルタグがエスケープされていないテンプレートリテラル構文を含む生文字列を受け取る方法はありません。
+
+```js
+function tag(strings) {
+  console.log(strings.raw[0]); // エスケープされていない `${` や逆引用符は含まれません
+}
 ```
 
 ### String.raw と RegExp の使用
@@ -144,7 +181,7 @@ const doc = html`<canvas>\n</canvas>`;
 // "<canvas>\\n</canvas>"
 ```
 
-タグが純粋にマークアップのためのもので、リテラルの値を変更しないような「純粋な識別タグ」では、これは望むものではないかもしれません。 この場合、カスタムタグを作成し、"cooked"（つまり、エスケープシーケンスが処理されたｓ）リテラル配列を `String.raw` に渡して、生の文字列であるかのように見せかけることができます。
+タグが純粋にマークアップのためのもので、リテラルの値を変更しないような「純粋な識別タグ」では、これは望むものではないかもしれません。この場合、カスタムタグを作成し、"cooked"（つまり、エスケープシーケンスが処理された）リテラル配列を `String.raw` に渡して、生の文字列であるかのように見せかけることができます。
 
 ```js-nolint
 const html = (strings, ...values) => String.raw({ raw: strings }, ...values);
@@ -169,7 +206,7 @@ String.raw({ raw: "test" }, 0, 1, 2); // 't0e1s2t'
 
 ## 関連情報
 
-- [`String.raw` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.raw` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.raw` のポリフィル](https://www.npmjs.com/package/string.raw)
 - [テンプレートリテラル](/ja/docs/Web/JavaScript/Reference/Template_literals)
 - {{jsxref("String")}}

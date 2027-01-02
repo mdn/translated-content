@@ -1,55 +1,50 @@
 ---
 title: <mover>
 slug: Web/MathML/Reference/Element/mover
-original_slug: Web/MathML/Element/mover
+l10n:
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
-{{MathMLRef}}
-
-MathML の `<mover>` 要素はアクセントかリミットを上に載せるために使われます。構文は次の通りです： `<mover> base overscript </mover>`
-訳注：アクセントは例えばドットやハットなどの記号です。リミットとは，定積分の区間の端点などのことです。
-overscript には定着した訳語がないようです。superscript（上付き）が肩に付く添字であるのに対し，overscript は真上に付く添字です。そのまま「オーバースクリプト」と書くことにします。
+**`<mover>`** は [MathML](/ja/docs/Web/MathML) の要素で、式の上にアクセントまたはリミットを付けるために使用します。構文は `<mover> 基数 真上付き文字 </mover>` です。
 
 ## 属性
 
-- accent
-  - : これが `true` の場合，オーバースクリプトはアクセントであり，本体に近く表示されます。
-    `false`（既定値）の場合，オーバースクリプトは本体の上に載せるリミットです。
-    訳注：既定値は実際にはもう少し複雑で，オーバースクリプトが `<mo>` 要素の場合，その `accent` 属性が既定値となるというルールがあります。詳細は仕様書を参照。また，`accent` 属性の値によって大きさが違って表示される場合もあります。
-- align
-  - : オーバースクリプトの揃え位置。取り得る値は：`left`, `center` および `right`.
-- class, id, style
-  - : Provided for use with [stylesheets](/ja/docs/Web/CSS).
-- href
-  - : Used to set a hyperlink to a specified URI.
-- mathbackground
-  - : The background color. You can use `#rgb`, `#rrggbb` and [HTML color names](/ja/docs/Web/CSS/Reference/Values/color_value#color_keywords).
-- mathcolor
-  - : The text color. You can use `#rgb`, `#rrggbb` and [HTML color names](/ja/docs/Web/CSS/Reference/Values/color_value#color_keywords).
+この要素の属性には、[グローバル MathML 属性](/ja/docs/Web/MathML/Reference/Global_attributes)に加え、以下の属性があります。
+
+- `accent`
+  - : オーバースクリプトをアクセントとして扱うか（本体の近くに大きく描画するか）を示す [`<boolean>`](/ja/docs/Web/MathML/Reference/Values#mathml_固有の型)です。
 
 ## 例
 
-Sample rendering: ![x+y+z](mover.png)
-
-Rendering in your browser: <math><mover accent="true"><mrow><mi>x </mi><mo>+ </mo><mi>y </mi><mo>+ </mo><mi>z </mi></mrow><mo>⏞</mo></mover></math>
-
 ```html
-<math>
+<math display="block">
   <mover accent="true">
     <mrow>
-      <mi> x </mi>
-      <mo> + </mo>
-      <mi> y </mi>
-      <mo> + </mo>
-      <mi> z </mi>
+      <mi>x</mi>
+      <mo>+</mo>
+      <mi>y</mi>
+      <mo>+</mo>
+      <mi>z</mi>
     </mrow>
-    <mo>
-      &#x23DE;
-      <!--TOP CURLY BRACKET-->
-    </mo>
+    <mo>&#x23DE;<!--TOP CURLY BRACKET--></mo>
   </mover>
 </math>
 ```
+
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
+
+## 技術的概要
+
+<table class="properties">
+  <tr>
+    <th scope="row">
+      <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles">暗黙の ARIA ロール</a>
+    </th>
+    <td>
+      なし
+    </td>
+  </tr>
+</table>
 
 ## 仕様書
 
@@ -61,5 +56,5 @@ Rendering in your browser: <math><mover accent="true"><mrow><mi>x </mi><mo>+ </m
 
 ## 関連情報
 
-- {{ MathMLElement("munder") }} (Underscript)
-- {{ MathMLElement("munderover") }} (Underscript-overscript pair)
+- {{ MathMLElement("munder") }} （真下付き）
+- {{ MathMLElement("munderover") }} （真下付きと真上付きの組）

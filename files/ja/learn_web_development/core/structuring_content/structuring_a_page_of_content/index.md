@@ -3,7 +3,7 @@ title: "課題: コンテンツのページの構造化"
 short-title: "課題: バードウォッチングサイト"
 slug: Learn_web_development/Core/Structuring_content/Structuring_a_page_of_content
 l10n:
-  sourceCommit: 5b20f5f4265f988f80f513db0e4b35c7e0cd70dc
+  sourceCommit: e91043ed51d5ae2232912c1ae24bc94ffe254674
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Test_your_skills/Links", "Learn_web_development/Core/Structuring_content/HTML_images", "Learn_web_development/Core/Structuring_content")}}
@@ -192,7 +192,7 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
    }
    ```
 
-後ほど、ページに次の URL を記載する必要があります。
+後で、ページに次の URL を記載する必要があります。
 
 - `dove.png`: [サイトロゴ](https://mdn.github.io/shared-assets/images/examples/learn/birds/dove.png)
 - `favorite-bird-1.jpg`: [最初のサイドバー画像のフルサイズ版](https://mdn.github.io/shared-assets/images/examples/learn/birds/favorite-bird-1.jpg)
@@ -206,12 +206,13 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
 
 ## プロジェクト概要
 
-このプロジェクトでは、あなたの仕事はバードウォッチングのウェブサイトのホームページのコンテンツを取り、それにページレイアウトを適用できるように構造要素を追加することです。同時に、コンテンツにいくつか追加を行う必要があります。
+このプロジェクトでは、あなたの仕事はバードウォッチングのウェブサイトのホームページのコンテンツを取り、それにページレイアウトを適用できるように構造要素を追加することです。
+同時に、コンテンツにいくつか追加を行う必要があります。
 
 ### コンテンツの追加
 
 1. `<h1>` 要素内に、ページにハトのロゴを記載する `<img>` 要素を追加します。代替テキストは空文字列 ("") にします。
-2. "Home", "Get started", "Photos", "Gear", "Forum" のテキストアイテムは、ナビゲーションメニューに変換する必要があります。
+2. 「ホーム」「始めよう」「写真」「ギア」「フォーラム」のテキストアイテムは、ナビゲーションメニューに変換する必要があります。
    1. それらを順序なしリストとしてマークアップしてください。
    2. それぞれのリストアイテムの内部では、テキストを `<a>` 要素で囲み、そのリンク先 URL を `#`（ダミーリンクを作成する）に設定してください。
 3. `<!-- ここに画像をリンク -->` のコメントを除去してください。代わりに「お気に入りの鳥」のサムネイル画像を 4 つ配置します。それぞれの画像には適切な代替テキスト（画像の説明）を記載し、フルサイズ画像へのリンクとなる `<a>` 要素で囲んでください。
@@ -222,7 +223,7 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
 
 1. 最上位のページ見出しとナビゲーションメニューリストを囲むヘッダー。
 2. ナビゲーションメニューリストを囲む追加のラッパー。
-3. 2 つの列を含むメインコンテンツ領域。ウェルカムテキストを含むメインブロックと、画像のサムネイルを含みます。
+3. 2 つの列を含むメインコンテンツ領域。ウェルカムテキストを含むメインの記事と、画像のサムネイルを含むサイドバーです。
 4. 著作権情報とクレジットを含むフッター。
 
 以下に適したラッパーを追加する必要があります。
@@ -230,8 +231,8 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
 - ヘッダー
 - ナビゲーションメニュー
 - メインコンテンツ
-- ウェルカムテキスト
-- 画像サイドバー
+- ウェルカムの記事
+- 画像のサイドバー
 - フッター
 
 ### ページのスタイル設定
@@ -273,7 +274,7 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
         バードウォッチング
         <img
           src="https://mdn.github.io/shared-assets/images/examples/learn/birds/dove.png"
-          alt="単純なハトのロゴ" />
+          alt="" />
       </h1>
 
       <nav>
@@ -292,11 +293,13 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
         <h2>ようこそ</h2>
 
         <p>
-          偽のバードウォッチングサイトへようこそ。もしこれらが本物のサイトであれば、バードウォッチングの初心者から、同様にバードウォッチングを趣味とする仲間とアイディアやコツ、写真を共有したい上級者まで、誰もがバードウォッチングについて学ぶのに理想的な場所となるでしょう。
+          架空のバードウォッチングサイトへようこそ。
+          もしこれらが本物のサイトであれば、バードウォッチングの初心者から、同様にバードウォッチングを趣味とする仲間とアイディアやコツ、写真を共有したい上級者まで、誰もがバードウォッチングについて学ぶのに理想的な場所となるでしょう。
         </p>
 
         <p>
-          だから時間を無駄にしないで！必要なものを取得したら、そのコンピューターの電源を切り、外の大自然へ飛び出しましょう！
+          だから時間を無駄にしないで！
+          必要なものを取得したら、そのコンピューターの電源を切り、外の大自然へ飛び出しましょう！
         </p>
       </article>
 
@@ -307,7 +310,7 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
           href="https://mdn.github.io/shared-assets/images/examples/learn/birds/favorite-bird-1.jpg">
           <img
             src="https://mdn.github.io/shared-assets/images/examples/learn/birds/favorite-bird-1_th.jpg"
-            alt="小さな黒い鳥、黒い爪、長く黒い細い嘴" />
+            alt="小さな黒い鳥、黒い爪、長く黒い細いくちばし" />
         </a>
         <a
           href="https://mdn.github.io/shared-assets/images/examples/learn/birds/favorite-bird-2.jpg">
@@ -319,7 +322,7 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
           href="https://mdn.github.io/shared-assets/images/examples/learn/birds/favorite-bird-3.jpg">
           <img
             src="https://mdn.github.io/shared-assets/images/examples/learn/birds/favorite-bird-3_th.jpg"
-            alt="白い羽根をつけている大型鳥の上半身、とても長く湾曲した細長い淡色の折れ目" />
+            alt="白い羽根をつけている大型鳥の上半身、とても長く湾曲した細長い淡色のくちばし" />
         </a>
         <a
           href="https://mdn.github.io/shared-assets/images/examples/learn/birds/favorite-bird-4.jpg">
@@ -332,7 +335,7 @@ CSS を使用してレイアウトできるようにコンテンツのページ�
 
     <footer>
       <p>
-        この偽のウェブサイト例は CC0 です。このコードのいかなる部分も、ご希望の方法で自由に再利用できます。元の例は Chris Mills によって 2016 年に作成されました。
+        この架空のウェブサイト例は CC0 です。このコードのいかなる部分も、ご希望の方法で自由に再利用できます。元の例は Chris Mills によって 2016 年に作成されました。
       </p>
 
       <p>

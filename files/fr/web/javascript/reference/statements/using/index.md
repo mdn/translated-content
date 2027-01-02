@@ -2,7 +2,7 @@
 title: using
 slug: Web/JavaScript/Reference/Statements/using
 l10n:
-  sourceCommit: 075e089ec955f14ed65dfaa0bf3311051c58f666
+  sourceCommit: 0b0bdf5638d9b1bbff3c1738af61c4ac7fabd1ae
 ---
 
 La déclaration **`using`** déclare des variables locales à portée de bloc qui sont _libérées de façon synchrone_. Comme pour {{JSxRef("Statements/const", "const")}}, les variables déclarées avec `using` doivent être initialisées et ne peuvent pas être réaffectées. La valeur de la variable doit être `null`, `undefined`, ou un objet possédant une méthode [`[Symbol.dispose]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/dispose). Lorsque la variable sort de la portée, la méthode `[Symbol.dispose]()` de l'objet est appelée pour s'assurer que les ressources sont libérées.
@@ -27,13 +27,13 @@ Cette déclaration peut être utilisée&nbsp;:
 - À l'intérieur d'un [bloc](/fr/docs/Web/JavaScript/Reference/Statements/block)
 - À l'intérieur de n'importe quel [corps de fonction](/fr/docs/Web/JavaScript/Reference/Statements/function) ou d'un [bloc d'initialisation statique de classe](/fr/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks)
 - Au niveau supérieur d'un [module](/fr/docs/Web/JavaScript/Guide/Modules)
-- Dans l'initialiseur d'une boucle {{JSxRef("Statements/for", "for")}}, {{JSxRef("Statements/for...of", "for...of")}} ou {{JSxRef("Statements/for-await...of", "for await...of")}}
+- Dans l'initialisation d'une boucle {{JSxRef("Statements/for", "for")}}, {{JSxRef("Statements/for...of", "for...of")}} ou {{JSxRef("Statements/for-await...of", "for await...of")}}
 
 Plus précisément, elle ne peut pas être utilisée&nbsp;:
 
 - Au niveau supérieur d'un script, car les portées de script sont persistantes.
 - Au niveau supérieur d'une instruction {{JSxRef("Statements/switch", "switch")}}.
-- Dans l'initialiseur d'une boucle {{JSxRef("Statements/for...in", "for...in")}}, car la variable de boucle ne peut être qu'une chaîne de caractères ou un symbole.
+- Dans l'initialisation d'une boucle {{JSxRef("Statements/for...in", "for...in")}}, car la variable de boucle ne peut être qu'une chaîne de caractères.
 
 Un `using` déclare une ressource jetable liée à la durée de vie de la portée de la variable (bloc, fonction, module, etc.). Lorsque la portée se termine, la ressource est libérée de façon synchrone. La variable peut valoir `null` ou `undefined`, la ressource peut donc être optionnelle.
 
@@ -83,27 +83,27 @@ La ressource déclarée avec `using` est libérée lors de la sortie du bloc.
 Vous pouvez utiliser `using` dans le corps d'une fonction. Dans ce cas, la ressource est libérée lorsque la fonction termine son exécution, immédiatement avant que la fonction ne retourne.
 
 ```js
-function example() {
+function exemple() {
   using resource = new Resource();
   return resource.getValue();
 }
 ```
 
-Ici, `resource[Symbol.dispose]()` sera appelé après `getValue()`, avant l'exécution de la déclaration `return`.
+Ici, `resource[Symbol.dispose]()` est appelé après `getValue()`, avant l'exécution de la déclaration `return`.
 
 La ressource peut survivre à la déclaration si elle est capturée par une [fermeture](/fr/docs/Web/JavaScript/Guide/Closures)&nbsp;:
 
 ```js
-function example() {
+function exemple() {
   using resource = new Resource();
   return () => resource.getValue();
 }
 ```
 
-Dans ce cas, si vous appelez `example()()`, vous exécuterez toujours `getValue` sur une ressource déjà libérée, car la ressource a été libérée lorsque `example` retourne. Si vous voulez libérer la ressource immédiatement après que la fonction de rappel ait été appelée une fois, considérez ce modèle&nbsp;:
+Dans ce cas, si vous appelez `exemple()()`, vous exécutez toujours `getValue` sur une ressource déjà libérée, car la ressource a été libérée lorsque `exemple` retourne. Si vous voulez libérer la ressource immédiatement après que la fonction de rappel ait été appelée une fois, considérez ce modèle&nbsp;:
 
 ```js
-function example() {
+function exemple() {
   const resource = new Resource();
   return () => {
     using resource2 = resource;
@@ -112,7 +112,7 @@ function example() {
 }
 ```
 
-Ici, nous _aliasons_ une ressource déclarée avec `const` à une ressource déclarée avec `using`, de sorte que la ressource n'est libérée qu'après la fonction de rappel&nbsp;; notez que si celle-ci n'est jamais appelée, la ressource ne sera jamais nettoyée.
+Ici, nous _donnons un alias_ à une ressource déclarée avec `const` à une ressource déclarée avec `using`, de sorte que la ressource n'est libérée qu'après la fonction de rappel&nbsp;; notez que si celle-ci n'est jamais appelée, la ressource n'est jamais nettoyée.
 
 ### `using` dans un module
 
@@ -131,11 +131,11 @@ using resource = new Resource();
 export { resource };
 ```
 
-Cela reste déconseillé, car l'importateur recevra toujours une ressource déjà libérée. Comme pour le problème de la closure, cela prolonge la durée de vie de la valeur au-delà de la portée de la variable.
+Cela reste déconseillé, car l'importateur reçoit toujours une ressource déjà libérée. Comme pour le problème de la closure, cela prolonge la durée de vie de la valeur au-delà de la portée de la variable.
 
 ### `using` avec `for...of`
 
-Vous pouvez utiliser `using` dans l'initialiseur d'une boucle `for...of`. Dans ce cas, la ressource est libérée à chaque itération de la boucle.
+Vous pouvez utiliser `using` dans l'initialisation d'une boucle `for...of`. Dans ce cas, la ressource est libérée à chaque itération de la boucle.
 
 ```js
 const resources = [new Resource(), new Resource(), new Resource()];
@@ -210,9 +210,9 @@ Vous pouvez obtenir la libération automatique des ressources avec `using`, sans
 
 Notez que `_` est un identifiant normal, mais c'est une convention de l'utiliser comme variable «&nbsp;jetable&nbsp;». Pour créer plusieurs variables inutilisées, vous devez utiliser des noms distincts, par exemple en préfixant le nom par `_`.
 
-### Initialisation et zones mortes temporelles
+### Initialisation et zones mortes temporaires
 
-Les variables `using` sont soumises à la même restriction de [zone morte temporelle](/fr/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz) que les variables `let` et `const`. Cela signifie que vous ne pouvez pas accéder à la variable avant son initialisation — la durée de vie valide de la ressource s'étend strictement de son initialisation à la fin de sa portée. Cela permet une gestion des ressources de type RAII.
+Les variables `using` sont envoyées à la même restriction de [zone morte temporaires](/fr/docs/Web/JavaScript/Reference/Statements/let#zone_morte_temporaire_tdz) que les variables `let` et `const`. Cela signifie que vous ne pouvez pas accéder à la variable avant son initialisation — la durée de vie valide de la ressource s'étend strictement de son initialisation à la fin de sa portée. Cela permet une gestion des ressources de type RAII.
 
 ```js
 let useResource;
@@ -244,9 +244,9 @@ try {
 }
 ```
 
-Ceci attrapera correctement l'erreur levée par `handleResource` et l'enregistrera, que `handleResource` lève une erreur ou non, la ressource est libérée avant la sortie du bloc `try`.
+Ceci attrape correctement l'erreur levée par `handleResource` et l'enregistre, que `handleResource` lève une erreur ou non, la ressource est libérée avant la sortie du bloc `try`.
 
-Ici, si vous n'utilisez pas `using`, vous pourriez faire quelque chose comme&nbsp;:
+Ici, si vous n'utilisez pas `using`, vous pouvez faire quelque chose comme&nbsp;:
 
 ```js example-bad
 try {

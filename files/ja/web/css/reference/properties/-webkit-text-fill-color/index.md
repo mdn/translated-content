@@ -1,12 +1,12 @@
 ---
-title: "`-webkit-text-fill-color` プロパティ (CSS)"
+title: "`-webkit-text-fill-color` プロパティ"
 short-title: -webkit-text-fill-color
 slug: Web/CSS/Reference/Properties/-webkit-text-fill-color
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-**`-webkit-text-fill-color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、テキストの文字の塗りつぶしの[色](/ja/docs/Web/CSS/Reference/Values/color_value)を指定します。このプロパティが設定されていない場合、 {{cssxref("color")}} プロパティの値が使用されます。
+**`-webkit-text-fill-color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、テキストの塗りつぶしの[色](/ja/docs/Web/CSS/Reference/Values/color_value)を指定します。このプロパティが設定されていない場合、{{cssxref("color")}} プロパティの値が使用されます。
 
 ## 構文
 
@@ -26,8 +26,10 @@ l10n:
 
 ### 値
 
+このプロパティには、`<color>` 値を 1 つ指定します。
+
 - `<color>`
-  - : 要素のテキストコンテンツの文字表面の塗りつぶし色。
+  - : 要素のテキストの前景色（塗りつぶし色）。
 
 ## 公式定義
 
@@ -41,6 +43,12 @@ l10n:
 
 ### 塗りつぶし色の変更
 
+#### HTML
+
+```html
+<p>このテキストは緑色です。</p>
+```
+
 #### CSS
 
 ```css
@@ -49,12 +57,6 @@ p {
   font-size: 3em;
   -webkit-text-fill-color: green;
 }
-```
-
-#### HTML
-
-```html
-<p>このテキストは緑色です。</p>
 ```
 
 #### 結果

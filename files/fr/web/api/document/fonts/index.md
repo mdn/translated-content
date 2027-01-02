@@ -3,12 +3,12 @@ title: "Document : propriété fonts"
 short-title: fonts
 slug: Web/API/Document/fonts
 l10n:
-  sourceCommit: e1e7e2ac2cb1e40293c32c24bc0667905e9a7a04
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-La propriété **`fonts`** de l'interface {{DOMxRef("Document")}} retourne l'interface {{DOMxRef("FontFaceSet")}} du document.
+La propriété en lecture seule **`fonts`** de l'interface {{DOMxRef("Document")}} retourne l'interface {{DOMxRef("FontFaceSet")}} du document.
 
 Cette fonctionnalité fait partie de [l'API de chargement des polices CSS](/fr/docs/Web/API/CSS_Font_Loading_API).
 

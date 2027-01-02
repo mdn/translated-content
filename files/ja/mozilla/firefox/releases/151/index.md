@@ -97,7 +97,7 @@ Firefox 151 は、米国時間 [2026 年 5 月 19 日](https://whattrainisitnow.
 
 - **`<timeline-range-name>` の値**: `layout.css.scroll-driven-animations.enabled`
 
-  {{cssxref("animation-range-start")}}、{{cssxref("animation-range-end")}} CSS プロパティおよび {{cssxref("animation-range")}} ショートハンドプロパティで [`<timeline-range-name>`](/ja/docs/Web/CSS/Reference/Values/timeline-range-name) の値をサポートしました。これらの [`<timeline-range-name>`](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#timeline_range_names) の値は、スクロール連動アニメーションをどのセグメントで実行するかを正確に指定できます ([Firefox bug 1804775](https://bugzil.la/1804775))。
+  {{cssxref("animation-range-start")}}、{{cssxref("animation-range-end")}} CSS プロパティおよび {{cssxref("animation-range")}} ショートハンドプロパティで [`<timeline-range-name>`](/ja/docs/Web/CSS/Reference/Values/timeline-range-name) の値をサポートしました。これらの [`<timeline-range-name>`](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#タイムライン範囲名) の値は、スクロール連動アニメーションをどのセグメントで実行するかを正確に指定できます ([Firefox bug 1804775](https://bugzil.la/1804775))。
 
 - **GeometryUtils のメソッド: `convertPointFromNode()`、`convertRectFromNode()`、`convertQuadFromNode()`**: `layout.css.convertFromNode.enabled`
 

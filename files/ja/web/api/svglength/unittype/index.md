@@ -3,12 +3,12 @@ title: "SVGLength: unitType プロパティ"
 short-title: unitType
 slug: Web/API/SVGLength/unitType
 l10n:
-  sourceCommit: 59c2a6eb9c36970aaef347707c8dcf6fbcc14499
+  sourceCommit: 7b9f3c730d1909846f80c70d84ac265d93d82af2
 ---
 
 {{APIRef("SVG")}}
 
-**`unitType`** は {{domxref("SVGLength")}} インターフェイスのプロパティで、このインターフェイスで定義されている `SVG_LENGTHTYPE_*` 定数のいずれかを指定することで値の型を表します。
+**`unitType`** は {{domxref("SVGLength")}} インターフェイスのプロパティで、このインターフェイスで定義されている `SVG_LENGTHTYPE_*` 定数のいずれかによって指定される値の型を表します。
 
 ## 値
 

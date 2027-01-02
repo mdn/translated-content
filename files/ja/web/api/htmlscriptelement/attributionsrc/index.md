@@ -15,13 +15,13 @@ l10n:
 > [!NOTE]
 > 他にも、JavaScript の帰属ソースまたはトリガーは、{{domxref("Window/fetch", "fetch()")}} リクエストに `attributionReporting` オプションをつけて送信するか（`fetch()` 呼び出しで直接設定するか、`fetch()` 呼び出しに渡された {{domxref("Request")}} オブジェクトで）、{{domxref("XMLHttpRequest")}} で {{domxref("XMLHttpRequest.setAttributionReporting", "setAttributionReporting()")}} をリクエストオブジェクトについて呼び出したりすることもできます。
 
-詳細は[属性レポート API](/ja/docs/Web/API/Attribution_Reporting_API) です。
+詳細は[帰属レポート API](/ja/docs/Web/API/Attribution_Reporting_API) を参照してください。
 
 ## 値
 
 文字列です。このプロパティには 2 つのバージョンがあり、取得したり設定したりすることができます。
 
-- 空文字列、すなわち `scriptElem.attributionSrc=""`。これは、{{httpheader("Attribution-Reporting-Eligible")}} ヘッダーを、`src` 属性がこの点を指すのと同じサーバーに送信することを指定します。これは、帰属ソースやトリガーの登録を同じサーバーで処理している場合には問題ありません。帰属トリガーを登録する場合、このプロパティはオプションであり、除外すると空文字列の値を使用します。
+- 空文字列、すなわち `scriptElem.attributionSrc=""`。これは、`src` 属性が指し示すのと同じサーバーに {{httpheader("Attribution-Reporting-Eligible")}} ヘッダーを送信することを指定します。帰属ソースまたはトリガーの登録を同じサーバーで処理する場合は問題ありません。帰属トリガーを登録する場合、このプロパティはオプションであり、省略すると空文字列が使用されます。
 - 1 つ以上の URL を含む値です。例えば次のようなものです。
 
   ```js
@@ -54,8 +54,7 @@ scriptElem.attributionSrc = "";
 ```
 
 ```js
-// URL に '=' のような特殊文字が格納されていると不適切に解釈されてしまうため、
-// エンコードしてください。
+// '=' などの特殊文字が正しく構文解析されない可能性があるため、URL を符号化
 const encodedUrlA = encodeURIComponent("https://a.example/register-source");
 const encodedUrlB = encodeURIComponent("https://b.example/register-source");
 
@@ -73,4 +72,4 @@ scriptElem.attributionSrc = `${encodedUrlA} ${encodedUrlB}`;
 
 ## 関連情報
 
-- [属性レポート API](/ja/docs/Web/API/Attribution_Reporting_API).
+- [帰属レポート API](/ja/docs/Web/API/Attribution_Reporting_API).

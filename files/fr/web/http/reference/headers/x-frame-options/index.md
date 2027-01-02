@@ -3,7 +3,7 @@ title: En-tête X-Frame-Options
 short-title: X-Frame-Options
 slug: Web/HTTP/Reference/Headers/X-Frame-Options
 l10n:
-  sourceCommit: 03e93e0948768ea78474e77a53795698ebca5836
+  sourceCommit: a4ff34eef85ccb654c5c3af7974caba396e8adcf
 ---
 
 > [!NOTE]
@@ -87,7 +87,7 @@ Pour configurer IIS afin d'envoyer l'en-tête `X-Frame-Options`, ajoutez ceci au
 </system.webServer>
 ```
 
-Pour plus d'information, voir [l'article du support technique Microsoft sur la mise en place de cette configuration à l'aide du Gestionnaire IIS <sup>(angl.)</sup>](https://support.microsoft.com/en-us/security/mitigating-framesniffing-with-the-x-frame-options-header) depuis son interface utilisateur.
+Pour plus d'information, voir [l'article du support technique Microsoft sur la mise en place de cette configuration à l'aide du Gestionnaire IIS <sup>(angl.)</sup>](https://support.microsoft.com/en-us/edge/security/mitigating-framesniffing-with-the-x-frame-options-header) depuis son interface utilisateur.
 
 ### Configurer HAProxy
 

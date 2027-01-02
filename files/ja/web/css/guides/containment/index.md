@@ -61,7 +61,7 @@ l10n:
   - {{cssxref("@starting-style")}} アットルール
   - {{cssxref("transition-behavior")}} プロパティ
 
-- [CSS ボックスサイズ設定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
+- [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
   - {{CSSxRef("aspect-ratio")}} プロパティ
   - {{cssxref("contain-intrinsic-size")}} 一括指定プロパティ
   - {{CSSxRef("contain-intrinsic-inline-size")}} プロパティ

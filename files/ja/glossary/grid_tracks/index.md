@@ -1,11 +1,9 @@
 ---
-title: Grid Track (グリッドトラック)
+title: Grid Tracks (グリッドトラック)
 slug: Glossary/Grid_Tracks
 l10n:
-  sourceCommit: d2a9f2e26a8139d4bb270d7dc3cddd8b848719fe
+  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
-
-{{GlossarySidebar}}
 
 **グリッドトラック**とは、2 本の{{glossary("grid lines", "グリッド線")}}の間の空間のことです。*明示的なグリッド*では、 {{cssxref("grid-template-columns")}} と {{cssxref("grid-template-rows")}} プロパティ、または一括指定の {{cssxref("grid")}} または {{cssxref("grid-template")}} プロパティを使用して定義します。明示的グリッドで作成したトラックの外側にグリッドアイテムを配置することで、*暗黙的グリッド*にもトラックが生成されます。
 
@@ -50,11 +48,11 @@ l10n:
 
 ```html
 <div class="wrapper">
-  <div>One</div>
-  <div>Two</div>
-  <div>Three</div>
-  <div>Four</div>
-  <div>Five</div>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+  <div>5</div>
 </div>
 ```
 

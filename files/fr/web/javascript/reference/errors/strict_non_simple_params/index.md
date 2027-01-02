@@ -1,44 +1,43 @@
 ---
-title: 'SyntaxError: "use strict" not allowed in function with "x" parameter'
+title: 'SyntaxError: "use strict" not allowed in function with non-simple parameters'
 slug: Web/JavaScript/Reference/Errors/Strict_non_simple_params
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;`"use strict"` not allowed in function&nbsp;» se produit lorsqu'une directive `"use strict"` est utilisée au début d'une fonction avec des {{JSxRef("Functions/Default_parameters", "paramètres par défaut", "", 1)}}, {{JSxRef("Functions/rest_parameters", "paramètres du reste", "", 1)}}, ou {{JSxRef("Operators/Destructuring", "paramètres décomposés", "", 1)}}.
 
 ## Message
 
-```
-Edge :
-Cannot apply strict mode on functions with non-simple parameter list
-
-Firefox :
-SyntaxError: "use strict" not allowed in function with default parameter
-SyntaxError: "use strict" not allowed in function with rest parameter
-SyntaxError: "use strict" not allowed in function with destructuring parameter
-
-Chrome :
-SyntaxError: Illegal 'use strict' directive in function with non-simple parameter list
+```plain
+SyntaxError: Illegal 'use strict' directive in function with non-simple parameter list (basé sur le moteur V8)
+SyntaxError: "use strict" not allowed in function with default parameter (Firefox)
+SyntaxError: "use strict" not allowed in function with rest parameter (Firefox)
+SyntaxError: "use strict" not allowed in function with destructuring parameter (Firefox)
+SyntaxError: 'use strict' directive not allowed inside a function with a non-simple parameter list. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}.
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-Une directive `"use strict"` apparaît au début d'une fonction qui possède l'un des paramètres suivants :
+Une directive `"use strict"` est écrite au début d'une fonction qui possède l'un des paramètres suivants&nbsp;:
 
-- {{jsxref("Functions/Default_parameters", "Des paramètres par défaut", "", 1)}}
-- {{jsxref("Functions/rest_parameters", "Des paramètres du reste", "", 1)}}
-- {{jsxref("Operators/Destructuring", "Des paramètres décomposés", "", 1)}}
+- {{JSxRef("Functions/Default_parameters", "Paramètres par défaut", "", 1)}}
+- {{JSxRef("Functions/rest_parameters", "Paramètres du reste", "", 1)}}
+- {{JSxRef("Operators/Destructuring", "Paramètres décomposés", "", 1)}}
 
-Selon la spécification ECMAScript, une directive `"use strict"` ne peut pas être utilisée pour de telles fonctions.
+Une directive `"use strict"` n'est pas autorisée au début de telles fonctions selon la spécification ECMAScript.
 
 ## Exemples
 
-### Déclaration de fonction
+### Déclarer une fonction
 
-Dans l'exemple qui suit, la fonction `somme` possède deux paramètres par défaut `a=1` et `b=2`.
+Dans ce cas, la fonction `somme` a pour paramètres par défaut `a=1` et `b=2`&nbsp;:
 
-```js example-bad
+```js-nolint example-bad
 function somme(a = 1, b = 2) {
   // SyntaxError: "use strict" not allowed in function with default parameter
   "use strict";
@@ -46,7 +45,7 @@ function somme(a = 1, b = 2) {
 }
 ```
 
-Si on veut que la fonction soit en mode strict et que le script entier ou que la fonction englobante peut être en mode strict, il suffira de déplacer l'instruction `"use strict"` en dehors du corps de la méthode.
+Si la fonction doit être en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), et que l'ensemble du script ou la fonction englobante peut également être en mode strict, vous pouvez déplacer la directive `"use strict"` en dehors de la fonction&nbsp;:
 
 ```js example-good
 "use strict";
@@ -57,20 +56,20 @@ function somme(a = 1, b = 2) {
 
 ### Expression de fonction
 
-Il est également possible d'utiliser les expressions de fonction pour résoudre ce problème :
+Une expression de fonction peut utiliser une autre solution de contournement&nbsp;:
 
-```js example-bad
-var somme = function somme([a, b]) {
+```js-nolint example-bad
+const somme = function somme([a, b]) {
   // SyntaxError: "use strict" not allowed in function with destructuring parameter
   "use strict";
   return a + b;
 };
 ```
 
-On peut convertir le fragment de code précédent avec l'expression suivante :
+Ceci peut être converti en l'expression suivante&nbsp;:
 
 ```js example-good
-var somme = (function () {
+const somme = (function () {
   "use strict";
   return function somme([a, b]) {
     return a + b;
@@ -80,32 +79,30 @@ var somme = (function () {
 
 ### Fonction fléchée
 
-Si on a une fonction fléchée qui doit accéder à la variable `this` on peut utiliser une fonction fléchée comme fonction englobante :
+Si une fonction fléchée doit accéder à la variable `this`, vous pouvez utiliser la fonction fléchée comme fonction englobante&nbsp;:
 
-```js example-bad
-var callback = (...args) => {
+```js-nolint example-bad
+const fonctionDeRappel = (...args) => {
   // SyntaxError: "use strict" not allowed in function with rest parameter
   "use strict";
   return this.run(args);
 };
 ```
 
-This can be converted into following expression.
+Ceci peut être converti en l'expression suivante&nbsp;:
 
 ```js example-good
-var callback = (() => {
+const fonctionDeRappel = (() => {
   "use strict";
-  return (...args) => {
-    return this.run(args);
-  };
+  return (...args) => this.run(args);
 })();
 ```
 
 ## Voir aussi
 
-- {{jsxref("Strict_mode", "Le mode strict", "", 1)}}
-- {{jsxref("Statements/function", "L'instruction function", "", 1)}}
-- {{jsxref("Operators/function", "Les expressions de fonction", "", 1)}}
-- {{jsxref("Functions/Default_parameters", "Les paramètres par défaut", "", 1)}}
-- {{jsxref("Functions/rest_parameters", "Les paramètres du reste", "", 1)}}
-- {{jsxref("Operators/Destructuring", "Les paramètres décomposés", "", 1)}}
+- {{JSxRef("Strict_mode", "Le mode strict", "", 1)}}
+- La déclaration {{JSxRef("Statements/function", "function")}}
+- Le mot-clé {{JSxRef("Operators/function", "function")}}
+- {{JSxRef("Functions/Default_parameters", "Les paramètres par défaut", "", 1)}}
+- {{JSxRef("Functions/rest_parameters", "Les paramètres du reste", "", 1)}}
+- {{JSxRef("Operators/Destructuring", "Les paramètres décomposés", "", 1)}}

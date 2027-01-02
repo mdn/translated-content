@@ -3,28 +3,28 @@ title: "ARIA: tab ロール"
 short-title: tab
 slug: Web/Accessibility/ARIA/Reference/Roles/tab_role
 l10n:
-  sourceCommit: 7ba6358a0ff684cc67c60b76d6d972722bbf0d18
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 ARIA の`tab` ロールは、`tablist` 内の操作可能な要素を示し、アクティブ化されると、関連する`tabpanel` を表示します。
 
 ```html
 <button role="tab" aria-selected="true" aria-controls="tabpanel-id" id="tab-id">
-  Tab label
+  タブラベル
 </button>
 ```
 
 ## 解説
 
-タブ (`tab`) ロールを持つ要素は、タブパネル ([`tabpanel`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role)) ロールに関連付けられた要素の可視性を制御します。 一般的なユーザーエクスペリエンスのパターンは、コンテンツ領域の上または横にある視覚的なタブのグループであり、別のタブを選択すると、コンテンツが変更され、選択したタブが他のタブよりも目立つようになります。
+`tab` ロールを持つ要素は、[`tabpanel`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role) ロールに関連付けられた要素の可視性を制御します。 一般的なユーザーエクスペリエンスのパターンは、コンテンツ領域の上または横にある視覚的なタブのグループであり、別のタブを選択すると、コンテンツが変更され、選択したタブが他のタブよりも目立つようになります。
 
-`tab` ロールを持つ要素は、タブリスト (`tablist`) ロールを持つ要素の子であるか、`tablist` の [`aria-owns`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-owns) プロパティの `id` 部分を持っている必要があります。 この組み合わせは、要素が関連要素のグループの一部であることを支援技術に識別させます。 一部の支援技術は、`tablist` 内の `tab` ロール要素の数を数えて、現在ターゲットにしている `tab` をユーザーに通知します。これらには、`tabpanel` ロールを持つ要素を識別する [`aria-controls`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-controls) プロパティが含まれているべきです。 `tabpanel` ロールを持つ要素にフォーカスがある場合、またはその子にフォーカスがある場合、`tab` ロールを持つ接続された要素が `tablist` 内のアクティブなタブであることを示します。
+`tab` ロールを持つ要素は、`tablist` ロールを持つ要素の子であるか、`tablist` の [`aria-owns`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-owns) プロパティの `id` 部分を持っている必要があります。 この組み合わせは、要素が関連要素のグループの一部であることを支援技術に識別させます。 一部の支援技術は、`tablist` 内の `tab` ロール要素の数を数えて、現在ターゲットにしている `tab` をユーザーに通知します。これらには、`tabpanel` ロールを持つ要素を識別する [`aria-controls`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-controls) プロパティが含まれているべきです。 `tabpanel` ロールを持つ要素にフォーカスがある場合、またはその子にフォーカスがある場合、`tab` ロールを持つ接続された要素が `tablist` 内のアクティブなタブであることを示します。
 
-`tab` ロールを持つ要素を操作する場合、要素が選択されているかアクティブになっているときは、[`aria-selected`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected) 属性を `true` に設定するべきです。 それ以外の場合は、`false` に設定するべきです。 `tab` が選択されているかアクティブになっている場合、その制御された`tabpanel` では、[`aria-expanded`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) 属性を `true` に設定し、`hidden` 属性 を `false` に設定するべきです。 それ以外の場合は、その逆になります。
+`tab` ロールを持つ要素を操作する場合、要素が選択されているかアクティブになっているときは、[`aria-selected`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-selected) 属性を `true` に設定するべきです。それ以外の場合は、`false` に設定するべきです。単一選択可能な `tablist` が選択またはアクティブになった場合、他のタブパネルの `hidden` 属性を `true` に設定し、ユーザーがそのタブパネルに関連付けられたタブを選択するまでその状態を維持する必要があります。複数選択可能な `tablist` が選択またはアクティブになった場合、対応する制御対象の `tabpanel` で [`aria-expanded`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) 属性を `true` に、`hidden` 属性を `false` に設定し、そうでない場合はその逆にする必要があります。
 
-### すべての子孫はプレゼンテーション型である
+### すべての子孫は表示用になる
 
-プラットフォームのアクセシビリティ API で表される場合、テキストのみが含まれているユーザーインターフェイス要素がいくつかあります。アクセシビリティ API は、`tab` 要素に含まれる意味的要素を表現する手段を持っていません。この制限に対処するため、ブラウザーは、`tab` 要素のすべての子孫要素に対して自動的に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを適用します。これは、意味的な子要素に対応しないロールであるためです。
+プラットフォームのアクセシビリティ API で表される場合、テキストのみが含まれているユーザーインターフェイス要素がいくつかあります。アクセシビリティ API は、`tab` 要素に含まれる意味を持つ要素を表現する手段を持っていません。この制限に対応するため、ブラウザーは任意の `tab` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しが含まれている次の `tab` 要素を考えてみましょう。
 
@@ -32,7 +32,7 @@ ARIA の`tab` ロールは、`tablist` 内の操作可能な要素を示し、�
 <div role="tab"><h3>タブのタイトル</h3></div>
 ```
 
-`tab` の子要素はプレゼンテーション型であるため、次のコードと同等です。
+`tab` の子要素は表示用になるため、次のコードと同等です。
 
 ```html
 <div role="tab"><h3 role="presentation">タブのタイトル</h3></div>
@@ -69,6 +69,14 @@ ARIA の`tab` ロールは、`tablist` 内の操作可能な要素を示し、�
 
 > [!NOTE]
 > JavaScript を使用せずにタブのような機能を構築する方法はありますが、コンテンツを含むアクセス可能なタブに上記で必要とされるのと同じ機能のセットを提供する HTML と CSS のみの代替の組み合わせはありません。
+
+## 優先順位
+
+関連するプロパティと、それぞれの属性やプロパティが読み込まれる順序を示します。どのプロパティがこのプロパティより優先され、どのプロパティが上書きされるかも示します。
+
+## ベストプラクティス
+
+自分で機能を追加する必要がないように、組み込みの機能的でアクセス可能な機能を持つ {{HTMLElement("button")}} 要素を `tab` ロールと一緒に使用することを推奨します。`tab` ロールを持つ要素の Tab キー機能を制御するには、アクティブでないすべての要素に `tabindex="-1"` を設定し、アクティブな要素に `tabindex="0"` を設定することを推奨します。
 
 ## 例
 
@@ -259,14 +267,6 @@ tabs.forEach((tab) => {
 ```
 
 {{EmbedLiveSample("Example", 600, 130)}}
-
-## ベストプラクティス
-
-自分で追加する必要はなく、代わりに、組み込みの機能的でアクセス可能な機能のために、{{HTMLElement('button')}} 要素を `tab` ロールと一緒に使用することをお勧めします。`tab` ロールを持つ要素の Tab キー機能を制御するには、すべてのアクティブでない要素を `tabindex="-1"` に設定し、アクティブ要素を `tabindex="0"` に設定することをお勧めします。
-
-## 優先順位
-
-関連するプロパティにはどのようなものがあり、この属性またはプロパティはどのような順序で読み込まれるのか、どのプロパティがこのプロパティよりも優先されるのか、またどのプロパティが上書きされるのか。
 
 ## 仕様書
 

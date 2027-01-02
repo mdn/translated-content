@@ -74,7 +74,7 @@ CSS 色モジュールは、 `CSSColorProfileRule` インターフェイスも�
 
 ## ガイド
 
-- [CSS を使った HTML 要素への色の適用](/ja/docs/Web/CSS/Guides/Colors/Applying_color)
+- [CSS を使った HTML の要素への色の適用](/ja/docs/Web/CSS/Guides/Colors/Applying_color)
   - : 様々な種類のコンテンツに CSS を使って色を適用するためのガイドです。 `<color>` を値として受け付けるすべての CSS プロパティが関係します。
 - [CSS 色値](/ja/docs/Web/CSS/Guides/Colors/Color_values)
   - : 色空間と CSS で利用できるさまざまな `<color>` 関数記法の概要です。

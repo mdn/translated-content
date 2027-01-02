@@ -3,7 +3,7 @@ title: "HTMLTableCellElement: ch プロパティ"
 short-title: ch
 slug: Web/API/HTMLTableCellElement/ch
 l10n:
-  sourceCommit: d16706e4e930c57161d473287374a9286c663147
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}

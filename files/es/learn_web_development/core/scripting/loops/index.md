@@ -1,40 +1,42 @@
 ---
 title: Código de bucle
+short-title: Bucles
 slug: Learn_web_development/Core/Scripting/Loops
-original_slug: Learn/JavaScript/Building_blocks/Looping_code
 l10n:
-  sourceCommit: e3faa375b0179de77a5eff00074e3d168a0a904c
+  sourceCommit: c529f2672b3541cc28ea687ff9266f98b1734191
 ---
 
-{{LearnSidebar}}{{PreviousMenuNext("Learn_web_development/Core/Scripting/Conditionals","Learn_web_development/Core/Scripting/Functions", "Learn_web_development/Core/Scripting")}}
+{{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Conditionals","Learn_web_development/Core/Scripting/Test_your_skills/Loops", "Learn_web_development/Core/Scripting")}}
 
-Los lenguajes de programación son muy útiles para completar rápidamente tareas repetitivas, desde múltiples cálculos básicos hasta casi cualquier otra situación en la que tenga que completar muchos elementos de trabajo similares. Aquí veremos las estructuras de bucle disponibles en JavaScript que manejan tales necesidades.
+Los lenguajes de programación son muy útiles para completar rápidamente tareas repetitivas, desde múltiples cálculos básicos hasta casi cualquier otra situación en la que tengas muchos elementos de trabajo similares que completar. Aquí veremos las estructuras de bucle disponibles en JavaScript que resuelven esas necesidades.
 
 <table>
   <tbody>
     <tr>
       <th scope="row">Prerrequisitos:</th>
-      <td>
-        Conocimientos básicos de informática, una comprensión básica de HTML y CSS,
-        <a href="/es/docs/conflicting/Learn_web_development/Core/Scripting"
-          > Primeros pasos de JavaScript </a
-        >.
-      </td>
+      <td>Comprensión de <a href="/es/docs/Learn_web_development/Core/Structuring_content">HTML</a> y de los <a href="/es/docs/Learn_web_development/Core/Styling_basics">fundamentos de CSS</a>, familiaridad con los conceptos básicos de JavaScript vistos en lecciones anteriores.</td>
     </tr>
     <tr>
-      <th scope="row">Objetivo:</th>
-      <td>Comprender cómo usar bucles en JavaScript.</td>
+      <th scope="row">Resultados de aprendizaje:</th>
+      <td>
+        <ul>
+          <li>Entender el propósito de los bucles — una estructura de código que te permite hacer algo muy parecido muchas veces sin repetir el mismo código en cada iteración.</li>
+          <li>Tipos generales de bucles, como <code>for</code> y <code>while</code>.</li>
+          <li>Recorrer colecciones con construcciones como <code>for...of</code> y <code>map()</code>.</li>
+          <li>Salir de los bucles y continuar con la siguiente iteración.</li>
+        </ul>
+      </td>
     </tr>
   </tbody>
 </table>
 
 ## ¿Por qué son útiles los bucles?
 
-Los bucles se tratan de hacer lo mismo una y otra vez. A menudo, el código será ligeramente diferente cada vez que dure el bucle, o se ejecutará el mismo código pero con diferentes variables.
+Los bucles consisten en hacer lo mismo una y otra vez. A menudo, el código será ligeramente diferente en cada vuelta del bucle, o se ejecutará el mismo código pero con diferentes variables.
 
 ### Ejemplo de código de bucles
 
-Supongamos que queremos dibujar 100 círculos aleatorios en un elemento {{htmlelement("canvas")}} (pulse el botón _Actualizar_ para ejecutar el ejemplo una y otra vez para ver diferentes conjuntos aleatorios):
+Supongamos que queremos dibujar 100 círculos aleatorios en un elemento {{htmlelement("canvas")}} (pulsa el botón _Actualizar_ para ejecutar el ejemplo una y otra vez y ver diferentes conjuntos aleatorios):
 
 ```html hidden
 <button>Actualizar</button> <canvas></canvas>
@@ -44,7 +46,7 @@ Supongamos que queremos dibujar 100 círculos aleatorios en un elemento {{htmlel
 html {
   width: 100%;
   height: inherit;
-  background: #ddd;
+  background: #dddddd;
 }
 
 canvas {
@@ -71,10 +73,8 @@ const btn = document.querySelector("button");
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 
-document.addEventListener("DOMContentLoaded", () => {
-  canvas.width = document.documentElement.clientWidth;
-  canvas.height = document.documentElement.clientHeight;
-});
+canvas.width = document.documentElement.clientWidth;
+canvas.height = document.documentElement.clientHeight;
 
 function random(number) {
   return Math.floor(Math.random() * number);
@@ -84,7 +84,7 @@ function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (let i = 0; i < 100; i++) {
     ctx.beginPath();
-    ctx.fillStyle = "rgba(255,0,0,0.5)";
+    ctx.fillStyle = "rgb(255 0 0 / 50%)";
     ctx.arc(
       random(canvas.width),
       random(canvas.height),
@@ -106,7 +106,7 @@ No tienes que entender todo el código por ahora, pero veamos la parte del códi
 ```js
 for (let i = 0; i < 100; i++) {
   ctx.beginPath();
-  ctx.fillStyle = "rgba(255,0,0,0.5)";
+  ctx.fillStyle = "rgb(255 0 0 / 50%)";
   ctx.arc(
     random(canvas.width),
     random(canvas.height),
@@ -118,17 +118,15 @@ for (let i = 0; i < 100; i++) {
 }
 ```
 
-- `random(x)`, definido anteriormente en el código, devuelve un número entero entre `0` y `x-1`.
-
-Deberías tener la idea básica: estamos usando un bucle para ejecutar 100 iteraciones de este código, cada una de las cuales dibuja un círculo en una posición aleatoria en la página.
-La cantidad de código necesaria sería la misma si estuviéramos dibujando 100 círculos, 1000 o 10.000.
-Solo un número tiene que cambiar.
+Deberías captar la idea básica: estamos usando un bucle para ejecutar 100 iteraciones de este código, cada una de las cuales dibuja un círculo en una posición aleatoria de la página. `random(x)`, definida antes en el código, devuelve un número entero entre `0` y `x-1`.
+La cantidad de código necesaria sería la misma si estuviéramos dibujando 100 círculos, 1000 o 10 000.
+Solo tiene que cambiar un número.
 
 Si no estuviéramos usando un bucle aquí, tendríamos que repetir el siguiente código para cada círculo que quisiéramos dibujar:
 
 ```js
 ctx.beginPath();
-ctx.fillStyle = "rgba(255,0,0,0.5)";
+ctx.fillStyle = "rgb(255 0 0 / 50%)";
 ctx.arc(
   random(canvas.width),
   random(canvas.height),
@@ -143,10 +141,10 @@ Esto sería muy aburrido y difícil de mantener.
 
 ## Recorriendo una colección
 
-La mayoría de las veces, cuando usas un bucle, tendrás una colección de artículos y querrás hacer algo con cada artículo.
+La mayoría de las veces, cuando usas un bucle, tendrás una colección de elementos y querrás hacer algo con cada uno de ellos.
 
-Un tipo de colección es el {{jsxref("Array","Arreglo")}}, que conocimos en el capítulo de [Arreglos](/es/docs/Learn_web_development/Core/Scripting/Arrays) de este curso.
-Pero también hay otras colecciones en JavaScript, como {{jsxref ("Set")}} y {{jsxref("Map")}}.
+Un tipo de colección es el {{jsxref("Array")}}, que conocimos en el capítulo de [Arreglos](/es/docs/Learn_web_development/Core/Scripting/Arrays) de este curso.
+Pero también hay otras colecciones en JavaScript, como {{jsxref("Set")}} y {{jsxref("Map")}}.
 
 ### El bucle for...of
 
@@ -162,15 +160,15 @@ for (const cat of cats) {
 
 En este ejemplo, `for (const cat of cats)` dice:
 
-1. Dada la colección `cats`, consigue el primer artículo de la colección.
-2. Asignarlo a la variable `cat` y luego ejecutar el código entre las llaves `{}`.
-3. Obtén el siguiente elemento y repite (2) hasta que hayas llegado al final de la colección.
+1. Dada la colección `cats`, obtén el primer elemento de la colección.
+2. Asígnalo a la variable `cat` y luego ejecuta el código entre las llaves `{}`.
+3. Obtén el siguiente elemento y repite el paso 2 hasta llegar al final de la colección.
 
 ### map() y filter()
 
-JavaScript también tiene bucles más especializados para colecciones, y mencionaremos dos de ellos aquí.
+JavaScript también tiene bucles más especializados para colecciones, y aquí mencionaremos dos de ellos.
 
-Puede usar `map()` para hacer algo con cada elemento de una colección y crear una nueva colección que contenga los elementos modificados:
+Puedes usar `map()` para hacer algo con cada elemento de una colección y crear una nueva colección que contenga los elementos modificados:
 
 ```js
 function toUpper(string) {
@@ -185,13 +183,13 @@ console.log(upperCats);
 // [ "LEOPARDO", "SERVAL", "JAGUAR", "TIGRE", "CARACAL", "LEÓN" ]
 ```
 
-Aquí pasamos una función a {{jsxref("Array.prototype.map()","cats.map()")}}, y `map()` llama a la función una vez por cada elemento de la matriz, pasando el elemento. A continuación, añade el valor devuelto de cada llamada de función a un nuevo arreglo y, finalmente, devuelve el nuevo arreglo. En este caso, la función que proporcionamos convierte el elemento en mayúsculas, por lo que la matriz resultante contiene todos nuestros gatos en mayúsculas:
+Aquí pasamos una función a {{jsxref("Array.prototype.map()","cats.map()")}}, y `map()` llama a la función una vez por cada elemento del arreglo, pasándole el elemento. Luego añade el valor devuelto por cada llamada a un nuevo arreglo y, finalmente, devuelve ese nuevo arreglo. En este caso, la función que proporcionamos convierte el elemento a mayúsculas, así que el arreglo resultante contiene todos nuestros gatos en mayúsculas:
 
 ```js-nolint
 [ "LEOPARDO", "SERVAL", "JAGUAR", "TIGRE", "CARACAL", "LEÓN" ]
 ```
 
-Puede usar {{jsxref("Array.prototype.filter()","filter()")}} para probar cada elemento de una colección y crear una nueva colección que contenga solo elementos que coincidan:
+Puedes usar {{jsxref("Array.prototype.filter()","filter()")}} para probar cada elemento de una colección y crear una nueva colección que contenga solo los elementos que cumplan la prueba:
 
 ```js
 function lCat(cat) {
@@ -202,32 +200,32 @@ const cats = ["Leopardo", "Serval", "Jaguar", "Tigre", "Caracal", "León"];
 
 const filtered = cats.filter(lCat);
 
-console.log(filtrado);
+console.log(filtered);
 // [ "Leopardo", "León" ]
 ```
 
-Esto se parece mucho a `map()`, excepto que la función que pasamos devuelve un [booleano](/es/docs/Learn_web_development/Core/Scripting/Variables#booleans): si devuelve `true`, entonces el elemento se incluye en el nuevo arreglo.
-Nuestra función prueba que el elemento comienza con la letra "L", por lo que el resultado es una matriz que contiene solo gatos cuyos nombres comienzan con "L":
+Esto se parece mucho a `map()`, excepto que la función que pasamos devuelve un [booleano](/es/docs/Learn_web_development/Core/Scripting/Variables#booleanos): si devuelve `true`, el elemento se incluye en el nuevo arreglo.
+Nuestra función comprueba que el elemento empiece por la letra "L", así que el resultado es un arreglo que contiene solo los gatos cuyos nombres empiezan por "L":
 
 ```js-nolint
 [ "Leopardo", "León" ]
 ```
 
-Tenga en cuenta que `map()` y `filter()` se usan a menudo con _expresiones de funciones_, que aprenderemos en el módulo [Functions](/es/docs/Learn_web_development/Core/Scripting/Functions).
-Usando expresiones de función podríamos reescribir el ejemplo anterior para que sea mucho más compacto:
+Ten en cuenta que `map()` y `filter()` se usan a menudo con _expresiones de función_, que aprenderás en nuestra lección de [Funciones](/es/docs/Learn_web_development/Core/Scripting/Functions).
+Con expresiones de función podríamos reescribir el ejemplo anterior de forma mucho más compacta:
 
 ```js
 const cats = ["Leopardo", "Serval", "Jaguar", "Tigre", "Caracal", "León"];
 
-const filter = cats.filter((cat) => cat.startsWith("L"));
-console.log(filtrado);
+const filtered = cats.filter((cat) => cat.startsWith("L"));
+console.log(filtered);
 // [ "Leopardo", "León" ]
 ```
 
 ## El bucle estándar for
 
-En el ejemplo anterior de "círculos de dibujo", no tiene una colección de elementos para recorrer: realmente solo desea ejecutar el mismo código 100 veces.
-En un caso como ese, debes usar el bucle {{jsxref("Statements/for","for")}}.
+En el ejemplo anterior de "dibujar círculos" no tienes una colección de elementos que recorrer: en realidad solo quieres ejecutar el mismo código 100 veces.
+En un caso así, puedes usar el bucle {{jsxref("Statements/for","for")}}.
 Tiene la siguiente sintaxis:
 
 ```js-nolint
@@ -238,22 +236,25 @@ for (inicializador; condición; expresión-final) {
 
 Aquí tenemos:
 
-1. La palabra clave `for`, seguida de algunos paréntesis.
-2. Dentro de los paréntesis tenemos tres ítems, separados por punto y coma:
-   1. Un **inicializador**: generalmente es una variable establecida en un número, que se incrementa para contar el número de veces que se ha ejecutado el bucle.
-      También se denomina a veces **variable de contador**.
-   2. Una **condición**: define cuándo el bucle debe dejar de funcionar.
-      Esta es generalmente una expresión que presenta un operador de comparación, una prueba para ver si se ha cumplido la condición de salida.
-   3. Una **expresión-final**: siempre se evalúa (o ejecuta) cada vez que el bucle ha pasado por una iteración completa.
-      Por lo general, sirve para incrementar (o en algunos casos disminuir) la variable contadora, para acercarla al punto en que la condición ya no es `true`.
+1. La palabra clave `for`, seguida de unos paréntesis.
+2. Dentro de los paréntesis tenemos tres elementos, separados por punto y coma:
+   1. Un **inicializador**: suele ser una variable con un número, que se incrementa para contar el número de veces que se ha ejecutado el bucle.
+      A veces también se le llama **variable contadora**.
+   2. Una **condición**: define cuándo el bucle debe dejar de repetirse.
+      Suele ser una expresión con un operador de comparación, una prueba para ver si se ha cumplido la condición de salida.
+   3. Una **expresión final**: siempre se evalúa (o ejecuta) cada vez que el bucle completa una iteración.
+      Normalmente sirve para incrementar (o en algunos casos decrementar) la variable contadora, para acercarla al punto en que la condición deja de ser `true`.
 
-3. Algunas llaves que contienen un bloque de código: este código se ejecutará cada vez que el bucle se repita.
+3. Unas llaves que contienen un bloque de código: este código se ejecutará en cada iteración del bucle.
+
+> [!NOTE]
+> El tutorial interactivo de Scrimba [Aside: Loops](https://scrimba.com/learn-javascript-c0v/~02a?via=mdn)<sup>[_socio de aprendizaje de MDN_](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos)</sup> ofrece un desglose interactivo muy útil de la sintaxis del bucle `for`.
 
 ### Cálculo de cuadrados
 
-Veamos un ejemplo real para que podamos visualizar lo que estos hacen con mayor claridad.
+Veamos un ejemplo real para visualizar con más claridad lo que hacen.
 
-```html oculto
+```html hidden
 <button id="calculate">Calcular</button>
 <button id="clear">Borrar</button>
 <pre id="results"></pre>
@@ -267,7 +268,7 @@ function calculate() {
     const newResult = `${i} x ${i} = ${i * i}`;
     results.textContent += `${newResult}\n`;
   }
-  results.textContent += "\n¡Finalizado!";
+  results.textContent += "\n¡Terminado!\n\n";
 }
 
 const calculateBtn = document.querySelector("#calculate");
@@ -285,22 +286,22 @@ Este código calcula los cuadrados de los números del 1 al 9 y escribe el resul
 
 Desglosemos la línea `for (let i = 1; i < 10; i++)` en sus tres partes:
 
-1. `let i = 1`: la variable del contador, `i`, comienza en `1`. Tenga en cuenta que tenemos que usar `let` para el contador, porque lo estamos reasignando cada vez que damos la vuelta al bucle.
-2. `i < 10`: sigue dando la vuelta al bucle mientras `i` sea menor que `10`.
-3. `i++`: añade uno a `i` cada vez que recorras el bucle.
+1. `let i = 1`: la variable contadora, `i`, empieza en `1`. Ten en cuenta que tenemos que usar `let` para el contador, porque lo incrementamos con `i++` (que es una reasignación) en cada vuelta del bucle.
+2. `i < 10`: sigue dando vueltas al bucle mientras `i` sea menor que `10`.
+3. `i++`: suma uno a `i` en cada vuelta del bucle.
 
-Dentro del bucle, calculamos el cuadrado del valor actual de `i`, es decir: `i * i`. Creamos una cadena que expresa el cálculo que realizamos y el resultado, y añadimos esta cadena al texto de salida. También añadimos `\n`, por lo que la siguiente cadena que añadamos comenzará en una nueva línea. De manera que:
+Dentro del bucle calculamos el cuadrado del valor actual de `i`, es decir, `i * i`. Creamos una cadena que expresa el cálculo realizado y el resultado, y añadimos esa cadena al texto de salida. También añadimos `\n`, para que la siguiente cadena que añadamos empiece en una nueva línea. Así:
 
-1. Durante la primera ejecución, `i = 1`, por lo que añadiremos `1 x 1 = 1`.
-2. Durante la segunda ejecución, `i = 2`, por lo que añadiremos `2 x 2 = 4`.
-3. Y así sucesivamente...
-4. Cuando `i` sea igual a `10`, dejaremos de ejecutar el bucle y pasaremos directamente al siguiente código debajo del bucle, imprimiendo el mensaje `¡Finalizado!` en una nueva línea.
+1. Durante la primera ejecución, `i = 1`, así que añadiremos `1 x 1 = 1`.
+2. Durante la segunda ejecución, `i = 2`, así que añadiremos `2 x 2 = 4`.
+3. Y así sucesivamente…
+4. Cuando `i` sea igual a `10`, dejaremos de ejecutar el bucle y pasaremos directamente al código que hay debajo, que imprime el mensaje `¡Terminado!` en una nueva línea.
 
 ### Recorriendo colecciones con un bucle for
 
-Puede usar un bucle `for` para iterar a través de una colección, en lugar de un bucle `for...of`.
+Puedes usar un bucle `for` para recorrer una colección, en lugar de un bucle `for...of`.
 
-Echemos un vistazo de nuevo a nuestro ejemplo anterior "for...of":
+Veamos de nuevo nuestro ejemplo de `for...of` de arriba:
 
 ```js
 const cats = ["Leopardo", "Serval", "Jaguar", "Tigre", "Caracal", "León"];
@@ -320,50 +321,54 @@ for (let i = 0; i < cats.length; i++) {
 }
 ```
 
-En este bucle, comenzamos `i` en `0` y nos detenemos cuando `i` alcanza la longitud del arreglo.
-Luego, dentro del bucle, estamos usando `i` para acceder a cada elemento del arreglo a su vez.
+En este bucle empezamos `i` en `0` y nos detenemos cuando `i` alcanza la longitud del arreglo.
+Luego, dentro del bucle, usamos `i` para acceder a cada elemento del arreglo por turno.
 
-Esto funciona muy bien, y en las primeras versiones de JavaScript, `for...of` no existía, por lo que esta era la forma estándar de iterar a través de un arreglo.
-Sin embargo, ofrece más posibilidades de introducir errores en tu código. Por ejemplo:
+Esto funciona perfectamente, y en las primeras versiones de JavaScript `for...of` no existía, así que esta era la forma estándar de recorrer un arreglo.
+Sin embargo, ofrece más oportunidades de introducir errores en tu código. Por ejemplo:
 
-- puede comenzar `i` en `1`, olvidando que el primer índice del arreglo es cero, no 1.
-- puede detenerse en `i <= cats.length`, olvidando que el último índice de matriz está en `length - 1`.
+- podrías empezar `i` en `1`, olvidando que el primer índice del arreglo es cero, no 1.
+- podrías detenerte en `i <= cats.length`, olvidando que el último índice del arreglo es `length - 1`.
 
-Por razones como esta, generalmente es mejor usar `for...of` si puedes.
+Por razones como estas, normalmente es mejor usar `for...of` si puedes.
 
-A veces todavía necesitas usar un bucle `for` para iterar a través de un arreglo.
-Por ejemplo, en el siguiente código queremos registrar un mensaje que enumere a nuestros gatos:
+A veces todavía necesitas usar un bucle `for` para recorrer un arreglo.
+Por ejemplo, en el siguiente código queremos imprimir en un elemento {{htmlelement("p")}} un mensaje que enumere a nuestros gatos:
 
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
+```html hidden live-sample___for-of-loop-cats live-sample___for-loop-cats live-sample___while-loop-cats live-sample___do-while-loop-cats
+<p></p>
+```
 
-let myFavoriteCats = "Mis gatos se llaman ";
+```js live-sample___for-of-loop-cats
+const cats = ["Leopardo", "Serval", "Jaguar", "Tigre", "Caracal", "León"];
+const pElem = document.querySelector("p");
+
+let myFavoriteCats = "Mis grandes felinos favoritos son ";
 
 for (const cat of cats) {
   myFavoriteCats += `${cat}, `;
 }
 
-console.log(myFavoriteCats); // "Mis gatos se llaman Pete, Biggles, Jasmine, "
+pElem.textContent = myFavoriteCats;
 ```
 
-La oración de salida final no está muy bien formada:
+La oración final no está muy bien formada:
+
+{{embedlivesample("for-of-loop-cats", "100%", "60")}}
+
+Preferiríamos una oración gramaticalmente correcta, lo que significa tratar al último gato de forma diferente:
 
 ```plain
-Mis gatos se llaman Pete, Biggles, Jasmine,
+Mis grandes felinos favoritos son Leopardo, Serval, Jaguar, Tigre, Caracal y León.
 ```
 
-Preferiríamos que manejara al último gato de manera diferente, así:
+Para hacerlo necesitamos saber cuándo estamos en la última iteración del bucle, y para ello podemos usar un bucle `for` y examinar el valor de `i`:
 
-```plain
-Mis gatos se llaman Pete, Biggles y Jasmine.
-```
+```js live-sample___for-loop-cats
+const cats = ["Leopardo", "Serval", "Jaguar", "Tigre", "Caracal", "León"];
+const pElem = document.querySelector("p");
 
-Pero para hacer esto necesitamos saber cuándo estamos en la iteración final del bucle, y para hacerlo podemos usar un bucle `for` y examinar el valor de `i`:
-
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
-
-let myFavoriteCats = "Mis gatos se llaman ";
+let myFavoriteCats = "Mis grandes felinos favoritos son ";
 
 for (let i = 0; i < cats.length; i++) {
   if (i === cats.length - 1) {
@@ -374,18 +379,22 @@ for (let i = 0; i < cats.length; i++) {
   }
 }
 
-console.log(myFavoriteCats); // "Mis gatos se llaman Pete, Biggles y Jasmine."
+pElem.textContent = myFavoriteCats;
 ```
+
+Esto nos da el resultado que queremos:
+
+{{embedlivesample("for-loop-cats", "100%", "60")}}
 
 ## Saliendo de bucles con break
 
-Si desea salir de un bucle antes de que se hayan completado todas las iteraciones, puede usar la instrucción [break](/es/docs/Web/JavaScript/Reference/Statements/break).
-Ya vimos esto en el artículo anterior cuando analizamos las [sentencias switch](/es/docs/Learn_web_development/Core/Scripting/Conditionals#switch_statements): cuando se cumple un caso en una sentencia switch que coincide con la expresión de entrada, la sentencia `break` sale inmediatamente de la sentencia switch y pasa al código después de ella.
+Si quieres salir de un bucle antes de que se hayan completado todas las iteraciones, puedes usar la sentencia [break](/es/docs/Web/JavaScript/Reference/Statements/break).
+Ya la vimos en el artículo anterior, cuando analizamos las [sentencias switch](/es/docs/Learn_web_development/Core/Scripting/Conditionals#sentencias_switch): cuando en una sentencia switch se cumple un caso que coincide con la expresión de entrada, la sentencia `break` sale inmediatamente de la sentencia switch y pasa al código que viene después.
 
-Es lo mismo con los bucles: una instrucción `break` saldrá inmediatamente del bucle y hará que el navegador pase a cualquier código que lo siga.
+Lo mismo ocurre con los bucles: una sentencia `break` saldrá inmediatamente del bucle y hará que el navegador pase al código que lo sigue.
 
-Digamos que queríamos buscar a través de una serie de contactos y números de teléfono y devolver solo el número que queríamos encontrar.
-Primero, un HTML simple: un {{htmlelement("input")}} de texto que nos permite ingresar un nombre para buscar, un elemento {{htmlelement ("button")}} para enviar una búsqueda y un elemento {{htmlelement("p")}} para mostrar los resultados en:
+¿Y si quisiéramos buscar en un arreglo de contactos y números de teléfono y devolver solo el número que buscamos?
+Primero, un HTML sencillo: un {{htmlelement("input")}} de texto para escribir el nombre que queremos buscar, un elemento {{htmlelement("button")}} para enviar la búsqueda y un elemento {{htmlelement("p")}} para mostrar los resultados:
 
 ```html
 <label for="search">Buscar por nombre de contacto: </label>
@@ -395,7 +404,7 @@ Primero, un HTML simple: un {{htmlelement("input")}} de texto que nos permite in
 <p></p>
 ```
 
-Ahora pasemos a JavaScript:
+Ahora pasemos al JavaScript:
 
 ```js
 const contacts = [
@@ -429,26 +438,23 @@ btn.addEventListener("click", () => {
 
 {{ EmbedLiveSample('saliendo_de_bucles_con_break', '100%', 100) }}
 
-1. En primer lugar, tenemos algunas definiciones de variables: tenemos una variedad de información de contacto, y cada elemento es una cadena que contiene un nombre y un número de teléfono separados por dos puntos.
-2. A continuación, adjuntamos un detector de eventos al botón (`btn`) para que cuando se pulse se ejecute algún código para realizar la búsqueda y devolver los resultados.
-3. Almacenamos el valor introducido en la entrada de texto en una variable llamada `searchName`, antes de vaciar la entrada de texto y volver a enfocarla, listos para la siguiente búsqueda.
-   Tenga en cuenta que también ejecutamos el método [`toLowerCase()`](/es/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase) en la cadena, de modo que las búsquedas no distingan entre mayúsculas y minúsculas.
-4. Ahora pasemos a la parte interesante, el bucle `for...of`:
-   1. Dentro del bucle, primero dividimos el contacto actual en el carácter de dos puntos y almacenamos los dos valores resultantes en un arreglo llamado `splitContact`.
-   2. Luego usamos una instrucción condicional para probar si `splitContact [0]` (el nombre del contacto, nuevamente en minúsculas con [`toLowerCase()`](/es/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase)) es igual al `searchName` ingresado.
-      Si es así, introducimos una cadena en el párrafo para informar cuál es el número del contacto y usamos `break` para finalizar el bucle.
+1. En primer lugar, tenemos algunas definiciones de variables: tenemos un arreglo con información de contactos, en el que cada elemento es una cadena que contiene un nombre y un número de teléfono separados por dos puntos.
+2. A continuación, añadimos un detector de eventos al botón (`btn`) para que, al pulsarlo, se ejecute código que realiza la búsqueda y devuelve los resultados.
+3. Guardamos el valor escrito en el campo de texto en una variable llamada `searchName`, y luego vaciamos el campo y le devolvemos el foco, para dejarlo listo para la siguiente búsqueda.
+   Ten en cuenta que también ejecutamos el método [`toLowerCase()`](/es/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase) sobre la cadena, para que las búsquedas no distingan entre mayúsculas y minúsculas.
+4. Ahora vamos a la parte interesante, el bucle `for...of`:
+   1. Dentro del bucle, primero dividimos el contacto actual en el carácter de dos puntos y guardamos los dos valores resultantes en un arreglo llamado `splitContact`.
+   2. Luego usamos una sentencia condicional para comprobar si `splitContact[0]` (el nombre del contacto, de nuevo en minúsculas con [`toLowerCase()`](/es/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase)) es igual al `searchName` introducido.
+      Si lo es, escribimos en el párrafo una cadena que indica cuál es el número del contacto y usamos `break` para terminar el bucle.
 
-5. Después del bucle, verificamos si configuramos un contacto y, de lo contrario, configuramos el texto del párrafo como "Contacto no encontrado".
-
-> [!NOTE]
-> También puedes ver el [código fuente completo en GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/contact-search.html) (también [verlo en vivo](https://mdn.github.io/learning-area/javascript/building-blocks/loops/contact-search.html)).
+5. Después del bucle, comprobamos si se encontró un contacto y, si no, ponemos como texto del párrafo "Contacto no encontrado.".
 
 ## Omitir iteraciones con continue
 
-La instrucción [continue](/es/docs/Web/JavaScript/Reference/Statements/continue) funciona de manera similar a `break`, pero en lugar de salir del bucle por completo, salta a la siguiente iteración del bucle.
-Veamos otro ejemplo que toma un número como entrada y devuelve solo los números que son cuadrados de enteros (números enteros).
+La sentencia [continue](/es/docs/Web/JavaScript/Reference/Statements/continue) funciona de forma parecida a `break`, pero en lugar de salir del bucle por completo, salta a la siguiente iteración del bucle.
+Veamos otro ejemplo que recibe un número como entrada y devuelve solo los números que son cuadrados de enteros (números enteros).
 
-El HTML es básicamente el mismo que el último ejemplo: una entrada numérica simple y un párrafo para la salida.
+El HTML es básicamente el mismo que el del último ejemplo: un campo numérico sencillo y un párrafo para la salida.
 
 ```html
 <label for="number">Introducir número: </label>
@@ -484,42 +490,40 @@ Este es el resultado:
 
 {{ EmbedLiveSample('omitir_iteraciones_con_continue', '100%', 100) }}
 
-1. En este caso, la entrada debe ser un número (`num`). Al bucle `for` se le da un contador que comienza en 1 (ya que no estamos interesados en 0 en este caso), una condición de salida que dice que el bucle se detendrá cuando el contador se vuelva más grande que la entrada `num`, y un iterador que suma 1 al contador cada vez.
-2. Dentro del bucle, encontramos la raíz cuadrada de cada número usando [Math.sqrt(i)](/es/docs/Web/JavaScript/Reference/Global_Objects/Math/sqrt), luego verificamos si la raíz cuadrada es un entero probando si es igual a sí misma cuando se ha redondeado al entero más cercano (esto es lo que [Math.floor()](/es/docs/Web/JavaScript/Reference/Global_Objects/Math/floor) hace al número que se pasa).
-3. Si la raíz cuadrada y la raíz cuadrada redondeada hacia abajo no son iguales entre sí (`!==`), significa que la raíz cuadrada no es un número entero, por lo que no nos interesa. En tal caso, usamos la instrucción `continue` para saltar a la siguiente iteración de bucle sin registrar el número en ninguna parte.
-4. Si la raíz cuadrada es un número entero, omitimos por completo el bloque `if`, por lo que no se ejecuta la instrucción `continue`; en su lugar, concatenamos el valor `i` actual más un espacio al final del contenido del párrafo.
-
-> [!NOTE]
-> También puedes ver el [código fuente completo en GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/integer-squares.html) (también [verlo en vivo](https://mdn.github.io/learning-area/javascript/building-blocks/loops/integer-squares.html)).
+1. En este caso, la entrada debe ser un número (`num`). Al bucle `for` se le da un contador que empieza en 1 (porque en este caso no nos interesa el 0), una condición de salida que dice que el bucle se detendrá cuando el contador sea mayor que la entrada `num`, y un iterador que suma 1 al contador cada vez.
+2. Dentro del bucle, calculamos la raíz cuadrada de cada número con [`Math.sqrt(i)`](/es/docs/Web/JavaScript/Reference/Global_Objects/Math/sqrt) y luego comprobamos si la raíz cuadrada es un entero viendo si es igual a sí misma después de redondearla hacia abajo al entero más cercano (esto es lo que [`Math.floor()`](/es/docs/Web/JavaScript/Reference/Global_Objects/Math/floor) hace con el número que recibe).
+3. Si la raíz cuadrada y la raíz cuadrada redondeada hacia abajo no son iguales (`!==`), significa que la raíz cuadrada no es un número entero, así que no nos interesa. En ese caso, usamos la sentencia `continue` para saltar a la siguiente iteración del bucle sin registrar el número en ninguna parte.
+4. Si la raíz cuadrada es un número entero, nos saltamos por completo el bloque `if`, así que la sentencia `continue` no se ejecuta; en su lugar, concatenamos el valor actual de `i` y un espacio al final del contenido del párrafo.
 
 ## while y do...while
 
-`for` no es el único tipo de bucle disponible en JavaScript. En realidad, hay muchos otros y, aunque no es necesario que entiendas todos estos ahora, vale la pena echar un vistazo a la estructura de un par de otros para que puedas reconocer las mismas características en el trabajo de una manera ligeramente diferente.
+`for` no es el único tipo de bucle general disponible en JavaScript. En realidad hay muchos otros y, aunque no necesitas entenderlos todos ahora, vale la pena echar un vistazo a la estructura de un par de ellos para que puedas reconocer las mismas características funcionando de una forma ligeramente diferente.
 
-Primero, echemos un vistazo al bucle [while](/es/docs/Web/JavaScript/Reference/Statements/while). La sintaxis de este bucle se ve así:
+Primero, veamos el bucle [`while`](/es/docs/Web/JavaScript/Reference/Statements/while). La sintaxis de este bucle es la siguiente:
 
 ```js-nolint
 inicializador
-while(condición) {
+while (condición) {
   // código a ejecutar
 
   expresión-final
 }
 ```
 
-Esto funciona de una manera muy similar al bucle `for`, excepto que la variable inicializadora se establece antes del bucle, y la expresión final se incluye dentro del bucle después del código a ejecutar, en lugar de que estos dos elementos se incluyan dentro de los paréntesis.
-La condición se incluye dentro de los paréntesis, que están precedidos por la palabra clave `while` en lugar de `for`.
+Funciona de forma muy parecida al bucle `for`, excepto que la variable inicializadora se establece antes del bucle y la expresión final se incluye dentro del bucle, después del código a ejecutar, en lugar de incluir estos dos elementos dentro de los paréntesis.
+La condición se incluye dentro de los paréntesis, que van precedidos por la palabra clave `while` en lugar de `for`.
 
-Los mismos tres elementos todavía están presentes, y todavía están definidos en el mismo orden en que están en el bucle for.
-Esto se debe a que debe tener un inicializador definido antes de poder verificar si la condición es verdadera o no.
-La expresión final se ejecuta después de que se haya ejecutado el código dentro del bucle (se ha completado una iteración), lo que solo ocurrirá si la condición sigue siendo cierta.
+Los mismos tres elementos siguen presentes, y siguen definiéndose en el mismo orden que en el bucle for.
+Esto se debe a que necesitas tener un inicializador definido antes de poder comprobar si la condición es verdadera o no.
+La expresión final se ejecuta después de que se haya ejecutado el código dentro del bucle (se ha completado una iteración), lo que solo ocurrirá si la condición sigue siendo verdadera.
 
-Echemos un vistazo de nuevo a nuestro ejemplo de lista de gatos, pero reescrito para usar un bucle while:
+Veamos de nuevo nuestro ejemplo de la lista de gatos, pero reescrito para usar un bucle while:
 
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
+```js live-sample___while-loop-cats
+const cats = ["Leopardo", "Serval", "Jaguar", "Tigre", "Caracal", "León"];
+const pElem = document.querySelector("p");
 
-let myFavoriteCats = "Mis gatos se llaman ";
+let myFavoriteCats = "Mis grandes felinos favoritos son ";
 
 let i = 0;
 
@@ -533,13 +537,14 @@ while (i < cats.length) {
   i++;
 }
 
-console.log(myFavoriteCats); // "Mis gatos se llaman Pete, Biggles y Jasmine."
+pElem.textContent = myFavoriteCats;
 ```
 
-> [!NOTE]
-> Esto sigue funcionando exactamente como se esperaba: échale un vistazo al [código fuente completo](https://mdn.github.io/learning-area/javascript/building-blocks/loops/while.html) (también puedes ver el [código fuente completo](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/while.html)).
+Esto sigue funcionando exactamente como se esperaba:
 
-El bucle [do...while](/es/docs/Web/JavaScript/Reference/Statements/do...while) es muy similar, pero proporciona una variación en la estructura while:
+{{embedlivesample("while-loop-cats", "100%", "60")}}
+
+El bucle [`do...while`](/es/docs/Web/JavaScript/Reference/Statements/do...while) es muy parecido, pero ofrece una variación de la estructura while:
 
 ```js-nolint
 inicializador
@@ -550,16 +555,17 @@ do {
 } while (condición)
 ```
 
-En este caso, el inicializador vuelve a aparecer primero, antes de que comience el bucle. La palabra clave precede directamente a las llaves que contienen el código a ejecutar y la expresión final.
+En este caso, el inicializador vuelve a ir primero, antes de que empiece el bucle. La palabra clave precede directamente a las llaves que contienen el código a ejecutar y la expresión final.
 
-La principal diferencia entre un bucle `do...while` y un bucle `while` es que _el código dentro de un bucle `do...while` siempre se ejecuta al menos una vez_. Esto se debe a que la condición viene después del código dentro del bucle. Así que siempre ejecutamos ese código, luego verificamos si necesitamos ejecutarlo de nuevo. En los bucles `while` y `for`, la comprobación es lo primero, por lo que es posible que el código nunca se ejecute.
+La principal diferencia entre un bucle `do...while` y un bucle `while` es que _el código dentro de un bucle `do...while` siempre se ejecuta al menos una vez_. Esto se debe a que la condición va después del código dentro del bucle. Así que siempre ejecutamos ese código y luego comprobamos si hace falta ejecutarlo de nuevo. En los bucles `while` y `for`, la comprobación va primero, así que es posible que el código nunca se ejecute.
 
-Volvamos a escribir nuestro ejemplo de listado de gatos para usar un bucle de "do...while":
+Volvamos a escribir nuestro ejemplo de la lista de gatos para usar un bucle `do...while`:
 
-```js
-const cats = ["Pete", "Biggles", "Jasmine"];
+```js live-sample___do-while-loop-cats
+const cats = ["Leopardo", "Serval", "Jaguar", "Tigre", "Caracal", "León"];
+const pElem = document.querySelector("p");
 
-let myFavoriteCats = "Mis gatos se llaman ";
+let myFavoriteCats = "Mis grandes felinos favoritos son ";
 
 let i = 0;
 
@@ -573,68 +579,45 @@ do {
   i++;
 } while (i < cats.length);
 
-console.log(myFavoriteCats); // "Mis gatos se llaman Pete, Biggles y Jasmine."
+pElem.textContent = myFavoriteCats;
 ```
 
-> [!NOTE]
-> De nuevo, esto funciona igual que lo esperado: échale un vistazo al [código fuente completo](https://mdn.github.io/learning-area/javascript/building-blocks/loops/do-while.html) (también puedes ver el [código fuente completo](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/loops/do-while.html)).
+De nuevo, esto funciona exactamente como se esperaba:
+
+{{embedlivesample("do-while-loop-cats", "100%", "60")}}
 
 > [!WARNING]
-> Con while y do...while, como con todos los bucles, debe asegurarse de que el inicializador se incremente o, según el caso, se disminuya, para que la condición finalmente se vuelva falsa.
-> Si no, el bucle continuará para siempre y el navegador lo obligará a detenerse o se bloqueará. Esto se llama un **bucle infinito**.
+> Con cualquier tipo de bucle, debes asegurarte de que el inicializador se incremente o, según el caso, se decremente, para que la condición termine siendo falsa.
+> Si no, el bucle continuará para siempre y, o bien el navegador lo obligará a detenerse, o bien se bloqueará. Esto se llama **bucle infinito**.
 
-## Aprendizaje activo: iniciar cuenta regresiva
+## Implementar una cuenta regresiva de lanzamiento
 
-En este ejercicio, queremos que imprima una cuenta regresiva de lanzamiento simple para la caja de salida, desde 10 hasta Blastoff.
-En concreto, queremos:
+En este ejercicio queremos que imprimas en la caja de salida una cuenta regresiva de lanzamiento sencilla, desde 10 hasta el despegue.
 
-- Bucle de 10 a 0. Te hemos proporcionado un inicializador: `let i = 10;`.
-- Para cada iteración, cree un nuevo párrafo y añádalo a la salida `<div>`, que hemos seleccionado usando `const output = document.querySelector('.output');`.
-  En los comentarios, le proporcionamos tres líneas de código que deben usarse en algún lugar dentro del bucle:
-  - `const para = document.createElement('p');`: crea un nuevo párrafo.
-  - `output.appendChild(para);`: añade el párrafo a la salida `<div>`.
-  - `para.textContent =`: hace que el texto dentro del párrafo sea igual a lo que pongas en el lado derecho, después del signo igual.
+Para completar el ejercicio:
 
-- Los diferentes números de iteración requieren que se coloque un texto diferente en el párrafo para esa iteración (necesitarás una instrucción condicional y varias líneas de `para.textContent =`):
-  - Si el número es 10, imprima "Cuenta regresiva 10" en el párrafo.
-  - Si el número es 0, imprima "Blast off!" en el párrafo.
-  - Para cualquier otro número, imprime solo el número en el párrafo.
-
-- ¡Recuerda incluir un iterador! Sin embargo, en este ejemplo estamos contando hacia atrás después de cada iteración, no hacia arriba, por lo que **no** quieres `i++`: ¿cómo iteras hacia abajo?
+1. Haz clic en **"Play"** en el bloque de código de abajo para editar el ejemplo en MDN Playground.
+2. Añade código para hacer un bucle desde 10 hasta 0. Te hemos proporcionado un inicializador: `let i = 10;`.
+3. En cada iteración, crea un nuevo párrafo y añádelo al `<div>` de salida, que hemos seleccionado con `const output = document.querySelector('.output');`. Te hemos proporcionado, dentro de comentarios, tres líneas de código que debes usar en algún lugar dentro del bucle:
+   1. `const para = document.createElement('p');`: crea un nuevo párrafo.
+   2. `output.appendChild(para);`: añade el párrafo al `<div>` de salida.
+   3. `para.textContent =`: hace que el texto del párrafo sea igual a lo que pongas en el lado derecho, después del signo igual.
+4. Para los distintos números de iteración que se indican abajo, escribe código que inserte el texto correspondiente en el párrafo (necesitarás una sentencia condicional y varias líneas `para.textContent =`):
+   1. Si el número es 10, imprime "Cuenta regresiva 10" en el párrafo.
+   2. Si el número es 0, imprime "¡Despegue!" en el párrafo.
+   3. Para cualquier otro número, imprime solo el número en el párrafo.
+5. ¡Recuerda incluir un iterador! Sin embargo, en este ejemplo contamos hacia atrás después de cada iteración, no hacia adelante, así que **no** quieres `i++`: ¿cómo iteras hacia abajo?
 
 > [!NOTE]
-> Si comienza a escribir el bucle (por ejemplo, (while(i>=0)), es posible que el navegador se atasque porque aún no ha ingresado la condición final. Así que ten cuidado con esto. Puedes empezar a escribir tu código en un comentario para hacer frente a este problema y eliminar el comentario después de terminar.
+> Si empiezas a escribir el bucle (por ejemplo, `(while(i>=0)`), es posible que el navegador se quede atascado en un bucle infinito porque todavía no has escrito la condición final. Así que ten cuidado con esto. Para evitar este problema, puedes empezar a escribir tu código dentro de un comentario y quitar el comentario cuando termines.
 
-Si comete un error, siempre puede restablecer el ejemplo con el botón "Restablecer".
-Si te quedas realmente atascado, pulsa "Mostrar solución" para ver una solución.
+Si te equivocas, puedes borrar tu trabajo con el botón _Reset_ de MDN Playground. Si te quedas realmente atascado, puedes ver la solución debajo de la salida en vivo.
 
-```html oculto
-<h2>Salida en vivo</h2>
-<div class="output" style="height: 410px;overflow: auto;"></div>
-
-<h2>Código editable</h2>
-<p class="a11y-label">
-  Pulse Esc para alejar el foco del área de código (Tab inserta un carácter de
-  tabulación).
-</p>
-<textarea id="code" class="playable-code" style="height: 300px;width: 95%">
-let output = document.querySelector('.output');
-output.innerHTML = '';
-
-// let i = 10;
-
-// const para = document.createElement('p');
-// para.textContent = ;
-// output.appendChild(para);
-</textarea>
-
-<div class="playable-buttons">
-  <input id="reset" type="button" value="Restablecer" />
-  <input id="solution" type="button" value="Mostrar solución" />
-</div>
+```html hidden live-sample___loops-1
+<div class="output"></div>
 ```
 
-```css
+```css hidden live-sample___loops-1
 html {
   font-family: sans-serif;
 }
@@ -654,49 +637,43 @@ body {
   margin: 10px;
   background: #f5f9fa;
 }
+
+.output {
+  height: 410px;
+  overflow: auto;
+}
 ```
 
-```js hidden
-const textarea = document.getElementById("code");
-const reset = document.getElementById("reset");
-const solution = document.getElementById("solution");
-let code = textarea.value;
-let userEntry = textarea.value;
+```js live-sample___loops-1
+const output = document.querySelector(".output");
+output.textContent = "";
 
-function updateCode() {
-  eval(textarea.value);
-}
+// let i = 10;
 
-reset.addEventListener("click", function () {
-  textarea.value = code;
-  userEntry = textarea.value;
-  solutionEntry = jsSolution;
-  solution.value = "Mostrar solución";
-  updateCode();
-});
+// const para = document.createElement('p');
+// para.textContent = ;
+// output.appendChild(para);
+```
 
-solution.addEventListener("click", function () {
-  if (solution.value === "Mostrar solución") {
-    textarea.value = solutionEntry;
-    solution.value = "Ocultar solución";
-  } else {
-    textarea.value = userEntry;
-    solution.value = "Mostrar solución";
-  }
-  updateCode();
-});
+{{ EmbedLiveSample("loops-1", "100%", 200) }}
 
-let jsSolution = `const output = document.querySelector('.output');
-output.innerHTML = '';
+<details>
+<summary>Haz clic aquí para ver la solución</summary>
+
+Tu JavaScript terminado debería verse más o menos así:
+
+```js
+const output = document.querySelector(".output");
+output.textContent = "";
 
 let i = 10;
 
 while (i >= 0) {
-  const para = document.createElement('p');
+  const para = document.createElement("p");
   if (i === 10) {
-    paragraphtextContent = \`Cuenta atrás \${i}\`;
+    para.textContent = `Cuenta regresiva ${i}`;
   } else if (i === 0) {
-    para.textContent = 'Blast off!';
+    para.textContent = "¡Despegue!";
   } else {
     para.textContent = i;
   }
@@ -704,118 +681,41 @@ while (i >= 0) {
   output.appendChild(para);
 
   i--;
-}`;
-
-let solutionEntry = jsSolution;
-
-textarea.addEventListener("input", updateCode);
-window.addEventListener("load", updateCode);
-
-// detener la tabulación de la tecla tabulación fuera del área de texto y
-// hacer que escriba una tabulación en la posición del cursor en su lugar
-
-textarea.onkeydown = function (e) {
-  if (e.keyCode === 9) {
-    e.preventDefault();
-    insertAtCaret("\t");
-  }
-
-  if (e.keyCode === 27) {
-    textarea.blur();
-  }
-};
-
-function insertAtCaret(text) {
-  const scrollPos = textarea.scrollTop;
-  let caretPos = textarea.selectionStart;
-  const front = textarea.value.substring(0, caretPos);
-  const back = textarea.value.substring(
-    textarea.selectionEnd,
-    textarea.value.length,
-  );
-
-  textarea.value = front + text + back;
-  caretPos += text.length;
-  textarea.selectionStart = caretPos;
-  textarea.selectionEnd = caretPos;
-  textarea.focus();
-  textarea.scrollTop = scrollPos;
 }
-
-// Actualizar el userCode guardado cada vez que el usuario actualice el código de área de texto
-
-textarea.onkeyup = () => {
-  // Solo queremos guardar el estado cuando se muestra el código de usuario,
-  // no la solución, para que la solución no se guarde sobre el código de usuario
-  if (solution.value === "Mostrar solución") {
-    userEntry = textarea.value;
-  } else {
-    solutionEntry = textarea.value;
-  }
-
-  updateCode();
-};
 ```
 
-{{ EmbedLiveSample('aprendizaje_activo_iniciar_cuenta_regresiva', '100%', 900) }}
+</details>
 
-## Aprendizaje activo: rellenar una lista de invitados
+## Completar una lista de invitados
 
-En este ejercicio, queremos que tomes una lista de nombres almacenados en un arreglo y los pongas en una lista de invitados. Pero no es tan fácil: ¡no queremos dejar entrar a Phil y Lola porque son codiciosos y groseros, y siempre comen toda la comida! Tenemos dos listas, una para que los huéspedes la admitan y otra para que los huéspedes la rechacen.
+En este ejercicio queremos que tomes una lista de nombres guardada en un arreglo y los pongas en una lista de invitados. Pero no es tan fácil: ¡no queremos dejar entrar a Phil y Lola porque son glotones y maleducados, y siempre se comen toda la comida! Tenemos dos listas, una para los invitados que se admiten y otra para los que se rechazan.
 
-En concreto, queremos:
+Para completar el ejercicio:
 
-- Escribe un bucle que itere a través del arreglo `people`.
-- Durante cada iteración de bucle, compruebe si el elemento del arreglo actual es igual a "Phil" o "Lola" utilizando una instrucción condicional:
-  - Si es así, concatene el elemento del arreglo al final de `textContent` del párrafo `refused`, seguido de una coma y un espacio.
-  - Si no es así, concatene el elemento del arreglo hasta el final del `textContent` del párrafo `admitted`, seguido de una coma y un espacio.
+1. Haz clic en **"Play"** en el bloque de código de abajo para editar el ejemplo en MDN Playground.
+2. Escribe un bucle que recorra el arreglo `people`.
+3. En cada iteración del bucle, comprueba con una sentencia condicional si el elemento actual del arreglo es igual a "Phil" o a "Lola":
+   1. Si lo es, concatena el elemento del arreglo al final del `textContent` del párrafo `refused`, seguido de una coma y un espacio.
+   2. Si no lo es, concatena el elemento del arreglo al final del `textContent` del párrafo `admitted`, seguido de una coma y un espacio.
 
 Ya te hemos proporcionado:
 
-- `refused.textContent +=`: los inicios de una línea que concatenará algo al final de `refused.textContent`.
-- `admitted.textContent +=`; los inicios de una línea que concatenará algo al final de `admitted.textContent`.
+- `refused.textContent +=`: el comienzo de una línea que concatenará algo al final de `refused.textContent`.
+- `admitted.textContent +=`: el comienzo de una línea que concatenará algo al final de `admitted.textContent`.
 
-Pregunta de bonificación adicional: después de completar las tareas anteriores con éxito, te quedarán dos listas de nombres, separadas por comas, pero estarán desordenadas: habrá una coma al final de cada una.
-¿Puedes averiguar cómo escribir líneas que corten la última coma en cada caso y añadir un punto al final?
-Consulta el artículo [Métodos de cadenas útiles](/es/docs/Learn_web_development/Core/Scripting/Useful_string_methods) para obtener ayuda.
+Pregunta extra: después de completar con éxito las tareas anteriores, te quedarán dos listas de nombres separados por comas, pero estarán desordenadas: habrá una coma al final de cada una. ¿Sabrías escribir líneas que quiten la última coma en cada caso y añadan un punto al final?
+Consulta el artículo [Métodos útiles de cadenas](/es/docs/Learn_web_development/Core/Scripting/Useful_string_methods) si necesitas ayuda.
 
-Si comete un error, siempre puede restablecer el ejemplo con el botón "Restablecer".
-Si te quedas realmente atascado, pulsa "Mostrar solución" para ver una solución.
+Si te equivocas, puedes borrar tu trabajo con el botón _Reset_ de MDN Playground. Si te quedas realmente atascado, puedes ver la solución debajo de la salida en vivo.
 
-```html oculto
-<h2>Salida en vivo</h2>
-<div class="output" style="height: 100px;overflow: auto;">
+```html hidden live-sample___loops-2
+<div class="output">
   <p class="admitted">Admitir:</p>
   <p class="refused">Rechazar:</p>
 </div>
-
-<h2>Código editable</h2>
-<p class="a11y-label">
-  Pulse Esc para alejar el foco del área de código (Tab inserta un carácter de
-  tabulación).
-</p>
-<textarea id="code" class="playable-code" style="height: 400px;width: 95%">
-const people = ['Chris', 'Anne', 'Colin', 'Terri', 'Phil', 'Lola', 'Sam', 'Kay', 'Bruce'];
-
-const admitted = document.querySelector('.admitted');
-const refused = document.querySelector('.refused');
-admitted.textContent = 'Admitir: ';
-refused.textContent = 'Rechazar: ';
-
-// El bucle comienza aquí
-
-// refused.textContent += ;
-// admitted.textContent += ;
-
-</textarea>
-
-<div class="playable-buttons">
-  <input id="reset" type="button" value="Restablecer" />
-  <input id="solution" type="button" value="Mostrar solución" />
-</div>
 ```
 
-```css hidden
+```css hidden live-sample___loops-2
 html {
   font-family: sans-serif;
 }
@@ -835,120 +735,86 @@ body {
   margin: 10px;
   background: #f5f9fa;
 }
+
+.output {
+  height: 100px;
+  overflow: auto;
+}
 ```
 
-```js hidden
-const textarea = document.getElementById("code");
-const reset = document.getElementById("reset");
-const solution = document.getElementById("solution");
-let code = textarea.value;
-let userEntry = textarea.value;
+```js live-sample___loops-2
+const people = [
+  "Chris",
+  "Anne",
+  "Colin",
+  "Terri",
+  "Phil",
+  "Lola",
+  "Sam",
+  "Kay",
+  "Bruce",
+];
 
-function updateCode() {
-  eval(textarea.value);
-}
+const admitted = document.querySelector(".admitted");
+const refused = document.querySelector(".refused");
+admitted.textContent = "Admitir: ";
+refused.textContent = "Rechazar: ";
 
-reset.addEventListener("click", function () {
-  textarea.value = code;
-  userEntry = textarea.value;
-  solutionEntry = jsSolution;
-  solution.value = "Mostrar solución";
-  updateCode();
-});
+// el bucle empieza aquí
 
-solution.addEventListener("click", function () {
-  if (solution.value === "Mostrar solución") {
-    textarea.value = solutionEntry;
-    solution.value = "Ocultar solución";
-  } else {
-    textarea.value = userEntry;
-    solution.value = "Mostrar solución";
-  }
-  updateCode();
-});
+// refused.textContent += ...;
+// admitted.textContent += ...;
+```
 
-const jsSolution = `
-const people = ['Chris', 'Anne', 'Colin', 'Terri', 'Phil', 'Lola', 'Sam', 'Kay', 'Bruce'];
+{{ EmbedLiveSample("loops-2", "100%", 200) }}
 
-const admitted = document.querySelector('.admitted');
-const refused = document.querySelector('.refused');
+<details>
+<summary>Haz clic aquí para ver la solución</summary>
 
-admitted.textContent = 'Admitir: ';
-refused.textContent = 'Rechazar: ';
+Tu JavaScript terminado debería verse más o menos así:
+
+```js
+const people = [
+  "Chris",
+  "Anne",
+  "Colin",
+  "Terri",
+  "Phil",
+  "Lola",
+  "Sam",
+  "Kay",
+  "Bruce",
+];
+
+const admitted = document.querySelector(".admitted");
+const refused = document.querySelector(".refused");
+
+admitted.textContent = "Admitir: ";
+refused.textContent = "Rechazar: ";
 
 for (const person of people) {
-  if (person === 'Phil' || person === 'Lola') {
-    refused.textContent += \`\${person}, \`;
+  if (person === "Phil" || person === "Lola") {
+    refused.textContent += `${person}, `;
   } else {
-    admitted.textContent += \`\${person}, \`;
+    admitted.textContent += `${person}, `;
   }
 }
 
-refused.textContent = refused.textContent.slice(0,refused.textContent.length-2) + '.';
-admitted.textContent = admitted.textContent.slice(0,admitted.textContent.length-2) + '.';`;
-
-let solutionEntry = jsSolution;
-
-textarea.addEventListener("input", updateCode);
-window.addEventListener("load", updateCode);
-
-// detener la tabulación de la tecla tabulación fuera del área de texto y
-// hacer que escriba una tabulación en la posición del cursor en su lugar
-
-textarea.onkeydown = function (e) {
-  if (e.keyCode === 9) {
-    e.preventDefault();
-    insertAtCaret("\t");
-  }
-
-  if (e.keyCode === 27) {
-    textarea.blur();
-  }
-};
-
-function insertAtCaret(text) {
-  const scrollPos = textarea.scrollTop;
-  let caretPos = textarea.selectionStart;
-  const front = textarea.value.substring(0, caretPos);
-  const back = textarea.value.substring(
-    textarea.selectionEnd,
-    textarea.value.length,
-  );
-
-  textarea.value = front + text + back;
-  caretPos += text.length;
-  textarea.selectionStart = caretPos;
-  textarea.selectionEnd = caretPos;
-  textarea.focus();
-  textarea.scrollTop = scrollPos;
-}
-
-// Actualizar el userCode guardado cada vez que el usuario actualice el código de área de texto
-
-textarea.onkeyup = () => {
-  // Solo queremos guardar el estado cuando se muestra el código de usuario,
-  // no la solución, para que la solución no se guarde sobre el código de usuario
-  if (solution.value === "Mostrar solución") {
-    userEntry = textarea.value;
-  } else {
-    solutionEntry = textarea.value;
-  }
-
-  updateCode();
-};
+refused.textContent = `${refused.textContent.slice(0, -2)}.`;
+admitted.textContent = `${admitted.textContent.slice(0, -2)}.`;
 ```
 
-{{ EmbedLiveSample('aprendizaje_activo_rellenar_una_lista_de_invitados', '100%', 680) }}
+</details>
 
 ## ¿Qué tipo de bucle debes usar?
 
-Si está iterando a través de un arreglo o algún otro objeto que lo admita, y no necesita acceder a la posición de índice de cada elemento, entonces `for...of` es la mejor opción. Es más fácil de leer y hay menos para equivocarse.
+Si estás recorriendo un arreglo u otro objeto que lo admita y no necesitas acceder a la posición (índice) de cada elemento, `for...of` es la mejor opción. Es más fácil de leer y hay menos cosas que puedan salir mal.
 
 Para otros usos, los bucles `for`, `while` y `do...while` son en gran medida intercambiables.
-Todos se pueden usar para resolver los mismos problemas, y cuál uses dependerá en gran medida de tus preferencias personales: cuál te resulta más fácil de recordar o más intuitivo.
-Recomendaríamos `for`, al menos para empezar, ya que es probablemente el más fácil para recordar todo: el inicializador, la condición y la expresión final tienen que ir perfectamente entre paréntesis, por lo que es fácil ver dónde están y comprobar que no te los estás perdiendo.
+Todos se pueden usar para resolver los mismos problemas, y cuál uses dependerá en gran medida de tus preferencias personales: cuál te resulte más fácil de recordar o más intuitivo.
+Recomendamos `for`, al menos para empezar, ya que probablemente es el más fácil para recordarlo todo: el inicializador, la condición y la expresión final tienen que ir ordenadamente dentro de los paréntesis, así que es fácil ver dónde están y comprobar que no te falta ninguno.
 
-Echémosles un vistazo a todos de nuevo.
+Veámoslos todos de nuevo.
 
 Primero `for...of`:
 
@@ -970,14 +836,14 @@ for (inicializador; condición; expresión-final) {
 
 ```js-nolint
 inicializador
-while(condición) {
+while (condición) {
   // código a ejecutar
 
   expresión-final
 }
 ```
 
-y finalmente `do...while`:
+y por último `do...while`:
 
 ```js-nolint
 inicializador
@@ -989,25 +855,21 @@ do {
 ```
 
 > [!NOTE]
-> También hay otros tipos/características de bucle, que son útiles en situaciones avanzadas/especializadas y más allá del alcance de este artículo. Si quieres ir más allá con tu aprendizaje en bucle, lee nuestra [Guía de bucles e iteraciones](/es/docs/Web/JavaScript/Guide/Loops_and_iteration) avanzada.
+> También hay otros tipos y características de bucles, que son útiles en situaciones avanzadas o especializadas y quedan fuera del alcance de este artículo. Si quieres profundizar en los bucles, lee nuestra [Guía de bucles e iteración](/es/docs/Web/JavaScript/Guide/Loops_and_iteration), de nivel avanzado.
 
-## Pon a prueba tus habilidades
+## Resumen
 
-Has llegado al final de este artículo, pero ¿puedes recordar la información más importante? Puedes encontrar algunas pruebas adicionales para verificar que has conservado esta información antes de continuar. Consulta [Pon a prueba tus habilidades: bucles](/es/docs/Learn/JavaScript/Building_blocks/Test_your_skills:_Loops).
+Este artículo te ha mostrado los conceptos básicos y las distintas opciones disponibles para crear bucles de código en JavaScript.
+¡Ahora deberías tener claro por qué los bucles son un buen mecanismo para manejar código repetitivo y tener ganas de usarlos en tus propios ejemplos!
 
-## Conclusión
+En el siguiente artículo te daremos algunas pruebas que puedes usar para comprobar qué tan bien has entendido y retenido esta información.
 
-Este artículo te ha revelado los conceptos básicos que hay detrás y las diferentes opciones disponibles al hacer bucles de código en JavaScript.
-¡Ahora deberías tener claro por qué los bucles son un buen mecanismo para lidiar con el código repetitivo y tener ganas de usarlos en tus propios ejemplos!
-
-Si hay algo que no entendiste, vuelve a leer el artículo o [ponte en contacto con nosotros](/es/docs/Learn_web_development#contact_us) para pedir ayuda.
-
-## Vease también
+## Véase también
 
 - [Bucles e iteración en detalle](/es/docs/Web/JavaScript/Guide/Loops_and_iteration)
-- [for...of referencia](/es/docs/Web/JavaScript/Reference/Statements/for...of)
-- [Referencia de la declaración for](/es/docs/Web/JavaScript/Reference/Statements/for)
+- [Referencia de for...of](/es/docs/Web/JavaScript/Reference/Statements/for...of)
+- [Referencia de la sentencia for](/es/docs/Web/JavaScript/Reference/Statements/for)
 - Referencias de [while](/es/docs/Web/JavaScript/Reference/Statements/while) y [do...while](/es/docs/Web/JavaScript/Reference/Statements/do...while)
 - Referencias de [break](/es/docs/Web/JavaScript/Reference/Statements/break) y [continue](/es/docs/Web/JavaScript/Reference/Statements/continue)
 
-{{PreviousMenuNext("Learn_web_development/Core/Scripting/Conditionals","Learn_web_development/Core/Scripting/Functions", "Learn_web_development/Core/Scripting")}}
+{{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Conditionals","Learn_web_development/Core/Scripting/Test_your_skills/Loops", "Learn_web_development/Core/Scripting")}}

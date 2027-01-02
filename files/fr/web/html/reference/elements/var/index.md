@@ -3,7 +3,7 @@ title: "Élément HTML `<var>` : l'élément de variable"
 short-title: <var>
 slug: Web/HTML/Reference/Elements/var
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<var>`** représente une variable dans une expression mathématique ou un texte lié à la programmation. Son contenu est généralement représenté avec une version italique de la police environnante utilisée, toutefois, ce comportement peut dépendre du navigateur utilisé.
@@ -72,17 +72,6 @@ Voici un exemple simple, utilisant `<var>` pour indiquer des noms de variables d
 
 À l'aide de CSS, vous pouvez surcharger le style par défaut de l'élément `<var>`. Dans cet exemple, les noms de variables sont affichés en gras, en utilisant Courier si disponible, sinon la police monospace par défaut est utilisée.
 
-#### CSS
-
-```css
-var {
-  font:
-    bold 15px "Courier",
-    "Courier New",
-    monospace;
-}
-```
-
 #### HTML
 
 ```html
@@ -94,6 +83,17 @@ var {
 ```
 
 Cet exemple HTML utilise `<var>` pour entourer les noms de deux variables.
+
+#### CSS
+
+```css
+var {
+  font:
+    bold 15px "Courier",
+    "Courier New",
+    monospace;
+}
+```
 
 #### Résultat
 

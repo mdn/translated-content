@@ -1,12 +1,14 @@
 ---
-title: CSS <gradient> 型
+title: "`<gradient>` データ型"
 short-title: <gradient>
 slug: Web/CSS/Reference/Values/gradient
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`<gradient>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、2 色以上の連続的な色の変化で構成される特殊な型の {{cssxref("image")}} です。
+
+CSS グラデーションは[内在的な寸法を持ちません](/ja/docs/Web/CSS/Reference/Values/image#解説)。つまり、自然なサイズや推奨サイズ、推奨される縦横比を持ちません。具体的なサイズは、適用先の要素のサイズに一致します。
 
 {{InteractiveExample("CSS デモ: &lt;gradient&gt;")}}
 
@@ -41,8 +43,6 @@ background: conic-gradient(#f69d3c, #3f87a6);
   min-height: 100%;
 }
 ```
-
-CSS グラデーションは[内在的な寸法を持ちません](/ja/docs/Web/CSS/Reference/Values/image#解説)。つまり、自然または推奨される寸法や、推奨される縦横比を持ちません。実際の寸法は適用される要素に一致します。
 
 ## 構文
 
@@ -220,5 +220,5 @@ span {
 - [CSS グラデーションの使用](/ja/docs/Web/CSS/Guides/Images/Using_gradients)
 - グラデーション関数: {{cssxref("gradient/linear-gradient", "linear-gradient()")}}, {{cssxref("gradient/repeating-linear-gradient", "repeating-linear-gradient()")}}, {{cssxref("gradient/radial-gradient", "radial-gradient()")}}, {{cssxref("gradient/repeating-radial-gradient", "repeating-radial-gradient()")}}, {{cssxref("gradient/conic-gradient", "conic-gradient()")}}, {{cssxref("gradient/repeating-conic-gradient", "repeating-conic-gradient()")}}
 - [CSS の基本データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)
-- [CSS 単位と値](/ja/docs/Web/CSS/Guides/Values_and_units)モジュール
+- [CSS 値と単位](/ja/docs/Web/CSS/Guides/Values_and_units)モジュール
 - [学習: 値と単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units)

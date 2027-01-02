@@ -1,11 +1,12 @@
 ---
-title: <self-position>
+title: "`<self-position>` データ型"
+short-title: <self-position>
 slug: Web/CSS/Reference/Values/self-position
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-The **`<self-position>`** は{{glossary("enumerated", "列挙型")}}の値データ型で、{{cssxref("justify-content")}} および {{cssxref("align-content")}} プロパティ、それに {{cssxref("place-self")}} 一括指定で使用され、ボックスのコンテンツを配置コンテナーの中に配置するために使用されます。これは {{cssxref("justify-items")}} および {{cssxref("align-items")}} プロパティや、 {{cssxref("place-items")}} 一括指定からも、デフォルト値を `justify-self` および `align-self` のデフォルト値を指定するために使用されます。
+**`<self-position>`** は{{glossary("enumerated", "列挙型")}}の値データ型で、{{cssxref("justify-self")}} プロパティ、{{cssxref("align-self")}} プロパティ、および一括指定の {{cssxref("place-self")}} プロパティで、ボックスを配置コンテナー内に配置するために使用されます。また、{{cssxref("justify-items")}} プロパティ、{{cssxref("align-items")}} プロパティ、および一括指定の {{cssxref("place-items")}} プロパティでは、`justify-self` と `align-self` のデフォルト値を指定するために使用されます。
 
 ## 構文
 

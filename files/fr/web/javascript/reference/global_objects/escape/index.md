@@ -2,11 +2,11 @@
 title: escape()
 slug: Web/JavaScript/Reference/Global_Objects/escape
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
 > [!NOTE]
-> `escape()` est une fonction non standard implémentée par les navigateurs et n'a été standardisée que pour la compatibilité inter-moteurs. Elle n'est pas requise dans tous les moteurs JavaScript et peut ne pas fonctionner partout. Utilisez {{JSxRef("encodeURIComponent()")}} ou {{JSxRef("encodeURI()")}} si possible.
+> `escape()` est une fonction héritée implémentée par les navigateurs et n'a été standardisée que pour la compatibilité inter-moteurs. Elle n'est pas requise dans tous les moteurs JavaScript et peut ne pas fonctionner partout. Utilisez {{JSxRef("encodeURIComponent()")}} ou {{JSxRef("encodeURI()")}} si possible.
 
 La fonction **`escape()`** calcule une nouvelle chaîne de caractères dans laquelle certains caractères ont été remplacés par des séquences d'échappement hexadécimales.
 

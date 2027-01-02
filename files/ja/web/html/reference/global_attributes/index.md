@@ -2,7 +2,7 @@
 title: グローバル属性
 slug: Web/HTML/Reference/Global_attributes
 l10n:
-  sourceCommit: dc788bf0ea36cb1ebe809c82aaae2c77cb3e18c0
+  sourceCommit: 4d218f9fdff30e8e01a26402b9f9615c9527ccf6
 ---
 
 **グローバル属性**は、すべての HTML 要素で共通の属性です。すべての要素で使用できますが、要素によっては効果がないこともあります。
@@ -30,6 +30,10 @@ l10n:
   - : ページの読み込み時、またはその一部である {{HTMLElement("dialog")}} が表示された時点で、その要素がフォーカスされるようにすることを示す。この属性は論理値で、初期値は false です。
 - [`class`](/ja/docs/Web/HTML/Reference/Global_attributes/class)
   - : 要素のクラスの空白区切りリストです。 CSS の [クラスセレクター](/ja/docs/Web/CSS/Reference/Selectors/Class_selectors) や JavaScript の {{DOMxRef("Document.getElementsByClassName()")}} メソッドのような関数を使えば、特定の要素を選択したりアクセスしたりすることができます。
+- [`containertiming`](/ja/docs/Web/HTML/Reference/Global_attributes/containertiming) {{Experimental_Inline}}
+  - : 要素を、 `"container"` 型を使用する {{domxref("PerformanceObserver")}} オブジェクトが監視するコンテナールートとしてマークする文字列です。この値はコンテナーを識別します。
+- [`containertimingignore`](/ja/docs/Web/HTML/Reference/Global_attributes/containertimingignore) {{Experimental_Inline}}
+  - : 要素とその子孫が、 `containertiming` が指定された祖先要素のタイミング計測に寄与することを除外する論理属性です。
 - [`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable)
   - : ユーザーによる要素の編集が可能かどうかを示す[列挙型](/ja/docs/Glossary/Enumerated)属性です。編集可能な場合、ブラウザーはその要素を編集可能なものに変更します。この属性の値は、以下のどちらかでなければなりません。
     - `true` または 空文字列: 要素が編集可能であることを示す
@@ -53,6 +57,10 @@ l10n:
   - : 仮想キーボードの Enter キーにどのようなアクションラベル（またはアイコン）を表示するかを指示します。
 - [`exportparts`](/ja/docs/Web/HTML/Reference/Global_attributes/exportparts)
   - : シャドウ部品を入れ子になったシャドウツリーから軽いツリーへ変換しながらエクスポートするために使用します。
+- [`headingoffset`](/ja/docs/Web/HTML/Reference/Global_attributes/headingoffset) {{experimental_inline}}
+  - : 要素内の[見出し要素](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements)の計算された見出しレベルを、見出しの記述に使用する要素を変更せずに増加させます。
+- [`headingreset`](/ja/docs/Web/HTML/Reference/Global_attributes/headingreset) {{experimental_inline}}
+  - : 要素内の見出しに対して、祖先要素の `headingoffset` 値が適用されるのを停止する論理属性です。
 - [`hidden`](/ja/docs/Web/HTML/Reference/Global_attributes/hidden)
   - : 列挙型の属性で、要素がまだ、あるいはもはや関連性がないことを示します。例えば、ログイン処理が完了するまで使えない要素を隠すために使用できます。ブラウザーはこの要素を表示しません。この属性は、表示することが正当なコンテンツを隠すために使用してはいけません。
 - [`id`](/ja/docs/Web/HTML/Reference/Global_attributes/id)

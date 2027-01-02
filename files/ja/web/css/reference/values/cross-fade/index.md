@@ -77,15 +77,15 @@ cross-fade( <image>, <image>, <percentage> )
 オリジナルの構文は Safari が対応しており、`-webkit-` の接頭辞付きのものは Chrome、Opera、その他の blink ベースのブラウザーで対応しています。
 
 ```css
-cross-fade(url("white.png"), url("black.png"), 0%);   /* 完全に黒 */
-cross-fade(url("white.png"), url("black.png"), 25%);  /* 黒 25%、白 75% */
-cross-fade(url("white.png"), url("black.png"), 50%);  /* 白 50%、白 50% */
-cross-fade(url("white.png"), url("black.png"), 75%);  /* 白 75%、黒 25% */
-cross-fade(url("white.png"), url("black.png"), 100%); /* 完全に白 */
+cross-fade(url("white.png"), url("black.png"), 0%);   /* 完全に白 */
+cross-fade(url("white.png"), url("black.png"), 25%);  /* 白 75%、黒 25% */
+cross-fade(url("white.png"), url("black.png"), 50%);  /* 白 50%、黒 50% */
+cross-fade(url("white.png"), url("black.png"), 75%);  /* 白 25%、黒 75% */
+cross-fade(url("white.png"), url("black.png"), 100%); /* 完全に黒 */
 ```
 
 実装されている構文では、カンマで区切られた 2 つの画像を最初に宣言し、その後にカンマと必要なパーセント値を宣言します。カンマやパーセント値を省略すると、その値は無効になります。
-パーセント値は、最初に宣言された画像の混合率です。含まれるパーセントは 100% から差し引かれ、その差が 2 番目の画像の混合率になります。
+パーセント値は、2 番目に宣言された画像の混合率です。含まれるパーセントは 100% から差し引かれ、その差が最初に宣言された画像の混合率になります。
 
 仕様書の構文の項にある緑/赤の例（パーセント値の合計が 150%）と黄/赤/青の例（3 つの画像を使用）は、この実装では不可能です。
 

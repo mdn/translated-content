@@ -1,8 +1,9 @@
 ---
-title: cx
+title: "`cx` プロパティ"
+short-title: cx
 slug: Web/CSS/Reference/Properties/cx
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 **`cx`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 SVG の {{SVGElement("circle")}} または {{SVGElement("ellipse")}} 要素の中心の X 座標を定義します。存在する場合、その要素の {{SVGAttr("cx")}} 属性を上書きします。
@@ -87,7 +88,7 @@ ellipse:first-of-type {
 
 {{EmbedLiveSample("Defining the x-axis coordinate of a circle and ellipse", "300", "180")}}
 
-スタイル設定された円の中心は、 SVG ビューポートの左端から `30px` の距離にあり、スタイル設定された楕円の中心は、左端から `180px` の距離にあります。これは、 CSS の `cx` プロパティ値で定義されているとおりです。スタイル設定されていない図形の中心は、 SVG ビューポートの左端から `50ox` と `150px` の距離にあります。これは、 SVG の `cx` 属性値で定義されているとおりです。
+スタイル設定された円の中心は、 SVG ビューポートの左端から `30px` の距離にあり、スタイル設定された楕円の中心は、左端から `180px` の距離にあります。これは、 CSS の `cx` プロパティ値で定義されているとおりです。スタイル設定されていない図形の中心は、 SVG ビューポートの左端から `50px` と `150px` の距離にあります。これは、 SVG の `cx` 属性値で定義されているとおりです。
 
 ### X 軸座標をパーセント値で設定
 

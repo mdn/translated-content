@@ -3,7 +3,7 @@ title: "ARIA : rôle radio"
 short-title: radio
 slug: Web/Accessibility/ARIA/Reference/Roles/radio_role
 l10n:
-  sourceCommit: 65692fd4d256d5647749b7c7005dcf53d425a533
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `radio` fait partie d'un groupe de boutons radio sélectionnables, dans un `radiogroup`, où un seul bouton radio peut être sélectionné à la fois.
@@ -74,7 +74,7 @@ Si un bouton radio est sélectionné, l'élément radio a `aria-checked` défini
 
 Chaque bouton radio possède le rôle `radio`. Le rôle radio doit toujours être imbriqué avec d'autres radios associées dans un `radiogroup`. S'il n'est pas possible d'imbriquer le bouton radio dans un groupe, utilisez l'identifiant (`id`) du radio non groupé dans une liste de valeurs séparées par des espaces comme valeur de l'attribut [`aria-owns`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-owns) sur l'élément `radiogroup` pour indiquer la relation entre le groupe et ses membres radio.
 
-Chaque élément radio est labellisé par son contenu, possède un label visible référencé par `aria-labelledby`, ou un label défini avec `aria-label`. L'élément `radiogroup` contenant doit avoir un label visible référencé par `aria-labelledby` ou un label défini avec `aria-label`. Si des éléments fournissent des informations supplémentaires sur le groupe ou sur chaque bouton radio, ces éléments doivent être référencés par le groupe ou les radios avec la propriété [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby).
+Chaque élément radio est labellisé par son contenu, possède une étiquette visible référencée par `aria-labelledby`, ou une étiquette définie avec `aria-label`. L'élément `radiogroup` contenant doit avoir une étiquette visible référencée par `aria-labelledby` ou une étiquette définie avec `aria-label`. Si des éléments fournissent des informations supplémentaires sur le groupe ou sur chaque bouton radio, ces éléments doivent être référencés par le groupe ou les radios avec la propriété [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby).
 
 Comme `radio` est un contrôle interactif, il doit être accessible au clavier et pouvoir recevoir la sélection. Si le rôle est appliqué à un élément non sélectionnable, utilisez l'attribut [`tabindex`](/fr/docs/Web/HTML/Reference/Global_attributes/tabindex) pour corriger cela. Le raccourci clavier attendu pour activer un radio est la touche <kbd>Espace</kbd>. Utilisez JavaScript pour basculer l'attribut `aria-checked` à `true` lorsqu'un radio devient sélectionné, en veillant à ce que tous les autres rôles radio du groupe soient définis sur `aria-checked="false"`.
 
@@ -138,9 +138,13 @@ Comme les flèches sont utilisées pour naviguer entre les éléments d'une barr
 ## JavaScript requis
 
 - `onClick`
-  - : Gère les clics de souris sur le radio et le label associé pour changer l'état du radio en modifiant la valeur de l'attribut `aria-checked` et l'apparence du radio afin qu'il apparaisse comme sélectionné ou non sélectionné pour l'utilisateur·ice voyant·e.
+  - : Gère les clics de souris sur le radio et l'étiquette associée pour changer l'état du radio en modifiant la valeur de l'attribut `aria-checked` et l'apparence du radio afin qu'il apparaisse comme sélectionné ou non sélectionné pour l'utilisateur·ice voyant·e.
 - `onKeyPress`
   - : Gère le cas où l'utilisateur·ice appuie sur la touche <kbd>Espace</kbd> pour changer l'état du radio en modifiant la valeur de l'attribut `aria-checked` et l'apparence du radio afin qu'il apparaisse comme sélectionné ou non sélectionné pour l'utilisateur·ice voyant·e.
+
+## Bonnes pratiques
+
+La première règle d'ARIA est&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le au lieu de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. Il est donc recommandé d'utiliser les contrôles natifs [bouton radio HTML](/fr/docs/Web/HTML/Reference/Elements/input/radio) plutôt que de recréer la fonctionnalité d'un radio avec JavaScript et ARIA.
 
 ## Exemples
 
@@ -278,10 +282,6 @@ Aucun JavaScript (ni même CSS) n'est nécessaire si on utilise l'élément HTML
   </div>
 </fieldset>
 ```
-
-## Bonnes pratiques
-
-La première règle d'ARIA est&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le au lieu de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. Il est donc recommandé d'utiliser les contrôles natifs [bouton radio HTML](/fr/docs/Web/HTML/Reference/Elements/input/radio) plutôt que de recréer la fonctionnalité d'un radio avec JavaScript et ARIA.
 
 ## Voir aussi
 

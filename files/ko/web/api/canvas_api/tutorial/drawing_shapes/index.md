@@ -72,7 +72,7 @@ function draw() {
 다음은 위의 단계들을 실행하기 위해 사용되는 함수입니다:
 
 - {{domxref("CanvasRenderingContext2D.beginPath", "beginPath()")}}
-  - : 새로운 경로를 만듭니다. 경로가 생성됬다면, 이후 그리기 명령들은 경로를 구성하고 만드는데 사용하게 됩니다.
+  - : 새로운 경로를 만듭니다. 경로가 생성됐다면, 이후 그리기 명령들은 경로를 구성하고 만드는데 사용하게 됩니다.
 - Path 메소드 ([Path methods](/ko/docs/Web/API/CanvasRenderingContext2D#Paths))
   - : 물체를 구성할 때 필요한 여러 경로를 설정하는데 사용하는 함수입니다.
 - {{domxref("CanvasRenderingContext2D.closePath", "closePath()")}}

@@ -5,7 +5,7 @@ l10n:
   sourceCommit: cd9d3e7af3ce8c2ef8620ba9294502116b4008c0
 ---
 
-{{APIRef("Web Locks")}}
+{{APIRef("Web Locks API")}}
 
 {{domxref("LockManager")}} インターフェイスの **`query()`** メソッドは、確保中のロックと獲得待ち中のロックに関する情報を持ったオブジェクトで解決する {{jsxref('Promise')}} を返します。
 

@@ -3,10 +3,10 @@ title: "Intl.ListFormat : méthode formatToParts()"
 short-title: formatToParts()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/ListFormat/formatToParts
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
-La méthode **`formatToParts()`** des instances de {{JSxRef("Intl.ListFormat")}} retourne un tableau d'objets représentant chaque partie de la chaîne formatée qui serait retournée par {{JSxRef("Intl/ListFormat/format", "format()")}}. Elle est utile pour construire des chaînes personnalisées à partir des éléments propres à la locale.
+La méthode **`formatToParts()`** des instances de {{JSxRef("Intl.ListFormat")}} retourne un tableau d'objets représentant chaque partie de la chaîne de caractères formatée qui est retournée par {{JSxRef("Intl/ListFormat/format", "format()")}}. Elle est utile pour construire des chaînes de caractères personnalisées à partir des éléments propres à la locale.
 
 {{InteractiveExample("Démonstration JavaScript&nbsp;: Intl.ListFormat.prototype.formatToParts()", "taller")}}
 
@@ -27,9 +27,9 @@ const partValuesEn = formatterEn.formatToParts(vehicles).map((p) => p.value);
 const partValuesFr = formatterFr.formatToParts(vehicles).map((p) => p.value);
 
 console.log(partValuesEn);
-// Résultat attendu : "["Motorcycle", ", ", "Bus", ", and ", "Car"]"
+// Résultat attendu : Array ["Motorcycle", ", ", "Bus", ", and ", "Car"]
 console.log(partValuesFr);
-// Résultat attendu : "["Motorcycle", ", ", "Bus", " et ", "Car"]"
+// Résultat attendu : Array ["Motorcycle", ", ", "Bus", " et ", "Car"]
 ```
 
 ## Syntaxe

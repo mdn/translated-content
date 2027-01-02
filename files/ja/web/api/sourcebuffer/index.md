@@ -2,10 +2,10 @@
 title: SourceBuffer
 slug: Web/API/SourceBuffer
 l10n:
-  sourceCommit: 7552f08addb16f738bfb957ae79c5a9202ab36ff
+  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
 ---
 
-{{APIRef("Media Source Extensions")}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
 **`SourceBuffer`** インターフェイスは、{{domxref("MediaSource")}} オブジェクトを介して {{domxref("HTMLMediaElement")}} に渡されて再生されるメディアのチャンク（大きな塊）を表します。 これは、1 つまたは複数のメディアセグメントで構成できます。
 
@@ -28,7 +28,7 @@ l10n:
 - {{domxref("SourceBuffer.timestampOffset")}}
   - : その後 `SourceBuffer` に追加されるメディアセグメント内のタイムスタンプに適用されるオフセットを制御します。
 - {{domxref("SourceBuffer.updating")}} {{ReadOnlyInline}}
-  - : 論理値で、`SourceBuffer` が現在更新されているかどうか、つまり {{domxref("SourceBuffer.appendBuffer()")}} または {{domxref("SourceBuffer.remove()")}} の操作が現在進行中かどうかを示します。
+  - : 論理値で、`SourceBuffer` が現在更新されているか、つまり {{domxref("SourceBuffer.appendBuffer", "appendBuffer()")}} または {{domxref("SourceBuffer.remove", "remove()")}} の操作が現在進行中かを示します。
 - {{domxref("SourceBuffer.videoTracks")}} {{ReadOnlyInline}}
   - : `SourceBuffer` 内に現在含まれている動画トラックのリストです。
 
@@ -52,64 +52,57 @@ _親インターフェイスである {{domxref("EventTarget")}} からメソッ
 ## イベント
 
 - {{domxref("SourceBuffer.abort_event", "abort")}}
-  - : {{domxref("SourceBuffer.appendBuffer()")}} または {{domxref("SourceBuffer.appendStream()")}} が {{domxref("SourceBuffer.abort()")}} の呼び出しによって終了するたびに発生します。 {{domxref("SourceBuffer.updating")}} は `true` から `false` に変更されます。
+  - : {{domxref("SourceBuffer.appendBuffer()")}} アルゴリズムの実行中に {{domxref("SourceBuffer.abort()")}} または {{domxref("MediaSource.removeSourceBuffer()")}} メソッドが呼び出されたため、バッファーの追加が中止されたときに発生します。 {{domxref("SourceBuffer.updating")}} は `true` から `false` に変更されます。
 - {{domxref("SourceBuffer.error_event", "error")}}
-  - : {{domxref("SourceBuffer.appendBuffer()")}} 中または {{domxref("SourceBuffer.appendStream()")}} 中にエラーが発生するたびに発生します。 {{domxref("SourceBuffer.updating")}} は `true` から `false` に変更されます。
+  - : {{domxref("SourceBuffer.appendBuffer", "appendBuffer()")}} 操作の処理中にエラーが発生したときに発生します。 {{domxref("SourceBuffer.updating")}} は `true` から `false` に変更されます。
 - {{domxref("SourceBuffer.update_event", "update")}}
-  - : {{domxref("SourceBuffer.appendBuffer()")}} メソッドまたは {{domxref("SourceBuffer.remove()")}} が完了するたびに発生します。 {{domxref("SourceBuffer.updating")}} は `true` から `false` に変更されます。 このイベントは、`onupdateend` の前に発生します。
+  - : {{domxref("SourceBuffer.appendBuffer()")}} または {{domxref("SourceBuffer.remove()")}} が完了するたびに発生します。 {{domxref("SourceBuffer.updating")}} は `true` から `false` に変更されます。
 - {{domxref("SourceBuffer.updateend_event", "updateend")}}
-  - : {{domxref("SourceBuffer.appendBuffer()")}} メソッドまたは {{domxref("SourceBuffer.remove()")}} が終了するたびに発生します。 このイベントは、`onupdate` の後に発生します。
+  - : {{domxref("SourceBuffer.appendBuffer", "appendBuffer()")}} または {{domxref("SourceBuffer.remove", "remove()")}} 操作が（必ずしも成功とは限らない形で）完了した後に発生します。 このイベントは、`update`、`error`、`abort` イベントの後に発生します。
 - {{domxref("SourceBuffer.updatestart_event", "updatestart")}}
-  - : {{domxref("SourceBuffer.updating")}} の値が `false` から `true` に遷移するたびに発生します。
+  - : {{domxref("SourceBuffer.appendBuffer", "appendBuffer()")}} または {{domxref("SourceBuffer.remove", "remove()")}} 操作が開始されたときに発生します。 {{domxref("SourceBuffer.updating", "updating")}} は `false` から `true` に変更されます。
 
 ## 例
 
-次の簡単な例では、動画をチャンクごとに可能な限り高速でロードし、できるだけ早く再生します。 この例は Nick Desaulniers によって作成され、[ここでライブで見る](http://nickdesaulniers.github.io/netfix/demo/bufferAll.html)ことができます（さらに調査するために[ソースをダウンロードする](https://github.com/nickdesaulniers/netfix/blob/gh-pages/demo/bufferAll.html)こともできます）。
+### 動画をチャンクごとに読み込む
+
+次の例では、動画をチャンクごとに可能な限り高速で読み込み、できるだけ早く再生します。
+
+完全なコードは <https://github.com/mdn/dom-examples/tree/main/sourcebuffer> で確認でき、デモは <https://mdn.github.io/dom-examples/sourcebuffer/> でライブで試せます。
 
 ```js
 const video = document.querySelector("video");
 
 const assetURL = "frag_bunny.mp4";
-// Blink はコーデックに関して特定する必要がある
-// ./mp4info frag_bunny.mp4 | grep Codec
+// Blink はコーデックに関して詳細な指定が必要
 const mimeCodec = 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"';
 
-if ("MediaSource" in window && MediaSource.isTypeSupported(mimeCodec)) {
-  const mediaSource = new MediaSource();
-  console.log(mediaSource.readyState); // closed
-  video.src = URL.createObjectURL(mediaSource);
-  mediaSource.addEventListener("sourceopen", sourceOpen);
-} else {
-  console.error(
-    `${mimeCodec} の MIME タイプまたはコーデックには対応していません`,
-    mimeCodec,
-  );
+function loadVideo() {
+  if (MediaSource.isTypeSupported(mimeCodec)) {
+    const mediaSource = new MediaSource();
+    console.log(mediaSource.readyState); // closed
+    video.src = URL.createObjectURL(mediaSource);
+    mediaSource.addEventListener("sourceopen", sourceOpen);
+  } else {
+    console.error("Unsupported MIME type or codec: ", mimeCodec);
+  }
 }
 
-function sourceOpen() {
+async function sourceOpen() {
   console.log(this.readyState); // open
-  const mediaSource = this;
-  const sourceBuffer = mediaSource.addSourceBuffer(mimeCodec);
-  fetchAB(assetURL, (buf) => {
-    sourceBuffer.addEventListener("updateend", () => {
-      mediaSource.endOfStream();
-      video.play();
-      console.log(mediaSource.readyState); // ended
-    });
-    sourceBuffer.appendBuffer(buf);
+  const sourceBuffer = this.addSourceBuffer(mimeCodec);
+  const response = await fetch(assetURL);
+  const buffer = await response.arrayBuffer();
+  sourceBuffer.addEventListener("updateend", () => {
+    this.endOfStream();
+    video.play();
+    console.log(this.readyState); // ended
   });
+  sourceBuffer.appendBuffer(buffer);
 }
 
-function fetchAB(url, cb) {
-  console.log(url);
-  const xhr = new XMLHttpRequest();
-  xhr.open("get", url);
-  xhr.responseType = "arraybuffer";
-  xhr.onload = () => {
-    cb(xhr.response);
-  };
-  xhr.send();
-}
+const load = document.querySelector("#load");
+load.addEventListener("click", loadVideo);
 ```
 
 ## 仕様書

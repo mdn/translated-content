@@ -1,9 +1,9 @@
 ---
-title: "`-webkit-text-stroke-width` プロパティ (CSS)"
+title: "`-webkit-text-stroke-width` プロパティ"
 short-title: -webkit-text-stroke-width
 slug: Web/CSS/Reference/Properties/-webkit-text-stroke-width
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`-webkit-text-stroke-width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、テキストの線の太さを指定します。
@@ -32,6 +32,8 @@ l10n:
 
 ### 値
 
+このプロパティには、次の値を指定します。
+
 - `<line-width>`
   - : 線の太さ。
 
@@ -46,6 +48,14 @@ l10n:
 ## 例
 
 ### 線の幅を変更
+
+#### HTML
+
+```html
+<p id="thin">細い線</p>
+<p id="medium">中位の太さの線</p>
+<p id="thick">太い線</p>
+```
 
 #### CSS
 
@@ -67,14 +77,6 @@ p {
 #thick {
   -webkit-text-stroke-width: 1.5mm;
 }
-```
-
-#### HTML
-
-```html
-<p id="thin">Thin stroke</p>
-<p id="medium">Medium stroke</p>
-<p id="thick">Thick stroke</p>
 ```
 
 #### 結果

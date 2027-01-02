@@ -1,8 +1,9 @@
 ---
-title: ::-webkit-scrollbar
+title: "`::-webkit-scrollbar` 擬似要素"
+short-title: ::-webkit-scrollbar
 slug: Web/CSS/Reference/Selectors/::-webkit-scrollbar
 l10n:
-  sourceCommit: c52ed787442db9d65b21f5c2874fa6bfd08a253a
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{Non-standard_Header}}
@@ -12,7 +13,9 @@ l10n:
 {{cssxref("scrollbar-color")}} および {{cssxref("scrollbar-width")}} の標準プロパティは、この擬似要素および関連する `::-webkit-scrollbar-*` 擬似要素に対応していないブラウザーの代替として使用できます（[ブラウザーの互換性](#ブラウザーの互換性)を参照してください）。
 
 > [!NOTE]
-> {{cssxref("scrollbar-color")}} および {{cssxref("scrollbar-width")}} に対応しており、 `auto` 以外の値が設定されている場合、これらは `::-webkit-scrollbar-*` スタイル設定を上書きします。
+> 要素の {{cssxref("scrollbar-color")}} および {{cssxref("scrollbar-width")}} の計算値がどちらも `auto` 以外の場合、これらは `::-webkit-scrollbar-*` のスタイル設定を上書きします。
+> `scrollbar-color` は継承されるため、要素自体ではなく祖先要素に設定されている場合でも、その要素に影響します。
+> 祖先要素の `scrollbar-color` の設定によって `::-webkit-scrollbar-*` のスタイル設定が失われていた場合、その要素に `scrollbar-color: auto` を設定すると復元されます。
 > 詳細については、「[スクロールバースタイルの代替設定を追加](#スクロールバースタイルに代替設定を追加)」をご覧ください。
 
 ## CSS スクロールバーのセレクター
@@ -31,44 +34,11 @@ l10n:
 
 ## アクセシビリティ
 
-制作者は、スクロールバーの外観を変更すると、[外部の一貫性が損なわれ](https://inclusivedesignprinciples.info/#be-consistent)、ユーザビリティに悪影響を与えるため、スクロールバーのスタイル設定は避けるようにしましょう。スクロールバーをスタイル設定する場合は、色のコントラストが十分であり、タッチターゲットの幅と高さが 44 ピクセル以上であることを確実にしてください。 [Techniques for WCAG 2.0: G183: Using a contrast ratio of 3:1](https://www.w3.org/TR/WCAG20-TECHS/G183.html) および [Understanding WCAG 2.1 : Target Size](https://www.w3.org/WAI/WCAG21/Understanding/target-size.html) を参照してください。
+制作者は、スクロールバーの外観を変更すると、[外部の一貫性が損なわれ](https://inclusivedesignprinciples.info/#be-consistent)<sup>(英語)</sup>、ユーザビリティに悪影響を与えるため、スクロールバーのスタイル設定は避けるようにしましょう。スクロールバーをスタイル設定する場合は、色のコントラストが十分であり、タッチターゲットの幅と高さが 44 ピクセル以上であることを確実にしてください。[Techniques for WCAG 2.0: G183: Using a contrast ratio of 3:1](https://www.w3.org/TR/WCAG20-TECHS/G183.html)<sup>(英語)</sup> および [Understanding WCAG 2.1 : Target Size](https://www.w3.org/WAI/WCAG21/Understanding/target-size.html)<sup>(英語)</sup> を参照してください。
 
 ## 例
 
 ### `-webkit-scrollbar` を使用してスクロールバーにスタイル設定
-
-#### CSS
-
-```css
-.visible-scrollbar,
-.invisible-scrollbar,
-.mostly-customized-scrollbar {
-  display: block;
-  width: 10em;
-  overflow: auto;
-  height: 2em;
-  padding: 1em;
-  margin: 1em auto;
-  outline: 2px dashed cornflowerblue;
-}
-
-.invisible-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* 「ほぼカスタマイズされた」スクロールバーをデモする
- * （幅と高さを指定した場合は表示されません） */
-.mostly-customized-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 8px;
-  background-color: #aaaaaa; /* またはトラックに追加 */
-}
-
-/* つまみを追加 */
-.mostly-customized-scrollbar::-webkit-scrollbar-thumb {
-  background: black;
-}
-```
 
 #### HTML
 
@@ -105,6 +75,39 @@ l10n:
     Who thought scrollbars could be made weird?
   </p>
 </div>
+```
+
+#### CSS
+
+```css
+.visible-scrollbar,
+.invisible-scrollbar,
+.mostly-customized-scrollbar {
+  display: block;
+  width: 10em;
+  overflow: auto;
+  height: 2em;
+  padding: 1em;
+  margin: 1em auto;
+  outline: 2px dashed cornflowerblue;
+}
+
+.invisible-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 「ほぼカスタマイズされた」スクロールバーをデモする
+ * （幅と高さを指定した場合は表示されません） */
+.mostly-customized-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 8px;
+  background-color: #aaaaaa; /* またはトラックに追加 */
+}
+
+/* つまみを追加 */
+.mostly-customized-scrollbar::-webkit-scrollbar-thumb {
+  background: black;
+}
 ```
 
 #### 結果
@@ -172,7 +175,7 @@ l10n:
 
 下記の例では、境界線のあるボックスを垂直方向にスクロールして、スクロールバーのスタイル設定の効果を確認できます。
 
-{{EmbedLiveSample("adding_a_fallback_to_standard_scrollbar_style_properties")}}
+{{EmbedLiveSample("adding_a_fallback_for_scrollbar_styles")}}
 
 ## 仕様書
 
@@ -186,6 +189,6 @@ l10n:
 
 - {{CSSxRef("scrollbar-width")}}
 - {{CSSxRef("scrollbar-color")}}
-- [Don't use custom scrollbars](https://ericwbailey.website/published/dont-use-custom-css-scrollbars/) (2023)
-- [Scrollbar styling](https://developer.chrome.com/docs/css-ui/scrollbar-styling) - developer.chrome.com (2024)
-- [Styling Scrollbars](https://webkit.org/blog/363/styling-scrollbars/) - WebKit.org (2009)
+- [Don't use custom scrollbars](https://ericwbailey.website/published/dont-use-custom-css-scrollbars/)<sup>(英語)</sup> (2023)
+- [Scrollbar styling](https://developer.chrome.com/docs/css-ui/scrollbar-styling)<sup>(英語)</sup> - developer.chrome.com (2024)
+- [Styling Scrollbars](https://webkit.org/blog/363/styling-scrollbars/)<sup>(英語)</sup> - WebKit.org (2009)

@@ -1,65 +1,80 @@
 ---
 title: "TypeError: cyclic object value"
 slug: Web/JavaScript/Reference/Errors/Cyclic_object_value
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;cyclic object value&nbsp;» se produit lorsqu'on trouve des références d'objet dans [JSON <sup>(angl.)</sup>](https://www.json.org/). {{JSxRef("JSON.stringify()")}} ne tente pas de les résoudre et échoue en conséquence.
 
 ## Message
 
-```
+```plain
+TypeError: Converting circular structure to JSON (basé sur le moteur V8)
 TypeError: cyclic object value (Firefox)
-TypeError: Converting circular structure to JSON (Chrome and Opera)
-TypeError: Circular reference in value argument not supported (Edge)
+TypeError: JSON.stringify cannot serialize cyclic structures. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-Lorsqu'on appelle la méthode {{jsxref("JSON.stringify()")}}, les structures de références cycliques ne peuvent pas être converties en chaîne de caractères car [le format JSON](https://www.json.org/) ne prend pas en charge les références (bien qu'[un brouillon IETF existe](https://tools.ietf.org/html/draft-pbryan-zyp-json-ref-03)).
+Le [format JSON <sup>(angl.)</sup>](https://www.json.org/) en lui-même ne prend pas en charge les références d'objet (bien qu'un [brouillon IETF existe <sup>(angl.)</sup>](https://datatracker.ietf.org/doc/html/draft-pbryan-zyp-json-ref-03)), donc {{JSxRef("JSON.stringify()")}} ne tente pas de les résoudre et échoue en conséquence.
 
 ## Exemples
 
-Avec une structure circulaire comme la suivante :
+### Références circulaires
+
+Dans une structure circulaire comme la suivante&nbsp;:
 
 ```js
-var a = {};
-var b = {};
-a.child = b;
-b.child = a;
+const referenceCirculaire = { autreDonnee: 123 };
+referenceCirculaire.moi = referenceCirculaire;
 ```
 
-{{jsxref("JSON.stringify()")}} échouera :
+{{JSxRef("JSON.stringify()")}} échoue&nbsp;:
 
 ```js example-bad
-JSON.stringify(a);
+JSON.stringify(referenceCirculaire);
 // TypeError: cyclic object value
 ```
 
-Il est nécessaire de contrôler l'existence de cycles avant la conversion en chaîne de caractères. On peut par exemple fournir une fonction de remplacement comme deuxième argument de la fonction {{jsxref("JSON.stringify()")}}.
+Pour sérialiser des références circulaires, vous pouvez utiliser une bibliothèque qui les prend en charge (par exemple, [cycle.js <sup>(angl.)</sup>](https://github.com/douglascrockford/JSON-js/blob/master/cycle.js)) ou implémenter une solution par vous-même, ce qui nécessite de trouver et de remplacer (ou de supprimer) les références circulaires par des valeurs converties.
+
+Le code ci-dessous illustre comment trouver et filtrer (ce qui entraîne une perte de données) une référence circulaire en utilisant le paramètre `replacer` de {{JSxRef("JSON.stringify()")}}&nbsp;:
 
 ```js
-const getCircularReplacer = () => {
-  const seen = new WeakSet();
-  return (key, value) => {
-    if (typeof value === "object" && value !== null) {
-      if (seen.has(value)) {
-        return;
-      }
-      seen.add(value);
+function obtenirRemplaceurCirculaire() {
+  const ancetres = [];
+  return function (cle, valeur) {
+    if (typeof valeur !== "object" || valeur === null) {
+      return valeur;
     }
-    return value;
+    // `this` est l'objet qui contient valeur,
+    // c'est-à-dire son parent direct.
+    while (ancetres.length > 0 && ancetres.at(-1) !== this) {
+      ancetres.pop();
+    }
+    if (ancetres.includes(valeur)) {
+      return "[Circulaire]";
+    }
+    ancetres.push(valeur);
+    return valeur;
   };
-};
+}
 
-JSON.stringify(circularReference, getCircularReplacer());
-// {"otherData":123}
+JSON.stringify(referenceCirculaire, obtenirRemplaceurCirculaire());
+// {"autreDonnee":123,"moi":"[Circulaire]"}
+
+const o = {};
+const pasUneReferenceCirculaire = [o, o];
+JSON.stringify(pasUneReferenceCirculaire, obtenirRemplaceurCirculaire());
+// [{},{}]
 ```
-
-On peut également utiliser une bibliothèque ou une fonction utilitaire pour ce scénario. comme [cycle.js](https://github.com/douglascrockford/JSON-js/blob/master/cycle.js).
 
 ## Voir aussi
 
-- {{jsxref("JSON.stringify")}}
-- [cycle.js](https://github.com/douglascrockford/JSON-js/blob/master/cycle.js) qui introduit deux fonctions : `JSON.decycle` `et JSON.retrocycle` qui permettent d'encoder et de décoder des structures cycliques en JSON.
+- La méthode statique {{JSxRef("JSON.stringify()")}}
+- [cycle.js <sup>(angl.)</sup>](https://github.com/douglascrockford/JSON-js/blob/master/cycle.js) sur GitHub

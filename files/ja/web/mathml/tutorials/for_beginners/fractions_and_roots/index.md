@@ -3,7 +3,7 @@ title: MathML 分数と根号
 short-title: 分数と根号
 slug: Web/MathML/Tutorials/For_beginners/Fractions_and_roots
 l10n:
-  sourceCommit: 6ba4f3b350be482ba22726f31bbcf8ad3c92a9c6
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 {{PreviousMenuNext("Web/MathML/Tutorials/For_beginners/Text_containers", "Web/MathML/Tutorials/For_beginners/Scripts", "Web/MathML/Tutorials/For_beginners")}}
@@ -293,7 +293,7 @@ checkboxes.forEach((checkbox) => {
 </math>
 ```
 
-{{ EmbedLiveSample('Fraction_without_bar', 700, 200, "", "") }}
+{{ EmbedLiveSample('fractions_without_bar', 700, 200, "", "") }}
 
 > [!NOTE]
 > `linethickness` 属性を使用して任意の太さを指定することができますが、数学フォントで指定する引数から計算される既定値のままにしておく方がよいでしょう。

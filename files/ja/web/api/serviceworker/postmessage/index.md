@@ -3,7 +3,7 @@ title: "ServiceWorker: postMessage() メソッド"
 short-title: postMessage()
 slug: Web/API/ServiceWorker/postMessage
 l10n:
-  sourceCommit: e0310b3f565d3147fa80d9e63ace41e0fc244fa6
+  sourceCommit: ff81a4e4cb740060aca2df256ce2e07d1e2c0b4e
 ---
 
 {{APIRef("Service Workers API")}}{{securecontext_header}}{{AvailableInWorkers}}
@@ -27,8 +27,11 @@ postMessage(message, options)
 
     `message` 引数は必須です。ワーカーに渡すデータが重要でない場合は、`null` または `undefined` を明示的に渡す必要があります。
 
+    > [!NOTE]
+    > サービスワーカーはクライアントと同じ[エージェントクラスター](/ja/docs/Web/JavaScript/Reference/Execution_model#エージェントクラスターとメモリー共有)ではないため、メモリーを共有することはできません。{{jsxref("SharedArrayBuffer")}} オブジェクト、またはそのオブジェクトを基盤とするバッファービューは、エージェントクラスター間で送信できません。送信を試みると、受信側で `DataCloneError` {{domxref("DOMException")}} を含む {{domxref("BroadcastChannel/messageerror_event", "messageerror")}} イベントが発生します。
+
 - `transfer` {{optional_inline}}
-  - : オプションで、所有権を移譲する[移譲可能なオブジェクト](/ja/docs/Web/API/Web_Workers_API/Transferable_objects)の[配列](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array)を渡します。オブジェクトの所有権が移譲されると、そのオブジェクトは移譲元のコンテキストでは使用できなくなり、送信先のワーカーのみで利用できるようになります。
+  - : オプションで、所有権を移譲する[移譲可能なオブジェクト](/ja/docs/Web/API/Web_Workers_API/Transferable_objects)の[配列](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array)を渡します。オブジェクトの所有権が移譲されると、そのオブジェクトは移譲元のコンテキストでは使用できなくなり、送信先のワーカーのみで利用できるようになります。移譲可能なオブジェクトは自動的に送信されません。メッセージに含めるか、{{domxref("MessageEvent.ports")}} を介して {{domxref("MessagePort")}} を用いるなどして、受信側からアクセスできるようにする必要があります。
 - `options` {{optional_inline}}
   - : オプションのオブジェクトで、以下のプロパティがあります。
     - `transfer` {{optional_inline}}

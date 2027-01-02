@@ -3,7 +3,7 @@ title: TypedArray.from()
 short-title: from()
 slug: Web/JavaScript/Reference/Global_Objects/TypedArray/from
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 6ab716ab935140cbe2c71c5dbc2d1641e6cb6707
 ---
 
 **`TypedArray.from()`** メソッドは、配列風オブジェクトや反復可能オブジェクトから新しい[型付き配列](/ja/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#typedarray_オブジェクト)を生成します。このメソッドは {{jsxref("Array.from()")}} とほぼ同じです。
@@ -11,9 +11,9 @@ l10n:
 {{InteractiveExample("JavaScript デモ: TypedArray.from()", "shorter")}}
 
 ```js interactive-example
-const uint16 = Int16Array.from("12345");
+const int16 = Int16Array.from("12345");
 
-console.log(uint16);
+console.log(int16);
 // 予想される結果: Int16Array [1, 2, 3, 4, 5]
 ```
 

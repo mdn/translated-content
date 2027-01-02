@@ -3,10 +3,8 @@ title: "Iterator : méthode chunks()"
 short-title: chunks()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/chunks
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 La méthode **`chunks()`** des instances de {{JSxRef("Iterator")}} retourne un nouvel [objet d'aide à l'itérateur](/fr/docs/Web/JavaScript/Reference/Global_Objects/Iterator#objets_daide_à_litérateur) qui divise les éléments de l'itérateur original en morceaux consécutifs sous forme de tableau. Chaque fois que l'aide à l'itérateur est itérée, elle obtient le nombre défini d'éléments de l'itérateur sous-jacent et les retourne ensemble.
 

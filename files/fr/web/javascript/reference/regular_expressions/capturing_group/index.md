@@ -2,7 +2,7 @@
 title: "Groupe capturant : (...)"
 slug: Web/JavaScript/Reference/Regular_expressions/Capturing_group
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Un **groupe capturant** (<i lang="en">capturing group</i> en anglais) regroupe un sous-modèle, vous permettant d'appliquer un [quantificateur](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier) à l'ensemble du groupe ou d'utiliser des [disjonctions](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Disjunction) à l'intérieur. Il mémorise les informations sur la correspondance du sous-modèle, afin que vous puissiez y faire référence plus tard avec une [rétro-référence](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Backreference), ou accéder aux informations avec les [résultats de correspondance](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec#valeur_de_retour).
@@ -18,7 +18,7 @@ Si vous n'avez pas besoin du résultat de la correspondance du sous-modèle, uti
 ### Paramètres
 
 - `pattern`
-  - : Un motif consistant en tout ce que vous pouvez utiliser dans un littéral regex, y compris une [disjonction](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Disjunction).
+  - : Un motif consistant en tout ce que vous pouvez utiliser dans un littéral d'expression rationnelle, y compris une [disjonction](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Disjunction).
 
 ## Description
 
@@ -26,7 +26,8 @@ Un groupe capturant agit comme [l'opérateur de regroupement](/fr/docs/Web/JavaS
 
 Les groupes capturant sont numérotés dans l'ordre de leurs parenthèses ouvrantes. Le premier groupe capturant porte le numéro `1`, le deuxième `2`, et ainsi de suite. Les [groupes capturant nommés](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group) sont également des groupes capturant et sont numérotés avec les autres groupes capturant (non nommés). Vous pouvez accéder aux informations sur la correspondance du groupe capturant&nbsp;:
 
-- La valeur de retour (qui est un tableau) de {{JSxRef("RegExp.prototype.exec()")}}, {{JSxRef("String.prototype.match()")}} et {{JSxRef("String.prototype.matchAll()")}}
+- La valeur de retour (qui est un tableau) de {{JSxRef("RegExp.prototype.exec()")}}, ou de {{JSxRef("String.prototype.match()")}} lorsque l'expression rationnelle n'a pas l'indicateur `g`
+- Chaque tableau de correspondance produit par l'itérateur retourné par {{JSxRef("String.prototype.matchAll()")}}
 - Les paramètres `pN` de la fonction de rappel de remplacement des méthodes {{JSxRef("String.prototype.replace()")}} et {{JSxRef("String.prototype.replaceAll()")}}
 - Les [rétro-références](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Backreference) dans le même motif
 

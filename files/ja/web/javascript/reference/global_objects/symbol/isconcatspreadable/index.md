@@ -3,7 +3,7 @@ title: Symbol.isConcatSpreadable
 short-title: isConcatSpreadable
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/isConcatSpreadable
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Symbol.isConcatSpreadable`** は静的データプロパティで、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.isConcatSpreadable` を表します。{{jsxref("Array.prototype.concat()")}} メソッドは、連結される各オブジェクトに対してこのシンボルを探し、配列風オブジェクトとして扱って配列要素を平坦化すべきかどうかを判断します。
@@ -95,5 +95,5 @@ x.concat(fakeArray); // [1, 2, 3, "hello", "world"]
 
 ## 関連情報
 
-- [`Symbol.isConcatSpreadable` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
+- [`Symbol.isConcatSpreadable` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - {{jsxref("Array.prototype.concat()")}}

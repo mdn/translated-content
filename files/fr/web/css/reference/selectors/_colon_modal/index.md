@@ -71,7 +71,7 @@ Voici des exemples d'éléments qui peuvent empêcher une interaction avec le re
 
 ### Mettre en forme une boîte de dialogue
 
-Dans cet exemple, on met en forme une boîte de dialogue bloquante qui s'ouvre lorsqu'on active le bouton «&nbsp;Afficher la boîte de dialogue&nbsp;». Cet exemple est adapté de [l'exemple présent sur la page de l'élément `<dialog>`](/fr/docs/Web/HTML/Reference/Elements/dialog#exemple_avancé).
+Cet exemple met en forme une boîte de dialogue bloquante qui s'ouvre lorsque le bouton «&nbsp;Afficher la boîte de dialogue&nbsp;» est activé. Cet exemple est adapté de [l'exemple](/fr/docs/Web/HTML/Reference/Elements/dialog#gérer_la_valeur_de_retour_dune_boîte_de_dialogue) de l'élément HTML {{HTMLElement("dialog")}}.
 
 ```html hidden
 <!-- Boîte de dialogue bloquante contenant un formulaire -->

@@ -26,7 +26,7 @@ _Hérite des propriétés de son parent, {{DOMxRef("HTMLElement")}}._
 - {{DOMxRef("HTMLTableCellElement.rowSpan")}}
   - : Un nombre positif indiquant le nombre de lignes que cette cellule doit couvrir&nbsp;; cela permet à la cellule d'occuper l'espace sur plusieurs lignes du tableau. Cela reflète l'attribut [`rowspan`](/fr/docs/Web/HTML/Reference/Elements/td#rowspan).
 - {{DOMxRef("HTMLTableCellElement.scope")}}
-  - : Une chaîne de caractères indiquant la portée d'une cellule {{HTMLElement("th")}}. Les valeurs possibles pour `scope` sont&nbsp;: `col`, `colgroup`, `row`, `rowgroup` ou la chaîne vide (`""`).
+  - : Une chaîne de caractères indiquant la portée d'une cellule {{HTMLElement("th")}}. Les valeurs possibles pour `scope` sont&nbsp;: `col`, `colgroup`, `row`, `rowgroup` ou la chaîne de caractères vide (`""`).
 
 ## Méthodes d'instance
 

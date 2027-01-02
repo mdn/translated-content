@@ -2,7 +2,7 @@
 title: 継承とプロトタイプチェーン
 slug: Web/JavaScript/Guide/Inheritance_and_the_prototype_chain
 l10n:
-  sourceCommit: 4fc928963dcb04fece336fb3a2f34958fa4bdcb3
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 プログラミングにおいて、「継承」とは親から子へと特性を渡すことを指し、新しいコードが既存のコードの機能を再利用し、その上に構築できるようにします。 JavaScript では、[オブジェクト](/ja/docs/Web/JavaScript/Guide/Data_structures#オブジェクト)を用いて継承が実装されています。それぞれのオブジェクトは、プロトタイプと呼ばれる別のオブジェクトへの内部リンクを保持しています。そのプロトタイプオブジェクトは、さらに自身のプロトタイプを持っており、 `null` をプロトタイプとして持つオブジェクトに到達するまで、このプロセスが繰り返されます。定義上、 `null` にはプロトタイプが存在せず、**プロトタイプチェーン**の最終リンクとして機能します。プロトタイプチェーンのメンバーを変更したり、実行時にプロトタイプを入れ替えたりすることも可能であるため、 JavaScript では[静的呼び出し](https://en.wikipedia.org/wiki/Static_dispatch)のような概念は存在しません。
@@ -255,13 +255,13 @@ const regexp = new RegExp("abc");
 >
 > 組み込みのプロトタイプを拡張する理由として**唯一の**良いものは、新しい JavaScript エンジンの機能、たとえば `Array.prototype.forEach` などをバックポートすることです。
 
-歴史的な理由により、いくつかの組み込みコンストラクターの `prototype` プロパティはインスタンスそのものであることに注目すると興味深いかもしれません。例えば、 `Number.prototype` は数字の 0、 `Array.prototype` は空の配列、 `RegExp.prototype` は `/(?:)/` となります。
+歴史的な理由により、いくつかの組み込みコンストラクターの `prototype` プロパティはインスタンスそのものであることに注目すると興味深いかもしれません。例えば、`Number.prototype` は数値 0 をラップする `Number` オブジェクト、`Array.prototype` は空の配列です。
 
 ```js
 Number.prototype + 1; // 1
 Array.prototype.map((x) => x + 1); // []
 String.prototype + "a"; // "a"
-RegExp.prototype.source; // "(?:)"
+Boolean.prototype.valueOf(); // false
 Function.prototype(); // Function.prototype はそれ自身では何もしない関数
 ```
 

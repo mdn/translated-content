@@ -32,24 +32,24 @@ Les [guides HTML](/fr/docs/Web/HTML/Guides) vous aident à construire avec HTML 
 - [Formulaires HTML](/fr/docs/Learn_web_development/Extensions/Forms)
   - : Les formulaires sont une partie très importante du Web&nbsp;: ils fournissent une grande partie des fonctionnalités nécessaires pour interagir avec les sites web (inscription, connexion, envoi de commentaires, achat de produits, etc.). Ce module vous initie à la création de la partie client/«&nbsp;front-end&nbsp;» des formulaires.
 - [Image avec CORS activé](/fr/docs/Web/HTML/How_to/CORS_enabled_image)
-  - : L'attribut [`crossorigin`](/fr/docs/Web/HTML/Reference/Elements/img#crossorigin), combiné à un en-tête {{Glossary("CORS")}} approprié, permet de charger des images définies par l'élément {{HTMLElement("img")}} depuis des origines externes et de les utiliser dans un élément {{HTMLElement("canvas")}} comme si elles étaient chargées depuis l'origine courante.
+  - : L'attribut [`crossorigin`](/fr/docs/Web/HTML/Reference/Elements/img#crossorigin), combiné à un en-tête {{Glossary("CORS")}} approprié, permet de charger des images définies par l'élément {{HTMLElement("img")}} depuis des origines externes et de les utiliser dans un élément {{HTMLElement("canvas")}} comme si elles est chargées depuis l'origine courante.
 - [Attributs de configuration CORS](/fr/docs/Web/HTML/Reference/Attributes/crossorigin)
   - : Certains éléments HTML qui prennent en charge [CORS](/fr/docs/Web/HTTP/Guides/CORS), comme {{HTMLElement("img")}} ou {{HTMLElement("video")}}, possèdent un attribut `crossorigin` (propriété `crossOrigin`), qui permet de configurer les requêtes CORS pour les données récupérées par l'élément.
 - [Précharger du contenu avec rel="preload"](/fr/docs/Web/HTML/Reference/Attributes/rel/preload)
-  - : La valeur `preload` de l'attribut [`rel`](/fr/docs/Web/HTML/Reference/Elements/link#rel) de l'élément {{HTMLElement("link")}} permet d'écrire des requêtes de récupération déclaratives dans votre {{HTMLElement("head")}} HTML, en spécifiant les ressources dont vos pages auront besoin très rapidement après le chargement. Vous pouvez ainsi commencer à précharger ces ressources tôt dans le cycle de chargement, avant que le moteur principal de rendu du navigateur ne démarre. Cela garantit leur disponibilité plus tôt et réduit le risque de bloquer le premier affichage de la page, ce qui améliore les performances. Cet article propose un guide de base sur le fonctionnement de `preload`.
+  - : La valeur `preload` de l'attribut [`rel`](/fr/docs/Web/HTML/Reference/Elements/link#rel) de l'élément {{HTMLElement("link")}} permet d'écrire des requêtes de récupération déclaratives dans votre {{HTMLElement("head")}} HTML, en définissant les ressources dont vos pages ont besoin très rapidement après le chargement. Vous pouvez ainsi commencer à précharger ces ressources tôt dans le cycle de chargement, avant que le moteur principal de rendu du navigateur ne démarre. Cela garantit leur disponibilité plus tôt et réduit le risque de bloquer le premier affichage de la page, ce qui améliore les performances. Cet article propose un guide de base sur le fonctionnement de `preload`.
 - [Images réactives](/fr/docs/Web/HTML/Guides/Responsive_images)
   - : Cet article présente le concept d'images réactives&nbsp;: des images qui s'adaptent aux appareils ayant des tailles d'écran, des résolutions et d'autres caractéristiques très variées. Il présente aussi les outils HTML permettant de les mettre en œuvre, afin d'améliorer les performances sur différents appareils.
 
 ## Référence
 
 - [Référence HTML](/fr/docs/Web/HTML/Reference)
-  - : HTML est composé d'**éléments**, chacun pouvant être modifié par un certain nombre d'**attributs**. Les documents HTML sont reliés entre eux par des **liens**.
+  - : HTML est composé **d'éléments**, chacun pouvant être modifié par un certain nombre **d'attributs**. Les documents HTML sont reliés entre eux par des **liens**.
 - [Référence des éléments HTML](/fr/docs/Web/HTML/Reference/Elements)
   - : Parcourez la liste de tous les {{Glossary("Element", "éléments")}} {{Glossary("HTML")}}.
 - [Référence des attributs HTML](/fr/docs/Web/HTML/Reference/Attributes)
   - : Les éléments HTML possèdent des **attributs**. Ce sont des valeurs supplémentaires qui configurent les éléments ou modifient leur comportement de différentes manières.
 - [Attributs globaux](/fr/docs/Web/HTML/Reference/Global_attributes)
-  - : Les attributs globaux peuvent être spécifiés sur tous les [éléments HTML](/fr/docs/Web/HTML/Reference/Elements), _même ceux non spécifiés dans la norme_. Cela signifie que tout élément non standard doit tout de même accepter ces attributs, même si cela rend le document non conforme à HTML5.
+  - : Les attributs globaux peuvent être définis sur tous les [éléments HTML](/fr/docs/Web/HTML/Reference/Elements), _même ceux non définis dans la norme_. Cela signifie que tout élément non standard doit tout de même accepter ces attributs, même si cela rend le document non conforme à HTML5.
 - [Éléments de type en-ligne](/fr/docs/Glossary/Inline-level_content) et [éléments de type bloc](/fr/docs/Glossary/Block-level_content)
   - : Les éléments HTML sont généralement «&nbsp;en-ligne&nbsp;» ou «&nbsp;bloc&nbsp;». Un élément en-ligne occupe uniquement l'espace délimité par ses balises. Un élément de type bloc occupe tout l'espace de son élément parent (contenant), créant ainsi une «&nbsp;boîte de bloc&nbsp;».
 - [Commentaires HTML](/fr/docs/Web/HTML/Guides/Comments)

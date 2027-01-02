@@ -1,9 +1,9 @@
 ---
-title: CSS `:lang()` 擬似クラス
+title: "`:lang()` 擬似クラス"
 short-title: :lang()
 slug: Web/CSS/Reference/Selectors/:lang
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`:lang()`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、指定された言語に基づいて要素を照合します。
@@ -99,6 +99,17 @@ p {
 }
 ```
 
+#### HTML
+
+```html
+<p lang="nl">Dit is een Nederlandse paragraaf.</p>
+<p lang="de">Dies ist ein deutscher Satz.</p>
+<p lang="en">This is an English sentence.</p>
+<p lang="en-GB">Matching the language range of English.</p>
+<p lang="fr">Ceci est un paragraphe français.</p>
+<p lang="fr-Latn-FR">Ceci est un paragraphe français en latin.</p>
+```
+
 #### CSS
 
 ```css
@@ -116,17 +127,6 @@ p {
 :lang("*-Latn") {
   color: red;
 }
-```
-
-#### HTML
-
-```html
-<p lang="nl">Dit is een Nederlandse paragraaf.</p>
-<p lang="de">Dies ist ein deutscher Satz.</p>
-<p lang="en">This is an English sentence.</p>
-<p lang="en-GB">Matching the language range of English.</p>
-<p lang="fr">Ceci est un paragraphe français.</p>
-<p lang="fr-Latn-FR">Ceci est un paragraphe français en latin.</p>
 ```
 
 #### 結果

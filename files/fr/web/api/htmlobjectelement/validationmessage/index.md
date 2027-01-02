@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLObjectElement")}} retourne une chaîne de caractères représentant un message localisé décrivant les contraintes de validation non satisfaites (le cas échéant). Il s'agit d'une chaîne vide si le contrôle n'est pas candidat à la validation de contraintes (`willValidate` est `false`), ou s'il satisfait ses contraintes.
+La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLObjectElement")}} retourne une chaîne de caractères représentant un message localisé décrivant les contraintes de validation non satisfaites (le cas échéant). Il s'agit d'une chaîne de caractères vide si le contrôle n'est pas candidat à la validation de contraintes (`willValidate` est `false`), ou s'il satisfait ses contraintes.
 
 ## Valeur
 

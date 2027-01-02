@@ -164,4 +164,4 @@ Le module de contenu généré en CSS introduit également six fonctions CSS enc
 
 - Le module [des pseudos-éléments CSS](/fr/docs/Web/CSS/Guides/Pseudo-elements)
 - Le module [des listes et compteurs CSS](/fr/docs/Web/CSS/Guides/Lists)
-- L'entrée de glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
+- L'entrée du glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}

@@ -3,7 +3,7 @@ title: AsyncDisposableStack() コンストラクター
 short-title: AsyncDisposableStack()
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/AsyncDisposableStack
 l10n:
-  sourceCommit: 7a5b580a28a0b1a33e42e9fb81c8234994ec0e36
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`AsyncDisposableStack()`** コンストラクターは、{{jsxref("AsyncDisposableStack")}} オブジェクトを作成します。
@@ -15,7 +15,7 @@ new AsyncDisposableStack()
 ```
 
 > [!NOTE]
-> `AsyncDisposableStack()` は、[`new`](/ja/docs/Web/JavaScript/Reference/Operators/new)を使ってのみ構築できます。`new` を付けずに呼び出すと、{{jsxref("TypeError")}} が発生します。
+> `AsyncDisposableStack()` は、[`new`](/ja/docs/Web/JavaScript/Reference/Operators/new) を使ってのみ構築できます。`new` を付けずに呼び出すと、{{jsxref("TypeError")}} が発生します。
 
 ### 引数
 
@@ -46,4 +46,5 @@ await disposer.disposeAsync();
 
 ## 関連情報
 
+- [`AsyncDisposableStack` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)

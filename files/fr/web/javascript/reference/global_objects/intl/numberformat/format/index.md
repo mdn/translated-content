@@ -3,7 +3,7 @@ title: "Intl.NumberFormat : méthode format()"
 short-title: format()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/format
 l10n:
-  sourceCommit: b5ee197a87ea18acbc4dd9544efa8c0e46253785
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 La méthode **`format()`** des instances de {{JSxRef("Intl.NumberFormat")}} formate un nombre en fonction des [options de locale et de format](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#paramètres) de cet objet `Intl.NumberFormat`.
@@ -35,7 +35,7 @@ format(number)
 ### Paramètres
 
 - `number`
-  - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}), ou chaîne de caractères, à formater. Les chaînes de caractères sont analysées de la même manière que dans la [conversion de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre), sauf que `format()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
+  - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}), ou chaîne de caractères, à formater. Les chaînes de caractères sont analysées de la même manière que dans la [conversion de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), sauf que `format()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
 
 > [!NOTE]
 > Les anciennes versions de la spécification analysaient les chaînes de caractères comme des {{JSxRef("Number")}}.
@@ -81,7 +81,7 @@ console.log(numberFormat.format(654321.987));
 ### Utiliser la méthode `format()` avec `map()`
 
 Utilisez la fonction d'accesseur `format` pour formater tous les nombres d'un tableau.
-Notez que la fonction est liée à l'objet {{JSxRef("Intl.NumberFormat")}} dont elle provient, elle peut donc être passée directement à {{JSxRef("Array.prototype.map")}}.
+Notez que la fonction est liée à l'objet {{JSxRef("Intl.NumberFormat")}} dont elle provient, elle peut donc être passée directement à {{JSxRef("Array.prototype.map()")}}.
 Ceci est considéré comme un artefact historique, faisant partie d'une convention qui n'est plus suivie pour les nouvelles fonctionnalités, mais est conservée pour maintenir la compatibilité avec les programmes existants.
 
 ```js

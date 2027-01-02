@@ -1,9 +1,9 @@
 ---
-title: "`font` プロパティ (CSS)"
+title: "`font` プロパティ"
 short-title: font
 slug: Web/CSS/Reference/Properties/font
 l10n:
-  sourceCommit: 3f221b9845703eb21db70cdc321f843d5c1c072b
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`font`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素のフォントの様々なプロパティをすべて設定します。また、要素のフォントにシステムフォントを設定することもできます。
@@ -273,20 +273,9 @@ p {
 
 この例では、`font` プロパティを使用してシステムフォントを設定する方法を示しています。
 
-#### CSS
-
-その段落のフォントを、ウィンドウのステータスバーと同じ `font-family`、`line-height`、`font-size` などを持つように設定し、その後、`line-height` を `1.6` に設定します。
-
-```css
-p {
-  font: status-bar;
-  line-height: 1.6;
-}
-```
-
 #### HTML
 
-この HTML には段落 ({{htmlelement("p")}}) があり、その中に複雑な [`href`](/ja/docs/Web/HTML/Reference/Elements/a#href) 属性値を持つリンク ({{htmlelement("a")}}) をあります。レンダリングされたリンクにカーソルを合わせたり、フォーカスを合わせたりすると、ブラウザーのステータスバーに `href` 属性の値を表示させるはずです。
+この HTML には、複雑な [`href`](/ja/docs/Web/HTML/Reference/Elements/a#href) 属性値を持つリンク ({{htmlelement("a")}}) を含む段落 ({{htmlelement("p")}}) があります。レンダリングされたリンクにカーソルを合わせるか、フォーカスすると、ブラウザーのステータスバーに `href` 属性の値が表示されます。
 
 ```html-nolint
 <p>
@@ -296,6 +285,17 @@ family%20and%20size%20and%20the%20text%20in%20the%20example."
     >このテキストにカーソルを合わせたり、フォーカスを合わせたりしてみてください。フォントは、ステータスバーのテキストと同じフォントファミリーおよびサイズである必要があります。</a
   >
 </p>
+```
+
+#### CSS
+
+段落のフォントの `font-family`、`line-height`、`font-size` などを、ウィンドウのステータスバーと同じに設定し、その後 `line-height` を `1.6` に設定します。
+
+```css
+p {
+  font: status-bar;
+  line-height: 1.6;
+}
 ```
 
 #### JavaScript

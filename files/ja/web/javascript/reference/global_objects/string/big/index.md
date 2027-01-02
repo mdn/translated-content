@@ -3,7 +3,7 @@ title: String.prototype.big()
 short-title: big()
 slug: Web/JavaScript/Reference/Global_Objects/String/big
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`big()`** は {{jsxref("String")}} 値のメソッドで、この文字列を {{HTMLElement("big")}} 要素の中に埋め込み (`<big>str</big>`)、この文字列が大きなフォントで表示されるようにします。
@@ -62,7 +62,7 @@ document.getElementById("yourElemId").style.fontSize = "2em";
 
 ## 関連情報
 
-- [`String.prototype.big` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.big` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.big` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
 - [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
 - {{HTMLElement("big")}}

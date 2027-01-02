@@ -1,8 +1,9 @@
 ---
-title: "<footer>: フッター要素"
+title: "`<footer>` フッター要素"
+short-title: <footer>
 slug: Web/HTML/Reference/Elements/footer
 l10n:
-  sourceCommit: f2d281d86396bcd2dcecfdabd5837b1590132aa6
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 **`<footer>`** は [HTML](/ja/docs/Web/HTML) の要素で、直近の[区分コンテンツ](/ja/docs/Web/HTML/Guides/Content_categories#区分コンテンツ)または[区分化ルート](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements#区分コンテンツのラベル付け)要素のフッターを表します。 `<footer>` には通常、そのセクションの著者に関する情報、関連文書へのリンク、著作権情報等を含めます。
@@ -50,6 +51,12 @@ footer {
 - `<footer>` 要素は区分コンテンツではありません。つまり、この要素が新たな[アウトライン](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements)を生成することはありません。
 
 ## アクセシビリティ
+
+`<footer>` 要素は、そのコンテキストが {{HTMLElement("body")}} 要素の場合、[`contentinfo`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role) ランドマークを定義します。
+
+{{HTMLElement("main")}} 要素、{{HTMLElement("article")}}、{{HTMLElement("section")}}、{{HTMLElement("nav")}}、{{HTMLElement("aside")}} などの区分要素、またはこれらの要素と同じ暗黙の ARIA ロールを持つ要素の内部に配置された場合、`<footer>` 要素は代わりに [`sectionfooter`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) ロールを持ち、ランドマークとはみなされなくなります。この場合、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) または [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を使用してラベルを付けることができます。
+
+ブラウザーと支援技術では、アクセス可能な名前がなく、フォーカス可能でなく、ほかのグローバル ARIA 属性もない `<footer>` の `sectionfooter` ロールを公開しない場合があります。
 
 Safari 13 のリリース以前は、 `contentinfo` の[ランドマークロール](/ja/docs/Learn_web_development/Core/Accessibility/WAI-ARIA_basics#道しるべランドマーク_signpostlandmark)が [VoiceOver](https://help.apple.com/voiceover/info/guide/) によって適切に公開されていませんでした。古い Safari ブラウザーに対応する必要がある場合は、 `role="contentinfo"` を `footer` 要素に追加して、ランドマークが適切に表示されるようにしてください。
 
@@ -119,7 +126,7 @@ footer {
     <tr>
       <th scope="row">暗黙の ARIA ロール</th>
       <td>
-        <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role">contentinfo</a>、ただし
+        <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role">contentinfo</a>、または
         <a href="/ja/docs/Web/HTML/Reference/Elements/article">article</a>,
         <a href="/ja/docs/Web/HTML/Reference/Elements/aside">aside</a>,
         <a href="/ja/docs/Web/HTML/Reference/Elements/main">main</a>,
@@ -130,7 +137,8 @@ footer {
         <code><a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/complementary_role">complementary</a></code>,
         <code><a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/main_role">main</a></code>,
         <code><a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/navigation_role">navigation</a></code>,
-        <code><a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/region_role">region</a></code> ロールがある要素の子である場合は <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role">generic</a>
+        <code><a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/region_role">region</a></code> ロールがある要素の子である場合は
+        <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role">sectionfooter</a>
       </td>
     </tr>
     <tr>

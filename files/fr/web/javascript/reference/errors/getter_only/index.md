@@ -1,81 +1,91 @@
 ---
-title: "TypeError: setting a property that has only a getter"
+title: 'TypeError: setting getter-only property "x"'
 slug: Web/JavaScript/Reference/Errors/Getter_only
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;setting getter-only property&nbsp;» qui ne se produit qu'en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) se produit lorsqu'on tente d'attribuer une nouvelle valeur à une propriété pour laquelle seul un [accesseur](/fr/docs/Web/JavaScript/Reference/Functions/get) est défini, ou lorsqu'on tente de définir une [propriété d'accesseur privée](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements) qui ne dispose de manière similaire que d'un accesseur.
 
 ## Message
 
-```
-TypeError: Assignment to read-only properties is not allowed in strict mode (Edge)
+```plain
+TypeError: Cannot set property x of #<Object> which has only a getter (basé sur le moteur V8)
+TypeError: '#x' was defined without a setter (basé sur le moteur V8)
 TypeError: setting getter-only property "x" (Firefox)
-TypeError: Cannot set property "prop" of #<Object> which has only a getter (Chrome)
+TypeError: Attempted to assign to readonly property. (Safari)
+TypeError: Trying to access an undefined private setter (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}, uniquement en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode).
+{{JSxRef("TypeError")}} en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) seulement.
 
 ## Quel est le problème ?
 
-On essaie de fournir une nouvelle valeur pour une propriété qui ne dispose que d'un [accesseur](/fr/docs/Web/JavaScript/Reference/Functions/get). Ceci échouera en mode non-strict mais lèvera une exception {{jsxref("TypeError")}} en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode).
+Il y a une tentative d'attribuer une nouvelle valeur à une propriété pour laquelle seul un [accesseur](/fr/docs/Web/JavaScript/Reference/Functions/get) est défini.
+Alors que c'est ignoré silencieusement en mode non strict, cela déclenche une {{JSxRef("TypeError")}} en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode). Les classes sont toujours en mode strict, donc l'affectation à un élément privé ne disposant que d'un accesseur déclenche toujours cette erreur.
 
 ## Exemples
 
-Dans l'exemple qui suit, on voit comment créer un accesseur sur une propriété. En revanche, dans la définition de l'objet, on n'inclut aucun [mutateur](/fr/docs/Web/JavaScript/Reference/Functions/set) et une exception `TypeError` sera déclenchée lorsqu'on voudra modifier la propriété `temperature` pour la passer à `30`. Pour plus de détails, on pourra consulter la page {{jsxref("Object.defineProperty()")}}.
+### Propriété sans mutateur
+
+L'exemple ci-dessous montre comment définir un accesseur pour une propriété.
+Il ne définit pas de [mutateur](/fr/docs/Web/JavaScript/Reference/Functions/set), donc une tentative de définir la propriété `temperature` à `30` déclenche une `TypeError`. Pour plus de détails, consultez aussi la page {{JSxRef("Object.defineProperty()")}}.
 
 ```js example-bad
 "use strict";
 
 function Archiver() {
-  var temperature = null;
+  const temperature = null;
   Object.defineProperty(this, "temperature", {
-    get: function () {
-      console.log("get!");
+    get() {
+      console.log("accesseur !");
       return temperature;
     },
   });
 }
 
-var arc = new Archiver();
-arc.temperature; // 'get!'
+const arc = new Archiver();
+arc.temperature; // 'accesseur !'
 
 arc.temperature = 30;
-// TypeError: setting a property that has only a getter
+// TypeError: setting getter-only property "temperature"
 ```
 
-Pour corriger cette erreur, soit on retire la ligne 16 (où on tente de modifier la propriété) soit on implémente un mutateur, comme ceci :
+Pour corriger cette erreur, vous devez soit supprimer la ligne `arc.temperature = 30`, qui tente de définir la propriété température, soit implémenter un [mutateur](/fr/docs/Web/JavaScript/Reference/Functions/set) pour celle-ci, par exemple comme ceci&nbsp;:
 
 ```js example-good
 "use strict";
 
 function Archiver() {
-  var temperature = null;
-  var archive = [];
+  let temperature = null;
+  const archive = [];
 
   Object.defineProperty(this, "temperature", {
-    get: function () {
-      console.log("get!");
+    get() {
+      console.log("accesseur !");
       return temperature;
     },
-    set: function (value) {
-      temperature = value;
+    set(valeur) {
+      temperature = valeur;
       archive.push({ val: temperature });
     },
   });
 
-  this.getArchive = function () {
+  this.obtenirArchive = function () {
     return archive;
   };
 }
 
-var arc = new Archiver();
-arc.temperature; // 'get!'
+const arc = new Archiver();
+arc.temperature; // 'accesseur !'
 arc.temperature = 11;
 arc.temperature = 13;
-arc.getArchive(); // [{ val: 11 }, { val: 13 }]
+arc.obtenirArchive(); // [{ val: 11 }, { val: 13 }]
 ```
 
 ## Voir aussi
 
-- {{jsxref("Object.defineProperty()")}}
-- {{jsxref("Object.defineProperties()")}}
+- La méthode statique {{JSxRef("Object.defineProperty()")}}
+- La méthode statique {{JSxRef("Object.defineProperties()")}}

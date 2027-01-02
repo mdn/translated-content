@@ -3,15 +3,17 @@ title: "StorageManager: persist() メソッド"
 short-title: persist()
 slug: Web/API/StorageManager/persist
 l10n:
-  sourceCommit: 22080a7cc403f7f45c8e85065b182c9f0d4d383c
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{securecontext_header}}{{APIRef("Storage")}}
 
-**`persist()`** は {{domxref("StorageManager")}} インターフェイスのメソッで、永続的ストレージ（persistent storage）を使用するパーミッションを要求します。 そして、パーミッションが付与されてボックスモードが永続的な場合は `true` に、そうでない場合は `false` に解決される {{jsxref("Promise")}} を返します。（詳細については、[ブラウザーのストレージ割り当てと削除基準](/ja/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria#ブラウザーに格納されるデータは維持されるか)のガイドを参照してください。）
+**`persist()`** は {{domxref("StorageManager")}} インターフェイスのメソッドで、永続的ストレージの使用権限を要求します。
+権限が付与され、バケットモードが永続的である場合は `true` に、そうでない場合は `false` に解決する {{jsxref("Promise")}} を返します。
+ブラウザー固有のルールに応じて、リクエストを受け入れる場合と受け入れない場合があります（詳しくは、[ストレージのクォータと削除基準](/ja/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria#ブラウザーに格納されるデータは維持されるか)を参照してください）。
 
 > [!NOTE]
-> このメソッドは[ウェブワーカー](/ja/docs/Web/API/Web_Workers_API)では利用できませんが、{{domxref("StorageManager")}} インターフェイスは自体利用可能です。
+> このメソッドは[ウェブワーカー](/ja/docs/Web/API/Web_Workers_API)では利用できませんが、{{domxref("StorageManager")}} インターフェイス自体は利用できます。
 
 ## 構文
 
@@ -29,7 +31,7 @@ persist()
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : ローカルストレージのシェルフの取得に失敗した場合に発生します。例えば、現在のオリジンが不透明なオリジンである場合や、ユーザーがストレージを無効にしている場合などです。
 
 ## 例

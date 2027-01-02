@@ -1,9 +1,9 @@
 ---
-title: "`stroke-dasharray` プロパティ (CSS)"
+title: "`stroke-dasharray` プロパティ"
 short-title: stroke-dasharray
 slug: Web/CSS/Reference/Properties/stroke-dasharray
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: cdbd60eab97b1958837806b059a920f6da2f4e78
 ---
 
 **`stroke-dasharray`** は [CSS](/ja/docs/Web/CSS) のプロパティで、[SVG](/ja/docs/Web/SVG) 図形のストローク描画に使用されるダッシュ（線）とすき間のパターンを定義します。指定された場合、要素の {{SVGAttr("stroke-dasharray")}} 属性を上書きします。
@@ -13,7 +13,7 @@ l10n:
 ## 構文
 
 ```css
-/* キーワード */
+/* キーワード値 */
 stroke-dasharray: none;
 
 /* 数値、長さ、パーセント値 */
@@ -44,7 +44,7 @@ stroke-dasharray: unset;
   - : SVG 単位の数値であり、現在の単位空間によって定義されたサイズです。負の値は無効です。
 
 - {{cssxref("&lt;length&gt;")}}
-  - : ピクセル単位は SVG 単位と同様に扱われます（上記の `<number>` 参照）。`em` などのフォントベースの長さは、要素のテキストサイズに対する SVG 値を基準に計算されます。その他の長さの単位の効果はブラウザーによって異なる場合があります。負の値は無効です。
+  - : ピクセル単位は SVG 単位と同様に扱われます（[上記の `<number>`](#number) 参照）。`em` などのフォントベースの長さは、要素のテキストサイズに対する SVG 値を基準に計算されます。その他の長さの単位の効果はブラウザーによって異なる場合があります。負の値は無効です。
 
 - {{cssxref("&lt;percentage&gt;")}}
   - : パーセント値は、現在の SVG ビューポートの正規化された対角線からの相対値で、これは <math><mfrac><msqrt><mrow><msup><mi>&lt;width&gt;</mi><mn>2</mn></msup><mo>+</mo><msup><mi>&lt;height&gt;</mi><mn>2</mn></msup></mrow></msqrt><msqrt><mn>2</mn></msqrt></mfrac></math> で計算されます。負の値は無効です。

@@ -3,12 +3,12 @@ title: 基本的なテキストとフォントのスタイル設定
 short-title: テキストとフォントの基本
 slug: Learn_web_development/Core/Text_styling/Fundamentals
 l10n:
-  sourceCommit: 87adaa5384b1015690f3435ce0ba64ac097764eb
+  sourceCommit: 544ba1de341583a75c4bf8578f6a7dc87203b68c
 ---
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
 
-この記事では、 {{glossary("CSS")}} によるテキストの装飾の習得に向けて旅を始めましょう。 ここでは、フォントの太さ、ファミリーそしてスタイルの設定、フォントの一括指定、テキストの配置とその他のエフェクト、ラインと文字の間隔などを含んだ、テキストやフォントの装飾の基本について詳しく説明します。
+この記事では、{{glossary("CSS")}} によるテキストの装飾を習得するための旅を始めます。フォントの太さ、ファミリー、スタイルの設定、フォントの一括指定、テキストの配置とその他の効果、行と文字の間隔など、テキストやフォントの装飾の基礎を詳しく説明します。
 
 <table>
   <tbody>
@@ -52,7 +52,7 @@ HTML と CSS を使った作業ですでに経験したように、要素内の�
 
 ## フォント
 
-フォントを装飾するためのプロパティを見るためにまっすぐに進みましょう。 この例では、次のような同じ HTML サンプルにいくつかの異なる CSS プロパティを適用します。
+フォントの装飾プロパティを見てみましょう。この例では、次の HTML サンプルにいくつかの CSS プロパティを適用します。
 
 ```html live-sample___0unstyled live-sample___1color live-sample___2fonts live-sample___3font-style live-sample___4shadows live-sample___5text-align live-sample___6line-height live-sample___7letter-word-spacing
 <h1>Tommy the cat</h1>
@@ -156,9 +156,6 @@ p {
     </tr>
   </tbody>
 </table>
-
-> [!NOTE]
-> さまざまなリソースの中で、[cssfontstack.com](https://www.cssfontstack.com/) ウェブサイトには、Windows および macOS オペレーティングシステムで利用可能なウェブセーフフォントのリストがあり、使用しても安全と見なせるものについて判断を下すことができます。
 
 > [!NOTE]
 > ウェブページとともにカスタムフォントをダウンロードして、フォントの使用方法を自由にカスタマイズできる方法があります。 それは、**ウェブフォント**（web fonts）です。 これはもう少し複雑で、このモジュールの後の[別な記事](/ja/docs/Learn_web_development/Core/Text_styling/Web_fonts)で説明します。
@@ -289,10 +286,10 @@ p {
 
 ### フォントサイズ
 
-前のモジュールの [CSS の値と単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units)の記事で、[長さとサイズの単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#長さ)を確認しました。 フォントサイズ（{{cssxref("font-size")}} プロパティで設定）は、これらの単位のほとんど（および[パーセント](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#percentages)などの他の単位）で測定された値を取ることができますが、テキストのサイズを設定するために使用する最も一般的な単位は次のとおりです。
+前のモジュールの [CSS の値と単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units)の記事で、[長さとサイズの単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#長さ)を確認しました。フォントサイズ（{{cssxref("font-size")}} プロパティで設定）は、これらの単位のほとんど（および[パーセント値](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#パーセント値)などの他の単位）で測定された値を取ることができますが、テキストのサイズを設定するために使用する最も一般的な単位は次のとおりです。
 
 - `px` (pixels): テキストを表示したい高さのピクセル数。これは絶対的な単位です。それはほとんどどんな状況でもページ上のフォントの同じ最終的な計算値になります。
-- `em`: 1 `em`は、現在スタイル設定している要素の親要素に設定されているフォント サイズ（具体的には、親要素の中に格納されている大文字の M の幅）に等しくなります。異なるフォントサイズを設定した入れ子要素がたくさんある場合、これは動作がトリッキーになる可能性がありますが、下記で説明するように実現可能です。面倒でしょうか？慣れてしまえばとても自然なことですし、 `em` を使用することで、テキストだけでなくすべてのもののサイズを設定することができます。ウェブサイト全体のサイズを `em` を使用して設定することができるので、メンテナンスが簡単になります。
+- `em`: フォントサイズに基づく相対的な長さの単位です。`font-size` に使用する場合、`1em` は親要素の計算値のフォントサイズに等しいため、入れ子になった `em` の値は累乗されます。例えば、ある要素の中に別の要素を入れ子にし、両方で `font-size: 1.2em` を設定すると、内側のフォントサイズは、外側の要素の親要素のフォントサイズの 1.44 倍になります。その他のプロパティでは、`1em` は要素自身の計算値のフォントサイズに等しいため、`padding`、`margin`、`width` などの長さは要素のテキストに比例して変倍します。
 - `rem`: これは `em` と同じように動作しますが、1 `rem` は親要素ではなく、文書のルート要素（つまり {{htmlelement("html") }}）に設定したフォントサイズに等しくなります。これにより、フォントサイズの計算がとても簡単になります。
 
 要素の `font-size` は、その要素の親要素から継承されます。 これはすべてドキュメント全体のルート要素 — {{htmlelement("html")}} — で始まり、`font-size` はブラウザー間で標準で `16px` に設定されています。 ルート要素内の段落（またはブラウザーによって設定された異なるサイズを持たない他の要素）は、最終サイズが `16px` になります。 他の要素はデフォルトのサイズが異なる場合があります。 例えば、 {{htmlelement("Heading_Elements", "h1")}} 要素のサイズはデフォルトで `2em` に設定されているため、最終的なサイズは `32px` になります。
@@ -533,6 +530,6 @@ p {
 ## 関連情報
 
 - [All about the CSS font-family property](https://explainers.dev/font-family/), explainers.dev
-- [Web-safe fonts](https://scrimba.com/the-frontend-developer-career-path-c0j/~02b?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
+- [Web-safe fonts](https://scrimba.com/frontend-path-c0j/~02b?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}

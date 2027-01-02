@@ -1,81 +1,44 @@
 ---
-title: log ロールの使用
+title: "ARIA: log ロール"
+short-title: log
 slug: Web/Accessibility/ARIA/Reference/Roles/log_role
-original_slug: Web/Accessibility/ARIA/Roles/log_role
+l10n:
+  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
 ---
 
-{{AccessibilitySidebar}}
+`log` ロールは、新しい情報が意味のある順序で追加され、古い情報が消える場合がある[ライブリージョン](/ja/docs/Web/Accessibility/ARIA/Guides/Live_regions)である要素を識別するために使用します。
 
-### 説明
+## 解説
 
-このテクニックは、[`log`](https://www.w3.org/TR/wai-aria/#log) ロールを使用する方法を示し、ブラウザーと支援技術に与える影響について説明します。
+ログはライブリージョンの一種で、新しい情報が意味のある順序で追加され、古い情報が消える場合があります。例として、チャットログ、メッセージ履歴、ゲームログ、エラーログがあります。ほかのライブリージョンとは対照的に、このロールではログに新しい項目が追加されるタイミングと読み上げ順序の関係があります。ログには意味のある連続した内容があり、新しい情報は任意の位置ではなくログの末尾だけに追加されます。
 
-`log` ロールは、新しい情報が意味のある順序で追加され、古い情報が消える[ライブリージョン](https://www.w3.org/WAI/PF/aria/terms#def_liveregion)を作成する要素を識別するために使用されます。 たとえば、チャットログ、メッセージ履歴、エラーログなどです。 他のタイプのライブリージョンとは対照的に、このロールは順番に並べられ、新しい情報はログの末尾にのみ追加されます。 このロールが要素に追加されると、ブラウザーは支援技術製品にアクセス可能なログイベントを送信し、ユーザーにそれを通知することができます。
+ほかの種類のライブリージョンとは対照的に、ログは順序立てられており、新しい情報はログの末尾だけに追加されます。このロールが要素に追加されると、ブラウザーは支援技術製品へアクセシブルなログイベントを送信し、ユーザーに通知できます。
 
-デフォルトでは、更新にはライブリージョンの変更のみが含まれ、ユーザーがアイドル状態のときにアナウンスされます。 変更の際にライブリージョン全体を聞く必要がある場合、 `aria-atomic="true"` を設定するべきです。 できるだけ早くアナウンスし、ユーザーが中断する可能性がある場合は、より積極的な更新のために `aria-live="assertive"` を設定することができます。
+デフォルトでは、更新にはライブリージョンの変更部分だけが含まれ、ユーザーがアイドル状態のときに通知します。ロール `log` を持つ要素には、暗黙の `aria-live` 値として `polite` が設定されています。変更時にライブリージョン全体を読み上げる必要がある場合は、`aria-atomic="true"` を設定してください。できるだけすぐに通知し、ユーザーを中断させる可能性がある場合は、より積極的な更新のために `aria-live="assertive"` を設定できます。
 
-### ユーザーエージェントと支援技術への影響
+### 関連する WAI-ARIA のロール、ステート、プロパティ
 
-要素に `log` ロールが追加されたとき、またはそのような要素が可視になるとき、ユーザーエージェントは以下を行うべきです。
+- [`aria-atomic`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-atomic)
+  - : 支援技術が変更されたリージョンの全部または一部のどちらを提示すべきかを定義します。ロール `log` を持つ要素には、暗黙の `aria-atomic` 値として `false` が設定されています。
 
-- オペレーティングシステムのアクセシビリティ API で `log` ロールを持つ要素を公開します。
-- オペレーティングシステムのアクセシビリティ API がサポートされている場合は、アクセシビリティ API を使用してアクセス可能なログイベントを発生させます。
+- [`aria-live`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live)
+  - : 支援技術がコンテンツの更新をユーザーに通知するタイミングを定義します。ロール `log` を持つ要素には、暗黙の `aria-live` 値として `polite` が設定されています。つまり、スクリーンリーダーはユーザーがアイドル状態のときにログ内の変更を通知します。
 
-支援技術製品は、そのようなイベントをリスンし、それに応じてユーザーに以下を通知するべきです。
+- `aria-label` および `aria-labelledby`
+  - : `log` にはアクセシブル名が必要です。目に見えるラベルがある場合は `aria-labelledby` を使用し、そうでない場合は `aria-label` を使用してください。
 
-- `aria-live="assertive"` が設定されておらず、ユーザーが中断されている場合を除き、スクリーンリーダーは、ユーザーがアイドル状態のときにログ内の変更をアナウンスするべきです。
-- スクリーン拡大鏡は、ログ更新が発生したことを視覚的に示すことができます。
+## ベストプラクティス
 
-> [!NOTE]
-> 支援技術がどのようにこの技術を扱うべきかについての意見は異なる場合があります。 上記の情報は、これらの意見の 1 つで、したがって規範的ではありません。
+株価表示機のようにスクロールするテキストがある領域では、代わりに [`marquee`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/marquee_role) ロールを使用してください。
 
-### 例
+## 仕様書
 
-#### 例 1: HTML コードにロールを追加する
+{{Specifications}}
 
-以下のスニペットは、`log` ロールを HTML ソースコードに直接追加する方法を示しています。
+## 関連情報
 
-```html
-<div id="liveregion" class="region" role="log"></div>
-```
-
-#### 例 2: サンプルアプリケーションからのスニペット
-
-このスニペットは AJAX チャットアプリケーションにおいてチャットログを作成します。
-
-```html
-<div id="chatArea" role="log">
-  <ul id="chatRegion" aria-live="polite" aria-atomic="false">
-    <li>AJAX チャットの使用を開始するには、ユーザー名を選択してください。</li>
-  </ul>
-  <ul
-    id="userListRegion"
-    aria-live="off"
-    aria-relevant="additions removals text"></ul>
-</div>
-```
-
-#### 動作する例
-
-- <http://websiteaccessibility.donaldevans.com/2011/07/12/aria-log/>
-
-### 注
-
-- 要素に `log` ロールを使用すると、その要素には `aria-live="polite"` が暗黙で含まれます。
-- 株式相場表示機のようにスクロールするテキストがある領域では、`marquee` ロールを代わりに使用するべきです。
-
-### 使用された ARIA 属性
-
-- [log](https://www.w3.org/TR/wai-aria/#log)
-
-### 関連する ARIA 技術
-
-- [marquee](https://www.w3.org/TR/wai-aria/#marquee) ロール
-
-### 互換性
-
-TBD: 一般的な UA と AT 製品の組み合わせに関するサポート情報を追加する
-
-### その他のリソース
-
-- ARIA のベストプラクティス - ライブリージョンの実装: <http://www.w3.org/TR/wai-aria-practices/#LiveRegions>
+- [ARIA: `alert` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role)
+- [ARIA: `marquee` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/marquee_role)
+- [ARIA: `status` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/status_role)
+- [ARIA: `timer` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/timer_role)
+- [ARIA ライブリージョン](/ja/docs/Web/Accessibility/ARIA/Guides/Live_regions)

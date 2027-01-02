@@ -1,13 +1,25 @@
 ---
-title: <baseline-position>
+title: "`<baseline-position>` データ型"
+short-title: <baseline-position>
 slug: Web/CSS/Reference/Values/baseline-position
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: aa92eb0b957d1e2a477faa21add93a5eb8c0ddc4
 ---
 
-**`<baseline-position>`** は{{glossary("enumerated", "列挙型")}}の値型で、`baseline` キーワード値と `first` および `last` の修飾子を表し、{{cssxref("align-content")}}、{{cssxref("align-items")}}、{{cssxref("align-self")}}、{{cssxref("justify-items")}}、{{cssxref("justify-self")}} の各プロパティと、{{cssxref("place-content")}}、{{cssxref("place-items")}}、{{cssxref("place-self")}} の一括指定プロパティで使用されます。
+**`<baseline-position>`** は{{glossary("enumerated", "列挙型")}}の値型で、`first` または `last` の修飾子を伴う `baseline` 配置を表します。
 
-`first` と `last` の値はボックスにベースライン配置の設定を指定します。修飾子が省略された場合、デフォルトは `first` です。
+## 関連するプロパティ
+
+このデータ型は、次の CSS プロパティの値として使用できます。
+
+- {{cssxref("align-content")}}
+- {{cssxref("align-items")}}
+- {{cssxref("align-self")}}
+- {{cssxref("justify-items")}}
+- {{cssxref("justify-self")}}
+- {{cssxref("place-content")}}
+- {{cssxref("place-items")}}
+- {{cssxref("place-self")}}
 
 ## 構文
 
@@ -17,16 +29,27 @@ l10n:
 
 ## 値
 
-`<baseline-position>` 列挙型の値型は、オプションの `first` または `last` 修飾子と共に `baseline` 値を使用して指定されます。ボックスが共有配置コンテキストに属していない場合、代替配置が使用されます。代替配置は、その{{glossary("alignment container", "配置コンテナー")}}内のベースライン共有グループを揃えるためにも使用されます。
+`<baseline-position>` データ型は、次の一覧から選んだキーワード値で定義されます。
 
 - `baseline`
-  - : 以下で定義されている `first baseline` が計算値となります。
+  - : `first baseline` に計算されます。
 
 - `first baseline`
-  - : ボックスの最初のベースラインセットのベースライン配置を、ベースライン共有グループの対応するベースラインに合わせて配置します。代替配置は、自己配置の場合は `safe self-start`、コンテンツ分配の場合は `safe start` です。
+  - : ボックスの最初のベースラインセットの配置ベースラインを、ベースライン共有グループの対応するベースラインに合わせます。
 
 - `last baseline`
-  - : ボックスの最後のベースラインセットのベースライン配置を、ベースライン共有グループの対応するベースラインに合わせて配置します。代替配置は、自己配置の場合は `safe self-end`、コンテンツ分配の場合は `safe end` です。
+  - : ボックスの最後のベースラインセットの配置ベースラインを、ベースライン共有グループの対応するベースラインに合わせます。
+
+## 解説
+
+`<baseline-position>` 列挙型は、`baseline` 値に `first` または `last` の修飾子を任意で付けて指定します。`first` と `last` は、ボックスにベースライン配置の優先値を指定します。修飾子を省略すると、デフォルトは `first` です。
+
+ベースライン配置は位置指定の一種で、共有配置コンテキスト（行内のセルなど）にある配置可能な特徴を、それぞれの配置ベースラインを揃えることで整列します。`justify-self` と `align-self` では、配置対象となる特徴はアイテムのマージンボックスです。`justify-content` と `align-content` では、配置を決めるコンテンツの特徴はレイアウトモードによって異なります。
+
+ベースライン共有グループ内の要素の配置位置がベースライン配置によって完全には決まらない場合（つまり、ベースライン配置を維持したまま、各配置コンテナー内で要素を移動できる場合）、要素には代替配置が適用されます。代替配置は、ベースライン共有グループをその{{glossary("alignment container", "配置コンテナー")}}内で配置する場合にも使用されます。
+
+- `baseline` と `first baseline` の代替配置は、自己配置の場合は `safe self-start`、コンテンツ分配の場合は `safe start` です。
+- `last baseline` の代替配置は、自己配置の場合は `safe self-end`、コンテンツ分配の場合は `safe end` です。
 
 ## 仕様書
 

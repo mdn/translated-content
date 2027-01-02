@@ -36,9 +36,9 @@ date[Symbol.toPrimitive](hint)
 
 ### Valeur de retour
 
-Si `hint` vaut `"string"` ou `"default"`, cette méthode retourne une chaîne de caractères en [contraignant la valeur de `this` en une chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#contrainte_de_chaîne_de_caractères) (en essayant d'abord `toString()`, puis `valueOf()`).
+Si `hint` vaut `"string"` ou `"default"`, cette méthode retourne une chaîne de caractères en [contraignant la valeur de `this` en une chaîne de caractères](/fr/docs/Web/JavaScript/Reference/Global_Objects/String#conversion_en_chaîne_de_caractères) (en essayant d'abord `toString()`, puis `valueOf()`).
 
-Si `hint` vaut `"number"`, cette méthode retourne un nombre en [contraignant la valeur de `this` en un nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre) (en essayant d'abord `valueOf()`, puis `toString()`).
+Si `hint` vaut `"number"`, cette méthode retourne un nombre en [contraignant la valeur de `this` en un nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre) (en essayant d'abord `valueOf()`, puis `toString()`).
 
 ### Exceptions
 
@@ -47,9 +47,9 @@ Si `hint` vaut `"number"`, cette méthode retourne un nombre en [contraignant la
 
 ## Description
 
-La méthode `[Symbol.toPrimitive]()` fait partie du [protocole de contrainte de type](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_type). JavaScript appelle toujours la méthode `[Symbol.toPrimitive]()` en priorité pour convertir un objet en une valeur primitive. Il est rarement nécessaire d'invoquer la méthode `[Symbol.toPrimitive]()` soi-même&nbsp;; JavaScript l'appelle automatiquement lorsqu'il rencontre un objet là où une valeur primitive est attendue.
+La méthode `[Symbol.toPrimitive]()` fait partie du [protocole de contrainte de type](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_type). JavaScript appelle toujours la méthode `[Symbol.toPrimitive]()` en priorité pour convertir un objet en une valeur primitive. Il est rarement nécessaire d'invoquer la méthode `[Symbol.toPrimitive]()` soi-même&nbsp;; JavaScript l'appelle automatiquement lorsqu'il rencontre un objet là où une valeur primitive est attendue.
 
-La méthode `[Symbol.toPrimitive]()` de l'objet {{JSxRef("Date")}} retourne une valeur primitive en invoquant soit {{JSxRef("Date/valueOf", "this.valueOf()")}} et retourne un nombre, soit {{JSxRef("Date/toString", "this.toString()")}} et retourne une chaîne de caractères. Elle existe pour remplacer le processus par défaut de [contrainte de valeur primitive](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_valeur_primitive) afin de retourner une chaîne de caractères au lieu d'un nombre, car la contrainte primitive, par défaut, appelle {{JSxRef("Date/valueOf", "valueOf()")}} avant {{JSxRef("Date/toString", "toString()")}}. Avec le comportement personnalisé de `[Symbol.toPrimitive]()`, `new Date(0) + 1` retourne `"Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)1"` (une chaîne de caractères) au lieu de `1` (un nombre).
+La méthode `[Symbol.toPrimitive]()` de l'objet {{JSxRef("Date")}} retourne une valeur primitive en invoquant soit {{JSxRef("Date/valueOf", "this.valueOf()")}} et retourne un nombre, soit {{JSxRef("Date/toString", "this.toString()")}} et retourne une chaîne de caractères. Elle existe pour remplacer le processus par défaut de [contrainte de valeur primitive](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) afin de retourner une chaîne de caractères au lieu d'un nombre, car la contrainte primitive, par défaut, appelle {{JSxRef("Date/valueOf", "valueOf()")}} avant {{JSxRef("Date/toString", "toString()")}}. Avec le comportement personnalisé de `[Symbol.toPrimitive]()`, `new Date(0) + 1` retourne `"Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)1"` (une chaîne de caractères) au lieu de `1` (un nombre).
 
 ## Exemples
 

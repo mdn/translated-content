@@ -7,7 +7,7 @@ l10n:
 
 {{SeeCompatTable}}{{DefaultAPISidebar("Speculation Rules API")}}
 
-L'**API Speculation Rules** est conçue pour améliorer les performances des navigations futures. Elle cible les URL de documents plutôt que des fichiers de ressources spécifiques, ce qui la rend pertinente pour les applications multi-pages (<abbr title="Multi-Page Application">MPA</abbr>) plutôt que pour les applications monopage (<abbr title="Single-Page Application">SPA</abbr>).
+**L'API Speculation Rules** est conçue pour améliorer les performances des navigations futures. Elle cible les URL de documents plutôt que des fichiers de ressources spécifiques, ce qui la rend pertinente pour les applications multi-pages (<abbr title="Multi-Page Application">MPA</abbr>) plutôt que pour les applications à page unique (<abbr title="Single-Page Application">SPA</abbr>).
 
 L'API Speculation Rules propose une alternative à la fonctionnalité largement disponible [`<link rel="prefetch">`](/fr/docs/Web/HTML/Reference/Attributes/rel/prefetch) et vise à remplacer la fonctionnalité [`<link rel="prerender">`](/fr/docs/Web/HTML/Reference/Attributes/rel/prerender), obsolète et spécifique à Chrome. Elle apporte de nombreuses améliorations par rapport à ces technologies, ainsi qu'une syntaxe plus expressive et configurable pour définir quels documents doivent être préchargés ou pré-rendus.
 
@@ -16,7 +16,7 @@ L'API Speculation Rules propose une alternative à la fonctionnalité largement 
 
 ## Concepts et utilisation
 
-Les règles de spéculation peuvent être définies dans des éléments [`<script type="speculationrules">`](/fr/docs/Web/HTML/Reference/Elements/script/type/speculationrules) en ligne ou dans des fichiers texte externes référencés par l'en-tête de réponse {{HTTPHeader("Speculation-Rules")}}. Les règles sont définies sous forme de structure JSON.
+Les règles de spéculation peuvent être définies dans des éléments [`<script type="speculationrules">`](/fr/docs/Web/HTML/Reference/Elements/script/type/speculationrules) en incise ou dans des fichiers texte externes référencés par l'en-tête de réponse {{HTTPHeader("Speculation-Rules")}}. Les règles sont définies sous forme de structure JSON.
 
 Exemple de script&nbsp;:
 
@@ -58,7 +58,7 @@ Speculation-Rules: "/rules/prefetch.json"
 La ressource texte contenant le JSON des règles de spéculation peut avoir n'importe quel nom et extension valides, mais elle doit être servie avec le type MIME `application/speculationrules+json`.
 
 > [!NOTE]
-> Les règles peuvent être définies à la fois via un script en ligne et via l'en-tête HTTP — toutes les règles appliquées à un document sont analysées et ajoutées à la liste des règles de spéculation du document.
+> Les règles peuvent être définies à la fois par un script en incise et par l'en-tête HTTP — toutes les règles appliquées à un document sont analysées et ajoutées à la liste des règles de spéculation du document.
 
 Vous définissez un tableau distinct pour chaque type de chargement spéculatif (par exemple `"prerender"` ou `"prefetch"`). Chaque règle est contenue dans un objet qui définit, par exemple, une liste de ressources à charger, ainsi que des options comme un paramètre explicite {{HTTPHeader("Referrer-Policy")}} pour chaque règle. Notez que les URL pré-rendues sont aussi préchargées.
 
@@ -66,20 +66,20 @@ Voir [`<script type="speculationrules">`](/fr/docs/Web/HTML/Reference/Elements/s
 
 ### Utiliser le préchargement
 
-Inclure des règles `prefetch` dans un élément `<script type="speculationrules">` ou dans l'en-tête `Speculation-Rules` amène les navigateurs compatibles à télécharger le corps de la réponse des pages référencées, mais aucune des sous-ressources référencées par la page. Lorsqu'une page préchargée est visitée, son affichage est bien plus rapide que si elle n'avait pas été préchargée.
+Inclure des règles `prefetch` dans un élément `<script type="speculationrules">` ou dans l'en-tête `Speculation-Rules` amène les navigateurs compatibles à télécharger le corps de la réponse des pages référencées, mais aucune des sous-ressources référencées par la page. Lorsqu'une page préchargée est visitée, son affichage est bien plus rapide que si elle n'est pas préchargée.
 
 Les résultats sont conservés dans un cache en mémoire propre à chaque document. Tout préchargement mis en cache est supprimé lorsque vous quittez la page courante, sauf si vous naviguez effectivement vers un document préchargé.
 
 Cela signifie que si vous préchargez une ressource que l'utilisateur·ice ne visite pas, cela représente généralement un gaspillage de ressources, même si le résultat peut remplir le cache HTTP si les en-têtes le permettent. Cela dit, le coût initial d'un préchargement est bien moindre que celui d'un pré-rendu, il est donc recommandé d'adopter le préchargement de façon large, par exemple en préchargeant toutes les pages importantes de votre site, à condition qu'elles soient sûres à précharger (voir [Conditions de chargement spéculatif non sûr](#conditions_de_chargement_spéculatif_non_sûr) pour plus de détails).
 
-Les préchargements same-site et cross-site fonctionnent, mais les préchargements cross-site sont limités (voir [«&nbsp;same-site&nbsp;» et «&nbsp;cross-site&nbsp;» <sup>(angl.)</sup>](https://web.dev/articles/same-site-same-origin#same-site-cross-site) pour une explication de la différence entre les deux). Pour des raisons de confidentialité, les préchargements cross-site ne fonctionnent actuellement que si l'utilisateur·ice n'a pas de cookies définis pour le site de destination — il ne faut pas que des sites puissent suivre l'activité des utilisateur·ice·s via des pages préchargées (qu'ils·elles ne visiteront peut-être jamais) en se basant sur des cookies déjà présents.
+Les préchargements same-site et cross-site fonctionnent, mais les préchargements cross-site sont limités (voir [«&nbsp;same-site&nbsp;» et «&nbsp;cross-site&nbsp;» <sup>(angl.)</sup>](https://web.dev/articles/same-site-same-origin#same-site-cross-site) pour une explication de la différence entre les deux). Pour des raisons de confidentialité, les préchargements cross-site ne fonctionnent actuellement que si l'utilisateur·ice n'a pas de cookies définis pour le site de destination — il ne faut pas que des sites puissent suivre l'activité des utilisateur·ice·s par des pages préchargées (qu'ils·elles ne visitent peut-être jamais) en se basant sur des cookies déjà présents.
 
 > [!NOTE]
-> À l'avenir, une option d'activation pour les préchargements intersites sera proposée via l'en-tête {{HTTPHeader("Supports-Loading-Mode")}}, mais cela n'était pas encore implémenté au moment de la rédaction (seule l'activation du [pré-rendu](#utiliser_le_pré-rendu) inter-origine, même site était disponible).
+> À l'avenir, une option d'activation pour les préchargements inter-sites est proposée par l'en-tête {{HTTPHeader("Supports-Loading-Mode")}}, mais cela n'est pas encore implémenté au moment de la rédaction (seule l'activation du [pré-rendu](#utiliser_le_pré-rendu) inter-origine, même site est disponible).
 
-Pour les navigateurs qui le prennent en charge, le préchargement via les règles de spéculation doit être préféré aux anciens mécanismes de préchargement, à savoir [`<link rel="prefetch">`](/fr/docs/Web/HTML/Reference/Attributes/rel/prefetch) et {{DOMxRef("Window/fetch", "fetch()")}} avec l'option `priority: "low"`. En effet, le préchargement par règles de spéculation est destiné aux navigations, et non au préchargement général de ressources&nbsp;:
+Pour les navigateurs qui le prennent en charge, le préchargement avec les règles de spéculation doit être préféré aux anciens mécanismes de préchargement, à savoir [`<link rel="prefetch">`](/fr/docs/Web/HTML/Reference/Attributes/rel/prefetch) et {{DOMxRef("Window/fetch", "fetch()")}} avec l'option `priority: "low"`. En effet, le préchargement par règles de spéculation est destiné aux navigations, et non au préchargement général de ressources&nbsp;:
 
-- Il peut être utilisé pour des navigations intersites, alors que `<link rel="prefetch">` ne le peut pas.
+- Il peut être utilisé pour des navigations inter-sites, alors que `<link rel="prefetch">` ne le peut pas.
 - Il n'est pas bloqué par les en-têtes {{HTTPHeader("Cache-Control")}}, alors que `<link rel="prefetch">` l'est souvent.
 
 De plus, le préchargement par règles de spéculation&nbsp;:
@@ -92,7 +92,7 @@ De plus, le préchargement par règles de spéculation&nbsp;:
 
 Inclure des règles `prerender` dans un élément `<script type="speculationrules">` ou dans l'en-tête `Speculation-Rules` amène les navigateurs compatibles à récupérer, afficher et charger le contenu dans un onglet invisible, stocké dans un cache en mémoire propre à chaque document. Cela inclut le chargement de toutes les sous-ressources, l'exécution de tout le JavaScript, et même le chargement des sous-ressources et des requêtes de données lancées par JavaScript. Tout pré-rendu mis en cache, ainsi que ses sous-ressources, est supprimé lorsque vous quittez la page courante, sauf si vous naviguez effectivement vers un document pré-rendu.
 
-Les navigations futures vers une page pré-rendue seront quasi instantanées. Le navigateur active l'onglet invisible au lieu d'effectuer le processus de navigation habituel, remplaçant l'ancienne page au premier plan par la page pré-rendue. Si une page est activée avant d'être totalement pré-rendue, elle est activée dans son état actuel puis continue de se charger, ce qui signifie que vous constaterez tout de même une amélioration significative des performances.
+Les navigations futures vers une page pré-rendue sont quasi instantanées. Le navigateur active l'onglet invisible au lieu d'effectuer le processus de navigation habituel, remplaçant l'ancienne page au premier plan par la page pré-rendue. Si une page est activée avant d'être totalement pré-rendue, elle est activée dans son état actuel puis continue de se charger, ce qui signifie que vous constatez tout de même une amélioration significative des performances.
 
 Le pré-rendu utilise de la mémoire et de la bande passante réseau. Si vous pré-rendez une ressource que l'utilisateur·ice ne visite pas, ces ressources sont gaspillées (même si le résultat peut remplir le cache HTTP si les en-têtes le permettent, permettant une utilisation ultérieure). Le coût initial d'un pré-rendu est bien plus élevé que celui d'un préchargement, et d'autres conditions peuvent aussi rendre le contenu non sûr à pré-rendre (voir [Conditions de chargement spéculatif non sûr](#conditions_de_chargement_spéculatif_non_sûr) pour plus de détails). Il est donc recommandé d'adopter le pré-rendu avec parcimonie, en considérant soigneusement les cas où il y a une forte probabilité que la page soit visitée, et si le bénéfice pour l'expérience utilisateur justifie le coût supplémentaire.
 
@@ -100,14 +100,14 @@ Le pré-rendu utilise de la mémoire et de la bande passante réseau. Si vous pr
 > Pour donner un ordre de grandeur du gaspillage potentiel de ressources, un pré-rendu utilise à peu près autant de ressources que le rendu d'un {{HTMLElement("iframe")}}.
 
 > [!NOTE]
-> De nombreuses API seront automatiquement différées lors du pré-rendu ou jusqu'à l'activation. Voir [Fonctionnalités de la plateforme différées ou restreintes lors du pré-rendu](#fonctionnalités_de_la_plateforme_différées_ou_restrictes_lors_du_pré-rendu) pour plus de détails.
+> De nombreuses API sont automatiquement différées lors du pré-rendu ou jusqu'à l'activation. Voir [Fonctionnalités de la plateforme différées ou restreintes lors du pré-rendu](#fonctionnalités_de_la_plateforme_différées_ou_restrictes_lors_du_pré-rendu) pour plus de détails.
 
-Le pré-rendu est limité par défaut aux documents de même origine. Le pré-rendu inter-origine, même site, est possible — la cible de la navigation doit alors activer l'option via l'en-tête {{HTTPHeader("Supports-Loading-Mode")}} avec la valeur `credentialed-prerender`. Le pré-rendu intersites n'est pas possible actuellement.
+Le pré-rendu est limité par défaut aux documents de même origine. Le pré-rendu inter-origine, même site, est possible — la cible de la navigation doit alors activer l'option par l'en-tête {{HTTPHeader("Supports-Loading-Mode")}} avec la valeur `credentialed-prerender`. Le pré-rendu inter-sites n'est pas possible actuellement.
 
-Pour les navigateurs qui le prennent en charge, le pré-rendu via les règles de spéculation doit être préféré aux anciens mécanismes de pré-rendu, à savoir [`<link rel="prerender">`](/fr/docs/Web/HTML/Reference/Attributes/rel/prerender)&nbsp;:
+Pour les navigateurs qui le prennent en charge, le pré-rendu avec les règles de spéculation doit être préféré aux anciens mécanismes de pré-rendu, à savoir [`<link rel="prerender">`](/fr/docs/Web/HTML/Reference/Attributes/rel/prerender)&nbsp;:
 
 - `<link rel="prerender">` est spécifique à Chrome et n'a jamais été normalisé, et l'équipe d'ingénierie de Chrome est en train de l'abandonner.
-- Il charge les sous-ressources chargées via JavaScript, alors que `<link rel="prerender">` ne le fait pas.
+- Il charge les sous-ressources chargées avec JavaScript, alors que `<link rel="prerender">` ne le fait pas.
 - Il n'est pas bloqué par les paramètres {{HTTPHeader("Cache-Control")}}, alors que `<link rel="prerender">` l'est souvent.
 - Le pré-rendu par règles de spéculation doit être considéré comme une indication et une amélioration progressive. Contrairement à `<link rel="prerender">`, il s'agit d'une indication spéculative et le navigateur peut choisir de ne pas en tenir compte selon les paramètres utilisateur·ice, l'utilisation mémoire courante ou d'autres heuristiques.
 
@@ -171,13 +171,13 @@ Pour <i lang="en">prerender</i>&nbsp;:
 Sec-Purpose: prefetch;prerender
 ```
 
-Le serveur peut réagir à cet en-tête, par exemple pour consigner les requêtes de chargement spéculatif, retourner un contenu différent, ou même empêcher le chargement spéculatif. Si un code de réponse autre que succès est retourné (tout code HTTP autre que dans la plage 200-299 après redirections), alors la page ne sera pas préchargée/pré-rendue. De plus, les codes d'état 204 et 205 empêchent aussi le pré-rendu (mais pas le préchargement).
+Le serveur peut réagir à cet en-tête, par exemple pour consigner les requêtes de chargement spéculatif, retourner un contenu différent, ou même empêcher le chargement spéculatif. Si un code de réponse autre que succès est retourné (tout code HTTP autre que dans la plage 200-299 après redirections), alors la page n'est pas préchargée/pré-rendue. De plus, les codes d'état 204 et 205 empêchent aussi le pré-rendu (mais pas le préchargement).
 
 Utiliser un code autre que succès (par exemple un 503) est le moyen le plus simple d'empêcher le chargement spéculatif côté serveur, même s'il est généralement préférable d'autoriser le préchargement/pré-rendu et d'utiliser JavaScript pour différer toute action qui ne doit se produire que lorsque la page est effectivement consultée.
 
 ### Détection en JavaScript du préchargement
 
-Lorsqu'une page est préchargée, son entrée {{DOMxRef("PerformanceResourceTiming.deliveryType")}} retournera la valeur `"navigational-prefetch"`. Vous pouvez utiliser le code suivant pour exécuter une fonction lorsqu'une entrée de performance de type `"navigational-prefetch"` est reçue&nbsp;:
+Lorsqu'une page est préchargée, son entrée {{DOMxRef("PerformanceResourceTiming.deliveryType")}} retourne la valeur `"navigational-prefetch"`. Vous pouvez utiliser le code suivant pour exécuter une fonction lorsqu'une entrée de performance de type `"navigational-prefetch"` est reçue&nbsp;:
 
 ```js
 if (
@@ -188,7 +188,7 @@ if (
 }
 ```
 
-Cette technique est utile pour mesurer les performances, ou lorsque vous souhaitez différer des actions qui pourraient poser problème si elles se produisent lors du préchargement (voir [Préchargement non sûr](#préchargement_non_sûr)).
+Cette technique est utile pour mesurer les performances, ou lorsque vous souhaitez différer des actions qui peuvent poser problème si elles se produisent lors du préchargement (voir [Préchargement non sûr](#préchargement_non_sûr)).
 
 ### Détection en JavaScript du pré-rendu
 
@@ -231,7 +231,7 @@ Cette section présente les conditions à surveiller, pour lesquelles le précha
 
 Comme mentionné précédemment, nous recommandons d'adopter largement le préchargement, car le rapport risque/bénéfice est assez faible&nbsp;: le risque de gaspillage de ressources est minime, et les gains de performance peuvent être significatifs. Cependant, vous devez vous assurer que les pages préchargées ne perturbent pas le fonctionnement de votre application.
 
-Lors d'un préchargement, le navigateur télécharge le corps de la réponse de la page référencée via une seule requête `GET`, que l'utilisateur·ice pourra consulter ultérieurement. Des problèmes peuvent survenir notamment lorsque l'URL de la requête déclenche un effet de bord côté serveur que vous ne souhaitez voir se produire qu'au moment où l'URL est effectivement visitée.
+Lors d'un préchargement, le navigateur télécharge le corps de la réponse de la page référencée avec une seule requête `GET`, que l'utilisateur·ice peut consulter ultérieurement. Des problèmes peuvent survenir notamment lorsque l'URL de la requête déclenche un effet de bord côté serveur que vous ne souhaitez voir se produire qu'au moment où l'URL est effectivement visitée.
 
 Par exemple&nbsp;:
 
@@ -242,12 +242,12 @@ Par exemple&nbsp;:
 - URL qui incrémentent le quota d'utilisation d'un·e utilisateur·ice, comme la consommation de leur quota mensuel d'articles gratuits ou le démarrage du minuteur de leurs minutes mensuelles.
 - URL qui déclenchent le suivi de conversion publicitaire côté serveur.
 
-De tels problèmes peuvent être atténués côté serveur en surveillant l'en-tête {{HTTPHeader("Sec-Purpose", "Sec-Purpose: prefetch")}} lors de la réception des requêtes, puis en exécutant un code spécifique pour différer la fonctionnalité problématique. Plus tard, lorsque la page est effectivement visitée, vous pouvez déclencher la fonctionnalité différée via JavaScript si nécessaire.
+De tels problèmes peuvent être atténués côté serveur en surveillant l'en-tête {{HTTPHeader("Sec-Purpose", "Sec-Purpose: prefetch")}} lors de la réception des requêtes, puis en exécutant un code spécifique pour différer la fonctionnalité problématique. Plus tard, lorsque la page est effectivement visitée, vous pouvez déclencher la fonctionnalité différée avec JavaScript si nécessaire.
 
 > [!NOTE]
-> Vous trouverez plus de détails sur le code de détection dans la section [Détection des pages préchargées et pré-rendues](#détection_des_pages_préchargées_et_pré-rendues).
+> Vous trouvez plus de détails sur le code de détection dans la section [Détection des pages préchargées et pré-rendues](#détection_des_pages_préchargées_et_pré-rendues).
 
-Il est également potentiellement risqué de précharger un document dont le contenu généré côté serveur changera en fonction des actions que l'utilisateur·ice peut effectuer sur la page courante. Cela peut inclure, par exemple, des pages de ventes flash ou des plans de salle de cinéma. Testez soigneusement ces cas et atténuez ces problèmes en mettant à jour le contenu une fois la page chargée. Voir [État variable généré côté serveur](#état_variable_généré_côté_serveur) pour plus de détails sur ces cas.
+Il est également potentiellement risqué de précharger un document dont le contenu généré côté serveur change en fonction des actions que l'utilisateur·ice peut effectuer sur la page courante. Cela peut inclure, par exemple, des pages de ventes flash ou des plans de salle de cinéma. Testez soigneusement ces cas et atténuez ces problèmes en mettant à jour le contenu une fois la page chargée. Voir [État variable généré côté serveur](#état_variable_généré_côté_serveur) pour plus de détails sur ces cas.
 
 > [!NOTE]
 > Les navigateurs mettent en cache les pages préchargées pendant une courte période (Chrome, par exemple, les conserve 5 minutes) avant de les supprimer, donc vos utilisateur·ice·s peuvent voir un contenu vieux de 5 minutes au maximum.
@@ -255,9 +255,9 @@ Il est également potentiellement risqué de précharger un document dont le con
 Les préchargements obsolètes peuvent être supprimés à l'aide de la valeur {{HTTPHeader("Clear-Site-Data#prefetchCache", "prefetchCache")}} de l'en-tête de réponse {{HTTPHeader("Clear-Site-Data")}}.
 Ceci peut être utilisé, par exemple, lorsque des requêtes modifiant l'état rendent les données en cache invalides, comme lors de la déconnexion d'un site.
 
-Le préchargement est sûr si tous les effets de bord du chargement de la page résultent de l'exécution de JavaScript, car le JavaScript ne s'exécutera qu'à l'activation.
+Le préchargement est sûr si tous les effets de bord du chargement de la page résultent de l'exécution de JavaScript, car le JavaScript ne s'exécute qu'à l'activation.
 
-Un dernier conseil est d'auditer les URL listées comme interdites dans votre fichier {{Glossary("robots.txt")}} — normalement ces URL pointent vers des pages accessibles uniquement aux utilisateur·ice·s authentifié·e·s, et ne devraient donc pas figurer dans les résultats des moteurs de recherche. Beaucoup d'entre elles seront acceptables mais c'est un bon moyen d'identifier des URL non sûres pour le préchargement (c'est-à-dire qui présentent les conditions décrites ci-dessus).
+Un dernier conseil est d'auditer les URL listées comme interdites dans votre fichier {{Glossary("robots.txt")}} — normalement ces URL pointent vers des pages accessibles uniquement aux utilisateur·ice·s authentifié·e·s, et ne doivent donc pas figurer dans les résultats des moteurs de recherche. Beaucoup d'entre elles sont acceptables mais c'est un bon moyen d'identifier des URL non sûres pour le préchargement (c'est-à-dire qui présentent les conditions décrites ci-dessus).
 
 ### Pré-rendu non sûr
 
@@ -267,14 +267,14 @@ Lors d'un pré-rendu, le navigateur effectue une requête GET sur l'URL, puis af
 
 - L'URL [n'est pas sûre pour le préchargement](#préchargement_non_sûr). Lisez d'abord la section précédente si ce n'est pas déjà fait, et comprenez que ces conditions s'appliquent également au pré-rendu non sûr.
 - Le JavaScript de la page modifie le stockage côté client (par exemple [Web Storage](/fr/docs/Web/API/Web_Storage_API) ou [IndexedDB](/fr/docs/Web/API/IndexedDB_API)) au chargement, d'une manière qui peut provoquer des effets inattendus dans d'autres pages non pré-rendues actuellement consultées par l'utilisateur·ice.
-- La page exécute du JavaScript ou charge des images qui provoquent des effets de bord, comme l'envoi d'analyses, l'enregistrement d'impressions publicitaires ou toute autre modification de l'état de l'application comme si l'utilisateur·ice avait déjà interagi avec elle. Cela peut perturber le déroulement de l'application ou entraîner des rapports de performance ou d'utilisation incorrects. Voir [État variable généré côté serveur](#état_variable_généré_côté_serveur) pour plus de détails sur ces cas d'usage.
+- La page exécute du JavaScript ou charge des images qui provoquent des effets de bord, comme l'envoi d'analyses, l'enregistrement d'impressions publicitaires ou toute autre modification de l'état de l'application comme si l'utilisateur·ice a déjà interagi avec elle. Cela peut perturber le déroulement de l'application ou entraîner des rapports de performance ou d'utilisation incorrects. Voir [État variable généré côté serveur](#état_variable_généré_côté_serveur) pour plus de détails sur ces cas d'usage.
 
 Pour atténuer ces problèmes, vous pouvez utiliser les techniques suivantes&nbsp;:
 
 - Surveillez l'en-tête {{HTTPHeader("Sec-Purpose", "Sec-Purpose: prefetch")}} côté serveur lors de la réception des requêtes, puis exécutez un code spécifique pour différer la fonctionnalité problématique.
-- Utilisez l'évènement {{DOMxRef("Document.prerenderingchange_event", "prerenderingchange")}} pour détecter quand la page pré-rendue est effectivement activée et exécuter du code en conséquence. Cela est utile dans deux cas&nbsp;:
-  - Différer du code qui pourrait poser problème s'il s'exécute avant que la page ne soit consultée. Par exemple, vous pouvez attendre l'activation pour mettre à jour le stockage côté client ou modifier l'état côté serveur via JavaScript. Cela permet d'éviter que l'interface et l'état de l'application ne soient désynchronisés, par exemple un panier affiché vide alors que l'utilisateur·ice a ajouté des articles.
-  - Si cela n'est pas possible, vous pouvez relancer le code après l'activation de la page pour remettre l'application à jour. Par exemple, une page de vente flash très dynamique peut dépendre de mises à jour provenant d'une bibliothèque tierce. Si vous ne pouvez pas différer les mises à jour, vous pouvez toujours obtenir des données fraîches lorsque l'utilisateur·ice consulte la page. Les pages pré-rendues peuvent être mises à jour en temps réel via l'[API Broadcast Channel](/fr/docs/Web/API/Broadcast_Channel_API), ou un autre mécanisme comme {{DOMxRef("Window/fetch", "fetch()")}} ou un {{DOMxRef("WebSocket")}}. Cela garantit que l'utilisateur·ice verra un contenu à jour après l'activation du pré-rendu.
+- Utilisez l'évènement {{DOMxRef("Document.prerenderingchange_event", "prerenderingchange")}} pour détecter quand la page pré-rendue est effectivement activée et exécuter du code en conséquence. C'est utile dans deux cas&nbsp;:
+  - Différer du code qui peut poser problème s'il s'exécute avant que la page ne soit consultée. Par exemple, vous pouvez attendre l'activation pour mettre à jour le stockage côté client ou modifier l'état côté serveur avec JavaScript. Cela permet d'éviter que l'interface et l'état de l'application ne soient désynchronisés, par exemple un panier affiché vide alors que l'utilisateur·ice a ajouté des articles.
+  - Si cela n'est pas possible, vous pouvez relancer le code après l'activation de la page pour remettre l'application à jour. Par exemple, une page de vente flash très dynamique peut dépendre de mises à jour provenant d'une bibliothèque tierce. Si vous ne pouvez pas différer les mises à jour, vous pouvez toujours obtenir des données fraîches lorsque l'utilisateur·ice consulte la page. Les pages pré-rendues peuvent être mises à jour en temps réel avec [l'API Broadcast Channel](/fr/docs/Web/API/Broadcast_Channel_API), ou un autre mécanisme comme {{DOMxRef("Window/fetch", "fetch()")}} ou un {{DOMxRef("WebSocket")}}. Cela garantit que l'utilisateur·ice voit un contenu à jour après l'activation du pré-rendu.
 - Gérez soigneusement vos scripts d'analyse tiers — si possible, utilisez des scripts compatibles avec le pré-rendu (par exemple, utilisez la propriété {{DOMxRef("Document.prerendering")}} pour différer leur exécution sur les pages pré-rendues) comme Google Analytics ou NewRelic.
   - Notez que le chargement du contenu des {{HTMLElement("iframe")}} inter-origines est différé pendant le pré-rendu, jusqu'à l'activation. Cela permet d'éviter les problèmes causés par le chargement de pages inter-origines non compatibles avec le pré-rendu, et d'éviter les complexités liées aux identifiants et au stockage à exposer à ces cadres. Cela signifie que les utilisateur·ice·s peuvent voir des cadres vides dans certains cas, mais cela garantit aussi que la plupart des modules tiers comme la publicité sont sûrs à utiliser pendant le pré-rendu.
   - Pour les scripts tiers non compatibles avec le pré-rendu, évitez de les charger avant l'activation en utilisant l'évènement {{DOMxRef("Document.prerenderingchange_event", "prerenderingchange")}}, comme mentionné précédemment.
@@ -284,12 +284,12 @@ Pour atténuer ces problèmes, vous pouvez utiliser les techniques suivantes&nbs
 Il existe deux principaux types d'état généré côté serveur à surveiller&nbsp;: **état obsolète** et **état spécifique à l'utilisateur·ice**. Cela peut entraîner un préchargement ou un pré-rendu non sûr.
 
 - État obsolète&nbsp;: Prenons l'exemple d'une liste de commentaires de blog générée côté serveur, qui peut devenir obsolète entre le moment où l'article est pré-rendu et celui où il est consulté. Cela peut être particulièrement problématique si la page courante est un panneau d'administration où l'utilisateur·ice supprime des commentaires indésirables. Si l'utilisateur·ice navigue ensuite vers l'article, il·elle peut être surpris·e de voir les commentaires indésirables qu'il·elle vient de supprimer.
-- État spécifique à l'utilisateur·ice&nbsp;: Prenons l'exemple du suivi de l'état de connexion via un cookie. Des problèmes peuvent survenir comme ceux-ci&nbsp;:
+- État spécifique à l'utilisateur·ice&nbsp;: Prenons l'exemple du suivi de l'état de connexion avec un cookie. Des problèmes peuvent survenir comme ceux-ci&nbsp;:
   - L'utilisateur·ice visite `https://site.example/a` dans l'onglet 1 et `https://site.example/b` dans l'onglet 2, tout en étant déconnecté·e.
-  - `https://site.example/b` pré-rend `https://site.example/c`. Il sera pré-rendu dans un état déconnecté.
+  - `https://site.example/b` pré-rend `https://site.example/c`. Il est pré-rendu dans un état déconnecté.
   - L'utilisateur·ice se connecte à `https://site.example` dans l'onglet 1.
   - L'utilisateur·ice passe à l'onglet 2 et clique sur le lien vers `https://site.example/c`, ce qui active la page pré-rendue.
-  - L'onglet 2 affiche une vue déconnectée de `https://site.example/c`, ce qui peut surprendre l'utilisateur·ice puisqu'il·elle pensait être connecté·e.
+  - L'onglet 2 affiche une vue déconnectée de `https://site.example/c`, ce qui peut surprendre l'utilisateur·ice puisqu'il·elle pense être connecté·e.
 
 Des problèmes d'état spécifique à l'utilisateur·ice peuvent aussi survenir pour d'autres paramètres utilisateur·ice, par exemple les paramètres de langue, les préférences de mode sombre ou l'ajout d'articles au panier. Ils peuvent également se produire même lorsqu'un seul onglet est impliqué&nbsp;:
 
@@ -299,11 +299,11 @@ Des problèmes d'état spécifique à l'utilisateur·ice peuvent aussi survenir 
 - L'utilisateur·ice clique sur le lien vers `https://site.example.com/cart`, ce qui active la page pré-rendue.
 - L'utilisateur·ice voit un panier vide, alors qu'il·elle vient d'y ajouter un article.
 
-La meilleure mitigation pour ces cas, et en fait chaque fois que le contenu peut être désynchronisé avec le serveur, est que les pages s'actualisent elles-mêmes si nécessaire. Par exemple, un serveur peut utiliser l'[API Broadcast Channel](/fr/docs/Web/API/Broadcast_Channel_API), ou un autre mécanisme comme {{DOMxRef("Window/fetch", "fetch()")}} ou un {{DOMxRef("WebSocket")}}. Les pages peuvent alors s'actualiser correctement, y compris les pages chargées de façon spéculative qui n'ont pas encore été activées.
+La meilleure mitigation pour ces cas, et en fait chaque fois que le contenu peut être désynchronisé avec le serveur, est que les pages s'actualisent elles-mêmes si nécessaire. Par exemple, un serveur peut utiliser [l'API Broadcast Channel](/fr/docs/Web/API/Broadcast_Channel_API), ou un autre mécanisme comme {{DOMxRef("Window/fetch", "fetch()")}} ou un {{DOMxRef("WebSocket")}}. Les pages peuvent alors s'actualiser correctement, y compris les pages chargées de façon spéculative qui n'ont pas encore été activées.
 
 Lorsque l'actualisation n'est pas possible, les spéculations peuvent être supprimées à l'aide de l'en-tête de réponse {{HTTPHeader("Clear-Site-Data")}} avec les valeurs {{HTTPHeader("Clear-Site-Data#prefetchCache", `prefetchCache`)}} ou {{HTTPHeader("Clear-Site-Data#prerenderCache", `prerenderCache`)}} (ou les deux) selon le cas.
 
-Cet en-tête peut être renvoyé sur n'importe quelle requête HTTP de même site (par exemple un appel d'API `/api/add-to-cart`).
+Cet en-tête peut être retourné sur n'importe quelle requête HTTP de même site (par exemple un appel d'API `/api/add-to-cart`).
 
 ## Comportement de l'historique de session pour les documents pré-rendus
 
@@ -311,7 +311,7 @@ L'activation d'un document en cours de pré-rendu ou pré-rendu se comporte comm
 
 Du point de vue du·de la développeur·euse, un document en cours de pré-rendu peut être considéré comme ayant un **historique de session trivial** où une seule entrée — l'entrée courante — existe. Toutes les navigations dans le contexte du pré-rendu sont effectivement remplacées.
 
-Bien que les fonctionnalités d'API qui opèrent sur l'historique de session (par exemple {{DOMxRef("History")}} et {{DOMxRef("Navigation")}}) puissent être appelées dans les documents en cours de pré-rendu, elles n'opèrent que sur l'historique de session trivial du contexte. Par conséquent, les documents pré-rendus ne participent pas à l'historique de session commun de leur page référente. Par exemple, ils ne peuvent pas naviguer vers leur référent via {{DOMxRef("History.back()")}}.
+Bien que les fonctionnalités d'API qui opèrent sur l'historique de session (par exemple {{DOMxRef("History")}} et {{DOMxRef("Navigation")}}) puissent être appelées dans les documents en cours de pré-rendu, elles n'opèrent que sur l'historique de session trivial du contexte. Par conséquent, les documents pré-rendus ne participent pas à l'historique de session commun de leur page référente. Par exemple, ils ne peuvent pas naviguer vers leur référent avec {{DOMxRef("History.back()")}}.
 
 Cette conception garantit que les utilisateur·ice·s obtiennent l'expérience attendue lors de l'utilisation du bouton de retour — c'est-à-dire qu'ils·elles reviennent à la dernière chose vue. Une fois qu'un document en cours de pré-rendu est activé, une seule entrée d'historique de session est ajoutée à l'historique de session commun, en ignorant toute navigation précédente effectuée dans le contexte de navigation du pré-rendu. Revenir d'un pas dans l'historique de session commun — par exemple, en appuyant sur le bouton de retour — ramène l'utilisateur·ice à la page référente.
 
@@ -357,7 +357,7 @@ Les résultats des fonctionnalités asynchrones suivantes sont différés dans l
 
 ### API implicitement restreintes
 
-Les fonctionnalités suivantes échoueront automatiquement ou ne feront rien dans les documents qui ne sont pas activés.
+Les fonctionnalités suivantes échouent automatiquement ou ne font rien dans les documents qui ne sont pas activés.
 
 API nécessitant une {{Glossary("transient activation", "activation transitoire")}} ou une {{Glossary("sticky activation", "activation persistante")}}&nbsp;:
 
@@ -386,7 +386,7 @@ API nécessitant que la propriété {{DOMxRef("Document.visibilityState")}} du d
 ### Autres fonctionnalités restreintes
 
 - Liens de téléchargement, c'est-à-dire les éléments HTML {{HTMLElement("a")}} et {{HTMLElement("area")}} avec l'attribut `download`, dont le téléchargement est différé jusqu'à la fin du pré-rendu.
-- Pas de navigation intersite&nbsp;: tout document en cours de pré-rendu qui navigue vers un autre site est immédiatement supprimé avant qu'une requête ne soit envoyée à ce site.
+- Pas de navigation inter-site&nbsp;: tout document en cours de pré-rendu qui navigue vers un autre site est immédiatement supprimé avant qu'une requête ne soit envoyée à ce site.
 - URL restreintes&nbsp;: les documents pré-rendus ne peuvent pas héberger d'URL de niveau supérieur non HTTP(S). L'inclusion des types d'URL suivants entraîne la suppression immédiate du pré-rendu&nbsp;:
   - [URL `javascript:`](/fr/docs/Web/URI/Reference/Schemes/javascript)
   - [URL `data:`](/fr/docs/Web/URI/Reference/Schemes/data)
@@ -397,7 +397,7 @@ API nécessitant que la propriété {{DOMxRef("Document.visibilityState")}} du d
 - Les «&nbsp;moyens de dialogue simples&nbsp;» sont restreints comme suit&nbsp;:
   - {{DOMxRef("Window.alert()")}} retourne immédiatement sans afficher de dialogue.
   - {{DOMxRef("Window.confirm()")}} retourne immédiatement `false` sans afficher de dialogue.
-  - {{DOMxRef("Window.prompt()")}} retourne immédiatement une chaîne vide (`""`) sans afficher de dialogue.
+  - {{DOMxRef("Window.prompt()")}} retourne immédiatement une chaîne de caractères vide (`""`) sans afficher de dialogue.
 - Les scripts worker dédiés/partagés sont chargés, mais leur exécution est différée jusqu'à l'activation du document pré-rendu.
 - Le chargement des {{HTMLElement("iframe")}} inter-origines est différé pendant le pré-rendu jusqu'à ce que la page soit activée.
 

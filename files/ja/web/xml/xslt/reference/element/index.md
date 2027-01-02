@@ -3,7 +3,7 @@ title: XSLT 要素リファレンス
 short-title: 要素
 slug: Web/XML/XSLT/Reference/Element
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 ここでは、最上位の要素と命令の 2 種類の要素について説明します。最上位の要素は `<xsl:stylesheet>` または `<xsl:transform>` の子として置く必要があります。一方、命令はテンプレートに関連付けられています。スタイルシートには複数のテンプレートが含まれていることがあります。ここでは説明しない第 3 の種類の要素はリテラル結果要素 (LRE) です。 LRE もテンプレートに現れます。これは、HTML 変換スタイルシートの `<hr>` 要素など、結果文書にそのままコピーする必要のある非命令要素から構成されます。

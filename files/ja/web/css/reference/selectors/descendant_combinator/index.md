@@ -2,10 +2,10 @@
 title: 子孫結合子
 slug: Web/CSS/Reference/Selectors/Descendant_combinator
 l10n:
-  sourceCommit: c52ed787442db9d65b21f5c2874fa6bfd08a253a
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
-**子孫結合子** (descendant combinator) — 通常は単一の空白文字 (" ") で表される — は 2 つの CSS セレクターを結合し、 1 つ目のセレクターに一致する要素が祖先 (親、親の親、親の親の親、など) となっている 2 つ目のセレクターに一致します。子孫結合子を利用したセレクターは _子孫セレクター_ と呼ばれます。
+**子孫結合子** (descendant combinator) は、通常は単一の空白文字 (" ") で表されます。2 つの CSS セレクターを結合し、2 つ目のセレクターに一致する要素は、1 つ目のセレクターに一致する要素を祖先（親、その親、そのさらに親など）に持つ場合に選択されます。子孫結合子を利用したセレクターは _子孫セレクター_ と呼ばれます。
 
 ```css
 /* "my-things" リストの子孫のリスト項目 */
@@ -26,18 +26,6 @@ ul.my-things li {
 
 ## 例
 
-### CSS
-
-```css
-li {
-  list-style-type: disc;
-}
-
-li li {
-  list-style-type: circle;
-}
-```
-
 ### HTML
 
 ```html
@@ -57,6 +45,18 @@ li li {
     </ul>
   </li>
 </ul>
+```
+
+### CSS
+
+```css
+li {
+  list-style-type: disc;
+}
+
+li li {
+  list-style-type: circle;
+}
 ```
 
 ### 結果

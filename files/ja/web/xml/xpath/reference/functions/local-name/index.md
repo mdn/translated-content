@@ -2,7 +2,7 @@
 title: local-name
 slug: Web/XML/XPath/Reference/Functions/local-name
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
 `local-name` 関数は、与えられたノード集合内の最初のノードのローカル名 (local name) を表す文字列を返します。
@@ -15,7 +15,7 @@ local-name( [node-set] )
 
 ### 引数
 
-- `node-set` (省略可)
+- `node-set`（省略可）
   - : このノード集合内の最初のノードのローカル名が返されます。引数を省略すると、現在のコンテキストノードが使用されます。
 
 ### 返値
@@ -24,12 +24,12 @@ local-name( [node-set] )
 
 ## 解説
 
-- ローカル名は展開名 ([expanded-name](https://www.w3.org/TR/xpath#dt-expanded-name)) のローカル部分です。
+- ローカル名は[展開名](https://www.w3.org/TR/xpath-10/#dt-expanded-name) (expanded-name) のローカル部分です。
 
 ## 仕様書
 
-[XPath 1.0 4.1](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-local-name)
+[XPath 1.0 4.1](https://www.w3.org/TR/xpath-10/#function-local-name)<sup>(英語)</sup>
 
-### Gecko の対応
+## Gecko の対応
 
 対応済み。

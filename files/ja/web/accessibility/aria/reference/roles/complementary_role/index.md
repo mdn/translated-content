@@ -1,76 +1,51 @@
 ---
 title: "ARIA: complementary ロール"
+short-title: complementary
 slug: Web/Accessibility/ARIA/Reference/Roles/complementary_role
-original_slug: Web/Accessibility/ARIA/Roles/complementary_role
+l10n:
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-補足 (`complementary`) [ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Guides/Techniques#landmark_roles)は、メインコンテンツに関連する補助セクションを指定するために使用され、しかも分離しても単独で成り立つことができます。 これらのセクションは、サイドバーやコールアウトボックスとして表示されることがよくあります。 可能であれば、代わりに HTML の {{htmlelement("aside")}} 要素を使用してください。
+`complementary` [ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)は、メインコンテンツに関連し、切り離しても単独で意味が通る補助的なセクションを示すために使用します。このようなセクションは、サイドバーやコールアウトボックスとして表示されることがよくあります。可能であれば、代わりに [HTML \<aside> 要素](/ja/docs/Web/HTML/Reference/Elements/aside)を使用してください。
 
 ```html
 <div role="complementary">
-  <h2>私たちのパートナー</h2>
+  <h2>当社のパートナー</h2>
   <!-- 補足的なセクションのコンテンツ -->
 </div>
 ```
 
-これはイベントのスポンサーへのリンクを含むサイドバーです。
+これは、プロジェクトのスポンサーへのリンクを含むサイドバーです。
 
-## 説明
+## 解説
 
-補足 (`complementary`) ロールは[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Guides/Techniques#landmark_roles)です。 ランドマーク (landmark) は、支援技術によって使用され、文書の大きなセクションを迅速に識別してナビゲートすることができます。 補足 (`complementary`) ランドマークロールを持つコンテナー内にリストされたコンテンツは、文書のメインのコンテンツから分離されている場合でも意味をなすべきです。
+`complementary` ロールは[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Guides/Techniques#ランドマークロール)です。ランドマークは、支援技術を使って文書の大きな区分をすばやく識別し、そこに移動するために使用できます。`complementary` ランドマークロールを持つコンテナー内のコンテンツは、文書のメインコンテンツから切り離されても意味が通るものであるべきです。
 
 > [!NOTE]
-> {{htmlelement("aside")}} 要素を使用すると、自動的にセクションが補足 (`complementary`) ロールを持つことを伝えます。 開発者は、ARIA を使用するよりも正しい意味論の HTML 要素を常に使用するべきです。
+> {{HTMLElement("aside")}} 要素には、{{glossary("accessible name", "アクセシブル名")}}がなく、[区分コンテンツ](/ja/docs/Web/HTML/Guides/Content_categories#区分コンテンツ)内に入れ子になっている場合を除き、暗黙的な `complementary` ロールがあります。開発者は、ARIA を使うよりも、適切な意味を持つ HTML 要素を常に優先するべきです。
 
-## 例
+## アクセシビリティの注意事項
 
-```html
-<div role="complementary">
-  <h2>トレンド記事</h2>
-  <ul>
-    <li><a href="#">あなたがすべての気分を感じさせる18のツイート</a></li>
-    <li>
-      <a href="#"
-        >私は完璧な昼食用の容器を見つけたので、それを探すのを停止する</a
-      >
-    </li>
-    <li>
-      <a href="#"
-        >最終的に私たちがこれらの食品と呼ぶべきものを決定する時が来た</a
-      >
-    </li>
-    <li><a href="#">Tumblr で今週見た17の本当に良い投稿</a></li>
-    <li>
-      <a href="#"
-        >10の親のハック、私たちはそれらを試したので、働くことを知っている</a
-      >
-    </li>
-  </ul>
-</div>
-```
-
-## アクセシビリティに関する懸念
-
-[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Guides/Techniques#landmark_roles)は、文書のより大きな全体的なセクションを識別するために、控えめに使用することを意図しています。 あまりにも多くのランドマークロールを使用すると、スクリーンリーダーで「ノイズ」が発生し、ページ全体のレイアウトを理解することが難しくなります。
+[ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Guides/Techniques#ランドマークロール)は、文書内の大きな区分を識別するため、必要最小限に使用します。ランドマークロールを使いすぎると、スクリーンリーダーの読み上げで「ノイズ」が生じ、ページ全体のレイアウトを理解しにくくなることがあります。
 
 ## ベストプラクティス
 
 ### 好ましい HTML
 
-{{htmlelement("aside")}} 要素を使用すると、自動的にセクションが補足 (`complementary`) ロールを持つことを伝えます。 可能であれば、それを代わりに使用することをお勧めします。
+{{HTMLElement("aside")}} 要素には、{{glossary("accessible name", "アクセシブル名")}}がなく、[区分コンテンツ](/ja/docs/Web/HTML/Guides/Content_categories#区分コンテンツ)内に入れ子になっている場合を除き、暗黙的な `complementary` ロールがあります。可能であれば、`complementary` ロールの代わりに、意味が適切な `<aside>` 要素を使用してください。
 
 ### ランドマークのラベル付け
 
 #### 複数のランドマーク
 
-文書に複数の補足 (`complementary`) ランドマークロールや {{htmlelement("aside")}} 要素がある場合は、各ランドマークに `aria-label` 属性を使用してラベルを付けるか、それらに適切な説明的なタイトルがある場合は、`aria-labelledby` 属性を使用してそれを指してください。 このラベルで、支援技術のユーザーがそれぞれのランドマークの目的をすばやく理解できるようになります。
+文書に `complementary` ランドマークロールまたは {{HTMLElement("aside")}} 要素が複数ある場合は、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) 属性を使ってそれぞれのランドマークにラベルを付けます。あるいは、`<aside>` に適切で説明的な見出しがある場合は、[`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) 属性でその見出しを参照します。このラベルによって、支援技術の利用者はそれぞれのランドマークの目的をすばやく理解できます。
 
 ```html
 <aside aria-label="使用上の注意">
   <!-- コンテンツ -->
 </aside>
 
-...
+…
 
 <aside id="sidebar" aria-label="スポンサー">
   <!-- コンテンツ -->
@@ -79,30 +54,43 @@ original_slug: Web/Accessibility/ARIA/Roles/complementary_role
 
 #### 冗長な説明
 
-スクリーンリーダーは、ランドマークロールの種類をアナウンスします。 このため、ラベルでランドマークが何であるかを説明する必要はありません。 例えば、 `aria-label="サイドバー"` の `role="complementary"` の宣言は、"complementary サイドバー" として重複してアナウンスされることがあります。
+スクリーンリーダーはランドマークのロールの種類を読み上げるため、ラベルでその種類を説明する必要はありません。たとえば、`role="complementary"` と `aria-label="サイドバー"` を指定すると、「complementary サイドバー」のように重複して読み上げられることがあります。
 
-### 追加された利点
+### その他の利点
 
-ブラウザー拡張などの特定の技術は、ページ上に存在する全てのランドマークロールのリストを生成することができ、非スクリーンリーダーユーザーでも文書の大きなセクションを素早く識別してナビゲートできます。
+ブラウザー拡張機能などを使うと、ページ上にあるすべてのランドマークロールの一覧を生成できます。これにより、スクリーンリーダーを使わない利用者も、文書の大きな区分をすばやく識別して移動できます。
 
-- [ランドマークブラウザー拡張](https://matatk.agrip.org.uk/landmarks/) (英語)
+- [ランドマークブラウザー拡張機能](https://matatk.agrip.org.uk/landmarks/)<sup>(英語)</sup>
+
+## 例
+
+```html
+<div role="complementary">
+  <h2>話題の記事</h2>
+  <ul>
+    <li><a href="#">さまざまな感情が湧き上がる 18 件のツイート</a></li>
+    <li>
+      <a href="#">探すのはもうやめて！理想のランチ容器を見つけたよ。</a>
+    </li>
+    <li>
+      <a href="#">ついに、これらの食べ物を何と呼ぶか決める時が来ました</a>
+    </li>
+    <li><a href="#">今週 Tumblr で見つけた、とても良い投稿 17 件</a></li>
+    <li>
+      <a href="#">試して効果を確かめた、子育てのコツ 10 選</a>
+    </li>
+  </ul>
+</div>
+```
 
 ## 仕様書
 
 {{Specifications}}
 
-## スクリーンリーダーのサポート
-
-TBD
-
 ## 関連情報
 
-- {{htmlelement("aside")}}: 余談要素
-- [complementary (role): Accessible Rich Internet Applications (WAI-ARIA) 1.1](https://www.w3.org/TR/wai-aria/#complementary)
+- [\<aside>: 余談要素](/ja/docs/Web/HTML/Reference/Elements/aside)
 - [HTML のセクションとアウトラインの使用](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements)
-- [ランドマークロール: ARIA を使用する: ロール、ステート、プロパティ](/ja/docs/Web/Accessibility/ARIA/Guides/Techniques#landmark_roles)
-- [Using WAI-ARIA Landmarks – 2013 | The Paciello Group](https://developer.paciellogroup.com/blog/2013/02/using-wai-aria-landmarks-2013/)
-- [Accessible Landmarks | scottohara.me](https://www.scottohara.me/blog/2018/03/03/landmarks.html)
-- [Aside Revisited | HTML5 Doctor](https://html5doctor.com/aside-revisited/)
-
-1. [**WAI-ARIA ロール**](/ja/docs/Web/Accessibility/ARIA/Reference/Roles){{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/ARIA/Roles")}}
+- [ランドマークロール: ARIA を使用する: ロール、ステート、プロパティ](/ja/docs/Web/Accessibility/ARIA/Guides/Techniques#ランドマークロール)
+- [Accessible Landmarks | scottohara.me](https://www.scottohara.me/blog/2018/03/03/landmarks.html)<sup>(英語)</sup>
+- [Aside Revisited | HTML5 Doctor](https://html5doctor.com/aside-revisited/)<sup>(英語)</sup>

@@ -3,7 +3,7 @@ title: "ARIA : rôle slider"
 short-title: slider
 slug: Web/Accessibility/ARIA/Reference/Roles/slider_role
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `slider` définit un champ de saisie dans lequel l'utilisateur·ice sélectionne une valeur comprise dans une plage donnée.
@@ -119,6 +119,16 @@ Du point de vue de l'utilisateur·ice de technologie d'assistance, le titre n'ex
 
 Pour les touches optionnelles <kbd>Page suivante</kbd> et <kbd>Page précédente</kbd>, le changement de valeur du curseur doit être supérieur à celui effectué par les flèches.
 
+## Bonnes pratiques
+
+Si le curseur décrit la progression de chargement d'une région particulière d'une page, incluez l'attribut [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) pour référencer le statut du curseur, et définissez l'attribut [`aria-busy`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) à `true` sur la région jusqu'à la fin du chargement.
+
+L'élément HTML `<input type="range">` possède implicitement le rôle `slider`. N'utilisez pas les attributs `aria-valuemax` ou `aria-valuemin` sur les éléments `<input type="range">`&nbsp;: utilisez plutôt `min` et `max`. Les autres attributs globaux `aria-*` et tous les attributs `aria-*` applicables au rôle slider peuvent être utilisés.
+
+### Privilégier le HTML
+
+Il est recommandé d'utiliser un élément natif {{HTMLElement("input")}} de type `range` ([`<input type="range">`](/fr/docs/Web/HTML/Reference/Elements/input/range)) plutôt que le rôle `slider`.
+
 ## Exemples
 
 Dans l'exemple ci‑dessous, nous créons un thermomètre vertical permettant à l'utilisateur·ice de régler la température de la pièce&nbsp;:
@@ -189,16 +199,6 @@ En utilisant du HTML sémantique, cela peut s'écrire ainsi&nbsp;:
 En utilisant {{HTMLElement("input")}}, on obtient un composant de saisie de plage déjà mis en forme, avec sélection clavier, styles de sélection, interactions clavier et mise à jour automatique de la valeur lors de l'interaction utilisateur·ice. Il reste à utiliser du JavaScript pour modifier `aria-valuetext` et la valeur de l'élément {{HTMLElement("output")}}.
 
 Il existe plusieurs façons de rendre un champ de saisie de plage vertical. Dans cet exemple, nous avons utilisé les [transformations CSS](/fr/docs/Web/CSS/Reference/Properties/transform).
-
-## Bonnes pratiques
-
-Si le curseur décrit la progression de chargement d'une région particulière d'une page, incluez l'attribut [`aria-describedby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) pour référencer le statut du curseur, et définissez l'attribut [`aria-busy`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy) à `true` sur la région jusqu'à la fin du chargement.
-
-L'élément HTML `<input type="range">` possède implicitement le rôle `slider`. N'utilisez pas les attributs `aria-valuemax` ou `aria-valuemin` sur les éléments `<input type="range">`&nbsp;: utilisez plutôt `min` et `max`. Les autres attributs globaux `aria-*` et tous les attributs `aria-*` applicables au rôle slider peuvent être utilisés.
-
-### Préférer le HTML
-
-Il est recommandé d'utiliser un élément natif {{HTMLElement("input")}} de type `range` ([`<input type="range">`](/fr/docs/Web/HTML/Reference/Elements/input/range)) plutôt que le rôle `slider`.
 
 ## Spécifications
 

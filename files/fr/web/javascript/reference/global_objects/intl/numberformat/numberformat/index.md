@@ -3,7 +3,7 @@ title: Constructeur Intl.NumberFormat()
 short-title: Intl.NumberFormat()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 Le constructeur **`Intl.NumberFormat()`** permet de créer des objets {{JSxRef("Intl.NumberFormat")}}.
@@ -72,7 +72,7 @@ Intl.NumberFormat(locales, options)
   - : L'algorithme de correspondance de locale à utiliser. Les valeurs possibles sont `"lookup"` et `"best fit"`&nbsp;; la valeur par défaut est `"best fit"`.
     Pour plus d'informations sur cette option, voir [Identification et négociation de la locale](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#identification_et_négociation_de_locale).
 - `numberingSystem`
-  - : Le système de numération à utiliser pour le formatage des nombres, tel que `"arab"`, `"hans"`, `"mathsans"`, etc. Pour une liste des types de systèmes de numération pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge)&nbsp;; la valeur par défaut dépend de la locale. Cette option peut également être définie via la clé d'extension Unicode `nu`&nbsp;; si les deux sont fournis, la propriété `options` prend le pas.
+  - : Le système de numération à utiliser pour le formatage des nombres, tel que `"arab"`, `"hanidec"`, `"mathsans"`, etc. Pour une liste des types de systèmes de numération pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge)&nbsp;; la valeur par défaut dépend de la locale. Cette option peut également être définie par la clé d'extension Unicode `nu`&nbsp;; si les deux sont fournis, la propriété `options` prend le pas.
 
 #### Options de style
 
@@ -139,7 +139,7 @@ Les propriétés suivantes sont également prises en charge par {{JSxRef("Intl.P
 
     La valeur `"auto"` est normalisée en `"morePrecision"` si `notation` est `"compact"` et qu'aucune des quatre options `"FractionDigits"`/`"SignificantDigits"` n'est définie.
 
-    Notez que pour les valeurs autres que `auto`, le résultat avec plus de précision est calculé à partir des [`maximumSignificantDigits`](#minimumsignificantdigits) et [`maximumFractionDigits`](#maximumfractiondigits) (les paramètres minimums de chiffres fractionnaires et significatifs sont ignorés).
+    Notez que pour les valeurs autres que `auto`, le résultat avec plus de précision est calculé à partir des [`maximumSignificantDigits`](#maximumsignificantdigits) et [`maximumFractionDigits`](#maximumfractiondigits) (les paramètres minimums de chiffres fractionnaires et significatifs sont ignorés).
 
 - `roundingIncrement`
   - : Indique l'incrément auquel l'arrondi doit avoir lieu par rapport à la magnitude d'arrondi calculée. Les valeurs possibles sont `1`, `2`, `5`, `10`, `20`, `25`, `50`, `100`, `200`, `250`, `500`, `1000`, `2000`, `2500` et `5000`&nbsp;; la valeur par défaut est `1`. Il ne peut pas être combiné avec l'arrondi des chiffres significatifs ou tout paramètre de `roundingPriority` autre que `auto`.
@@ -165,7 +165,7 @@ Les propriétés suivantes sont également prises en charge par {{JSxRef("Intl.P
     - `"halfEven"`
       - : Égalité vers l'entier pair le plus proche. Les valeurs au-dessus de la demi-incrémentation sont arrondies comme `"expand"` (loin de zéro), et en dessous comme `"trunc"` (vers 0). Sur la demi-incrémentation, les valeurs sont arrondies vers le chiffre pair le plus proche.
 
-    Ces options reflètent le [guide de l'utilisateur ICU <sup>(angl.)</sup>](https://unicode-org.github.io/icu/userguide/format_parse/numbers/rounding-modes.html), où `"expand"` et `"trunc"` correspondent respectivement à ICU `"UP"` et `"DOWN"`.
+    Ces options reflètent le [guide de l'utilisateur·ice ICU <sup>(angl.)</sup>](https://unicode-org.github.io/icu/userguide/format_parse/numbers/rounding-modes.html), où `"expand"` et `"trunc"` correspondent respectivement à ICU `"UP"` et `"DOWN"`.
     L'exemple des [modes d'arrondi](#modes_darrondi) ci-dessous montre comment chaque mode fonctionne.
 
 - `trailingZeroDisplay`
@@ -261,11 +261,14 @@ Ce comportement, appelé `ChainNumberFormat`, ne se produit pas lorsque `Intl.Nu
 - {{JSxRef("RangeError")}}
   - : Levée dans l'un des cas suivants&nbsp;:
     - Une propriété qui prend des valeurs énumérées (comme `style`, `units`, `currency`, etc.) est définie sur une valeur invalide.
-    - Les propriétés `maximumFractionDigits` et `minimumFractionDigits` sont toutes deux définies, et elles sont définies sur des valeurs différentes.
+    - `minimumFractionDigits` est supérieur à `maximumFractionDigits`.
+    - `roundingIncrement` n'est pas `1`, et `maximumFractionDigits` et `minimumFractionDigits` sont définis sur des valeurs différentes.
       Notez qu'en fonction des différentes options de formatage, ces propriétés peuvent avoir des valeurs par défaut.
       Il est donc possible d'obtenir cette erreur même si vous ne définissez qu'une seule des propriétés.
 - {{JSxRef("TypeError")}}
-  - : Levée si la propriété `options.style` est définie sur `"unit"` ou `"currency"`, et qu'aucune valeur n'a été définie pour la propriété correspondante `options.unit` ou `options.currency`.
+  - : Levée dans l'un des cas suivants&nbsp;:
+    - La propriété `options.style` est définie sur `"unit"` ou `"currency"`, et qu'aucune valeur n'a été définie pour la propriété correspondante `options.unit` ou `options.currency`.
+    - `roundingIncrement` n'est pas `1` et est combiné soit avec un arrondi basé sur les chiffres significatifs, soit avec un `roundingPriority` autre que `"auto"`.
 
 ## Exemples
 
@@ -316,7 +319,7 @@ new Intl.NumberFormat("en-US", {
 ### Format des devises
 
 Si le `style` est `'currency'`, une propriété `currency` doit être fournie.
-Optionnellement, `currencyDisplay` et `currencySign` contrôlent le formatage de l'unité.
+Optionnellement, `currencyDisplay` et `currencySign` contrôlent le formatage de la devise.
 
 ```js
 const quantite = -3500;
@@ -463,7 +466,7 @@ console.log(
 > La valeur maximale par défaut des chiffres est `3` pour les valeurs simples, `2` pour la monnaie, et peut avoir des valeurs différentes pour d'autres types prédéfinis.
 
 La valeur formatée ci-dessus est arrondie à 3 chiffres, même si nous n'avons pas défini le nombre maximum de chiffres&nbsp;!
-Ceci est dû au fait qu'une valeur par défaut de `maximumFractionDigits` est définie lorsque nous spécifions `minimumFractionDigits`, et vice versa. Les valeurs par défaut de `maximumFractionDigits` et `minimumFractionDigits` sont respectivement `3` et `0`.
+Ceci est dû au fait qu'une valeur par défaut de `maximumFractionDigits` est définie lorsque nous définissons `minimumFractionDigits`, et inversement. Les valeurs par défaut de `maximumFractionDigits` et `minimumFractionDigits` sont respectivement `3` et `0`.
 
 Vous pouvez utiliser {{JSxRef("Intl/NumberFormat/resolvedOptions", "resolvedOptions()")}} pour inspecter le formateur.
 
@@ -552,7 +555,7 @@ Les chiffres fractionnaires ([`minimumFractionDigits`](#minimumfractiondigits)/[
 Si les deux sont utilisés en même temps, il est possible qu'ils entrent en conflit.
 
 Ces conflits sont résolus en utilisant la propriété [`roundingPriority`](#roundingpriority).
-Par défaut, cette propriété a la valeur `"auto"`, ce qui signifie que si l'une des propriétés [`minimumSignificantDigits`](#minimumsignificantdigits) ou [`maximumSignificantDigits`](#maximumsignificantdigits) est définie, les propriétés de chiffres fractionnaires et entiers sont ignorées.
+Par défaut, cette propriété a la valeur `"auto"`, ce qui signifie que si l'une des propriétés [`minimumSignificantDigits`](#minimumsignificantdigits) ou [`maximumSignificantDigits`](#maximumsignificantdigits) est définie, les propriétés de chiffres fractionnaires sont ignorées.
 
 Par exemple, le code ci-dessous formate la valeur de `4.33145` avec `maximumFractionDigits: 3`, puis `maximumSignificantDigits: 2`, et enfin les deux.
 La valeur avec les deux propriétés est celle définie par `maximumSignificantDigits`.
@@ -620,7 +623,7 @@ const maxFracNF = new Intl.NumberFormat("en", {
   maximumFractionDigits: 3,
 });
 console.log(`maximumFractionDigits:3 - ${maxFracNF.format(1.23456)}`);
-// "maximumFractionDigits:2 - 1.235"
+// "maximumFractionDigits:3 - 1.235"
 
 const maxSigNS = new Intl.NumberFormat("en", {
   maximumSignificantDigits: 3,
@@ -689,7 +692,7 @@ La _manière_ dont la valeur est arrondie dépend de la propriété [`roundingMo
 Les formateurs de nombres utilisent par défaut l'arrondi `halfExpand`, qui arrondit les valeurs «&nbsp;à l'écart de zéro&nbsp;» au demi-incrément (en d'autres termes, la _magnitude_ de la valeur est arrondie vers le haut).
 
 Pour un nombre positif, si les chiffres fractionnaires à supprimer sont plus proches de l'incrément suivant (ou au point médian), les chiffres fractionnaires restants sont arrondis vers le haut, sinon ils sont arrondis vers le bas.
-Cela est illustré ci-dessous&nbsp;: 2,23 arrondi à deux chiffres significatifs est tronqué à 2,2, car 2,23 est inférieur au demi-incrément 2,25, tandis que les valeurs de 2,25 et plus sont arrondies à 2,3&nbsp;:
+C'est illustré ci-dessous&nbsp;: 2,23 arrondi à deux chiffres significatifs est tronqué à 2,2, car 2,23 est inférieur au demi-incrément 2,25, tandis que les valeurs de 2,25 et plus sont arrondies à 2,3&nbsp;:
 
 ```js
 // Valeur inférieure au demi-incrément : arrondir vers le bas.

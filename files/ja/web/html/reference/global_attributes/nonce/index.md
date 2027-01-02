@@ -1,13 +1,12 @@
 ---
-title: HTML nonce グローバル属性
+title: "`nonce` グローバル属性"
 short-title: nonce
 slug: Web/HTML/Reference/Global_attributes/nonce
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
-**`nonce`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)は、
-これは暗号化ノンス ("number used once") を定義するコンテンツ属性で、[コンテンツセキュリティポリシー](/ja/docs/Web/HTTP/Guides/CSP)が指定された要素に対して読み取りを許可するかどうかを決定するために使用することができます。
+**`nonce`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)は、暗号学的{{Glossary("Nonce", "ノンス")}} (nonce, "number used once") を定義するコンテンツ属性で、[コンテンツセキュリティポリシー](/ja/docs/Web/HTTP/Guides/CSP)が指定された要素に対して取得を許可するかどうかを決定するために使用することができます。
 
 ## 解説
 

@@ -15,9 +15,9 @@ La propriété **`textContent`** de l'interface {{DOMxRef("Node")}} représente 
 
 ## Valeur
 
-Une chaîne de caractères, ou [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null). Sa valeur dépend de la situation&nbsp;:
+Une chaîne de caractères, ou {{JSxRef("null")}}. Sa valeur dépend de la situation&nbsp;:
 
-- Si le nœud est un {{DOMxRef("document")}} ou un {{Glossary("doctype")}}, `textContent` retourne [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null).
+- Si le nœud est un {{DOMxRef("document")}} ou un {{Glossary("doctype")}}, `textContent` retourne {{JSxRef("null")}}.
 
   > [!NOTE]
   > Pour obtenir _tout_ le texte et les [données CDATA](/fr/docs/Web/API/CDATASection) pour l'ensemble du document, utilisez `document.documentElement.textContent`.

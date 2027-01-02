@@ -1,9 +1,9 @@
 ---
-title: "`border-shape` プロパティ (CSS)"
+title: "`border-shape` プロパティ"
 short-title: border-shape
 slug: Web/CSS/Reference/Properties/border-shape
 l10n:
-  sourceCommit: 78291b4caa8c466d5e96480b7c0646f5f255952c
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
 {{SeeCompatTable}}
@@ -13,7 +13,7 @@ l10n:
 ## 構文
 
 ```css
-/* キーワード */
+/* キーワード値 */
 border-shape: none;
 
 /* 単一の <basic-shape> 値 */
@@ -89,7 +89,7 @@ img {
 }
 
 p {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Helvetica", "Arial";
   font-size: 1.3rem;
   padding: 15px 0;
   margin: 0 0 -30px -110px;
@@ -273,7 +273,7 @@ body {
 
 p {
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Helvetica", "Arial";
   font-size: 1.6rem;
   padding: 40px 50px;
   background-color: chartreuse;
@@ -282,7 +282,7 @@ p {
 }
 ```
 
-ボックスに {{cssxref("width")}} を `fit-content`、{{cssxref("aspect-ratio")}} を `1/1` に設定し、コンテンツが正方形の中にきれいに収まるようにします。同時に、太い黒の {{cssxref("border")}} と {{cssxref("box-shadow")}} を設定した後、{{cssxref("border-shape")}} を `circle(50%)` に設定して、コンテンツと背景にぴったりと合う円形の境界線を作成します。
+ボックスに {{cssxref("width")}} を `fit-content`、{{cssxref("aspect-ratio")}} を `1/1` に設定し、コンテンツが正方形の中にきれいに収まるようにします。同時に、太い黒の {{cssxref("border")}} と {{cssxref("box-shadow")}} を設定した後、`border-shape` を `circle(50%)` に設定して、コンテンツと背景にぴったりと合う円形の境界線を作成します。
 
 ```css live-sample___basic-border-shape
 p {

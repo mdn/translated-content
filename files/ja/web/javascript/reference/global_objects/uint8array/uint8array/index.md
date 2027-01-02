@@ -3,7 +3,7 @@ title: Uint8Array() コンストラクター
 short-title: Uint8Array()
 slug: Web/JavaScript/Reference/Global_Objects/Uint8Array/Uint8Array
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Uint8Array()`** コンストラクターは、 {{jsxref("Uint8Array")}} オブジェクトを作成します。初期化データが明示的に指定されていない場合、コンテンツは `0` に初期化されます。
@@ -76,7 +76,7 @@ console.log(uint8FromIterable);
 
 ## 関連情報
 
-- [`Uint8Array` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [`Uint8Array` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("TypedArray")}}
 - {{jsxref("ArrayBuffer")}}

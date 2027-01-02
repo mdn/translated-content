@@ -1,13 +1,12 @@
 ---
-title: corner-inline-end-shape
+title: "`corner-inline-end-shape` プロパティ"
+short-title: corner-inline-end-shape
 slug: Web/CSS/Reference/Properties/corner-inline-end-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
 
-{{SeeCompatTable}}
-
-**`corner-inline-end-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのインライン末尾にあるの両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
+**`corner-inline-end-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのインライン末尾辺にある両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
 全体的な角の形状の解説と複数の例については、{{cssxref("corner-shape")}} 一括指定プロパティページを参照してください。
 

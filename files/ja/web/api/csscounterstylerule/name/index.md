@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 59b1cd1f520971b89ccf521d53a1d9d3bf4c0756
 ---
 
-{{APIRef("CSS Counter Styles")}}
+{{APIRef("CSSOM")}}
 
 **`name`** は {{domxref("CSSCounterStyleRule")}} インターフェイスのプロパティで、関連付けられたルールの `name` として定義された {{CSSxRef("&lt;custom-ident&gt;")}} を取得または設定します。
 

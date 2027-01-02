@@ -2,7 +2,7 @@
 title: string
 slug: Web/XML/XPath/Reference/Functions/string
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
 ---
 
 `string` 関数は与えられた引数を文字列に変換します。
@@ -15,12 +15,12 @@ string( [object] )
 
 ### 引数
 
-- `object` (省略可)
+- `object` （省略可）
   - : 文字列に変換するオブジェクト。省略すると、コンテキストノードが使用されます。
 
 ### 返値
 
-文字列。
+文字列です。
 
 ## 解説
 
@@ -32,12 +32,12 @@ string( [object] )
   - 正の無限大は文字列 Infinity に変換されます。
   - 負の無限大は文字列 -Infinity に変換されます。
   - \-1 と 1 の間の小数は、小数点の前に 0 を 1 つ付けた形式で文字列に変換されます。
-  - 論理値の true は文字列の true に変換されます。
-  - 論理値の false は文字列の false に変換されます。
+  - 論理値 true は文字列 true に変換されます。
+  - 論理値 false は文字列 false に変換されます。
 
 ## 仕様書
 
-[XPath 1.0 4.2](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-string)
+[XPath 1.0 4.2](https://www.w3.org/TR/xpath-10/#function-string)<sup>(英語)</sup>
 
 ## Gecko の対応
 

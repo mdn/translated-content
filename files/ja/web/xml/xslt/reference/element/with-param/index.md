@@ -2,12 +2,12 @@
 title: <xsl:with-param>
 slug: Web/XML/XSLT/Reference/Element/with-param
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:with-param>` 要素はテンプレートに渡すパラメーターの値を設定します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:with-param name=NAME select=EXPRESSION>

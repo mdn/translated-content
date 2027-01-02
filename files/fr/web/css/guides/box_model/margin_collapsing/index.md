@@ -93,4 +93,4 @@ p {
     - [Valeurs réelle](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_réelle)
   - [Syntaxe de définition des valeurs](/fr/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
   - [Propriétés raccourcies](/fr/docs/Web/CSS/Guides/Cascade/Shorthand_properties)
-  - L'entrée de glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
+  - L'entrée du glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}

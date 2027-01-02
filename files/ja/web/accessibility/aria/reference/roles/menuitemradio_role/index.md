@@ -1,8 +1,9 @@
 ---
 title: "ARIA: menuitemradio ロール"
+short-title: menuitemradio
 slug: Web/Accessibility/ARIA/Reference/Roles/menuitemradio_role
 l10n:
-  sourceCommit: 50f209459d9e1db35bf0d973d7878ea4600acb8c
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `menuitemradio` は同じロールを持つ要素セット内のチェック可能なメニューアイテムで、一度に 1 つだけをチェックできます。
@@ -17,7 +18,7 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 
 サブメニュー内のすべてのアイテムが同じラジオグループのメンバーである場合、`group` はメニュー要素によって定義されます。`group` 要素は必要ありません。
 
-`menuitemradio` のロールを含むメニューアイテムは、[`<input type="radio">`](/ja/docs/Web/HTML/Reference/Elements/input/checkbox) を使用している場合は [`checked`](/ja/docs/Web/HTML/Reference/Elements/input/checkbox#checked) 属性を使用すべきですが、そうでなければラジオボタンの状態を支援技術に公開するために [`aria-checked`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-checked) 属性を含める必要があります。
+`menuitemradio` のロールを含むメニューアイテムは、[`<input type="radio">`](/ja/docs/Web/HTML/Reference/Elements/input/radio) を使用している場合は [`checked`](/ja/docs/Web/HTML/Reference/Elements/input/radio#checked) 属性を使用すべきですが、そうでなければラジオボタンの状態を支援技術に公開するために [`aria-checked`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-checked) 属性を含める必要があります。
 
 `radio` タイプの {{HTMLElement('input')}} の `checked` 属性と同様に、`menuitemradio` の `aria-checked` 属性は、メニューアイテムがチェックされているか（`true`）、チェックされていないか（`false`）を示します。`menuitemcheckbox` のような `mixed` 値はありません。
 
@@ -31,30 +32,30 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 
 セット内のすべての要素が DOM に存在しない場合、[`aria-setsize`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-setsize) と [`aria-posinset`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-posinset) プロパティを含めてください。`menuitemradio` で `aria-setsize` と `aria-posinset` を指定する場合、セパレーターを除く、メニュー内のアイテムの総数に対する値を設定してください。
 
-`menuitemradio` 要素は記述コンテンツを含むことができますが、子孫としてインタラクティブコンテンツを持つことはできず、`tabindex` 属性が指定された子孫も持てません。
+`menuitemradio` 要素は記述コンテンツを含むことができますが、子孫として対話型コンテンツを持つことはできず、`tabindex` 属性が指定された子孫も持てません。
 
-### すべての子孫はプレゼンテーショナル
+### すべての子孫は表示用になる
 
-プラットフォームアクセシビリティ API で表現される際に、テキストのみを含むことができるユーザーインターフェイスコンポーネントのタイプがいくつかあります。アクセシビリティ API には、`menuitemradio` に含まれるセマンティック要素を表現する方法がありません。この制限に対処するために、ブラウザーは、セマンティックな子をサポートしないロールであるため、任意の `menuitemradio` 要素のすべての子孫要素に自動的に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを適用します。
+プラットフォームのアクセシビリティ API で表現されるユーザーインターフェイスコンポーネントには、テキストしか含められないものがあります。アクセシビリティ API には、`menuitemradio` 内に含まれる意味を持つ要素を表現する方法がありません。この制限に対応するため、ブラウザーは任意の `menuitemradio` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む次の `menuitemradio` 要素を考えてみてください。
 
 ```html
-<div role="menuitemradio"><h6>Name of my radio button</h6></div>
+<div role="menuitemradio"><h6>ラジオボタンの名前</h6></div>
 ```
 
-`menuitemradio` の子孫はプレゼンテーショナルであるため、次のコードは同等です：
+`menuitemradio` の子孫は表示用であるため、次のコードは同等です。
 
 ```html
 <div role="menuitemradio">
-  <h6 role="presentation">Name of my radio button</h6>
+  <h6 role="presentation">ラジオボタンの名前</h6>
 </div>
 ```
 
-支援技術ユーザーの観点からは、前のコードスニペットが [アクセシビリティツリー](/ja/docs/Glossary/Accessibility_tree) 内で次のものと同等であるため、見出しは存在しません：
+支援技術ユーザーの観点からは、前のコードスニペットが [アクセシビリティツリー](/ja/docs/Glossary/Accessibility_tree) 内で次のものと同等であるため、見出しは存在しません。
 
 ```html
-<div role="menuitemradio">Name of my radio button</div>
+<div role="menuitemradio">ラジオボタンの名前</div>
 ```
 
 ### 関連する WAI-ARIA のロール、ステート、プロパティ
@@ -68,7 +69,7 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 - [`aria-checked`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-checked)（必須）
   - : `true` または `false` に設定され、menuitemradio の現在の「チェック済み」状態を示します
 
-### キーボードインタラクション
+### キーボード操作
 
 `menu` が開くか、`menubar` がフォーカスを受け取ると、キーボードフォーカスは最初のアイテムに置かれます。両方とも `menuitemradio` 要素を含むすべてのアイテムがフォーカス可能です。
 
@@ -104,15 +105,21 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 - `onKeyDown`
   - : ユーザーが <kbd>Space</kbd> キーを押してラジオボタンの状態を変更する場合を処理し、`aria-checked` 属性の値とラジオボタンの外観を変更して、見えるユーザーにチェック済みまたは未チェックの状態が見えるようにします。また、上記のキーボードナビゲーションセクションでリストされたすべてのキーを処理します。
 
+## ベストプラクティス
+
+### HTML を推奨
+
+ARIA の第一のルールは、必要な意味と振る舞いを持つネイティブ HTML 要素または属性がある場合、要素を再利用して ARIA ロール、ステート、またはプロパティを追加してアクセシブルにするのではなく、そのネイティブ要素を使用することです。そのため、JavaScript と ARIA でラジオボタンの機能を再作成するのではなく、ネイティブの [HTML ラジオボタン](/ja/docs/Web/HTML/Reference/Elements/input/radio)フォームコントロールを使用することを推奨します。
+
 ## 例
 
 ```html
-<li role="menuitemradio" tabindex="-1" aria-checked="false">Purple</li>
+<li role="menuitemradio" tabindex="-1" aria-checked="false">紫</li>
 ```
 
-[`tabindex="-1"`](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex) により、`menuitemradio` がフォーカス可能になりますが、ページのタブシーケンスの一部にはなりません。`aria-checked="true"` を含めた場合、`menuitemradio` がチェック済みであることを示し、属性セレクター `[role='menuitemradio'][aria-checked='true']` を使用してチェック済み状態を視覚的にスタイリングします。代わりに、`aria-checked="false"` が存在すると、`menuitemradio` がチェック可能だが現在チェックされていないことが支援技術に示されます。アクセシブル名 "purple" はコンテンツから取得されます。
+[`tabindex="-1"`](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex) により、`menuitemradio` がフォーカス可能になりますが、ページのタブシーケンスの一部にはなりません。`aria-checked="true"` を含めた場合、`menuitemradio` がチェック済みであることを示し、属性セレクター `[role='menuitemradio'][aria-checked='true']` を使用してチェック済み状態を視覚的にスタイリングします。代わりに、`aria-checked="false"` が存在すると、`menuitemradio` がチェック可能だが現在チェックされていないことが支援技術に示されます。アクセシブル名「紫」はコンテンツから取得されます。
 
-選択された状態の視覚的外観は、チェック済みラジオボタンです。これは [CSS 生成コンテンツ](/ja/docs/Web/CSS/Guides/Generated_content) を使用して作成でき、CSS の [属性セレクター](/ja/docs/Web/CSS/Reference/Selectors/Attribute_selectors) を使用して `aria-checked` 値と同期し、[`background-color`](/ja/docs/Web/CSS/Reference/Properties/background-color) を変更することで、表示されてコンテンツと同じ色にできます。
+選択された状態の視覚的外観は、チェック済みラジオボタンです。これは [生成コンテンツ](/ja/docs/Web/CSS/Guides/Generated_content) を使用して作成でき、CSS の [属性セレクター](/ja/docs/Web/CSS/Reference/Selectors/Attribute_selectors) を使用して `aria-checked` 値と同期し、{{cssxref("background-color")}} を変更することで、表示されてコンテンツと同じ色にできます。
 
 ```css
 [role="menuitemradio"]::before {
@@ -121,7 +128,7 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
   width: 1em;
   height: 1em;
   padding: 0.1em;
-  border: 2px solid #333;
+  border: 2px solid #333333;
   border-radius: 50%;
   box-sizing: border-box;
   background-clip: content-box;
@@ -132,11 +139,7 @@ menu と menubar 内のアイテムはメニューアイテムです。メニュ
 }
 ```
 
-ラジオボタン効果を作成するために使用している [`background-clip`](/ja/docs/Web/CSS/Reference/Properties/background-clip) プロパティを上書きしてしまうため、[`background`](/ja/docs/Web/CSS/Reference/Properties/background) 一括指定プロパティは使用しないでください。
-
-### 好ましい HTML
-
-ARIA の第一のルールは、必要なセマンティクスと動作を持つネイティブ HTML 要素または属性がある場合、要素を再利用して ARIA ロール、ステート、またはプロパティを追加してアクセシブルにするのではなく、そのネイティブ要素を使用することです。そのため、JavaScript と ARIA でラジオボタンの機能を再作成するのではなく、ネイティブ [HTML ラジオボタン](/ja/docs/Web/HTML/Reference/Elements/input/radio) フォームコントロールを使用することが推奨されます。
+ラジオボタン効果を作成するために使用している {{cssxref("background-clip")}} プロパティを上書きしてしまうため、{{cssxref("background")}} 一括指定プロパティは使用しないでください。
 
 ## 仕様書
 

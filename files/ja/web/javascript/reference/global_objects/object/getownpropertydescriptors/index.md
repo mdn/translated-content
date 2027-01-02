@@ -3,7 +3,7 @@ title: Object.getOwnPropertyDescriptors()
 short-title: getOwnPropertyDescriptors()
 slug: Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptors
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Object.getOwnPropertyDescriptors()`** は静的メソッドで、指定したオブジェクトのすべてのプロパティ記述子を返します。
@@ -96,7 +96,7 @@ subclass.prototype = Object.create(superclass.prototype, {
 
 ## 関連情報
 
-- [`Object.getOwnPropertyDescriptors` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.getOwnPropertyDescriptors` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [es-shims による `Object.getOwnPropertyDescriptors` のポリフィル](https://www.npmjs.com/package/object.getownpropertydescriptors)
 - {{jsxref("Object.getOwnPropertyDescriptor()")}}
 - {{jsxref("Object.defineProperty()")}}

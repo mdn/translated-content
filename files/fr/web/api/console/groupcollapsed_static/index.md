@@ -1,35 +1,34 @@
 ---
 title: "console : méthode statique groupCollapsed()"
+short-title: groupCollapsed()
 slug: Web/API/console/groupCollapsed_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.groupCollapsed()`** crée un nouveau groupe dans le journal affiché dans la console. À la différence de [`console.group()`](/fr/docs/Web/API/console/group_static), le groupe créé ici est replié. La personne devra utiliser l'icône de dépliage pour révéler les informations du groupe.
+La méthode statique **`console.groupCollapsed()`** crée un nouveau groupe en incise dans la console. À la différence de {{DOMxRef("console/group_static", "console.group()")}}, le nouveau groupe est créé replié. L'utilisateur·ice doit utiliser le bouton de divulgation à côté pour l'ouvrir, révélant les entrées créées dans le groupe.
 
-Il faudra appeler [`console.groupEnd()`](/fr/docs/Web/API/console/groupEnd_static) pour fermer le groupe courant et revenir au niveau du groupe parent.
+Appelez {{DOMxRef("console/groupEnd_static", "console.groupEnd()")}} pour revenir au groupe parent.
 
-Voir [Utiliser les groupes dans la console](/fr/docs/Web/API/console#utiliser_des_groupes_dans_la_console) pour plus de détails et d'exemples.
-
-{{AvailableInWorkers}}
+Voir [Utiliser des groupes dans la console](/fr/docs/Web/API/console#utiliser_des_groupes_dans_la_console) dans la documentation de {{DOMxRef("console")}} pour plus de détails et d'exemples.
 
 ## Syntaxe
 
 ```js-nolint
-groupCollapsed()
-groupCollapsed(libelle)
+console.groupCollapsed()
+console.groupCollapsed(label)
 ```
 
 ### Paramètres
 
-- `libelle` {{optional_inline}}
-  - : Un libellé identifiant le groupe courant.
+- `label` {{Optional_Inline}}
+  - : Le libellé pour le groupe.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
 
 ## Spécifications
 
@@ -41,5 +40,8 @@ Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined
 
 ## Voir aussi
 
-- [`console.group()`](/fr/docs/Web/API/console/group_static)
-- [`console.groupEnd()`](/fr/docs/Web/API/console/groupEnd_static)
+- La méthode statique {{DOMxRef("console/group_static", "console.group()")}}
+- La méthode statique {{DOMxRef("console/groupEnd_static", "console.groupEnd()")}}
+- [La documentation de Microsoft Edge pour `console.groupCollapsed()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#groupcollapsed)
+- [La documentation de Node.js pour `console.groupCollapsed()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consolegroupcollapsed)
+- [La documentation de Google Chrome pour `console.groupCollapsed()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#groupcollapsed)

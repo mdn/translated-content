@@ -3,7 +3,7 @@ title: "`<img>` 画像埋め込み要素"
 short-title: <img>
 slug: Web/HTML/Reference/Elements/img
 l10n:
-  sourceCommit: 74a39db9d03ec63426b0740dc0bd3cb85e5461a4
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
 **`<img>`** は [HTML](/ja/docs/Web/HTML) の要素で、文書に画像を埋め込みます。
@@ -69,6 +69,9 @@ l10n:
 
     > [!NOTE]
     > 複数の URL を指定すると、同じ機能に複数の帰属元を登録することができます。例えば、成功を測定しようとしている異なるキャンペーンがあり、異なるデータについて異なるレポートを生成する必要がある場合などです。
+
+- `controls` {{experimental_inline}}
+  - : ユーザーエージェントが定義した画像上の操作ウィジェット（例えば全画面表示ボタン）を有効にする論理属性です。ユーザーエージェントの操作ウィジェットを操作すると、ユーザー操作イベントは抑制されます。提供される操作ウィジェットの形式は実装定義です。例えば対応しているユーザーエージェントは、空間画像やパノラマ画像を操作するための組み込みユーザーインターフェイスを提供する場合があります。
 
 - [`crossorigin`](/ja/docs/Web/HTML/Reference/Attributes/crossorigin)
   - : 画像を取得する際に {{glossary("CORS")}} を使用しなければならないかどうかを示します。 CORS リクエストから返された[CORS が有効な画像](/ja/docs/Web/HTML/How_to/CORS_enabled_image)は、 {{HTMLElement("canvas")}} 要素で「[汚染](/ja/docs/Web/HTML/How_to/CORS_enabled_image#セキュリティと汚染されたキャンバス)」されることなく再利用することができます。

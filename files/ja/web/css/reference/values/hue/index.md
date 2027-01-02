@@ -1,12 +1,13 @@
 ---
-title: <hue>
+title: "`<hue>` データ型"
+short-title: <hue>
 slug: Web/CSS/Reference/Values/hue
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
 **`<hue>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、色の色相角を表します。
-これは、色相を 1 つの値として受け入れる色関数、具体的には [`hsl()`](/ja/docs/Web/CSS/Reference/Values/color_value/hsl)、 [`hwb()`](/ja/docs/Web/CSS/Reference/Values/color_value/hwb)、[`lch()`](/ja/docs/Web/CSS/Reference/Values/color_value/lch)、[`oklch()`](/ja/docs/Web/CSS/Reference/Values/color_value/oklch) 関数記法で使用されます。
+これは、色相を 1 つの値として受け入れる色関数、具体的には [`hsl()`](/ja/docs/Web/CSS/Reference/Values/color_value/hsl)、[`hwb()`](/ja/docs/Web/CSS/Reference/Values/color_value/hwb)、[`lch()`](/ja/docs/Web/CSS/Reference/Values/color_value/lch)、[`oklch()`](/ja/docs/Web/CSS/Reference/Values/color_value/oklch) 関数記法で使用されます。
 
 ## 構文
 
@@ -15,11 +16,11 @@ l10n:
 ### 値
 
 - {{cssxref("angle")}}
-  - : `deg`、`grad`、`rad`、`turn` をそれぞれ使用して、度、グラジアン、ラジアン、回転で表される角度。
+  - : `deg`、`grad`、`rad`、`turn` をそれぞれ用いて、度、グラジアン、ラジアン、回転で表した角度。
 - `<number>`
   - : 色相角の度数を表す実数。
 
-`<angle>` は周期的なので、 `<hue>` は範囲 `[0deg, 360deg)` に正規化されます。 `480deg` は `120deg` と同じ、 `-120deg` は `240deg` と同じ、 `-1turn` は `1turn` と同じ、といった具合に暗黙のうちに折り返されます。
+`<angle>` は周期的なので、`<hue>` は範囲 `[0deg, 360deg)` に正規化されます。`480deg` は `120deg` と同じ、`-120deg` は `240deg` と同じ、`-1turn` は `1turn` と同じになるように、暗黙のうちに折り返されます。
 
 ## 解説
 
@@ -27,9 +28,9 @@ l10n:
 
 上の色相環は [sRGB](https://ja.wikipedia.org/wiki/SRGB) {{glossary("color space", "色空間")}}におけるすべての角度の色相を表示させています。具体的な例では、赤は `0deg`、黄は `60deg`、ライムは `120deg`、シアンは `180deg`、青は `240deg`、マゼンタは `300deg` です。
 
-特定の色相に対応する角度は色空間によって異なります。例えば、 sRGB の緑の色相角は、 sRGB 色空間では `120deg` ですが、 CIELAB 色空間では `134.39deg` です。
+特定の色相に対応する角度は色空間によって異なります。例えば、sRGB の緑の色相角は、sRGB 色空間では `120deg` ですが、CIELAB 色空間では `134.39deg` です。
 
-以下の表は、 sRGB （{{CSSXref("color_value/hsl", "hsl()")}} および {{CSSXref("color_value/hwb", "hwb()")}}）、 CIELAB （{{CSSXref("color_value/lch", "lch()")}} で用いる）、 Oklab （{{CSSXref("color_value/oklch", "oklch()")}}）の色空間での主な色を示します。
+以下の表は、sRGB（{{CSSXref("color_value/hsl", "hsl()")}} および {{CSSXref("color_value/hwb", "hwb()")}}）、CIELAB（{{CSSXref("color_value/lch", "lch()")}} で使用）、Oklab（{{CSSXref("color_value/oklch", "oklch()")}}）の各色空間における代表的な色を示します。
 
 <table>
   <colgroup>
@@ -116,7 +117,7 @@ l10n:
 
 ## `<hue>` 値の補間
 
-`<hue>` 値は {{cssxref("angle")}} 値として補間され、既定では [`shorter`](/ja/docs/Web/CSS/Reference/Values/hue-interpolation-method#値) となります。色関連の CSS 関数の中には、{{CSSXref("&lt;hue-interpolation-method&gt;")}} 成分によってこれを上書きできるものもあります。
+`<hue>` 値は {{cssxref("angle")}} 値として補間され、デフォルトでは [`shorter`](/ja/docs/Web/CSS/Reference/Values/hue-interpolation-method#値) が使用されます。色関連の CSS 関数の中には、{{CSSXref("&lt;hue-interpolation-method&gt;")}} 成分によってこのアルゴリズムを上書きできるものもあります。
 
 ## 形式文法
 
@@ -124,9 +125,9 @@ l10n:
 
 ## 例
 
-### スライダーを使用して色の色相を変更
+### スライダーで色相を変更
 
-以下の例は、 [`hsl()`](/ja/docs/Web/CSS/Reference/Values/color_value/hsl) 関数記法の `hue` 値を色に変更したときの効果を示しています。
+以下の例は、色に対して [`hsl()`](/ja/docs/Web/CSS/Reference/Values/color_value/hsl) 関数記法の `hue` 値を変更したときの効果を示しています。
 
 #### HTML
 
@@ -179,7 +180,7 @@ hue.addEventListener("input", () => {
 
 {{EmbedLiveSample("changing_the_hue_of_a_color_using_a_slider", "100%", "200")}}
 
-### さまざまな色空間における赤の色相の近似値
+### さまざまな色空間での赤の色相の近似
 
 次の例は、異なる色空間で同じような赤色を示しています。
 `lch()` と `oklch()` 関数の値は読みやすいように丸めてあります。

@@ -3,7 +3,7 @@ title: "Document: parseHTMLUnsafe() 静的メソッド"
 short-title: parseHTMLUnsafe()
 slug: Web/API/Document/parseHTMLUnsafe_static
 l10n:
-  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{APIRef("DOM")}}
@@ -16,7 +16,7 @@ l10n:
 > 詳しくは[セキュリティの注意事項](#セキュリティの注意事項)を参照してください。
 
 > [!NOTE]
-> このメソッドの代わりには、対応しているブラウザーでは、ほぼ常に {{domxref("Document/parseHTML_static", "Document.parseHTML()")}} を使用しましょう。なぜなら、このメソッドは常に XSS のリスクがある HTML エンティティを除去するからです。
+> 対応している場合は、ほぼ常にこのメソッドの代わりに {{domxref("Document/parseHTML_static", "Document.parseHTML()")}} を使用しましょう。このメソッドは常に [XSS に安全](/ja/docs/Web/API/HTML_Sanitizer_API#安全なメソッド)だからです。
 
 **`parseHTMLUnsafe()`** は {{domxref("Document")}} オブジェクトの静的メソッドで、HTML 入力を構文解析し、オプションで不要な HTML 要素や属性を除外して、新しい {{domxref("Document")}} インスタンスを生成するために使用されます。
 
@@ -50,8 +50,8 @@ Document.parseHTMLUnsafe(input, options)
   - : これは次の場合に発生します。
     - `html` が文字列で渡された場合（[信頼型](/ja/docs/Web/API/Trusted_Types_API)が[CSP によって強制](/ja/docs/Web/API/Trusted_Types_API#csp_を使用した信頼型の強制)されており、デフォルトポリシーが定義されていない場合）。
     - `options.sanitizer` に次のいずれかが渡された場合。
-      - {{domxref("SanitizerConfig")}} が[有効](/ja/docs/Web/API/SanitizerConfig#valid_configuration)でないもの。
-        例えば、"allowed" と "removed" の両方の設定項目を含む構成などです。
+      - {{domxref("SanitizerConfig")}} が[有効](/ja/docs/Web/API/SanitizerConfig#有効な設定)でないもの。
+        例えば、`elements` と `removeElements` の両方を含む構成などです。
       - `"default"` 以外の値の文字列。
       - {{domxref("Sanitizer")}}、{{domxref("SanitizerConfig")}}、文字列のいずれでもない値。
 
@@ -68,7 +68,7 @@ HTML の文字列が具体的なシャドウホスト内で複数の[宣言型�
 
 ### セキュリティの注意事項
 
-メソッド名の接尾辞 "Unsafe" は、このメソッドがすべての XSS リスクのある HTML エンティティの除去を強制しないことを示しています（{{domxref("Document/parseHTML_static", "Document.parseHTML()")}}とは異なります）。
+メソッド名の接尾辞 "Unsafe" は、このメソッドがすべての XSS リスクのある HTML 要素や属性の除去を強制しないことを示しています（{{domxref("Document/parseHTML_static", "Document.parseHTML()")}}とは異なります）。
 適切なサニタイザーと併用すればそのように動作させることができますが、効果的なサニタイザーを保有する必要はなく、サニタイザー自体を使用しなくてもよいのです！
 したがって、このメソッドは、ユーザーから指定された潜在的に安全でない文字列が、先に無害化されることなく DOM に注入される、[クロスサイトスクリプティング (XSS)](/ja/docs/Web/Security/Attacks/XSS) 攻撃の経路となり得ます。
 

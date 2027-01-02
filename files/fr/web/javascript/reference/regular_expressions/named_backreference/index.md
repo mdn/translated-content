@@ -2,7 +2,7 @@
 title: "Rétro-référence nommée : \\k<name>"
 slug: Web/JavaScript/Reference/Regular_expressions/Named_backreference
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Une **rétro-référence nommée** (<i lang="en">named backreference</i> en anglais) fait référence à la sous-correspondance d'un [groupe capturant nommé](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group) précédent et correspond au même texte que ce groupe. Pour les [groupes capturant non nommés](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group), vous devez utiliser la syntaxe normale de [rétro-référence](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Backreference).

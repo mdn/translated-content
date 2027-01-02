@@ -16,8 +16,8 @@ Dans la terminologie des standards du Web ({{Glossary("WebIDL")}} en particulier
 ## Voir aussi
 
 - [Utiliser les classes](/fr/docs/Web/JavaScript/Guide/Using_classes)
-- L'entrée de glossaire {{Glossary("WebIDL")}}
-- L'entrée de glossaire {{Glossary("Mixin")}}
+- L'entrée du glossaire {{Glossary("WebIDL")}}
+- L'entrée du glossaire {{Glossary("Mixin")}}
 - [Information contenue dans un fichier WebIDL](/fr/docs/MDN/Writing_guidelines/Howto/Write_an_api_reference/Information_contained_in_a_WebIDL_file)
 - [Interface (programmation orientée objet) <sup>(angl.)</sup>](<https://en.wikipedia.org/wiki/Interface_(object-oriented_programming)>) sur Wikipedia
 - La spécification [WebIDL <sup>(angl.)</sup>](https://webidl.spec.whatwg.org/)

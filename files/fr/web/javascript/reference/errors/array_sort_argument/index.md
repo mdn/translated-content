@@ -1,22 +1,34 @@
 ---
 title: "TypeError: invalid Array.prototype.sort argument"
 slug: Web/JavaScript/Reference/Errors/Array_sort_argument
+l10n:
+  sourceCommit: 15921c8289953d6c035c5ddbe6c26d431bcb489c
 ---
+
+L'exception JavaScript «&nbsp;invalid Array.prototype.sort argument&nbsp;» se produit lorsque l'argument de {{JSxRef("Array.prototype.sort()")}} (et de ses méthodes associées&nbsp;: {{JSxRef("Array.prototype.toSorted()")}}, {{JSxRef("TypedArray.prototype.sort()")}}, {{JSxRef("TypedArray.prototype.toSorted()")}}) n'est ni {{JSxRef("undefined")}} ni une fonction comparant ses opérandes.
 
 ## Message
 
-```
-TypeError: argument is not a function object (Edge)
+```plain
+TypeError: The comparison function must be either a function or undefined (basé sur le moteur V8)
+
 TypeError: invalid Array.prototype.sort argument (Firefox)
+TypeError: non-function passed to Array.prototype.toSorted (Firefox)
+TypeError: invalid %TypedArray%.prototype.sort argument (Firefox)
+
+TypeError: Array.prototype.sort requires the comparator argument to be a function or undefined (Safari)
+TypeError: Array.prototype.toSorted requires the comparator argument to be a function or undefined (Safari)
+TypeError: TypedArray.prototype.sort requires the comparator argument to be a function or undefined (Safari)
+TypeError: TypedArray.prototype.toSorted requires the comparator argument to be a function or undefined (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
-## Que s'est-il passé ?
+## Quel est le problème ?
 
-L'argument passé à {{jsxref("Array.prototype.sort()")}} devrait être {{jsxref("undefined")}} ou être une fonction comparant ses opérandes.
+L'argument de {{JSxRef("Array.prototype.sort()")}} (et de ses méthodes associées&nbsp;: {{JSxRef("Array.prototype.toSorted()")}}, {{JSxRef("TypedArray.prototype.sort()")}}, {{JSxRef("TypedArray.prototype.toSorted()")}}) doit être soit {{JSxRef("undefined")}} soit une fonction comparant ses opérandes.
 
 ## Exemples
 
@@ -24,20 +36,20 @@ L'argument passé à {{jsxref("Array.prototype.sort()")}} devrait être {{jsxref
 
 ```js example-bad
 [1, 3, 2].sort(5); // TypeError
-
-var cmp = { asc: (x, y) => x >= y, dsc: (x, y) => x <= y };
-[1, 3, 2].sort(cmp[this.key] || "asc"); // TypeError
+etudiants.toSorted("name"); // TypeError
 ```
 
 ### Cas valides
 
 ```js example-good
 [1, 3, 2].sort(); // [1, 2, 3]
-
-var cmp = { asc: (x, y) => x >= y, dsc: (x, y) => x <= y };
-[1, 3, 2].sort(cmp[this.key || "asc"]); // [1, 2, 3]
+[1, 3, 2].sort((a, b) => a - b); // [1, 2, 3]
+etudiants.toSorted((a, b) => a.name.localeCompare(b.name));
 ```
 
 ## Voir aussi
 
-- {{jsxref("Array.prototype.sort()")}}
+- La méthode {{JSxRef("Array.prototype.sort()")}}
+- La méthode {{JSxRef("Array.prototype.toSorted()")}}
+- La méthode {{JSxRef("TypedArray.prototype.sort()")}}
+- La méthode {{JSxRef("TypedArray.prototype.toSorted()")}}

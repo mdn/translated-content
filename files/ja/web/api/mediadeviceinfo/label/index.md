@@ -5,7 +5,7 @@ l10n:
   sourceCommit: b606916508183550bb9e41101e1e8cb5046733a1
 ---
 
-{{APIRef("Media Capture")}}
+{{APIRef("Media Capture and Streams")}}
 
 {{domxref("MediaDeviceInfo")}} インターフェイスの読み取り専用プロパティ **`label`** は、デバイスの説明の文字列 (例：`"External USB Webcam"`) を返します。
 

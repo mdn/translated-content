@@ -2,11 +2,11 @@
 title: A-Frame を使った基本的なデモの作成
 slug: Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_A-Frame
 l10n:
-  sourceCommit: 6faeaea5ffed7626d279267d2451ed9fb085d746
+  sourceCommit: 6030ef1aadf967b80e2c79c3d3463cccc8ea0c95
 ---
 
-[WebXR](/ja/docs/Games/Techniques/3D_on_the_web/WebXR) と [WebGL](/ja/docs/Web/API/WebGL_API) の API を使えば、ウェブブラウザー内で仮想現実（VR）や拡張現実（AR）体験を制作し始められます。
-これをより簡単にするために、Mozilla の [A-Frame](https://aframe.io/) フレームワークは、ウェブ開発者が使い慣れたやり方で 3D VR 空間を作れるマークアップ言語を提供しており、ゲーム開発のコーディング原則に準拠しています。
+[WebXR](/ja/docs/Games/Techniques/3D_on_the_web/WebXR) と [WebGL](/ja/docs/Web/API/WebGL_API) の API を使えば、ウェブブラウザー内で仮想現実 (VR) や拡張現実 (AR) 体験を制作し始められます。
+これをより簡単にするために、Mozilla の [A-Frame](https://aframe.io/) フレームワークは、ウェブ開発者が使い慣れたやり方で三次元 VR 空間を作れるマークアップ言語を提供しており、ゲーム開発のコーディング原則に準拠しています。
 これにより、JavaScript や GLSL を大量に書くことなく、プロトタイプやデモを迅速かつ効果的に作れます。
 この記事では、A-Frame のセットアップやり方と、それを使って簡単なデモを作るやり方について説明します。
 
@@ -18,7 +18,7 @@ l10n:
 A-Frame は、デスクトップ、モバイル（iOS および Android）、Oculus Rift、Gear VR、HTC Vive などのデバイスといった、ほとんどの環境で動きます。
 
 A-Frame は [WebGL](/ja/docs/Web/API/WebGL_API) をベースに作られており、アプリケーションで使える前もって作ってあるコンポーネント (モデル、ビデオプレーヤー、スカイボックス、ジオメトリー、コントロール、アニメーション、カーソルなど) を提供します。ゲーム開発の世界ではよく知られている [エンティティコンポーネントシステム](https://en.wikipedia.org/wiki/Entity_component_system) をベースにしていますが、JavaScript で動かせる馴染みのあるマークアップ構造でウェブ開発者を対象としています。
-最終的に得られるのは、デフォルトで VR に対応した 3D ウェブ体験です。
+最終的に得られるのは、デフォルトで VR に対応した三次元ウェブ体験です。
 
 ## 環境設定
 
@@ -73,12 +73,12 @@ IDE でローカルにプロジェクトを作る場合は、以下の HTML 構�
 <a-box position="0.5 0.5 -3" rotation="0 10 0" color="#4CC3D9"></a-box>
 ```
 
-既に定義済みのパラメーターがいくつかあります。`color`、`position`、`rotation` です。これらはとても分かりやすく、キューブの基本色、3D シーン内での位置、そしてキューブの回転を決めます。
+既に定義済みのパラメーターがいくつかあります。`color`、`position`、`rotation` です。これらはとても分かりやすく、立方体の基本色、三次元シーン内での位置、そして立方体の回転を決めます。
 距離の値（例えば、立方体の y 座標）は無単位なので、シーンに適した単位であれば何でも構いません。ミリメートル、メートル、フィート、マイルなど、自由に決められます。
 
 ### 背景の追加: スカイボックス
 
-スカイボックス (sky box) は 3D 空間における背景で、 [`<a-sky>`](https://aframe.io/docs/primitives/a-sky.html) 要素で表します。このデモでは、シンプルな背景色を使いますが、画像なども使えます。周りを見回したときに晴れた空なのか、木で造られている納屋なのか、どんな所にいるか好きな印象を与えられます! `<a-cube>` 要素の直前に次の HTML を加えます。
+スカイボックス (sky box) は三次元空間における背景で、[`<a-sky>`](https://aframe.io/docs/primitives/a-sky.html) 要素で表します。このデモでは、シンプルな背景色を使いますが、画像なども使用できます。周囲を見回したときに、晴れた空なのか、木造の納屋なのか、好きな場所の雰囲気を与えられます！ `<a-cube>` 要素の直前に次の HTML を追加します。
 
 ```html
 <a-sky color="#DDDDDD"></a-sky>
@@ -183,7 +183,7 @@ directional ライトは白色で、強さを `0.5` にセットし、位置 `-1
 
 新しく加えた `material` 属性では、マテリアルの `color` と、 `roughness` (表面の粗いマテリアルは、滑らかなマテリアルよりも反射光の向きが散らばります)、`metalness` (マテリアルがどの程度金属っぽいか) をセットしています。
 
-## mix のために JavaScript を加える
+## JavaScript を組み合わせる
 
 JavaScript で作ったエンティティをシーンへ加えられますので、その機能を使って 3 つ目の図形として円柱を加えてみましょう。 `<body>` 要素の最後、つまり `<a-scene>` の後に、新たに {{htmlelement("script")}} 要素を加え、その内側に次の JavaScript コードを書きます。
 
@@ -253,7 +253,7 @@ render();
 
 ## A-Frame の例（アニメーション付き）
 
-すべて適切にレンダリングされてアニメーションしていますね。おめでとう、あなたの初めの A-Frame シーンが作れました! 最終版がどのように見えて、どのように動くかは、ここで確かめられます。
+すべて適切にレンダリングされてアニメーションしていますね。おめでとうございます。最初の A-Frame シーンを作成できました！最終版がどのように見えて、どのように動くかは、ここで確認できます。
 
 ```html live-sample___a-frame-animation
 <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
@@ -275,7 +275,7 @@ render();
     color="#0095DD"
     rotation="20 40 0"
     position="0 1 0"
-    animation="property: rotation; from: 20 0 0; to: 20 360 0; 
+    animation="property: rotation; from: 20 0 0; to: 20 360 0;
       dir: alternate; loop: true; dur: 4000; easing: easeInOutQuad;">
   </a-box>
 
@@ -284,7 +284,7 @@ render();
     material="color: #EAEFF2; roughness: 0.1; metalness: 0.5;"
     rotation="10 0 0"
     position="-3 1 0"
-    animation="property: scale; to: 1 0.5 1; direction: alternate; 
+    animation="property: scale; to: 1 0.5 1; direction: alternate;
       dur: 2000; loop: true; easing: linear;">
   </a-entity>
 </a-scene>

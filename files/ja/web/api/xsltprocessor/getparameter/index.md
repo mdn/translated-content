@@ -3,10 +3,10 @@ title: "XSLTProcessor: getParameter() メソッド"
 short-title: getParameter()
 slug: Web/API/XSLTProcessor/getParameter
 l10n:
-  sourceCommit: 80a9cc85c3f718386f709c22a9e01a2a5c74580d
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 `getParameter()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、プロセッサーにインポートされたスタイルシートの引数 (`<xsl:param>`) の値を返します。
 

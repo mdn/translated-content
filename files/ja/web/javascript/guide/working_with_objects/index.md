@@ -2,7 +2,7 @@
 title: オブジェクトの操作
 slug: Web/JavaScript/Guide/Working_with_objects
 l10n:
-  sourceCommit: 59433be3814da9b599782af543eabccab071c81e
+  sourceCommit: 57262e34f8971b652761b54eea4f4a94887ac87a
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Keyed_collections", "Web/JavaScript/Guide/Using_classes")}}
@@ -56,7 +56,7 @@ const myHonda = {
 };
 ```
 
-初期化子で作成されたオブジェクトは、 {{jsxref("Object")}} のインスタンスではあるものの、他のオブジェクト型ではないため、プレーンオブジェクトと呼ばれます。 オブジェクト型の中には、特別な初期化子構文を保有するものもあります。例えば、[配列初期化子](/ja/docs/Web/JavaScript/Guide/Grammar_and_types#配列リテラル)や[正規表現リテラル](/ja/docs/Web/JavaScript/Guide/Regular_expressions#正規表現の作成)などです。
+初期化子で作成されたオブジェクトは、 {{jsxref("Object")}} のインスタンスではあるものの、他のオブジェクト型ではないため、プレーンオブジェクトと呼ばれます。 オブジェクト型の中には、特別な初期化子構文を保有するものもあります。例えば、[配列初期化子](/ja/docs/Web/JavaScript/Reference/Operators/Array_initializer)や[正規表現リテラル](/ja/docs/Web/JavaScript/Guide/Regular_expressions#正規表現の作成)などです。
 
 ### コンストラクター関数の使用
 
@@ -181,7 +181,7 @@ const myCar = {
 };
 ```
 
-JavaScript の変数と同様に、プロパティ名は大文字と小文字が区別されます。プロパティ名は文字列またはシンボルのみです。シンボルでない限り、すべてのキーは[文字列に変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)されます。[配列の添字](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array#配列の添字)は、実際には、文字列キーに整数が格納されたプロパティです。
+JavaScript の変数と同様に、プロパティ名は大文字と小文字が区別されます。プロパティ名は文字列またはシンボルのみです。シンボルでない限り、すべてのキーは[文字列に強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)されます。[配列の添字](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array#配列の添字)は、実際には、文字列キーに整数が格納されたプロパティです。
 
 ### プロパティのアクセス
 

@@ -1,33 +1,41 @@
 ---
 title: CSSRuleList
 slug: Web/API/CSSRuleList
+l10n:
+  sourceCommit: 5f2a755c4fa7d126f85b56fbca90b15c5f039eff
 ---
 
-{{ APIRef("CSSOM") }}
+{{APIRef("CSSOM")}}
 
-`CSSRuleList` は読み取り専用の {{domxref("CSSRule")}} オブジェクトの順序付きコレクションを表します。
+`CSSRuleList` は読み取り専用の {{domxref("CSSRule")}} オブジェクトが順序付けられたコレクションを表します。
 
-`CSSRuleList` オブジェクトは読み取り専用であり、直接変更することはできませんが、内容が変化していくことがあるので `live` オブジェクトと見なされます。
+`CSSRuleList` オブジェクトは読み取り専用で直接変更できませんが、内容が時間とともに変化することがあるため、生きたオブジェクトと見なされます。
 
-`CSSRule` オブジェクトが返す基本ルールを編集するには、 {{domxref("CSSStyleSheet")}} のメソッドである {{domxref("CSSStyleSheet.insertRule()")}} と {{domxref("CSSStyleSheet.deleteRule()")}} を使用します。
+`CSSRule` オブジェクトが返す基礎となるルールを編集するには、{{domxref("CSSStyleSheet")}} のメソッドである {{domxref("CSSStyleSheet.insertRule()")}} および {{domxref("CSSStyleSheet.deleteRule()")}} を使用します。
 
-このインターフェイスにはコンストラクターがありません。 `CSSRuleList` のインスタンスは {{domxref("CSSStyleSheet.cssRules")}} と {{domxref("CSSKeyframesRule.cssRules")}} から返却されます。
+このインターフェイスは[変更不可のリストを作成する試み](https://stackoverflow.com/questions/74630989/why-use-domstringlist-rather-than-an-array/74641156#74641156)<sup>(英語)</sup>でしたが、すでに使用しているコードが壊れないように、サポートが継続されています。
+現代の API は、JavaScript の[配列](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array)を基にした型を使用してリスト構造を表すため、多くの配列メソッドを利用でき、同時に項目を読み取り専用にするなど、その使用に追加の意味論を課しています。
 
-## プロパティ
+これらの歴史的な理由から、開発者が `CSSRuleList` を避けるべきという意味にはなりません。
+`CSSRuleList` オブジェクトを自分で作成するのではなく、{{domxref("CSSStyleSheet.cssRules")}} や {{domxref("CSSKeyframesRule.cssRules")}} などの API から取得します。これらの API は非推奨ではありません。
+しかし、実際の配列との意味的な違いには注意してください。
 
-- {{domxref("CSSRuleList.length")}}{{ReadOnlyInline}}
-  - : このコレクション内の {{domxref("CSSRule")}} オブジェクトの数を表す整数を返します。
+## インスタンスプロパティ
 
-## メソッド
+- {{domxref("CSSRuleList.length")}} {{ReadOnlyInline}}
+  - : コレクション内の {{domxref("CSSRule")}} オブジェクトの数を表す整数を返します。
+
+## インスタンスメソッド
 
 - {{domxref("CSSRuleList.item()")}}
   - : 単一の {{domxref("CSSRule")}} を取得します。
 
 ## 例
 
-以下の例には、 3 つのルールがあるスタイルシートがあります。 {{domxref("CSSStyleSheet.cssRules")}} を使用すると `CSSRuleList` を返し、それがコンソールに出力されます。
+以下の例には、3 つのルールを持つスタイルシートがあります。{{domxref("CSSStyleSheet.cssRules")}} を使用すると `CSSRuleList` が返され、それがコンソールに出力されます。
 
-リスト内のルールの数は、 {{domxref("CSSRuleList.length")}} を使用してコンソールに出力されます。最初の {{domxref("CSSRule")}} は `0` を {{domxref("CSSRuleList.item")}} の引数に指定することで返されます。この例では `body` セレクターのルールセットが返されます。
+リスト内のルールの数は、{{domxref("CSSRuleList.length")}} を使用してコンソールに出力されます。
+{{domxref("CSSRuleList.item")}} の引数に `0` を指定することで、最初の {{domxref("CSSRule")}} を返すことができます。この例では `body` セレクターのルールセットを返します。
 
 ### CSS
 
@@ -47,7 +55,7 @@ body {
 
 .container > * {
   background-color: #3740ff;
-  color: #fff;
+  color: white;
 }
 ```
 

@@ -1,8 +1,9 @@
 ---
-title: -moz-user-focus
+title: "`-moz-user-focus` プロパティ"
+short-title: -moz-user-focus
 slug: Web/CSS/Reference/Properties/-moz-user-focus
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 47def3151aadab22b9438c2eedba276d51f65f25
 ---
 
 {{non-standard_header}}
@@ -27,6 +28,8 @@ l10n:
 ```
 
 ### 値
+
+このプロパティは、次のキーワード値のいずれかで指定します。
 
 - `ignore`
   - : その要素は、キーボードフォーカスを受け付けず、タブ順でスキップされます。

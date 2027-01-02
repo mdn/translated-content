@@ -69,15 +69,15 @@ worker 的文件会成为它自己的[模块图](/zh-CN/docs/Web/JavaScript/Guid
 
 在模块 worker 内部，你只能使用 `import` 声明或 `import()` 导入其他模块。调用 {{domxref("WorkerGlobalScope/importScripts", "importScripts()")}} 会抛出 `TypeError`。注意，动态 `import()` 在 service worker 中不可用，因此模块 service worker 的所有代码都必须能通过静态导入访问到。[Worklet](/zh-CN/docs/Web/API/Worklet) 使用 `addModule()` 加载代码，它始终是模块。
 
-## web 上的模块说明符
+## web 上的模块标识符
 
-模块说明符是 `from` 关键字之后的字符串：
+模块标识符是 `from` 关键字之后的字符串：
 
 ```js
 import { name } from "./module.js";
 ```
 
-在[模块](/zh-CN/docs/Web/JavaScript/Guide/Modules)指南中我们已经说过，模块说明符的格式取决于运行时。下面来看看它们在浏览器中如何工作。
+在[模块](/zh-CN/docs/Web/JavaScript/Guide/Modules)指南中我们已经说过，模块标识符的格式取决于运行时。下面来看看它们在浏览器中如何工作。
 
 首先，web 上的一切都基于 URL。每个模块都有自己的 URL，因此你可以直接通过绝对 URL 导入模块：
 
@@ -88,13 +88,13 @@ import { name } from "https://example.com/js/modules/module.js";
 浏览器会向该 URL 发送 HTTP 请求，如果服务器返回成功响应且包含 `Content-Type: text/javascript` 标头，模块加载过程就会继续。
 
 > [!NOTE]
-> 有一种流行的说法是“ESM 要求模块说明符中包含文件扩展名”。这既对也不对。JavaScript 运行时不会为你*添加*扩展名。如果你写 `import { name } from "https://example.com/modules/module";`，浏览器仍会向该 URL 发送请求，不带 `.js` 扩展名。如果该请求成功返回 JavaScript 内容，模块仍会照常加载。唯一的问题是服务器通常会把不带扩展名的请求理解为对 HTML 文件的请求，因此你几乎总是需要额外配置才能让它为该请求提供 JavaScript 文件。
+> 有一种流行的说法是“ESM 要求模块标识符中包含文件扩展名”。这既对也不对。JavaScript 运行时不会为你*添加*扩展名。如果你写 `import { name } from "https://example.com/modules/module";`，浏览器仍会向该 URL 发送请求，不带 `.js` 扩展名。如果该请求成功返回 JavaScript 内容，模块仍会照常加载。唯一的问题是服务器通常会把不带扩展名的请求理解为对 HTML 文件的请求，因此你几乎总是需要额外配置才能让它为该请求提供 JavaScript 文件。
 
 其他可用作资源位置的 URL 方案也受支持，例如 [`data:`](/zh-CN/docs/Web/URI/Reference/Schemes/data)。更多信息请阅读 [`import` 参考](/zh-CN/docs/Web/JavaScript/Reference/Statements/import)。
 
-始终从绝对 URL 导入，与使用绝对 URL 作为链接目标有同样的问题：它们很长，把站点迁移到另一个域时就会失效，移动整个 JavaScript 资源路径时也会失效。模块说明符也可以是相对 URL，类似于 {{HTMLElement("a")}} 元素的 [`href`](/zh-CN/docs/Web/HTML/Reference/Elements/a) 属性。唯一的区别是所有相对 URL 都必须以 `/`、`./` 或 `../` 之一开头——也就是说，你不能使用像 `modules/module.js` 这样的“裸”相对 URL，而必须写成 `./modules/module.js`。这一限制保留裸说明符，以便赋予它们特殊含义——由 Node.js 推广的生态惯例是，像 `"jquery"` 这样的裸名称指向一个包。在 web 上，这种特殊含义现在由[导入映射](#使用导入映射导入模块)赋予。未被导入映射重映射的裸说明符会抛出 `TypeError`。
+始终从绝对 URL 导入，与使用绝对 URL 作为链接目标有同样的问题：它们很长，把站点迁移到另一个域时就会失效，移动整个 JavaScript 资源路径时也会失效。模块标识符也可以是相对 URL，类似于 {{HTMLElement("a")}} 元素的 [`href`](/zh-CN/docs/Web/HTML/Reference/Elements/a) 属性。唯一的区别是所有相对 URL 都必须以 `/`、`./` 或 `../` 之一开头——也就是说，你不能使用像 `modules/module.js` 这样的“裸”相对 URL，而必须写成 `./modules/module.js`。这一限制保留裸标识符，以便赋予它们特殊含义——由 Node.js 推广的生态惯例是，像 `"jquery"` 这样的裸名称指向一个包。在 web 上，这种特殊含义现在由[导入映射](#使用导入映射导入模块)赋予。未被导入映射重映射的裸标识符会抛出 `TypeError`。
 
-模块说明符中的 URL 相对于当前模块的 URL 解析，而不是 HTML 文档的 URL。例如，在位于 `https://example.com/js/main.js` 的模块中，要导入 `https://example.com/js/modules/module.js`，请这样写：
+模块标识符中的 URL 相对于当前模块的 URL 解析，而不是 HTML 文档的 URL。例如，在位于 `https://example.com/js/main.js` 的模块中，要导入 `https://example.com/js/modules/module.js`，请这样写：
 
 ```js
 import { name } from "./modules/module.js";
@@ -102,12 +102,12 @@ import { name } from "./modules/module.js";
 
 ## 使用导入映射导入模块
 
-除了相对和绝对 URL 之外，[导入映射](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap)还允许开发者在导入模块时在模块说明符中指定几乎任意文本；映射会提供一个对应的值，在解析模块 URL 时替换该文本。导入映射是在 `type` 属性设为 [`importmap`](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap) 的 `<script>` 元素中，使用 [JSON 对象](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap#导入映射_json_表示)定义的。
+除了相对和绝对 URL 之外，[导入映射](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap)还允许开发者在导入模块时在模块标识符中指定几乎任意文本；映射会提供一个对应的值，在解析模块 URL 时替换该文本。导入映射是在 `type` 属性设为 [`importmap`](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap) 的 `<script>` 元素中，使用 [JSON 对象](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap#导入映射_json_表示)定义的。
 
 > [!NOTE]
 > 导入映射只应用于文档——规范没有定义如何在 worker 或 worklet 上下文中应用导入映射。 <!-- https://github.com/WICG/import-maps/issues/2 -->
 
-例如，下面导入映射中的 `imports` 键定义了一个“模块说明符映射”JSON 对象，其中的属性名可以用作模块说明符，对应的值会在浏览器解析模块 URL 时被替换。
+例如，下面导入映射中的 `imports` 键定义了一个“模块标识符映射”JSON 对象，其中的属性名可以用作模块标识符，对应的值会在浏览器解析模块 URL 时被替换。
 
 ```html
 <script type="importmap">
@@ -126,10 +126,10 @@ import { name } from "./modules/module.js";
 > [!NOTE]
 > 从现在起，我们会省略外层的 `<script type="importmap">` 元素，直接以 JSON 代码的形式展示导入映射。请记住，该 JSON 必须内联在 HTML 中，不能是通过 `src` 引用的外部文件。
 
-有了这个映射，你现在可以使用 `shapes` 和 `shapes/square` 这样的裸说明符，而它们在默认情况下会被拒绝：
+有了这个映射，你现在可以使用 `shapes` 和 `shapes/square` 这样的裸标识符，而它们在默认情况下会被拒绝：
 
 ```js
-// 裸模块名作为模块说明符
+// 裸模块名作为模块标识符
 import { name as squareNameOne } from "shapes";
 import { name as squareNameTwo } from "shapes/square";
 
@@ -145,7 +145,7 @@ import { name as squareNameThree } from "https://example.com/shapes/square.js";
 
 这可以减少在浏览器和服务器中同时使用相同 JavaScript 库所需的工作量。
 
-此外，导入映射还允许为模块依赖项设置哈希完整性（`<script>` 上的 `integrity` 属性只应用于入口模块）。这里不介绍这一内容，因为它与说明符解析无关。参见[完整性元数据映射](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap#完整性元数据映射)。
+此外，导入映射还允许为模块依赖项设置哈希完整性（`<script>` 上的 `integrity` 属性只应用于入口模块）。这里不介绍这一内容，因为它与标识符解析无关。参见[完整性元数据映射](/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap#完整性元数据映射)。
 
 ### 特性检测
 
@@ -159,14 +159,14 @@ if (HTMLScriptElement.supports?.("importmap")) {
 
 ### `imports` 对象
 
-`imports` 属性包含一个对象，其中每个属性值都是字符串。用作值的其他数据类型会变成 `null`。下面还介绍了许多其他会导致值变为 `null` 的条件。当解析器遇到值为 `null` 的条目时，该说明符的解析会立即失败。
+`imports` 属性包含一个对象，其中每个属性值都是字符串。用作值的其他数据类型会变成 `null`。下面还介绍了许多其他会导致值变为 `null` 的条件。当解析器遇到值为 `null` 的条目时，该标识符的解析会立即失败。
 
 每个键必须是以下两种之一：
 
-- 键不以 `/` 结尾：它将与说明符按原样比较。
-- 键以 `/` 结尾：它将作为说明符的前缀进行比较。在这种情况下，值也必须以 `/` 结尾，否则会变成 `null`。稍后会详细介绍前缀匹配。
+- 键不以 `/` 结尾：它将与标识符按原样比较。
+- 键以 `/` 结尾：它将作为标识符的前缀进行比较。在这种情况下，值也必须以 `/` 结尾，否则会变成 `null`。稍后会详细介绍前缀匹配。
 
-值必须是一个 URL，相对于包含该导入映射的文档的[基准 URL](/zh-CN/docs/Web/HTML/Reference/Elements/base)解析。如果 URL 解析失败，值会变成 `null`。（注意，相对 URL 可以“裸”，只有模块说明符不允许裸。）
+值必须是一个 URL，相对于包含该导入映射的文档的[基准 URL](/zh-CN/docs/Web/HTML/Reference/Elements/base)解析。如果 URL 解析失败，值会变成 `null`。（注意，相对 URL 可以“裸”，只有模块标识符不允许裸。）
 
 `imports` 对象的属性顺序无关紧要：内部始终按键的词典序降序排列。解析期间，属性按该顺序依次匹配。
 
@@ -184,13 +184,13 @@ if (HTMLScriptElement.supports?.("importmap")) {
 
 这里我们使用相对 URL 作为值，它相对于文档的基准 URL 解析，因此等价于写成 `https://example.com/welcome/shapes/square.js`。如果这个 `<script>` 元素包含在页面 `https://example.com/welcome/` 中，则该值将等价于 `https://example.com/welcome/shapes/square.js`。
 
-现在，当说明符解析器遇到如下说明符时：
+现在，当标识符解析器遇到如下标识符时：
 
 ```js
 import { name, draw, reportArea, reportPerimeter } from "square";
 ```
 
-它会逐个检查 `imports` 条目（这里只有一个），发现 `"square"` 键与请求的说明符相等，并使用其值。现在就会请求 `https://example.com/shapes/square.js` 处的模块。
+它会逐个检查 `imports` 条目（这里只有一个），发现 `"square"` 键与请求的标识符相等，并使用其值。现在就会请求 `https://example.com/shapes/square.js` 处的模块。
 
 #### 前缀匹配
 
@@ -208,15 +208,15 @@ import { name, draw, reportArea, reportPerimeter } from "square";
 
 同样，相对 URL 值在解析导入映射时相对于文档 URL 解析，因此等价于写成 `https://example.com/shapes/`。
 
-现在，当说明符解析器遇到如下说明符时：
+现在，当标识符解析器遇到如下标识符时：
 
 ```js
 import { name as squareNameFour } from "shapes/square.js";
 ```
 
-它会逐个检查 `imports` 条目（这里只有一个），发现 `"shapes/"` 键是所请求说明符的前缀，并使用其映射值。键前缀会从说明符中剥离，剩下 `square.js`。这个剩余部分以映射值（`https://example.com/shapes/`）作为基准 URL 进行解析。现在就会请求 `https://example.com/shapes/square.js` 处的模块。
+它会逐个检查 `imports` 条目（这里只有一个），发现 `"shapes/"` 键是所请求标识符的前缀，并使用其映射值。键前缀会从标识符中剥离，剩下 `square.js`。这个剩余部分以映射值（`https://example.com/shapes/`）作为基准 URL 进行解析。现在就会请求 `https://example.com/shapes/square.js` 处的模块。
 
-说明符的剩余部分不允许“逃出”映射值。例如，如果你这样写：
+标识符的剩余部分不允许“逃出”映射值。例如，如果你这样写：
 
 ```js
 import { name as squareNameFour } from "shapes/../square.js";
@@ -243,7 +243,7 @@ import { name as squareNameFour } from "shapes/";
 }
 ```
 
-模块说明符 `shapes/square/index.js` 仍会优先匹配更具体的 `shapes/square/`，而不是 `shapes/`。
+模块标识符 `shapes/square/index.js` 仍会优先匹配更具体的 `shapes/square/`，而不是 `shapes/`。
 
 #### 混合字面匹配和前缀匹配
 
@@ -277,7 +277,7 @@ import fp from "lodash/fp.js";
 }
 ```
 
-现在，当说明符解析器遇到如下说明符时：
+现在，当标识符解析器遇到如下标识符时：
 
 ```js
 import { name as squareNameFour } from "https://www.unpkg.com/lodash/fp.js";
@@ -304,7 +304,7 @@ URL 重映射还有助于从模块名中去掉哈希。网站使用的脚本文�
 
 ### `scopes` 对象
 
-`imports` 对象是全局的：重映射应用于应用中的所有模块，无论它们位于何处。同一个 `lodash` 说明符总是解析到同一个模块。
+`imports` 对象是全局的：重映射应用于应用中的所有模块，无论它们位于何处。同一个 `lodash` 标识符总是解析到同一个模块。
 
 在现实中，不同模块可能希望导入不同版本的 `lodash` 包。例如，包 A 可能依赖 `lodash` v3，而包 B 可能依赖 `lodash` v4。在 Node 中，这是通过给每个包各自的 `node_modules` 来实现的：
 
@@ -318,7 +318,7 @@ https://example.com
     └── package-b
 ```
 
-要在不重写源代码的情况下直接把这个 `node_modules` 部署到网站，你必须让导入映射把 `package-a` 内模块的 `lodash` 说明符解析到与 `package-b` 不同的地址。你可以用 `scopes` 对象来实现，如下所示：
+要在不重写源代码的情况下直接把这个 `node_modules` 部署到网站，你必须让导入映射把 `package-a` 内模块的 `lodash` 标识符解析到与 `package-b` 不同的地址。你可以用 `scopes` 对象来实现，如下所示：
 
 ```json
 {
@@ -333,14 +333,14 @@ https://example.com
 }
 ```
 
-在 `scopes` 对象中，每个键是一个作用域，每个值是一个模块说明符映射，与 `imports` 类似。与 `imports` 的键一样：
+在 `scopes` 对象中，每个键是一个作用域，每个值是一个模块标识符映射，与 `imports` 类似。与 `imports` 的键一样：
 
 - 作用域可以不以 `/` 结尾，此时它与导入者的 URL 进行字面匹配；也可以以 `/` 结尾，此时它还可以作为导入者 URL 的前缀进行匹配。
 - 作用域键按词典序降序排列（在 URL 解析之后），因此更具体的前缀优先于不太具体的前缀进行匹配。
 
 唯一的区别是，作用域必须是有效的 URL，并相对于文档基准 URL 解析。
 
-作用域会按顺序尝试：如果某个作用域没有为所请求的说明符提供对应的导入映射，解析器会转到下一个匹配的作用域（如果有）。如果没有作用域键匹配导入者，或者所有匹配的作用域都没有提供导入映射，则使用全局 `imports` 映射。但是，如果在此过程中的任何位置命中了某个条目但其值为 `null`（例如值不是有效的 URL），解析会立即失败，不会回退。
+作用域会按顺序尝试：如果某个作用域没有为所请求的标识符提供对应的导入映射，解析器会转到下一个匹配的作用域（如果有）。如果没有作用域键匹配导入者，或者所有匹配的作用域都没有提供导入映射，则使用全局 `imports` 映射。但是，如果在此过程中的任何位置命中了某个条目但其值为 `null`（例如值不是有效的 URL），解析会立即失败，不会回退。
 
 例如在上面的示例中，作用域键是 `/node_modules/package-a/`，它被解析为 `https://example/node_modules/package-a/`。如果位于 `https://example.com/node_modules/package-a/index.js` 的模块包含：
 
@@ -348,7 +348,7 @@ https://example.com
 import _ from "lodash";
 ```
 
-解析器会按优先级查看 `scopes`，发现导入者的 URL 是该作用域键的前缀，于是使用其说明符映射，其中定义 `lodash` 应映射到 `https://example.com/node_modules/package-a/lodash/lodash.js`，即 v3 版本。
+解析器会按优先级查看 `scopes`，发现导入者的 URL 是该作用域键的前缀，于是使用其标识符映射，其中定义 `lodash` 应映射到 `https://example.com/node_modules/package-a/lodash/lodash.js`，即 v3 版本。
 
 另一方面，如果位于 `https://example.com/node_modules/package-b/index.js` 的模块包含同一行，解析器会检查 `scopes` 却没有找到匹配的键，于是回退到全局 `imports` 映射，导入 `https://example.com/node_modules/lodash/lodash.js`，即 v4 版本。
 
@@ -376,7 +376,7 @@ document.adoptedStyleSheets = [styles];
 
 其他环境（包括 Node.js 和 Deno）通常模仿 web 语义，因此它们也要求严格的类型匹配。
 
-在 web 上，`type` 属性还会改变请求的[目的地](/zh-CN/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest)，因此即使说明符字符串相同，最终得到的模块内容也可能不同。
+在 web 上，`type` 属性还会改变请求的[目的地](/zh-CN/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Dest)，因此即使标识符字符串相同，最终得到的模块内容也可能不同。
 
 ```js
 import code from "./module";
@@ -400,7 +400,7 @@ import text from "./module" with { type: "text" };
 
 [模块缓存](/zh-CN/docs/Web/JavaScript/Guide/Modules/Module_graph#module_caching)让导入可以复用模块及其状态。在 web 上，HTML 规范定义了哪些请求共享同一个模块。
 
-在浏览器中，[模块映射](https://html.spec.whatwg.org/multipage/webappapis.html#module-map)以解析后的请求 URL 和模块类型作为键。因此不同的说明符字符串可以标识同一个模块。例如，尽管下面两个请求使用不同的字符串说明符，它们指向同一个模块（假设没有改变解析结果的导入映射）：
+在浏览器中，[模块映射](https://html.spec.whatwg.org/multipage/webappapis.html#module-map)以解析后的请求 URL 和模块类型作为键。因此不同的标识符字符串可以标识同一个模块。例如，尽管下面两个请求使用不同的字符串标识符，它们指向同一个模块（假设没有改变解析结果的导入映射）：
 
 ```js
 // -- https://example.com/main.js --
@@ -423,7 +423,7 @@ import * as config2 from "./config.js?version=2";
 console.log(config1 === config2); // false
 ```
 
-这会从同一份源代码创建两个模块实例。后续的依赖仍然共享——如果两个实例都导入 `"./logger.js"`，该说明符仍会从两者解析到相同的 URL，因此它们共享 `logger.js`。
+这会从同一份源代码创建两个模块实例。后续的依赖仍然共享——如果两个实例都导入 `"./logger.js"`，该标识符仍会从两者解析到相同的 URL，因此它们共享 `logger.js`。
 
 对于[加载错误](/zh-CN/docs/Web/JavaScript/Guide/Modules/Module_graph#errors_from_loading)，[HTML 规范](https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-single-module-script)要求把失败的获取（包括 HTTP 错误响应）从模块映射中移除，以便之后的导入可以重试。HTTP 缓存仍可能提供缓存的错误响应。然而，解析错误会保留在模块映射中，因此重试同一模块不会获取修正后的源代码。
 
@@ -450,7 +450,7 @@ export async function setUser(name) {
 
 在 window 中，直接传给 `fetch()` 的相对 URL（例如 `fetch("../api/set-user")`）是相对于文档的基准 URL 解析的，而不是相对于包含该调用的 JavaScript 模块。显式构造 URL 可以让资源位置不依赖于导入该模块的页面。
 
-要使用宿主的模块解析规则解析模块说明符，请使用 [`import.meta.resolve()`](/zh-CN/docs/Web/JavaScript/Reference/Operators/import.meta/resolve)。例如，在定义了 `"shapes"` 的导入映射的浏览器中，`import.meta.resolve("shapes")` 会返回其解析后的 URL。与 `import()` 不同，这会在不加载或求值模块的情况下解析说明符。
+要使用宿主的模块解析规则解析模块标识符，请使用 [`import.meta.resolve()`](/zh-CN/docs/Web/JavaScript/Reference/Operators/import.meta/resolve)。例如，在定义了 `"shapes"` 的导入映射的浏览器中，`import.meta.resolve("shapes")` 会返回其解析后的 URL。与 `import()` 不同，这会在不加载或求值模块的情况下解析标识符。
 
 ## 参见
 

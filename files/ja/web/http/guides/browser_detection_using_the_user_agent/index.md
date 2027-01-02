@@ -1,13 +1,13 @@
 ---
-title: ユーザーエージェント文字列を用いたブラウザーの判定
+title: ユーザーエージェント文字列を用いたブラウザーの判定（UA スニッフィング）
 short-title: UA 文字列によるブラウザーの判定
 slug: Web/HTTP/Guides/Browser_detection_using_the_user_agent
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: 6ad108adad746bd7ed79b5b32d8d3e05e5ec685a
 ---
 
 サーバーへのすべてのリクエストに対して、ブラウザーは {{HTTPHeader("User-Agent")}} {{Glossary("HTTP")}} ヘッダーを、{{glossary("user agent", "ユーザーエージェント")}} (UA) 文字列と呼ばれる値とともに付加します。
-この文字列は、ブラウザー、そのバージョン番号、およびホストのオペレーティングシステムを識別することを意図しています。
+この文字列は、ブラウザー、そのバージョン番号、およびホストのオペレーティングシステムを識別するためのものです。
 
 ```http
 User-Agent: <product> / <product-version> <comment>
@@ -95,7 +95,7 @@ if ("virtualKeyboard" in navigator) {
 }
 ```
 
-スタイルについては、 CSS で機能検出を行うこともできます。 [`@supports`](/ja/docs/Web/CSS/Reference/At-rules/@supports) アットルールを使用し、機能がないことを調べたい場合は `not` キーワードを組み合わます。
+スタイルについては、CSS で機能検出を行うこともできます。{{cssxref("@supports")}} アットルールを使用し、機能がないことを調べたい場合は `not` キーワードを組み合わせます。
 CSS での使用方法については、[機能クエリーの使い方](/ja/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries)を参照してください。
 
 ```css
@@ -128,7 +128,7 @@ if (navigator.maxTouchPoints > 1) {
 }
 ```
 
-レイアウトなど、それ以外の問題については、[フレックスボックス](/ja/docs/Web/CSS/Guides/Flexible_box_layout) や [グリッド](/ja/docs/Web/CSS/Guides/Grid_layout) などの最新の CSS を使用して、柔軟なレイアウトを実現してください。
+レイアウトなど、それ以外の問題については、[フレックスボックス](/ja/docs/Web/CSS/Guides/Flexible_box_layout)や[グリッド](/ja/docs/Web/CSS/Guides/Grid_layout)などの最新の CSS を使用して、柔軟なレイアウトを実現してください。
 小さな画面でコンテンツを非表示にする代わりに、レイアウトを動的に調整してください。
 [メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries)を使用すると、ほとんどのレイアウトの変更を処理でき、JavaScript による調整の必要性を縮小できます。
 
@@ -204,7 +204,7 @@ Sec-CH-UA-Platform: "Android"
 
 ### レンダリングエンジン
 
-共通の{{glossary("rendering engine", "レンダリングエンジン")}}を持つブラウザーは、同じ方法でページを表示します。あるブラウザーで動作するものは、他のブラウザーでも動作すると考えるのが妥当であることが多いでしょう。
+共通の{{glossary("engine/rendering", "レンダリングエンジン")}}を持つブラウザーは、同じ方法でページを表示します。あるブラウザーで動作するものは、他のブラウザーでも動作すると考えるのが妥当であることが多いでしょう。
 現在、主に 3 つのレンダリングエンジンが使用されています。{{glossary("Blink")}}、{{glossary("Gecko")}}、{{glossary("WebKit")}} です。
 
 この例では、レンダリングエンジンは文字列 `Gecko/20100101` であり、レンダリングエンジンが `Gecko` であることを示しています。また、 "gecko-Trail" は固定文字列 `20100101` であり、「デスクトップ」を意味しています。

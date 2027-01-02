@@ -3,57 +3,51 @@ title: "HTMLInputElement: selectionEnd プロパティ"
 short-title: selectionEnd
 slug: Web/API/HTMLInputElement/selectionEnd
 l10n:
-  sourceCommit: 0436adf460c5cd5daeb9a80440b515c9f65f2acc
+  sourceCommit: 3869033353873623537ef2d810c1406a7299b49c
 ---
 
-{{ApiRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}
 
-**`selectionEnd`** は {{domxref("HTMLInputElement")}} インターフェイスのプロパティで、選択テキストの末尾のインデックスを表す数値です。選択がない場合、これは現在のテキスト入力カーソル位置の直後の文字のオフセットを返します。
-
-> [!NOTE]
-> [WHATWG のフォーム仕様書](https://html.spec.whatwg.org/multipage/forms.html#concept-input-apply)によると、 `selectionEnd` プロパティは text、search、URL、tel、password の各入力型にのみ適用されます。現行のブラウザーでは、それ以外の入力型に `selectionEnd` プロパティを設定すると例外が発生します。さらに、テキスト以外の入力要素で `selectionEnd` プロパティにアクセスすると、このプロパティは `null` を返します。
-
-`selectionEnd` が `selectionStart` よりも小さくなった場合、両者は `selectionEnd` と扱われます。
+**`selectionEnd`** は {{domxref("HTMLInputElement")}} インターフェイスのプロパティで、{{HTMLElement("input")}} 要素内の現在のテキスト選択範囲の末尾の位置を指定します。
 
 ## 値
 
-非負の数値です。
+ゼロを基点とする、最後に選択された文字の直後の文字のインデックスを表す非負の数値です。何も選択されていない場合、{{domxref("HTMLInputElement.selectionStart", "selectionStart")}} と `selectionEnd` の両方の値は、`<input>` 要素内カーソル（キャレット）の位置になります。
+
+`selectionEnd` を現在の `selectionStart` より小さい値に設定すると、両方のプロパティが新しい値になります。入力値の長さを超える値は、入力値の末尾として扱われます。`selectionEnd` を新しい値に設定すると、{{domxref("HTMLInputElement.selectionchange_event", "selectionchange")}} イベントと {{domxref("HTMLInputElement.select_event", "select")}} イベントが発生します。
+
+`<input>` にフォーカスがなくてもプロパティの値を取得または設定できます。ただし、{{cssxref("::selection")}} 擬似要素が選択されたテキストに一致するには、要素にフォーカスが必要です。
+
+`selectionEnd` プロパティは、`text`、`search`、`url`、`tel`、`password` 型の入力要素にのみ適用されます。他の入力型では、プロパティを読み取ると `null` を返し、設定すると `InvalidStateError` {{domxref("DOMException")}} が発生します。
 
 ## 例
+
+### 基本的な使い方
+
+この例では、選択したテキストとその開始位置および終了位置を報告します。入力欄でテキストを選択し、ボタンをクリックしてください。
 
 ### HTML
 
 ```html
-<!-- selectionEnd を非テキスト入力要素で使用 -->
-<label for="color">selectionStart プロパティを type=color に設定</label>
-<input id="color" type="color" />
-
-<!-- selectionEnd をテキスト入力要素で使用 -->
-<fieldset>
-  <legend>selectionEnd プロパティを type=text に設定</legend>
-  <label for="pin">Input PIN</label>
-  <input type="text" id="pin" value="impossible PIN: 102-12-145" />
-  <button id="pin-btn" type="button">PIN correction</button>
-</fieldset>
+<label for="text-box">テキストを選択してください:</label>
+<input id="text-box" type="text" value="The quick brown fox." />
+<button id="show-selection" type="button">選択範囲を表示</button>
+<p id="output">選択範囲はまだ報告されていません。</p>
 ```
 
 ### JavaScript
 
 ```js
-const colorEnd = document.getElementById("color");
-const text = document.querySelector("#pin");
-const pinBtn = document.querySelector("#pin-btn");
-const validPinChecker = /[^\d{3}-\d{2}-\d{3}]/g;
-const selectionEnd = text.value.length;
-const selectedText = text.value.substring(text.selectionStart, selectionEnd);
+const textBox = document.querySelector("#text-box");
+const output = document.querySelector("#output");
 
-pinBtn.addEventListener("click", () => {
-  const correctedText = selectedText.replace(validPinChecker, "");
-  text.value = correctedText;
+document.querySelector("#show-selection").addEventListener("click", () => {
+  const start = textBox.selectionStart;
+  const end = textBox.selectionEnd;
+  const selectedText = textBox.value.substring(start, end);
+
+  output.textContent = `選択中のテキスト: "${selectedText}" (開始: ${start}、終了: ${end})`;
 });
-
-// ブラウザーコンソールを開いて出力を確認してください
-console.log(colorEnd.selectionEnd); // Output : null
 ```
 
 ### 結果
@@ -70,6 +64,14 @@ console.log(colorEnd.selectionEnd); // Output : null
 
 ## 関連情報
 
-- {{domxref("HTMLTextAreaElement.selectionEnd")}} プロパティ
-- {{domxref("HTMLInputElement.selectionStart")}} プロパティ
-- {{domxref("HTMLInputElement.setSelectionRange")}} メソッド
+- {{HTMLElement("input")}}
+- {{domxref("HTMLInputElement")}}
+- {{domxref("HTMLInputElement.selectionStart")}}
+- {{domxref("HTMLInputElement.selectionDirection")}}
+- {{domxref("HTMLInputElement.selectionchange_event", "selectionchange")}} イベント
+- {{domxref("HTMLInputElement.select()")}}
+- {{domxref("HTMLInputElement.setSelectionRange()")}}
+- {{domxref("HTMLInputElement.setRangeText()")}}
+- {{domxref("HTMLTextAreaElement.selectionEnd")}}
+- {{domxref("Selection")}}
+- {{cssxref("::selection")}} 擬似要素

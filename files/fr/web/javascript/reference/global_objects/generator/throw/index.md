@@ -45,7 +45,7 @@ La méthode `throw()`, lorsqu'elle est appelée, agit comme si une instruction `
 
 ### Utiliser la méthode `throw()`
 
-Dans l'exemple suivant, on utilise un générateur simple et on génère une exception grâce à la méthode `throw`. Une exception peut être interceptée avec un bloc {{JSxRef("Statements/try...catch", "try...catch")}} usuel.
+Dans l'exemple suivant, on utilise un générateur simple et on lève une exception grâce à la méthode `throw`. Une exception peut être interceptée avec un bloc {{JSxRef("Statements/try...catch", "try...catch")}} usuel.
 
 ```js
 function* gen() {

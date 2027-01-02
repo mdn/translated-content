@@ -1,19 +1,17 @@
 ---
-title: Flex
+title: Flex (フレックス)
 slug: Glossary/Flex
 l10n:
-  sourceCommit: 333c924622d7ff78253a662f3d9d4e60263a93d9
+  sourceCommit: 5ba55a6939c0aaf988fc4d34ad7e51c52373a2a6
 ---
 
-{{GlossarySidebar}}
-
-`flex` は CSS の {{cssxref("display")}} プロパティの値です。`inline-flex` と同じく、要素に適用すると{{glossary("flex container", "フレックスコンテナー")}}になり、その要素の子要素はそれぞれ{{glossary("flex item", "フレックスアイテム")}}になります。アイテムはフレックスレイアウトに参加し、[CSS フレックスボックスレイアウト](/ja/docs/Web/CSS/Guides/Flexible_box_layout)で定義されているすべてのプロパティが適用されます。
+`flex` は CSS の {{cssxref("display")}} プロパティの値です。`inline-flex` と同じく、要素に適用すると{{glossary("flex container", "フレックスコンテナー")}}になり、その要素の子要素はそれぞれ{{glossary("flex item", "フレックスアイテム")}}になります。アイテムはフレックスレイアウトに参加し、[CSS フレックスボックスレイアウトモジュール](/ja/docs/Web/CSS/Guides/Flexible_box_layout)で定義されているすべてのプロパティを適用できます。
 
 {{cssxref("flex")}} プロパティもあり、これはフレックスボックスの {{cssxref("flex-grow")}}、{{cssxref("flex-shrink")}}、{{cssxref("flex-basis")}} の各プロパティの一括指定です。このプロパティはフレックスコンテナーにのみ適用されます。
 
-加えて、[`<flex>`](/ja/docs/Web/CSS/Reference/Values/flex_value) は CSS グリッドレイアウトにおいて[可変長](/ja/docs/Web/CSS/Reference/Values/flex_value)を表すこともあります。
+加えて、{{cssxref("&lt;flex&gt;")}} は CSS グリッドレイアウトにおいて[可変長](/ja/docs/Web/CSS/Reference/Values/flex_value)を表すこともあります。
 
-### 関連する CSS プロパティ
+## 関連する CSS プロパティ
 
 - {{cssxref("align-content")}}
 - {{cssxref("align-items")}}
@@ -31,7 +29,7 @@ l10n:
 - {{cssxref("place-items")}}
 - {{cssxref("place-self")}}
 
-### 参考文献
+## 関連情報
 
 - [フレックスボックスの基本概念](/ja/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts)
 - [フレックスボックスと他のレイアウト方法の関係](/ja/docs/Web/CSS/Guides/Flexible_box_layout/Relationship_with_other_layout_methods)

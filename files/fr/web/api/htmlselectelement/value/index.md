@@ -14,7 +14,7 @@ Cette propriété peut également être définie directement, par exemple pour d
 
 ## Valeur
 
-Une chaîne de caractères contenant la valeur du premier élément {{HTMLElement("option")}} sélectionné dans cet élément {{HTMLElement("select")}}, ou une chaîne vide si aucune option n'est sélectionnée.
+Une chaîne de caractères contenant la valeur du premier élément {{HTMLElement("option")}} sélectionné dans cet élément {{HTMLElement("select")}}, ou une chaîne de caractères vide si aucune option n'est sélectionnée.
 
 ## Exemples
 

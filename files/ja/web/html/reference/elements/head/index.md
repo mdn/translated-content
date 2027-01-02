@@ -1,8 +1,9 @@
 ---
-title: "<head>: 文書メタデータ（ヘッダー）要素"
+title: "`<head>` 文書メタデータ（ヘッダー）要素"
+short-title: <head>
 slug: Web/HTML/Reference/Elements/head
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
 ---
 
 **`<head>`** は [HTML](/ja/docs/Web/HTML) の要素で、文書に関する機械可読な情報（{{glossary("metadata", "メタデータ")}}）、たとえば[タイトル](/ja/docs/Web/HTML/Reference/Elements/title)、[スクリプト](/ja/docs/Web/HTML/Reference/Elements/script)、[スタイルシート](/ja/docs/Web/HTML/Reference/Elements/style)などを含みます。一つの HTML 文書では、`<head>` は一つだけしか存在できません。

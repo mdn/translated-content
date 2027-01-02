@@ -2,7 +2,7 @@
 title: Intl.PluralRules
 slug: Web/JavaScript/Reference/Global_Objects/Intl/PluralRules
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 L'objet **`Intl.PluralRules`** permet de mettre en forme des chaînes de caractères en fonction des règles de nombre (pluriel) d'une locale donnée.
@@ -11,7 +11,7 @@ L'objet **`Intl.PluralRules`** permet de mettre en forme des chaînes de caract�
 
 Les langues utilisent différents schémas pour exprimer à la fois les nombres pluriels d'éléments (nombres cardinaux) et pour exprimer l'ordre des éléments (nombres ordinaux).
 L'anglais a deux formes pour exprimer les nombres cardinaux&nbsp;: une pour le «&nbsp;singulier&nbsp;» (1 heure, 1 chien, 1 poisson) et l'autre pour zéro ou tout autre nombre «&nbsp;d'éléments&nbsp;» (0 heures, 2 lemmings, 100000,5 poissons), tandis que le chinois n'a qu'une seule forme, et l'arabe en a six&nbsp;!
-De même, l'anglais a quatre formes pour exprimer les nombres ordinaux&nbsp;: «&nbsp;th&nbsp;», «&nbsp;st&nbsp;», «&nbsp;nd&nbsp;», «&nbsp;rd&nbsp;», donnant la séquence&nbsp;: 0th, 1st, 2nd, 3rd, 4th, 5th, ..., 21st, 22nd, 23rd, 24th, 25th, et ainsi de suite, tandis que le chinois et l'arabe n'ont qu'une seule forme pour les nombres ordinaux.
+De même, l'anglais a quatre formes pour exprimer les nombres ordinaux&nbsp;: «&nbsp;th&nbsp;», «&nbsp;st&nbsp;», «&nbsp;nd&nbsp;», «&nbsp;rd&nbsp;», donnant la séquence&nbsp;: 0th, 1st, 2nd, 3rd, 4th, 5th, …, 21st, 22nd, 23rd, 24th, 25th, et ainsi de suite, tandis que le chinois et l'arabe n'ont qu'une seule forme pour les nombres ordinaux.
 
 Étant donné une langue particulière et un ensemble d'options de formatage, les méthodes [`Intl.PluralRules.prototype.select()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/select) et [`Intl.PluralRules.prototype.selectRange()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/selectRange) retournent une _balise_ qui représente la forme plurielle d'un nombre unique ou d'une plage de nombres, cardinal ou ordinal.
 Le code peut utiliser les balises retournées pour représenter les nombres de manière appropriée pour la langue donnée.
@@ -21,15 +21,15 @@ Comme l'anglais n'a que deux formes pour les nombres cardinaux, la méthode `sel
 Cela permet de construire des phrases qui ont du sens en anglais pour chaque cas, par exemple&nbsp;: «&nbsp;<i lang="en">1 dog is happy; do you want to play with it?</i>&nbsp;» et «&nbsp;<i lang="en">10 dogs are happy; do you want to play with them?</i>&nbsp;».
 
 Créer des phrases appropriées pour chaque forme dépend de la langue, et même en anglais, cela peut ne pas être aussi simple que d'ajouter «&nbsp;s&nbsp;» à un nom pour former le pluriel.
-En utilisant l'exemple ci-dessus, nous voyons que la forme peut affecter :
+En utilisant l'exemple ci-dessus, nous voyons que la forme peut affecter&nbsp;:
 
-- **Noms** : 1 chien, 2 chiens (mais pas «&nbsp;poisson&nbsp;» ou «&nbsp;mouton&nbsp;», qui ont la même forme au singulier et au pluriel).
-- **Verbes** : 1 chien _est_ heureux, 2 chiens _sont_ heureux.
+- **Noms**&nbsp;: 1 chien, 2 chiens (mais pas «&nbsp;poisson&nbsp;» ou «&nbsp;mouton&nbsp;», qui ont la même forme au singulier et au pluriel).
+- **Verbes**&nbsp;: 1 chien _est_ heureux, 2 chiens _sont_ heureux.
 - **Pronoms** (et autres référents)&nbsp;: Voulez-vous jouer avec _lui_ / _eux_&nbsp;?
 
 D'autres langues ont plus de formes, et choisir des phrases appropriées peut être encore plus complexe.
 
-`select()` peut retourner l'une des quatre balises pour les nombres ordinaux en anglais, représentant chacune des formes autorisées&nbsp;: `one` pour les nombres «&nbsp;st&nbsp;» (1, 21, 31, ...), `two` pour les nombres «&nbsp;nd&nbsp;» (2, 22, 32, ...), `few` pour les nombres «&nbsp;rd&nbsp;» (3, 33, 43, ...), et `other` pour les nombres «&nbsp;th&nbsp;» (0, 4-20, etc.).
+`select()` peut retourner l'une des quatre balises pour les nombres ordinaux en anglais, représentant chacune des formes autorisées&nbsp;: `one` pour les nombres «&nbsp;st&nbsp;» (1, 21, 31, …), `two` pour les nombres «&nbsp;nd&nbsp;» (2, 22, 32, …), `few` pour les nombres «&nbsp;rd&nbsp;» (3, 33, 43, …), et `other` pour les nombres «&nbsp;th&nbsp;» (0, 4-20, etc.).
 Encore une fois, les balises retournées permettent de formater correctement les chaînes de caractères décrivant un nombre ordinal.
 
 Pour plus d'informations sur les règles et leur utilisation, voir [les règles de pluriel <sup>(angl.)</sup>](https://cldr.unicode.org/index/cldr-spec/plural-rules).
@@ -57,11 +57,11 @@ Ces propriétés sont définies sur `Intl.PluralRules.prototype` et partagées p
 ## Méthodes d'instance
 
 - {{JSxRef("Intl/PluralRules/resolvedOptions", "Intl.PluralRules.prototype.resolvedOptions()")}}
-  - : Retourne un nouvel objet dont les propriétés reflètent les options de locale et de collation calculées à l'initialisation de l'objet.
+  - : Retourne un nouvel objet dont les propriétés reflètent les options de locale et de pluralisation calculées à l'initialisation de l'objet.
 - {{JSxRef("Intl/PluralRules/select", "Intl.PluralRules.prototype.select()")}}
   - : Retourne une chaîne de caractères indiquant la règle de nombre qui s'applique pour le formatage en fonction de la locale.
 - {{JSxRef("Intl/PluralRules/selectRange", "Intl.PluralRules.prototype.selectRange()")}}
-  - : Cette méthode prend deux valeurs en arguments et renvoie une chaîne de caractères indiquant la règle de nombre à utiliser pour le formatage en fonction de la locale.
+  - : Cette méthode prend deux valeurs en arguments et retourne une chaîne de caractères indiquant la règle de nombre à utiliser pour le formatage en fonction de la locale.
 
 ## Exemples
 

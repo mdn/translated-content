@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 7e14795a6ef2bf5e760c315ce64800dd1cd98c29
 ---
 
-La méthode **`valueOf()`** de {{JSxRef("Temporal.PlainDateTime")}} lève une {{JSxRef("TypeError")}}, ce qui empêche les instances `Temporal.PlainDateTime` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+La méthode **`valueOf()`** de {{JSxRef("Temporal.PlainDateTime")}} lève une {{JSxRef("TypeError")}}, ce qui empêche les instances `Temporal.PlainDateTime` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 
 ## Syntaxe
 
@@ -29,7 +29,7 @@ Aucun.
 
 ## Description
 
-Parce que la [conversion en primitif](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) et la [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre) appellent `valueOf()` avant `toString()`, si `valueOf()` est absent, alors une expression comme `dateTime1 > dateTime2` les comparerait implicitement comme des chaînes de caractères, ce qui peut donner des résultats inattendus. En levant une `TypeError`, les instances `Temporal.PlainDateTime` empêchent de telles conversions implicites. Il faut les convertir explicitement en chaînes de caractères avec {{JSxRef("Temporal/PlainDateTime/toString", "Temporal.PlainDateTime.prototype.toString()")}}, ou utiliser la méthode statique {{JSxRef("Temporal/PlainDateTime/compare", "Temporal.PlainDateTime.compare()")}} pour les comparer.
+Parce que la [conversion en primitif](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) et la [conversion en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre) appellent `valueOf()` avant `toString()`, si `valueOf()` est absent, alors une expression comme `dateTime1 > dateTime2` les comparerait implicitement comme des chaînes de caractères, ce qui peut donner des résultats inattendus. En levant une `TypeError`, les instances `Temporal.PlainDateTime` empêchent de telles conversions implicites. Il faut les convertir explicitement en chaînes de caractères avec {{JSxRef("Temporal/PlainDateTime/toString", "Temporal.PlainDateTime.prototype.toString()")}}, ou utiliser la méthode statique {{JSxRef("Temporal/PlainDateTime/compare", "Temporal.PlainDateTime.compare()")}} pour les comparer.
 
 ## Exemples
 

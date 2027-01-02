@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 59b1cd1f520971b89ccf521d53a1d9d3bf4c0756
 ---
 
-{{APIRef("CSS Counter Styles")}}
+{{APIRef("CSSOM")}}
 
 **`negative`** は {{domxref("CSSCounterStyleRule")}} インターフェイスのプロパティで、 {{cssxref("@counter-style/negative","negative")}} 記述子の値を取得または設定します。この記述子に値が設定されていない場合、この属性は空文字列を返します。
 

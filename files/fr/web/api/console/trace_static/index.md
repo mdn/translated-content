@@ -1,36 +1,35 @@
 ---
 title: "console : méthode statique trace()"
+short-title: trace()
 slug: Web/API/console/trace_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.trace()`** permet d'afficher la trace de la pile d'appels dans la console.
-
-{{AvailableInWorkers}}
+La méthode statique **`console.trace()`** affiche une trace de la pile d'appels dans la console.
 
 > [!NOTE]
-> Dans certains navigateurs, `console.trace()` pourra également afficher la séquence des appels et des évènements asynchrones qui ont mené à l'appel courant de `console.trace()` et qui ne sont pas nécessairement dans la pile d'appels, pour aider à déterminer l'origine de la boucle d'évaluation courante.
+> Dans certains navigateurs, `console.trace()` peut également afficher la séquence des appels et des évènements asynchrones qui ont mené à l'appel courant de `console.trace()` et qui ne sont pas nécessairement dans la pile d'appels, pour aider à déterminer l'origine de la boucle d'évaluation courante.
 
-Voir [la section sur le traçage des piles d'appels dans la documentation de `console`](/fr/docs/Web/API/console#traces_de_piles_dappels) pour plus de détails et d'exemples.
+Voir [Traces de pile d'appels](/fr/docs/Web/API/console#traces_de_piles_dappels) dans la documentation de {{DOMxRef("console")}} pour plus de détails et d'exemples.
 
 ## Syntaxe
 
 ```js-nolint
-trace()
-trace(obj1, /* …, */ objN)
+console.trace()
+console.trace(object1, /* …, */ objectN)
 ```
 
 ### Paramètres
 
-- `obj1` … `objN` {{optional_inline}}
-  - : Zéro ou plusieurs objets à afficher dans la console avec la trace d'appels. Ces objets sont assemblés et formatés comme s'ils avaient été passés à [`console.log()`](/fr/docs/Web/API/console/log_static).
+- `object1`, …, `objectN` {{Optional_Inline}}
+  - : De zéro ou plusieurs objets à afficher dans la console avec la trace d'appels. Ces objets sont assemblés et formatés de la même manière qu'ils sont passés à la méthode {{DOMxRef("console/log_static", "console.log()")}}.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
 
 ## Exemples
 
@@ -45,7 +44,7 @@ function toto() {
 toto();
 ```
 
-Avec le fragment de code précédent, on aura la trace suivante dans la console&nbsp;:
+Dans la console, la trace suivante est affichée&nbsp;:
 
 ```plain
 truc
@@ -60,3 +59,9 @@ toto
 ## Compatibilité des navigateurs
 
 {{Compat}}
+
+## Voir aussi
+
+- [La documentation de Microsoft Edge pour `console.trace()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#trace)
+- [La documentation de Node.js pour `console.trace()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consoletracemessage-args)
+- [La documentation de Google Chrome pour `console.trace()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#trace)
