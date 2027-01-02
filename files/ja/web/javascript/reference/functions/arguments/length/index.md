@@ -3,7 +3,7 @@ title: arguments.length
 short-title: length
 slug: Web/JavaScript/Reference/Functions/arguments/length
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 **`arguments.length`** データプロパティは、関数に渡された引数の数が入ります。

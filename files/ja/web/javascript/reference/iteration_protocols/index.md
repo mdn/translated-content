@@ -2,7 +2,7 @@
 title: 反復処理プロトコル
 slug: Web/JavaScript/Reference/Iteration_protocols
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 **反復処理プロトコル**は、新しい組み込みオブジェクトや構文ではなく**プロトコル**です。これらのプロトコルは以下のような単純な約束事によって、すべてのオブジェクトで実装することができます。
@@ -48,7 +48,7 @@ l10n:
 
 イテレーターが `done: true` の結果を返した場合、それ以降に `next()` を呼び出すと、同様に `done: true` を返すことが期待されますが、これは言語レベルでは強制されるものではありません。
 
-`next` メソッドは、メソッド本体が利用できるようになる値を受け取ることができます。組み込みの言語機能では、値を渡すことはありません。[ジェネレーター](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator)の `next` メソッドに渡される値は、対応する `yield` 式の値になる。
+`next` メソッドは、メソッド本体で利用できる値を受け取ることができます。値を渡す唯一の言語機能は {{jsxref("Operators/yield*", "yield*")}} です。[ジェネレーター](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator)の `next` メソッドに渡された値は、対応する `yield` 式の値になります。
 
 オプションとして、イテレーターは **`return(value)`** と **`throw(exception)`** メソッドも実装することができます。これらのメソッドは、呼び出されると、呼び出し側がイテレーターの反復処理を終了し、（データベース接続を閉じるなどの）必要なクリーンアップを実行できることをイテレーターに指示します。
 
@@ -74,7 +74,7 @@ const myIterator = {
 };
 ```
 
-このようなオブジェクトは**反復可能イテレーター**と呼ばれます。このように実装することで、反復可能オブジェクトを期待する様々な構文でイテレーターが利用できるようになります。したがって、反復可能プロトコルを実装せずにイテレータープロトコルを実装することは、ほとんど有益ではありません。（実際、ほとんどすべての構文と API はイテレーターではなく反復可能を期待しています。）[ジェネレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator)がその例です。
+このようなオブジェクトは**反復可能イテレーター**と呼ばれます。このように実装することで、反復可能オブジェクトを期待するさまざまな構文でイテレーターを利用できるようになります。したがって、反復可能プロトコルを実装せずにイテレータープロトコルを実装することは、ほとんど有益ではありません。（実際、ほとんどすべての構文と API はイテレーターではなく反復可能オブジェクトを期待しています。）[ジェネレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator)がその例です。
 
 ```js
 const generatorObject = (function* () {
@@ -99,7 +99,7 @@ console.log(generatorObject[Symbol.iterator]() === generatorObject);
 
 ## 非同期イテレーターと非同期反復可能プロトコル
 
-非同期の反復処理に用いるプロトコルには、**非同期イテレーター**と**非同期反復可能オブジェクト**という名前の別の組があります。これらは反復可能オブジェクトとイテレータープロトコルに比べて非常によく似たインターフェイスを持っていますが、イテレーターメソッドの呼び出しからの返値がそれぞれプロミスでラップされている点が異なります。
+非同期反復処理に用いるプロトコルには、**非同期イテレーター**と**非同期反復可能オブジェクト**という名前の、別の組があります。これらは反復可能オブジェクトとイテレータープロトコルと非常によく似たインターフェイスを持っていますが、イテレーターメソッドの呼び出しからの各返値がプロミスでラップされている点が異なります。
 
 オブジェクトが非同期イテレータープロトコルを実装するのは、以下のメソッドを実装している場合です。
 
@@ -122,7 +122,7 @@ console.log(generatorObject[Symbol.iterator]() === generatorObject);
 ### 組み込み反復可能オブジェクト
 
 {{jsxref("String")}}、{{jsxref("Array")}}、{{jsxref("TypedArray")}}、{{jsxref("Map")}}、{{jsxref("Set")}}、[`Segments`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments) （[`Intl.Segmenter.prototype.segment()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment) で返される）は、すべて組み込み反復可能オブジェクトです。それらの `prototype` オブジェクトはそれぞれ `[Symbol.iterator]()` メソッドを実装しています。また、[`arguments`](/ja/docs/Web/JavaScript/Reference/Functions/arguments) オブジェクトや、一部の DOM コレクション型（{{domxref("NodeList")}} など）も反復可能です。
-JavaScript のコア言語には、非同期反復可能オブジェクトはありません。{{domxref("ReadableStream")}} などの一部のウェブ API は、`Symbol.asyncIterator` メソッドが既定で設定されています。
+JavaScript のコア言語には、{{jsxref("AsyncGenerator")}} を除けば、非同期反復可能オブジェクトはありません。{{domxref("ReadableStream")}} などの一部のウェブ API は、`Symbol.asyncIterator` メソッドが既定で設定されています。
 
 [ジェネレーター関数](/ja/docs/Web/JavaScript/Reference/Statements/function*)は、反復可能なイテレーターである[ジェネレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Generator)を返します。[非同期ジェネレーター関数](/ja/docs/Web/JavaScript/Reference/Statements/async_function*)は、非同期反復可能なイテレーターである[非同期 ジェネレーターオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/AsyncGenerator)を返します。
 
@@ -232,7 +232,7 @@ for (const b of obj) {
 // Closing
 ```
 
-非同期反復可能オブジェクトと対話する唯一の方法は、[`for await...of`](/ja/docs/Web/JavaScript/Reference/Statements/for-await...of) ループと、[非同期ジェネレーター関数](/ja/docs/Web/JavaScript/Reference/Statements/async_function*)での [`yield*`](/ja/docs/Web/JavaScript/Reference/Operators/yield*)（ただし[同期ジェネレーター関数](/ja/docs/Web/JavaScript/Reference/Statements/function*)ではありません）です。非同期反復可能オブジェクトであるが、同期反復可能ではない（つまり `[Symbol.asyncIterator]()` はあるが `[Symbol.iterator]()` はない）ものに `for...of` や配列の展開などを使用すると、 TypeError: x is not iterable 例外が発生します。
+同期反復可能でもない非同期反復可能オブジェクト（つまり、`[Symbol.iterator]()` を持たず `[Symbol.asyncIterator]()` を持つオブジェクト）に `for...of` や配列の展開などを使用すると、`TypeError: x is not iterable` 例外が発生します。[`for await...of`](/ja/docs/Web/JavaScript/Reference/Statements/for-await...of)、[非同期ジェネレーター関数](/ja/docs/Web/JavaScript/Reference/Statements/async_function*)内の [`yield*`](/ja/docs/Web/JavaScript/Reference/Operators/yield*)（ただし[同期ジェネレーター関数](/ja/docs/Web/JavaScript/Reference/Statements/function*)の中ではありません）、{{jsxref("Array.fromAsync()")}} など、非同期反復可能オブジェクト向けの構文を使用しなければなりません。一方、これらの構文は同期反復可能オブジェクトも受け入れ、結果を暗黙的にプロミスへ変換します。
 
 ## エラー処理
 
@@ -259,7 +259,7 @@ nonWellFormedIterable[Symbol.iterator] = () => ({});
 
 非同期反復可能オブジェクトの場合、 `[Symbol.asyncIterator]()` プロパティの値が `undefined` または `null` である場合、 JavaScript は代わりに `[Symbol.iterator]` プロパティを使用します（そして、メソッドを[転送](#転送)することで、結果として得られるイテレーターを非同期イテレーターにラップします）。 それ以外の場合は、 `[Symbol.asyncIterator]` プロパティも上記不変条件に適合する必要があります。
 
-この種類のエラーは、反復処理を試みる前に最初の反復可能オブジェクトを検証することで防ぐことができます。しかし、通常は反復処理するオブジェクトの型がわかっているため、このようなエラーは発生することはほとんどありません。もし、他にもコードから反復可能オブジェクトを受け取っている場合は、不正な入力が指定されたことを呼び出し側に知らせるために、エラーを呼び出し側に伝播させるべきです。
+この種類のエラーは、反復処理を試みる前に反復可能オブジェクトを検証することで防ぐことができます。しかし、反復処理するオブジェクトの型は通常わかっているため、こうしたエラーはほとんど発生しません。他のコードから反復可能オブジェクトを受け取る場合は、不正な入力が指定されたことを呼び出し側に知らせるために、エラーを伝播させるべきです。
 
 ### 反復処理中のエラー
 
@@ -304,7 +304,7 @@ function* gen() {
 
 組み込みの構文の中には、イテレーターを別のイテレーターでラップするものがあります。これには、 {{jsxref("Iterator.from()")}} で生成されたイテレーター、[イテレーターヘルパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーメソッド) (`map()`, `filter()`, `take()`, `drop()`, `flatMap()`)、[`yield*`](/ja/docs/Web/JavaScript/Reference/Operators/yield*)、および同期イテレーターで非同期反復処理 (`for await...of`, `Array.fromAsync`) を使用する場合の隠しラッパーがあります。ラップされたイテレーターは、内部イテレーターと呼び出し側の間でエラーを転送する役割を担います。
 
-- すべてのラッパーイテレーターは、内部イテレーターの `next()` メソッドを、その返値と発生したエラーを含めて直接転送します。
+- ラッパーイテレーターは一般に、内部イテレーターの `next()` メソッドを、その返値と発生したエラーを含めて直接転送します。同期イテレーターの非同期ラッパーは、返されたオブジェクトの `value` プロパティを待機し、発生したエラーをプロミスの拒否に変換します。生成されたプロミスが拒否された場合、ラッパーは自身のプロミスを拒否する前に、内部イテレーターに `return()` メソッドがあればそれを呼び出します。内部イテレーターの `next()` メソッド自体が例外を発生させた場合、ラッパーは `return()` を呼び出さずにプロミスを拒否します。
 - ラッパーイテレーターは通常、内部イテレーターの `return()` メソッドを直接転送します。内部イテレーターに `return()` メソッドが存在しない場合は、代わりに `{ done: true, value: undefined }` を返します。イテレーターヘルパーの場合で、イテレーターヘルパーの `next()` メソッドがまだ一度も呼び出されていない場合、内部イテレーターの `return()` を呼び出そうとした後、現在のイテレーターは常に `{ done: true, value: undefined }` を返します。これは、まだ `yield*` 式が実行されていないジェネレーター関数と同じです。
 - `yield*` は、内側のイテレーターの `throw()` メソッドを転送する唯一の組み込み構文です。 [`yield*`](/ja/docs/Web/JavaScript/Reference/Operators/yield*) が `return()` および `throw()` メソッドを転送する方法に関する情報は、自分自身で参照してください。
 
@@ -312,7 +312,7 @@ function* gen() {
 
 ### ユーザー定義の反復可能オブジェクト
 
-次のようにして、独自の反復可能オブジェクトを作ることができます。
+次のようにして、独自の反復可能オブジェクトを定義することができます。
 
 ```js
 const myIterable = {

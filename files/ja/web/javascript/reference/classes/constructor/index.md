@@ -2,7 +2,7 @@
 title: constructor
 slug: Web/JavaScript/Reference/Classes/constructor
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
 **`constructor`** メソッドは、[クラス](/ja/docs/Web/JavaScript/Reference/Classes)で作成されたオブジェクトインスタンスの生成と初期化を行うための特殊なメソッドです。
@@ -36,7 +36,7 @@ constructor(argument0, argument1, /* …, */ argumentN) { /* … */ }
 
 追加の構文上の制約があります。
 
-- `constructor` という名前のクラスメソッドは、[ゲッター](/ja/docs/Web/JavaScript/Reference/Functions/get)、[セッター](/ja/docs/Web/JavaScript/Reference/Functions/set)、[非同期](/ja/docs/Web/JavaScript/Reference/Statements/async_function)、[ジェネレーター](/ja/docs/Web/JavaScript/Reference/Statements/function*)メソッドになることはできません。
+- 計算された名前ではない `constructor` という名前を持つ、静的でないクラスメソッドは、[ゲッター](/ja/docs/Web/JavaScript/Reference/Functions/get)、[セッター](/ja/docs/Web/JavaScript/Reference/Functions/set)、[非同期](/ja/docs/Web/JavaScript/Reference/Statements/async_function)、[ジェネレーター](/ja/docs/Web/JavaScript/Reference/Statements/function*)メソッドになることはできません。
 - 1 つのクラスが複数の `constructor` メソッドを持つことはできません。
 
 ## 解説
@@ -211,7 +211,7 @@ foo.constructor(); // "called" と出力
 console.log(foo); // Foo { a: 1 }
 ```
 
-非同期メソッド、ジェネレーターメソッド、アクセサ、クラスフィールドは `constructor` と名付けることは禁止されています。プライベートな名前を `#constructor` と呼び出すことはできません。 `constructor` という名前のメンバーはプレーンなメソッドでなければなりません。
+静的でない非同期メソッド、ジェネレーターメソッド、アクセサーは、計算された名前ではない `constructor` という名前を持つことが禁止されています。静的クラスフィールドとインスタンスクラスフィールドも、計算された名前ではない `constructor` という名前を持つことはできません。プライベートな名前を `#constructor` と呼び出すことはできません。計算された名前ではない `constructor` という名前を持つ静的でないメンバーは、プレーンなメソッドでなければなりません。
 
 ## 例
 
