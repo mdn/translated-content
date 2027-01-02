@@ -1,11 +1,12 @@
 ---
-title: place-items
+title: "`place-items` プロパティ"
+short-title: place-items
 slug: Web/CSS/Reference/Properties/place-items
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: 6354422058e438a2599e4eab71eaec8eb40850fa
 ---
 
-[CSS](/ja/docs/Web/CSS) の **`place-items`** は[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、アイテムをブロック方向とインライン方向の両方に一度に配置します。これは {{CSSxRef("align-items")}} および {{CSSxRef("justify-items")}} プロパティの値を設定します。 2 つ目の値が設定されていない場合、1 つ目の値が使用されます。
+**`place-items`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、アイテムをブロック方向とインライン方向の両方に同時に配置します。
 
 {{InteractiveExample("CSS デモ: place-items")}}
 
@@ -91,10 +92,18 @@ place-items: unset;
 
 ### 値
 
-以下の形のいずれかです。
+このプロパティは、以下に示す型の値を 1 つまたは 2 つ、空白区切りで指定します。値は掲載順に指定します。
 
-- 単一の {{cssxref("align-items")}} 値で、ブロック方向とインライン方向の両方の配置を設定するために使用します。
-- ブロック方向の配置を設定する {{cssxref("align-items")}} 値に、インライン方向の配置を設定する {{cssxref("justify-items")}} 値が続きます。
+- {{cssxref("align-items")}}
+  - : ブロック方向の配置を指定します。
+- {{cssxref("justify-items")}} {{optional_inline}}
+  - : インライン方向の配置を指定します。省略された場合は、`align-items` の値を使用します。
+
+## 解説
+
+`place-items` 一括指定プロパティは、{{CSSxRef("align-items")}} と {{CSSxRef("justify-items")}} を単一の宣言で設定し、アイテムをブロック方向とインライン方向の両方に配置します。
+
+値が 1 つだけ指定された場合、その値はブロック方向とインライン方向の両方の配置に使用されます。値が 2 つ指定された場合、1 つ目の値はブロック方向の配置を設定する {{cssxref("align-items")}} の値、2 つ目の値はインライン方向の配置を設定する {{cssxref("justify-items")}} の値です。
 
 ## 公式定義
 
