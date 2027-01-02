@@ -14,12 +14,10 @@ l10n:
 
 ## 语法
 
-在诸如 {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等方法中使用事件名称，或设置事件处理器属性。
+在 {{domxref("EventTarget.addEventListener", "addEventListener()")}} 中使用事件名称：
 
 ```js-nolint
 addEventListener("compositionend", (event) => { })
-
-oncompositionend = (event) => { }
 ```
 
 ## 事件类型
