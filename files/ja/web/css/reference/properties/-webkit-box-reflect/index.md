@@ -3,7 +3,7 @@ title: "`-webkit-box-reflect` プロパティ (CSS)"
 short-title: -webkit-box-reflect
 slug: Web/CSS/Reference/Properties/-webkit-box-reflect
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_Header}}
@@ -35,7 +35,9 @@ l10n:
 
 ### 値
 
-- `above`_,_ `below`_,_ `right`_,_ `left`
+このプロパティは、以下の値の空白区切りのリストとして指定します。
+
+- `above`, `below`, `right`, `left`
   - : どの方向に反射するかを示すキーワードです。
 - {{CSSxRef("&lt;length&gt;")}}
   - : 反射の大きさを示します。
@@ -60,6 +62,5 @@ l10n:
 
 ## 関連情報
 
-- Apple の [ドキュメント](https://developer.apple.com/library/safari/documentation/appleapplications/reference/safaricssref/Articles/StandardCSSProperties.html#//apple_ref/doc/uid/TP30001266-SW16)
-- Webkit の [仕様書](https://www.webkit.org/blog/182/css-reflections/).
-- Lea Verou's article on reflection using [CSS features on the standard track](https://lea.verou.me/2011/06/css-reflections-for-firefox-with-moz-element-and-svg-masks/).
+- Apple の[ドキュメント](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariCSSRef/Articles/StandardCSSProperties.html)
+- WebKit の[仕様書](https://webkit.org/blog/182/css-reflections/)

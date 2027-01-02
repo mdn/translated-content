@@ -1,9 +1,9 @@
 ---
-title: "`-moz-orient` プロパティ (CSS)"
+title: "`-moz-orient` プロパティ"
 short-title: -moz-orient
 slug: Web/CSS/Reference/Properties/-moz-orient
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_header}}
@@ -24,6 +24,8 @@ l10n:
 ```
 
 ### 値
+
+このプロパティは、次のキーワード値のうち 1 つを指定します。
 
 - `inline`
   - : 要素をテキストの軸と同じ方向に描画します。横書きモードでは水平方向に、縦書きモードでは垂直方向に描画します。
@@ -47,10 +49,10 @@ l10n:
 ### HTML
 
 ```html
-<p>The following progress meter is horizontal (the default):</p>
+<p>次のプログレスメーターは水平方向です（デフォルト値）。</p>
 <progress max="100" value="75"></progress>
 
-<p>The following progress meter is vertical:</p>
+<p>次のプログレスメーターは垂直方向です。</p>
 <progress class="vert" max="100" value="75"></progress>
 ```
 

@@ -1,9 +1,9 @@
 ---
-title: "`-webkit-mask-repeat-x` プロパティ (CSS)"
+title: "`-webkit-mask-repeat-x` プロパティ"
 short-title: -webkit-mask-repeat-x
 slug: Web/CSS/Reference/Properties/-webkit-mask-repeat-x
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_header}}
@@ -32,15 +32,15 @@ l10n:
 
 ### 値
 
-- repeat
+このプロパティは、1 つ以上の値をカンマ区切りで指定します。
+
+- `repeat`
   - : マスク画像は水平方向と垂直方向の両方に反復されます。
-- no-repeat
-  - : マスク画像は反復されず、マスク画像のコピーが 1 つだけ描画されます。マスクされた要素の残りのコンテンツは表示されません。
-- repeat
-  - : マスク画像は水平方向と垂直方向の両方に反復されます。
-- space
+- `no-repeat`
+  - : マスク画像は水平方向には反復されず、この方向にマスク画像のコピーが 1 つだけ描画されます。マスクされた要素の残りのコンテンツは表示されません。
+- `space`
   - : 画像を切り取らないように、できる限り反復されます。最初と最後の画像は要素の両側に固定され、空白は画像の間に均等に分配されます。 {{cssxref("mask-position")}} プロパティは、切り取ることなく 1 つの画像しか表示できない場合を除き、無視されます。空白を使って切り取りが発生するのは、 1 枚の画像を表示するのに十分な空間がない場合だけです。
-- round
+- `round`
   - : 許可された空間が大きくなると、反復して表示される画像は、次の画像を追加する空間ができるまで（隙間なく）伸びていきます。次の画像が追加されると、現在の画像はすべて圧縮されて空間が確保されます。例えば、元の幅が 260px の画像が 3 回繰り返されると、それぞれの繰り返しが 300px の幅になるまで引き伸ばされ、その後、別の画像が追加されます。その後、 225px に圧縮されます。
 
 ## 公式定義
@@ -90,4 +90,5 @@ l10n:
 
 ## 関連情報
 
-{{cssxref("mask-repeat", "-webkit-mask-repeat")}}, {{cssxref("-webkit-mask-repeat-y")}}
+- {{cssxref("mask-repeat", "-webkit-mask-repeat")}}
+- {{cssxref("-webkit-mask-repeat-y")}}

@@ -3,12 +3,12 @@ title: "`-webkit-mask-composite` プロパティ (CSS)"
 short-title: -webkit-mask-composite
 slug: Web/CSS/Reference/Properties/-webkit-mask-composite
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_header}}
 
-**`webkit-mask-composite`** プロパティは、同じ要素に適用された複数のマスク画像を互いに合成する方法を指定します。マスク画像は、{{CSSxRef("mask-image", "-webkit-mask-image")}} プロパティで宣言された順序とは逆に合成されます。
+**`-webkit-mask-composite`** プロパティは、同じ要素に適用された複数のマスク画像を互いに合成する方法を指定します。マスク画像は、{{CSSxRef("mask-image", "-webkit-mask-image")}} プロパティで宣言されたものとは逆の順序で合成されます。
 
 > [!NOTE]
 > この標準外のプロパティの一部を別のキーワードでカバーする、標準化された {{CSSxRef("mask-composite")}} プロパティがあります。
@@ -38,6 +38,8 @@ l10n:
 ```
 
 ### 値
+
+このプロパティは、次のキーワード値のうち 1 つを指定します。
 
 - `clear`
   - : 元のマスク画像と合成用マスク画像の重なり合ったピクセルがクリアされます。

@@ -3,7 +3,7 @@ title: "`-webkit-mask-position-y` プロパティ (CSS)"
 short-title: -webkit-mask-position-y
 slug: Web/CSS/Reference/Properties/-webkit-mask-position-y
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_header}}
@@ -42,13 +42,15 @@ l10n:
 
 ### 値
 
+このプロパティは、1 つ以上の値をカンマ区切りで指定します。
+
 - `<length-percentage>`
   - : ボックスの上パディングの辺から見た画像の上端の位置を示す長さです。パーセント値の場合は、ボックスのパディング領域の垂直方向の寸法に対して計算されます。 `0%` という値は、画像の上端がボックスの上パディングの辺と一致していることを意味し、`100%` という値は、画像の下端がボックスの下パディングの辺と一致していることを意味します。
-- **`top`**
+- `top`
   - : `0%` と同等です。
-- **`bottom`**
+- `bottom`
   - : `100%` と同等です。
-- **`center`**
+- `center`
   - : `50%` と同等です。
 
 ## 公式定義
@@ -85,4 +87,6 @@ l10n:
 
 ## 関連情報
 
-{{cssxref("mask-position", "-webkit-mask-position")}}, {{cssxref("-webkit-mask-position-x")}}, {{cssxref("mask-origin", "-webkit-mask-origin")}}
+- {{cssxref("mask-position", "-webkit-mask-position")}}
+- {{cssxref("-webkit-mask-position-x")}}
+- {{cssxref("mask-origin", "-webkit-mask-origin")}}

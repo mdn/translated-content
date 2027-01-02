@@ -1,14 +1,14 @@
 ---
-title: "`-moz-float-edge` プロパティ (CSS)"
+title: "`-moz-float-edge` プロパティ"
 short-title: -moz-float-edge
 slug: Web/CSS/Reference/Properties/-moz-float-edge
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 22c0b3059ff71d769af670478cc41605581108d1
 ---
 
 {{Non-standard_header}}
 
-標準外の **`-moz-float-edge`** [CSS](/ja/docs/Web/CSS) プロパティは、要素の高さと幅のプロパティが margin 、border 、padding の太さを含んでいるかどうかを指定します。
+標準外の **`-moz-float-edge`** [CSS](/ja/docs/Web/CSS) プロパティは、要素の高さと幅のプロパティに、マージン、境界、パディングの太さが含まれるかどうかを指定します。
 
 ## 構文
 
@@ -20,15 +20,19 @@ l10n:
 /* グローバル値 */
 -moz-float-edge: inherit;
 -moz-float-edge: initial;
+-moz-float-edge: revert;
+-moz-float-edge: revert-layer;
 -moz-float-edge: unset;
 ```
 
 ### 値
 
+このプロパティは、次のキーワード値のうち 1 つを指定します。
+
 - `content-box`
-  - : 高さと幅のプロパティがコンテンツを含むが、padding 、border および margin は含まない。
+  - : 高さと幅のプロパティにはコンテンツが含まれますが、パディング、境界、マージンは含まれません。
 - `margin-box`
-  - : 高さと幅のプロパティがコンテンツ、padding 、 border および margin を含む。
+  - : 高さと幅のプロパティにはコンテンツ、パディング、境界、マージンが含まれます。
 
 ## 公式定義
 
