@@ -3,7 +3,7 @@ title: "`background` プロパティ"
 short-title: background
 slug: Web/CSS/Reference/Properties/background
 l10n:
-  sourceCommit: 3f221b9845703eb21db70cdc321f843d5c1c072b
+  sourceCommit: 0e4db835c8abee4ec3813eb29414edd1189d463c
 ---
 
 **`background`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、色、画像、原点と寸法、反復方法など、背景に関するすべてのスタイルプロパティを一括で設定します。
@@ -156,6 +156,13 @@ background: repeat scroll 0% 0% / auto padding-box border-box none transparent;
 
 この動作のため、仕様書の作成者は、文書の背景スタイルを `html` スタイルブロックではなく `body` スタイルブロックで設定することを推奨しています。ただし、抑制を使用するとこの動作が無効になる点に注意してください。`<html>` 要素または `<body>` 要素のいずれかで、{{cssxref("contain")}} プロパティが `none` 以外の何らかの値に設定されている場合、`background` プロパティおよびその個別指定プロパティの構成要素は、`<body>` 要素からルート要素である `<html>` 要素へ伝播されません。
 
+## アクセシビリティ
+
+ブラウザーは、背景画像に関する特別な情報を支援技術に提供しません。これは主にスクリーンリーダーにとって重要であり、スクリーンリーダーはその存在を告知しないため、ユーザーには何も伝えません。ページの全体的な目的を理解する上で重要な情報が画像に含まれている場合は、文書の中でその意味を記述した方が良いでしょう。
+
+- [MDN "WCAG を理解する ― ガイドライン 1.1 の解説"](/ja/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#ガイドライン_1.1_—_非テキストコンテンツのための代替テキストの提供)
+- [Understanding Success Criterion 1.1.1 | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv-all.html)
+
 ## 公式定義
 
 {{cssinfo}}
@@ -163,13 +170,6 @@ background: repeat scroll 0% 0% / auto padding-box border-box none transparent;
 ## 形式文法
 
 {{csssyntax}}
-
-## アクセシビリティ
-
-ブラウザーは、背景画像に関する特別な情報を支援技術に提供しません。これは主にスクリーンリーダーにとって重要であり、スクリーンリーダーはその存在を告知しないため、ユーザーには何も伝えません。ページの全体的な目的を理解する上で重要な情報が画像に含まれている場合は、文書の中でその意味を記述した方が良いでしょう。
-
-- [MDN "WCAG を理解する ― ガイドライン 1.1 の解説"](/ja/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#ガイドライン_1.1_—_非テキストコンテンツのための代替テキストの提供)
-- [Understanding Success Criterion 1.1.1 | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv-all.html)
 
 ## 例
 
@@ -184,7 +184,6 @@ background: repeat scroll 0% 0% / auto padding-box border-box none transparent;
   Starry sky
 </p>
 <p class="warning">これは段落です</p>
-<p></p>
 ```
 
 #### CSS
