@@ -62,7 +62,7 @@ for (const str of strings) {
 
 ### encodeURI()에서 오류 피하기
 
-{{jsxref("encodeURI")}}는 전달받은 문자열이 잘 형성된 문자열이 아니라면 오류를 발생시킵니다. 이는 `toWellFormed()`를 사용해서 잘 형성된 문자열로 변환함으로서 피할 수 있습니다.
+{{jsxref("encodeURI")}}는 전달받은 문자열이 잘 형성된 문자열이 아니라면 오류를 발생시킵니다. 이는 `toWellFormed()`를 사용해서 잘 형성된 문자열로 변환함으로써 피할 수 있습니다.
 
 ```js
 const illFormed = "https://example.com/search?q=\uD800";
