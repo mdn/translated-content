@@ -13,7 +13,7 @@ l10n:
 
 Phaser は Arcade Physics、Impact Physics、Matter.js Physics と、3 つの異なる物理演算エンジンを備えています。また商用プラグインとして第 4 の選択肢である Box2D も利用できます。チュートリアルで作成しているような単純なゲームでは、複雑な幾何計算を必要としません。そのような場合には Arcade Physics を利用すると良いでしょう。
 
-まず、ゲーム内の Arcade Physics エンジンを初期化しましょう。次にに示すように、`config` オブジェクトに `physics` プロパティを追加してください。
+まず、ゲーム内の Arcade Physics エンジンを初期化しましょう。次に示すように、`config` オブジェクトに `physics` プロパティを追加してください。
 
 ```js
 const config = {

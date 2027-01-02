@@ -28,7 +28,7 @@ _このインターフェイスには、親インターフェイスである {{d
 - {{domxref("SVGFEDropShadowElement.stdDeviationX")}} {{ReadOnlyInline}}
   - : {{domxref("SVGAnimatedNumber")}} で、この要素の {{SVGAttr("stdDeviation")}} 属性の（おそらく自動的に計算された）X 成分に対応します。
 - {{domxref("SVGFEDropShadowElement.stdDeviationY")}} {{ReadOnlyInline}}
-  - : {{domxref("SVGAnimatedNumber")}} で、この要素の {{SVGAttr("stdDeviation")}} 属性の（おそらく自動的に計算された）Y 成分にに対応します。
+  - : {{domxref("SVGAnimatedNumber")}} で、この要素の {{SVGAttr("stdDeviation")}} 属性の（おそらく自動的に計算された）Y 成分に対応します。
 - {{domxref("SVGFEDropShadowElement.width")}} {{ReadOnlyInline}}
   - : {{domxref("SVGAnimatedLength")}} で、この要素の {{SVGAttr("width")}} 属性に対応します。
 - {{domxref("SVGFEDropShadowElement.x")}} {{ReadOnlyInline}}
