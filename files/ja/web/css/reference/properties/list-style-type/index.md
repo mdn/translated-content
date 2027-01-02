@@ -1,11 +1,12 @@
 ---
-title: list-style-type
+title: "`list-style-type` プロパティ"
+short-title: list-style-type
 slug: Web/CSS/Reference/Properties/list-style-type
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: c2375c58cf5a6f0fd7053f3cee7cba8bd88a2bbe
 ---
 
-**`list-style-type`** は [CSS](/ja/docs/Web/CSS) のプロパティで、リストアイテム要素のマーカーを設定します (円、文字、独自のカウンタースタイルなど)。
+**`list-style-type`** は [CSS](/ja/docs/Web/CSS) のプロパティで、リストアイテム要素のマーカーを設定します（円、文字、独自のカウンタースタイルなど）。
 
 {{InteractiveExample("CSS デモ: list-style-type")}}
 
@@ -87,10 +88,6 @@ hr {
 }
 ```
 
-マーカーは [`currentColor`](/ja/docs/Web/CSS/Reference/Values/color_value#currentcolor_キーワード)となり、適用先の要素の[色](/ja/docs/Web/CSS/Reference/Values/color_value)の計算値と同じになります。
-
-わずかな要素 ({{HTMLElement("li")}} と {{HTMLElement("summary")}}) だけが既定で `display: list-item` の値を持っています。しかし、 `list-style-type` プロパティは {{cssxref("display")}} の値が `list-item` に設定されているあらゆる要素に適用することができます。さらに、このプロパティは継承されるので、親要素（普通は {{HTMLElement("ol")}} または {{HTMLElement("ul")}}）に設定することですべてのリストアイテムに適用することができます。
-
 ## 構文
 
 ```css
@@ -143,7 +140,7 @@ list-style-type: unset;
 - `none`
   - : マーカーは表示されません。
 - `disc`
-  - : 塗りつぶされた円形です (既定値)。
+  - : 塗りつぶされた円形です（デフォルト値）。
 - `circle`
   - : 中空円です。
 - `square`
@@ -262,11 +259,56 @@ Mozilla (Firefox) は、いくつかの定義済みの型に `-moz-` 接頭辞�
 - `hangul-consonant`: `-moz-hangul-consonant`
 - `urdu`: `-moz-urdu`
 
-[ブラウザーの互換性](#ブラウザーの互換性)で、どのブラウザーがどの拡張機能に対応しているかを確認してください。
+[ブラウザーの互換性](#ブラウザーの互換性)の節で、どのブラウザーがどの拡張に対応しているかを確認してください。
+
+## 解説
+
+`list-style-type` プロパティは、リストアイテム要素のマーカー（円、文字、独自のカウンタースタイルなど）を設定します。マーカーは [`currentColor`](/ja/docs/Web/CSS/Reference/Values/color_value#currentcolor_キーワード)となり、適用先の要素の[色](/ja/docs/Web/CSS/Reference/Values/color_value)の計算値と同じになります。
+
+わずかな要素 ({{HTMLElement("li")}} と {{HTMLElement("summary")}}) だけが、デフォルトで `display: list-item` の値を持っています。しかし、`list-style-type` プロパティは、{{cssxref("display")}} の値が `list-item` に設定されているあらゆる要素に適用できます。
+
+### リストスタイルの継承
+
+`list-style-type` は継承されるため、親要素（通常は {{HTMLElement("ol")}} または {{HTMLElement("ul")}}）に設定すると、そのリストアイテムへ適用できます。ただし、ユーザーエージェントのスタイルシートは `<ul>`、`<ol>`、{{HTMLElement("menu")}} 要素に `list-style-type` を設定するため、入れ子のリストでは祖先リストの値を継承せず、これらのデフォルト値を使用します。入れ子のリストでこの値を継承させるには、入れ子のリスト要素に `list-style-type: inherit` を設定します。
+
+例えば、次の場合を考えます。
+
+```html live-sample___list-style-inherit
+<ul>
+  <li>1 番目</li>
+  <li>2 番目</li>
+  <li>
+    3 番目
+    <ul>
+      <li>4 番目</li>
+      <li>5 番目</li>
+      <li>6 番目</li>
+    </ul>
+  </li>
+</ul>
+```
+
+外側のリストに独自のスタイルを設定します。
+
+```css live-sample___list-style-inherit
+body > ul {
+  list-style-type: square;
+}
+```
+
+内側のリストは、`inherit` を設定しない限り、この独自スタイルを継承しません。
+
+```css live-sample___list-style-inherit
+ul ul {
+  list-style-type: inherit;
+}
+```
+
+{{embedlivesample("list-style-inherit", "100%", "200")}}
 
 ## アクセシビリティ
 
-Safari は、 `list-style-type` の値が `none` である場合、順序付きまたは順序なしのリストをアクセシビリティツリー内のリストとして認識しません。この問題は、リストの開始タグに `role="list"` を追加することで解決できます。この問題と潜在的な回避策についての詳細は、 [`list-style`](/ja/docs/Web/CSS/Reference/Properties/list-style#アクセシビリティ)を参照してください。
+Safari は、`list-style-type` の値が `none` の場合、順序付きリストや順序なしリストをアクセシビリティツリーでリストとして認識しません。リストの開始タグに `role="list"` を追加すると解決できます。詳細と考えられる回避策については、[`list-style`](/ja/docs/Web/CSS/Reference/Properties/list-style#アクセシビリティ)を参照してください。
 
 ## 公式定義
 
