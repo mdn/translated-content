@@ -1,8 +1,9 @@
 ---
-title: transition-timing-function
+title: "`transition-timing-function` プロパティ"
+short-title: transition-timing-function
 slug: Web/CSS/Reference/Properties/transition-timing-function
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 5d20ba73fde9de229a91dbdabe3be20966e95a65
 ---
 
 **`transition-timing-function`** は [CSS](/ja/docs/Web/CSS) のプロパティで、[トランジション効果](/ja/docs/Web/CSS/Guides/Transitions/Using)の影響を受ける CSS プロパティにおいて、中間状態の値を算出する方法を設定するために使用されます。
@@ -130,9 +131,9 @@ transition-timing-function: unset;
 
 ## アクセシビリティ
 
-アニメーションは、ユーザーがどのようなアクションを期待されているのかを理解するためのガイド、ユーザーインターフェイス内の関係性の表示、どのようなアクションが発生したのかをユーザーに通知するなど、役に立つことがあります。アニメーションは、認知的な負荷を軽減し、変化に気づかないことを防ぎ、空間的な関係をよりよく思い出すことに役立ちます。しかし、アニメーションの中には、注意欠陥多動性障害 (ADHD) の人の認知に問題が発生するものや、前庭障害、てんかん、片頭痛、視覚的刺激への過敏性の引き金となるような動きをするものもあります。
+アニメーションは、ユーザーがどのような操作が求められているかを理解するためのガイド、ユーザーインターフェイス内の関係性の表示、どの操作が発生したかをユーザーに通知するなど、役立つことがあります。アニメーションは、認知的負荷を軽減し、変化に気づかないことを防ぎ、空間的関係をよりよく思い出すのに役立ちます。しかし、アニメーションの中には、注意欠陥・多動性障害 (ADHD) などの認知上の課題を抱える人々に問題となるものや、前庭障害、てんかん、片頭痛、視覚的刺激への過敏性の引き金となる動きを伴うものがあります。
 
-アニメーションを一時停止または無効にする機能を提供するとともに、[動きの縮減メディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)（または同等の[ユーザーエージェントクライアントヒント](/ja/docs/Web/HTTP/Guides/Client_hints#ユーザーエージェントクライアントヒント)である {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}}）を使用して、アニメーションを減らすことを希望するユーザーにも快適な利用環境を提供することを検討してください。
+アニメーションを一時停止または無効にする仕組みを用意することを検討するとともに、[動きを抑制するメディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)（または同等の[ユーザーエージェントクライアントヒント](/ja/docs/Web/HTTP/Guides/Client_hints#ユーザーエージェントクライアントヒント)である {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}}）を使用し、アニメーションを減らしたいユーザー向けの代替エクスペリエンスを提供することを検討してください。
 
 ## 公式定義
 

@@ -2,7 +2,7 @@
 title: ウェブアニメーション API
 slug: Web/API/Web_Animations_API
 l10n:
-  sourceCommit: 8a10694edf44bde124fa8f18af65651855f632dc
+  sourceCommit: 5d20ba73fde9de229a91dbdabe3be20966e95a65
 ---
 
 {{DefaultAPISidebar("Web Animations")}}
@@ -15,9 +15,9 @@ l10n:
 
 ### アクセシビリティ
 
-点滅したりフラッシュしたりするアニメーションは、注意欠陥・多動性障害（ADHD）などの認知上の課題を抱える人々にとって問題となる場合があります。また、特定の種類の動きは、前庭障碍、てんかん、片頭痛、視覚的刺激への過敏性の引き金となる可能性があります。
+点滅したりフラッシュしたりするアニメーションは、注意欠陥・多動性障害 (ADHD) などの認知上の課題を抱える人々にとって問題となる場合があります。また、特定の種類の動きが、前庭障害、てんかん、片頭痛、視覚的刺激への過敏性の引き金になることがあります。
 
-アニメーションを一時停止または無効にする仕組みを提供することを検討するとともに、[動き抑制メディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)（または同等の[ユーザーエージェントクライアントヒント](/ja/docs/Web/HTTP/Guides/Client_hints#ユーザーエージェントクライアントヒント) である {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}}）を活用し、アニメーションを好まないことを表したユーザーに対して、適切な体験を生成することを検討してください。
+アニメーションを一時停止または無効にする仕組みを用意することを検討するとともに、[動きを抑制するメディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)（または同等の[ユーザーエージェントクライアントヒント](/ja/docs/Web/HTTP/Guides/Client_hints#ユーザーエージェントクライアントヒント)である {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}}）を使用し、アニメーションのない体験を希望するユーザー向けの代替エクスペリエンスを提供することを検討してください。
 
 - [Designing Safer Web Animation For Motion Sensitivity · An A List Apart Article](https://alistapart.com/article/designing-safer-web-animation-for-motion-sensitivity/)
 - [An Introduction to the Reduced Motion Media Query | CSS-Tricks](https://css-tricks.com/introduction-reduced-motion-media-query/)

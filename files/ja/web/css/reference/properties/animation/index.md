@@ -3,10 +3,10 @@ title: "`animation` プロパティ"
 short-title: animation
 slug: Web/CSS/Reference/Properties/animation
 l10n:
-  sourceCommit: 4aba58b4ad2745a73054f60b6d649d8e29b7b44d
+  sourceCommit: 5d20ba73fde9de229a91dbdabe3be20966e95a65
 ---
 
-**`animation`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、スタイル間のアニメーションを適用します。これは {{cssxref("animation-name")}}, {{cssxref("animation-duration")}}, {{cssxref("animation-timing-function")}}, {{cssxref("animation-delay")}}, {{cssxref("animation-iteration-count")}}, {{cssxref("animation-direction")}}, {{cssxref("animation-fill-mode")}}, {{cssxref("animation-play-state")}}, {{cssxref("animation-timeline")}} の一括指定です。
+**`animation`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、複数のスタイル間のアニメーションを適用します。これは {{cssxref("animation-name")}}, {{cssxref("animation-duration")}}, {{cssxref("animation-timing-function")}}, {{cssxref("animation-delay")}}, {{cssxref("animation-iteration-count")}}, {{cssxref("animation-direction")}}, {{cssxref("animation-fill-mode")}}, {{cssxref("animation-play-state")}}, {{cssxref("animation-timeline")}} の一括指定です。
 
 {{InteractiveExample("CSS デモ: animation")}}
 
@@ -159,7 +159,7 @@ animation:
 
 点滅を伴うアニメーションは、注意欠陥・多動性障害 (ADHD) などの認知上の課題を抱える人々にとって問題となる場合があります。加えて、特定の種類の動きが、前庭障害、てんかん、片頭痛、視覚的刺激への過敏性の引き金になることもあります。
 
-アニメーションを停止または無効にする方法を用意することを検討してください。また、[動きを縮小するメディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)を使って、アニメーションの少ない表示を希望するユーザーに配慮することも検討してください。
+アニメーションを停止または無効にする方法を用意することを検討してください。また、[動きを縮小するメディアクエリー](/ja/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)を使用し、アニメーションを減らした表示を希望するユーザー向けの代替表示を提供することも検討してください。
 
 - [Designing Safer Web Animation For Motion Sensitivity](https://alistapart.com/article/designing-safer-web-animation-for-motion-sensitivity/) via A List Apart (2015)
 - [An Introduction to the Reduced Motion Media Query](https://css-tricks.com/introduction-reduced-motion-media-query/) via CSS-Tricks (2017)
