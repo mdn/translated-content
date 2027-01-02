@@ -1,14 +1,14 @@
 ---
 title: browser_action
 slug: Mozilla/Add-ons/WebExtensions/manifest.json/browser_action
+l10n:
+  sourceCommit: f99d00a1c3697e26a679925954e26564e7e79b98
 ---
-
-{{AddonSidebar}}
 
 <table class="fullwidth-table standard-table">
   <tbody>
     <tr>
-      <th scope="row" style="width: 30%">型</th>
+      <th scope="row">型</th>
       <td><code>Object</code></td>
     </tr>
     <tr>
@@ -16,11 +16,14 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/browser_action
       <td>いいえ</td>
     </tr>
     <tr>
+      <th scope="row">マニフェストバージョン</th>
+      <td>2</td>
+    </tr>
+    <tr>
       <th scope="row">例</th>
       <td>
-        <pre class="brush: json no-line-numbers notranslate">
+        <pre class="brush: json">
 "browser_action": {
-  "browser_style": true,
   "default_icon": {
     "16": "button/geo-16.png",
     "32": "button/geo-32.png"
@@ -43,253 +46,139 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/browser_action
   </tbody>
 </table>
 
-browser action はあなたのブラウザーのツールバーに拡張機能のボタンを追加します。ボタンはアイコンと、オプションで HTML、CSS と JavaScript を使用した、ポップアップコンテンツを使用できます。
+ブラウザーアクションは、ブラウザーのツールバーに拡張機能が追加するボタンです。ボタンにはアイコンがあり、HTML、CSS、JavaScript を使用して指定したコンテンツを表示するポップアップをオプションで設定することができます。
 
-ポップアップを提供する場合は、ユーザーがボタンをクリックしたときポップアップが開かれ、ポップアップで実行されている JavaScript は、ユーザーの実行を処理できます。ポップアップを提供しない場合、ユーザーがボタンをクリックすると、クリックイベントが拡張機能の[バックグラウンドスクリプト](/ja/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#background_scripts)に送信されます。
+このキーは、マニフェスト V3 拡張機能では [`action`](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) に置き換えられました。
 
-You can also create and manipulate browser actions programmatically using the [browserAction API](/ja/docs/Mozilla/Add-ons/WebExtensions/API/browserAction).
+拡張機能にブラウザーのツールバーのボタンを含めるには、このキーを指定しなければなりません。指定すると、{{WebExtAPIRef("browserAction")}} API を使用してプログラムからボタンを操作することができます。
+
+ポップアップを指定した場合、ユーザーがボタンをクリックするとポップアップが開き、ポップアップで実行される JavaScript がユーザーとの対話を処理できます。ポップアップを指定しない場合、ユーザーがボタンをクリックすると、拡張機能の[バックグラウンドスクリプト](/ja/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#background_scripts)にクリックイベントが送られます。
 
 ## 構文
 
-The `browser_action` key is an object that may have any of the following properties, all optional:
+`browser_action` キーはオブジェクトで、次に示す任意のプロパティを持つことができます。すべて省略可能です。
 
-<table class="fullwidth-table standard-table">
-  <thead>
-    <tr>
-      <th scope="col">名前</th>
-      <th scope="col">型</th>
-      <th scope="col">説明</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>browser_style</code></td>
-      <td><code>Boolean</code></td>
-      <td>
-        <div>New in Firefox 48</div>
-        <p>Optional, defaulting to <code>false</code>.</p>
-        <p>
-          Use this to include a stylesheet in your popup that will make it look
-          consistent with the browser's UI and with other extensions that use
-          the <code>browser_style</code> property. Although this key defaults to
-          <code>false</code>, it's recommended that you include it and set it to
-          <code>true</code>.
-        </p>
-        <p>
-          In Firefox, the stylesheet can be seen at
-          chrome://browser/content/extension.css, or
-          chrome://browser/content/extension-mac.css on OS X.
-        </p>
-        <p>
-          The
-          <a href="https://firefoxux.github.io/StyleGuide/#/controls"
-            >Firefox Style Guide</a
-          >
-          describes the classes you can apply to elements in the popup in order
-          to get particular styles.
-        </p>
-        <p>
-          The
-          <a
-            href="https://github.com/mdn/webextensions-examples/tree/master/latest-download"
-            >latest-download</a
-          >
-          example extension uses <code>browser_style</code> in its popup.
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td><code>default_area</code></td>
-      <td><code>String</code></td>
-      <td>
-        <div>New in Firefox 54</div>
-        <p>
-          Defines the part of the browser in which the button is initially
-          placed. This is a string that may take one of four values:
-        </p>
-        <ul>
-          <li>
-            "navbar": the button is placed in the main browser toolbar,
-            alongside the URL bar.
-          </li>
-          <li>"menupanel": the button is placed in a popup panel.</li>
-          <li>
-            "tabstrip": the button is placed in the toolbar that contains
-            browser tabs.
-          </li>
-          <li>
-            "personaltoolbar": the button is placed in the bookmarks toolbar.
-          </li>
-        </ul>
-        <p>This property is only supported in Firefox.</p>
-        <p>This property is optional, and defaults to "navbar".</p>
-        <p>
-          An extension can't change the location of the button after it has been
-          installed, but the user may be able to move the button using the
-          browser's built-in UI customization mechanism.
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td><code>default_icon</code></td>
-      <td><code>Object</code> or <code>String</code></td>
-      <td>
-        <p>
-          Use this to specify one or more icons for the browser action. The icon
-          is shown in the browser toolbar 既定では.
-        </p>
-        <p>
-          Icons are specified as URLs relative to the manifest.json file itself.
-        </p>
-        <p>You can specify a single icon file by supplying a string here:</p>
-        <pre class="brush: json no-line-numbers notranslate">
-"default_icon": "path/to/geo.svg"</pre
-        >
-        <p>
-          To specify multiple icons in different sizes, specify an object here.
-          The name of each property is the icon's height in pixels, and must be
-          convertible to an integer. The value is the URL. 例えば、:
-        </p>
-        <pre class="brush: json no-line-numbers notranslate">
+- [`browser_style`](/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles) {{optional_inline}} {{deprecated_inline}}
+  - : `Boolean`。省略可能で、デフォルトは `false`。
+
+    > [!WARNING]
+    > `browser_style` を true に設定しないでください。Firefox 118 以降、マニフェスト V3 では対応していません。[`browser_style` のマニフェスト V3 移行](/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles#manifest_v3_migration)を参照してください。
+
+    Firefox では、スタイルシートを `chrome://browser/content/extension.css` または macOS の `chrome://browser/content/extension-mac.css` で確認できます。寸法を設定する場合、このスタイルシートが `box-sizing: border-box` を設定することに注意してください ([box-sizing](/ja/docs/Web/CSS/Reference/Properties/box-sizing) を参照)。
+
+    [ブラウザースタイル](/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles)では、ポップアップ内の要素に特定のスタイルを適用するためのクラスについて説明しています。[latest-download](https://github.com/mdn/webextensions-examples/tree/main/latest-download) のサンプル拡張機能は、ポップアップで `browser_style` を使用しています。
+
+    > [!NOTE]
+    > `browser_style` を `true` に設定すると、拡張機能のポップアップやサイドバーコンテンツ内のテキストをユーザーが選択できなくなります。これは通常の動作です。ブラウザーの UI 部分を選択することはできません。ただし、次の 2 通りの方法でこの制限を回避し、テキストを選択できるようにできます。
+    >
+    > 1. `browser_style` を `false` に設定します。
+    > 2. サイドバーまたはポップアップの HTML の body 要素に CSS を適用し、`-moz-user-select` を `all` または `text` に設定してテキスト選択を許可します。
+
+- `default_area` {{optional_inline}}
+  - : `String`。ボタンを最初に配置するブラウザー内の部分を定義します。この文字列は、次の 4 つの値のいずれかを取ることができます。
+    - `"navbar"`: ボタンをアドレスバーと並んで、ブラウザーのメインツールバーに配置します。
+    - `"menupanel"`: ボタンをポップアップパネルに配置します。
+    - `"tabstrip"`: ボタンをブラウザータブを含むツールバーに配置します。
+    - `"personaltoolbar"`: ボタンをブックマークツールバーに配置します。
+
+    このプロパティは Firefox でのみ対応しています。省略可能で、デフォルトは `"menupanel"` です。Firefox は拡張機能の `default_area` 設定を記憶するため、拡張機能をアンインストールして再インストールしても設定が保持されます。ブラウザーに新しい値を認識させるには、拡張機能の ID を変更しなければなりません。拡張機能はインストール後にボタンの位置を変更できませんが、ユーザーはブラウザーに組み込まれた UI のカスタマイズ機能を使用してボタンを移動できます。
+
+- `default_icon` {{optional_inline}}
+  - : `Object` または `String`。ブラウザーアクションのアイコンを 1 個以上指定します。デフォルトでは、アイコンはブラウザーのツールバーに表示されます。アイコンは、manifest.json ファイル自体からの相対 URL として指定します。
+
+    次のように文字列を指定して、アイコンファイルを 1 個指定できます。
+
+    ```json
+    "default_icon": "path/to/geo.svg"
+    ```
+
+    さまざまなサイズのアイコンを複数指定するには、オブジェクトを指定します。各プロパティの名前はアイコンの高さ (ピクセル数) で、整数に変換できる必要があります。値は URL です。例:
+
+    ```json
     "default_icon": {
       "16": "path/to/geo-16.png",
       "32": "path/to/geo-32.png"
-    }</pre
-        >
-        <p>
-          See
-          <a
-            href="/ja/Add-ons/WebExtensions/manifest.json/browser_action#Choosing_icon_sizes"
-            >Choosing icon sizes</a
-          >
-          for more guidance on this.
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td><code>default_popup</code></td>
-      <td><code>String</code></td>
-      <td>
-        <p>
-          The path to an HTML file containing the specification of the popup.
-        </p>
-        <p>
-          The HTML file may include CSS and JavaScript files using
-          <code><a href="/ja/docs/Web/HTML/Reference/Elements/link">&#x3C;link></a></code>
-          and
-          <code
-            ><a href="/ja/docs/Web/HTML/Reference/Elements/script">&#x3C;script></a></code
-          >
-          elements, just like a normal web page.
-        </p>
-        <p>
-          Unlike a normal web page, JavaScript running in the popup can access
-          all the
-          <a href="/ja/Add-ons/WebExtensions/API">WebExtension APIs</a>
-          (subject, of course, to the extension having the appropriate
-          <a
-            href="/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions"
-            >permissions</a
-          >).
-        </p>
-        <p>
-          これは<a
-            href="/ja/Add-ons/WebExtensions/Internationalization#Internationalizing_manifest.json"
-            >ローカライズ可能なプロパティ</a
-          >です。
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td><code>default_title</code></td>
-      <td><code>String</code></td>
-      <td>
-        <p>
-          Tooltip for the button, displayed when the user moves their mouse over
-          it. If the button is added to the browser's menu panel, this is also
-          shown under the app icon.
-        </p>
-        <p>
-          これは<a
-            href="/ja/Add-ons/WebExtensions/Internationalization#Internationalizing_manifest.json"
-            >ローカライズ可能なプロパティ</a
-          >です。
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td><code>theme_icons</code></td>
-      <td><code>Array</code></td>
-      <td>
-        <p>
-          This property enables you to specify different icons for dark and
-          light themes.
-        </p>
-        <p>
-          If this property is present, it's an array containing at least one
-          <code>ThemeIcons</code> object. A <code>ThemeIcons</code> object
-          contains three properties, all mandatory:
-        </p>
-        <dl>
-          <dt><code>"dark"</code></dt>
-          <dd>
-            A URL pointing to an icon. This icon will be selected when themes
-            with dark text are active (e.g. Firefox's Light theme, and the
-            Default theme if no default_icon is specified).
-          </dd>
-          <dt><code>"light"</code></dt>
-          <dd>
-            A URL pointing to an icon. This icon will be selected when themes
-            with light text are active (e.g. Firefox's Dark theme).
-          </dd>
-          <dt><code>"size"</code></dt>
-          <dd>The size of the two icons in pixels.</dd>
-        </dl>
-        <p>
-          Icons are specified as URLs relative to the manifest.json file itself.
-        </p>
-        <p>
-          You need to supply an <code>ThemeIcons</code> in size 16 and one in
-          size 32 (for retina display).
-        </p>
-      </td>
-    </tr>
-  </tbody>
-</table>
+    }
+    ```
+
+    同じサイズのアイコンを複数指定することはできません。詳しくは[アイコンサイズの選択](#アイコンサイズを選ぶ)を参照してください。
+
+- `default_popup` {{optional_inline}}
+  - : `String`。ポップアップの仕様を含む HTML ファイルへのパスです。
+
+    HTML ファイルには、通常のウェブページと同様に、`<link>` 要素や `<script>` 要素を使用して CSS ファイルや JavaScript ファイルを含めることができます。ただし、`<script>` 要素には、ファイルを読み込むための `src` 属性を指定しなければなりません。埋め込みコードを持つ `<script>` は使用しないでください。混乱を招くコンテンツセキュリティポリシーエラーが発生します。
+
+    通常のウェブページとは異なり、ポップアップで実行される JavaScript は、すべての [WebExtension API](/ja/docs/Mozilla/Add-ons/WebExtensions/API) にアクセスできます。ただし、拡張機能に適切な[権限](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions)がある場合に限ります。これは[ローカライズ可能なプロパティ](/ja/docs/Mozilla/Add-ons/WebExtensions/Internationalization#internationalizing_manifest.json)です。
+
+- `default_title` {{optional_inline}}
+  - : `String`。ボタンのツールチップで、ユーザーがマウスカーソルをボタンの上に移動したときに表示されます。ボタンをブラウザーのメニューパネルに追加した場合は、アプリアイコンの下にも表示されます。これは[ローカライズ可能なプロパティ](/ja/docs/Mozilla/Add-ons/WebExtensions/Internationalization#internationalizing_manifest.json)です。
+
+- `theme_icons` {{optional_inline}}
+  - : `Array`。Firefox がテーマで使用されている文字がダークかライトかを検出した場合に、それぞれ異なるアイコンを指定できます。指定すると、少なくとも 1 個の `ThemeIcons` オブジェクトを含む配列になります。`ThemeIcons` オブジェクトには、次の 3 個の必須プロパティがあります。
+    - `"dark"`
+      - : アイコンを指す URL です。このアイコンは、ダークテキストを使用するテーマ (Firefox Light テーマなど) が有効な場合、および `default_icon` が指定されていない場合のデフォルトテーマで表示されます。
+    - `"light"`
+      - : アイコンを指す URL です。このアイコンは、ライトテキストを使用するテーマ (Firefox Dark テーマなど) が有効な場合に表示されます。
+    - `"size"`
+      - : 2 個のアイコンのサイズ (ピクセル数) です。
+
+    アイコンは manifest.json ファイルからの相対 URL として指定します。16x16 のアイコンと、32x32 (Retina ディスプレイ用) のアイコンを指定してください。
+
+    > [!NOTE]
+    > また、`default_icon` に SVG アイコンを指定し、`prefers-color-scheme` に対するメディアクエリーを使用して、ライトテーマとダークテーマでアイコンを更新することもできます。例:
+    >
+    > ```css
+    > #outside {
+    >   fill: black;
+    > }
+    > #inside {
+    >   fill: red;
+    > }
+    > @media (prefers-color-scheme: dark) {
+    >   #outside {
+    >     fill: white;
+    >   }
+    >   #inside {
+    >     fill: black;
+    >   }
+    > }
+    > ```
+    >
+    > 詳しくは、[themed-icons](https://github.com/mdn/webextensions-examples/tree/main/themed-icons) の例を参照してください。
 
 ## アイコンサイズを選ぶ
 
-The browser action's icon may need to be displayed in different sizes in different contexts:
+ブラウザーアクションのアイコンは、状況によって異なるサイズで表示される必要があります。
 
-- The icon is displayed 既定では in the browser toolbar, but the user can move it into the browser's menu panel (the panel that opens when the user clicks the "hamburger" icon). The icon in the toolbar is smaller than the icon in the menu panel.
-- On a high-density display like a Retina screen, icons needs to be twice as big.
+- アイコンはブラウザーのツールバーに表示されます。Firefox の古いバージョンでは、アイコンをブラウザーのメニューパネル (ユーザーが「ハンバーガー」アイコンをクリックすると開くパネル) に配置するオプションがありました。そのバージョンの Firefox では、メニューパネルのアイコンはツールバーのアイコンより大きく表示されました。
+- Retina スクリーンなどの高密度ディスプレイでは、アイコンを 2 倍の大きさにする必要があります。
 
-If the browser can't find an icon of the right size in a given situation, it will pick the best match and scale it. Scaling may make the icon appear blurry, so it's important to choose icon sizes carefully.
+特定の状況でブラウザーが適切なサイズのアイコンを見つけられない場合は、最も近いアイコンを選択して拡大または縮小します。拡大または縮小するとアイコンがぼやけることがあるため、アイコンサイズは慎重に選択してください。
 
-There are two main approaches to this. You can supply a single icon as an SVG file, and it will be scaled correctly:
+主な方法は 2 つあります。単一のアイコンを SVG ファイルとして指定すると、正しく拡大縮小されます。
 
 ```json
 "default_icon": "path/to/geo.svg"
 ```
 
-Alternatively, you can supply several icons in different sizes, and the browser will pick the best match.
+または、さまざまなサイズのアイコンを複数指定することもできます。その場合、ブラウザーが最も適切なアイコンを選択します。
 
-In Firefox:
+Firefox では、次のとおりです。
 
-- The default height and width for icons in the toolbar is 16 \* [`window.devicePixelRatio`](/ja/docs/Web/API/Window/devicePixelRatio).
-- The default height and width for icons in the menu panel is 32 \* [`window.devicePixelRatio`](/ja/docs/Web/API/Window/devicePixelRatio).
+- ツールバーのアイコンのデフォルトの高さと幅は、16 × [`window.devicePixelRatio`](/ja/docs/Web/API/Window/devicePixelRatio)です。
+- メニューパネルのアイコンのデフォルトの高さと幅は、32 × [`window.devicePixelRatio`](/ja/docs/Web/API/Window/devicePixelRatio)です。
 
-So you can specify icons that match exactly, on both normal and Retina displays, by supplying three icon files, and specifying them like this:
+したがって、通常のディスプレイと Retina ディスプレイの両方で正確に一致するアイコンを指定するには、次のように 3 個のアイコンファイルを指定します。
 
 ```json
-    "default_icon": {
-      "16": "path/to/geo-16.png",
-      "32": "path/to/geo-32.png",
-      "64": "path/to/geo-64.png"
-    }
+"default_icon": {
+  "16": "path/to/geo-16.png",
+  "32": "path/to/geo-32.png",
+  "64": "path/to/geo-64.png"
+}
 ```
 
-If Firefox can't find an exact match for the size it wants, then it will pick the smallest icon specified that's bigger than the ideal size. If all icons are smaller than the ideal size, it will pick the biggest icon specified.
+Firefox が要求されたサイズに完全一致するアイコンを見つけられない場合は、指定されたアイコンのうち理想サイズより大きい最小のアイコンを選択します。すべてのアイコンが理想サイズより小さい場合は、指定された最大のアイコンを選択します。
 
 ## 例
 
@@ -302,9 +191,11 @@ If Firefox can't find an exact match for the size it wants, then it will pick th
 }
 ```
 
-A browser action with just an icon, specified in 2 different sizes. The extension's background scripts can receive click events when the user clicks the icon using code like this:
+アイコンだけを 2 つの異なるサイズで指定したブラウザーアクションです。ユーザーがアイコンをクリックすると、拡張機能のバックグラウンドスクリプトで次のようなコードを使用してクリックイベントを受け取ることができます。
 
-browser.browseAction.onClicked.addListener(handleClick);
+```js
+browser.browserAction.onClicked.addListener(handleClick);
+```
 
 ```json
 "browser_action": {
@@ -317,10 +208,16 @@ browser.browseAction.onClicked.addListener(handleClick);
 }
 ```
 
-A browser action with an icon, a title, and a popup. The popup will be shown when the user clicks the button.
+アイコン、タイトル、ポップアップを持つブラウザーアクションです。ユーザーがボタンをクリックするとポップアップが表示されます。
 
-For a simple, but complete, extension that uses a browser action, see the [walkthrough tutorial](/ja/docs/Mozilla/Add-ons/WebExtensions/Your_second_WebExtension).
+ブラウザーアクションを使用するシンプルかつ完全な拡張機能については、[チュートリアル](/ja/docs/Mozilla/Add-ons/WebExtensions/Your_second_WebExtension)を参照してください。
 
 ## ブラウザーの互換性
 
 {{Compat}}
+
+## 関連情報
+
+- [`page_action`](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/page_action)
+- [`sidebar_action`](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/sidebar_action)
+- [ブラウザーのスタイル](/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles)
