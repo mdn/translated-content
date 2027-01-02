@@ -7,7 +7,7 @@ slug: Web/JavaScript/Reference/Statements/const
 
 ## Resumen
 
-Las variables constantes presentan un **ámbito de bloque** ([block](/es/docs/Web/JavaScript/Reference/Statements/block) scope) tal y como lo hacen las variables definidas usando la instrucción [let](/es/docs/Web/JavaScript/Reference/Statements/let), con la particularidad de que el valor de una constante no puede cambiarse a través de la reasignación. Las constantes **no se pueden redeclarar**.
+El identificador: const (constante), presenta un **ámbito de bloque** ([block](/es/docs/Web/JavaScript/Reference/Statements/block) scope) tal y como lo hacen las variables definidas usando la instrucción [let](/es/docs/Web/JavaScript/Reference/Statements/let), con la particularidad de que el valor de una constante no puede cambiarse a través de la reasignación. Las constantes **no se pueden redeclarar**.
 
 > [!WARNING]
 > La **redeclaración** de la misma variable bajo un mismo [ámbito léxico](https://www.ecma-international.org/ecma-262/6.0/#sec-lexical-environments) terminaría en un error de tipo [`SyntaxError`](/es/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError). Esto también es **extensible** si usamos `var` dentro del ámbito léxico. Esto nos salvaguarda de redeclarar una variable accidentalmente y que no era posible solo con `var.`
