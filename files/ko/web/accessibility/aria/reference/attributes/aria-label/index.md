@@ -6,13 +6,13 @@ l10n:
   sourceCommit: 5f2a755c4fa7d126f85b56fbca90b15c5f039eff
 ---
 
-`aria-label` 속성은 요소의 역할이 [이름 지정을 금지](#associated_roles)하지 않는 한, 요소의 이름으로 사용할 수 있는 문자열 값을 정의합니다.
+`aria-label` 속성은 요소의 역할이 [이름 지정을 금지](#관련_역할)하지 않는 한, 요소의 이름으로 사용할 수 있는 문자열 값을 정의합니다.
 
 ## 설명
 
 때때로 요소의 기본 [접근 가능한 이름](/ko/docs/Glossary/Accessible_name)이 없거나, 접근 가능한 이름이 요소의 내용을 정확하게 설명하지 못하고, 객체에 의미를 부여할 수 있는 보이는 DOM 콘텐츠도 없는 경우가 있습니다. 이러한 요소의 흔한 예는 텍스트 없이 SVG 아이콘만 포함된 버튼입니다.
 
-요소가 [금지된 목록](#associated_roles)에 속하지 않고 접근 가능한 이름이 없거나 접근 가능한 이름이 부정확하며, [`aria-labelledby`](/ko/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) 속성을 통해 참조할 수 있는 DOM의 보이는 콘텐츠도 없는 경우, `aria-label` 속성을 사용하여 해당 상호작용 요소에 레이블이 될 문자열을 정의할 수 있습니다. 이렇게 하면 요소에 접근 가능한 이름이 제공됩니다.
+요소가 [금지된 목록](#관련_역할)에 속하지 않고 접근 가능한 이름이 없거나 접근 가능한 이름이 부정확하며, [`aria-labelledby`](/ko/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) 속성을 통해 참조할 수 있는 DOM의 보이는 콘텐츠도 없는 경우, `aria-label` 속성을 사용하여 해당 상호작용 요소에 레이블이 될 문자열을 정의할 수 있습니다. 이렇게 하면 요소에 접근 가능한 이름이 제공됩니다.
 
 아래 코드는 `<button>` 요소에 접근 가능한 이름을 제공하기 위해 `aria-label` 속성을 사용하는 방법의 예시를 보여줍니다. 이 예시의 버튼은 SVG 그래픽만 포함하고 텍스트 콘텐츠가 없으므로, 스크린 리더 사용자가 그 기능(이 경우 "Close")을 이해하기 위해 `aria-label`이 필수적입니다.
 
@@ -109,4 +109,4 @@ document.querySelector("button").addEventListener("click", () => {
 - {{HTMLElement('label')}} 요소
 - [`aria-description`](/ko/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-description)
 - [`aria-labelledby`](/ko/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
-- [접근성을 높이기 위한 HTML 랜드마크 역할 사용하기](/ko/blog/aria-accessibility-html-landmark-roles/) — MDN 블로그 (2023)
+- [접근성을 높이기 위한 HTML 랜드마크 역할 사용하기](/en-US/blog/aria-accessibility-html-landmark-roles/) — MDN 블로그 (2023)
