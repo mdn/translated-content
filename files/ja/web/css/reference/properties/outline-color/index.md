@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
 ---
 
-**`outline-color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の輪郭線の色を設定します。
+**`outline-color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の囲み線の色を設定します。
 
 {{InteractiveExample("CSS デモ: outline-color")}}
 
@@ -32,7 +32,7 @@ outline-color: currentColor;
 ```html interactive-example
 <section class="default-example" id="default-example">
   <div class="transition-all" id="example-element">
-    これは周囲に輪郭線があるボックスです。
+    これは周囲に囲み線があるボックスです。
   </div>
 </section>
 ```
@@ -67,19 +67,19 @@ outline-color: unset;
 ### 値
 
 - {{cssxref("&lt;color&gt;")}}
-  - : 輪郭線の色であり、`<color>` で指定します。
+  - : 囲み線の色であり、`<color>` で指定します。
 
 仕様書では、追加の値として `auto` も挙げられていますが、これは現在どのブラウザーも対応していません。実装された場合、 `auto` は [`currentColor`](/ja/docs/Web/CSS/Reference/Values/color_value#currentcolor_キーワード) に計算されます。ただし、{{cssxref("outline-style")}} が `auto` に設定されている場合は、[アクセントカラー](/ja/docs/Web/CSS/Reference/Properties/accent-color)に計算されます。
 
 ## 解説
 
-輪郭線は要素の周囲、 {{cssxref("border")}} の外側に描かれる線です。要素の境界線とは異なり、輪郭線は要素の枠の外側に描かれ、他のコンテンツと重複することがあります。一方、境界線はページのレイアウトに実際に影響を与え、他のどの要素とも (明示的に重複させない限り) 重複しないように合わせます。
+囲み線は要素の周囲、 {{cssxref("border")}} の外側に描かれる線です。要素の境界線とは異なり、囲み線は要素の枠の外側に描かれ、他のコンテンツと重複することがあります。一方、境界線はページのレイアウトに実際に影響を与え、他のどの要素とも (明示的に重複させない限り) 重複しないように合わせます。
 
-輪郭線の表示方法を定義する際は、一括指定プロパティの {{cssxref("outline")}} を使用したほうが普通は便利です。
+囲み線の表示方法を定義する際は、一括指定プロパティの {{cssxref("outline")}} を使用したほうが普通は便利です。
 
 ## アクセシビリティ
 
-独自の[フォーカススタイル](/ja/docs/Web/CSS/Reference/Selectors/:focus)を作成するときに、ふつう {{cssxref("outline")}} プロパティを調整します。輪郭線の色を変更するのであれば、輪郭線と、それが配置される部分の背景のコントラスト比が、弱視の人でも知覚できるよう高くなっているか確認することが重要です。
+独自の[フォーカススタイル](/ja/docs/Web/CSS/Reference/Selectors/:focus)を作成するときに、ふつう {{cssxref("outline")}} プロパティを調整します。囲み線の色を変更するのであれば、囲み線と、それが配置される部分の背景のコントラスト比が、弱視の人でも知覚できるよう高くなっているか確認することが重要です。
 
 色のコントラスト比は、テキスト及び背景色の明度の値を比較することで決定されます。現在の[ウェブコンテンツアクセシビリティガイドライン (Web Content Accessibility Guidelines, WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/) によれば、文字列コンテンツで 4.5:1 以上、見出しのような大きめの文字列で 3:1 以上のコントラスト比が求められています。大きめの文字列とは、[太字](/ja/docs/Web/CSS/Reference/Properties/font-weight)ならば 18.66px 以上、または 24px 以上と定義されています。
 
@@ -97,20 +97,20 @@ outline-color: unset;
 
 ## 例
 
-### 青い実線の輪郭線の設定
+### 青い実線の囲み線の設定
 
 #### HTML
 
 ```html live-sample___setting_a_solid_blue_outline
-<p>見ての通り、輪郭線は青です。</p>
+<p>見ての通り、囲み線は青です。</p>
 ```
 
 #### CSS
 
 ```css live-sample___setting_a_solid_blue_outline
 p {
-  outline: 2px solid; /* 輪郭線の幅と種類 */
-  outline-color: blue; /* 輪郭線を青にする */
+  outline: 2px solid; /* 囲み線の幅と種類 */
+  outline-color: blue; /* 囲み線を青にする */
   margin: 5px;
 }
 ```
