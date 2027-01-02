@@ -3,7 +3,7 @@ title: RegExp() コンストラクター
 short-title: RegExp()
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/RegExp
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`RegExp()`** コンストラクターは {{jsxref("RegExp")}} オブジェクトを生成します。
@@ -46,7 +46,7 @@ RegExp(pattern, flags)
 - `flags` {{optional_inline}}
   - : 指定された場合、 `flags` は追加するフラグを含む文字列です。または、`RegExp` オブジェクトが `pattern` に提供された場合は、`flags` の文字列はそのオブジェクトのフラグをすべて置き換えます（そして `lastIndex` は 0 にリセットされます）。
 
-    `flags` は以下の値を任意の組み合わせを含んだ文字列を指定することができます。
+    `flags` は以下の文字の任意の組み合わせを含む文字列で指定できます。
     - [`d` (indices)](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/hasIndices)
       - : 部分文字列の一致にインデックスを生成します。
     - [`g` (global)](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/global)
@@ -73,14 +73,14 @@ RegExp(pattern, flags)
 - `pattern.constructor === RegExp` （ふつうはサブクラスではないという意味）
 - `flags` が `undefined` である
 
-その他のすべての場合においては、`RegExp()` を呼び出す際に `new` を使用しても使用しなくても、新しい `RegExp` オブジェクトが作成されます。`pattern` が正規表現の場合、新しいオブジェクトの[ソース](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/source)は `pattern.source` になります。それ以外の場合は、`pattern` は[文字列に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)。`flags` 引数が `undefined` でない場合、新しいオブジェクトの [`flags`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/flags) は引数の値となり、そうでない場合、その `flags` は `pattern.flags` になります（`pattern` が正規表現の場合）。
+その他のすべての場合においては、`RegExp()` を呼び出す際に `new` を使用しても使用しなくても、新しい `RegExp` オブジェクトが作成されます。`pattern` が正規表現の場合、新しいオブジェクトの[ソース](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/source)は `pattern.source` になります。それ以外の場合は、`pattern` は文字列に[強制変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)。`flags` 引数が `undefined` でない場合、新しいオブジェクトの [`flags`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/flags) は引数の値となり、そうでない場合、その `flags` は `pattern.flags` になります（`pattern` が正規表現の場合）。
 
 ### 例外
 
 - {{jsxref("SyntaxError")}}
   - : 以下のいずれかの場合に発生します。
     - `pattern` が有効な正規表現として解釈できない場合
-    - `flags` に繰り返して使われた文字や、許可されている文字以外が含まれていた場合。
+    - `flags` に重複した文字や許可されていない文字が含まれていた場合。
 
 ## 例
 
@@ -125,7 +125,7 @@ order.match(new RegExp(`\\b(${breakfasts.join("|")})\\b`, "g"));
 
 ## 関連情報
 
-- [多くの現代的な `RegExp` 機能（`dotAll`、`sticky` フラグ、名前付きキャプチャグループなど）のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [多くの現代的な `RegExp` 機能（`dotAll`、`sticky` フラグ、名前付きキャプチャグループなど）のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)ガイド
 - {{jsxref("String.prototype.match()")}}
 - {{jsxref("String.prototype.replace()")}}

@@ -8,11 +8,11 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLFieldSetElement")}} retourne une chaîne de caractères représentant un message localisé décrivant les contraintes de validation que le contrôle {{HTMLElement("fieldset")}} ne satisfait pas (le cas échéant). Il s'agit de la chaîne vide, car les éléments `<fieldset>` ne sont pas candidats à la validation par contrainte ({{DOMxRef("HTMLFieldSetElement.willValidate")}} est `false`).
+La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLFieldSetElement")}} retourne une chaîne de caractères représentant un message localisé décrivant les contraintes de validation que le contrôle {{HTMLElement("fieldset")}} ne satisfait pas (le cas échéant). Il s'agit de la chaîne de caractères vide, car les éléments `<fieldset>` ne sont pas candidats à la validation par contrainte ({{DOMxRef("HTMLFieldSetElement.willValidate")}} est `false`).
 
 ## Valeur
 
-La chaîne vide, `""`.
+La chaîne de caractères vide, `""`.
 
 ## Spécifications
 

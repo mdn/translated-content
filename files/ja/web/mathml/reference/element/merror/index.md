@@ -1,39 +1,45 @@
 ---
 title: <merror>
 slug: Web/MathML/Reference/Element/merror
-original_slug: Web/MathML/Element/merror
+l10n:
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
-{{MathMLRef}}
-
-MathML `<merror>` 要素は、エラーメッセージとしてコンテンツを表示するために使用されます。Firefox でこのエラーメッセージは、典型的な XML エラーメッセージのようにレンダリングされます。MathML マークアップが間違っているか整形式でない XML のときに、このエラーがスロー**されない**ことに注意してください。`<merror>` とは何の関係もない、（MathML の XHTML 表記の場合に）依然として XML 解析エラーが発生します。
+**`<merror>`** は [MathML](/ja/docs/Web/MathML) の要素で、コンテンツをエラーメッセージとして表示するために使用します。この要素は、他の入力から MathML を生成するプログラムが構文エラーを報告するための標準的な方法を提供することを目的としています。
 
 ## 属性
 
-- class, id, style
-  - : [スタイルシート](/ja/docs/Web/CSS)と一緒に用いて提供されます。
-- href
-  - : 指定された URI へのハイパーリンクの設定に使用されます。
-- mathbackground
-  - : 背景色。`#rgb`、`#rrggbb`および[HTML 色名](/ja/docs/Web/CSS/Reference/Values/color_value#color_keywords)を使用できます。
-- mathcolor
-  - : 文字色と分数の線の色。`#rgb`、`#rrggbb`および[HTML 色名](/ja/docs/Web/CSS/Reference/Values/color_value#color_keywords)を使用できます。
+この要素は、[グローバル MathML 属性](/ja/docs/Web/MathML/Reference/Global_attributes)を受け入れます。
 
 ## 例
 
+次の例では、LaTeX のような入力の構文解析エラーを示すために `<merror>` を使用しています。
+
 ```html
-<math>
-  <merror>
-    <mrow>
-      <mtext> Division by zero: </mtext>
-      <mfrac>
-        <mn> 1 </mn>
-        <mn> 0 </mn>
-      </mfrac>
-    </mrow>
-  </merror>
+<math display="block">
+  <mfrac>
+    <merror>
+      <mtext>Syntax error: \frac{1}</mtext>
+    </merror>
+    <mn>3</mn>
+  </mfrac>
 </math>
 ```
+
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
+
+## 技術的概要
+
+<table class="properties">
+  <tr>
+    <th scope="row">
+      <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles">暗黙の ARIA ロール</a>
+    </th>
+    <td>
+      なし
+    </td>
+  </tr>
+</table>
 
 ## 仕様書
 

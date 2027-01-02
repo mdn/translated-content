@@ -2,7 +2,7 @@
 title: Conteneur de défilement
 slug: Glossary/Scroll_container
 l10n:
-  sourceCommit: 1b3149a690cab7de2dfdfd24c273339a606982b0
+  sourceCommit: 72813e874d34cf328f39ab025448d9e06d921254
 ---
 
 Un **conteneur de défilement** (<i lang="en">scroll container</i> en anglais) est une boîte d'élément dont le contenu peut être défilé, que des barres de défilement soient présentes ou non. Une boîte d'élément devient un conteneur de défilement lorsque sa propriété CSS {{CSSxRef("overflow")}} (ou {{CSSxRef("overflow-x")}} ou {{CSSxRef("overflow-y")}}) est définie sur `scroll`, `auto` ou `hidden`.

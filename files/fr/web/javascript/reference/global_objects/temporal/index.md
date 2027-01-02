@@ -2,7 +2,7 @@
 title: Temporal
 slug: Web/JavaScript/Reference/Global_Objects/Temporal
 l10n:
-  sourceCommit: 7e14795a6ef2bf5e760c315ce64800dd1cd98c29
+  sourceCommit: 8cabac65af6de8faa8ef7af3389d4b6b601a4cb4
 ---
 
 L'objet **`Temporal`** permet la gestion des dates et heures dans divers scénarios, y compris la représentation intégrée des fuseaux horaires et des calendriers, les conversions d'heures murales, les opérations arithmétiques, le formatage, et plus encore. Il est conçu comme un remplacement complet de l'objet {{JSxRef("Date")}}.
@@ -11,24 +11,24 @@ L'objet **`Temporal`** permet la gestion des dates et heures dans divers scénar
 
 Contrairement à la plupart des objets globaux, `Temporal` n'est pas un constructeur. Vous ne pouvez pas utiliser [l'opérateur `new`](/fr/docs/Web/JavaScript/Reference/Operators/new) ni invoquer l'objet `Temporal` comme une fonction. Toutes les propriétés et méthodes de `Temporal` sont statiques (comme pour l'objet {{JSxRef("Math")}}).
 
-`Temporal` possède une API complexe et puissante. Il expose plus de 200 méthodes utilitaires par l'intermédiaire de plusieurs classes, ce qui peut sembler très complexe. Nous proposons un aperçu général de la façon dont ces API sont liées entre elles.
+`Temporal` possède une API complexe et puissante. Il expose plus de 200 méthodes utilitaires par l'intermédiaire de plusieurs classes, ce qui peut sembler très complexe. Nous proposons un aperçu général de la façon dont ces API sont liées entre elles. Vous pouvez lire le guide [Représentation des dates et heures](/fr/docs/Web/JavaScript/Guide/Representing_dates_times) pour l'objet `Temporal`, et le [livre de recettes de Temporal](/fr/docs/Web/JavaScript/Guide/Representing_dates_times/Cookbook) pour des extraits de code qui mettent en œuvre des cas d'utilisation courants (y compris comment migrer de `Date` à `Temporal`).
 
 ### Contexte et concepts
 
 JavaScript dispose de l'objet {{JSxRef("Date")}} pour gérer les dates et les heures depuis ses débuts. Cependant, l'API `Date` est basée sur la classe `java.util.Date` mal conçue de Java, remplacée au début des années 2010&nbsp;; mais, en raison de l'objectif de compatibilité ascendante de JavaScript, `Date` est restée dans le langage.
 
-La leçon importante à prefacer l'ensemble de cette introduction est que **la gestion des dates est complexe**. La plupart des problèmes de `Date` peuvent être corrigés en ajoutant des méthodes, mais un défaut fondamental de conception subsiste&nbsp;: il expose tellement de méthodes sur le même objet que les développeur·euse·s sont souvent confus·e·s quant à ce qu'il faut utiliser, ce qui conduit à des pièges inattendus. Une API bien conçue doit non seulement faire plus, mais aussi faire _moins_ à chaque niveau d'abstraction, car prévenir les mauvais usages est aussi important que de permettre des cas d'utilisation.
+La leçon importante à préfacer l'ensemble de cette introduction est que **la gestion des dates est complexe**. La plupart des problèmes de `Date` peuvent être corrigés en ajoutant des méthodes, mais un défaut fondamental de conception subsiste&nbsp;: il expose tellement de méthodes sur le même objet que les développeur·euse·s sont souvent confus·e·s quant à ce qu'il faut utiliser, ce qui conduit à des pièges inattendus. Une API bien conçue doit non seulement faire plus, mais aussi faire _moins_ à chaque niveau d'abstraction, car prévenir les mauvais usages est aussi important que de permettre des cas d'utilisation.
 
 Les objets `Date` portent deux casquettes simultanément&nbsp;:
 
 - En tant [qu'horodatage (<i lang="en">timestamp</i> en anglais)](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#lepoch_les_horodatages_et_la_date_invalide)&nbsp;: le nombre de millisecondes ou de nanosecondes écoulées depuis un moment précis (appelé _l'epoch_).
 - En tant que combinaison de [composants](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#composants_de_date_et_fuseaux_horaires)&nbsp;: année, mois, jour, heure, minute, seconde, milliseconde et nanoseconde. Les identificateurs d'année, de mois et de jour n'ont de sens que s'ils sont considérés par rapport à un _système de calendrier_. L'ensemble de la combinaison correspond à un instant unique de l'histoire lorsqu'il est associé à un fuseau horaire. Les objets `Date` fournissent des méthodes pour lire et modifier ces composants.
 
-[Les fuseaux horaires](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime#fuseaux_horaires_et_décalages) sont à l'origine d'un grand nombre de bugs liés aux dates. Lorsqu'on interagit avec un `Date` par le modèle «&nbsp;combinaison de composants&nbsp;», l'heure ne peut être que dans deux fuseaux&nbsp;: UTC et local (appareil), et il n'est pas possible de définir un fuseau arbitraire. Il manque également le concept de «&nbsp;sans fuseau horaire&nbsp;»&nbsp;: on parle alors de _date civile_ (pour les dates) ou _d'heure murale_ (pour les heures), qui est une heure que l'on «&nbsp;lit sur un calendrier ou une horloge&nbsp;». Par exemple, si vous réglez une alarme quotidienne, vous voudrez la régler sur «&nbsp;8:00AM&nbsp;» indépendamment de l'heure d'été ou de vos déplacements vers un autre fuseau horaire.
+[Les fuseaux horaires](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime#fuseaux_horaires_et_décalages) sont à l'origine d'un grand nombre de bugs liés aux dates. Lorsqu'on interagit avec un `Date` par le modèle «&nbsp;combinaison de composants&nbsp;», l'heure ne peut être que dans deux fuseaux&nbsp;: UTC et local (appareil), et il n'est pas possible de définir un fuseau arbitraire. Il manque également le concept de «&nbsp;sans fuseau horaire&nbsp;»&nbsp;: on parle alors de _date civile_ (pour les dates) ou _d'heure murale_ (pour les heures), qui est une heure que l'on «&nbsp;lit sur un calendrier ou une horloge&nbsp;». Par exemple, si vous réglez une alarme quotidienne, vous voulez la régler sur «&nbsp;8:00AM&nbsp;» indépendamment de l'heure d'été ou de vos déplacements vers un autre fuseau horaire.
 
 Un second défaut de `Date` est l'absence d'un [système de calendrier](#calendriers). Beaucoup connaissent peut-être le calendrier grégorien, où il existe deux ères, BC et AD&nbsp;; il y a 12 mois&nbsp;; chaque mois compte un nombre de jours différent&nbsp;; il y a une année bissextile tous les 4 ans&nbsp;; et ainsi de suite. Cependant, certains de ces concepts peuvent ne pas s'appliquer lorsque vous travaillez avec un autre système de calendrier, comme le calendrier hébraïque, le calendrier chinois, le calendrier japonais, etc. Avec `Date`, vous ne pouvez travailler qu'avec le modèle du calendrier grégorien.
 
-Il existe d'autres héritages indésirables de `Date`, tels que le fait que tous les mutateurs modifient l'objet (ce qui provoque souvent des effets secondaires indésirables), le [format de chaîne date-heure](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#format_de_chaîne_date-heure) impossible à analyser de façon cohérente, etc. En fin de compte, la meilleure solution est de construire une nouvelle API depuis le début, ce qui est le rôle de `Temporal`.
+Il existe d'autres héritages indésirables de `Date`, tels que le fait que tous les mutateurs modifient l'objet (ce qui provoque souvent des effets secondaires indésirables), le [format de chaîne de caractères de date-heure](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#format_de_chaîne_de_caractères_de_date-heure) impossible à analyser de façon cohérente, etc. En fin de compte, la meilleure solution est de construire une nouvelle API depuis le début, ce qui est le rôle de `Temporal`.
 
 ### Aperçu de l'API
 
@@ -271,7 +271,7 @@ Il existe trois grands évènements périodiques sur Terre&nbsp;: sa révolution
 
 Dans `Temporal`, chaque date selon un système de calendrier est identifiée de façon unique par trois composants&nbsp;: `year`, `month` et `day`. Si `year` est généralement un entier positif, il peut aussi être nul ou négatif, et il augmente de façon monotone avec le temps. L'année `1` (ou `0`, si elle existe) est appelée l'époque du calendrier, et elle est arbitraire pour chaque calendrier. `month` est un entier positif qui s'incrémente de 1 à chaque fois, en commençant à `1` et en finissant à `date.monthsInYear`, puis revient à `1` à mesure que l'année avance. `day` est aussi un entier positif, mais il peut ne pas commencer à 1 ou s'incrémenter de 1 à chaque fois, car des changements politiques peuvent entraîner des jours sautés ou répétés. Mais en général, `day` augmente de façon monotone et revient à 1 à mesure que le mois avance.
 
-En plus de `year`, une année peut aussi être identifiée de façon unique par la combinaison de `era` et `eraYear`, pour les calendriers qui utilisent des ères. Par exemple, le calendrier grégorien utilise les ères «&nbsp;CE&nbsp;» (ère commune) et «&nbsp;BCE&nbsp;» (avant l'ère commune), et l'année `-1` est la même que `{ era: "bce", eraYear: 2 }` (notez que l'année `0` existe toujours pour tous les calendriers&nbsp;; pour le calendrier grégorien, elle correspond à 1 BCE selon la [numérotation astronomique des années <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Astronomical_year_numbering)). `era` est une chaîne en minuscules, et `eraYear` est un entier arbitraire qui peut être nul ou négatif, ou même décroître avec le temps (généralement pour l'ère la plus ancienne).
+En plus de `year`, une année peut aussi être identifiée de façon unique par la combinaison de `era` et `eraYear`, pour les calendriers qui utilisent des ères. Par exemple, le calendrier grégorien utilise les ères «&nbsp;CE&nbsp;» (ère commune) et «&nbsp;BCE&nbsp;» (avant l'ère commune), et l'année `-1` est la même que `{ era: "bce", eraYear: 2 }` (notez que l'année `0` existe toujours pour tous les calendriers&nbsp;; pour le calendrier grégorien, elle correspond à 1 BCE selon la [numérotation astronomique des années <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Astronomical_year_numbering)). `era` est une chaîne de caractères en minuscules, et `eraYear` est un entier arbitraire qui peut être nul ou négatif, ou même décroître avec le temps (généralement pour l'ère la plus ancienne).
 
 > [!NOTE]
 > Toujours utiliser `era` et `eraYear` ensemble&nbsp;; n'utilisez pas une propriété sans l'autre. De plus, pour éviter les conflits, n'associez pas `year` et `era`/`eraYear` pour désigner une année. Choisissez une représentation d'année et utilisez-la de façon cohérente.
@@ -279,12 +279,12 @@ En plus de `year`, une année peut aussi être identifiée de façon unique par 
 > Faites attention aux hypothèses incorrectes suivantes concernant les années&nbsp;:
 >
 > - Ne supposez pas que `era` et `eraYear` sont toujours présents&nbsp;; ils peuvent être `undefined`.
-> - Ne supposez pas que `era` est une chaîne conviviale&nbsp;; utilisez `toLocaleString()` pour formater votre date.
+> - Ne supposez pas que `era` est une chaîne de caractères conviviale&nbsp;; utilisez `toLocaleString()` pour formater votre date.
 > - Ne supposez pas que deux valeurs `year` de calendriers différents sont comparables&nbsp;; utilisez plutôt la méthode statique `compare()`.
 > - Ne supposez pas que les années ont 365/366 jours et 12 mois&nbsp;; utilisez `daysInYear` et `monthsInYear`.
 > - Ne supposez pas que les années bissextiles (`inLeapYear` vaut `true`) ont un jour supplémentaire&nbsp;; elles peuvent avoir un mois supplémentaire.
 
-En plus de `month`, un mois dans une année peut aussi être identifié de façon unique par le `monthCode`. `monthCode` correspond généralement au nom du mois, mais pas `month`. Par exemple, dans le cas des calendriers lunisolaire, deux mois ayant le même `monthCode`, dont l'un appartient à une année bissextile et l'autre non, auront des valeurs `month` différentes s'ils viennent après le mois intercalaire, en raison de l'insertion d'un mois supplémentaire.
+En plus de `month`, un mois dans une année peut aussi être identifié de façon unique par le `monthCode`. `monthCode` correspond généralement au nom du mois, mais pas `month`. Par exemple, dans le cas des calendriers lunisolaire, deux mois ayant le même `monthCode`, dont l'un appartient à une année bissextile et l'autre non, ont des valeurs `month` différentes s'ils viennent après le mois intercalaire, en raison de l'insertion d'un mois supplémentaire.
 
 > [!NOTE]
 > Pour éviter les conflits, n'associez pas `month` et `monthCode` pour désigner un mois. Choisissez une représentation de mois et utilisez-la de façon cohérente. `month` est plus utile si vous avez besoin de l'ordre des mois dans une année (par exemple, lors d'une boucle sur les mois), tandis que `monthCode` est plus utile si vous avez besoin du nom du mois (par exemple, pour stocker des anniversaires).
@@ -293,7 +293,7 @@ En plus de `month`, un mois dans une année peut aussi être identifié de faço
 >
 > - Ne supposez pas que `monthCode` et `month` correspondent toujours.
 > - Ne supposez pas le nombre de jours dans un mois&nbsp;; utilisez `daysInMonth`.
-> - Ne supposez pas que `monthCode` est une chaîne conviviale&nbsp;; utilisez `toLocaleString()` pour formater votre date.
+> - Ne supposez pas que `monthCode` est une chaîne de caractères conviviale&nbsp;; utilisez `toLocaleString()` pour formater votre date.
 > - En général, n'enregistrez pas le nom des mois dans un tableau ou un objet. Même si `monthCode` correspond généralement au nom du mois dans un calendrier, il est recommandé de toujours calculer le nom du mois, par exemple avec `date.toLocaleString("fr-FR", { calendar: date.calendarId, month: "long" })`.
 
 En plus de `day` (qui est un index basé sur le mois), un jour dans une année peut aussi être identifié de façon unique par le `dayOfYear`. `dayOfYear` est un entier positif qui s'incrémente de 1 à chaque fois, en commençant à `1` et en finissant à `date.daysInYear`.
@@ -317,9 +317,9 @@ Toutes les classes `Temporal` peuvent être sérialisées et désérialisées en
 YYYY-MM-DD T HH:mm:ss.sssssssss Z/±HH:mm [time_zone_id] [u-ca=calendar_id]
 ```
 
-Chaque classe a des exigences différentes concernant la présence de chaque composant, vous trouverez donc une section intitulée «&nbsp;Format RFC 9557&nbsp;» dans la documentation de chaque classe, qui précise le format reconnu par cette classe.
+Chaque classe a des exigences différentes concernant la présence de chaque composant, vous trouvez donc une section intitulée «&nbsp;Format RFC 9557&nbsp;» dans la documentation de chaque classe, qui précise le format reconnu par cette classe.
 
-Ceci est très similaire au [format de chaîne date-heure](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#format_de_chaîne_date-heure) utilisé par {{JSxRef("Date")}}, qui est aussi basé sur ISO 8601. La principale nouveauté est la possibilité de définir des composants de microsecondes et nanosecondes, ainsi que la possibilité de définir le fuseau horaire et le système de calendrier.
+Ceci est très similaire au [format de chaîne de caractères de date-heure](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date#format_de_chaîne_de_caractères_de_date-heure) utilisé par {{JSxRef("Date")}}, qui est aussi basé sur ISO 8601. La principale nouveauté est la possibilité de définir des composants de microsecondes et nanosecondes, ainsi que la possibilité de définir le fuseau horaire et le système de calendrier.
 
 ### Dates représentables
 
@@ -330,7 +330,7 @@ Tous les objets `Temporal` qui représentent une date de calendrier spécifique 
 - {{JSxRef("Temporal.PlainDate")}} applique la même vérification que `PlainDateTime` au midi (`12:00:00`) de cette date, donc sa plage valide est de `-271821-04-19` à `+275760-09-13`. Cela permet de convertir n'importe quel `PlainDateTime` en `PlainDate` quelle que soit son heure, et inversement.
 - {{JSxRef("Temporal.PlainYearMonth")}} a la plage valide de `-271821-04` à `+275760-09`. Cela permet de convertir n'importe quel `PlainDate` en `PlainYearMonth` quelle que soit sa date (sauf si le premier jour d'un mois non ISO tombe dans le mois ISO `-271821-03`).
 
-Les objets `Temporal` refuseront de construire une instance représentant une date/heure au-delà de cette limite. Cela inclut&nbsp;:
+Les objets `Temporal` refusent de construire une instance représentant une date/heure au-delà de cette limite. Cela inclut&nbsp;:
 
 - L'utilisation du constructeur ou de la méthode statique `from()`.
 - L'utilisation de la méthode `with()` pour mettre à jour les champs du calendrier.
@@ -372,5 +372,5 @@ Les objets `Temporal` refuseront de construire une instance représentant une da
 - L'objet natif {{JSxRef("Intl.DateTimeFormat")}}
 - L'objet natif {{JSxRef("Intl.RelativeTimeFormat")}}
 - L'objet natif {{JSxRef("Intl.DurationFormat")}}
-- [Prothèse d'émulation de Temporal par les champion·ne·s de la proposition <sup>(angl.)</sup>](https://www.npmjs.com/package/@js-temporal/polyfill)
-- [Prothèse d'émulation de Temporal par FullCalendar <sup>(angl.)</sup>](https://www.npmjs.com/package/temporal-polyfill)
+- [La prothèse d'émulation de `Temporal` par les champion·ne·s de la proposition <sup>(angl.)</sup>](https://www.npmjs.com/package/@js-temporal/polyfill)
+- [La prothèse d'émulation de `Temporal` par FullCalendar <sup>(angl.)</sup>](https://www.npmjs.com/package/temporal-polyfill)

@@ -1,53 +1,75 @@
 ---
 title: Négation unaire (-)
 slug: Web/JavaScript/Reference/Operators/Unary_negation
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur de négation unaire (`-`) se place devant son opérande et le transforme en son opposé.
+L'opérateur de **négation unaire (`-`)** se place devant son opérande et le transforme en son opposé.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Unary negation operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur de négation unaire (-)")}}
 
 ```js interactive-example
 const x = 4;
 const y = -x;
 
 console.log(y);
-// Expected output: -4
+// Résultat attendu : -4
 
 const a = "4";
 const b = -a;
 
 console.log(b);
-// Expected output: -4
+// Résultat attendu : -4
 ```
 
 ## Syntaxe
 
-```js
-Opérateur: -x;
+```js-nolint
+-x
 ```
+
+### Paramètres
+
+- `x`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 14 (opérateurs préfixes) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
+
+### Valeur de retour
+
+Un nombre ou un grand entier représentant la valeur numérique négative de `x`.
+
+## Description
+
+L'opérateur `-` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [convertir l'opérande en valeur numérique](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) et teste son type. Il effectue la négation de grand entier si l'opérande devient un grand entier&nbsp;; sinon, il effectue la négation de nombre.
 
 ## Exemples
 
-### Avec des nombres
+### Nombres négatifs
 
 ```js
 const x = 3;
 const y = -x;
-
-// y = -3
-// x = 3
+// y est -3 ; x est 3
 ```
 
-### Avec des valeurs non-numériques
+### Nombres qui ne sont pas négatifs
 
-L'opérateur de négation unaire peut être utilisé pour convertir une valeur non-numérique en nombre.
+L'opérateur de négation unaire peut convertir une valeur qui n'est pas un nombre en nombre.
 
 ```js
 const x = "4";
 const y = -x;
 
-// y = -4
+// y est -4
+```
+
+Les grands entiers peuvent être négatifs en utilisant l'opérateur de négation unaire.
+
+```js
+const x = 4n;
+const y = -x;
+
+// y est -4n
 ```
 
 ## Spécifications
@@ -60,12 +82,12 @@ const y = -x;
 
 ## Voir aussi
 
-- [Opérateur d'addition](/fr/docs/Web/JavaScript/Reference/Operators/Addition)
-- [Opérateur de soustraction](/fr/docs/Web/JavaScript/Reference/Operators/Subtraction)
-- [Opérateur de division](/fr/docs/Web/JavaScript/Reference/Operators/Division)
-- [Opérateur de multiplication](/fr/docs/Web/JavaScript/Reference/Operators/Multiplication)
-- [Opérateur de reste](/fr/docs/Web/JavaScript/Reference/Operators/Remainder)
-- [Opérateur d'exponentiation](/fr/docs/Web/JavaScript/Reference/Operators/Exponentiation)
-- [Opérateur d'incrémentation](/fr/docs/Web/JavaScript/Reference/Operators/Increment)
-- [Opérateur de décrémentation](/fr/docs/Web/JavaScript/Reference/Operators/Decrement)
-- [Opérateur plus unaire](/fr/docs/Web/JavaScript/Reference/Operators/Unary_plus)
+- [Addition (`+`)](/fr/docs/Web/JavaScript/Reference/Operators/Addition)
+- [Soustraction (`-`)](/fr/docs/Web/JavaScript/Reference/Operators/Subtraction)
+- [Division (`/`)](/fr/docs/Web/JavaScript/Reference/Operators/Division)
+- [Multiplication (`*`)](/fr/docs/Web/JavaScript/Reference/Operators/Multiplication)
+- [Reste (`%`)](/fr/docs/Web/JavaScript/Reference/Operators/Remainder)
+- [Exponentiation (`**`)](/fr/docs/Web/JavaScript/Reference/Operators/Exponentiation)
+- [Incrément (`++`)](/fr/docs/Web/JavaScript/Reference/Operators/Increment)
+- [Décrément (`--`)](/fr/docs/Web/JavaScript/Reference/Operators/Decrement)
+- [Plus unaire (`+`)](/fr/docs/Web/JavaScript/Reference/Operators/Unary_plus)

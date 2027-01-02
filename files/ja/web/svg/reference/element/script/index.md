@@ -2,7 +2,7 @@
 title: <script>
 slug: Web/SVG/Reference/Element/script
 l10n:
-  sourceCommit: 298079b550c76f20de6611c4ecdde4c30dc68b2b
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<script>`** は [SVG](/ja/docs/Web/SVG) の要素で、スクリプトを SVG 文書に追加することができます。
@@ -15,6 +15,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
 
 - `async` {{experimental_inline}}
   - : `async` 属性がある場合、外部スクリプトは文書の構文解析と並行して取得され、取得でき次第評価されます。HTML の {{HTMLElement('script')}} 要素の [`async`](/ja/docs/Web/HTML/Reference/Elements/script#async) 属性と同等です。

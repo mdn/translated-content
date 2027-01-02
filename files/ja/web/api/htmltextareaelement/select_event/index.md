@@ -3,59 +3,32 @@ title: "HTMLTextAreaElement: select イベント"
 short-title: select
 slug: Web/API/HTMLTextAreaElement/select_event
 l10n:
-  sourceCommit: f5e710f5c620c8d3c8b179f3b062d6bbdc8389ec
+  sourceCommit: 3869033353873623537ef2d810c1406a7299b49c
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
-**`select`** イベントは、テキストが選択されたときに発生します。
+**`select`** は {{domxref("HTMLTextAreaElement")}} インターフェイスのイベントで、選択範囲の拡張または方向がプログラムによって変更されたとき、またはユーザーがテキストを選択したときに発生します。
+
+このイベントに関する一般的な情報は、[`HTMLInputElement`: `select` イベント](/ja/docs/Web/API/HTMLInputElement/select_event)を参照してください。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用します。
 
 ```js-nolint
 addEventListener("select", (event) => { })
+```
 
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#イベントハンドラープロパティの使用)に代入します。
+
+```js-nolint
 onselect = (event) => { }
 ```
 
 ## イベント型
 
 一般的な {{domxref("Event")}} です。
-
-## 例
-
-### 選択のログ
-
-```html
-<textarea>この要素内のテキストを選択してみてください。</textarea>
-<p id="log"></p>
-```
-
-```js
-function logSelection(event) {
-  const log = document.getElementById("log");
-  const selection = event.target.value.substring(
-    event.target.selectionStart,
-    event.target.selectionEnd,
-  );
-  log.textContent = `選択範囲: ${selection}`;
-}
-
-const textarea = document.querySelector("textarea");
-textarea.addEventListener("select", logSelection);
-```
-
-{{EmbedLiveSample("Selection_logger")}}
-
-### onselect による同等の処理
-
-イベントハンドラーを `onselect` プロパティで設定することもできます。
-
-```js
-textarea.onselect = logSelection;
-```
 
 ## 仕様書
 
@@ -64,7 +37,3 @@ textarea.onselect = logSelection;
 ## ブラウザーの互換性
 
 {{Compat}}
-
-## 関連情報
-
-- {{domxref("HTMLTextAreaElement.select()")}}

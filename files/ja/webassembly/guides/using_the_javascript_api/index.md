@@ -2,15 +2,15 @@
 title: WebAssembly JavaScript API の使用
 slug: WebAssembly/Guides/Using_the_JavaScript_API
 l10n:
-  sourceCommit: c0fc8c988385a0ce8ff63887f9a3263caf55a1f9
+  sourceCommit: e134d50d779647ba26ee41d7bbefc8d3b4e8fba6
 ---
 
-これまでに [Emscripten などのツールを使用して他の言語からモジュールをコンパイルしたり](/ja/docs/WebAssembly/Guides/C_to_Wasm)、[自分自身のコードを読み込んでして実行したりしました](/ja/docs/WebAssembly/Guides/Loading_and_running)。次のステップは他の WebAssembly JavaScript API の使い方について学ぶことです。この記事では知る必要があることを説明します。
+この記事では、Wasm モジュールの読み込みや、WebAssembly のメモリー、テーブル、グローバルの操作など、WebAssembly JavaScript API の主要な機能の使用方法を説明します。
 
 > [!NOTE]
 > もし、この記事で説明している基本的な概念がよくわからない場合、 [WebAssembly の概要](/ja/docs/WebAssembly/Guides/Concepts)を先に読んでからこの記事に戻ってきてください。
 
-## いくつかの例
+## JavaScript での Wasm モジュールの読み込み
 
 WebAssembly JavaScript API の使用方法と、Wasm モジュールを読み込んでウェブページ内で使用する方法を、ステップバイステップの例を通して実行してみましょう。
 
@@ -79,7 +79,7 @@ fetch("simple.wasm")
 
 Firefox 54 以降では、開発者ツールのデバッガーパネルでウェブページに含まれる Wasm コードのテキスト表現を表示する機能があります。これを表示するためには、デバッガーパネルに移動して、 "wasm://" 項目をクリックしてください。
 
-![](wasm-debug.png)
+![モジュールが強調表示されている開発ツールのデバッガーパネル。](wasm-debug.png)
 
 WebAssembly をテキストとして表示するだけでなく、 WebAssembly のテキスト表現を使用してすぐにデバッグを開始することができます（ブレークポイント、コールスタックの検査、ステップ実行など）。
 
@@ -87,9 +87,9 @@ WebAssembly をテキストとして表示するだけでなく、 WebAssembly �
 
 WebAssembly の低レベルのメモリーモデルでは、メモリーは[線形メモリー](https://webassembly.github.io/spec/core/exec/index.html)と呼ばれる型のない連続したバイト列として表現され、モジュール内の[ロード、ストア命令](https://webassembly.github.io/spec/core/exec/instructions.html#memory-instructions)を使用して読み書きされます。このメモリーモデルでは、任意のロード、ストア命令は線形メモリー全体の任意のバイトにアクセスすることができます。これはポインターなどの C/C++ の概念を忠実に表現するために必要なものです。
 
-しかし、利用可能なメモリー範囲がプロセス全体に及ぶネイティブの C/C++ プログラムとは異なり、特定の WebAssembly インスタンスがアクセスできるメモリーは、 WebAssembly Memory オブジェクトが含む特定の（潜在的に非常に小さな）範囲に制限されています。これにより、単一のウェブアプリで複数の独立したライブラリー（それぞれが内部で WebAssembly を使用している）を使用し、互いに完全に分離された個別のメモリーを持つことができます。さらに、新しい実装では[共有メモリー](/ja/docs/WebAssembly/Guides/Understanding_the_text_format#共有メモリー)を作成することもでき、これは [`postMessage()`](/ja/docs/Web/API/Window/postMessage) によってウィンドウとワーカーコンテキスト間で転送して複数の場所で使用することが可能です。
+しかし、利用可能なメモリー範囲がプロセス全体に及ぶネイティブの C/C++ プログラムとは異なり、特定の WebAssembly インスタンスがアクセスできるメモリーは、 WebAssembly Memory オブジェクトが含む特定の（おそらくとても小さな）範囲に制限されています。これにより、単一のウェブアプリで複数の独立したライブラリー（それぞれが内部で WebAssembly を使用している）を使用し、互いに完全に分離された個別のメモリーを持つことができます。さらに、新しい実装では[共有メモリー](/ja/docs/WebAssembly/Guides/Understanding_the_text_format#共有メモリー)を作成することもでき、これは [`postMessage()`](/ja/docs/Web/API/Window/postMessage) によってウィンドウとワーカーコンテキスト間で転送して複数の場所で使用することが可能です。
 
-JavaScript では、Memory インスタンスはリサイズ可能な [`ArrayBuffer`](/ja/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (または共有メモリーの場合は [`SharedArrayBuffer`](/ja/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer)) とみなすことができます。`ArrayBuffer` と同様に、単一のウェブアプリケーションで多くの独立した Memory オブジェクトを作成することができます。Memory オブジェクトは初期サイズと最大サイズ (省略可) を指定して、[`WebAssembly.Memory()`](/ja/docs/WebAssembly/Reference/JavaScript_interface/Memory) コンストラクターから作成することができます。
+JavaScript では、Memory インスタンスはリサイズ可能な [`ArrayBuffer`](/ja/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) (または共有メモリーの場合は [`SharedArrayBuffer`](/ja/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer)) とみなすことができます。`ArrayBuffer` と同様に、単一のウェブアプリケーションで多くの独立した Memory オブジェクトを作成することができます。Memory オブジェクトは、[`WebAssembly.Memory()`](/ja/docs/WebAssembly/Reference/JavaScript_interface/Memory) コンストラクターで作成できます。このコンストラクターの引数には、初期サイズ、省略可能な最大サイズ、および共有メモリーであるかを示す `shared` プロパティがあります。
 
 簡単な例を見ながら、探索を始めましょう。
 
@@ -192,7 +192,7 @@ WebAssembly Table は JavaScript と WebAssembly コードの両方でアクセ�
    > [!NOTE]
    > このモジュールのテキスト表現は [table.wat](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/table.wat) を参照してください。
 
-2. [HTML template](https://github.com/mdn/webassembly-examples/blob/main/template/template.html) を `table.html` という名前で同じディレクトリーにコピーします。
+2. [HTML のテンプレート](https://github.com/mdn/webassembly-examples/blob/main/template/template.html)を `table.html` という名前で同じディレクトリーにコピーします。
 3. 前と同じように、Wasm モジュールを読み取り、コンパイル、インスタンス化します。次のコードを HTML の body の末尾の {{htmlelement("script")}} 要素に追加してください。
 
    ```js

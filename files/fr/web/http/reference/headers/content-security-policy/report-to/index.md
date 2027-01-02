@@ -3,7 +3,7 @@ title: "Content-Security-Policy : directive report-to"
 short-title: report-to
 slug: Web/HTTP/Reference/Headers/Content-Security-Policy/report-to
 l10n:
-  sourceCommit: 6720d579bd658f02c56363805e97e69f93dc79f1
+  sourceCommit: 4e0d95b83d6cb560aeabb5b8d3b5d457deb26748
 ---
 
 La directive HTTP {{HTTPHeader("Content-Security-Policy")}} (CSP) **`report-to`** indique le nom du point de terminaison que le navigateur doit utiliser pour signaler les violations de CSP.
@@ -45,7 +45,7 @@ Il peut également s'agir du nom d'un groupe fourni par le serveur dans l'en-tê
 Un rapport de violation CSP est un objet {{DOMxRef("CSPViolationReport")}} sérialisé en JSON, avec une propriété `type` ayant pour valeur `"csp-violation"`.
 Les rapports sont envoyés au(x) point(s) de terminaison cible avec une opération {{HTTPMethod("POST")}} avec un {{HTTPHeader("Content-Type")}} de `application/reports+json`.
 
-Le JSON pour un seul rapport pourrait ressembler à ceci&nbsp;:
+Le JSON pour un seul rapport peut ressembler à ceci&nbsp;:
 
 ```json
 {
@@ -71,8 +71,9 @@ Le JSON pour un seul rapport pourrait ressembler à ceci&nbsp;:
 
 ## Notes d'utilisation
 
-La directive `report-to` est destinée à remplacer `report-uri`, et les navigateurs qui prennent en charge `report-to` ignorent la directive `report-uri`.
-Cependant, tant que `report-to` n'est pas largement pris en charge, vous pouvez spécifier les deux directives comme suit&nbsp;:
+La directive `report-to` est destinée à remplacer `report-uri`.
+Si une politique contient les deux directives, les navigateurs qui prennent en charge `report-to` ignorent `report-uri`.
+Vous pouvez définir les deux directives comme suit&nbsp;:
 
 ```http
 Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to endpoint_name

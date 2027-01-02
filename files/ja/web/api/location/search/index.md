@@ -9,7 +9,7 @@ l10n:
 
 **`search`** は {{domxref("Location")}} インターフェイスのプロパティで、*クエリー文字列*とも呼ばれる検索文字列です。つまり、 `'?'` の後の URL 引数を含む文字列を指定します。
 
-最近のブラウザーでは、クエリー文字列から引数を簡単に解析するために、 [`URLSearchParams`](/ja/docs/Web/API/URLSearchParams/get#examples) と [`URL.searchParams`](/ja/docs/Web/API/URL/searchParams#examples) が提供されています。
+最近のブラウザーでは、クエリー文字列から引数を簡単に解析するために、 [`URLSearchParams`](/ja/docs/Web/API/URLSearchParams/get#例) と [`URL.searchParams`](/ja/docs/Web/API/URL/searchParams#例) が提供されています。
 
 ## 値
 

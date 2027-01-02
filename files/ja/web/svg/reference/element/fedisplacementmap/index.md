@@ -2,7 +2,7 @@
 title: <feDisplacementMap>
 slug: Web/SVG/Reference/Element/feDisplacementMap
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feDisplacementMap>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、{{SVGAttr("in2")}} から取得した画像のピクセル値を使用して、{{SVGAttr("in")}} から取得した画像を空間的に変位させます。
@@ -11,7 +11,7 @@ l10n:
 
 `P'(x,y) ← P(x + scale * (XC(x,y) - 0.5), y + scale * (YC(x,y) - 0.5))`
 
-ここで、`P(x,y)` は入力画像 ({{SVGAttr("in")}}) であり、`P'(x,y)` は出力先です。`XC(x,y)` および `YC(x,y)` は、{{SVGAttr("xChannelSelector")}} および {{SVGAttr("yChannelSelector")}} で指定されたチャンネルの要素値です。
+ここで、`P(x,y)` は入力画像 ({{SVGAttr("in")}}) であり、`P'(x,y)` は出力先です。`XC(x,y)` および `YC(x,y)` は、{{SVGAttr("xChannelSelector")}} および {{SVGAttr("yChannelSelector")}} で指定されたチャンネルの成分値です。
 
 他のフィルタープリミティブと同様に、デフォルトで `linearRGB` {{glossary("color space", "色空間")}}の色成分を処理します。{{svgattr("color-interpolation-filters")}} を使用することで、代わりに `sRGB` を使用することも可能です。
 
@@ -20,6 +20,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - {{SVGAttr("in2")}}

@@ -3,7 +3,7 @@ title: "HTMLMetaElement: scheme プロパティ"
 short-title: scheme
 slug: Web/API/HTMLMetaElement/scheme
 l10n:
-  sourceCommit: 595cba0e07c70eda7f08a12890e00ea0281933d3
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}
@@ -25,7 +25,7 @@ l10n:
 
 ```js
 // <meta name="identifier" content="1580081754" scheme="ISBN"> があるとする
-let meta = document.querySelector("meta[name='identifier']");
+const meta = document.querySelector("meta[name='identifier']");
 console.log(meta.scheme);
 // "ISBN"
 ```

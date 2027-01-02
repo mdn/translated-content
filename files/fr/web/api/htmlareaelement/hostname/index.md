@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`hostname`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant soit le {{Glossary("domain name", "nom de domaine")}}, soit l'{{Glossary("IP address", "adresse IP")}} de l'URL de l'élément `<area>`. Si l'URL ne possède pas de nom d'hôte, cette propriété contient une chaîne vide, `""`. Les adresses IPv4 et IPv6 sont normalisées, comme la suppression des zéros initiaux, et les noms de domaine sont convertis en [<abbr title="Nom de domaine internationalisé">NDI</abbr>](https://fr.wikipedia.org/wiki/Nom_de_domaine_internationalis%C3%A9).
+La propriété **`hostname`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant soit le {{Glossary("domain name", "nom de domaine")}}, soit {{Glossary("IP address", "l'adresse IP")}} de l'URL de l'élément `<area>`. Si l'URL ne possède pas de nom d'hôte, cette propriété contient une chaîne de caractères vide, `""`. Les adresses IPv4 et IPv6 sont normalisées, comme la suppression des zéros initiaux, et les noms de domaine sont convertis en [<abbr title="Nom de domaine internationalisé">NDI</abbr>](https://fr.wikipedia.org/wiki/Nom_de_domaine_internationalis%C3%A9).
 
 Voir {{DOMxRef("URL.hostname")}} pour plus d'informations.
 

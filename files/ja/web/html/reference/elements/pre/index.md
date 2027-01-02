@@ -3,7 +3,7 @@ title: "`<pre>` 整形済みテキスト要素"
 short-title: <pre>
 slug: Web/HTML/Reference/Elements/pre
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<pre>`** は [HTML](/ja/docs/Web/HTML) の要素で、整形済みテキスト (preformatted text) を表します。この要素内のテキストは一般的に、ファイル内でのレイアウトをそのまま反映して[等幅フォント](https://ja.wikipedia.org/wiki/等幅フォント)で表示されます。
@@ -12,7 +12,7 @@ l10n:
 
 `<pre>` 要素のテキストコンテンツは HTML として構文解析されます。そのため、テキストコンテンツを確実にプレーンテキストのまま実現したい場合は、`<` などの一部の構文文字について、それぞれの{{glossary("character reference", "文字参照")}}を使用してエスケープする必要がある場合があります。情報については、[曖昧な文字のエスケープ](#曖昧な文字のエスケープ)をご覧ください。
 
-`<pre>` 要素にはよく {{HTMLElement("code")}}、{{HTMLElement("samp")}}、{{HTMLElement("kbd")}} といった要素を内包し、それぞれコンピューターのコード、コンピューターの出力、ユーザーの入力を表します。
+`<pre>` 要素の中には、{{HTMLElement("code")}}、{{HTMLElement("samp")}}、{{HTMLElement("kbd")}} などの要素を含めることがよくあります。これらの要素は、それぞれコンピューターのコード、コンピューターの出力、ユーザーの入力を表します。
 
 デフォルトでは、 `<pre>` は[ブロックレベル](/ja/docs/Glossary/Block-level_content)要素であり、 {{cssxref("display")}} のデフォルト値は `block` です。
 
@@ -71,7 +71,7 @@ pre {
 <figure>
   <pre role="img" aria-label="ASCII COW">
       __________________
-  &lt; 私は牧場の達人です。&gt;
+  &lt; 私は牧場の主です。&gt;
       ------------------
           \   ^__^
            \  (oo)\_______
@@ -80,7 +80,7 @@ pre {
                   ||     ||
   </pre>
   <figcaption id="cow-caption">
-    「私は牧場の達人です。」と言っている牛。牛は整形済みテキストで表現されている。
+    「私は牧場の主です。」と言っている牛。牛は整形済みテキストで表現されている。
   </figcaption>
 </figure>
 ```
@@ -132,7 +132,7 @@ if (i &lt; 10 &amp;&amp; i &gt; 0)
 
 #### 結果
 
-{{EmbedLiveSample("Escaping_reserved_characters")}}
+{{EmbedLiveSample("escaping_ambiguous_characters")}}
 
 ## 技術的概要
 

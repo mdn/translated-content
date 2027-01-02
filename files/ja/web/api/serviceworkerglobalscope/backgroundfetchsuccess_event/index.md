@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: backgroundfetchsuccess イベント"
 short-title: backgroundfetchsuccess
 slug: Web/API/ServiceWorkerGlobalScope/backgroundfetchsuccess_event
 l10n:
-  sourceCommit: c77a11ee1509542c16b0348afc4fcb3ffe588e1c
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
 {{APIRef("Background Fetch API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("backgroundfetchsuccess", (event) => {});
+```js-nolint
+addEventListener("backgroundfetchsuccess", (event) => { })
+```
 
-onbackgroundfetchsuccess = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onbackgroundfetchsuccess = (event) => { }
 ```
 
 ## イベント型
@@ -27,13 +31,6 @@ onbackgroundfetchsuccess = (event) => {};
 {{domxref("BackgroundFetchUpdateUIEvent")}} です。
 
 {{InheritanceDiagram("BackgroundFetchUpdateUIEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("BackgroundFetchEvent")}} から継承したプロパティがあります。_
-
-- {{domxref("BackgroundFetchUpdateUIEvent.updateUI()")}}
-  - : ブラウザーがフェッチ操作の進捗状況を表示するために表示する要素の UI を更新します。
 
 ## 解説
 
@@ -54,21 +51,21 @@ addEventListener("backgroundfetchsuccess", (event) => {
   const registration = event.registration;
 
   event.waitUntil(async () => {
-    // Open a cache
+    // キャッシュを開く
     const cache = await caches.open("movies");
-    // Get all the records
+    // レコードをすべて取得
     const records = await registration.matchAll();
-    // Cache all responses
+    // レスポンスをすべてキャッシュ
     const cachePromises = records.map(async (record) => {
       const response = await record.responseReady;
       await cache.put(record.request, response);
     });
 
-    // Wait for caching to finish
+    // キャッシュ完了を待つ
     await Promise.all(cachePromises);
 
-    // Update the browser's UI
-    event.updateUI({ title: "Move download complete" });
+    // ブラウザーの UI を更新
+    event.updateUI({ title: "動画のダウンロードが完了しました" });
   });
 });
 ```

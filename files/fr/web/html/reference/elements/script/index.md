@@ -3,7 +3,7 @@ title: "Élément HTML `<script>` : l'élément de script"
 short-title: <script>
 slug: Web/HTML/Reference/Elements/script
 l10n:
-  sourceCommit: 44a5fa2aace490e0114349d9d683675b2f5cacce
+  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<script>`** est utilisé pour intégrer du code ou des données exécutables&nbsp;: il sert généralement à intégrer ou référencer du code JavaScript. L'élément `<script>` peut aussi être utilisé avec d'autres langages, comme le langage de programmation GLSL de [WebGL](/fr/docs/Web/API/WebGL_API) ou {{Glossary("JSON")}}.
@@ -121,7 +121,7 @@ Cet élément inclut [les attributs universels](/fr/docs/Web/HTML/Reference/Glob
         Les types MIME JavaScript sont [énumérés dans la spécification IANA des types de média](/fr/docs/Web/HTTP/Guides/MIME_types#textjavascript).
     - [`importmap`](/fr/docs/Web/HTML/Reference/Elements/script/type/importmap)
       - : Cette valeur indique que le contenu de l'élément contient une carte d'import.
-        La carte d'import est un objet JSON que les développeur·euse·s peuvent utiliser pour contrôler la résolution des spécificateurs de module lors de l'importation de [modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules#importer_des_modules_avec_des_cartes_dimport).
+        La carte d'import est un objet JSON que les développeur·euse·s peuvent utiliser pour contrôler la résolution des spécificateurs de module lors de l'importation de [modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#importer_des_modules_avec_les_tableaux_associatifs_dimport).
     - `module`
       - : Cette valeur fait traiter le code comme un module JavaScript.
         Le traitement du contenu du script est différé.

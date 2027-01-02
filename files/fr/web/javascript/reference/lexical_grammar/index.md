@@ -1,38 +1,50 @@
 ---
 title: Grammaire lexicale
 slug: Web/JavaScript/Reference/Lexical_grammar
+l10n:
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
 
-Cette page décrit la grammaire lexicale de JavaScript. Le code source d'un script ECMAScript est analysé de gauche à droite et est converti en une série d'éléments qui sont : des jetons, des caractères de contrôle, des terminateurs de lignes, des commentaires ou des blancs. ECMAScript définit également certains mots-clés et littéraux. ECMAScript possède également des règles pour insérer automatiquement des points-virgules à la fin des instructions.
+Cette page décrit la grammaire lexicale de JavaScript. Le texte source JavaScript n'est qu'une séquence de caractères — pour que l'interpréteur puisse le comprendre, la chaîne de caractères doit être _analysée_ en une représentation plus structurée. La première étape de l'analyse est appelée [analyse lexicale <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Lexical_analysis), au cours de laquelle le texte est scanné de gauche à droite et converti en une séquence d'éléments d'entrée individuels et atomiques. Certains éléments d'entrée sont insignifiants pour l'interpréteur et sont supprimés après cette étape — ils incluent les [espaces blancs](#espaces_blancs) et les [commentaires](#commentaires). Les autres, y compris les [identifiants](#identifiants), les [mots-clés](#mots-clés), les [littéraux](#littéraux) et les signes de ponctuation (principalement les [opérateurs](/fr/docs/Web/JavaScript/Reference/Operators)), sont utilisés pour une analyse syntaxique plus approfondie. Les [terminateurs de ligne](#terminateurs_de_ligne) et les commentaires multi-lignes sont également syntaxiquement insignifiants, mais ils guident le processus [d'insertion automatique de points-virgules](#insertion_automatique_de_points-virgules) pour rendre certaines séquences de jetons invalides valides.
 
-## Caractères de contrôle
+## Caractères de contrôle de format
 
-Les caractères de contrôle n'ont aucune représentation visuelle mais sont utilisés pour contrôler l'interprétation du texte.
+Les caractères de contrôle de format n'ont pas de représentation visuelle mais sont utilisés pour contrôler l'interprétation du texte.
 
-| Point de code | Nom                                                          | Abréviation | Description                                                                                                                                                                                   |
-| ------------- | ------------------------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `U+200C`      | Antiliant sans chasse (_zero width non-joiner_ en anglais)   | \<ZWNJ>     | Placé entre des caractères pour empêcher qu'ils soient connectés par une ligature dans certaines langues ([Wikipédia](https://fr.wikipedia.org/wiki/Antiliant_sans_chasse)).                  |
-| `U+200D`      | Liant sans chasse (_zero width joiner_ en anglais)           | \<ZWJ>      | Placé entre des caractères qui ne seraient normalement pas connectés pour les afficher comme connectés dans certaines langues ([Wikipédia](https://fr.wikipedia.org/wiki/Liant_sans_chasse)). |
-| `U+FEFF`      | Indicateur d'ordre des octets (_byte order mark_ en anglais) | \<BOM>      | Utilisé au début d'un script pour indiquer qu'il est en Unicode et quel est l'ordre des octets ([Wikipedia](https://fr.wikipedia.org/wiki/Indicateur_d%27ordre_des_octets)).                  |
+| Point de code | Nom                                                                         | Abréviation | Description                                                                                                                                                                             |
+| ------------- | --------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `U+200C`      | Antiliant sans chasse (<i lang="en">zero width non-joiner</i> en anglais)   | \<ZWNJ>     | Placé entre des caractères pour empêcher qu'ils soient connectés par une ligature dans certaines langues ([Wikipédia](https://fr.wikipedia.org/wiki/Antiliant_sans_chasse)).            |
+| `U+200D`      | Liant sans chasse (<i lang="en">zero width joiner</i> en anglais)           | \<ZWJ>      | Placé entre des caractères qui n'est normalement pas connectés pour les afficher comme connectés dans certaines langues ([Wikipédia](https://fr.wikipedia.org/wiki/Liant_sans_chasse)). |
+| `U+FEFF`      | Indicateur d'ordre des octets (<i lang="en">byte order mark</i> en anglais) | \<BOM>      | Utilisé au début d'un script pour indiquer qu'il est en Unicode et quel est l'ordre des octets ([Wikipedia](https://fr.wikipedia.org/wiki/Indicateur_d%27ordre_des_octets)).            |
 
-## Blancs
+## Espaces blancs
 
-Les caractères d'espacement (blancs) sont utilisés pour des raisons de lisibilité et permetttent de séparer les différents fragments entre eux. Ces caractères sont généralement inutiles au code. Les outils de [minification](https://en.wikipedia.org/wiki/Minification_%28programming%29) sont souvent utilisés pour retirer les blancs afin de réduire le volume de données à transférer.
+Les caractères [d'espaces blancs](/fr/docs/Glossary/Whitespace) sont utilisés pour améliorer la lisibilité du texte source et séparer les jetons les uns des autres. Ces caractères sont généralement inutiles pour le fonctionnement du code. Les outils de [minification <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Minification_%28programming%29) sont souvent utilisés pour supprimer les espaces afin de réduire la quantité de données à transférer.
 
-| Point de code | Nom                                                | Abréviation | Description                                                                                                  | Séquence d'échappement |
-| ------------- | -------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------ | ---------------------- |
-| U+0009        | Tabulation (horizontale)                           | \<HT>       | Tabulation horizontale                                                                                       | \t                     |
-| U+000B        | Tabulation verticale                               | \<VT>       | Tabulation verticale                                                                                         | \v                     |
-| U+000C        | Caractère de saut de page (_form feed_ en anglais) | \<FF>       | Caractère de contrôle pour le saut de page ([Wikipédia](http://en.wikipedia.org/wiki/Page_break#Form_feed)). | \f                     |
-| U+0020        | Espace sécable (_space_ en anglais)                | \<SP>       | Espace sécable                                                                                               |                        |
-| U+00A0        | Espace insécable (_no-break space_ en anglais)     | \<NBSP>     | Espace insécable                                                                                             |                        |
-| Autres        | Autres caractères d'espaces Unicode                | \<USP>      | [Espaces Unicode sur Wikipédia](http://en.wikipedia.org/wiki/Space_%28punctuation%29#Spaces_in_Unicode)      |                        |
+| Point de code | Nom                                                               | Abréviation | Description                                                                                                                      | Séquence d'échappement |
+| ------------- | ----------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| U+0009        | Tabulation (horizontale)                                          | \<HT>       | Tabulation horizontale                                                                                                           | \t                     |
+| U+000B        | Tabulation verticale                                              | \<VT>       | Tabulation verticale                                                                                                             | \v                     |
+| U+000C        | Caractère de saut de page (<i lang="en">form feed</i> en anglais) | \<FF>       | Caractère de contrôle pour le saut de page ([Wikipédia <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Page_break#Form_feed)). | \f                     |
+| U+0020        | Espace sécable (<i lang="en">space</i> en anglais)                | \<SP>       | Espace sécable                                                                                                                   |                        |
+| U+00A0        | Espace insécable (<i lang="en">no-break space</i> en anglais)     | \<NBSP>     | Espace insécable                                                                                                                 |                        |
+| Autres        | Autres caractères d'espaces Unicode                               | \<USP>      | [Caractères de la catégorie générale «&nbsp;Space_Separator&nbsp;» sur Wikipédia <sup>(angl.)</sup>][space separator set]        |                        |
+
+[space separator set]: https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5Cp%7BGeneral_Category%3DSpace_Separator%7D
+
+> [!NOTE]
+> Parmi ces [caractères ayant la propriété «&nbsp;White_Space&nbsp;» mais n'étant pas dans la catégorie générale «&nbsp;Space_Separator&nbsp;» <sup>(angl.)</sup>](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5Cp%7BWhite_Space%7D%26%5CP%7BGeneral_Category%3DSpace_Separator%7D), U+0009, U+000B et U+000C sont toujours considérés comme des espaces en JavaScript&nbsp;; U+0085 NEXT LINE n'a aucun rôle particulier&nbsp;; les autres deviennent l'ensemble des [terminateurs de lignes](#terminateurs_de_lignes).
+
+> [!NOTE]
+> Les modifications apportées à la norme Unicode utilisée par le moteur JavaScript peuvent affecter le comportement des programmes. Par exemple, ES2016 a mis à jour la norme Unicode de référence de la version 5.1 à la version 8.0.0, ce qui a entraîné le déplacement de U+180E MONGOLIAN VOWEL SEPARATOR de la catégorie «&nbsp;Space_Separator&nbsp;» à la catégorie «&nbsp;Format (Cf)&nbsp;», et l'a rendu non blanc. Par conséquent, le résultat de [`"\u180E".trim().length`](/fr/docs/Web/JavaScript/Reference/Global_Objects/String/trim) est passé de `0` à `1`.
 
 ## Terminateurs de lignes
 
-En plus des blancs, les caractères de fin de ligne (terminateurs de lignes) sont utilisés pour améliorer la lisibilité du texte. Cependant, dans certains cas, les terminateurs de lignes peuvent influencer l'exécution du code JavaScript là où ils sont interdits. Les terminateurs de lignes affectent également le processus d'[insertion automatique des points-virgules](#automatic_semicolon_insertion). Les terminateurs de lignes correspondent à la classe **\s** [des expressions rationnelles](/fr/docs/Web/JavaScript/Guide/Regular_expressions).
+En plus des caractères [d'espaces blancs](#espaces_blancs), les caractères de fin de ligne (terminateurs de lignes) sont utilisés pour améliorer la lisibilité du texte source. Cependant, dans certains cas, les terminateurs de lignes peuvent influencer l'exécution du code JavaScript là où ils sont interdits. Les terminateurs de lignes affectent également le processus [d'insertion automatique des points-virgules](#insertion_automatique_des_points-virgules).
 
-Seuls les points de code Unicode qui suivent sont traités comme des fins de lignes en ECMAScript, les autres caractères sont traités comme des blancs (par exemple : _Next Line_ (nouvelle ligne) : NEL, U+0085 est considéré comme un blanc).
+Hors du contexte de la grammaire lexicale, les espaces blancs et les terminateurs de lignes sont souvent confondus. Par exemple, {{JSxRef("String.prototype.trim()")}} supprime tous les espaces blancs et terminateurs de lignes au début et à la fin d'une chaîne de caractères. L'échappement de [classe de caractères échappée](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) `\s` dans les expressions rationnelles correspond à tous les espaces blancs et terminateurs de lignes.
+
+Seuls les points de code Unicode suivants sont considérés comme des terminateurs de lignes en ECMAScript. Les autres caractères de saut de ligne sont considérés comme des espaces blancs (par exemple, Tabulation de ligne, VT, U+000B).
 
 | Point de code | Nom                      | Abréviation | Description                                                                  | Séquence d'échappement |
 | ------------- | ------------------------ | ----------- | ---------------------------------------------------------------------------- | ---------------------- |
@@ -43,139 +55,212 @@ Seuls les points de code Unicode qui suivent sont traités comme des fins de lig
 
 ## Commentaires
 
-Les commentaires sont utilisés pour fournir des notes, des suggestions, des indications ou des avertissements sur le code JavaScript. Cela peut en faciliter la lecture et la compréhension. Ils peuvent également être utilisés pour empêcher l'exécution d'un certain code ; cela peut être pratique lors du débogage.
+Les commentaires sont utilisés pour fournir des notes, des suggestions, des indications ou des avertissements sur le code JavaScript. Cela peut en faciliter la lecture et la compréhension. Ils peuvent également être utilisés pour empêcher l'exécution d'un certain code&nbsp;; cela peut être pratique lors du débogage.
 
-En JavaScript, Il existe actuellement deux façons de former des commentaires (cf. ci-après pour une troisième méthode en cours de discussion).
+JavaScript dispose de deux façons traditionnelles d'ajouter des commentaires au code&nbsp;: les commentaires sur une ligne et les commentaires sur plusieurs lignes. De plus, il existe une syntaxe spéciale de commentaire d'environnement.
 
 ### Commentaire sur une ligne
 
-La première façon est d'utiliser `//` (double barre oblique), pour commenter tout le texte qui suit (sur la même ligne). Par exemple :
+La première façon est d'utiliser le commentaire `//`&nbsp;; cela transforme tout le texte qui suit sur la même ligne en commentaire. Par exemple&nbsp;:
 
 ```js
-function comment() {
+function commentaire() {
   // Voici un commentaire d'une ligne en JavaScript
-  console.log("Hello world !");
+  console.log("Bonjour, le monde !");
 }
-comment();
+commentaire();
 ```
 
 ### Commentaire sur plusieurs lignes
 
 La seconde façon est d'utiliser `/* */`, qui est plus flexible.
 
-Il est possible d'utiliser cette forme sur une seule ligne :
+Il est possible d'utiliser cette forme sur une seule ligne&nbsp;:
 
 ```js
-function comment() {
+function commentaire() {
   /* Voici un commentaire d'une ligne en JavaScript */
-  console.log("Hello world !");
+  console.log("Bonjour, le monde !");
 }
-comment();
+commentaire();
 ```
 
-Mais également sur plusieurs lignes, comme ceci :
+Mais également sur plusieurs lignes, comme ceci&nbsp;:
 
 ```js
-function comment() {
+function commentaire() {
   /* Ce commentaire s'étend sur plusieurs lignes. Il n'y a
     pas besoin de clore le commentaire avant d'avoir
      fini. */
-  console.log("Hello world !");
+  console.log("Bonjour, le monde !");
 }
-comment();
+commentaire();
 ```
 
-Il est également possible d'utiliser un commentaire au milieu d'une ligne. En revanche, cela rend le code plus difficile à lire et devrait être utilisé avec attention :
+Il est également possible d'utiliser un commentaire au milieu d'une ligne. En revanche, cela rend le code plus difficile à lire et doit être utilisé avec attention&nbsp;:
 
 ```js
-function comment(x) {
-  console.log("Hello " + x /* insérer la valeur de x */ + " !");
+function commentaire(x) {
+  console.log("Bonjour, " + x /* insérer la valeur de x */ + " !");
 }
-comment("world");
+commentaire("le monde");
 ```
 
-On peut également encadrer du code pour l'empêcher d'être exécuté. Par exemple :
+De plus, vous pouvez l'utiliser pour désactiver du code afin d'empêcher son exécution, en encadrant le code dans un commentaire, comme ceci&nbsp;:
 
 ```js
-function comment() {
-  /* console.log("Hello world !"); */
+function commentaire() {
+  /* console.log("Bonjour, le monde !"); */
 }
-comment();
+commentaire();
 ```
 
-Ici, l'appel `console.log()` n'a jamais lieu car il fait partie d'un commentaire. On peut ainsi désactiver plusieurs lignes de code d'un coup.
+Dans ce cas, l'appel `console.log()` n'a jamais lieu, car il fait partie d'un commentaire. On peut ainsi désactiver plusieurs lignes de code d'un coup.
 
-### Commentaire d'environnement (_hashbang_)
+Les blocs de commentaires qui contiennent au moins un terminator de ligne se comportent comme des [terminateurs de ligne](#terminateurs_de_ligne) dans [l'insertion automatique de points-virgules](#insertion_automatique_de_points-virgules).
 
-Une troisième syntaxe, en cours de standardisation par ECMAScript, permet d'indiquer l'environnement dans lequel est exécuté le script via [un commentaire _hashbang_](https://github.com/tc39/proposal-hashbang). Un tel commentaire commence par `#!` et est **uniquement valide au tout début du script ou du module** (aucun espace/blanc n'est autorisé avant `#!`). Un tel commentaire ne tient que sur une seule ligne et il ne peut y avoir qu'un seul commentaire de ce type.
+### Commentaire d'environnement
+
+Il existe une troisième syntaxe de commentaire spéciale, le **commentaire d'environnement** (<i lang="en">hashbang</i> en anglais). Un commentaire d'environnement se comporte exactement comme un commentaire sur une seule ligne (`//`), sauf qu'il commence par `#!` et **n'est valide qu'au tout début d'un script ou d'un module**. Notez également qu'aucun espace blanc de quelque nature que ce soit n'est autorisé avant le `#!`. Le commentaire consiste en tous les caractères après `#!` jusqu'à la fin de la première ligne&nbsp;; un seul commentaire de ce type est autorisé.
+
+Les commentaires d'environnement en JavaScript ressemblent aux [shebangs sous Unix <sup>(angl.)</sup>](<https://en.wikipedia.org/wiki/Shebang_(Unix)>) qui fournissent le chemin vers un interpréteur JavaScript spécifique que vous souhaitez utiliser pour exécuter le script. Avant que le commentaire d'environnement ne soit standardisé, il est implémenté de facto dans des environnements hors navigateurs comme Node.js, où il est supprimé du texte source avant d'être transmis au moteur. Un exemple est le suivant&nbsp;:
 
 ```js
 #!/usr/bin/env node
 
-console.log("Coucou le monde");
+console.log("Bonjour, le monde !");
 ```
 
-Les commentaires d'environnements sont conçus pour fonctionner comme [les _shebangs_ qu'on peut trouver sous Unix](<https://en.wikipedia.org/wiki/Shebang_(Unix)>) et indiquent l'interpréteur à utiliser pour exécuter le script ou le module.
+L'interpréteur JavaScript le traite comme un commentaire normal — il n'a de signification sémantique que pour le shell si le script est exécuté directement dans un shell.
 
 > [!WARNING]
-> Bien qu'utiliser un [BOM](https://fr.wikipedia.org/wiki/Indicateur_d%27ordre_des_octets) avant le _hashbang_ fonctionne dans un navigateur, cela n'est pas conseillé. En effet, un BOM empêchera le bon fonctionnement sous Unix/Linux. Utilisez un encodage UTF-8 sans BOM si vous souhaitez exécuter vos scripts depuis une invite de commande.
+> Si vous voulez que les scripts soient exécutables directement dans un environnement shell, encodez-les en UTF-8 sans [BOM <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Byte_order_mark). Bien qu'un BOM ne pose aucun problème pour le code s'exécutant dans un navigateur — car il est supprimé lors du décodage UTF-8, avant que le texte source ne soit analysé — un shell Unix/Linux ne reconnaît pas l'environnement s'il est précédé d'un caractère BOM.
 
-Si vous souhaitez placer un commentaire en début de fichier sans indiquer d'environnement d'exécution spécifique, on pourra utiliser le commentaire classique avec `//`.
+Vous ne devez utiliser le style de commentaire `#!` que pour définir un interpréteur JavaScript. Dans tous les autres cas, utilisez simplement un commentaire `//` (ou un commentaire sur plusieurs lignes).
+
+## Identifiants
+
+Un _identifiant_ est utilisé pour lier une valeur à un nom. Les identifiants peuvent être utilisés à différents endroits&nbsp;:
+
+```js
+const decl = 1; // Déclaration de variable (peut aussi être `let` ou `var`)
+function fn() {} // Déclaration de fonction
+const obj = { key: "valeur" }; // Clés d'objet
+// Déclaration de classe
+class C {
+  #priv = "valeur"; // Champ privé
+}
+lbl: console.log(1); // Étiquette
+```
+
+En JavaScript, les identifiants sont généralement composés de caractères alphanumériques, de soulignés (`_`) et de signes dollar (`$`). Les identifiants ne peuvent pas commencer par des chiffres. Cependant, les identifiants JavaScript ne se limitent pas uniquement à {{Glossary("ASCII")}} — de nombreux points de code Unicode sont également autorisés. À savoir&nbsp;:
+
+- Les caractères de départ peuvent être n'importe quel caractère de la catégorie [ID_Start <sup>(angl.)</sup>](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5Cp%7BID_Start%7D) plus `_` et `$`.
+- Après le premier caractère, vous pouvez utiliser n'importe quel caractère de la catégorie [ID_Continue <sup>(angl.)</sup>](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5Cp%7BID_Continue%7D), qui contient U+200C (ZWNJ) et U+200D (ZWJ).
+
+> [!NOTE]
+> Si, pour une raison quelconque, vous devez analyser vous-même du code source JavaScript, ne supposez pas que tous les identifiants suivent le modèle `/[A-Za-z_$][\w$]*/` (c'est-à-dire uniquement ASCII)&nbsp;! La plage d'identifiants peut être décrite par l'expression rationnelle `/[$_\p{ID_Start}][$\p{ID_Continue}]*/u` (à l'exclusion des séquences d'échappement Unicode).
+
+De plus, JavaScript permet d'utiliser des [séquences d'échappement Unicode](#séquences_déchappement_unicode) sous la forme `\u0000` ou `\u{000000}` dans les identifiants, qui encodent la même valeur de chaîne de caractères que les caractères Unicode réels. Par exemple, `你好` et `\u4f60\u597d` sont les mêmes identifiants&nbsp;:
+
+```js-nolint
+const 你好 = "Bonjour";
+console.log(\u4f60\u597d); // Bonjour
+```
+
+Tous les emplacements n'acceptent pas toute la gamme des identifiants. Certaines syntaxes, telles que les déclarations de fonction, les expressions de fonction et les déclarations de variables, nécessitent l'utilisation de noms d'identifiants qui ne sont pas des [mots réservés](#mots_réservés).
+
+```js-nolint example-bad
+function import() {} // Illegal: import is a reserved word.
+```
+
+Plus particulièrement, les éléments privés et les propriétés d'objet autorisent les mots réservés.
+
+```js
+const obj = { import: "valeur" }; // Autorisé malgré le fait que `import` soit réservé
+class C {
+  #import = "valeur";
+}
+```
 
 ## Mots-clés
 
-### Mots-clés réservés selon ECMAScript 2015
+Les _mots-clés_ sont des jetons qui ressemblent à des identifiants mais qui ont des significations particulières en JavaScript. Par exemple, le mot-clé [`async`](/fr/docs/Web/JavaScript/Reference/Statements/async_function) avant une déclaration de fonction indique que la fonction est asynchrone.
 
-- {{jsxref("Statements/break", "break")}}
-- {{jsxref("Statements/switch", "case")}}
-- {{jsxref("Operators/class","class")}}
-- {{jsxref("Statements/try...catch", "catch")}}
-- {{jsxref("Statements/const", "const")}}
-- {{jsxref("Statements/continue", "continue")}}
-- {{jsxref("Statements/debugger", "debugger")}}
-- {{jsxref("Statements/switch", "default")}}
-- {{jsxref("delete")}}
-- {{jsxref("Statements/while", "do")}}
-- {{jsxref("Statements/if...else", "else")}}
-- {{jsxref("Statements/export", "export")}}
-- {{jsxref("Classes/extends","extends")}}
-- {{jsxref("Statements/try...catch", "finally")}}
-- {{jsxref("Statements/for", "for")}}
-- {{jsxref("Statements/function", "function")}}
-- {{jsxref("Statements/if...else", "if")}}
-- {{jsxref("Statements/import", "import")}}
-- {{jsxref("Statements/for...in", "in")}}
-- {{jsxref("instanceof")}}
-- {{jsxref("new")}}
-- {{jsxref("Statements/return", "return")}}
-- {{jsxref("Operators/super", "super")}}
-- {{jsxref("Statements/switch", "switch")}}
-- {{jsxref("this")}}
-- {{jsxref("Statements/throw", "throw")}}
-- {{jsxref("Statements/try...catch", "try")}}
-- {{jsxref("Operators/typeof", "typeof")}}
-- {{jsxref("Statements/var", "var")}}
-- {{jsxref("Operators/void", "void")}}
-- {{jsxref("Statements/while", "while")}}
-- {{jsxref("Statements/with", "with")}}
-- {{jsxref("Operators/yield","yield")}}
+Certains mots-clés sont _réservés_, ce qui signifie qu'ils ne peuvent pas être utilisés comme identifiant pour les déclarations de variables, les déclarations de fonctions, etc. On les appelle souvent des _mots réservés_. [Une liste de ces mots réservés](#mots-clés_réservés) est fournie ci-dessous. Tous les mots-clés ne sont pas réservés — par exemple, `async` peut être utilisé comme identifiant n'importe où. Certains mots-clés ne sont réservés que dans certains contextes — par exemple, `await` n'est réservé que dans le corps d'une fonction asynchrone, et `let` n'est réservé que dans le code en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode), ou dans les déclarations `const` et `let`.
+
+Les identifiants sont toujours comparés par _valeur de chaîne de caractères_, donc les séquences d'échappement sont interprétées. Par exemple, ceci est toujours une erreur de syntaxe&nbsp;:
+
+```js-nolint example-bad
+const els\u{65} = 1;
+// `els\u{65}` encode le même identifiant que `else`
+```
+
+### Mots-clés réservés
+
+Les mots-clés suivants ne peuvent pas être utilisés comme identifiants pour les variables, fonctions, classes, etc. dans le code source JavaScript.
+
+- {{JSxRef("Statements/break", "break")}}
+- {{JSxRef("Statements/switch", "case")}}
+- {{JSxRef("Statements/try...catch", "catch")}}
+- {{JSxRef("Statements/class", "class")}}
+- {{JSxRef("Statements/const", "const")}}
+- {{JSxRef("Statements/continue", "continue")}}
+- {{JSxRef("Statements/debugger", "debugger")}}
+- {{JSxRef("Statements/switch", "default")}}
+- {{JSxRef("delete")}}
+- {{JSxRef("Statements/do...while", "do")}}
+- {{JSxRef("Statements/if...else", "else")}}
+- {{JSxRef("Statements/export", "export")}}
+- [`extends`](/fr/docs/Web/JavaScript/Reference/Classes/extends)
+- [`false`](#littéraux_booléens)
+- {{JSxRef("Statements/try...catch", "finally")}}
+- {{JSxRef("Statements/for", "for")}}
+- {{JSxRef("Statements/function", "function")}}
+- {{JSxRef("Statements/if...else", "if")}}
+- {{JSxRef("Statements/import", "import")}}
+- {{JSxRef("Operators/in", "in")}}
+- {{JSxRef("instanceof")}}
+- {{JSxRef("new")}}
+- {{JSxRef("null")}}
+- {{JSxRef("Statements/return", "return")}}
+- {{JSxRef("Operators/super", "super")}}
+- {{JSxRef("Statements/switch", "switch")}}
+- {{JSxRef("this")}}
+- {{JSxRef("Statements/throw", "throw")}}
+- [`true`](#littéraux_booléens)
+- {{JSxRef("Statements/try...catch", "try")}}
+- {{JSxRef("Operators/typeof", "typeof")}}
+- {{JSxRef("Statements/var", "var")}}
+- {{JSxRef("Operators/void", "void")}}
+- {{JSxRef("Statements/while", "while")}}
+- {{JSxRef("Statements/with", "with")}}
+
+Ce qui suit n'est réservé que lorsqu'il se trouve dans du code en mode strict&nbsp;:
+
+- {{JSxRef("Statements/let", "let")}} (également réservé dans les déclarations `const`, `let` et de classe)
+- [`static`](/fr/docs/Web/JavaScript/Reference/Classes/static)
+- {{JSxRef("Operators/yield", "yield")}} (également réservé dans les corps de fonctions génératrices)
+
+Ce qui suit n'est réservé que lorsqu'il se trouve dans du code de module ou dans les corps de fonctions asynchrones&nbsp;:
+
+- [`await`](/fr/docs/Web/JavaScript/Reference/Operators/await)
 
 ### Mots-clés réservés pour le futur
 
-Les mots-clés qui suivent ont été réservés pour une utilisation future dans la spécification ECMAScript. Ils n'ont actuellement aucune utilité mais pourrait être utilisés par la suite. Ils ne peuvent donc pas être utilisés comme identifiants. Ces mots-clés ne peuvent être utilisés ni en mode strict ni en mode non strict.
+Les mots-clés suivants sont réservés pour un usage futur par la spécification ECMAScript. Ils n'ont actuellement aucune fonctionnalité particulière, mais peuvent l'avoir à l'avenir, et ne peuvent donc pas être utilisés comme identifiants.
+
+Ces mots-clés sont toujours réservés&nbsp;:
 
 - `enum`
-- `await` (lorsqu'il est utilisé dans le contexte d'un module)
 
-Les mots-clés suivants sont réservés dans du code en mode strict :
+Ce qui suit n'est réservé que lorsqu'il se trouve dans du code en mode strict&nbsp;:
 
 - `implements`
-- {{jsxref("Statements/let", "let")}}
-- `package`
-- `protected`
-- `static`
 - `interface`
+- `package`
 - `private`
+- `protected`
 - `public`
 
 #### Mots-clés réservés pour un usage future dans les anciens standards
@@ -199,104 +284,126 @@ Les mots-clés suivants sont réservés dans les anciennes spécifications ECMAS
 - `transient`
 - `volatile`
 
-Par ailleurs, les littéraux `null`, `true`, et `false` sont réservés dans ECMAScript pour leur usage normal.
+### Identifiants ayant des significations particulières
 
-### Utilisation des mots-clés réservés
+Certains identifiants ont une signification particulière dans certains contextes sans être des mots-clés réservés. Ils incluent&nbsp;:
 
-Les mots-clés réservés ne le sont que pour les identifiants (et non pour les `IdentifierNames`) . Comme décrit dans [es5.github.com/#A.1](http://es5.github.com/#A.1), dans l'exemple qui suit, on a, légalement, des `IdentifierNames` qui utilisent des `ReservedWords`.
-
-```js
-a.import
-a["import"]
-a = { import: "test" }.
-```
-
-En revanche, dans ce qui suit, c'est illégal car c'est un identifiant. Un identifiant peut être un `IdentifierName` mais pas un mot-clé réservé. Les identifiants sont utilisés pour les `FunctionDeclaration` (déclarations de fonction), les `FunctionExpression` (expressions de fonction), les `VariableDeclaration` (déclarations de variable)`.`
-
-```js
-function import() {} // Illégal.
-```
+- {{JSxRef("Functions/arguments", "arguments")}} (n'est pas un mot-clé, mais ne peut pas être déclaré comme identifiant en mode strict)
+- `as` ([`import * as ns from "mod"`](/fr/docs/Web/JavaScript/Reference/Statements/import#importer_un_espace_de_noms))
+- [`async`](/fr/docs/Web/JavaScript/Reference/Statements/async_function)
+- {{JSxRef("Global_Objects/eval", "eval")}} (n'est pas un mot-clé, mais ne peut pas être déclaré comme identifiant en mode strict)
+- `from` ([`import x from "mod"`](/fr/docs/Web/JavaScript/Reference/Statements/import))
+- {{JSxRef("Functions/get", "get")}}
+- [`of`](/fr/docs/Web/JavaScript/Reference/Statements/for...of)
+- {{JSxRef("Functions/set", "set")}}
 
 ## Littéraux
 
+> [!NOTE]
+> Cette section traite des littéraux qui sont des jetons atomiques. Les [littéraux d'objet](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer) et les [littéraux de tableau](/fr/docs/Web/JavaScript/Reference/Operators/Array_initializer) sont des [expressions](/fr/docs/Web/JavaScript/Reference/Operators) qui se composent d'une série de jetons.
+
 ### Littéral `null`
 
-Voir aussi la page {{jsxref("null")}} pour plus d'informations.
+Voir aussi la page {{JSxRef("null")}} pour plus d'informations.
 
-```js
-null;
+```js-nolint
+null
 ```
 
 ### Littéraux booléens
 
-Voir aussi la page {{jsxref("Boolean")}} pour plus d'informations.
+Voir aussi la page sur le [type booléen](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_booléen) pour plus d'informations.
 
-```js
-true;
-false;
+```js-nolint
+true
+false
 ```
 
 ### Littéraux numériques
 
+Les types [nombre](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_nombre) et [grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_bigint) utilisent des littéraux numériques.
+
 #### Décimaux
 
-```js
-1234567890;
-42;
-
-// Attention à l'utilisation de zéros en début :
-
-0888; // 888 est compris comme décimal
-0777; // est compris comme octal et égale 511 en décimal
+```js-nolint
+1234567890
+42
 ```
 
-Les littéraux décimaux peuvent commencer par un zéro (`0`) suivi d'un autre chiffre. Mais si tous les chiffres après le 0 sont (strictement) inférieurs à 8, le nombre sera analysé comme un nombre octal. Cela n'entraînera pas d'erreur JavaScript, voir [bug Firefox 957513](https://bugzil.la/957513). Voir aussi la page sur {{jsxref("parseInt()")}}.
+Les littéraux décimaux peuvent commencer par un zéro (`0`) suivi d'un autre chiffre décimal, mais si tous les chiffres après le zéro initial sont inférieurs à 8, le nombre est interprété comme un nombre octal. Il s'agit d'une syntaxe héritée, et les littéraux numériques préfixés par `0`, qu'ils soient interprétés comme octaux ou décimaux, provoquent une erreur de syntaxe en [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode#legacy_octal_literals) — utilisez donc le préfixe `0o` à la place.
+
+```js-nolint example-bad
+0888 // 888 est analysé comme décimal
+0777 // analysé comme octal, 511 en décimal
+```
+
+##### Exponentiel
+
+Le littéral exponentiel décimal est défini par le format suivant&nbsp;: `beN`&nbsp;; où `b` est un nombre de base (entier ou flottant), suivi d'un caractère `E` ou `e` (qui sert de séparateur ou _d'indicateur d'exposant_) et `N`, qui est le _nombre exposant_ ou _puissance_ — un entier signé.
+
+```js-nolint
+0e-5   // 0
+0e+5   // 0
+5e1    // 50
+175e-2 // 1.75
+1e3    // 1000
+1e-3   // 0.001
+1E3    // 1000
+```
 
 #### Binaires
 
-La représentation binaire des nombres peut être utilisée avec une syntaxe qui comporte un zéro (0) suivi par le caractère latin "B" (minuscule ou majuscule) (`0b` ou `0B`). Cette syntaxe est apparue avec ECMAScript 2015 et il faut donc faire attention au tableau de compatibilité pour cette fonctionnalité. Si les chiffres qui composent le nombre ne sont pas 0 ou 1, cela entraînera une erreur {{jsxref("SyntaxError")}} : "Missing binary digits after 0b".
+La syntaxe des nombres binaires utilise un zéro initial suivi par la lettre latine «&nbsp;B&nbsp;» en minuscule ou majuscule (`0b` ou `0B`). Les chiffres après le préfixe doivent être `0` ou `1`.
 
-```js
-var FLT_SIGNBIT = 0b10000000000000000000000000000000; // 2147483648
-var FLT_EXPONENT = 0b01111111100000000000000000000000; // 2139095040
-var FLT_MANTISSA = 0b00000000011111111111111111111111; // 8388607
+```js-nolint
+0b10000000000000000000000000000000 // 2147483648
+0b01111111100000000000000000000000 // 2139095040
+0B00000000011111111111111111111111 // 8388607
 ```
 
 #### Octaux
 
-La syntaxe pour représenter des nombres sous forme octale est : un zéro (0), suivi par la lettre latine "O" (minuscule ou majuscule) (ce qui donne `0o` ou `0O)`. Cette syntaxe est apparue avec ECMAScript 2015 et il faut donc faire attention au tableau de compatibilité pour cette fonctionnalité. Si les chiffres qui composent le nombre ne sont pas compris entre 0 et 7, cela entraînera une erreur {{jsxref("SyntaxError")}} : "Missing octal digits after 0o".
+La syntaxe des nombres octaux utilise un zéro initial suivi par la lettre latine «&nbsp;O&nbsp;» en minuscule ou majuscule (`0o` ou `0O`). Les chiffres après le préfixe doivent être compris entre `0` et `7`.
 
-```js
-var n = 0o755; // 493
-var m = 0o644; // 420
-
-// Aussi possible en utilisant des zéros en début du nombre (voir la note ci-avant)
-0755;
-0644;
+```js-nolint
+0O755 // 493
+0o644 // 420
 ```
 
 #### Hexadécimaux
 
-Les littéraux hexadécimaux ont pour syntaxe : un zéro (0), suivi par la lettre latine "X" (minuscule ou majuscule) (ce qui donne `0x` ou `0X)`. Si les chiffres qui composent le nombre sont en dehors des unités hexadécimales (0123456789ABCDEF), cela entraînera une erreur {{jsxref("SyntaxError")}} : "Identifier starts immediately after numeric literal".
+La syntaxe des nombres hexadécimaux utilise un zéro initial suivi par la lettre latine «&nbsp;X&nbsp;» en minuscule ou majuscule (`0x` ou `0X`). Les chiffres après le préfixe doivent être compris entre `0` et `9`, `A` et `F`, ou `a` et `f`.
 
-```js
-0xfffffffffffffffff; // 295147905179352830000
-0x123456789abcdef; // 81985529216486900
-0xa; // 10
+```js-nolint
+0xFFFFFFFFFFFFF // 4503599627370495
+0xabcdef123456  // 188900967593046
+0XA             // 10
 ```
 
 #### Littéraux `BigInt`
 
-Le type {{jsxref("BigInt")}} est un type numérique primitif de JavaScript qui permet de représenter des entiers avec une précision arbitraire. De tels littéraux s'écrivent en ajoutant un `n` à la fin d'un entier.
+Le type {{JSxRef("BigInt")}} est un type numérique primitif de JavaScript qui permet de représenter des entiers avec une précision arbitraire. De tels littéraux s'écrivent en ajoutant un `n` à la fin d'un entier.
 
-```js
-123456789123456789n (nombre décimal, en base 10)
-0o7777777777777777n (nombre octal, en base 8)
-0x123456789ABCDEF1n (nombre hexadécimal, en base 16)
-0b0101010101110101n (nombre binaire, en base 2)
+```js-nolint
+123456789123456789n     // 123456789123456789
+0o777777777777n         // 68719476735
+0x123456789ABCDEFn      // 81985529216486895
+0b11101001010101010101n // 955733
 ```
 
-Voir aussi [le paragraphe sur les grands entiers/BigInt sur les structures de données en JavaScript](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_bigint).
+Les littéraux de grands entiers ne peuvent pas avoir de zéros en tête pour éviter toute confusion avec les littéraux octaux hérités.
+
+```js-nolint example-bad
+0755n; // SyntaxError: invalid BigInt syntax
+```
+
+Pour les nombres octaux `BigInt`, utilisez toujours un zéro suivi de la lettre «&nbsp;o&nbsp;» (majuscule ou minuscule)&nbsp;:
+
+```js example-good
+0o755n;
+```
+
+Pour plus d'informations sur `BigInt`, voir aussi [les structures de données JavaScript](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_bigint).
 
 #### Séparateurs numériques
 
@@ -324,46 +431,63 @@ Ils ont quelques limitations&nbsp;:
 0_1; // SyntaxError
 ```
 
-### Littéraux objets
-
-Voir aussi les pages {{jsxref("Object")}} et {{jsxref("Operators/Object_initializer","Initialisateur d'objet","",1)}} pour plus d'informations.
-
-```js
-var o = { a: "toto", b: "truc", c: 42 };
-
-// notation raccourcie depuis ES6
-var a = "toto",
-  b = "truc",
-  c = 42;
-var o = { a, b, c };
-// plutôt que
-var o = { a: a, b: b, c: c };
-```
-
-### Littéraux de tableaux
-
-Voir aussi la page {{jsxref("Array")}} pour plus d'informations.
-
-```js
-[1954, 1974, 1990, 2014];
-```
-
 ### Littéraux de chaînes de caractères
 
-Un littéral de chaîne de caractères correspond à zéro ou plusieurs codets Unicode entourés de simples ou de doubles quotes. Les codets Unicode peuvent également être représentés avec des séquences d'échappements. Tous les codets peuvent apparaître dans un littéral de chaîne de caractères à l'exception de ces trois codets :
+Un littéral de [chaîne de caractères](/fr/docs/Web/JavaScript/Guide/Data_structures#le_type_chaîne_de_caractères) correspond à zéro ou plusieurs codets Unicode entourés de guillemets simples ou de doubles. Les codets Unicode peuvent également être représentés avec une séquence d'échappement. Tous les codets peuvent apparaître littéralement dans un littéral de chaîne de caractères à l'exception de ces codets&nbsp;:
 
 - U+005C \ (barre oblique inverse)
-- U+000D (retour chariot, _carriage return_, _CR_)
-- U+000A (saut de ligne, _line feed_, _LF_)
+- U+000D \<CR>
+- U+000A \<LF>
+- Le même type de guillemet que celui qui commence le littéral de chaîne de caractères
 
-Avant la proposition consistant à rendre les chaînes JSON valides selon ECMA-262, les caractères U+2028 et U+2029 étaient également interdits.
-
-Tous les codets peuvent être écrits sous la forme d'une séquence d'échappement. Les littéraux de chaînes de caractères sont évalués comme des valeurs `String` ECMAScript. Lorsque ces valeurs `String` sont générées, les codets Unicode sont encodés en UTF-16.
+Tous les codets peuvent apparaître sous la forme d'une séquence d'échappement. Les littéraux de chaînes de caractères sont évalués comme des valeurs `String` ECMAScript. Lorsque ces valeurs `String` sont générées, les codets Unicode sont encodés en UTF-16.
 
 ```js-nolint
-'toto';
-"truc";
+'toto'
+"truc"
 ```
+
+Les sous-sections suivantes décrivent les différentes séquences d'échappement (`\` suivi d'un ou plusieurs caractères) disponibles dans les littéraux de chaînes de caractères. Toute séquence d'échappement non listée ci-dessous devient une «&nbsp;séquence d'identité&nbsp;» qui devient le codet lui-même. Par exemple, `\z` est identique à `z`. Il existe une syntaxe de séquence d'échappement octale obsolète décrite dans la page [Fonctionnalités dépréciées et obsolètes](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#séquences_déchappement). Beaucoup de ces séquences d'échappement sont également valides dans les expressions rationnelles — voir [Échappement de caractères](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape).
+
+#### Séquences d'échappement
+
+Les caractères spéciaux peuvent être encodés à l'aide de séquences d'échappement&nbsp;:
+
+| Séquence d'échappement                                        | Point de code Unicode                          |
+| ------------------------------------------------------------- | ---------------------------------------------- |
+| `\0`                                                          | caractère nul (U+0000 NULL)                    |
+| `\'`                                                          | guillemet simple (U+0027 APOSTROPHE)           |
+| `\"`                                                          | guillemet double (U+0022 QUOTATION MARK)       |
+| `\\`                                                          | barre oblique inverse (U+005C REVERSE SOLIDUS) |
+| `\n`                                                          | saut de ligne (U+000A LINE FEED; LF)           |
+| `\r`                                                          | retour chariot (U+000D CARRIAGE RETURN; CR)    |
+| `\v`                                                          | tabulation verticale (U+000B LINE TABULATION)  |
+| `\t`                                                          | tabulation (U+0009 CHARACTER TABULATION)       |
+| `\b`                                                          | retour arrière (U+0008 BACKSPACE)              |
+| `\f`                                                          | saut de page (U+000C FORM FEED)                |
+| `\` suivi d'un [terminateur de ligne](#terminateurs_de_ligne) | chaîne de caractères vide                      |
+
+La dernière séquence d'échappement, `\` suivie d'un terminateur de ligne, est utile pour scinder un littéral de chaîne de caractères sur plusieurs lignes sans en modifier le sens.
+
+```js
+const longueChaineCaracteres =
+  "C'est une très longue chaîne de caractères qui nécessite \
+doit être scindée sur plusieurs lignes, car \
+sinon mon code est illisible.";
+```
+
+Assurez-vous qu'il n'y a pas d'espace ni d'autre caractère après la barre oblique inverse (sauf pour un saut de ligne), sinon cela ne fonctionne pas. Si la ligne suivante est indentée, les espaces supplémentaires sont également présents dans la valeur de la chaîne de caractères.
+
+Vous pouvez également utiliser l'opérateur [`+`](/fr/docs/Web/JavaScript/Reference/Operators/Addition) pour concaténer plusieurs chaînes de caractères, comme ceci&nbsp;:
+
+```js
+const longueChaineCaracteres =
+  "C'est une très longue chaîne de caractères qui nécessite " +
+  "d'être scindée sur plusieurs lignes, car " +
+  "sinon mon code est illisible.";
+```
+
+Les deux méthodes ci-dessus produisent des chaînes de caractères identiques.
 
 #### Séquence d'échappement hexadécimale
 
@@ -375,9 +499,9 @@ Une séquence d'échappement hexadécimale consiste en la succession de `\x` et 
 
 #### Séquence d'échappement Unicode
 
-La séquence d'échappement Unicode est composée de `\u` suivi de quatre chiffres hexadécimaux. Chacun de ces chiffres définit un caractères sur deux octets selon l'encodage UTF-16. Pour les codes situés entre `U+0000` et `U+FFFF`, les chiffres à utiliser sont identiques au code. Pour les codes supérieurs, il faudra utiliser deux séquences d'échappement dont chacune représentera un demi-codet de la paire de _surrogates_.
+Une séquence d'échappement Unicode est composée exactement de quatre chiffres hexadécimaux suivant `\u`. Elle représente un codet selon l'encodage UTF-16. Pour les points de code U+0000 à U+FFFF, le codet est égal au point de code. Les points de code U+10000 à U+10FFFF nécessitent deux séquences d'échappement représentant les deux codets (une paire de substituts) utilisés pour encoder le caractère&nbsp;; la paire de substituts est distincte du point de code.
 
-Voir aussi {{jsxref("String.fromCharCode()")}} et {{jsxref("String.prototype.charCodeAt()")}}.
+Voir aussi {{JSxRef("String.fromCharCode()")}} et {{JSxRef("String.prototype.charCodeAt()")}}.
 
 ```js
 "\u00A9"; // "©" (U+A9)
@@ -385,100 +509,331 @@ Voir aussi {{jsxref("String.fromCharCode()")}} et {{jsxref("String.prototype.cha
 
 #### Échappement de points de code Unicode
 
-Apparu avec ECMAScript 2015, l'échappement de points de code Unicode permet d'échapper n'importe quel caractère en utilisant une notation hexadécimale. Il est possible de le faire pour échapper les points de code Unicode dont la représentation va jusqu'à `0x10FFFF`. Avec la séquence « simple » d'échappement Unicode, il était nécessaire d'échapper respectivement les deux demi-codets d'une paire si on voulait échapper le caractère correspondant, avec cette nouvelle méthode, ce n'est plus nécessaire de faire la distinction.
+Une séquence d'échappement de point de code Unicode consiste en `\u{`, suivi d'un point de code en base hexadécimale, suivi de `}`. La valeur des chiffres hexadécimaux doit être comprise entre 0 et 0x10FFFF inclus. Les points de code dans l'intervalle U+10000 à U+10FFFF n'ont pas besoin d'être représentés comme une paire de substituts.
 
-Voir également {{jsxref("String.fromCodePoint()")}} et {{jsxref("String.prototype.codePointAt()")}}.
+Voir également {{JSxRef("String.fromCodePoint()")}} et {{JSxRef("String.prototype.codePointAt()")}}.
 
 ```js
 "\u{2F804}"; // CJK COMPATIBILITY IDEOGRAPH-2F804 (U+2F804)
 
-// avec l'ancienne méthode d'échappement, cela aurait été écrit
-// avec une paire de surrogates
+// le même caractère représenté comme une paire de substituts
 "\uD87E\uDC04";
 ```
 
 ### Littéraux d'expressions rationnelles
 
-Voir la page [`RegExp`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp) pour plus d'informations.
+Les littéraux d'expressions rationnelles sont délimités par deux barres obliques (`/`). L'analyseur lexical consomme tous les caractères jusqu'à la prochaine barre oblique non échappée ou la fin de la ligne, sauf si la barre oblique apparaît dans une classe de caractères (`[]`). Certains caractères (notamment ceux qui sont des [parties d'identifiant](#identifiants)) peuvent apparaître après la barre oblique de fermeture, indiquant des indicateurs.
+
+La grammaire lexicale est très permissive&nbsp;: tous les littéraux d'expressions rationnelles identifiés comme un seul jeton ne sont pas nécessairement des expressions rationnelles valides.
+
+Voir également {{JSxRef("RegExp")}} pour plus d'informations.
 
 ```js
-/ab+c/g
-
-// Un littéral pour une expression rationnelle
-// vide. Le groupe non-capturant est utilisé pour
-// lever l'ambigüité avec les commentaires
-/(?:)/
+/ab+c/g;
+/[/]/;
 ```
 
-### Littéraux modèles (gabarits ou _templates_)
+Un littéral pour une expression rationnelle ne peut pas commencer par deux barres obliques (`//`), car c'est interprété comme un commentaire sur une ligne. Pour définir une expression rationnelle vide, utilisez `/(?:)/`.
 
-Voir également la page sur [les gabarits de chaînes de caractères](/fr/docs/Web/JavaScript/Reference/Template_literals) pour plus d'informations.
+### Littéraux de gabarits
+
+Un littéral de gabarit consiste en plusieurs jetons&nbsp;: `` `xxx${ `` (tête de gabarit), `}xxx${` (milieu de gabarit), et `` }xxx` `` (queue de gabarit) sont des jetons individuels, tandis que toute expression peut se trouver entre eux.
+
+Voir également la page sur [les littéraux de gabarits](/fr/docs/Web/JavaScript/Reference/Template_literals) pour plus d'informations.
 
 ```js
-`chaîne de caractères`;
+`chaîne de caractères de texte`;
 
-`chaîne de caractères ligne 1
- chaîne de caractères ligne 2`;
+`chaîne de caractères de texte ligne 1
+ chaîne de caractères de texte ligne 2`;
 
-`chaîne1 ${expression} chaîne2`;
+`chaîne de caractères de texte ${expression} chaîne de caractères de texte`;
 
-tag`chaîne1 ${expression} chaîne2`;
+tag`chaîne de caractères de texte ${expression} chaîne de caractères de texte`;
 ```
 
 ## Insertion automatique de points-virgules
 
-Certaines [instructions JavaScript](/fr/docs/Web/JavaScript/Reference/Statements) doivent finir par un point-virgule et sont donc concernées par l'insertion automatique de points-virgules (ASI pour _automatic semicolon insertion_ en anglais) :
+Certaines définitions de syntaxe des [instructions JavaScript](/fr/docs/Web/JavaScript/Reference/Statements) nécessitent des points-virgules (`;`) à la fin. Elles incluent&nbsp;:
 
-- Instruction vide
-- instruction de variable, `let`, `const`
-- `import`, `export`, déclaration de module
-- Instruction d'expression
-- `debugger`
-- `continue`, `break`, `throw`
-- `return`
+- {{JSxRef("var")}}, {{JSxRef("let")}}, {{JSxRef("const")}}, {{JSxRef("using")}}, {{JSxRef("Statements/await_using", "await using")}}
+- [Les instructions d'expression](/fr/docs/Web/JavaScript/Reference/Statements/Expression_statement)
+- {{JSxRef("Statements/do...while", "do...while")}}
+- {{JSxRef("continue")}}, {{JSxRef("break")}}, {{JSxRef("return")}}, {{JSxRef("throw")}}
+- {{JSxRef("debugger")}}
+- Les déclarations de champs de classe ([publique](/fr/docs/Web/JavaScript/Reference/Classes/Public_class_fields) ou [privée](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements))
+- {{JSxRef("Statements/import", "import")}}, {{JSxRef("Statements/export", "export")}}
 
-La spécification ECMAScript mentionne [trois règles quant à l'insertion de points-virgules](https://tc39.github.io/ecma262/#sec-rules-of-automatic-semicolon-insertion) :
+Cependant, pour rendre le langage plus accessible et pratique, JavaScript est capable d'insérer automatiquement des points-virgules lors de la consommation du flux de jetons, de sorte que certaines séquences de jetons invalides peuvent être «&nbsp;corrigées&nbsp;» en syntaxe valide. Cette étape se produit après que le texte du programme a été analysé en jetons selon la grammaire lexicale. Il existe trois cas où les points-virgules sont insérés automatiquement&nbsp;:
 
-1\. Un point-vrigule est inséré avant un [terminateur de ligne](#line_terminators) ou une accolade ("}") quand celui ou celle-ci n'est pas autorisé par la grammaire
+1\. Lorsqu'un jeton non autorisé par la grammaire est rencontré, et qu'il est séparé du jeton précédent par au moins un [terminateur de ligne](#terminateurs_de_ligne) (y compris un commentaire de bloc qui inclut au moins un terminateur de ligne), ou si le jeton est «&nbsp;}&nbsp;», alors un point-virgule est inséré avant le jeton.
 
-```js
-{ 1 2 } 3
-// est donc transformé, après ASI, en :
-{ 1 2 ;} 3;
+```js-nolint
+{ 1
+2 } 3
+
+// est transformé par ASI en :
+
+{ 1
+;2 ;} 3;
+
+// Ce qui est une grammaire valide encodant trois instructions,
+// chacune consistant en un littéral numérique
 ```
 
-2\. Un point-virgule est inséré à la fin lorsqu'on détecte la fin d'une série de jetons en flux d'entrée et que le parseur est incapable d'analyser le flux d'entrée comme un programme complet.
+La fin «&nbsp;)&nbsp;» de {{JSxRef("Statements/do...while", "do...while")}} est également traitée comme un cas spécial par cette règle.
 
-Ici `++` n'est pas traité comme [opérateur postfixe](/fr/docs/Web/JavaScript/Reference/Operators#increment) s'appliquant à la variable `b` car il y a un terminateur de ligne entre `b` et `++`.
+```js-nolint
+do {
+  // …
+} while (condition) /* ; */ // ASI ici
+const a = 1
+```
 
-```js
-a = b;
-++c;
+Cependant, les points-virgules ne sont pas insérés si le point-virgule doit ensuite devenir le séparateur dans la tête de l'instruction {{JSxRef("for")}}.
 
-// devient, après ASI :
+```js-nolint example-bad
+for (
+  let a = 1 // Pas d'ASI ici
+  a < 10 // Pas d'ASI ici
+  a++
+) {}
+```
+
+Les points-virgules ne sont également jamais insérés comme [instructions vides](/fr/docs/Web/JavaScript/Reference/Statements/Empty). Par exemple, dans le code ci-dessous, si un point-virgule est inséré après «&nbsp;)&nbsp;», alors le code est valide, avec une instruction vide comme corps du `if` et la déclaration `const` étant une instruction séparée. Cependant, comme les points-virgules insérés automatiquement ne peuvent pas devenir des instructions vides, cela provoque qu'une [déclaration](/fr/docs/Web/JavaScript/Reference/Statements#quels-sont_les_instructions_déclarations_et_expressions) devienne le corps de l'instruction `if`, ce qui n'est pas valide.
+
+```js-nolint example-bad
+if (Math.random() > 0.5)
+const x = 1 // SyntaxError: Unexpected token 'const'
+```
+
+2\. Lorsque la fin du flux d'entrée de jetons est atteinte et que le parseur est incapable d'analyser le flux d'entrée comme un programme complet, un point-virgule est inséré à la fin.
+
+```js-nolint
+const a = 1 /* ; */ // ASI ici
+```
+
+Cette règle complète la règle précédente, spécifiquement pour le cas où il n'y a pas de «&nbsp;jeton fautif&nbsp;» mais la fin du flux d'entrée.
+
+3\. Lorsque la grammaire interdit les terminaisons de ligne à certains endroits mais qu'une terminaison de ligne est trouvée, un point-virgule est inséré. Ces endroits incluent&nbsp;:
+
+- `expr <ici> ++`, `expr <ici> --`
+- `continue <ici> lbl`
+- `break <ici> lbl`
+- `return <ici> expr`
+- `throw <ici> expr`
+- `yield <ici> expr`
+- `yield <ici> * expr`
+- `(param) <ici> => {}`
+- `async <ici> function`, `async <ici> prop()`, `async <ici> function*`, `async <ici> *prop()`, `async <ici> (param) <ici> => {}`
+- `using <ici> id`, `await <ici> using <ici> id`
+
+Ici, [`++`](/fr/docs/Web/JavaScript/Reference/Operators/Increment) n'est pas traité comme un opérateur suffixe s'appliquant à la variable `b`, car un terminator de ligne se trouve entre `b` et `++`.
+
+```js-nolint
+a = b
+++c
+
+// est transformé par ASI en
 
 a = b;
 ++c;
 ```
 
-3\. Un point-virgule est inséré à la fin, lorsqu'une instruction, à production limitée pour la grammaire, est suivie par un terminateur de ligne. Les instructions concernées par cette règle sont :
-
-- Expressions postfixes (`++` et `--`)
-- `continue`
-- `break`
-- `return`
-- `yield`, `yield*`
-- `module`
+Ici, l'instruction `return` retourne `undefined`, et le `a + b` devient une instruction inaccessible.
 
 ```js-nolint
 return
 a + b
 
-// est transformé, après ASI, en :
+// est transformé par ASI en
 
 return;
 a + b;
 ```
+
+Notez que l'ASI n'est déclenchée que si un saut de ligne sépare des jetons qui produisent autrement une syntaxe invalide. Si le jeton suivant peut être analysé comme faisant partie d'une structure valide, les points-virgules ne sont pas insérés. Par exemple&nbsp;:
+
+```js-nolint example-bad
+const a = 1
+(1).toString()
+
+const b = 1
+[1, 2, 3].forEach(console.log)
+```
+
+Parce que `()` peut être vu comme un appel de fonction, cela ne déclenche généralement pas l'ASI. De même, `[]` peut être un accès à un membre. Le code ci-dessus est équivalent à&nbsp;:
+
+```js-nolint example-bad
+const a = 1(1).toString();
+
+const b = 1[1, 2, 3].forEach(console.log);
+```
+
+Cela se trouve être une syntaxe valide. `1[1, 2, 3]` est un [accès à une propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors) avec une expression jointe par une [virgule](/fr/docs/Web/JavaScript/Reference/Operators/Comma_operator). Par conséquent, vous obtenez des erreurs comme «&nbsp;1 n'est pas une fonction&nbsp;» et «&nbsp;Impossible de lire les propriétés de undefined (lecture de `forEach`)&nbsp;» lors de l'exécution du code.
+
+Dans les classes, les champs de classe et les méthodes génératrices peuvent également poser problème.
+
+```js-nolint example-bad
+class A {
+  a = 1
+  *gen() {}
+}
+```
+
+C'est interprété comme&nbsp;:
+
+```js-nolint example-bad
+class A {
+  a = 1 * gen() {}
+}
+```
+
+Et donc il y a une erreur de syntaxe autour de `{`.
+
+Voici les règles empiriques pour gérer l'ASI, si vous voulez appliquer un style sans point-virgule&nbsp;:
+
+- Écrivez les suffixes `++` et `--` sur la même ligne que leurs opérandes.
+
+  ```js-nolint example-bad
+  const a = b
+  ++
+  console.log(a) // ReferenceError: Invalid left-hand side expression in prefix operation
+  ```
+
+  ```js-nolint example-good
+  const a = b++
+  console.log(a)
+  ```
+
+- Les expressions après `return`, `throw` ou `yield` doivent être sur la même ligne que le mot-clé.
+
+  ```js-nolint example-bad
+  function toto() {
+    return
+      1 + 1 // Retourne undefined ; 1 + 1 est ignoré
+  }
+  ```
+
+  ```js-nolint example-good
+  function toto() {
+    return 1 + 1
+  }
+
+  function toto() {
+    return (
+      1 + 1
+    )
+  }
+  ```
+
+- De même, l'identifiant de l'étiquette après `break` ou `continue` doit être sur la même ligne que le mot-clé.
+
+  ```js-nolint example-bad
+  blocExterieur: {
+    blocInterieur: {
+      break
+        blocExterieur // SyntaxError: Illegal break statement
+    }
+  }
+  ```
+
+  ```js-nolint example-good
+  blocExterieur: {
+    blocInterieur: {
+      break blocExterieur
+    }
+  }
+  ```
+
+- La flèche `=>` d'une fonction fléchée doit être sur la même ligne que la fin de ses paramètres.
+
+  ```js-nolint example-bad
+  const toto = (a, b)
+    => a + b
+  ```
+
+  ```js-nolint example-good
+  const toto = (a, b) =>
+    a + b
+  ```
+
+- Le `async` des fonctions, méthodes, etc. asynchrones ne peut pas être directement suivi d'un terminator de ligne.
+
+  ```js-nolint example-bad
+  async
+  function toto() {}
+  ```
+
+  ```js-nolint example-good
+  async function
+  toto() {}
+  ```
+
+- Le mot-clé `using` dans les instructions `using` et `await using` doit être sur la même ligne que le premier identifiant qu'il déclare.
+
+  ```js-nolint example-bad
+  using
+  resource = acquireResource()
+  ```
+
+  ```js-nolint example-good
+  using resource
+    = acquireResource()
+  ```
+
+- Si une ligne commence par l'un des caractères `(`, `[`, `` ` ``, `+`, `-`, `/` (comme dans les littéraux d'expressions rationnelles), préfixez-la avec un point-virgule, ou terminez la ligne précédente par un point-virgule.
+
+  ```js-nolint example-bad
+  // Les () peuvent être fusionnés avec la ligne précédente comme un appel de fonction
+  (() => {
+    // …
+  })()
+
+  // Le [ peut être fusionné avec la ligne précédente comme un accès à une propriété
+  [1, 2, 3].forEach(console.log)
+
+  // Le ` peut être fusionné avec la ligne précédente comme un littéral de gabarit tagué
+  `string text ${data}`.match(pattern).forEach(console.log)
+
+  // Le + peut être fusionné avec la ligne précédente comme une expression binaire +
+  +a.toString()
+
+  // Le - peut être fusionné avec la ligne précédente comme une expression binaire -
+  -a.toString()
+
+  // Le / peut être fusionné avec la ligne précédente comme une expression de division
+  /pattern/.exec(str).forEach(console.log)
+  ```
+
+  ```js-nolint example-good
+  ;(() => {
+    // …
+  })()
+  ;[1, 2, 3].forEach(console.log)
+  ;`string text ${data}`.match(pattern).forEach(console.log)
+  ;+a.toString()
+  ;-a.toString()
+  ;/pattern/.exec(str).forEach(console.log)
+  ```
+
+- Les champs de classe doivent de préférence toujours se terminer par des points-virgules — en plus de la règle précédente (qui inclut une déclaration de champ suivie d'une [propriété calculée](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer#noms_de_propriétés_calculés), puisque cette dernière commence par `[`), les points-virgules sont également requis entre une déclaration de champ et une méthode génératrice.
+
+  ```js-nolint example-bad
+  class A {
+    a = 1
+    [b] = 2
+    *gen() {} // Seen as a = 1[b] = 2 * gen() {}
+  }
+  ```
+
+  ```js-nolint example-good
+  class A {
+    a = 1;
+    [b] = 2;
+    *gen() {}
+  }
+  ```
 
 ## Spécifications
 
@@ -490,9 +845,6 @@ a + b;
 
 ## Voir aussi
 
-- [Jeff Walden : Nombres binaires et forme octale (en anglais)](https://whereswalden.com/2013/08/12/micro-feature-from-es6-now-in-firefox-aurora-and-nightly-binary-and-octal-numbers/)
-- [Mathias Bynens : Séquences d'échappements de caractères (en anglais)](https://mathiasbynens.be/notes/javascript-escapes)
-- {{jsxref("Boolean")}}
-- {{jsxref("Number")}}
-- {{jsxref("RegExp")}}
-- {{jsxref("String")}}
+- Le guide [de la grammaire et des types](/fr/docs/Web/JavaScript/Guide/Grammar_and_types)
+- [La micro-fonctionnalité d'ES6, maintenant dans Firefox Aurora et Nightly&nbsp;: nombres binaires et octaux <sup>(angl.)</sup>](https://whereswalden.com/2013/08/12/micro-feature-from-es6-now-in-firefox-aurora-and-nightly-binary-and-octal-numbers/) par Jeff Walden (2013)
+- [Les séquences d'échappement de caractères en JavaScript <sup>(angl.)</sup>](https://mathiasbynens.be/notes/javascript-escapes) par Mathias Bynens (2011)

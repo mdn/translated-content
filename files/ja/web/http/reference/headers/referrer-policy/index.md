@@ -62,7 +62,7 @@ Referrer-Policy: unsafe-url
 
 ## HTML との統合
 
-HTML 内でリファラーポリシーを設定することもできます。例えば、 {{HTMLElement("meta")}} 要素で [name](/ja/docs/Web/HTML/Reference/Elements/meta#attr-name) に `referrer` を設定することで、文書全体のリファラーポリシーを設定することができます。
+HTML 内でリファラーポリシーを設定することもできます。例えば、 {{HTMLElement("meta")}} 要素で [name](/ja/docs/Web/HTML/Reference/Elements/meta/name) に `referrer` を設定することで、文書全体のリファラーポリシーを設定することができます。
 
 ```html
 <meta name="referrer" content="origin" />

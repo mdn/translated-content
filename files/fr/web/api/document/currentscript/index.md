@@ -3,14 +3,14 @@ title: "Document : propriété currentScript"
 short-title: currentScript
 slug: Web/API/Document/currentScript
 l10n:
-  sourceCommit: a4675b9077ae32f989c7ecac94f454db2653c4fc
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-La propriété **`currentScript`** de l'interface {{DOMxRef("Document")}} retourne l'élément HTML {{HTMLElement("script")}} dont le script est actuellement en cours de traitement et [n'est pas un module JavaScript <sup>(ang.)</sup>](https://github.com/whatwg/html/issues/997). (Pour les modules, utilisez [`import.meta`](/fr/docs/Web/JavaScript/Reference/Operators/import.meta) à la place.)
+La propriété en lecture seule **`currentScript`** de l'interface {{DOMxRef("Document")}} retourne l'élément HTML {{HTMLElement("script")}} dont le script est actuellement en cours de traitement et [n'est pas un module JavaScript <sup>(ang.)</sup>](https://github.com/whatwg/html/issues/997). (Pour les modules, utilisez [`import.meta`](/fr/docs/Web/JavaScript/Reference/Operators/import.meta) à la place.)
 
-Il est important de noter que l'élément HTML {{HTMLElement("script")}} ne sera pas référencé si le code dans le script est appelé par une fonction de rappel ou par un gestionnaire d'évènements&nbsp;; seul sera référencé l'élément alors qu'il est initialement en cours d'exécution.
+Il est important de noter que l'élément HTML {{HTMLElement("script")}} n'est pas référencé si le code dans le script est appelé par une fonction de rappel ou par un gestionnaire d'évènements&nbsp;; seul est référencé l'élément alors qu'il est initialement en cours d'exécution.
 
 ## Valeur
 

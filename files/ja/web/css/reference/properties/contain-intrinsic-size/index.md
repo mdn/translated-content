@@ -3,7 +3,7 @@ title: "`contain-intrinsic-size` プロパティ"
 short-title: contain-intrinsic-size
 slug: Web/CSS/Reference/Properties/contain-intrinsic-size
 l10n:
-  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`contain-intrinsic-size`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素が[サイズ抑制](/ja/docs/Web/CSS/Guides/Containment/Using#サイズ抑制)の対象である場合に、ブラウザーがレイアウトに使用する要素のサイズを設定します。
@@ -110,16 +110,16 @@ contain-intrinsic-size: unset;
     </p>
   </div>
   <div class="auto-length">
-    <p>Item one</p>
+    <p>項目 1</p>
   </div>
   <div class="auto-length">
-    <p>Item two</p>
+    <p>項目 2</p>
   </div>
   <div class="auto-length large-intrinsic-size">
-    <p class="small">Item three</p>
+    <p class="small">項目 3</p>
   </div>
   <div class="auto-length large-intrinsic-size">
-    <p class="small">Item four</p>
+    <p class="small">項目 4</p>
   </div>
   <div id="auto-none-note">
     <p>
@@ -129,10 +129,10 @@ contain-intrinsic-size: unset;
     </p>
   </div>
   <div class="auto-length none">
-    <p>Item five</p>
+    <p>項目 5</p>
   </div>
   <div class="auto-length none">
-    <p>Item six</p>
+    <p>項目 6</p>
   </div>
 </div>
 ```
@@ -214,14 +214,14 @@ p {
 }
 
 .large-intrinsic-size {
-  /* Setting an inaccurate intrinsic size for the element */
+  /* 要素の不正確な内在サイズを設定 */
   contain-intrinsic-size: auto 5000px;
   background-color: lightgray;
   outline: 4px dotted red;
 }
 
 .small {
-  /* This element is a lot smaller than expected */
+  /* この要素は想定よりかなり小さい */
   height: 100px;
   width: 100px;
 }
@@ -252,6 +252,39 @@ p {
 ### 内在サイズの設定
 
 この例では、要素の `contain-intrinsic-size`、`content-visibility`、`contain` を変更し、さまざまな設定の効果を監視するために使用することができる選択リストを提供します。
+
+#### HTML
+
+この HTML は 3 つの選択リストと、`content-visibility` プロパティによる包含の対象となるコンテナー要素を定義します。
+
+```html
+<p>
+  <label for="contain_intrinsic_size_selector">contain-intrinsic-size:</label>
+  <select id="contain_intrinsic_size_selector">
+    <option>none</option>
+    <option>40px 130px</option>
+    <option>auto 40px auto 130px</option></select
+  >;<br />
+
+  <label for="contain_selector">contain:</label>
+  <select id="contain_selector">
+    <option>none</option>
+    <option>size</option>
+    <option>strict</option></select
+  >;<br />
+
+  <label for="content_visibility_selector">content-visibility:</label>
+  <select id="content_visibility_selector">
+    <option>visible</option>
+    <option>auto</option>
+    <option>hidden</option></select
+  >;
+</p>
+
+<div id="contained_element">
+  <div class="child_element"></div>
+</div>
+```
 
 #### CSS
 
@@ -307,39 +340,6 @@ contentVisibilitySelector.addEventListener("change", () => {
       contentVisibilitySelector.selectedIndex
     ].text;
 });
-```
-
-#### HTML
-
-HTML は 2 つのボタン、`content-visibility` プロパティによって抑制されるコンテナー要素を定義しています。
-
-```html
-<p>
-  <label for="contain_intrinsic_size_selector">contain-intrinsic-size:</label>
-  <select id="contain_intrinsic_size_selector">
-    <option>none</option>
-    <option>40px 130px</option>
-    <option>auto 40px auto 130px</option></select
-  >;<br />
-
-  <label for="contain_selector">contain:</label>
-  <select id="contain_selector">
-    <option>none</option>
-    <option>size</option>
-    <option>strict</option></select
-  >;<br />
-
-  <label for="content_visibility_selector">content-visibility:</label>
-  <select id="content_visibility_selector">
-    <option>visible</option>
-    <option>auto</option>
-    <option>hidden</option></select
-  >;
-</p>
-
-<div id="contained_element">
-  <div class="child_element"></div>
-</div>
 ```
 
 #### 結果

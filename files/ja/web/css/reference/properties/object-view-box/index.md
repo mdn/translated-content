@@ -3,10 +3,8 @@ title: "`object-view-box` プロパティ"
 short-title: object-view-box
 slug: Web/CSS/Reference/Properties/object-view-box
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`object-view-box`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{glossary("replaced elements", "置換要素")}}内の表示可能な領域 (viewbox) として矩形を定義し、置換要素のコンテンツを変倍したりパンしたりできるようにします。これは SVG の {{SVGAttr("viewBox")}} 属性と似た動作をします。
 

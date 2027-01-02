@@ -3,17 +3,17 @@ title: "MediaCapabilities: decodingInfo() メソッド"
 short-title: decodingInfo()
 slug: Web/API/MediaCapabilities/decodingInfo
 l10n:
-  sourceCommit: 59a92ab5609f0a021602f11843f3b00b16e67e6d
+  sourceCommit: 324c613947adaa5e19ad0f409c5f4c535ee8cf6b
 ---
 
-{{APIRef("Media Capabilities API")}}
+{{APIRef("Media Capabilities API")}}{{AvailableInWorkers}}
 
 **`decodingInfo()`** は {{domxref("MediaCapabilities")}} インターフェイスのメソッドで、指定された構成でユーザーエージェントがメディアをどれだけデコード/表示できるかに関する情報で履行するプロミスを返します。
 
 解決されたオブジェクトには、記述されているメディアのデコードに対応しているかどうか、また対応している場合はデコードがスムーズかつ電力効率的に行われるかどうかを示す、3 つの論理値プロパティ `supported`, `smooth`, `powerefficient` が格納されています。
 
 このメソッドは、キーシステムでエンコードされたメディアをデコードするためのユーザーエージェントの能力を調べるためにも使用できますが、メインスレッドで保護されたコンテキストで呼び出された場合のみです。
-`configuration.keySystemConfiguration` プロパティに渡された構成が、データのデコードに対応している場合、解決されたプロミスには {{domxref("MediaKeySystemAccess")}} オブジェクトも含まれることがあります。これは、暗号化された再生を設定するために使用できる {{domxref("MediaKeys")}} オブジェクトを作成するために使用できます。
+`configuration.keySystemConfiguration` プロパティに渡された構成がデータのデコードに対応している場合、解決されたプロミスには {{domxref("MediaKeySystemAccess")}} オブジェクトも含まれます。これは、暗号化された再生を設定するために使用できる {{domxref("MediaKeys")}} オブジェクトを作成するために使用できます。
 
 > [!NOTE]
 > このプロパティで `decodingInfo()` を呼び出すと、1 つ以上のシステムリソースにアクセスする許可を求めるなど、ユーザーに視認できる効果をもたらす可能性があります。
@@ -73,12 +73,12 @@ decodingInfo(configuration)
         指定された場合、[`type`](#type) は `media-source` または `file` である必要があります（`webrtc` は指定できません）。
         これには以下のプロパティがあります。<!-- 仕様書上の MediaCapabilitiesKeySystemConfiguration -->
         - `keySystem`
-          - : メディアキーシステムを識別する文字俺つです。
+          - : メディアキーシステムを識別する文字列です。
             例えば `org.w3.clearkey` や `com.widevine.alpha` です。
 
         - `initDataType` {{optional_inline}}
           - : 初期データ形式のデータ型名を示す文字列です。例えば `"cenc"`、`"keyids"`、`"webm"` です。
-            利用できる名前は、[Encrypted Media Extensions Initialization Data Format Registry](https://www.w3.org/TR/eme-initdata-registry/) で定義されているものです。
+            利用できる名前は、[Encrypted Media Extensions Initialization Data Format Registry](https://w3c.github.io/encrypted-media/format-registry/initdata/) で定義されています。
 
         - `distinctiveIdentifier` {{optional_inline}}
           - : 文字列で、この構成から作成されたオブジェクトに関連する操作に「一意な識別子」（または一意な恒久識別子）を使用してよいかどうかを示します。
@@ -87,7 +87,7 @@ decodingInfo(configuration)
               - : 返されるオブジェクトは、この機能に対応している必要があります。
             - `optional`
               - : 返されるオブジェクトは、この機能に対応している可能性があります。
-                これが既定値です。
+                これがデフォルトです。
             - `not-allowed`
               - : 返されるオブジェクトは、この機能に対応または利用してはいけません。
 
@@ -98,7 +98,7 @@ decodingInfo(configuration)
               - : 返されるオブジェクトは、この機能に対応している必要があります。
             - `optional`
               - : 返されるオブジェクトは、この機能に対応している可能性があります。
-                これが既定値です。
+                これがデフォルトです。
             - `not-allowed`
               - : 返されるオブジェクトは、この機能に対応または利用してはいけません。
                 永続的な状態が許可されていない場合は、「一時的」なセッションのみを作成することができます。
@@ -109,17 +109,17 @@ decodingInfo(configuration)
             - `temporary`
               - : セッションのライセンス、キー、またはセッションに関連の記録またはデータが維持されないセッションです。
                 アプリケーションは、このようなストレージを管理する必要はありません。
-                実装は、このオプションに対応している必要があり、これが既定です。
+                実装は、このオプションに対応している必要があり、これがデフォルトです。
             - `persistent-license`
               - : ライセンス（および、そのセッションに関連の他のデータ）が維持されるセッションです。
-                ライセンスとそれに関連するキーの記録は、ライセンスが破棄された場合でも維持され、ライセンスとキーがクライアントで使用できなくなくなったことを示す証明を示します。
+                ライセンスとそれに関連するキーの記録は、ライセンスが破棄された場合でも維持され、ライセンスとキーがクライアントで使用できなくなったことを証明します。
 
         - `audio` {{optional_inline}}
           - : 上記の [`audio` 構成](#audio)に関連する音声キーシステムのトラック構成。
             設定した場合は、[`audio` 構成](#audio) も設定する必要があります。
             - `encryptionScheme`
               - : コンテンツの型に関連付けられた暗号化スキームです。例えば `cenc`, `cbcs`, `cbcs-1-9` です。
-                この値はアプリケーションで設定する必要があります（既定では `null` に設定されており、任意の暗号化方式を使用できることを示します）。
+                この値はアプリケーションで設定する必要があります（デフォルトでは `null` に設定されており、任意の暗号化方式を使用できることを示します）。
             - `robustness`
               - : コンテンツの型に関連付けられた堅牢性レベル。
                 空文字列は、コンテンツタイプを復号しデコードする能力であれば何でも受け入れられることを示します。
@@ -129,7 +129,7 @@ decodingInfo(configuration)
             設定した場合は、[`video` 構成](#video) も設定する必要があります。
             - `encryptionScheme`
               - : コンテンツの型に関連付けられた暗号化スキームです。例えば `cenc`, `cbcs`, `cbcs-1-9` です。
-                この値はアプリケーションで設定する必要があります（既定では `null` に設定されており、任意の暗号化方式を使用できることを示します）。
+                この値はアプリケーションで設定する必要があります（デフォルトでは `null` に設定されており、任意の暗号化方式を使用できることを示します）。
             - `robustness`
               - : コンテンツの型に関連付けられた堅牢性レベル。
                 空文字列は、コンテンツタイプを復号しデコードする能力であれば何でも受け入れられることを示します。
@@ -201,51 +201,51 @@ function log(text) {
 ```
 
 ```js
-//Create media configuration to be tested
+// テストするメディア構成を作成
 const audioConfig = {
-  type: "file", // or 'media-source' or 'webrtc'
+  type: "file", // または 'media-source' または 'webrtc'
   audio: {
-    contentType: "audio/ogg; codecs=vorbis", // valid content type
-    channels: 2, // audio channels used by the track
-    bitrate: 132700, // number of bits used to encode 1s of audio
-    samplerate: 5200, // number of audio samples making up that 1s.
+    contentType: "audio/ogg; codecs=vorbis", // 有効なコンテンツタイプ
+    channels: 2, // トラックが使用する音声チャンネル数
+    bitrate: 132700, // 音声 1 秒のエンコードに使用するビット数
+    samplerate: 5200, // 1 秒を構成する音声サンプル数
   },
 };
 
-// check support and performance
+// 対応状況と性能を確認
 navigator.mediaCapabilities.decodingInfo(audioConfig).then((result) => {
   if (result.supported) {
     log(
-      `The audio configuration is supported${result.smooth ? ", smooth" : ", not smooth"}${result.powerEfficient ? ", power efficient" : ", not power efficient"}.`,
+      `音声構成には対応して${result.supported ? "おり" : "おらず"}、円滑で${result.smooth ? "あり" : "なく"}、電力効率に優れて${result.powerEfficient ? "います" : "いません"}。`,
     );
   } else {
-    log("The audio configuration is not supported");
+    log("音声構成には対応していません。");
   }
 });
 ```
 
-Similarly, the code below shows the configuration for a video file.
+同様に、以下のコードは動画ファイルの構成を示しています。
 
 ```js
 const videoConfig = {
   type: "file",
   video: {
-    contentType: "video/webm;codecs=vp8", // valid content type
-    width: 800, // width of the video
-    height: 600, // height of the video
-    bitrate: 10000, // number of bits used to encode 1s of video
-    framerate: 30, // number of frames making up that 1s.
+    contentType: "video/webm;codecs=vp8", // 有効なコンテンツタイプ
+    width: 800, // 動画の幅
+    height: 600, // 動画の高さ
+    bitrate: 10000, // 動画 1 秒のエンコードに使用するビット数
+    framerate: 30, // 1 秒を構成するフレーム数
   },
 };
 
-// check support and performance
-navigator.mediaCapabilities.decodingInfo(audioConfig).then((result) => {
+// 対応状況と性能を確認
+navigator.mediaCapabilities.decodingInfo(videoConfig).then((result) => {
   if (result.supported) {
     log(
-      `The video configuration is supported${result.smooth ? ", smooth" : ", not smooth"}${result.powerEfficient ? ", power efficient" : ", not power efficient"}.`,
+      `動画構成には対応して${result.supported ? "おり" : "おらず"}、円滑で${result.smooth ? "あり" : "なく"}、電力効率に優れて${result.powerEfficient ? "います" : "いません"}。`,
     );
   } else {
-    log("The video configuration is not supported");
+    log("動画構成には対応していません。");
   }
 });
 ```
@@ -282,19 +282,19 @@ function log(text) {
 
 ```js
 const encryptedMediaConfig = {
-  type: "media-source", // or 'file'
+  type: "media-source", // または 'file'
   audio: {
     contentType: "audio/webm; codecs=opus",
-    channels: 2, // audio channels used by the track
-    bitrate: 132700, // number of bits used to encode 1s of audio
-    samplerate: 48000, // number of audio samples making up that 1s.
+    channels: 2, // トラックが使用する音声チャンネル数
+    bitrate: 132700, // 音声 1 秒のエンコードに使用するビット数
+    samplerate: 48000, // 1 秒を構成する音声サンプル数
   },
   video: {
     contentType: 'video/webm; codecs="vp09.00.10.08"',
-    width: 800, // width of the video
-    height: 600, // height of the video
-    bitrate: 10000, // number of bits used to encode 1s of video
-    framerate: 30, // number of frames making up that 1s.
+    width: 800, // 動画の幅
+    height: 600, // 動画の高さ
+    bitrate: 10000, // 動画 1 秒のエンコードに使用するビット数
+    framerate: 30, // 1 秒を構成するフレーム数
   },
   keySystemConfiguration: {
     keySystem: "org.w3.clearkey",
@@ -314,19 +314,19 @@ async function getDecodingInfo(mediaConfig) {
   const result = await navigator.mediaCapabilities.decodingInfo(mediaConfig);
   console.log(result);
   if (!result.supported) {
-    log("This encrypted media configuration is not supported.");
+    log("この暗号化メディア構成には対応していません。");
     return;
   }
 
-  // keySystemAccess is returned if decoding encrypted media is supported
-  // This can be used to decrypt and playback the media
+  // 暗号化されたメディアのデコードに対応している場合、keySystemAccess が返される
+  // これはメディアの復号と再生に使用できる
   if (!result.keySystemAccess) {
-    log("Encrypted media support is not available.");
+    log("暗号化メディアは利用できません。");
     return;
   }
 
   log(
-    `The encrypted media configuration is supported${result.smooth ? ", smooth" : ", not smooth"}${result.powerEfficient ? ", power efficient" : ", not power efficient"}.`,
+    `暗号化メディア構成には対応して${result.supported ? "おり" : "おらず"}、円滑で${result.smooth ? "あり" : "なく"}、電力効率に優れて${result.powerEfficient ? "います" : "いません"}。`,
   );
 }
 ```
@@ -353,7 +353,7 @@ const capabilitiesPromises = orderedMediaConfigs.map((mediaConfig) =>
 ループ内で、最後に対応している構成を `nonSmoothConfig` に格納し、スムーズな構成を探し当てたらすぐにループを終了し、これを `bestConfig` に設定します。
 
 ```js
-// Assume this app wants a supported && smooth config.
+// 対応済みかつスムーズな構成を求めるアプリと仮定
 let bestConfig = null;
 let nonSmoothConfig = null;
 for await (const mediaCapabilityInfo of capabilitiesPromises) {
@@ -377,16 +377,16 @@ for await (const mediaCapabilityInfo of capabilitiesPromises) {
 let keys = null;
 if (bestConfig) {
   keys = await bestConfig.keySystemAccess.createMediaKeys();
-  // ... use keys to decode media using best config
+  // … 最適な構成でメディアをデコードするために keys を使用
 } else if (nonSmoothConfig) {
   console.log(
-    "No smooth configs found. Using lowest resolution configuration!",
+    "スムーズな構成が見つかりません。最も低い解像度の構成を使用します。",
   );
   keys = await nonSmoothConfig.keySystemAccess.createMediaKeys();
-  // ... use keys to decode media using lowest framerate config
+  // … 最低フレームレートの構成でメディアをデコードするために keys を使用
 } else {
-  console.log("No supported configs!");
-  // Fail!
+  console.log("対応している構成が見つかりません！");
+  // 失敗
 }
 ```
 

@@ -2,45 +2,45 @@
 title: XSLTProcessor
 slug: Web/API/XSLTProcessor
 l10n:
-  sourceCommit: 9a4005caa5cc13f5174e3b8981eeec5631ed83d1
+  sourceCommit: f74ea09f0510e670be74f76dc86d6e17e063d063
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}
 
 **`XSLTProcessor`** は、[XSLT](/ja/docs/Web/XML/XSLT) スタイルシート変換を XML 文書に適用して、新しい XML 文書を出力として生成します。 XSLT スタイルシートをロードし、 `<xsl:param>` 引数の値を操作し、変換処理を文書に適用するメソッドを持っています。
 
 ## コンストラクター
 
-- {{domxref("XSLTProcessor.XSLTProcessor", "XSLTProcessor()")}}
+- {{domxref("XSLTProcessor.XSLTProcessor", "XSLTProcessor()")}} {{deprecated_inline}}
   - : 新しい `XSLTProcessor` を作成します。
-
-## インスタンスメソッド
-
-- {{domxref("XSLTProcessor.importStylesheet()")}}
-  - : XSLT スタイルシートをインポートします。
-    指定されたノードが文書ノードの場合は、完全な XSL Transform または[リテラルの結果要素の変換](https://www.w3.org/TR/xslt#result-element-stylesheet)を渡すことができます。
-    それ以外の場合は、`<xsl:stylesheet>` または `<xsl:transform>` 要素でなければなりません。
-- {{domxref("XSLTProcessor.transformToFragment()")}}
-  - : {{domxref("XSLTProcessor.importStylesheet()")}} 関数を使用してインポートした XSLT スタイルシートを適用して、ノードソースを変換します。
-    結果として得られる文書の断片のオーナー文書は所有者ノードです。
-- {{domxref("XSLTProcessor.transformToDocument()")}}
-  - : {{domxref("XSLTProcessor.importStylesheet()")}} 関数を使用してインポートされた XSLT スタイルシートを適用して、ノードソースを変換します。
-- {{domxref("XSLTProcessor.setParameter()")}}
-  - : インポートされた XSLT スタイルシートに引数 (`<xsl:param>`) を設定します。
-- {{domxref("XSLTProcessor.getParameter()")}}
-  - : XSLT スタイルシートから引数の値を取得します。
-- {{domxref("XSLTProcessor.removeParameter()")}}
-  - : 引数が以前に設定されていた場合は削除します。
-    これにより、`XSLTProcessor` は XSLT スタイルシートで指定された引数の既定値を使用します。
-- {{domxref("XSLTProcessor.clearParameters()")}}
-  - : 設定された引数を `XSLTProcessor` からすべて削除します。
-    `XSLTProcessor` は XSLT スタイルシートで指定されている既定値を使用します。
-- {{domxref("XSLTProcessor.reset()")}}
-  - : すべての引数とスタイルシートを `XSLTProcessor` から削除します。
 
 ## インスタンスプロパティ
 
-_このインターフェイスにはプロパティがありません。_
+_このインターフェイスにプロパティはありません。_
+
+## インスタンスメソッド
+
+- {{domxref("XSLTProcessor.importStylesheet()")}} {{deprecated_inline}}
+  - : XSLT スタイルシートをインポートします。
+    指定されたノードが文書ノードの場合は、完全な XSL Transform または[リテラルの結果要素の変換](https://www.w3.org/TR/xslt-30/#literal-result-element)を渡すことができます。
+    それ以外の場合は、`<xsl:stylesheet>` または `<xsl:transform>` 要素でなければなりません。
+- {{domxref("XSLTProcessor.transformToFragment()")}} {{deprecated_inline}}
+  - : {{domxref("XSLTProcessor.importStylesheet()")}} 関数を使用してインポートした XSLT スタイルシートを適用して、ノードソースを変換します。
+    結果として得られる文書の断片のオーナー文書は所有者ノードです。
+- {{domxref("XSLTProcessor.transformToDocument()")}} {{deprecated_inline}}
+  - : {{domxref("XSLTProcessor.importStylesheet()")}} 関数を使用してインポートされた XSLT スタイルシートを適用して、ノードソースを変換します。
+- {{domxref("XSLTProcessor.setParameter()")}} {{deprecated_inline}}
+  - : インポートされた XSLT スタイルシートに引数 (`<xsl:param>`) を設定します。
+- {{domxref("XSLTProcessor.getParameter()")}} {{deprecated_inline}}
+  - : XSLT スタイルシートから引数の値を取得します。
+- {{domxref("XSLTProcessor.removeParameter()")}} {{deprecated_inline}}
+  - : 引数が以前に設定されていた場合は削除します。
+    これにより、`XSLTProcessor` は XSLT スタイルシートで指定された引数のデフォルト値を使用します。
+- {{domxref("XSLTProcessor.clearParameters()")}} {{deprecated_inline}}
+  - : 設定された引数を `XSLTProcessor` からすべて削除します。
+    `XSLTProcessor` は XSLT スタイルシートで指定されているデフォルト値を使用します。
+- {{domxref("XSLTProcessor.reset()")}} {{deprecated_inline}}
+  - : すべての引数とスタイルシートを `XSLTProcessor` から削除します。
 
 ## 例
 
@@ -58,7 +58,7 @@ async function init() {
   xsltProcessor.importStylesheet(xslStylesheet);
 
   // ファイルを処理
-  // ...
+  // …
 }
 ```
 
@@ -90,7 +90,7 @@ xmlRef.appendChild(clonedNode);
 
 ```js
 const parser = new DOMParser();
-const doc = parser.parseFromString(aStr, "text/xml");
+const doc = parser.parseFromString(str, "text/xml");
 ```
 
 ### 変換を実行
@@ -101,7 +101,7 @@ const fragment = xsltProcessor.transformToFragment(xmlRef, document);
 
 ### 基本的な例
 
-この基本的な例では、 XML ファイルを読み込み、 XSL 変換を適用します。これらは、 [HTML を生成](/ja/docs/Web/XML/XSLT/Guides/Transforming_XML_with_XSLT)する例で使用したのと同じファイルです。 XML ファイルには記事が記述されており、 XSL ファイルは表示用の情報を書式化します。
+この基本的な例では、 XML ファイルを読み込み、 XSL 変換を適用します。これらは、[HTML を生成](/ja/docs/Web/XML/XSLT/Guides/Transforming_XML_with_XSLT#html_の生成)する例で使用したのと同じファイルです。 XML ファイルには記事が記述されており、 XSL ファイルは表示用の情報を書式化します。
 
 #### XML
 
@@ -218,7 +218,7 @@ init();
 
 ### 高度な例
 
-この高度な例では、複数の div をコンテンツに基づいてソートします。例えば、コンテンツを複数回ソートし、昇順と降順を交互に切り替えることができます。 JavaScript は最初のソート時にのみ .xsl ファイルを読み込み、ファイルの読み込みが完了すると `xslLoaded` 変数を true に設定します。 {{domxref("XSLTProcessor.getParameter()")}} メソッドを使用して、コードは昇順または降順でソートするかを判断することができます。引数が空の場合（XSLT ファイルに何か値があるわけではないため、ソートが現れる最初の時点）、既定では昇順になります。ソート値は、 {{domxref("XSLTProcessor.getParameter()")}} を使用して設定します。
+この高度な例では、複数の div をコンテンツに基づいてソートします。例えば、コンテンツを複数回ソートし、昇順と降順を交互に切り替えることができます。 JavaScript は最初のソート時にのみ .xsl ファイルを読み込み、ファイルの読み込みが完了すると `xslLoaded` 変数を true に設定します。 {{domxref("XSLTProcessor.getParameter()")}} メソッドを使用して、コードは昇順または降順でソートするかを判断することができます。引数が空の場合（XSLT ファイルに何か値があるわけではないため、ソートが現れる最初の時点）、デフォルトでは昇順になります。ソート値は、 {{domxref("XSLTProcessor.getParameter()")}} を使用して設定します。
 
 XSLT ファイルには `myOrder` と呼ばれる引数が存在し、 JavaScript でソート方法を変更するために設定されます。 `xsl:sort` 要素の order 属性は、 `$myOrder` を使用して引数の値にアクセスすることができます。ただし、値は文字列ではなく XPATH 式である必要があるため、 `{$myOrder}` が使用されます。 {} を使用することで、コンテンツが XPath 式として評価されます。
 
@@ -261,18 +261,18 @@ async function sort() {
     xslLoaded = true;
   }
 
-  // Create a new XML document in memory
+  // メモリー内に新しい XML 文書を作成
   xmlRef = document.implementation.createDocument("", "", null);
 
-  // We want to move a part of the DOM from an HTML document to an XML document.
-  // importNode is used to clone the nodes we want to process via XSLT - true makes it do a deep clone
+  // HTML 文書から XML 文書へ DOM の一部を移動。
+  // importNode を使用して XSLT で処理するノードを複製。true を指定するとディープクローンを作成
   const myNode = document.getElementById("example");
   const clonedNode = xmlRef.importNode(myNode, true);
 
-  // After cloning, we append
+  // 複製後に追加
   xmlRef.appendChild(clonedNode);
 
-  // Set the sorting parameter in the XSL file
+  // XSL ファイルにソート引数を設定
   const sortVal = xsltProcessor.getParameter(null, "myOrder");
 
   if (sortVal === "" || sortVal === "descending") {
@@ -281,15 +281,15 @@ async function sort() {
     xsltProcessor.setParameter(null, "myOrder", "descending");
   }
 
-  // Initiate the transformation
+  // 変換を開始
   const fragment = xsltProcessor.transformToFragment(xmlRef, document);
 
-  // Clear the contents
+  // コンテンツをクリア
   document.getElementById("example").textContent = "";
 
   myDOM = fragment;
 
-  // Add the new content from the transformation
+  // 変換による新しいコンテンツを追加
   document.getElementById("example").appendChild(fragment);
 }
 ```
@@ -327,6 +327,4 @@ async function sort() {
 ## 関連情報
 
 - [XSLT](/ja/docs/Web/XML/XSLT)
-- [What kind of language is XSLT?](https://developer.ibm.com/technologies/web-development/) ([IBM developer](https://developer.ibm.com/))
-- [XSLT Tutorial](https://zvon.org/xxl/XSLTutorial/Books/Book1/index.html) ([zvon.org](https://zvon.org/))
-- [XPath Tutorial](https://zvon.org/xxl/XPathTutorial/General/examples.html) ([zvon.org](https://zvon.org/))
+- [XSLT による変換](/ja/docs/Web/XML/XSLT/Guides/Transforming_XML_with_XSLT)

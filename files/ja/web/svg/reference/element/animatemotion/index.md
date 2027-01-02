@@ -2,7 +2,7 @@
 title: <animateMotion>
 slug: Web/SVG/Reference/Element/animateMotion
 l10n:
-  sourceCommit: 603d83f1e1cdfd634e2f0b7b939466c7660822d3
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<animateMotion>`** は [SVG](/ja/docs/Web/SVG) の要素で、ある要素がモーションパスに沿って移動する方法を定義します。
@@ -15,6 +15,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("keyPoints")}}
   - : この属性は \[0,1] の範囲で、それぞれの {{SVGAttr("keyTimes")}} に関連付けられた値に対して、パスに沿ってオブジェクトがどのくらいの距離にあるかを示します。
@@ -31,13 +38,13 @@ l10n:
 
 ### アニメーション属性
 
-- [アニメーションタイミング属性](/ja/docs/Web/SVG/Reference/Attribute#animation_timing_attributes)
+- [アニメーションタイミング属性](/ja/docs/Web/SVG/Reference/Attribute#アニメーションタイミング属性)
   - : {{SVGAttr("begin")}}, {{SVGAttr("dur")}}, {{SVGAttr("end")}}, {{SVGAttr("min")}}, {{SVGAttr("max")}}, {{SVGAttr("restart")}}, {{SVGAttr("repeatCount")}}, {{SVGAttr("repeatDur")}}, {{SVGAttr("fill")}}
-- [アニメーション値属性](/ja/docs/Web/SVG/Reference/Attribute#animation_value_attributes)
+- [アニメーション値属性](/ja/docs/Web/SVG/Reference/Attribute#アニメーション値属性)
   - : {{SVGAttr("calcMode")}}, {{SVGAttr("values")}}, {{SVGAttr("keyTimes")}}, {{SVGAttr("keySplines")}}, {{SVGAttr("from")}}, {{SVGAttr("to")}}, {{SVGAttr("by")}}
-- [他のアニメーション属性](/ja/docs/Web/SVG/Reference/Attribute#animation_attributes)
+- [他のアニメーション属性](/ja/docs/Web/SVG/Reference/Attribute#アニメーション属性)
   - : 特に重要なもの: {{SVGAttr("attributeName")}}, {{SVGAttr("additive")}}, {{SVGAttr("accumulate")}}
-- [アニメーションイベント属性](/ja/docs/Web/SVG/Reference/Attribute#アニメーションイベント属性)
+- [アニメーションイベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
   - : 特に重要なもの: `onbegin`, `onend`, `onrepeat`
 
 ## DOM インターフェイス

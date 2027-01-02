@@ -3,10 +3,8 @@ title: En-tête Speculation-Rules
 short-title: Speculation-Rules
 slug: Web/HTTP/Reference/Headers/Speculation-Rules
 l10n:
-  sourceCommit: 7f6778934020a9b5b82b4dd8ca79a99bc9950c2a
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 {{Glossary("response header", "L'en-tête de réponse")}} HTTP **`Speculation-Rules`** fournit une ou plusieurs URL pointant vers des ressources textuelles contenant des définitions JSON de règles de spéculation. Lorsque la réponse est un document HTML, ces règles sont ajoutées à l'ensemble des règles de spéculation du document. Voir [l'API Speculation Rules](/fr/docs/Web/API/Speculation_Rules_API) pour plus d'informations.
 

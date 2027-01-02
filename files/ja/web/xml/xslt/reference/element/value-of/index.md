@@ -2,7 +2,7 @@
 title: <xsl:value-of>
 slug: Web/XML/XSLT/Reference/Element/value-of
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:value-of>` 要素は XPath 式を評価し、それを文字列に変換し、その文字列を結果ツリーに書きます。

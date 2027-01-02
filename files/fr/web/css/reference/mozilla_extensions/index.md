@@ -5,7 +5,7 @@ l10n:
   sourceCommit: a9fd2746e238ae3948572a94036bb505de19b81b
 ---
 
-Un {{Glossary("vendor prefix", "préfixe vendeur")}} est utilisé pour indiquer qu'une fonctionnalité est spécifique à un certain navigateur.
+Un {{Glossary("vendor prefix", "préfixe fournisseur")}} est utilisé pour indiquer qu'une fonctionnalité est spécifique à un certain navigateur.
 Firefox prend en charge plusieurs extensions [CSS](/fr/docs/Web/CSS), qui sont préfixées par `-moz-`.
 
 ## Propriétés préfixées par -moz sans équivalents standard
@@ -24,7 +24,7 @@ Firefox prend en charge plusieurs extensions [CSS](/fr/docs/Web/CSS), qui sont p
 
 ## Propriétés préfixées par -moz avec équivalents standard
 
-Les propriétés suivantes ont d'abord été implémentées en utilisant le préfixe vendeur `-moz-`, mais sont désormais prises en charge dans Firefox en utilisant la syntaxe standard (non préfixée).
+Les propriétés suivantes ont d'abord été implémentées en utilisant le préfixe fournisseur `-moz-`, mais sont désormais prises en charge dans Firefox en utilisant la syntaxe standard (non préfixée).
 Le support de la version préfixée est généralement abandonné par la suite, il est donc recommandé d'utiliser la propriété standard à la place.
 
 ### A
@@ -290,4 +290,4 @@ Voir la [Compatibilité des navigateurs](/fr/docs/Web/CSS/Reference/Properties/l
 ## Voir aussi
 
 - [Extensions CSS préfixées par le vendeur WebKit (-webkit-)](/fr/docs/Web/CSS/Reference/Webkit_extensions)
-- L'entrée du glossaire {{Glossary("Vendor Prefix", "Préfixe vendeur")}}.
+- L'entrée du glossaire {{Glossary("Vendor Prefix", "préfixe fournisseur")}}.

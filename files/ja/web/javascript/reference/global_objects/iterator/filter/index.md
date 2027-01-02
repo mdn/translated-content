@@ -3,7 +3,7 @@ title: Iterator.prototype.filter()
 short-title: filter()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/filter
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`filter()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)を返します。このオブジェクトは、提供されたコールバック関数が `true` を返すイテレーターの要素のみを返します。
@@ -71,7 +71,7 @@ for (const n of fibonacci().filter((x) => x % 2 === 0)) {
 // 34
 ```
 
-これは次のものと同等です、
+これは次のものと同等です。
 
 ```js
 for (const n of fibonacci()) {
@@ -95,7 +95,7 @@ for (const n of fibonacci()) {
 
 ## 関連情報
 
-- [`Iterator.prototype.filter` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-helpers)
+- [`Iterator.prototype.filter` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.filter` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.prototype.forEach()")}}

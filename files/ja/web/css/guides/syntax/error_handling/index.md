@@ -200,4 +200,4 @@ body {
 
 - [CSS 構文](/ja/docs/Web/CSS/Guides/Syntax)モジュール
 - [構文](/ja/docs/Web/CSS/Guides/Syntax/Introduction)ガイド
-- [値の定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
+- [値定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)

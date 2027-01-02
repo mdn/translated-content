@@ -3,7 +3,7 @@ title: "Élément HTML `<select>` : l'élément de liste déroulante"
 short-title: <select>
 slug: Web/HTML/Reference/Elements/select
 l10n:
-  sourceCommit: 26fb7eaa7b398a35c2463fa15ab6ccfa46a9e06d
+  sourceCommit: fd0b11ad5b5014a9333578adcc4bc98fb9024da3
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<select>`** représente un contrôle qui propose un menu d'options.
@@ -62,7 +62,7 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
     L'option étiquette de remplacement est le texte affiché dans la boîte avant que l'utilisateur·ice ne fasse un choix, comme le «&nbsp;--Veuillez choisir une option--&nbsp;» dans la démo [Essayez-le](#try_it) ci-dessus. Sémantiquement, elle est considérée comme équivalente à l'attribut [`placeholder`](/fr/docs/Web/HTML/Reference/Attributes/placeholder) et n'est pas considérée comme une option réelle. Elle est définie comme la première option de la liste des options qui est un enfant direct du `<select>` (pas à l'intérieur d'un `<optgroup>`) et dont la valeur est une chaîne de caractères vide. Elle n'est pertinente que lorsque `size` est `1` et que `multiple` n'est pas défini&nbsp;; dans tous les autres cas, un tel `<option>` est simplement une option normale en raison de la façon dont le `<select>` est rendu.
 
 - [`size`](/fr/docs/Web/HTML/Reference/Attributes/size)
-  - : Cet attribut représente le nombre d'options à afficher à la fois et doit être un entier positif. Si la valeur est `1`, les navigateurs affichent une liste déroulante. Si la valeur est supérieure à `1`, les navigateurs affichent une zone de liste défilante avec le nombre de lignes visibles défini. Si l'attribut n'est pas défini, la valeur par défaut est `1`. Si l'attribut `multiple` est défini, la valeur par défaut est `4`. Cependant, pour des raisons de compatibilité descendante, la propriété {{DOMxRef("HTMLSelectElement.size","size")}} retourne toujours `0` comme valeur par défaut.
+  - : Définit le nombre d'options à afficher dans l'état fermé en tant qu'entier positif. Si l'attribut n'est pas défini, la valeur par défaut est `1`, sauf si l'attribut `multiple` est défini, auquel cas la valeur par défaut est `4`. Si la valeur est supérieure à `1` ou si l'attribut `multiple` est présent, les navigateurs affichent une zone de liste défilante avec le nombre de lignes visibles défini&nbsp;; sinon, les options s'affichent sous forme de liste déroulante. Pour des raisons de compatibilité descendante, la propriété {{DOMxRef("HTMLSelectElement.size","size")}} retourne toujours `0` comme valeur par défaut.
 
 ## Notes d'utilisation
 
@@ -92,14 +92,36 @@ Pour regrouper des options sous un en-tête, utilisez un {{HTMLElement("optgroup
 
 ### Sélectionner plusieurs options
 
+Un élément `<select>` avec l'attribut [`multiple`](/fr/docs/Web/HTML/Reference/Attributes/multiple) permet à l'utilisateur·ice de choisir zéro option ou plusieurs options. La manière dont le contrôle est rendu dépend de l'attribut [`size`](#size)&nbsp;:
+
+- Si l'attribut `multiple` est défini, les navigateurs affichent une zone de liste défilante, sauf si `size` est défini sur `1`. Lorsque `size` est omis, la zone de liste comporte quatre options, même s'il y en a moins.
+- Si `size` est `1`, les navigateurs compatibles affichent une liste déroulante qui permet à l'utilisateur·ice de sélectionner plusieurs options lorsque le contrôle est actif. Si exactement une option est sélectionnée, l'option sélectionnée est affichée, sinon, le contrôle affiche le nombre d'options sélectionnées sous forme de zone de liste à une seule ligne. Les navigateurs qui ne prennent pas en charge ces fonctionnalités affichent un menu à options multiples dans un contrôle de la hauteur d'une zone à une seule ligne.
+
+Lors de l'utilisation de l'attribut `multiple`, informez toujours les utilisateur·ice·s qu'il est possible de sélectionner plusieurs options.
+
+L'exemple suivant utilise `<select multiple size="1">` pour créer une liste déroulante qui permet plusieurs sélections :
+
+```html
+<label for="flavors">Choisissez une ou plusieurs saveurs de glace :</label>
+<select id="flavors" name="flavors" multiple size="1">
+  <option value="chocolate">Chocolat</option>
+  <option value="strawberry">Fraise</option>
+  <option value="vanilla">Vanille</option>
+</select>
+```
+
+{{EmbedLiveSample("Sélectionner plusieurs options", "", 100)}}
+
+#### Sélectionner des options dans une zone de liste
+
 Sur un ordinateur de bureau, il existe différentes façons de sélectionner plusieurs options pour un élément `<select>` utilisant un attribut `multiple` et un attribut `size` supérieur à `1`.
 
-Pour les personnes qui utilisent la souris, il est possible de maintenir les touches <kbd>Ctrl</kbd>, <kbd>Command</kbd> ou <kbd>Maj</kbd> (selon le système d'exploitation utilisé) et de cliquer sur les différentes options afin de les sélectionner/désélectionner.
+Les utilisateur·ice·s de la souris peuvent maintenir les touches <kbd>Ctrl</kbd> (<kbd>Command</kbd> sur macOS) ou <kbd>Maj</kbd> (selon ce qui est approprié pour votre système d'exploitation) et cliquer sur plusieurs options pour les sélectionner/désélectionner.
 
-> [!WARNING]
-> Les moyens décrits ci-après pour sélectionner des options qui ne sont pas contigües semblent ne fonctionner qu'avec Firefox.
+> [!NOTE]
+> Les mécanismes de clavier décrits ci-dessous ne sont pas standardisés et dépendent du navigateur et du système d'exploitation.
 >
-> Sous macOS, les raccourcis <kbd>Ctrl</kbd> + <kbd>Flèche vers le haut</kbd> et <kbd>Ctrl</kbd> + <kbd>Flèche vers le bas</kbd> sont en conflit avec les raccourcis système par défaut pour _Mission Control_ et _Fenêtres d'application_, il faut donc les désactiver pour que cela fonctionne.
+> Par exemple, Firefox sur macOS prend en charge l'utilisation de <kbd>Ctrl</kbd>, tandis que Safari sur macOS ne prend pas en charge l'utilisation de <kbd>Space</kbd> pour la sélection non contiguë.
 
 Les utilisateur·ice·s du clavier peuvent sélectionner des options contigües de la façon suivante&nbsp;:
 
@@ -110,7 +132,7 @@ Les utilisateur·ice·s du clavier peuvent sélectionner des options contigües 
 Les utilisateur·ice·s du clavier peuvent sélectionner des options non-contigües de la façon suivante&nbsp;:
 
 - Placer la sélection sur l'élément `<select>` (avec la touche <kbd>Tab</kbd> par exemple).
-- Maintenir la touche <kbd>Ctrl</kbd> puis utiliser les touches <kbd>Haut</kbd> et <kbd>Bas</kbd> pour modifier la sélection sur l'option qu'on souhaite choisir ou rejeter. L'option avec la sélection est entourée par un contour en pointillé.
+- Maintenir la touche <kbd>Ctrl</kbd> (<kbd>Command</kbd> sur macOS) puis utiliser les touches <kbd>Haut</kbd> et <kbd>Bas</kbd> pour modifier la sélection sur l'option qu'on souhaite choisir ou rejeter. L'option avec la sélection est entourée par un contour en pointillé.
 - Appuyer sur <kbd>Espace</kbd> pour sélectionner/désélectionner les options avec la sélection et ainsi de suite pour les différentes options.
 
 ## Mise en forme avec CSS
@@ -138,6 +160,8 @@ Pour plus d'informations sur la mise en forme héritée des `<select>`&nbsp;:
 ## Accessibilité
 
 L'élément `<hr>` à l'intérieur d'un `<select>` doit être considéré comme purement décoratif, car il n'est actuellement pas exposé dans l'arbre d'accessibilité et donc pas accessible aux technologies d'assistance.
+
+Définir `size="1"` sur un élément `<select>` multiple (c'est-à-dire `<select multiple size="1">`) rend une liste déroulante qui permet aux utilisateur·ice·s de sélectionner plusieurs options. Certains navigateurs n'étendent pas la liste des options lorsque le contrôle est actif, affichant plusieurs options dans une liste de menu de la hauteur d'une boîte à une seule ligne. Cela nuit à l'utilisabilité. Lors de l'inclusion d'un élément `<select>` multiple, informez les utilisateur·ice·s qu'ils peuvent sélectionner plusieurs options, même lorsque plusieurs options sont affichées.
 
 ## Exemples
 

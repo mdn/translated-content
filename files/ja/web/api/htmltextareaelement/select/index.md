@@ -3,12 +3,14 @@ title: "HTMLTextAreaElement: select() メソッド"
 short-title: select()
 slug: Web/API/HTMLTextAreaElement/select
 l10n:
-  sourceCommit: b921b8d779314f2098a1669d8269b36107ecfbb1
+  sourceCommit: 3869033353873623537ef2d810c1406a7299b49c
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`select()`** は {{domxref("HTMLTextAreaElement")}} インターフェイスのメソッドで、 {{htmlelement("textarea")}} 要素の内容全体を選択します。さらに、 {{domxref("HTMLTextAreaElement.select_event", "select")}} イベントが発生します。 `select()` メソッドは引数を取らず、値を返しません。
+**`select()`** は {{domxref("HTMLTextAreaElement")}} インターフェイスのメソッドで、{{HTMLElement("textarea")}} 要素内のすべてのテキストを選択します。
+
+このメソッドの一般的な情報については、{{domxref("HTMLInputElement.select()")}} を参照してください。
 
 ## 構文
 
@@ -24,13 +26,6 @@ select()
 
 なし ({{jsxref("undefined")}})。
 
-## 例
-
-```js
-const textarea = document.getElementById("text-box");
-textarea.select();
-```
-
 ## 仕様書
 
 {{Specifications}}
@@ -41,7 +36,5 @@ textarea.select();
 
 ## 関連情報
 
-- {{HTMLElement("textarea")}}
-- {{domxref("HTMLTextAreaElement/select_event", "select")}} イベント
-- {{domxref("EventTarget.addEventListener", "addEventListener()")}}
-- CSS の {{cssxref("::selection")}} 擬似要素
+- {{domxref("HTMLTextAreaElement")}}
+- {{domxref("HTMLTextAreaElement.setSelectionRange()")}}

@@ -5,7 +5,7 @@ l10n:
   sourceCommit: eab4066e72d5478de920e4020e5db71214dcffa6
 ---
 
-{{APIRef("Media Capture")}}
+{{APIRef("Media Capture and Streams")}}
 
 {{domxref("MediaDeviceInfo")}} インターフェイスの読み取り専用プロパティ **`kind`** は列挙値で、`"videoinput"`、`"audioinput"`、`"audiooutput"` のいずれかです。
 

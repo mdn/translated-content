@@ -3,7 +3,7 @@ title: Boolean() コンストラクター
 short-title: Boolean()
 slug: Web/JavaScript/Reference/Global_Objects/Boolean/Boolean
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Boolean()`** コンストラクターは {{jsxref("Boolean")}} オブジェクトを生成します。関数として呼び出された場合、論理型のプリミティブ値を返します。
@@ -13,13 +13,13 @@ l10n:
 ```js interactive-example
 const flag = new Boolean();
 console.log(typeof flag);
-// 予想される結果: object
+// 予想される結果: "object"
 console.log(flag === false);
 // 予想される結果: false
 
 const flag2 = Boolean();
 console.log(typeof flag2);
-// 予想される結果: boolean
+// 予想される結果: "boolean"
 console.log(flag2 === false);
 // 予想される結果: true
 ```
@@ -41,7 +41,7 @@ Boolean(value)
 
 ### 返値
 
-`Boolean()` が関数として（[`new`](/ja/docs/Web/JavaScript/Reference/Operators/new) なしで）呼び出された場合、 `value` を [論理型に変換された値](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)として返します。
+`Boolean()` が関数として（[`new`](/ja/docs/Web/JavaScript/Reference/Operators/new) なしで）呼び出された場合、`value` を[論理型に変換された値](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)として返します。
 
 `Boolean()` がコンストラクターとして（`new` をつけて）呼び出された場合、 `value` を論理値型のプリミティブに変換し、それをラップした {{jsxref("Boolean")}} オブジェクトを返します。このオブジェクトは**プリミティブ型ではありません**。
 
@@ -50,7 +50,7 @@ Boolean(value)
 
 ## 解説
 
-最初の引数として渡された値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)。値が省略されるか、`0`、`-0`、`0n`、[`null`](/ja/docs/Web/JavaScript/Reference/Operators/null)、`false`、{{jsxref("NaN")}}、 {{jsxref("undefined")}}、または空文字列 (`""`) の場合、オブジェクトの初期値は `false` になります。それ以外にもすべての値（オブジェクト、空の配列 (`[]`)、文字列 `"false"` を含む）は、初期値が `true` のオブジェクトを生成します。
+最初の引数として渡された値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)。値が省略されるか、`0`、`-0`、`0n`、[`null`](/ja/docs/Web/JavaScript/Reference/Operators/null)、`false`、{{jsxref("NaN")}}、{{jsxref("undefined")}}、または空文字列 (`""`) の場合、オブジェクトの初期値は `false` になります。それ以外にもすべての値（オブジェクト、空の配列 (`[]`)、文字列 `"false"` を含む）は、初期値が `true` のオブジェクトを生成します。
 
 > [!NOTE]
 > 標準外のプロパティ [`document.all`](/ja/docs/Web/API/Document/all) がこのコンストラクターの引数として使われた場合、結果は `false` の値を持った `Boolean` オブジェクトになります。このプロパティは古く標準外であるため、使用しないでください。

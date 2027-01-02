@@ -2,7 +2,7 @@
 title: eval()
 slug: Web/JavaScript/Reference/Global_Objects/eval
 l10n:
-  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 > [!WARNING]
@@ -22,7 +22,7 @@ console.log(eval("2 + 2"));
 // 予想される結果: 4
 
 console.log(eval(new String("2 + 2")));
-// 予想される結果: 2 + 2
+// 予想される結果: String { "2 + 2" }
 
 console.log(eval("2 + 2") === eval("4"));
 // 予想される結果: true
@@ -76,7 +76,7 @@ eval(new String("2 + 2")); // "2 + 2" を含む String オブジェクトを返�
 eval("2 + 2"); // 4 を返す
 ```
 
-一般的な方法でこの課題をうまく回避するには、`eval()` に渡す前に、自分で[引数を文字列に変換する](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)ことができます。
+一般的な方法でこの課題をうまく回避するには、`eval()` に渡す前に、自分で引数を[文字列に強制変換する](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)ことができます。
 
 ```js
 const expression = new String("2 + 2");

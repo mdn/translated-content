@@ -1,9 +1,9 @@
 ---
-title: CSS `<blend-mode>` データ型
+title: "`<blend-mode>` データ型"
 short-title: <blend-mode>
 slug: Web/CSS/Reference/Values/blend-mode
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: 6f1b699dd8891431bbfe0bc3bb803f929fa6032e
 ---
 
 **`<blend-mode>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、要素が重なったときにどのように色が現れるかを記述します。{{cssxref("background-blend-mode")}} および {{cssxref("mix-blend-mode")}} プロパティで使用されます。
@@ -81,11 +81,11 @@ l10n:
 ### "normal" の使用例
 
 ```html hidden
-<div id="div"></div>
+<div class="container"></div>
 ```
 
 ```css
-#div {
+.container {
   width: 150px;
   height: 150px;
   background: url("br.png"), url("tr.png");

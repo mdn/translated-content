@@ -3,7 +3,7 @@ title: Constructeur Temporal.PlainDate()
 short-title: Temporal.PlainDate()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate/PlainDate
 l10n:
-  sourceCommit: 76c2e04d720aa8260ba7d75788ed96776aac35c6
+  sourceCommit: c44f591049bc129b356acb0a9ce281974c035113
 ---
 
 Le constructeur **`Temporal.PlainDate()`** crée des objets {{JSxRef("Temporal.PlainDate")}}.
@@ -18,7 +18,7 @@ new Temporal.PlainDate(year, month, day, calendar)
 ```
 
 > [!NOTE]
-> `Temporal.PlainDate()` ne peut être construit qu'avec {{JSxRef("new")}}. Tenter de l'appeler sans `new` génère une {{JSxRef("TypeError")}}.
+> `Temporal.PlainDate()` ne peut être construit qu'avec {{JSxRef("new")}}. Tenter de l'appeler sans `new` lève une {{JSxRef("TypeError")}}.
 
 ### Paramètres
 

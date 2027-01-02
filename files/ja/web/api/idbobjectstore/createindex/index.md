@@ -38,7 +38,6 @@ createIndex(indexName, keyPath, options)
     - `locale` {{non-standard_inline}}
       - : 現在 Firefox (43+) でのみ対応しています。インデックスのロケールを指定できます。
         指定すると、キー範囲によるデータのソート操作はすべて、このロケールのソート規則に沿います。
-        ([ロケールを意識した並べ替え](/ja/docs/Web/API/IndexedDB_API/Using_IndexedDB#ロケールを意識した並べ替え)を参照してください)
         以下の 3 通りの方法のいずれかで指定できます。
         - `string`: 特定のロケールコードの文字列、たとえば `en-US` や `pl` です。
         - `auto`: プラットフォームのデフォルトのロケールを用います。(ユーザーエージェントの設定で変わる可能性があります)

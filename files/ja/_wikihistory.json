@@ -17375,29 +17375,11 @@
       "YuichiNukiyama"
     ]
   },
-  "Web/API/PushManager/register": {
-    "modified": "2020-10-15T22:28:05.820Z",
-    "contributors": [
-      "mfuji09"
-    ]
-  },
-  "Web/API/PushManager/registrations": {
-    "modified": "2020-10-15T22:28:07.159Z",
-    "contributors": [
-      "mfuji09"
-    ]
-  },
   "Web/API/PushManager/subscribe": {
     "modified": "2020-10-15T21:45:01.712Z",
     "contributors": [
       "yyss",
       "YuichiNukiyama"
-    ]
-  },
-  "Web/API/PushManager/unregister": {
-    "modified": "2020-10-15T22:28:05.764Z",
-    "contributors": [
-      "mfuji09"
     ]
   },
   "Web/API/PushMessageData": {
@@ -44100,6 +44082,24 @@
     "modified": "2019-03-23T22:03:20.461Z",
     "contributors": [
       "e53e04ac"
+    ]
+  },
+  "conflicting/Web/API/PushManager": {
+    "modified": "2020-10-15T22:28:05.764Z",
+    "contributors": [
+      "mfuji09"
+    ]
+  },
+  "conflicting/Web/API/PushManager_a7297de388cb72879c56e5711ffc0d96a6af2b1a7e0676819dde2ae3c11a127b": {
+    "modified": "2020-10-15T22:28:07.159Z",
+    "contributors": [
+      "mfuji09"
+    ]
+  },
+  "conflicting/Web/API/PushManager_d11f1aa4818e13e38b287575049204fbda8e8e5cf55060ebc63023e2015d93a0": {
+    "modified": "2020-10-15T22:28:05.820Z",
+    "contributors": [
+      "mfuji09"
     ]
   },
   "conflicting/Web/API/SVGElement": {

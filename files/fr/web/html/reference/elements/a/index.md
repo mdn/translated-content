@@ -3,7 +3,7 @@ title: "Élément HTML `<a>` : l'élément d'ancre"
 short-title: <a>
 slug: Web/HTML/Reference/Elements/a
 l10n:
-  sourceCommit: d8a98813a991199d24cf40bc74298850d8b41e37
+  sourceCommit: 94172439968170ab04c730b4f93a699688f7f367
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<a>`** (ou élément _d'ancre_), avec [son attribut `href`](#href), crée un hyperlien vers des pages web, des fichiers, des adresses e-mail, des emplacements dans la même page ou toute autre ressource accessible par une URL.
@@ -88,7 +88,7 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
 - `interestfor` {{Experimental_Inline}} {{Non-standard_Inline}}
   - : Définit l'élément `<a>` comme un **invocateur d'intérêt** (<i lang="en">interest invoker</i>). Sa valeur est un `id` de l'élément cible, qui est affecté d'une manière ou d'une autre (généralement affiché ou masqué) lorsque l'intérêt est montré ou perdu sur l'élément invocateur (par exemple au survol/fin de survol ou à la sélection/perte de sélection (<i lang="en">focus/blur</i> en anglais)). Voir [Utilisation des invocateurs d'intérêt](/fr/docs/Web/API/Popover_API/Using_interest_invokers) pour plus de détails et d'exemples.
 - `referrerpolicy`
-  - : Détermine la quantité d'informations du [référent](/fr/docs/Web/HTTP/Reference/Headers/Referer) à envoyer lors du suivi du lien.
+  - : Détermine la quantité d'informations du [référent](/fr/docs/Web/HTTP/Reference/Headers/Referer) à envoyer lors de la récupération de la ressource liée.
     - `no-referrer`&nbsp;: L'en-tête {{HTTPHeader("Referer")}} n'est pas envoyé.
     - `no-referrer-when-downgrade`&nbsp;: L'en-tête {{HTTPHeader("Referer")}} n'est pas envoyé vers des {{Glossary("origin", "origines")}} sans {{Glossary("TLS")}} ({{Glossary("HTTPS")}}).
     - `origin`&nbsp;: Le référent envoyé est limité à l'origine de la page référente&nbsp;: son [schéma](/fr/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL), {{Glossary("host")}}, et {{Glossary("port")}}.
@@ -106,7 +106,7 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
     - `_blank`&nbsp;: généralement un nouvel onglet, mais les utilisateur·ice·s peuvent configurer les navigateurs pour ouvrir une nouvelle fenêtre à la place.
     - `_parent`&nbsp;: le contexte de navigation parent de celui en cours. S'il n'y a pas de parent, il se comporte comme `_self`.
     - `_top`&nbsp;: le contexte de navigation le plus haut (le contexte «&nbsp;le plus haut&nbsp;» qui est un ancêtre du contexte actuel). S'il n'a aucun ancêtre, il se comporte comme `_self`.
-    - `_unfencedTop`&nbsp;: Autorise les [cadres protégés](/fr/docs/Web/API/Fenced_frame_API) intégrés à naviguer vers la fenêtre de niveau supérieur (c'est-à-dire à dépasser la racine du cadre protégé, contrairement aux autres destinations réservées). Notez que la navigation fonctionne toujours si cela est utilisé en dehors d'un contexte de cadre protégé, mais cela n'agit pas comme un mot-clé réservé.
+    - `_unfencedTop`&nbsp;: Autorise les [cadres protégés](/fr/docs/Web/API/Fenced_frame_API) intégrés à naviguer vers la fenêtre de niveau supérieur (c'est-à-dire à dépasser la racine du cadre protégé, contrairement aux autres destinations réservées). Notez que la navigation fonctionne toujours si c'est utilisé en dehors d'un contexte de cadre protégé, mais cela n'agit pas comme un mot-clé réservé.
 
     > [!NOTE]
     > Définir `target="_blank"` sur les éléments `<a>` fournit implicitement le même comportement `rel` que définir [`rel="noopener"`](/fr/docs/Web/HTML/Reference/Attributes/rel/noopener) qui ne définit pas `window.opener`. Voir la [compatibilité des navigateurs](#browser_compatibility) pour le support.
@@ -271,7 +271,7 @@ Les _skip links_ sont particulièrement utiles pour les personnes qui naviguent 
 - [WebAIM&nbsp;: Liens de "navigation rapide" Links <sup>(angl.)</sup>](https://webaim.org/techniques/skipnav/)
 - [Comment utiliser les _skip links_ - _The A11Y Project_ <sup>(angl.)</sup>](https://a11yproject.com/posts/2013-05-11-skip-nav-links/)
 - [Comprendre les règles WCAG 2.4](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Operable#règle_2.4_—_navigation_fournir_des_moyens_daider_les_utilisateurs_et_utilisatrices_à_naviguer_trouver_du_contenu_et_savoir_leur_position)
-- [_Understanding Success Criterion 2.4.1 - W3C Understanding WCAG 2.0_ <sup>(angl.)</sup>](https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-skip.html)
+- [Comprendre les critères de succès 2.4.1 - Comprendre le WCAG 2.0 de la W3C <sup>(angl.)</sup>](https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-skip.html)
 
 ### Dimensionnement et proximité
 

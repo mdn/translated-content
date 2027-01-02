@@ -2,7 +2,7 @@
 title: Expression async function
 slug: Web/JavaScript/Reference/Operators/async_function
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
 Les mots-clés **`async function`** peuvent être utilisés pour définir une fonction asynchrone au sein d'une expression.
@@ -45,6 +45,10 @@ async function name(param0, param1, /* …, */ paramN) {
 - `statements` {{Optional_Inline}}
   - : Les instructions qui composent le corps de la fonction.
 
+### Valeur de retour
+
+Un objet {{JSxRef("AsyncFunction")}}.
+
 ## Description
 
 Une expression `async function` est très proche, et partage quasiment la même syntaxe avec une [déclaration `async function`](/fr/docs/Web/JavaScript/Reference/Statements/async_function). La différence principale entre une expression `async function` et une déclaration `async function` est le _nom de la fonction_, qui peut être omis dans les expressions `async function` pour créer des fonctions _anonymes_. Une expression `async function` peut être utilisée comme une [<abbr>IIFE</abbr>](/fr/docs/Glossary/IIFE) (<i lang="en">Immediately Invoked Function Expression</i>) qui s'exécute dès qu'elle est définie, ce qui permet de simuler un [`await` de niveau supérieur](/fr/docs/Web/JavaScript/Guide/Modules#await_de_niveau_supérieur). Voir également le chapitre sur [les fonctions](/fr/docs/Web/JavaScript/Reference/Functions) pour plus d'informations.
@@ -85,7 +89,7 @@ add(10).then((v) => {
 
 ### IIFE asynchrone
 
-Un [IIFE](/fr/docs/Glossary/IIFE) `async` permet d'utiliser [`await`](/fr/docs/Web/JavaScript/Reference/Operators/await) et [`for...await`](/fr/docs/Web/JavaScript/Reference/Statements/for-await...of) dans des contextes où [`await` de niveau supérieur](/fr/docs/Web/JavaScript/Reference/Operators/await#await_de_niveau_supérieur) n'est pas disponible. Ici, nous utilisons une [fonction fléchée](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions) pour définir l'IIFE, mais les expressions `async function` peuvent également être utilisées.
+Un [IIFE](/fr/docs/Glossary/IIFE) `async` permet d'utiliser [`await`](/fr/docs/Web/JavaScript/Reference/Operators/await) et [`for await...of`](/fr/docs/Web/JavaScript/Reference/Statements/for-await...of) dans des contextes où [`await` de niveau supérieur](/fr/docs/Web/JavaScript/Reference/Operators/await#await_de_niveau_supérieur) n'est pas disponible. Ici, nous utilisons une [fonction fléchée](/fr/docs/Web/JavaScript/Reference/Functions/Arrow_functions) pour définir l'IIFE, mais les expressions `async function` peuvent également être utilisées.
 
 ```js
 const obtenirFluxFichier = async (url) => {

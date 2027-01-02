@@ -3,7 +3,7 @@ title: "HTMLIFrameElement: allowPaymentRequest プロパティ"
 short-title: allowPaymentRequest
 slug: Web/API/HTMLIFrameElement/allowPaymentRequest
 l10n:
-  sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}{{Non-standard_Header}}

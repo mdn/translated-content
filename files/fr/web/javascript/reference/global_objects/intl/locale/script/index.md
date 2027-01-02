@@ -3,7 +3,7 @@ title: "Intl.Locale : propriété script"
 short-title: script
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/script
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 La propriété d'accesseur **`script`** des instances de {{JSxRef("Intl.Locale")}} retourne le script utilisé pour écrire la langue particulière utilisée dans cette locale.
@@ -12,7 +12,7 @@ La propriété d'accesseur **`script`** des instances de {{JSxRef("Intl.Locale")
 
 Le script, parfois appelé système d'écriture, est l'un des attributs principaux d'une locale. Il indique l'ensemble des symboles, ou glyphes, utilisés pour écrire une langue particulière. Par exemple, le script associé à l'anglais est l'alphabet latin, tandis que le script généralement associé au coréen est le Hangul. Dans de nombreux cas, indiquer un script n'est pas strictement nécessaire, car la langue (qui est nécessaire) n'est écrite que dans un seul script. Il existe toutefois des exceptions à cette règle, et il est important d'indiquer le script lorsque plusieurs scripts sont applicables.
 
-La valeur de la propriété `script` est définie lors de la construction, soit par la partie de l'identifiant de locale après `language`, soit par l'option `script` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; et si aucune n'est présente, la propriété a pour valeur `undefined`.
+La valeur de la propriété `script` est définie lors de la construction, soit par la partie de l'identifiant de locale après `language`, soit par l'option `script` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; si aucune n'est présente, la propriété a pour valeur `undefined`.
 
 Le mutateur d'accesseur de `script` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
 

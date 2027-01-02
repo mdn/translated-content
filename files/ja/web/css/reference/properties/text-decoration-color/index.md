@@ -1,13 +1,16 @@
 ---
-title: text-decoration-color
+title: "`text-decoration-color` プロパティ"
+short-title: text-decoration-color
 slug: Web/CSS/Reference/Properties/text-decoration-color
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`text-decoration-color`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{ cssxref("text-decoration-line") }} でテキストに追加された装飾の色を設定します。
 
 色はプロパティ値のスコープにある装飾、すなわち下線、上線、打消し線、それにスペルミスに印をつけるために使われるような波線などに適用されます。
+
+CSS には、それぞれの線種に固有の色を直接指定する仕組みはありません。ただし、要素を入れ子にし、各要素に異なる線種を適用し（{{cssxref("text-decoration-line")}} プロパティを使用）、要素ごとに線の色を指定する（`text-decoration-color` を使用）ことで、同じ効果を実現できます。
 
 {{InteractiveExample("CSS デモ: text-decoration-color")}}
 
@@ -51,8 +54,6 @@ p {
 }
 ```
 
-CSS はそれぞれの線種ごとに固有の色を指定する仕組みを直接は持っていません。しかしながら、この効果は要素を入れ子にして、それぞれの要素毎に ({{cssxref("text-decoration-line")}} プロパティで) 異なる線種を適用し、 (`text-decoration-color` で) 線の色を指定することで実現できます。
-
 ## 構文
 
 ```css
@@ -72,6 +73,8 @@ text-decoration-color: unset;
 ```
 
 ### 値
+
+このプロパティには、単一の `<color>` 値を指定します。
 
 - {{cssxref("&lt;color&gt;")}}
   - : 装飾線の色です。

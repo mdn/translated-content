@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 90ba95cc125ac547dcefb72b72ff19b25882ea00
 ---
 
-{{APIRef("CSSOM View")}}
+{{APIRef("CSSOM view API")}}
 
 **`caretPositionFromPoint()`** は {{domxref("Document")}} インターフェイスのメソッドで、この DOM ノードを含む {{domxref('CaretPosition')}} オブジェクトを、そのノード内のキャレットとキャレットの文字オフセットと共に返します。
 

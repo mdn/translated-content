@@ -394,7 +394,7 @@ const mainElem = document.querySelector("main");
 let prevElem;
 let checkboxElem = document.querySelector("input");
 
-// ビュートランジションのコード
+// ビュー遷移のコード
 function updateActiveItem(event) {
   // クリックされたリンクが含まれているリストアイテムを取得
   const clickedElem = event.target.parentElement.parentElement;

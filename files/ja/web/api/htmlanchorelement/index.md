@@ -2,12 +2,12 @@
 title: HTMLAnchorElement
 slug: Web/API/HTMLAnchorElement
 l10n:
-  sourceCommit: dcbb1d99185118360cc84b3a0e935e77fe0a03e3
+  sourceCommit: 44a5fa2aace490e0114349d9d683675b2f5cacce
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLAnchorElement`** インターフェイスはハイパーリンク要素を表し、そのような要素のレイアウトと表示を操作するための特別なプロパティとメソッド（継承元である通常の {{domxref("HTMLElement")}} オブジェクトインターフェイスにないもの）を提供します。 このインターフェイスは [`<a>`](/ja/docs/Web/HTML/Reference/Elements/a) 要素に対応しています。 [`<link>`](/ja/docs/Web/HTML/Reference/Elements/link) は [`HTMLLinkElement`](/ja/docs/Web/API/HTMLLinkElement) で表されるものであり、混同しないでください。
+**`HTMLAnchorElement`** インターフェイスはハイパーリンク要素を表し、そのような要素のレイアウトと表示を操作するための特別なプロパティとメソッド（継承元である通常の {{domxref("HTMLElement")}} オブジェクトインターフェイスにないもの）を提供します。このインターフェイスは [`<a>`](/ja/docs/Web/HTML/Reference/Elements/a) 要素に対応しています。[`<link>`](/ja/docs/Web/HTML/Reference/Elements/link) は [`HTMLLinkElement`](/ja/docs/Web/API/HTMLLinkElement) で表されるものであり、混同しないでください。
 
 {{InheritanceDiagram}}
 
@@ -15,7 +15,9 @@ l10n:
 
 _親である {{domxref("HTMLElement")}} から継承したプロパティがあります。_
 
-- {{domxref("HTMLAnchorElement.attributionSrc")}} {{securecontext_inline}} {{experimental_inline}}
+- {{domxref("HTMLAnchorElement.attributionSourceId")}}
+  - : [プライベートクリック測定](https://privacycg.github.io/private-click-measurement/)で使用される帰属ソース識別子を表す負でない整数です。有効な値は `0` ～ `255` です。
+- {{domxref("HTMLAnchorElement.attributionSrc")}} {{securecontext_inline}} {{deprecated_inline}} {{non-standard_inline}}
   - : {{htmlelement("a")}} 要素の [`attributionsrc`](/ja/docs/Web/HTML/Reference/Elements/a#attributionsrc) 属性をプログラムで取得および設定し、その属性の値を反映します。`attributionsrc` は、ブラウザーに {{httpheader("Attribution-Reporting-Eligible")}} ヘッダーを送信するように指定します。 サーバー側では、これを使用してレスポンスで {{httpheader("Attribution-Reporting-Register-Source")}} ヘッダーを送信し、ナビゲーションベースの帰属元を登録します。
 - {{domxref("HTMLAnchorElement.download")}}
   - : 文字列で、リンク先リソースをブラウザーに表示するのではなくダウンロードすることを意図していることを示します。値は、提案するファイル名を表します。そのファイル名が基になる OS の有効なファイル名でなかった場合は、ブラウザーが修正します。
@@ -29,6 +31,8 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティがあ
   - : 文字列で、 HTML の [`href`](/ja/docs/Web/HTML/Reference/Elements/a#href) 属性を反映し、リンク先リソースの有効な URL を含みます。
 - {{domxref("HTMLAnchorElement.hreflang")}}
   - : 文字列で、リンク先リソースの言語を示す HTML の [`hreflang`](/ja/docs/Web/HTML/Reference/Elements/a#hreflang) 属性を反映します。
+- {{domxref("HTMLAnchorElement.interestForElement")}} {{experimental_inline}} {{non-standard_inline}}
+  - : 関連付けられた {{htmlelement("a")}} 要素が[関心インボーカー](/ja/docs/Web/API/Popover_API/Using_interest_invokers#creating_an_interest_invoker)として指定されている場合に、関心インボーカーの対象要素を取得または設定します。
 - {{domxref("HTMLAnchorElement.origin")}} {{readonlyInline}}
   - : URL のオリジン、つまりスキーム（プロトコル）、ドメイン（ホスト名）、ポートを含む文字列を返します。
 - {{domxref("HTMLAnchorElement.password")}}

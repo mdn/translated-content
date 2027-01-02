@@ -2,7 +2,7 @@
 title: "Caractère échappé : \\n, \\u{...}"
 slug: Web/JavaScript/Reference/Regular_expressions/Character_escape
 l10n:
-  sourceCommit: e9cb9feda05ce0f1dc08aada71c0a2265baeeaff
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Un **caractère échappé** (<i lang="en">character escape</i> en anglais) représente un caractère qui ne peut pas être représenté de manière pratique sous sa forme littérale.
@@ -26,7 +26,7 @@ Un **caractère échappé** (<i lang="en">character escape</i> en anglais) repr�
 ### Paramètres
 
 - `H…H`
-  - : Un nombre hexadécimal représentant le point de code Unicode du caractère. La forme `\xHH` doit avoir deux chiffres hexadécimaux&nbsp;; la forme `\uHHHH` doit en avoir quatre&nbsp;; la forme `\u{H…H}` peut en avoir de 1 à 6.
+  - : Un nombre hexadécimal représentant le point de code Unicode du caractère. La forme `\xHH` doit avoir deux chiffres hexadécimaux&nbsp;; la forme `\uHHHH` doit en avoir quatre&nbsp;; la forme `\u{H…H}` doit avoir un ou plusieurs chiffres hexadécimaux représentant une valeur inférieure ou égale à `0x10FFFF`.
 
 ## Description
 
@@ -45,7 +45,7 @@ Les caractères échappés suivants sont reconnus dans les expressions rationnel
 - `\uHHHH`
   - : Représente le caractère correspondant au point de code Unicode hexadécimal indiqué. Le nombre hexadécimal doit comporter exactement quatre chiffres. Deux séquences d'échappement de ce type permettent de représenter une paire de substituts en [mode sensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode). (En mode insensible à l'Unicode, elles représentent toujours deux caractères distincts.)
 - `\u{H…H}`
-  - : (uniquement en [mode sensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode)) Représente le caractère correspondant au point de code Unicode hexadécimal indiqué. Le nombre hexadécimal peut comporter de 1 à 6 chiffres.
+  - : (uniquement en [mode sensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode)) Représente le caractère correspondant au point de code Unicode hexadécimal indiqué. Le nombre hexadécimal doit comporter un ou plusieurs chiffres et une valeur inférieure ou égale à `0x10FFFF`. Les zéros initiaux sont autorisés, de sorte que le nombre peut être arbitrairement long.
 
 En [mode insensible à l'Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode), les séquences d'échappement qui ne figurent pas ci-dessus deviennent des _échappements d'identité_&nbsp;: elles représentent le caractère qui suit la barre oblique inversée. Par exemple, `\a` représente le caractère `a`. Ce comportement limite la possibilité d'introduire de nouvelles séquences d'échappement sans provoquer de problèmes de compatibilité ascendante, il est donc interdit en mode sensible à l'Unicode.
 

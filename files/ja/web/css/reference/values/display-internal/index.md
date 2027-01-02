@@ -1,11 +1,12 @@
 ---
-title: <display-internal>
+title: "`<display-internal>` データ型"
+short-title: <display-internal>
 slug: Web/CSS/Reference/Values/display-internal
 l10n:
-  sourceCommit: f69b6693212029ce4b9fa0c753729044577af548
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-`table` や `ruby` のような一部のレイアウトモデルでは、複雑な内部構造があり、様々なその子要素や子孫要素が担う様々な役割があります。このページではこれらを「内部の」表示値として定義し、特定のレイアウトモードでのみ意味を持ちます。
+`table` や `ruby` など一部のレイアウトモデルには複雑な内部構造があり、子要素や子孫要素がそれぞれ異なる役割を担います。このページでは、特定のレイアウトモード内でのみ意味を持つ、これらの「内部」表示値を定義します。
 
 ## 構文
 
@@ -44,18 +45,18 @@ l10n:
 
 ### CSS テーブルの例
 
-以下の例は、 CSS テーブルレイアウトを使用したフォームのレイアウトを紹介します。
+以下の例では、CSS テーブルレイアウトを使用してフォームをレイアウトします。
 
 #### HTML
 
 ```html
 <main>
   <div>
-    <label for="name">Name</label>
+    <label for="name">名前</label>
     <input type="text" id="name" name="name" />
   </div>
   <div>
-    <label for="age">Age</label>
+    <label for="age">年齢</label>
     <input type="text" id="age" name="age" />
   </div>
 </main>

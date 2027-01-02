@@ -3,12 +3,12 @@ title: AsyncDisposableStack.prototype.defer()
 short-title: defer()
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/defer
 l10n:
-  sourceCommit: 7a5b580a28a0b1a33e42e9fb81c8234994ec0e36
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("AsyncDisposableStack")}} インスタンスの **`defer()`** メソッドは、スタックが破棄されるときに呼び出され、その完了が待機されるコールバック関数を受け取ります。
+**`defer()`** は {{jsxref("AsyncDisposableStack")}} インスタンスのメソッドで、スタックが破棄されるときに呼び出され、その完了が待機されるコールバック関数を受け取ります。
 
-`defer()` メソッドの一般的な情報については、 {{jsxref("DisposableStack.prototype.defer()")}} を参照してください。
+`defer()` メソッドの一般的な情報については、{{jsxref("DisposableStack.prototype.defer()")}} を参照してください。
 
 ## 構文
 
@@ -58,6 +58,7 @@ async function doSomething() {
 
 ## 関連情報
 
+- [`AsyncDisposableStack.prototype.defer` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("AsyncDisposableStack")}}
 - {{jsxref("AsyncDisposableStack.prototype.adopt()")}}

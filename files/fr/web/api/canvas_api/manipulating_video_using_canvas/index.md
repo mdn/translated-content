@@ -129,8 +129,6 @@ processor.computeFrame = function computeFrame() {
 };
 ```
 
-²
-
 Quand la routine est appelée, l'élément vidéo affiche les données de la plus récente image de la vidéo, ce qui ressemble à :
 
 ![](video.png)

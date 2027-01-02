@@ -1,9 +1,9 @@
 ---
-title: "`cy` プロパティ (CSS)"
+title: "`cy` プロパティ"
 short-title: cy
 slug: Web/CSS/Reference/Properties/cy
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 **`cy`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 SVG の {{SVGElement("circle")}} または {{SVGElement("ellipse")}} 要素の中心の Y 座標を定義します。存在する場合、その要素の {{SVGAttr("cy")}} 属性を上書きします。
@@ -80,7 +80,7 @@ ellipse:first-of-type {
 
 {{EmbedLiveSample("Defining the y-axis coordinate of a circle and ellipse", "300", "180")}}
 
-スタイル設定された円の中心は、 SVG ビューポートの上端から `30px` の距離にあり、スタイル設定された楕円の中心は、上端から `180px` の距離にあります。これは、 CSS の `cy` プロパティ値で定義されているとおりです。スタイル設定されていない図形の中心は、 SVG ビューポートの上端から `50ox` と `150px` の距離にあります。これは、 SVG の `cy` 属性値で定義されているとおりです。
+スタイル設定された円の中心は、 SVG ビューポートの上端から `30px` の距離にあり、スタイル設定された楕円の中心は、上端から `100px` の距離にあります。これは、 CSS の `cy` プロパティ値で定義されているとおりです。スタイル設定されていない図形の中心は、 SVG ビューポートの上端から `50px` と `50px` の距離にあります。これは、 SVG の `cy` 属性値で定義されているとおりです。
 
 ### Y 軸座標をパーセント値で設定
 

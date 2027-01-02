@@ -1,14 +1,14 @@
 ---
-title: ServiceWorker.scriptURL
+title: "ServiceWorker: scriptURL プロパティ"
+short-title: scriptURL
 slug: Web/API/ServiceWorker/scriptURL
 l10n:
-  sourceCommit: 4ba12fec878a1f941492ada3edd467bfd76532cf
+  sourceCommit: 118909727d715a42a27e3d368379bf959feca4af
 ---
 
-{{APIRef("Service Workers API")}}
+{{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
-[`ServiceWorkerRegistration`](/ja/docs/Web/API/ServiceWorkerRegistration) の一部として定義された `ServiceWorker` シリアライズスクリプトの URL を返します。
-`ServiceWorker` を登録した文書と同じオリジンである必要があります。
+**`scriptURL`** は {{domxref("ServiceWorker")}} インターフェイスの読み取り専用プロパティで、{{domxref("ServiceWorkerRegistration")}} の一部として定義された `ServiceWorker` のシリアライズ済みスクリプト URL を返します。この URL は、`ServiceWorker` を登録した文書と同一オリジン上になければなりません。
 
 ## 値
 

@@ -77,8 +77,8 @@ L'égalité faible est _symétrique_&nbsp;: `A == B` a toujours la même signifi
 4. À cette étape, les deux opérandes sont convertis en types primitifs (de type `String`, `Number`, `Boolean`, `Symbol` ou `BigInt`). Le reste de la conversion s'effectue au cas par cas.
    - S'ils sont du même type, comparez-les en suivant l'étape 1.
    - Si l'un des opérandes est un `Symbol` mais pas l'autre, retournez `false`.
-   - Si l'un des opérandes est de type `Boolean` mais pas l'autre, [convertissez la valeur booléenne en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique)&nbsp;: `true` est converti en 1 et `false` en 0. Comparez ensuite à nouveau les deux opérandes de manière approximative.
-   - Nombre vers chaîne de caractères&nbsp;: [convertir la chaîne de caractères en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique). Un échec de conversion donne lieu à `NaN`, ce qui garantit que l'égalité est `false`.
+   - Si l'un des opérandes est de type `Boolean` mais pas l'autre, [convertissez la valeur booléenne en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre)&nbsp;: `true` est converti en 1 et `false` en 0. Comparez ensuite à nouveau les deux opérandes de manière approximative.
+   - Nombre vers chaîne de caractères&nbsp;: [convertir la chaîne de caractères en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre). Un échec de conversion donne lieu à `NaN`, ce qui garantit que l'égalité est `false`.
    - Nombre vers Grand entier&nbsp;: comparaison en fonction de leur valeur mathématique. Si le nombre est ±∞ ou `NaN`, retourne `false`.
    - Chaîne de caractères vers Grand entier&nbsp;: convertit la chaîne de caractères en Grand entier à l'aide du même algorithme que le constructeur {{JSxRef("BigInt/BigInt", "BigInt()")}}. Si la conversion échoue, retourne `false`.
 

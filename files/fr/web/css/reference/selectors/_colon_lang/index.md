@@ -47,14 +47,14 @@ La fonction de [pseudo-classe](/fr/docs/Web/CSS/Reference/Selectors/Pseudo-class
 
 ## Description
 
-Quand on sélectionne des langues, il y a une correspondance implicite par wildcard, donc `:lang(de-DE)` correspondra à `de-DE`, `de-DE-1996`, `de-Latn-DE`, `de-Latf-DE`, et `de-Latn-DE-1996`.
-L'utilisation explicite de wildcards doit inclure une correspondance complète d'un sous-tag de langue, donc `:lang("*-F*")` est invalide mais `:lang("*-FR")` est valide.
+Quand on sélectionne des langues, il y a une correspondance implicite par wildcard, donc `:lang(de-DE)` correspond à `de-DE`, `de-DE-1996`, `de-Latn-DE`, `de-Latf-DE`, et `de-Latn-DE-1996`.
+L'utilisation explicite de jokers doit inclure une correspondance complète d'une sous-balise de langue, donc `:lang("*-F*")` est invalide mais `:lang("*-FR")` est valide.
 
 ## Exemples
 
 ### Correspondance des enfants d'une langue donnée
 
-Dans cet exemple, la pseudo-classe `:lang` est utilisée pour faire correspondre le parent d'une citation en utilisant {{CSSxRef(":first-child")}}. Il ne s'agit pas de la seule solution pour ce type de problème, ni même de la meilleure (qui dépendra du type de document). Les valeurs Unicode sont utilisées pour certains caractères spéciaux de citation.
+Dans cet exemple, la pseudo-classe `:lang` est utilisée pour faire correspondre le parent d'une citation en utilisant {{CSSxRef(":first-child")}}. Il ne s'agit pas de la seule solution pour ce type de problème, ni même de la meilleure (qui dépend du type de document). Les valeurs Unicode sont utilisées pour certains caractères spéciaux de citation.
 
 #### HTML
 
@@ -160,4 +160,4 @@ p {
 - La pseudo-classe {{CSSxRef(":dir")}} correspondant à la direction du texte
 - L'attribut HTML [`lang`](/fr/docs/Web/HTML/Reference/Global_attributes/lang)
 - L'attribut HTML [`translate`](/fr/docs/Web/HTML/Reference/Global_attributes/translate)
-- L'entrée de glossaire {{Glossary("BCP 47 language tag", "Balise de langue BCP 47")}}
+- L'entrée du glossaire {{Glossary("BCP 47 language tag", "Balise de langue BCP 47")}}

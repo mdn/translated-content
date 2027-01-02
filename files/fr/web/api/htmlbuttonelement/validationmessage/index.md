@@ -8,9 +8,9 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLButtonElement")}} retourne une chaîne de caractères représentant un message localisé qui décrit les contraintes de validation que le contrôle {{HTMLElement("button")}} ne satisfait pas (le cas échéant). Il s'agit d'une chaîne vide si le contrôle n'est pas candidat à la validation de contrainte (le [`type`](/fr/docs/Web/HTML/Reference/Elements/button#type) du `<button>` est `button` ou `reset`), ou s'il satisfait ses contraintes.
+La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLButtonElement")}} retourne une chaîne de caractères représentant un message localisé qui décrit les contraintes de validation que le contrôle {{HTMLElement("button")}} ne satisfait pas (le cas échéant). Il s'agit d'une chaîne de caractères vide si le contrôle n'est pas candidat à la validation de contrainte (le [`type`](/fr/docs/Web/HTML/Reference/Elements/button#type) du `<button>` est `button` ou `reset`), ou s'il satisfait ses contraintes.
 
-Si le `<button>` est candidat à la validation de contrainte (le `type` est défini ou vaut par défaut `submit` et {{DOMxRef("HTMLButtonElement.willValidate")}} vaut `true`) et que les contraintes ne sont pas respectées (il existe un {{DOMxRef("ValidityState.customError")}} non nul), la valeur est le message d'erreur qui serait affiché à l'utilisateur·ice lors de la validation de l'élément.
+Si le `<button>` est candidat à la validation de contrainte (le `type` est défini ou vaut par défaut `submit` et {{DOMxRef("HTMLButtonElement.willValidate")}} vaut `true`) et que les contraintes ne sont pas respectées (il existe un {{DOMxRef("ValidityState.customError")}} non nul), la valeur est le message d'erreur qui est affiché à l'utilisateur·ice lors de la validation de l'élément.
 
 ## Valeur
 

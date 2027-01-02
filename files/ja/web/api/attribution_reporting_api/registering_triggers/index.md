@@ -85,7 +85,7 @@ l10n:
 
    利用可能なすべてのフィールドの詳細については、 {{httpheader("Attribution-Reporting-Register-Trigger")}} を参照してください。
 
-3. ユーザーが帰属トリガーと対話すると、ブラウザーは、ブラウザーのプライベートローカルキャッシュに格納されている帰属ソースの項目とトリガーを照合しようとします。照合が成功するの、 `Attribution-Reporting-Register-Trigger` の [`"trigger_data"`](/ja/docs/Web/HTTP/Reference/Headers/Attribution-Reporting-Register-Trigger#trigger_data) が、 {{httpheader("Attribution-Reporting-Register-Source")}} の [`"trigger_data"`](/ja/docs/Web/HTTP/Reference/Headers/Attribution-Reporting-Register-Source#trigger_data) で指定された値のいずれかと一致し、トリガーが登録されている最上位のページ（スキーム + [eTLD+1](/ja/docs/Glossary/eTLD)）が、以下の条件を満たしている必要があります。
+3. ユーザーが帰属トリガーと対話すると、ブラウザーは、ブラウザーのプライベートローカルキャッシュに格納されている帰属ソースの項目とトリガーを照合しようとします。照合が成功するの、 `Attribution-Reporting-Register-Trigger` の [`"trigger_data"`](/ja/docs/Web/HTTP/Reference/Headers/Attribution-Reporting-Register-Trigger#trigger_data) が、 {{httpheader("Attribution-Reporting-Register-Source")}} の [`"trigger_data"`](/ja/docs/Web/HTTP/Reference/Headers/Attribution-Reporting-Register-Source#trigger_data) で指定された値のいずれかと一致し、トリガーが登録されている最上位のページ（スキーム + [eTLD+1](/ja/docs/Glossary/Registrable_domain)）が、以下の条件を満たしている必要があります。
    - ソースに関連付けられたデータで指定された `destination` のうち、少なくとも 1 つと一致する。
    - ソース登録を指定したリクエストと同じオリジンである。
 

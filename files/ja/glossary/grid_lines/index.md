@@ -1,13 +1,11 @@
 ---
-title: Grid Line (グリッド線)
+title: Grid Lines (グリッド線)
 slug: Glossary/Grid_Lines
 l10n:
-  sourceCommit: d267a8cb862c20277f81bbc223221b36b0c613e6
+  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
 
-{{GlossarySidebar}}
-
-**グリッド線**は [CSS グリッドレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout)を用いて明示的グリッドに{{glossary("Grid tracks", "トラック")}}を定義すると作成されます。
+**グリッド線**は [CSS グリッドレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout)を使用すると常に作成されます。
 
 ## 例
 
@@ -38,11 +36,11 @@ l10n:
 
 ```html
 <div class="wrapper">
-  <div>One</div>
-  <div>Two</div>
-  <div>Three</div>
-  <div>Four</div>
-  <div>Five</div>
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+  <div>5</div>
 </div>
 ```
 
@@ -91,7 +89,7 @@ l10n:
 
 ```html
 <div class="wrapper">
-  <div class="item">Item</div>
+  <div class="item">アイテム</div>
 </div>
 ```
 
@@ -140,7 +138,7 @@ l10n:
 
 ```html
 <div class="wrapper">
-  <div class="item">Item</div>
+  <div class="item">アイテム</div>
 </div>
 ```
 
@@ -180,4 +178,4 @@ l10n:
   - [線に基づく配置を使用したグリッドレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout/Line-based_placement)
   - [名前付きグリッド線を使用したレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout/Named_grid_lines)
   - [グリッド、論理的な値、書字方向](/ja/docs/Web/CSS/Guides/Grid_layout/Logical_values_and_writing_modes)
-  - [CSS グリッドレイアウト仕様におけるグリッド線の定義](https://drafts.csswg.org/css-grid/#grid-line-concept)
+- [CSS グリッドレイアウト仕様書におけるグリッド線の定義](https://drafts.csswg.org/css-grid/#grid-line-concept)

@@ -3,7 +3,7 @@ title: Rôles WAI-ARIA
 short-title: Rôles
 slug: Web/Accessibility/ARIA/Reference/Roles
 l10n:
-  sourceCommit: 370f1912b54d24bd7da541f8f2dd98c26d377121
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 Les rôles ARIA fournissent une signification sémantique au contenu, permettant aux lecteurs d'écran et autres outils de présenter et de prendre en charge l'interaction avec un objet d'une manière cohérente avec les attentes utilisateur·ice·s pour ce type d'objet. Les rôles <abbr>ARIA</abbr> peuvent être utilisés pour décrire des éléments qui n'existent pas nativement en HTML ou qui existent mais qui n'ont pas encore une prise en charge complète par les navigateurs.
@@ -50,6 +50,8 @@ Pour la plupart des rôles de structure de document, des éléments HTML sémant
 - [`row`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/row_role) (utilisez {{HTMLElement("tr")}} avec {{HTMLElement("table")}})
 - [`rowgroup`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role) (utilisez {{HTMLElement("thead")}}, {{HTMLElement("tfoot")}} et {{HTMLElement("tbody")}})
 - [`rowheader`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/rowheader_role) (utilisez `{{HTMLElement('th', '&lt;th scope="row">')}}`)
+- [`sectionfooter`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role) (utilisez {{HTMLElement("footer")}} à l'intérieur d'une section)
+- [`sectionheader`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) (utilisez {{HTMLElement("header")}} à l'intérieur d'une section)
 - [`separator`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/separator_role) (utilisez {{HTMLElement("hr")}} s'il n'a pas la sélection)
 - [`table`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/table_role) (utilisez {{HTMLElement("table")}})
 - [`term`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/term_role) (utilisez {{HTMLElement("dfn")}})

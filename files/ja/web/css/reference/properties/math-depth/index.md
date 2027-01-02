@@ -1,9 +1,9 @@
 ---
-title: "`math-depth` プロパティ (CSS)"
+title: "`math-depth` プロパティ"
 short-title: math-depth
 slug: Web/CSS/Reference/Properties/math-depth
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
 **`math-depth`** プロパティは、数式の各要素について、その数式の最上位コンテナーに対する _深さ_ の概念を記述します。これは、 `font-size: math` が適用されたとき、要素の [font-size](/ja/docs/Web/CSS/Reference/Properties/font-size) の計算値を調整するために使用されます。

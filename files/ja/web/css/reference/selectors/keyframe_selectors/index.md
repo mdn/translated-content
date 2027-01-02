@@ -2,7 +2,7 @@
 title: キーフレームセレクター
 slug: Web/CSS/Reference/Selectors/Keyframe_selectors
 l10n:
-  sourceCommit: f8ef875113a7d3e9952f41de68be1e3a3a1e6988
+  sourceCommit: 72aed6ccb177c3121f9895079173a7be7d8977f0
 ---
 
 CSS の**キーフレームセレクター** (keyframe selectors) は、アニメーションタイムラインのキーフレームスタイルを適用する特定の時点を識別します。これらのセレクターは {{cssxref("@keyframes")}} アットルール内でのみ使用されます。
@@ -197,7 +197,7 @@ to {
 }
 ```
 
-要素のアニメーションタイムラインが名前付きビュータイムライン範囲を持っていない場合、その名前付きタイムライン範囲上の点に設定されたキーフレームは無視されます。これらの設定点はアニメーションの有効範囲外にあることがあります。この場合、自動生成される `from` (`0%`) および `to` (`100%`) キーフレームは、それぞれ `0%` 以前または `100%` 以後にキーフレームを保有していないプロパティに対してのみ生成されます。
+要素のアニメーションタイムラインが名前付きビュータイムライン範囲を持っていない場合、その名前付きタイムライン範囲上の点に設定されたキーフレームは無視されます。これらの設定点はアニメーションの有効範囲外にあることがあります。この場合、自動生成される `from` (`0%`) および `to` (`100%`) キーフレームは、それぞれ `0%` 以前または `100%` 以後にキーフレームを保有していないプロパティに対してのみ生成されます。詳しくは[タイムライン範囲名ガイド](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names)をご覧ください。
 
 ## 例
 
@@ -210,7 +210,7 @@ to {
 アニメーションを適用する要素を記載します。
 
 ```html
-<div>I am animated</div>
+<div>Animation 動きます</div>
 ```
 
 #### CSS
@@ -262,7 +262,7 @@ div {
 前回の例と同じ HTML と基本的なスタイルを設定し、この例ではカンマ区切りでセレクター群を用いてキーフレームをグループ化し、アニメーション内の複数の時点で同じスタイルを適用する方法を示します。
 
 ```html hidden
-<div>I am animated</div>
+<div>Animation 動きます</div>
 ```
 
 #### CSS
@@ -301,7 +301,7 @@ div {
 
 #### 結果
 
-{{EmbedLiveSample("Selector lists and initial values","100%","125")}}
+{{EmbedLiveSample("selector_lists","100%","125")}}
 
 複数のキーフレームセレクターをカンマ区切りで指定したセレクターリストを使用することで、アニメーションは `25%` キーフレームから `75%` キーフレームに到達するまで「一時停止」します。
 
@@ -314,9 +314,9 @@ div {
 いくつか要素を配置してあります。これらすべてをアニメーション処理します。
 
 ```html
-<div>I am animated</div>
-<div>I am animated</div>
-<div>I am animated</div>
+<div>Animation 動きます</div>
+<div>Animation 動きます</div>
+<div>Animation 動きます</div>
 ```
 
 #### CSS
@@ -349,9 +349,11 @@ div:last-of-type {
 
 ```css
 @keyframes changes {
-  30%, 40% {
+  30%,
+  40% {
     background-color: black;
     outline-width: 15px;
+  }
 }
 ```
 
@@ -374,6 +376,7 @@ div:last-of-type {
 - {{cssxref("@keyframes")}}
 - {{cssxref("animation")}}
 - {{cssxref("animation-range")}}
+- [タイムライン範囲名を理解する](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names)
 - [CSS アニメーションの使用](/ja/docs/Web/CSS/Guides/Animations/Using)
 - [CSS アニメーション](/ja/docs/Web/CSS/Guides/Animations)モジュール
 - [CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations)

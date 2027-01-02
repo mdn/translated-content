@@ -52,7 +52,7 @@ new Proxy(target, {
 
 ### 返値
 
-`preventExtensions()` メソッドは、操作が成功したかどうかを示す {{jsxref("Boolean")}} を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)。
+`preventExtensions()` メソッドは、操作が成功したかどうかを示す {{jsxref("Boolean")}} を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)。
 
 多くの操作（{{jsxref("Object.preventExtensions()")}} を記載する）は、内部メソッド `[[PreventExtensions]]` が `false` を返した場合、{{jsxref("TypeError")}} が発生します。
 

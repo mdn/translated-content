@@ -6,7 +6,7 @@ l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
-{{APIRef("DOM XPath")}}
+{{APIRef("DOM")}}
 
 **`resultType`** は {{domxref("XPathResult")}} インターフェイスの読み取り専用プロパティで、定義した結果の型を型定数で表します。
 

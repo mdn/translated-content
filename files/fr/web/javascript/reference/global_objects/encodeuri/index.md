@@ -2,7 +2,7 @@
 title: encodeURI()
 slug: Web/JavaScript/Reference/Global_Objects/encodeURI
 l10n:
-  sourceCommit: 7d4628c5144f459ddb081a3e58d0e56f0c2db673
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
 La fonction **`encodeURI()`** encode un {{Glossary("URI")}} en remplaçant chaque occurrence de certains caractères par une, deux, trois ou quatre séquences d'échappement représentant l'encodage {{Glossary("UTF-8")}} du caractère (il n'y a quatre séquences d'échappement que pour les caractères composés de deux codets suppléants). Par rapport à {{JSxRef("encodeURIComponent()")}}, cette fonction encode moins de caractères, préservant ceux qui font partie de la syntaxe de l'URI.
@@ -69,17 +69,16 @@ http://preudo:motdepasse@www.example.com:80/chemin/du/fichier.php?toto=316&tata=
 `encodeURI`, comme son nom l'indique, sert à encoder une URL dans son ensemble, en supposant qu'elle est déjà bien formée. Si vous souhaitez assembler dynamiquement des valeurs de chaîne de caractères dans une URL, il est préférable d'utiliser {{JSxRef("encodeURIComponent()")}} sur chaque segment dynamique, afin d'éviter la présence de caractères de syntaxe d'URL à des endroits non souhaités.
 
 ```js
-const name = "Thomas & Jerry";
+const nom = "Thomas & Jerry";
 
 // Ceci est mauvais :
-const mauvaisLien = encodeURI(`https://example.com/?choice=${name}`); // "https://example.com/?choice=Thomas%20&%20Jerry"
-console.log([...new URL(mauvaisLien).searchParams]); // [['choice', 'Thomas '], [" Jerry", '']
+const mauvaisLien = encodeURI(`https://example.com/?choice=${nom}`); // "https://example.com/?choice=Thomas%20&%20Jerry"
+console.log([...new URL(mauvaisLien).searchParams]); // [['choice', 'Thomas '], [' Jerry', '']
 
 // Au lieu de cela :
-const bonLien = `https://example.com/?choice=${encodeURIComponent(name)}`;
-);
-// "https://example.com/?choice=Ben%20%26%20Jerry's"
-console.log([...new URL(bonLien).searchParams]); // [['choice', "Thomas%20&%20Jerry"]]
+const bonLien = `https://example.com/?choice=${encodeURIComponent(nom)}`;
+// "https://example.com/?choice=Thomas%20%26%20Jerry"
+console.log([...new URL(bonLien).searchParams]); // [['choice', 'Thomas & Jerry']]
 ```
 
 ## Exemples
@@ -89,37 +88,18 @@ console.log([...new URL(bonLien).searchParams]); // [['choice', "Thomas%20&%20Je
 `encodeURI()` diffère de {{JSxRef("encodeURIComponent()")}} comme suit&nbsp;:
 
 ```js
-const set1 = ";,/?:@&=+$#"; // Caractères réservés
-const set2 = "-_.!~*'()"; // Caractères non-réservés
-const set3 = "ABC abc 123"; // Caractères alphanumériques et espace
+const collection1 = ";,/?:@&=+$#"; // Caractères réservés
+const collection2 = "-_.!~*'()"; // Caractères non-réservés
+const collection3 = "ABC abc 123"; // Caractères alphanumériques et espace
 
-console.log(encodeURI(set1)); // ;,/?:@&=+$#
-console.log(encodeURI(set2)); // -_.!~*'()
-console.log(encodeURI(set3)); // ABC%20abc%20123 (l'espace est encodé en %20)
+console.log(encodeURI(collection1)); // ;,/?:@&=+$#
+console.log(encodeURI(collection2)); // -_.!~*'()
+console.log(encodeURI(collection3)); // ABC%20abc%20123 (l'espace est encodé en %20)
 
-console.log(encodeURIComponent(set1)); // %3B%2C%2F%3F%3A%40%26%3D%2B%24%23
-console.log(encodeURIComponent(set2)); // -_.!~*'()
-console.log(encodeURIComponent(set3)); // ABC%20abc%20123 (l'espace est encodé en %20)
+console.log(encodeURIComponent(collection1)); // %3B%2F%3F%3A%40%26%3D%2B%24%2C%23
+console.log(encodeURIComponent(collection2)); // -_.!~*'()
+console.log(encodeURIComponent(collection3)); // ABC%20abc%20123 (l'espace est encodé en %20)
 ```
-
-### Encodage d'un codet suppléant isolé
-
-Une exception {{JSxRef("URIError")}} est levée si on tente d'encoder un codet suppléant qui ne fait pas partie d'une paire haut-bas. Par exemple&nbsp;:
-
-```js
-// On a une paire de codets surrogate
-console.log(encodeURI("\uD800\uDFFF"));
-
-// Ici, seul le caractère "haut"
-// ce qui déclenche une "URIError: malformed URI sequence"
-console.log(encodeURI("\uD800"));
-
-// Ici, seul le caractère "bas"
-// ce qui déclenche une "URIError: malformed URI sequence"
-console.log(encodeURI("\uDFFF"));
-```
-
-Vous pouvez utiliser {{JSxRef("String.prototype.toWellFormed()")}}, qui remplace les codets suppléants isolés par le caractère de remplacement Unicode (U+FFFD), pour éviter cette erreur. Vous pouvez aussi utiliser {{JSxRef("String.prototype.isWellFormed()")}} pour vérifier si une chaîne de caractères contient des codets suppléants isolés avant de la passer à `encodeURI()`.
 
 ### Encodage pour RFC3986
 
@@ -136,6 +116,25 @@ function encodeRFC3986URI(str) {
     );
 }
 ```
+
+### Encodage d'un codet suppléant isolé
+
+Une exception {{JSxRef("URIError")}} est levée si on tente d'encoder un codet suppléant qui ne fait pas partie d'une paire haut-bas. Par exemple&nbsp;:
+
+```js
+// On a une paire de codets suppléants
+console.log(encodeURI("\uD800\uDFFF"));
+
+// Ici, seul le caractère "haut"
+// ce qui déclenche une "URIError: malformed URI sequence"
+console.log(encodeURI("\uD800"));
+
+// Ici, seul le caractère "bas"
+// ce qui déclenche une "URIError: malformed URI sequence"
+console.log(encodeURI("\uDFFF"));
+```
+
+Vous pouvez utiliser {{JSxRef("String.prototype.toWellFormed()")}}, qui remplace les codets suppléants isolés par le caractère de remplacement Unicode (U+FFFD), pour éviter cette erreur. Vous pouvez aussi utiliser {{JSxRef("String.prototype.isWellFormed()")}} pour vérifier si une chaîne de caractères contient des codets suppléants isolés avant de la passer à `encodeURI()`.
 
 ## Spécifications
 

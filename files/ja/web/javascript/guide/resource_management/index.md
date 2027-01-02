@@ -2,7 +2,7 @@
 title: JavaScript のリソース管理
 slug: Web/JavaScript/Guide/Resource_management
 l10n:
-  sourceCommit: 29b752c82ab56376109a1d8b851075349b7054c4
+  sourceCommit: 4b111fc009d4844d407dd1b5c791c07b0fb326fc
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Iterators_and_generators", "Web/JavaScript/Guide/Internationalization")}}
@@ -154,7 +154,7 @@ MyReader.prototype[Symbol.dispose] = MyReader.prototype.releaseLock;
 
 各スコープには、宣言された順序で関連付けられたリソースのリストがあります。スコープが終了すると、リソースは `[Symbol.dispose]()` メソッドを呼び出すことで、逆順で破棄されます。例えば、上記の例では、`reader1` が `reader2` よりも前に宣言されているため、`reader2` がまず破棄され、次に `reader1` が破棄されます。あるリソースの破棄を試みた際に発生するエラーは、他のリソースの破棄を妨げることはありません。これは `try...finally` パターンと整合しており、リソース間の依存関係を考慮した設計となっています。
 
-`await using` は `using` とよく似ています。この構文は、`await` がどこかで現れることを指示しています。つまり、リソースが宣言されたときではなく、実際に破棄される際に現れるということです。`await using` を使用するには、リソースが非同期に破棄可能である必要があります。つまり、[`[Symbol.asyncDisposable]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/asyncDispose) メソッドを持っている必要があります。このメソッドは引数なしで呼び出され、クリーンアップが完了したときにプロミスを返します。これは、`fileHandle.close()` のようにクリーンアップが非同期である場合に有益です。この場合、破棄の結果は非同期にしか確認できません。
+`await using` は `using` とよく似ています。この構文は、`await` がどこかで現れることを指示しています。つまり、リソースが宣言されたときではなく、実際に破棄される際に現れるということです。`await using` を使用するには、リソースが非同期に破棄可能である必要があります。つまり、[`[Symbol.asyncDispose]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/asyncDispose) メソッドを持っている必要があります。このメソッドは引数なしで呼び出され、クリーンアップが完了したときにプロミスを返します。これは、`fileHandle.close()` のようにクリーンアップが非同期である場合に有益です。この場合、破棄の結果は非同期にしか確認できません。
 
 ```js
 {
@@ -174,7 +174,7 @@ MyReader.prototype[Symbol.dispose] = MyReader.prototype.releaseLock;
 - `using` および `await using` はオプトインです。リソースを `let`、`const`、`var` を使用して宣言した場合、他の破棄されない値と同様に、自動的な破棄は行われません。
 - `using` および `await using` を使用するには、リソースが破棄可能（または非同期破棄可能）である必要があります。リソースがそれぞれ `[Symbol.dispose]()` または `[Symbol.asyncDispose]()` メソッドを持たない場合、その宣言行で `TypeError` が発生します。ただし、リソースは `null` または `undefined` であっても構わないため、条件に応じてリソースを取得することができます。
 - `const` と同様に、`using` と `await using` の変数には再代入はできませんが、それらが保持するオブジェクトのプロパティを変更することは可能です。ただし、`[Symbol.dispose]()`/`[Symbol.asyncDispose]()` メソッドは宣言時にすでに保存されるため、宣言後にメソッドを変更してもクリーンアップには影響しません。
-- スコープとリソースのライフタイムを混同する際には、いくつか注意点があります。例については、[`using`](/ja/docs/Web/JavaScript/Reference/Statements/using#examples) を参照してください。
+- スコープとリソースのライフタイムを混同する際には、いくつか注意点があります。例については、[`using`](/ja/docs/Web/JavaScript/Reference/Statements/using#例) を参照してください。
 
 ## `DisposableStack` オブジェクトと `AsyncDisposableStack` オブジェクト
 

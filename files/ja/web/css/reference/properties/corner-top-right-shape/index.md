@@ -1,11 +1,10 @@
 ---
-title: corner-top-right-shape
+title: "`corner-top-right-shape` プロパティ"
+short-title: corner-top-right-shape
 slug: Web/CSS/Reference/Properties/corner-top-right-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`corner-top-right-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスの右上の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
@@ -58,7 +57,7 @@ corner-top-right-shape: unset;
 
 #### CSS
 
-ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を 60 ピクセルに、`corner-bottom-right-shape` を `bevel` に適用しています。
+ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を 60 ピクセルに、`corner-top-right-shape` を `bevel` に適用しています。
 
 ```css hidden live-sample___basic-usage
 body {

@@ -133,7 +133,7 @@ Quelques autres éléments appartiennent à cette catégorie, mais seulement si 
 
 Le contenu sectionnant, sous-ensemble du contenu de flux, crée une [section dans le plan du document](/fr/docs/Web/HTML/Reference/Elements/Heading_Elements) qui définit la portée des éléments {{HTMLElement("header")}} et {{HTMLElement("footer")}}.
 
-Les éléments sectionnants sont&nbsp;:
+Les éléments sectionnant sont&nbsp;:
 
 - {{HTMLElement("article")}}
 - {{HTMLElement("aside")}}
@@ -391,7 +391,7 @@ Les éléments associés aux formulaires sont&nbsp;:
 - {{HTMLElement("select")}}
 - {{HTMLElement("textarea")}}
 
-This category contains several sub-categories:
+Cette catégorie contient plusieurs sous-catégories&nbsp;:
 
 - listed (éléments listés)
   - : Les éléments qui figurent dans les collections {{DOMxRef("HTMLFormElement.elements")}} et {{DOMxRef("HTMLFieldSetElement.elements")}}. Comprend {{HTMLElement("button")}}, {{HTMLElement("fieldset")}}, {{HTMLElement("input")}}, {{HTMLElement("object")}}, {{HTMLElement("output")}}, {{HTMLElement("select")}} et {{HTMLElement("textarea")}}.

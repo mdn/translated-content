@@ -64,7 +64,7 @@ Une nouvelle chaîne de caractères contenant la section extraite de la chaîne 
 
 - Si `indexStart >= str.length`, une chaîne de caractères vide est retournée.
 - Si `indexStart < 0`, l'indice est compté à partir de la fin de la chaîne de caractères. Plus formellement, dans ce cas, la sous-chaîne de caractères commence à `max(indexStart + str.length, 0)`.
-- Si `indexStart` est omis, `undefined` ou ne peut pas être [converti en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique), il est traité comme `0`.
+- Si `indexStart` est omis, `undefined` ou ne peut pas être [converti en nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), il est traité comme `0`.
 - Si `indexEnd` est omis ou `undefined`, ou si `indexEnd >= str.length`, `slice()` extrait jusqu'à la fin de la chaîne de caractères.
 - Si `indexEnd < 0`, l'indice est compté à partir de la fin de la chaîne de caractères. Plus formellement, dans ce cas, la sous-chaîne de caractères se termine à `max(indexEnd + str.length, 0)`.
 - Si `indexEnd <= indexStart` après normalisation des valeurs négatives (c'est-à-dire que `indexEnd` représente un caractère qui se trouve avant `indexStart`), une chaîne de caractères vide est retournée.

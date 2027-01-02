@@ -5,7 +5,7 @@ l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
-{{APIRef("Web Locks")}}
+{{APIRef("Web Locks API")}}
 
 {{domxref("Lock")}} インターフェイスの読み取り専用プロパティ **`mode`** は、ロックの要求時に {{domxref('LockManager.request()')}} に渡されたアクセスモードを返します。モードは `"exclusive"` (デフォルト) か `"shared"` のいずれかです。
 

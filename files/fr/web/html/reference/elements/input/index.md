@@ -3,7 +3,7 @@ title: "Élément HTML `<input>` : l'élément de saisie dans un formulaire"
 short-title: <input>
 slug: Web/HTML/Reference/Elements/input
 l10n:
-  sourceCommit: 46afd57950146568819d0bf98175a2ffdbe079d7
+  sourceCommit: 5c76c9c822b4083750ff7fcabcd07422ad3a591b
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<input>`** permet de créer des contrôles interactifs pour les formulaires web afin d'accepter des données de la part de l'utilisateur·ice&nbsp;; une grande variété de types de données d'entrée et de composants de contrôle est disponible, selon l'appareil et {{Glossary("user agent", "agent utilisateur")}}. L'élément `<input>` est l'un des éléments HTML les plus puissants et les plus complexes en raison du grand nombre de combinaisons possibles de types d'entrée et d'attributs.
@@ -349,7 +349,7 @@ Certains attributs non-standard supplémentaires sont listés après les descrip
   - : Contrôle si le texte saisi doit être automatiquement mis en majuscule et, le cas échéant, de quelle manière. Voir la page de l'attribut universel [`autocapitalize`](/fr/docs/Web/HTML/Reference/Global_attributes/autocapitalize) pour plus d'informations.
 
 - [`autocomplete`](/fr/docs/Web/HTML/Reference/Attributes/autocomplete)
-  - : (Cet attribut **n'est pas** un booléen&nbsp;!) L'attribut [`autocomplete`](/fr/docs/Web/HTML/Reference/Attributes/autocomplete) prend pour valeur une chaîne de caractères séparée par des espaces qui décrit, le cas échéant, le type de fonctionnalité d'autocomplétion que le champ doit fournir. Une implémentation typique de l'autocomplétion rappelle les valeurs précédemment saisies dans le même champ, mais des formes plus complexes d'autocomplétion peuvent exister. Par exemple, un navigateur peut s'intégrer à la liste de contacts d'un appareil pour auto-compléter des adresses `email` dans un champ de saisie d'email. Voir [`autocomplete`](/fr/docs/Web/HTML/Reference/Attributes/autocomplete#value) pour les valeurs autorisées.
+  - : (Cet attribut **n'est pas** un booléen&nbsp;!) L'attribut [`autocomplete`](/fr/docs/Web/HTML/Reference/Attributes/autocomplete) prend pour valeur une chaîne de caractères séparée par des espaces qui décrit, le cas échéant, le type de fonctionnalité d'autocomplétion que le champ doit fournir. Une implémentation typique de l'autocomplétion rappelle les valeurs précédemment saisies dans le même champ, mais des formes plus complexes d'autocomplétion peuvent exister. Par exemple, un navigateur peut s'intégrer à la liste de contacts d'un appareil pour auto-compléter des adresses `email` dans un champ de saisie d'email. Voir [`autocomplete`](/fr/docs/Web/HTML/Reference/Attributes/autocomplete#valeurs) pour les valeurs autorisées.
 
     L'attribut `autocomplete` est valide pour les types `hidden`, `text`, `search`, `url`, `tel`, `email`, `date`, `month`, `week`, `time`, `datetime-local`, `number`, `range`, `color` et `password`. Cet attribut n'a aucun effet sur les types d'entrée qui ne retournent pas de données numériques ou textuelles, étant valide pour tous les types d'entrée sauf `checkbox`, `radio`, `file`, ou l'un quelconque des types de bouton.
 
@@ -430,7 +430,7 @@ Certains attributs non-standard supplémentaires sont listés après les descrip
 - `height`
   - : Uniquement valide pour le type `image`, cet attribut indique la hauteur de l'image à afficher sur un bouton d'envoi graphique. Voir la page détaillée sur le type {{HTMLElement("input/image", "image")}}.
 - `id`
-  - : Un attribut universel, valide pour tous les éléments (y compris `<input>` quel que soit le type), qui définit un identifiant unique au sein du document. Son but est de pouvoir cibler un élément précis (pour la mise en forme ou pour créer un lien vers cet élément par exemple). C'est la valeur de cet attribut qui est utilisée comme valeur de l'attribut `for` d'un élément {{HTMLElement("label")}} pour relier le libellé au champ correspondant. Voir {{HTMLElement("label")}}.
+  - : Un [attribut universel](/fr/docs/Web/HTML/Reference/Global_attributes/id), valide pour tous les éléments, y compris tous les types de champ de saisie, qui définit un identifiant unique au sein du document. Son but est de pouvoir cibler un élément précis (pour la mise en forme ou pour créer un lien vers cet élément par exemple). C'est la valeur de cet attribut qui est utilisée comme valeur de l'attribut [`for`](/fr/docs/Web/HTML/Reference/Attributes/for) d'un élément {{HTMLElement("label")}} pour relier le libellé au champ correspondant. Voir {{HTMLElement("label")}}.
 - `inputmode`
   - : Un attribut universel, valide pour tous les éléments, qui fournit une indication au navigateur quant au type de clavier virtuel à utiliser pour l'édition de l'élément ou de son contenu. Les valeurs possibles sont `none`, `text`, `tel`, `url`, `email`, `numeric`, `decimal` et `search`.
 - `list`
@@ -902,7 +902,7 @@ En plus d'utiliser le CSS pour mettre en forme les contrôles en fonction des é
 
 Certains types de champ et attributs imposent des limites aux valeurs possibles pour un champ donné. Ainsi, `<input type="number" min="2" max="10" step="2">` signifie que seuls les nombres 2, 4, 6, 8, et 10 sont valides. Plusieurs erreurs de validation peuvent se produire ici, `rangeUnderflow` si la valeur est inférieure à 2, `rangeOverflow` si elle est supérieure à 10, `stepMismatch` si la valeur est comprise entre 2 et 10, mais n'est pas un entier pair (autrement dit, la contrainte imposée par `step` n'est pas respectée), ou `typeMismatch` si la valeur n'est pas un nombre.
 
-Pour les types de champ dont le domaine des valeurs possibles est périodique (autrement dit après avoir atteint la plus grande valeur, on revient à la plus petite), il est possible d'avoir des valeurs d'attribut [`max`](#max) inférieures à celles de [`min`](#min). Cela est particulièrement utile pour les dates et les heures, par exemple pour autoriser les heures entre 8h du soir et 8h du matin&nbsp;:
+Pour les types de champ dont le domaine des valeurs possibles est périodique (autrement dit après avoir atteint la plus grande valeur, on revient à la plus petite), il est possible d'avoir des valeurs d'attribut [`max`](#max) inférieures à celles de [`min`](#min). C'est particulièrement utile pour les dates et les heures, par exemple pour autoriser les heures entre 8h du soir et 8h du matin&nbsp;:
 
 ```html
 <input type="time" min="20:00" max="08:00" name="overnight" />

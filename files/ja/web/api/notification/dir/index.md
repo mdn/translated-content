@@ -1,20 +1,21 @@
 ---
-title: Notification.dir
+title: "Notification: dir プロパティ"
+short-title: dir
 slug: Web/API/Notification/dir
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: aa8fa82a902746b0bd97839180fc2b5397088140
 ---
 
 {{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{securecontext_header}}
 
-`dir` は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、 {{domxref("Notification.Notification","Notification()")}} コンストラクターの `dir` オプションで指定されたテキストの書字方向を示します。
+`dir` は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、{{domxref("Notification.Notification","Notification()")}} コンストラクターの `dir` オプションで指定されたテキストの書字方向を示します。
 
 ## 値
 
 文字列で、書字方向を指定します。取りうる値は次の通りです。
 
 - `auto`
-  - : ブラウザーの言語設定の動作に合わせます（既定値）。
+  - : ブラウザーの言語設定の動作に合わせます（デフォルト値）。
 - `ltr`
   - : 左書き。
 - `rtl`
@@ -29,13 +30,13 @@ l10n:
 
 ```js
 const options = {
-  body: "Do you like my body?",
+  body: "コードの提出に対して、新しいレビューコメントが 3 件追加されました。",
   dir: "rtl",
 };
 
-const n = new Notification("Test notification", options);
+const n = new Notification("レビューに関する新しいアクティビティ", options);
 
-console.log(n.dir); // should return 'rtl'
+console.log(n.dir); // "rtl"
 ```
 
 ## 仕様書

@@ -3,7 +3,7 @@ title: Valeur d'attribut HTML `<input type="datetime-local">`
 short-title: <input type="datetime-local">
 slug: Web/HTML/Reference/Elements/input/datetime-local
 l10n:
-  sourceCommit: 46afd57950146568819d0bf98175a2ffdbe079d7
+  sourceCommit: 72ea5f75d04d20444bad826d267ee21ff1d39a22
 ---
 
 Les éléments {{HTMLElement("input")}} dont l'attribut `type` vaut **`"datetime-local"`** permettent de créer des champs destinés à saisir simplement une date (définie par une année, un mois, et un jour) et une heure (définie par une heure et une minute). Il n'y a pas de secondes dans ce contrôle.
@@ -59,10 +59,10 @@ Vous pouvez définir une valeur par défaut pour le champ en incluant une date e
 
 {{EmbedLiveSample("", 600, 60)}}
 
-Il convient de noter que les formats de date et d'heure affichés diffèrent de la véritable valeur&nbsp;; la date et l'heure affichées sont formatées selon la locale de l'utilisateur·ice telle que rapportée par son système d'exploitation, tandis que la valeur de date/heure est toujours formatée `YYYY-MM-DDTHH:mm`. Lorsque la valeur ci-dessus est envoyée au serveur, par exemple, elle ressemble à `party-date=2024-06-01T08:30`.
+Il convient de noter que les formats de date et d'heure affichés diffèrent de la véritable valeur&nbsp;; la date et l'heure affichées sont formatées selon la locale de l'utilisateur·ice telle que rapportée par son système d'exploitation, tandis que la valeur de date/heure est toujours formatée `YYYY-MM-DDTHH:mm`. Lorsque la valeur ci-dessus est envoyée au serveur, par exemple, elle ressemble à `party-date=2017-06-01T08:30`.
 
 > [!NOTE]
-> Gardez également à l'esprit que si ces données sont envoyées par HTTP {{HTTPMethod("GET")}}, le caractère deux-points doit être échappé pour être inclus dans les paramètres de l'URL, par exemple, `party-date=2024-06-01T08%3A30`. Voir {{JSxRef("encodeURI()")}} pour une façon de faire cela.
+> Gardez également à l'esprit que si ces données sont envoyées par HTTP {{HTTPMethod("GET")}}, le caractère deux-points doit être échappé pour être inclus dans les paramètres de l'URL, par exemple, `party-date=2017-06-01T08%3A30`. Voir {{JSxRef("encodeURI()")}} pour une façon de faire cela.
 
 Vous pouvez également obtenir et définir la valeur de la date en JavaScript à l'aide de la propriété `value` de {{DOMxRef("HTMLInputElement")}}&nbsp;:
 

@@ -19,7 +19,7 @@ l10n:
 
 ウェブサイトをインストール可能にするには、以下のものが必要になります。
 
-- [正しくフィールドが入力された](/ja/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#マニフェスト)ウェブマニフェスト
+- [正しくフィールドが入力された](/ja/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#ウェブアプリマニフェスト)ウェブマニフェスト
 - 安全な (HTTPS) ドメインから提供されるウェブサイト
 - 端末上のアプリを表すアイコン
 

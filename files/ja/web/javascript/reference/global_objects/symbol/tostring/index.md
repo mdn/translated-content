@@ -3,7 +3,7 @@ title: Symbol.prototype.toString()
 short-title: toString()
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/toString
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`toString()`** メソッドは、指定された {{jsxref("Symbol")}} オブジェクトを表す文字列を返します。
@@ -15,13 +15,13 @@ console.log(Symbol("desc").toString());
 // 予想される結果: "Symbol(desc)"
 
 console.log(Symbol.iterator.toString());
-// 予想される結果: "Symbol(Symbol.iterator)
+// 予想される結果: "Symbol(Symbol.iterator)"
 
 console.log(Symbol.for("foo").toString());
 // 予想される結果: "Symbol(foo)"
 
-// console.log(Symbol('foo') + 'bar');
-// 予想される結果: Error: Can't convert symbol to string
+console.log(Symbol("foo") + "bar");
+// 予想される結果 (Firefox): TypeError: can't convert symbol to string
 ```
 
 ## 構文
@@ -44,7 +44,7 @@ toString()
 
 `toString()` メソッドは、`this` 値が `Symbol` プリミティブまたはラッパー・オブジェクトであることを要求されます。シンボル値への強制を試みずに、他の `this` 値に対して {{jsxref("TypeError")}} を発生します。
 
-`Symbol` には [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol.toPrimitive) メソッドがあるので、`Symbol` オブジェクトが[文字列に変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)されるときは、常にこのメソッドが `toString()` よりも優先されます。しかし、`Symbol.prototype[Symbol.toPrimitive]()` はシンボルプリミティブを返し、シンボルプリミティブは文字列に暗黙的に変換されると {{jsxref("TypeError")}} が発生するため、`toString()` メソッドが言語によって暗黙的に呼び出されることはありません。シンボルを文字列化するには、明示的に `toString()` メソッドを呼び出すか、[`String()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/String#string_を用いてシンボルを文字列化) 関数を使用する必要があります。
+`Symbol` には [`[Symbol.toPrimitive]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol.toPrimitive) メソッドがあるので、`Symbol` オブジェクトが[文字列に強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)されるときは、常にこのメソッドが `toString()` よりも優先されます。しかし、`Symbol.prototype[Symbol.toPrimitive]()` はシンボルプリミティブを返し、シンボルプリミティブは文字列に暗黙的に強制変換されると {{jsxref("TypeError")}} が発生するため、`toString()` メソッドが言語によって暗黙的に呼び出されることはありません。シンボルを文字列化するには、明示的に `toString()` メソッドを呼び出すか、[`String()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/String#string_を用いてシンボルを文字列化) 関数を使用する必要があります。
 
 ## 例
 

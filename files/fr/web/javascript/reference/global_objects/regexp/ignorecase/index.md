@@ -3,7 +3,7 @@ title: "RegExp : propriété ignoreCase"
 short-title: ignoreCase
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/ignoreCase
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`ignoreCase`** des instances de {{JSxRef("RegExp")}} retourne si l'indicateur `i` est utilisé pour cette expression rationnelle.
@@ -35,6 +35,8 @@ Si l'expression rationnelle ne tient pas compte de l'Unicode, la conversion de c
 Le pliage de casse sensible à l'Unicode produit généralement des minuscules, tandis que le pliage de casse qui ne tient pas compte de l'Unicode produit des majuscules. Ces deux opérations ne sont pas parfaitement inverses, elles présentent donc de subtiles différences de comportement. Par exemple, `Ω` (U+2126 SIGNE OHM) et `Ω` (U+03A9 LETTRE MAJUSCULE GRECQUE OMÉGA) sont toutes deux converties en `ω` (U+03C9 LETTRE MINUSCULE GRECQUE OMÉGA) par le pliage simple de la casse, donc `"\u2126"` correspond à `/[\u03c9]/ui` et à `/[\u03a9]/ui`&nbsp;; en revanche, la conversion de casse par défaut convertit U+2126 en lui-même, tandis qu'elle convertit les deux autres en U+03A9, donc `"\u2126"` ne correspond ni à `/[\u03c9]/i` ni à `/[\u03a9]/i`.
 
 L'accesseur définit `ignoreCase` comme `undefined`. Vous ne vous pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.ignoreCase === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 ## Exemples
 

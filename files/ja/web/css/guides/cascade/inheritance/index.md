@@ -100,7 +100,7 @@ em {
 
 - 継承を制御する CSS 値: {{cssxref("inherit")}}, {{cssxref("initial")}}, {{cssxref("revert")}}, {{cssxref("revert-layer")}}, {{cssxref("unset")}}
 - [CSS カスケードと継承](/ja/docs/Web/CSS/Guides/Cascade)モジュール
-- [CSS のエラー処理](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)
+- [CSS エラー処理](/ja/docs/Web/CSS/Guides/Syntax/Error_handling)
 - [CSS カスケード入門](/ja/docs/Web/CSS/Guides/Cascade/Introduction)
 - [学習: 競合の処理](/ja/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts)
 - [学習: カスケードレイヤー](/ja/docs/Learn_web_development/Core/Styling_basics/Cascade_layers)

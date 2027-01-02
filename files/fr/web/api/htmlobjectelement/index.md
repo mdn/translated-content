@@ -50,7 +50,7 @@ _Hérite des propriétés de son parent, {{DOMxRef("HTMLElement")}}._
 - {{DOMxRef("HTMLObjectElement.useMap")}} {{Deprecated_Inline}}
   - : Retourne une chaîne de caractères reflétant l'attribut HTML [`usemap`](/fr/docs/Web/HTML/Reference/Elements/object#usemap), définissant un élément {{HTMLElement("map")}} à utiliser.
 - {{DOMxRef("HTMLObjectElement.validationMessage")}} {{ReadOnlyInline}}
-  - : Retourne une chaîne de caractères représentant un message localisé décrivant les contraintes de validation non satisfaites (le cas échéant). Chaîne vide si le contrôle n'est pas candidat à la validation de contraintes (`willValidate` est `false`), ou s'il satisfait ses contraintes.
+  - : Retourne une chaîne de caractères représentant un message localisé décrivant les contraintes de validation non satisfaites (le cas échéant). chaîne de caractères vide si le contrôle n'est pas candidat à la validation de contraintes (`willValidate` est `false`), ou s'il satisfait ses contraintes.
 - {{DOMxRef("HTMLObjectElement.validity")}} {{ReadOnlyInline}}
   - : Retourne un objet {{DOMxRef("ValidityState")}} avec les états de validité de cet élément.
 - `HTMLObjectElement.vspace` {{Deprecated_Inline}}
@@ -71,7 +71,7 @@ _Hérite des méthodes de son parent, {{DOMxRef("HTMLElement")}}._
 - {{DOMxRef("HTMLObjectElement.reportValidity()")}}
   - : Retourne toujours `true` car les éléments {{HTMLElement("object")}} ne sont jamais candidats à la validation de contraintes.
 - {{DOMxRef("HTMLObjectElement.setCustomValidity()")}}
-  - : Définit un message de validité personnalisé pour l'élément. Si ce message n'est pas une chaîne vide, l'élément présente une erreur de validité personnalisée et n'est pas valide.
+  - : Définit un message de validité personnalisé pour l'élément. Si ce message n'est pas une chaîne de caractères vide, l'élément présente une erreur de validité personnalisée et n'est pas valide.
 
 ## Spécifications
 

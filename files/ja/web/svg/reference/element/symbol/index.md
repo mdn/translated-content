@@ -2,7 +2,7 @@
 title: <symbol>
 slug: Web/SVG/Reference/Element/symbol
 l10n:
-  sourceCommit: a9063bb88f28dc2a9b32e39f060ab6930663da52
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<symbol>`** は [SVG](/ja/docs/Web/SVG) 要素で、{{SVGElement("use")}} 要素によってインスタンス化することができるグラフィカルなテンプレートオブジェクトを定義する際に使用されます。
@@ -17,6 +17,17 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("height")}}
   - : この属性は、シンボルの高さを決定します。

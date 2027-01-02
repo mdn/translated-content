@@ -2,7 +2,7 @@
 title: <feSpecularLighting>
 slug: Web/SVG/Reference/Element/feSpecularLighting
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feSpecularLighting>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、アルファチャンネルをバンプマップとして使用して、光源となるグラフィックに光沢効果を付与します。結果として得られる画像は、光源の色に基づいた RGBA 画像となります。照明の計算は、[フォン照明モデル](https://en.wikipedia.org/wiki/Phong_reflection_model) の標準的な反射成分に従います。結果として得られる画像は、光源の色、光源の位置、および入力バンプマップの形状によって異なります。照明計算の結果が追加されます。このフィルタープリミティブは、視聴者が z 方向の無限遠にいることを想定しています。
@@ -16,6 +16,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - {{SVGAttr("surfaceScale")}}

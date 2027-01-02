@@ -3,12 +3,12 @@ title: "CSS : Feuilles de style en cascade"
 short-title: CSS
 slug: Web/CSS
 l10n:
-  sourceCommit: 423161782178b119c64cd0b41bff8df20dc84a56
+  sourceCommit: f93014556381d466117cc25fb6b091b0f5011411
 ---
 
-**CSS** (pour <i lang="en">Cascading Style Sheets</i> en anglais), soit **feuilles de style en cascade**, est un langage de [feuille de style](/fr/docs/Web/API/StyleSheet) utilisé pour décrire la présentation d'un document écrit en [HTML](/fr/docs/Web/HTML) ou [XML](/fr/docs/Web/XML/Guides/XML_introduction) (y compris les dialects XML que sont [SVG](/fr/docs/Web/SVG), [MathML](/fr/docs/Web/MathML), ou {{Glossary("XHTML")}}). CSS décrit la façon dont les éléments doivent être affichés à l'écran, sur papier, à l'oral ou sur d'autres médias.
+**CSS** (pour <i lang="en">Cascading Style Sheets</i> en anglais), soit **feuilles de style en cascade**, est un langage de [feuille de style](/fr/docs/Web/API/StyleSheet) utilisé pour décrire la présentation d'un document écrit en [HTML](/fr/docs/Web/HTML) ou [XML](/fr/docs/Web/XML/Guides/XML_introduction) (y compris les dialectes XML que sont [SVG](/fr/docs/Web/SVG), [MathML](/fr/docs/Web/MathML), ou {{Glossary("XHTML")}}). CSS décrit la façon dont les éléments doivent être affichés à l'écran, sur papier, à l'oral ou sur d'autres médias.
 
-CSS est l'un des langages principaux du **Web ouvert** et a été standardisé [par le W3C <sup>(angl.)</sup>](https://w3.org/Style/CSS/#specs). Auparavant, le développement des différentes parties de la spécification CSS était réalisé de façon synchrone, permettant d'avoir une version pour l'ensemble de la recommandation. Vous avez donc pu entendre parler de CSS1, CSS2.1, voire CSS3. Il n'y aura jamais de CSS3 ou de CSS4&nbsp;; désormais, tout est simplement «&nbsp;CSS&nbsp;» avec des modules CSS individuels ayant des numéros de version.
+CSS est l'un des langages principaux du **Web ouvert** et a été standardisé [par le W3C <sup>(angl.)</sup>](https://w3.org/Style/CSS/#specs). Auparavant, le développement des différentes parties de la spécification CSS était réalisé de façon synchrone, permettant d'avoir une version pour l'ensemble de la recommandation. Vous avez donc pu entendre parler de CSS1, CSS2.1, voire CSS3. Il n'y a jamais de CSS3 ou de CSS4&nbsp;; désormais, tout est simplement «&nbsp;CSS&nbsp;» avec des modules CSS individuels ayant des numéros de version.
 
 En effet, après CSS 2.1, la portée de la spécification a augmenté significativement et les avancées sur les différents modules CSS ont commencé à diverger, et il est alors devenu plus efficace de [développer et diffuser les recommandations par module <sup>(angl.)</sup>](https://www.w3.org/Style/CSS/current-work). Plutôt que d'avoir une version globale de la spécification CSS, le W3C collecte désormais de façon périodique un instantané du [dernier état stable de la spécification CSS <sup>(angl.)</sup>](https://www.w3.org/TR/css/) et de l'avancée de chaque module. Les modules de spécification CSS ont un numéro de version, appelé niveau, comme [le module de spécification CSS sur les couleurs de niveau 5 <sup>(angl.)</sup>](https://drafts.csswg.org/css-color-5/).
 
@@ -19,11 +19,11 @@ Nos [modules de base pour apprendre le développement web](/fr/docs/Learn_web_de
 - [Votre premier site&nbsp;: Mettre en forme le contenu](/fr/docs/Learn_web_development/Getting_started/Your_first_website/Styling_the_content)
   - : Cet article propose une brève présentation de ce qu'est CSS et de son utilisation, à destination des personnes totalement débutantes en développement web.
 - [Bases de la présentation CSS](/fr/docs/Learn_web_development/Core/Styling_basics)
-  - : Ce module fournit tous les fondamentaux de CSS dont vous aurez besoin pour commencer à apprendre la technologie efficacement, y compris la syntaxe, les fonctionnalités et les techniques.
+  - : Ce module fournit tous les fondamentaux de CSS dont vous avez besoin pour commencer à apprendre la technologie efficacement, y compris la syntaxe, les fonctionnalités et les techniques.
 - [Présentation du texte en CSS](/fr/docs/Learn_web_development/Core/Text_styling)
   - : Ici, nous examinons les fondamentaux du texte en CSS, y compris la définition de la police, du gras, de l'italique, de l'espacement des lignes et des lettres, et des ombres portées. Nous terminons le module en examinant l'application de polices personnalisées à votre page, ainsi que le style des listes et des liens.
 - [Mise en page CSS](/fr/docs/Learn_web_development/Core/CSS_layout)
-  - : Ce module examine les flottants, le positionnement, d'autres outils de mise en page modernes, et la création de conceptions réactives qui s'adapteront à différents appareils, tailles d'écran et résolutions.
+  - : Ce module examine les flottants, le positionnement, d'autres outils de mise en page modernes, et la création de conceptions réactives qui s'adaptent à différents appareils, tailles d'écran et résolutions.
 
 ## Guides
 
@@ -45,7 +45,7 @@ Les guides CSS sont organisés par modules et sont là pour vous aider à appren
 ## Comment faire ?
 
 - [Le livre de recettes de mise en page CSS](/fr/docs/Web/CSS/How_to/Layout_cookbook)
-  - : Les recettes pour les schémas de mise en page courants que vous pourriez avoir besoin d'implémenter sur vos sites. Ces recettes fournissent du code que vous pouvez utiliser comme point de départ dans vos projets. Elles mettent également en évidence les différentes façons dont les spécifications de mise en page peuvent être utilisées et les choix que vous pouvez faire en tant que développeur·euse.
+  - : Les recettes pour les schémas de mise en page courants dont vous avez besoin d'implémenter sur vos sites. Ces recettes fournissent du code que vous pouvez utiliser comme point de départ dans vos projets. Elles mettent également en évidence les différentes façons dont les spécifications de mise en page peuvent être utilisées et les choix que vous pouvez faire en tant que développeur·euse.
 
 ## Outils
 
@@ -65,7 +65,7 @@ Les guides CSS sont organisés par modules et sont là pour vous aider à appren
 Vous pouvez également utiliser les ressources suivantes&nbsp;:
 
 - [Le service de validation CSS du W3C <sup>(angl.)</sup>](https://jigsaw.w3.org/css-validator/)&nbsp;: pour vérifier la validité de votre CSS. C'est un outil de débogage précieux.
-- [Les outils de développement de Firefox <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/index.html)&nbsp;: vous permettent de visualiser et d'éditer le CSS en direct d'une page via les outils [Inspecteur <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/index.html) et [Éditeur de style <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/style_editor/index.html).
+- [Les outils de développement de Firefox <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/index.html)&nbsp;: vous permettent de visualiser et d'éditer le CSS en direct d'une page avec les outils [Inspecteur <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/index.html) et [Éditeur de style <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/style_editor/index.html).
 - [L'extension Web Developer](https://addons.mozilla.org/fr/firefox/addon/web-developer/)&nbsp;: pour Firefox vous permet de suivre et d'éditer le CSS en direct sur les sites surveillés.
 
 ## Référence

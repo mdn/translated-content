@@ -3,28 +3,30 @@ title: "HTMLInputElement: selectionchange イベント"
 short-title: selectionchange
 slug: Web/API/HTMLInputElement/selectionchange_event
 l10n:
-  sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
+  sourceCommit: 3869033353873623537ef2d810c1406a7299b49c
 ---
 
-{{APIRef}}{{SeeCompatTable}}
+{{APIRef("Selection API")}}
 
-**`selectionchange`** は[選択 API](/ja/docs/Web/API/Selection) のイベントで、 {{HTMLElement("input")}} 要素の中でテキストの選択状態が変化したときに発行されます。
-これは、文字単位の選択範囲位が変化した場合も、キャレットが移動したときも含みます。
+**`selectionchange`** は[選択 API](/ja/docs/Web/API/Selection) のイベントで、{{HTMLElement("input")}} 要素内のテキストの選択範囲の広がりまたは方向が変化したとき、選択がキャレットであるか文字の範囲であるかにかかわらず発生します。
 
 このイベントはキャンセル不可です。
 
-このイベントは通常 {{HTMLElement("input")}} 上にイベントリスナーを追加し、ハンドラー関数内で {{domxref("HTMLInputElement")}} の `selectionStart`、`selectionEnd`、`selectionDirection` の各プロパティを読み取ることで処理します。
-
-また、`onselectionchange` イベントハンドラーにリスナーを追加し、ハンドラー関数内で {{domxref("Document.getSelection()")}} を使って{{domxref("Selection", "選択状態", "", 1)}}を得ることもできます。しかし、これはテキストの選択範囲の変更を取得するのにはあまり便利ではありません。
+> [!NOTE]
+> 選択範囲をプログラムで変更する場合、例えば {{domxref("HTMLInputElement.setSelectionRange()", "setSelectionRange()")}} を呼び出すと、選択範囲はすぐに更新されますが、`selectionchange` イベントはタスクとしてキューに入れられます。そのリスナーは、現在のスクリプトの実行が終了した後に実行されます。これは、{{domxref("HTMLElement.focus()", "focus()")}} や {{domxref("HTMLElement.click()", "click()")}} によってトリガーされたときにリスナーが同期的に実行される `focus` イベントや `click` イベントとは異なります。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用します。
 
-```js
-addEventListener("selectionchange", (event) => {});
+```js-nolint
+addEventListener("selectionchange", (event) => { })
+```
 
-onselectionchange = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#イベントハンドラープロパティの使用)に代入します。
+
+```js-nolint
+onselectionchange = (event) => { }
 ```
 
 ## イベント型
@@ -40,7 +42,7 @@ onselectionchange = (event) => {};
 ```html
 <div>
   こちらにテキストを入力して選択してください:<br /><input
-    id="mytext"
+    id="my-text"
     rows="2"
     cols="20" />
 </div>
@@ -52,12 +54,12 @@ onselectionchange = (event) => {};
 ### JavaScript
 
 ```js
-const myinput = document.getElementById("mytext");
+const myInput = document.getElementById("my-text");
 
-myinput.addEventListener("selectionchange", () => {
-  document.getElementById("start").textContent = myinput.selectionStart;
-  document.getElementById("end").textContent = myinput.selectionEnd;
-  document.getElementById("direction").textContent = myinput.selectionDirection;
+myInput.addEventListener("selectionchange", () => {
+  document.getElementById("start").textContent = myInput.selectionStart;
+  document.getElementById("end").textContent = myInput.selectionEnd;
+  document.getElementById("direction").textContent = myInput.selectionDirection;
 });
 ```
 

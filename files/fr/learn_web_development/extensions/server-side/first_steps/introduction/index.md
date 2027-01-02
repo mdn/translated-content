@@ -85,7 +85,7 @@ Les développeur·euse·s web ne peuvent pas contrôler quel navigateur est util
 
 Le code côté serveur peut être écrit dans nombre de langages de programmation — les langages les plus populaires pour la programmation web côté serveur sont entre autres PHP, Python, Ruby, C#, et NodeJS (JavaScript). Le code côté serveur a plein accès au système d'exploitation du serveur et le·la développeur·euse est libre de choisir le langage (et la version) qu'il·elle veut utiliser.
 
-Typiquement, les développeur·euse·s écrivent leur code en utilisant des **cadriciels web**. Les cadriciels web sont des ensembles de fonctions, objets, règles et autres constructions de code conçus pour résoudre des problèmes courants, accélérer le développement et simplifier les différents types de tâches rencontrées dans un domaine particulier.
+Typiquement, les développeur·euse·s écrivent leur code en utilisant des **cadriciels web**. Les cadriciels (<i lang="en">fameworks</i> en anglais) web sont des ensembles de fonctions, objets, règles et autres constructions de code conçus pour résoudre des problèmes courants, accélérer le développement et simplifier les différents types de tâches rencontrées dans un domaine particulier.
 
 Encore une fois, bien que le code côté client et côté serveur utilisent des cadriciels (<i lang="en">frameworks</i> en anglais), les domaines d'application sont très différents et par conséquent les cadriciels aussi. Les cadriciels web côté client simplifient les tâches de mise en page et de présentation tandis que les cadriciels web côté serveur fournissent des fonctionnalités «&nbsp;courantes&nbsp;» que vous avez probablement à implémenter vous-même autrement (comme le support des sessions, des utilisateur·ice·s et de l'authentification, l'accès à la base de données, les bibliothèques de templates, etc.).
 
@@ -195,6 +195,6 @@ Vous devez également comprendre que c'est utile pour créer des sites web qui d
 
 Finalement, vous devez comprendre que le code côté serveur peut être écrit dans de nombreux langages de programmation et que l'on peut utiliser des cadriciels web pour rendre ce processus plus facile.
 
-Dans un futur article, nous vous aidons à choisir le cadriciel le plus adapté pour la création d'un premier site. Ensuite, nous vous présentons les principales interactions client-serveur plus en détails.
+Dans un futur article, nous vous aidons à choisir le cadriciel (<i lang="en">famework</i> en anglais) le plus adapté pour la création d'un premier site. Ensuite, nous vous présentons les principales interactions client-serveur plus en détails.
 
 {{NextMenu("Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview", "Learn_web_development/Extensions/Server-side/First_steps")}}

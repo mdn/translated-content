@@ -13,13 +13,13 @@ Les [_microformats_ <sup>(angl.)</sup>](https://microformats.org/wiki/Main_Page)
 
 Les microformats utilisent des vocabulaires associés pour décrire les objets et des paires nom-valeur pour attribuer des valeurs à leurs propriétés. Les propriétés sont portées par des attributs de classe qui peuvent être ajoutés à n'importe quel élément HTML, tandis que les valeurs de données réutilisent le contenu des éléments HTML et les attributs sémantiques.
 
-Microformats2 (parfois appelé mf2) est une mise à jour des microformats qui fournit une méthode d'annotation de la syntaxe structurée HTML et des vocabulaires, contrairement aux approches précédentes utilisant RDFa et les microdonnées. Ces approches précédentes nécessitent l'apprentissage de nouveaux attributs.
+Microformats2 (parfois appelé mf2) est une mise à jour des microformats qui fournit une méthode d'annotation de la syntaxe structurée HTML et des vocabulaires, contrairement aux approches précédentes utilisant RDFa et les micro-données. Ces approches précédentes nécessitent l'apprentissage de nouveaux attributs.
 
 Il existe [des bibliothèques d'analyse open source pour la plupart des langages <sup>(angl.)</sup>](https://microformats.org/wiki/microformats2#Parsers) pour microformats2.
 
 ## Comment fonctionnent les microformats
 
-Un auteur d'une page web peut ajouter des microformats via le contenu HTML. Ainsi, si un auteur veut s'identifier via un élément, il peut utiliser une classe [h-card <sup>(angl.)</sup>](https://microformats.org/wiki/h-card)&nbsp;:
+Un·e auteur·ice d'une page web peut ajouter des microformats avec le contenu HTML. Ainsi, si un·e auteur·ice veut s'identifier avec un élément, il peut utiliser une classe [h-card <sup>(angl.)</sup>](https://microformats.org/wiki/h-card)&nbsp;:
 
 ### Exemple HTML
 
@@ -27,7 +27,7 @@ Un auteur d'une page web peut ajouter des microformats via le contenu HTML. Ains
 <a class="h-card" href="https://alice.example.com">Alice Blogger</a>
 ```
 
-Lorsqu'un parseur rencontre cette donnée, il saura que cette page contient une «&nbsp;carte&nbsp;» qui décrit une personne ou une organisation nommée `Alice Blogger` avec une URL `https://alice.example.com/`. Le parseur rend cette donnée accessible via des API qui peuvent être utilisées par différentes applications. Par exemple, une application pourrait analyser une page pour y trouver une h-card à utiliser comme information de profil pour une personne inscrite à un service.
+Lorsqu'un analyseur rencontre cette donnée, il sait que cette page contient une «&nbsp;carte&nbsp;» qui décrit une personne ou une organisation nommée `Alice Blogger` avec une URL `https://alice.example.com/`. L'analyseur rend cette donnée accessible par des API qui peuvent être utilisées par différentes applications. Par exemple, une application peut analyser une page pour y trouver une h-card à utiliser comme information de profil pour une personne inscrite à un service.
 
 Comme dans cet exemple, certains modèles de balisage ne nécessitent qu'un seul nom de classe racine de microformat, que les analyseurs syntaxiques utilisent pour trouver quelques propriétés génériques telles que `name`, `url` et `photo`.
 
@@ -35,7 +35,7 @@ Comme dans cet exemple, certains modèles de balisage ne nécessitent qu'un seul
 
 Les microformats ont de nombreux cas d'utilisation. Tout d'abord, le [standard Webmention <sup>(angl.)</sup>](https://webmention.net/draft/) utilise les microformats pour permettre l'envoi de messages et de commentaires d'un site à un autre. La spécification Webmention définit des attributs spécifiques que les sites peuvent publier et consommer afin de créer une méthode riche et interopérable de publication de messages et de commentaires. Les microformats peuvent aussi être utilisés avec Webmention pour permettre l'envoi de réactions sociales telles que les mentions j'aime, les republications et les favoris d'un site à un autre.
 
-Les microformats permettent également une syndication facile entre sites. Un agrégateur peut analyser une page contenant des microformats publiés pour rechercher des informations telles que le titre d'un billet, le corps du billet et l'auteur·ice du billet. Cet agrégateur peut alors utiliser les informations sémantiques recueillies pour afficher un résultat sur son site. Par exemple, les agrégateurs de nouvelles et les forums communautaires peuvent faciliter les soumissions et utiliser les microformats pour extraire le contenu pertinent d'une page. De plus, un site web peut utiliser les microformats pour envoyer des requêtes personnalisées à des tiers afin de publier du contenu, comme sur les réseaux sociaux.
+Les microformats permettent également une syndication facile entre sites. Un agrégateur peut analyser une page contenant des microformats publiés pour rechercher des informations telles que le titre d'un billet, le corps du billet et l'auteur·ice du billet. Cet agrégateur peut alors utiliser les informations sémantiques recueillies pour afficher un résultat sur son site. Par exemple, les agrégateurs de nouvelles et les forums communautaires peuvent faciliter les envois et utiliser les microformats pour extraire le contenu pertinent d'une page. De plus, un site web peut utiliser les microformats pour envoyer des requêtes personnalisées à des tiers afin de publier du contenu, comme sur les réseaux sociaux.
 
 Tous les principaux moteurs de recherche prennent en charge la lecture et l'interprétation des microformats. Les moteurs de recherche tirent grand profit d'un accès direct à ces données structurées, car cela leur permet de comprendre les informations présentes sur les pages web. Grâce à ces informations, les moteurs de recherche peuvent fournir des résultats plus pertinents aux utilisateur·ice·s. Certains moteurs de recherche peuvent afficher des extraits spéciaux, tels que des notes en étoiles sur une page de résultats de recherche, en fonction des données fournies dans les microformats.
 
@@ -47,7 +47,7 @@ Tous les microformats se composent d'une racine et d'un ensemble de propriétés
 
 Tous les noms de classe des microformats utilisent des préfixes. Les préfixes sont **une syntaxe indépendante de celle des vocabulaires**, qui sont développés séparément.
 
-- **«&nbsp;h-\*&nbsp;» pour les racines** (ex. «&nbsp;h-card&nbsp;», «&nbsp;h-entry&nbsp;», «&nbsp;h-feed&nbsp;»…). Ces racines indiquent un type ciblant un vocabulaire de propriétés donné. Ainsi :
+- **«&nbsp;h-\*&nbsp;» pour les racines** (ex. «&nbsp;h-card&nbsp;», «&nbsp;h-entry&nbsp;», «&nbsp;h-feed&nbsp;»…). Ces racines indiquent un type ciblant un vocabulaire de propriétés donné. Ainsi&nbsp;:
   - [h-card <sup>(angl.)</sup>](https://microformats.org/wiki/h-card) décrit une personne ou une organisation
   - [h-entry <sup>(angl.)</sup>](https://microformats.org/wiki/h-entry) décrit un contenu en ligne épisodique ou daté (tel qu'un billet de blog)
   - [h-feed <sup>(angl.)</sup>](https://microformats.org/wiki/h-feed) décrit un flux (médias, billets, etc)
@@ -70,7 +70,7 @@ Tous les noms de classe des microformats utilisent des préfixes. Les préfixes 
 
 Le microformat [h-card <sup>(angl.)</sup>](https://microformats.org/wiki/h-card) représente une personne ou une organisation.
 
-La valeur de chaque propriété est définie en HTML via l'attribut `class`.
+La valeur de chaque propriété est définie en HTML avec l'attribut `class`.
 
 #### Exemple de h-card
 
@@ -168,13 +168,13 @@ Exemple de h-entry comme billet de blog&nbsp;:
 
 #### Propriétés
 
-| Propriété          | Description                                                      |
-| ------------------ | ---------------------------------------------------------------- |
-| **`p-name`**       | Nom ou titre pour l'entrée.                                      |
-| **`p-author`**     | L'auteur de l'entrée (éventuellement imbriquée avec une h-card). |
-| **`dt-published`** | La date de publication de l'entrée.                              |
-| **`p-summary`**    | Un résumé de l'entrée.                                           |
-| **`e-content`**    | Le contenu complet de l'entrée.                                  |
+| Propriété          | Description                                                          |
+| ------------------ | -------------------------------------------------------------------- |
+| **`p-name`**       | Nom ou titre pour l'entrée.                                          |
+| **`p-author`**     | L'auteur·ice de l'entrée (éventuellement imbriquée avec une h-card). |
+| **`dt-published`** | La date de publication de l'entrée.                                  |
+| **`p-summary`**    | Un résumé de l'entrée.                                               |
+| **`e-content`**    | Le contenu complet de l'entrée.                                      |
 
 #### Exemple de microformat h-entry analysé
 
@@ -293,10 +293,10 @@ Le microformat [h-feed <sup>(angl.)</sup>](https://microformats.org/wiki/h-feed)
 
 #### Propriétés
 
-| Propriété      | Description                                            |
-| -------------- | ------------------------------------------------------ |
-| **`p-name`**   | Nom du flux.                                           |
-| **`p-author`** | Auteur du flux, éventuellement intégré via une h-card. |
+| Propriété      | Description                                                  |
+| -------------- | ------------------------------------------------------------ |
+| **`p-name`**   | Le nom du flux.                                              |
+| **`p-author`** | L'auteur·ice du flux, éventuellement intégré par une h-card. |
 
 #### Enfants
 
@@ -457,7 +457,7 @@ Cet attribut indique que le document lié contient la licence sous laquelle la p
 
 ### rel=nofollow
 
-Cet attribut indique que le document lié ne doit pas être pris en compte par les algorithmes de classement des moteurs de recherche qui pourraient dériver du document courant. Cela est utile pour empêcher les algorithmes de graphe de liens d'attribuer un poids plus élevé à une page après avoir vu un lien vers un document.
+Cet attribut indique que le document lié ne doit pas être pris en compte par les algorithmes de classement des moteurs de recherche qui peuvent dériver du document courant. C'est utile pour empêcher les algorithmes de graphe de liens d'attribuer un poids plus élevé à une page après avoir vu un lien vers un document.
 
 ```html
 <a rel="nofollow" href="https://jamesg.blog">James Gallagher</a>

@@ -1,47 +1,51 @@
 ---
 title: 'TypeError: can''t redefine non-configurable property "x"'
 slug: Web/JavaScript/Reference/Errors/Cant_redefine_property
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;can't redefine non-configurable property&nbsp;» se produit lorsqu'on tente de redéfinir une propriété, mais que cette propriété [n'est pas configurable](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés).
 
 ## Message
 
-```
-TypeError: Cannot modify non-writable property {x} (Edge)
+```plain
+TypeError: Cannot redefine property: "x" (basé sur le moteur V8)
 TypeError: can't redefine non-configurable property "x" (Firefox)
-TypeError: Cannot redefine property: "x" (Chrome)
+TypeError: Attempting to change value of a readonly property. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-On essaie de redéfinir une propriété alors que celle-ci est [non-configurable](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés). L'attribut `configurable` permet d'indiquer si la propriété peut être supprimée d'un objet et si ses attributs (en dehors de `writable`) peuvent être modifiés. Généralement, les propriétés d'un objet créées avec un [initialisateur d'objet](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer) sont configurables. Cependant, lorsqu'on utilise la méthode {{jsxref("Object.defineProperty()")}}, la propriété n'est pas configurable par défaut.
+Une tentative de redéfinition d'une propriété est effectuée, mais cette propriété est [non-configurable](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés). L'attribut `configurable` permet de contrôler si la propriété peut être supprimée de l'objet et si ses attributs (autres que `writable`) peuvent être modifiés. Généralement, les propriétés d'un objet créées avec une [initialisation d'objet](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer) sont configurables. Cependant, par exemple, lorsqu'on utilise {{JSxRef("Object.defineProperty()")}}, la propriété n'est pas configurable par défaut.
 
 ## Exemples
 
-### Propriétés non-configurables créées avec `Object.defineProperty()`
+### Propriétés qui ne sont pas configurables créées avec `Object.defineProperty()`
 
-La méthode {{jsxref("Object.defineProperty()")}} crée des propriétés non-configurables si on n'indique pas le contraire :
+La méthode {{JSxRef("Object.defineProperty()")}} crée des propriétés qui ne sont pas configurables si on n'indique pas le contraire.
 
 ```js example-bad
-var obj = Object.create({});
-Object.defineProperty(obj, "toto", { value: "machin" });
+const obj = Object.create({});
+Object.defineProperty(obj, "toto", { value: "truc" });
 
-Object.defineProperty(obj, "toto", { value: "bidule" });
+Object.defineProperty(obj, "toto", { value: "machin" });
 // TypeError: can't redefine non-configurable property "toto"
 ```
 
-Si on veut pouvoir redéfinir la propriété "toto" dans la suite du code, il faudra la créer comme étant configurable.
+Vous devez définir la propriété «&nbsp;toto&nbsp;» comme configurable si vous avez l'intention de la redéfinir plus tard dans le code.
 
 ```js example-good
-var obj = Object.create({});
+const obj = Object.create({});
+Object.defineProperty(obj, "toto", { value: "truc", configurable: true });
 Object.defineProperty(obj, "toto", { value: "machin", configurable: true });
-Object.defineProperty(obj, "toto", { value: "bidule", configurable: true });
 ```
 
 ## Voir aussi
 
-- [\[\[Configurable\]\]](/fr/docs/Web/JavaScript/Guide/Data_structures#Propriétés)
-- {{jsxref("Object.defineProperty()")}}
+- [\[\[Configurable\]\]](/fr/docs/Web/JavaScript/Guide/Data_structures#propriétés)
+- La méthode statique {{JSxRef("Object.defineProperty()")}}

@@ -1,84 +1,86 @@
 ---
 title: "SyntaxError: illegal character"
 slug: Web/JavaScript/Reference/Errors/Illegal_character
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;illegal character&nbsp;» se produit lorsque [l'analyseur lexical](/fr/docs/Web/JavaScript/Reference/Lexical_grammar) rencontre un caractère qui ne fait pas partie d'une chaîne de caractères et qui ne peut pas constituer un jeton valide dans le langage.
 
 ## Message
 
-```
-SyntaxError: Invalid character (Edge)
-SyntaxError: illegal character (Firefox)
-SyntaxError: Invalid or unexpected token (Chrome)
+```plain
+SyntaxError: Invalid or unexpected token (basé sur le moteur V8)
+SyntaxError: illegal character U+201C (Firefox)
+SyntaxError: Invalid character '\u201c' (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-Dans le code, il y a un élément de la syntaxe qui n'est pas à la bonne place. Pour détecter les erreurs de ce type, vous pouvez utiliser un éditeur de texte qui prend en charge la coloration syntaxique et qui met en évidence les caractères problématiques (par exemple si on a utilisé un tiret (`–`) au lieu d'un moins ( - ) ou des guillemets anglais (`“`) à la place de doubles quotes ( " ).
+Il y a un caractère invalide que l'interpréteur ne comprend pas. Vous devez soit le mettre dans un littéral de chaîne de caractères, soit le remplacer par un autre caractère. Utilisez un éditeur qui prend en charge la coloration syntaxique et vérifiez attentivement votre code pour détecter les incohérences comme un signe moins (`-`) par rapport à un tiret (`–`) ou des guillemets simples (`"`) par rapport à des guillemets non standard (`“`).
 
 ## Exemples
 
-### Caractères ressemblants
+### Caractères non concordants
 
-Certains caractères ressemblent à des caractères spéciaux en JavaScript mais n'en sont pas. Dans ce cas, lorsque le moteur analysera le code, il échouera.
+Certains caractères se ressemblent, mais empêchent l'analyseur d'interpréter votre code.
+Les exemples les plus connus sont les guillemets, le signe moins ou le point-virgule ([point d'interrogation grec (U+37e) <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Question_mark#Greek_question_mark) lui ressemble).
 
-```js example-bad
-“Ceci ressemble à une chaîne de caractères.”;
-// “ n'est pas le caractère "
-// SyntaxError: illegal character
+```js-nolint example-bad
+“Ceci ressemble à une chaîne de caractères”; // SyntaxError: illegal character
+// “ et ” ne sont pas " mais y ressemblent
 
-42 – 13;
-// – n'est pas le caractère -
-// SyntaxError: illegal character
+42 – 13; // SyntaxError: illegal character
+// – (tiret demi-cadratin) n'est pas - mais y ressemble
 
-var toto = "truc";
-// ; (<37e>) n'est pas le caractère ;
-// SyntaxError: illegal character
+const toto = "truc"; // SyntaxError: illegal character
+// <37e> n'est pas ; mais y ressemble
 ```
 
-On peut corriger ce point en utilisant les bons caractères :
+Ceci fonctionne&nbsp;:
 
 ```js example-good
-"Ceci est vraiment une chaîne de caractères.";
+"Ceci est vraiment une chaîne de caractères";
 42 - 13;
-var toto = "truc";
+const toto = "truc";
 ```
 
-Certains éditeurs et environnements de développement intégrés indiqueront la présence de tels caractères avec une coloration syntaxique différente. Toutefois, tous les éditeurs n'ont pas une telle fonctionnalité et si vous n'arrivez pas à déterminer l'origine du problème, il vaudra sans doute mieux supprimer la ligne incriminée et la resaisir manuellement.
+Certains éditeurs et environnements de développement intégrés vous avertissent ou utilisent au moins une coloration légèrement différente pour ce caractère, mais pas tous. Lorsque cela arrive dans votre code et que vous ne parvenez pas à trouver la source du problème, il est souvent préférable de supprimer simplement la ligne problématique et de la retaper.
 
-### Caractères oubliés
+### Oublier des caractères
 
-On oublie parfois un caractère.
+Il est facile d'oublier un caractère ici et là.
 
-```js example-bad
-var couleurs = ['#000', #333', '#666'];
-// SyntaxError: illegal character
+```js-nolint example-bad
+const operateurs = ["+", "-", ×", "÷"];
+// SyntaxError: illegal character U+00D7
 ```
 
-Dans ce cas, il suffit de rajouter la quote pour `'#333'`.
+Ajoutez le guillemet manquant pour `"×"`.
 
 ```js example-good
-var couleurs = ["#000", "#333", "#666"];
+const operateurs = ["+", "-", "×", "÷"];
 ```
 
 ### Caractères cachés
 
-Lorsque vous copiez/collez du code depuis des sources externes, celles-ci peuvent contenir des caractères invalides difficiles à discerner.
+Lorsque vous copiez-collez du code depuis des sources externes, il peut contenir des caractères invalides. Prenez garde&nbsp;!
 
-```js example-bad
-var toto = "truc";
+```js-nolint example-bad
+const toto = "truc";​
 // SyntaxError: illegal character
 ```
 
-Lorsqu'on inspecte ce code grâce à un éditeur de texte (par exemple Vim), on peut voir qu'il y en fait un [espace sans chasse (ZWSP) (U+200B)](https://fr.wikipedia.org/wiki/Espace_sans_chasse).
+En inspectant ce code dans un éditeur comme VIM, vous pouvez voir qu'il y a effectivement un [espace sans chasse (U+200B) <sup>(angl.)</sup>](https://en.wikipedia.org/wiki/Zero-width_space).
 
-```js
-var toto = 'truc';<200b>
+```js-nolint
+const toto = "truc";<200b>
 ```
 
 ## Voir aussi
 
-- [La grammaire lexicale de JavaScript](/fr/docs/Web/JavaScript/Reference/Lexical_grammar)
+- [La grammaire lexicale](/fr/docs/Web/JavaScript/Reference/Lexical_grammar)

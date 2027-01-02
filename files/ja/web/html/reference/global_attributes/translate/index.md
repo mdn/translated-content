@@ -1,9 +1,9 @@
 ---
-title: HTML translate グローバル属性
+title: "`translate` グローバル属性"
 short-title: translate
 slug: Web/HTML/Reference/Global_attributes/translate
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`translate`** [グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes) は[列挙型](/ja/docs/Glossary/Enumerated)属性で、要素の翻訳可能な属性の値や {{domxref("Text")}} 子ノードを、ページをローカライズする際に翻訳するべきか、あるいは変更せずにおくかを指定します。

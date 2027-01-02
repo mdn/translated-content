@@ -373,7 +373,7 @@ Les paramètres d'une méthode sont listés dans la section Syntaxe de la sous-p
 Les types de paramètres peuvent avoir des comportements spéciaux décrits à l'aide d'attributs étendus (comme `[LegacyNullToEmptyString]`). Voici la liste de ces attributs, et l'ajout que vous devez faire dans le texte&nbsp;:
 
 - `[LegacyNullToEmptyString]`
-  - : Ajoutez la phrase suivante à la fin de la description du paramètre&nbsp;: _Une valeur [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) est traitée de la même manière que la chaîne de caractères vide (`""`)._
+  - : Ajoutez la phrase suivante à la fin de la description du paramètre&nbsp;: _Une valeur {{JSxRef("null")}} est traitée de la même manière que la chaîne de caractères vide (`""`)._
 
 ### Type de la valeur de retour
 

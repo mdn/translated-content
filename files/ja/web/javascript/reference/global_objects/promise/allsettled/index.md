@@ -3,7 +3,7 @@ title: Promise.allSettled()
 short-title: allSettled()
 slug: Web/JavaScript/Reference/Global_Objects/Promise/allSettled
 l10n:
-  sourceCommit: cbf7f4b55e2c0bc0c096773435b159edcaa8c9e2
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Promise.allSettled()`** は静的メソッドで、入力としてプロミスの反復可能オブジェクトを受け取り、単一の {{jsxref("Promise")}} を返します。この返されたプロミスは、入力のすべてのプロミスが決定したとき（空の反復可能オブジェクトが渡された場合を含む）に履行され、各プロミスの結果を記述するオブジェクトの配列が返されます。
@@ -41,8 +41,8 @@ Promise.allSettled(iterable)
 
 次のような {{jsxref("Promise")}} です。
 
-- *反復可能*オブジェクトが空であった場合は、**履行済み**になります。
-- 渡された*反復可能*オブジェクトのすべてのプロミスが（履行または拒否に）決定したとき、**非同期に履行されます**。履行されたプロミスの値はオブジェクトの配列で、それぞれが反復可能なオブジェクトの中の一つのプロミスの結果を記述しています。それぞれの成果オブジェクトには、以下のようなプロパティがあります。
+- 渡された `iterable` が空であった場合は、**履行済み**になります。
+- 渡された `iterable` すべてのプロミスが（履行または拒否に）決定したとき、**非同期に履行されます**。履行されたプロミスの値はオブジェクトの配列で、それぞれが `iterable` の中の一つのプロミスの結果を記述しています。配列の順序は完了順ではなく、渡されたプロミスの順序になります。それぞれの結果オブジェクトには、以下のようなプロパティがあります。
   - `status`
     - : 文字列で、 `"fulfilled"` （履行）または `"rejected"` （拒否）をとり、そのプロミスの最終的な状態を示します。
   - `value`
@@ -56,10 +56,7 @@ Promise.allSettled(iterable)
 
 `Promise.allSettled()` メソッドは[プロミスの並行処理](/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise#プロミスの並行処理) メソッドの 1 つです。`Promise.allSettled()` は、通常、正常に完了するために互いに依存しない複数の非同期タスクがある場合、または各プロミスの結果を常に知りたい場合に使用されます。
 
-> [!NOTE]
-> 訳注: 日本語の技術文書では、このメソッドが複数のプロミスを並列に処理すると説明されることがありますが、実際には複数のスレッドでプロミスが処理されるわけではないことに注意してください。詳細は[プロミスの並行処理](/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise#プロミスの並行処理)を参照してください。
-
-それに対して、 {{jsxref("Promise.all()")}} が返すプロミスは、タスクが他にも依存している場合や、どれかが拒否されたらすぐに拒否したい場合により適しているかもしれません。
+それに対して、タスクが互いに依存している場合や、どれかが拒否されたらすぐに拒否したい場合は、{{jsxref("Promise.all()")}} が返すプロミスのほうが適しているかもしれません。
 
 ## 例
 
@@ -84,7 +81,7 @@ Promise.allSettled([
 同時に、結果を構造分解して、それぞれの解決結果を一つずつの変数に格納するようにもできます。
 
 ```js
-const [status1, status2] = Promise.allSettled([
+const [status1, status2] = await Promise.allSettled([
   Promise.resolve(33),
   new Promise((resolve) => setTimeout(() => resolve(66), 0)),
 ]);
@@ -105,7 +102,7 @@ const [status1, status2] = Promise.allSettled([
 
 ## 関連情報
 
-- [`Promise.allSettled` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-promise)
+- [`Promise.allSettled` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/promise)
 - [es-shims による `Promise.allSettled` のポリフィル](https://www.npmjs.com/package/promise.allsettled)
 - [プロミスの使用](/ja/docs/Web/JavaScript/Guide/Using_promises)ガイド
 - [プロミスを使った行儀のよい非同期のプログラミング](/ja/docs/Learn_web_development/Extensions/Async_JS/Promises)

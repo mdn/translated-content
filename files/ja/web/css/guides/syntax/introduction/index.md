@@ -81,7 +81,7 @@ CSS のルールセット（またはルール）は下記の図のように表�
 - [詳細度](/ja/docs/Web/CSS/Guides/Cascade/Specificity)
 - [継承](/ja/docs/Web/CSS/Guides/Cascade/Inheritance)
 - [カスケード](/ja/docs/Web/CSS/Guides/Cascade/Introduction)
-- [値の定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
+- [値定義構文](/ja/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
 - 値
   - [初期値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#初期値)
   - [計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値)

@@ -1,11 +1,15 @@
 ---
 title: "SyntaxError: Using //@ to indicate sourceURL pragmas is deprecated. Use //# instead"
 slug: Web/JavaScript/Reference/Errors/Deprecated_source_map_pragma
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'avertissement JavaScript «&nbsp;Using `//@` to indicate sourceURL pragmas is deprecated. Use `//#` instead&nbsp;» se produit lorsqu'une syntaxe de source de correspondance obsolète est utilisée dans un fichier JavaScript.
 
 ## Message
 
-```
+```plain
 Warning: SyntaxError: Using //@ to indicate sourceURL pragmas is deprecated. Use //# instead
 
 Warning: SyntaxError: Using //@ to indicate sourceMappingURL pragmas is deprecated. Use //# instead
@@ -13,21 +17,21 @@ Warning: SyntaxError: Using //@ to indicate sourceMappingURL pragmas is deprecat
 
 ## Type d'erreur
 
-Un avertissement prenant la forme d'une exception {{jsxref("SyntaxError")}}. L'exécution du code JavaScript n'est pas interrompue.
+Un avertissement indiquant qu'une {{JSxRef("SyntaxError")}} s'est produite. L'exécution du code JavaScript n'est pas interrompue.
 
 ## Quel est le problème ?
 
-Une syntaxe dépréciée a été utilisée pour indiquer une correspondance de source (_source map_) dans le code JavaScript.
+Il existe une syntaxe de source de correspondance obsolète dans un fichier JavaScript.
 
-Il arrive souvent que les fichiers sources JavaScript soient combinés et minifiés afin que le transfert depuis le serveur vers le client soit plus efficace. Grâce [aux correspondances de source (ou _source maps_)](https://www.html5rocks.com/en/tutorials/developertools/sourcemaps/), le débogueur peut utiliser les sources des fichiers correspondants aux fichiers minifiés.
+Les fichiers sources JavaScript sont souvent combinés et minifiés afin que leur transfert depuis le serveur vers le client soit plus efficace. Grâce aux [correspondances de source <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/debugger/how_to/use_a_source_map/index.html), le débogueur peut faire correspondre le code exécuté aux fichiers sources originaux.
 
-La spécification sur cet outil a évolué car il existait un conflit de syntaxe avec IE (après `//@cc_on`, la correspondance était interprétée comme un test conditionnel de compilation du moteur JScript). [Ce commentaire de compilation conditionnelle](https://msdn.microsoft.com/en-us/library/8ka90k2e%28v=vs.94%29.aspx) pour IE est peu connu mais son existence entraînait des erreurs avec [jQuery](https://bugs.jquery.com/ticket/13274) et d'autres bibliothèques.
+La spécification des correspondances de source a changé de syntaxe en raison d'un conflit avec IE chaque fois qu'elle est trouvée dans la page après que `//@cc_on` ait été interprété pour activer la compilation conditionnelle dans le moteur JScript d'IE. Le [commentaire de compilation conditionnelle <sup>(angl.)</sup>](https://stackoverflow.com/questions/24473882/what-does-this-comment-cc-on-0-do-inside-an-if-statement-in-javascript) dans IE est une fonctionnalité peu connue, mais il a cassé les correspondances de source avec [jQuery <sup>(angl.)</sup>](https://bugs.jquery.com/ticket/13274/) et d'autres bibliothèques.
 
 ## Exemples
 
-### Syntaxe dépréciée
+### Syntaxe obsolète
 
-La syntaxe utilisant l'arobase (@) est dépréciée :
+La syntaxe utilisant le signe «&nbsp;@&nbsp;» est obsolète.
 
 ```js example-bad
 //@ sourceMappingURL=http://example.com/chemin/vers/la/sourcemap.map
@@ -35,20 +39,20 @@ La syntaxe utilisant l'arobase (@) est dépréciée :
 
 ### Syntaxe standard
 
-Il faut utiliser le dièse (#) :
+Utilisez le signe «&nbsp;#&nbsp;» à la place.
 
 ```js example-good
 //# sourceMappingURL=http://example.com/chemin/vers/la/sourcemap.map
 ```
 
-Autrement, on peut indiquer la correspondance dans un en-tête {{HTTPHeader("SourceMap")}} pour servir le fichier JavaScript afin d'éviter tout commentaire :
+Ou, d'une autre manière, vous pouvez définir un en-tête {{HTTPHeader("SourceMap")}} pour votre fichier JavaScript afin d'éviter d'avoir un commentaire du tout&nbsp;:
 
-```js example-good
-X-SourceMap: /path/to/file.js.map
+```http example-good
+SourceMap: /chemin/vers/fichier.js.map
 ```
 
 ## Voir aussi
 
-- [Comment utiliser les _source map_ – Documentation des outils Firefox](https://firefox-source-docs.mozilla.org/devtools-user/debugger/how_to/use_a_source_map/index.html)
-- [Introduction to source maps – HTML5 rocks](https://www.html5rocks.com/en/tutorials/developertools/sourcemaps/)
-- {{HTTPHeader("SourceMap")}}
+- [Utiliser une source de correspondance <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/debugger/how_to/use_a_source_map/index.html) dans la documentation des sources de Firefox
+- [Introduction aux sources de correspondance JavaScript <sup>(angl.)</sup>](https://developer.chrome.com/blog/sourcemaps/) sur developer.chrome.com (2012)
+- L'en-tête HTTP {{HTTPHeader("SourceMap")}}

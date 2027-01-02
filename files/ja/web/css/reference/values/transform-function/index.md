@@ -1,9 +1,9 @@
 ---
-title: CSS `<transform-function>` データ型
+title: "`<transform-function>` データ型"
 short-title: <transform-function>
 slug: Web/CSS/Reference/Values/transform-function
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: 81a384e18b61c1d1b23d7f58f1fbd8ec3af45558
 ---
 
 **`<transform-function>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、要素の外見に影響する座標変換を表します。座標変換[関数](/ja/docs/Web/CSS/Reference/Values/Functions)は、二次元または三次元空間で要素を回転、拡大縮小、歪曲、移動させることができます。これは {{cssxref("transform")}} プロパティの中で使用されます。
@@ -28,7 +28,7 @@ l10n:
 
 - [`rotate()`](/ja/docs/Web/CSS/Reference/Values/transform-function/rotate)
   - : 要素を二次元平面上で特定の点を中心に回転します。
-- {{cssxref("transform-function/rotate3d")}}
+- [`rotate3d()`](/ja/docs/Web/CSS/Reference/Values/transform-function/rotate3d)
   - : 要素を三次元空間で特定の軸を中心に回転します。
 - [`rotateX()`](/ja/docs/Web/CSS/Reference/Values/transform-function/rotateX)
   - : 要素を水平軸を中心に回転します。
@@ -103,7 +103,7 @@ CSS (および多くのコンピューターグラフィック) では、原点 
 </math>
 <!-- prettier-ignore-end -->
 
-一行の中で複数の座標変換を適用することもできます。
+1 行の中で複数の座標変換を適用することもできます。
 
 <!-- prettier-ignore-start -->
 <math display="block">
@@ -127,7 +127,7 @@ CSS (および多くのコンピューターグラフィック) では、原点 
 
 次の例では、DOM 要素と座標変換で作成された三次元立方体と、立方体を座標変換するための様々な座標変換関数を選択するための選択メニューが用意されており、様々な種類の効果を比較することができます。
 
-選択すると、変換が立方体に適用され、2 秒後に立方体は開始時の状態に戻ります。すべての変換の効果を見ることができるように、`transform3d()` を使って立方体の開始状態をわずかに回転させています。
+選択すると、変換が立方体に適用され、2 秒後に立方体は開始時の状態に戻ります。すべての変換の効果を見ることができるように、`rotate3d()` を使って立方体の開始状態をわずかに回転させています。
 
 #### HTML
 

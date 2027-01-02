@@ -1,125 +1,99 @@
 ---
-title: L'opérateur conditionnel
+title: L'opérateur conditionnel (ternaire)
 slug: Web/JavaScript/Reference/Operators/Conditional_operator
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'**opérateur (ternaire) conditionnel** est le seul opérateur JavaScript qui comporte trois opérandes. Cet opérateur est fréquemment utilisé comme raccourci pour la déclaration de {{jsxref("Statements/if...else")}}.
+L'opérateur **conditionnel (ternaire)** est le seul opérateur JavaScript qui comporte trois opérandes&nbsp;: une condition suivie d'un point d'interrogation (`?`), puis une expression à exécuter si la condition est {{Glossary("truthy", "équivalente à vrai")}} suivie d'un deux-points (`:`), et enfin l'expression à exécuter si la condition est {{Glossary("falsy", "équivalente à faux")}}.
+Cet opérateur est fréquemment utilisé comme alternative à une déclaration {{JSxRef("Statements/if...else", "if...else")}}.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Conditional operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur conditionnel")}}
 
 ```js interactive-example
 function getFee(isMember) {
-  return isMember ? "$2.00" : "$10.00";
+  return isMember ? "2,00 €" : "10,00 €";
 }
 
 console.log(getFee(true));
-// Expected output: "$2.00"
+// Résultat attendu : "2,00 €"
 
 console.log(getFee(false));
-// Expected output: "$10.00"
+// Résultat attendu : "10,00 €"
 
 console.log(getFee(null));
-// Expected output: "$10.00"
+// Résultat attendu : "10,00 €"
 ```
 
 ## Syntaxe
 
-```js
-condition ? exprSiVrai : exprSiFaux;
+```js-nolint
+condition ? exprIfTrue : exprIfFalse
 ```
 
 ### Paramètres
 
 - `condition`
-  - : Une expression qui est évaluée en un booléen (`true` ou `false`).
-- `exprSiVrai`
-  - : Une expression qui est évaluée si la condition est équivalente à `true` (_truthy_)
-- `exprSiFaux`
-  - : Une expression qui est évaluée si la condition est équivalente à `false` (_falsy_).
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 3 (OU logique ou coalescence nulle) ou plus, dont la valeur est utilisée comme condition. Outre `false`, les valeurs falsy possibles sont&nbsp;: `null`, `NaN`, `0`, `0n`, la chaîne de caractères vide (`""`) et `undefined`.
+- `exprIfTrue`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus, évaluée uniquement si `condition` est {{Glossary("truthy", "équivalente à vrai")}}.
+- `exprIfFalse`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus, évaluée uniquement si `condition` est {{Glossary("falsy", "équivalente à faux")}}.
 
-## Description
+### Valeur de retour
 
-SI `condition` vaut `true`, l'opérateur renverra la valeur d'`exprSiVrai;` dans le cas contraire, il renverra la valeur de `exprSiFaux`. Par exemple, on peut afficher un message différent en fonction d'une variable `estMembre` avec cette déclaration :
+La valeur de `exprIfTrue` si `condition` est équivalente à vrai, ou la valeur de `exprIfFalse` sinon.
+
+## Exemples
+
+### Exemple simple
 
 ```js
-"Le prix est : " + (estMembre ? "15 €" : "30 €");
+const age = 26;
+const boisson = age >= 21 ? "Bière" : "Jus";
+console.log(boisson); // "Bière"
 ```
 
-On peut également affecter des variables dont la valeur dépendra du test :
+### Gérer les valeurs nulles
+
+Une utilisation courante consiste à gérer une valeur qui peut être `null`&nbsp;:
 
 ```js
-var elvisLives = Math.PI > 4 ? "Yep" : "Nope";
+const salue = (personne) => {
+  const nom = personne ? personne.name : "étranger";
+  return `Salutation, ${nom}`;
+};
+
+console.log(salue({ name: "Alice" })); // "Salutation, Alice"
+console.log(salue(null)); // "Salutation, étranger"
 ```
 
-On peut enchaîner plusieurs évaluations ternaires l'une à la suite de l'autre (cet opérateur se propage de la gauche vers la droite) :
+### Chaînes conditionnelles
 
-```js
-var premierControle = false,
-  secondControle = false,
-  acces = premierControle
-    ? "Accès refusé"
-    : secondControle
-      ? "Accès refusé"
-      : "Accès autorisé";
+L'opérateur ternaire est associatif à droite, ce qui signifie qu'il peut être «&nbsp;enchaîné&nbsp;» de la manière suivante, similaire à une chaîne `if … else if … else if … else`&nbsp;:
 
-console.log(acces); // "Accès autorisé"
-```
-
-Il est également possible d'utiliser cet opérateur pour effectuer l'une ou l'autre expression selon le cas de figure qui se présente :
-
-```js
-var stop = false,
-  age = 16;
-
-age > 18 ? location.assign("continue.html") : (stop = true);
-```
-
-en utilisant l'{{jsxref("Operators/Comma_operator","opérateur virgule")}}, on peut même y placer plusieurs instructions (attention toutefois à la lisibilité et à se demander si un {{jsxref("Statements/if...else","if...else")}} n'est pas plus approprié).
-
-```js
-var stop = false,
-  age = 23;
-
-age > 18
-  ? (console.log("OK, accès autorisé."), location.assign("continue.html"))
-  : ((stop = true), console.log("Accès refusé !"));
-```
-
-De la même façon, on peut effectuer plusieurs opérations, encadrées par des parenthèses, avant d'affecter le résultat de l'opérateur à une variable. Conformément à l'opérateur virgule, ce sera **_la dernière valeur qui sera affectée_**. Ici aussi, attention à la lisibilité du code relativement à un `if...else`.
-
-```js
-var age = 16;
-
-var url =
-  age > 18
-    ? (console.log("Accès autorisé."),
-      // console.log renvoie "undefined", mais cela importe peu car
-      // ce n'est pas le dernier élément de l'expression
-      "continue.html") // la valeur à affecter si âge > 18
-    : (console.log("Accès refusé !"),
-      // etc.
-      "stop.html"); // la valeur à affecter si âge <= 18
-
-location.assign(url); // "stop.html"
-```
-
-### Utiliser l'opérateur ternaire dans la valeur de retour
-
-On peut utiliser l'opérateur ternaire (voire une imbrication de celui-ci) pour remplacer certaines formulations avec `if...else` où `return` est la seule instruction utilisée :
-
-```js
-var func1 = function( .. ) {
-  if (condition1) { return valeur1 }
-  else if (condition2) { return valeur2 }
-  else if (condition3) { return valeur3 }
-  else { return value4 }
-}
-
-var func2 = function( .. ) {
+```js-nolint
+function exemple() {
   return condition1 ? valeur1
-       : condition2 ? valeur2
-       : condition3 ? valeur3
-       :              valeur4
+    : condition2 ? valeur2
+    : condition3 ? valeur3
+    : valeur4;
+}
+```
+
+C'est équivalent à la chaîne {{JSxRef("Statements/if...else", "if...else")}} suivante.
+
+```js
+function exemple() {
+  if (condition1) {
+    return valeur1;
+  } else if (condition2) {
+    return valeur2;
+  } else if (condition3) {
+    return valeur3;
+  } else {
+    return valeur4;
+  }
 }
 ```
 
@@ -133,5 +107,8 @@ var func2 = function( .. ) {
 
 ## Voir aussi
 
-- L'instruction {{jsxref("Statements/if...else","if...else")}}
-- [Le chaînage optionnel](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining)
+- L'instruction {{JSxRef("Statements/if...else", "if...else")}}
+- [L'opérateur de coalescence des nuls (`??`)](/fr/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing)
+- [Chaînage optionnel (`?.`)](/fr/docs/Web/JavaScript/Reference/Operators/Optional_chaining)
+- [Apprendre&nbsp;: Prendre des décisions dans votre code — instructions conditionnelles](/fr/docs/Learn_web_development/Core/Scripting/Conditionals)
+- Le guide [des expressions et des opérateurs](/fr/docs/Web/JavaScript/Guide/Expressions_and_operators)

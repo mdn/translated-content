@@ -2,7 +2,7 @@
 title: "Groupe non capturant : (?:...)"
 slug: Web/JavaScript/Reference/Regular_expressions/Non-capturing_group
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Un **groupe non capturant** (<i lang="en">non-capturing group</i> en anglais) regroupe un sous-motif, ce qui vous permet d'appliquer un [quantificateur](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Quantifier) à l'ensemble du groupe ou d'utiliser des [disjonctions](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Disjunction) à l'intérieur. Il fonctionne comme [l'opérateur de regroupement](/fr/docs/Web/JavaScript/Reference/Operators/Grouping) dans les expressions JavaScript et, contrairement aux [groupes capturant](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group), il ne mémorise pas le texte correspondant, ce qui permet de meilleures performances et évite toute confusion lorsque le motif contient également des groupes capturant utiles.

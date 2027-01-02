@@ -2,7 +2,7 @@
 title: <title> — SVG アクセシブル名要素
 slug: Web/SVG/Reference/Element/title
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<title>`** は [SVG](/ja/docs/Web/SVG) の要素で、 SVG の[コンテナー要素](/ja/docs/Web/SVG/Reference/Element#コンテナー要素)または[グラフィック要素](/ja/docs/Web/SVG/Reference/Element#グラフィック要素)のアクセシブルな短いテキストの説明を提供します。
@@ -18,7 +18,10 @@ l10n:
 
 ## 属性
 
-この要素はグローバル属性のみがあります。
+この要素には、次のグローバル属性のみがあります。
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
 
 ## DOM インターフェイス
 

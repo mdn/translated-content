@@ -3,7 +3,7 @@ title: URI パス
 short-title: パス
 slug: Web/URI/Reference/Path
 l10n:
-  sourceCommit: ab279632b84d201ae9ddd3db3981bf0b01573371
+  sourceCommit: 87ca9db1ebe56eb20c1f20b91fca43955d8f0e26
 ---
 
 URI の**パス**は、[オーソリティ](/ja/docs/Web/URI/Reference/Authority)の後に続く部分です。

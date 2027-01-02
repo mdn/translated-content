@@ -3,10 +3,10 @@ title: "Gamepad: hand プロパティ"
 short-title: hand
 slug: Web/API/Gamepad/hand
 l10n:
-  sourceCommit: 339595951b78774e951b1a9d215a6db6b856f6b2
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("Gamepad")}}{{SeeCompatTable}}
+{{APIRef("Gamepad")}}{{non-standard_header}}
 
 **`hand`** は {{domxref("Gamepad")}} インターフェイスの読み取り専用プロパティで、コントローラーが握られている手または、握られている可能性が最も高い手を定義する列挙型を返します。
 

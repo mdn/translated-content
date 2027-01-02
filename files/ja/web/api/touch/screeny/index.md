@@ -3,14 +3,12 @@ title: "Touch: screenY プロパティ"
 short-title: screenY
 slug: Web/API/Touch/screenY
 l10n:
-  sourceCommit: 0c8a320b035cf625c1df67713a94ead2e7f3aec6
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{ APIRef("Touch Events") }}
 
-## 概要
-
-画面を基準としたタッチ点の Y 座標を返します。スクロールオフセットは含まれません。
+**`screenY`** は {{domxref("Touch")}} インターフェイスの読み取り専用プロパティで、画面を基準としたタッチ点の Y 座標を返します。スクロールオフセットは含まれません。
 
 ## 値
 

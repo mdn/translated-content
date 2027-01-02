@@ -3,12 +3,12 @@ title: "Window: length プロパティ"
 short-title: length
 slug: Web/API/Window/length
 l10n:
-  sourceCommit: 62cedc63226017e9e7d0718b6fea3529ca8dbf37
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
-ウィンドウにおけるフレーム（{{HTMLElement("frame")}} か {{HTMLElement("iframe")}} 要素のいずれか）の数を返します。
+**`length`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、ウィンドウ内のフレーム（{{HTMLElement("frame")}} または {{HTMLElement("iframe")}} 要素）の数を返します。
 
 ## 値
 
@@ -18,7 +18,7 @@ l10n:
 
 ```js
 if (window.length) {
-  // サブフレーム数が 0 でない場合の処理をここに記述
+  // サブフレームが含まれる文書
 }
 ```
 

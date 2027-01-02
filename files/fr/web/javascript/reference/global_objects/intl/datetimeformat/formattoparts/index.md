@@ -3,7 +3,7 @@ title: "Intl.DateTimeFormat : méthode formatToParts()"
 short-title: formatToParts()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatToParts
 l10n:
-  sourceCommit: 0abb70602b0b3b11a2909c417a03e10eabd607a8
+  sourceCommit: 98972b1f827b7374e28aee591a73044ffd8fb758
 ---
 
 La méthode **`formatToParts()`** des instances de {{JSxRef("Intl.DateTimeFormat")}} retourne un tableau d'objets représentant chaque partie de la chaîne de caractères formatée qui est retournée par {{JSxRef("Intl/DateTimeFormat/format", "format()")}}. Elle est utile pour construire des chaînes de caractères personnalisées à partir des jetons spécifiques à la locale.
@@ -24,7 +24,7 @@ const parts = dateTimeFormat.formatToParts(date);
 const partValues = parts.map((p) => p.value);
 
 console.log(partValues);
-// Résultat attendu : "["Friday", ", ", "June", " ", "1", ", ", "2012"]"
+// Résultat attendu : Array ["Friday", ", ", "June", " ", "1", ", ", "2012"]
 ```
 
 ## Syntaxe
@@ -41,14 +41,14 @@ formatToParts(date)
     > [!NOTE]
     > Un objet {{JSxRef("Temporal.ZonedDateTime")}} provoque toujours une exception `TypeError`&nbsp;; utilisez {{JSxRef("Temporal/ZonedDateTime/toLocaleString", "Temporal.ZonedDateTime.prototype.toLocaleString()")}} ou convertissez-le en objet {{JSxRef("Temporal.PlainDateTime")}} à la place.
 
-    Si ce paramètre est omis, la date courante (telle que retournée par {{JSxRef("Date.now()")}}) sera formatée, ce qui peut prêter à confusion, il est donc conseillé de toujours passer explicitement une date.
+    Si ce paramètre est omis, la date courante (telle que retournée par {{JSxRef("Date.now()")}}) est formatée, ce qui peut prêter à confusion, il est donc conseillé de toujours passer explicitement une date.
 
 ### Valeur de retour
 
 Un {{JSxRef("Array")}} d'objets contenant la date formatée en parties. Chaque objet possède deux propriétés, `type` et `value`, chacune contenant une chaîne de caractères. La concaténation des chaînes de caractères `value`, dans l'ordre fourni, donne la même chaîne de caractères que {{JSxRef("Intl/DateTimeFormat/format", "format()")}}. La propriété `type` peut être l'un des [composants de date et d'heure](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options_des_composants_de_date_et_dheure)&nbsp;:
 
 - `weekday`
-  - : Par exemple `"M"`, `"Monday"` ou `"Montag"`.
+  - : Par exemple `"T"`, `"Tuesday"` ou `"Dienstag"`.
 - `era`
   - : Par exemple `"BC"` ou `"AD"`.
 - `year`
@@ -126,6 +126,7 @@ formatter.formatToParts(date);
   { type: "minute", value: "00" },
   { type: "literal", value: ":" },
   { type: "second", value: "42" },
+  { type: "literal", value: "." },
   { type: "fractionalSecond", value: "000" },
   { type: "literal", value: " " },
   { type: "dayPeriod", value: "AM" },

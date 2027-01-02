@@ -9,7 +9,7 @@ Le cache HTTP stocke une réponse associée à une requête et réutilise la ré
 
 Il y a plusieurs avantages à la réutilisation. Tout d'abord, comme il n'est pas nécessaire de transmettre la requête au serveur d'origine, plus le client et le cache sont proches, plus la réponse est rapide. L'exemple le plus typique est lorsque le navigateur lui-même stocke un cache pour les requêtes du navigateur.
 
-De plus, lorsqu'une réponse est réutilisable, le serveur d'origine n'a pas besoin de traiter la requête — il n'a donc pas besoin d'analyser et de router la requête, de restaurer la session en fonction du cookie, d'interroger la base de données pour obtenir des résultats ou de rendre le moteur de template. Cela réduit la charge sur le serveur.
+De plus, lorsqu'une réponse est réutilisable, le serveur d'origine n'a pas besoin de traiter la requête — il n'a donc pas besoin d'analyser et de router la requête, de restaurer la session en fonction du cookie, d'interroger la base de données pour obtenir des résultats ou de rendre le moteur de gabarit. Cela réduit la charge sur le serveur.
 
 Le bon fonctionnement du cache est crucial pour la santé du système.
 
@@ -289,9 +289,9 @@ Cache-Control: no-cache
 
 > [!NOTE]
 > La directive `no-cache` (ou équivalente, telle que `max-age=0, must-revalidate`) ne garantit pas la revalidation pour les navigations dans l'historique — comme celles effectuées en utilisant le bouton <kbd>Retour</kbd>.
-> Si le cache arrière/avant ({{Glossary('bfcache')}}) est utilisé, le navigateur restaure un instantané de la page sans revalidation.
+> Si le cache arrière/avant ({{Glossary("bfcache")}}) est utilisé, le navigateur restaure un instantané de la page sans revalidation.
 > Même lorsque le bfcache n'est pas utilisé, le navigateur peut toujours servir la réponse mise en cache sans revalidation.
-> Cela est [autorisé par la spécification <sup>(angl.)</sup>](https://httpwg.org/specs/rfc7234.html#history.lists), car les navigations dans l'historique sont généralement considérées comme la restauration d'un instantané d'une session historique et non comme une nouvelle requête pour une page précédemment visitée.
+> C'est [autorisé par la spécification <sup>(angl.)</sup>](https://httpwg.org/specs/rfc7234.html#history.lists), car les navigations dans l'historique sont généralement considérées comme la restauration d'un instantané d'une session historique et non comme une nouvelle requête pour une page précédemment visitée.
 
 Il est souvent dit que la combinaison de `max-age=0` et `must-revalidate` a la même signification que `no-cache`.
 

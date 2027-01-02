@@ -3,7 +3,7 @@ title: "HTMLScriptElement: text プロパティ"
 short-title: text
 slug: Web/API/HTMLScriptElement/text
 l10n:
-  sourceCommit: 65cbd4ff030e6763d6868917137d728c3ec29288
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{APIRef("HTML DOM")}}
@@ -26,10 +26,10 @@ l10n:
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : [信頼型](/ja/docs/Web/API/Trusted_Types_API)が [CSP によって強制されている](/ja/docs/Web/API/Trusted_Types_API#csp_を使用した信頼型の強制)場合で、かつデフォルトのポリシーが定義されていないときに、プロパティが文字列に設定されると、この例外が発生します。
 
-## Description
+## 解説
 
 **`text`** は {{domxref("HTMLScriptElement")}} インターフェイスのプロパティで、{{HTMLElement("script")}} 要素内のテキストコンテンツを表します。
 

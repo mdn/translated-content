@@ -2,7 +2,7 @@
 title: <feImage>
 slug: Web/SVG/Reference/Element/feImage
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feImage>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、外部ソースから画像データを取得し、そのピクセルデータを出力します（すなわち、外部ソースが SVG 画像である場合は、ラスタライズされます）。
@@ -13,8 +13,15 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
+
 - {{SVGAttr("crossorigin")}}
-- {{SVGAttr("fetchpriority")}} {{experimental_inline}}
+- {{SVGAttr("fetchpriority")}} {{experimental_inline}} {{non-standard_inline}}
 - {{SVGAttr("preserveAspectRatio")}}
 - {{SVGAttr("href")}}
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}

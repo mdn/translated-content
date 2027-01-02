@@ -135,7 +135,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
       </td>
       <td>{{HTMLElement("script")}}</td>
       <td>
-        Cet attribut indique que le script devrait être exécuté de façon
+        Cet attribut indique que le script doit être exécuté de façon
         asynchrone.
       </td>
     </tr>
@@ -189,8 +189,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
           <p>
             <strong>Note :</strong> Bien que les navigateurs et les clients
             <em>e-mails</em> prennent en charge cet attribut, cet attribut est
-            obsolète. On utilisera plutôt la propriété
-            {{CSSxRef("background-image")}}.
+            obsolète. Utilisez plutôt la propriété {{CSSxRef("background-image")}}.
           </p>
         </div>
       </td>
@@ -240,7 +239,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
       </td>
       <td>{{HTMLElement("input")}}</td>
       <td>
-        À partir de la spécification <i lang="en">HTML Media Capture</i>, spécifie qu'un nouveau fichier peut être capturé.
+        À partir de la spécification <i lang="en">HTML Media Capture</i>, définit qu'un nouveau fichier peut être capturé.
       </td>
     </tr>
     <tr>
@@ -668,12 +667,12 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
       <td>
         <p>
           Pour ces éléments, cet attribut définit la hauteur occupée par
-          l'élément. Pour les autres éléments, on utilisera la propriété CSS {{CSSxRef("height")}}.
+          l'élément. Pour les autres éléments, utilisez la propriété CSS {{CSSxRef("height")}}.
         </p>
         <div class="note notecard">
           <p>
             <strong>Note :</strong> Pour certains éléments comme
-            {{HTMLElement("div")}}, cet attribut est un reliquat et ne devrait
+            {{HTMLElement("div")}}, cet attribut est un reliquat et ne doit
             plus être utilisé. C'est la propriété CSS {{CSSxRef("height")}} qui
             est la méthode standard pour définir la hauteur d'un élément.
           </p>
@@ -747,7 +746,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
       <td>{{HTMLElement("link")}}, {{HTMLElement("script")}}</td>
       <td>
         <p>
-          Cet attribut contient un ou plusieurs {{Glossary("Hash_function", "hachages")}} de la ressource, et est utilisé pour s'assurer que le contenu de la ressource est conforme à ce que le développeur attend, et n'a pas été remplacé par une copie malveillante dans le cadre d'une <a href="/fr/docs/Web/Security/Attacks/Supply_chain_attacks">attaque de la chaîne d'approvisionnement</a>.
+          Cet attribut contient un ou plusieurs {{Glossary("Hash_function", "hachages")}} de la ressource, et est utilisé pour s'assurer que le contenu de la ressource est conforme à ce que le·la développeur·euse attend, et n'a pas été remplacé par une copie malveillante dans le cadre d'une <a href="/fr/docs/Web/Security/Attacks/Supply_chain_attacks">attaque de la chaîne d'approvisionnement</a>.
         </p>
       </td>
     </tr>
@@ -762,7 +761,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
         <a href="/fr/docs/Web/HTML/Reference/Global_attributes/contenteditable"><code>contenteditable</code></a>
       </td>
       <td>
-        Cet attribut fournit une indication sur le type de donnée qui pourrait
+        Cet attribut fournit une indication sur le type de donnée qui peut
         être saisi par l'utilisateur·ice lors de l'édition du formulaire ou de
         l'élément. Cet attribut peut être utilisé sur les contrôles de
         formulaires ou sur les éléments qui sont éditables (par exemple avec
@@ -988,7 +987,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
       <td><code>open</code></td>
       <td>{{HTMLElement("details")}}, {{HTMLElement("dialog")}}</td>
       <td>
-        Cet attribut indique si les détails seront affichés lors du chargement
+        Cet attribut indique si les détails sont affichés lors du chargement
         de la page.
       </td>
     </tr>
@@ -1041,7 +1040,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
       <td>
         Un attribut booléen indiquant que la vidéo doit être lue «&nbsp;en ligne&nbsp;»&nbsp;;
         c'est-à-dire dans la zone de lecture de l'élément. Notez que l'absence
-        de cet attribut n'implique pas que la vidéo sera toujours lue en plein écran.
+        de cet attribut n'implique pas que la vidéo est toujours lue en plein écran.
       </td>
     </tr>
     <tr>
@@ -1177,7 +1176,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
       </td>
       <td>{{HTMLElement("option")}}</td>
       <td>
-        Cet attribut définit la valeur qui sera sélectionnée au chargement de la
+        Cet attribut définit la valeur qui est sélectionnée au chargement de la
         page.
       </td>
     </tr>
@@ -1213,8 +1212,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
         <a href="/fr/docs/Web/HTML/Reference/Global_attributes">Attribut universel</a>
       </td>
       <td>
-        Cet attribut affecte un créneau pour un élément dans le
-        <em>shadow DOM</em>.
+        Cet attribut affecte un créneau pour un élément dans le DOM d'ombre.
       </td>
     </tr>
     <tr>
@@ -1297,8 +1295,8 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
         <a href="/fr/docs/Web/HTML/Reference/Global_attributes">Attribut universel</a>
       </td>
       <td>
-        Cet attribut définit des styles CSS qui auront la priorité sur ceux
-        définis précédemment. Il ne devrait être utilisé qu'à des fins de tests,
+        Cet attribut définit des styles CSS qui ont la priorité sur ceux
+        définis précédemment. Il ne doit être utilisé qu'à des fins de tests,
         car il est conseillé d'utiliser un/des fichier(s) à part pour gérer la
         mise en forme.
       </td>
@@ -1395,7 +1393,7 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
         {{HTMLElement("progress")}}, {{HTMLElement("param")}}
       </td>
       <td>
-        Cet attribut définit la valeur par défaut qui sera affichée dans
+        Cet attribut définit la valeur par défaut qui est affichée dans
         l'élément au chargement de la page.
       </td>
     </tr>
@@ -1436,23 +1434,23 @@ Les éléments HTML ont des **attributs**&nbsp;; ce sont des valeurs supplément
 
 ## Attribut de contenu ou attribut IDL ?
 
-En HTML, la plupart des attributs ont deux aspects&nbsp;: l'**attribut de contenu** et l'**attribut IDL** (pour _Interface Definition Language_ ou langage de définition des interfaces).
+En HTML, la plupart des attributs ont deux aspects&nbsp;: **l'attribut de contenu** et **l'attribut IDL** (pour _Interface Definition Language_ ou langage de définition des interfaces).
 
-L'attribut de contenu est l'attribut qu'on définit via le contenu (le code HTML) et qu'on obtient et/ou définit via les méthodes {{DOMxRef("element.setAttribute()")}} et {{DOMxRef("element.getAttribute()")}}. L'attribut de contenu sera toujours une chaîne de caractères, y compris lorsque la valeur attendue est un entier. Ainsi, pour indiquer une `maxlength` d'un élément {{HTMLElement("input")}} à 42, on utilisera `setAttribute("maxlength", "42")` sur cet élément.
+L'attribut de contenu est l'attribut qu'on définit par le contenu (le code HTML) et qu'on obtient et/ou définit par les méthodes {{DOMxRef("element.setAttribute()")}} et {{DOMxRef("element.getAttribute()")}}. L'attribut de contenu est toujours une chaîne de caractères, y compris lorsque la valeur attendue est un entier. Ainsi, pour indiquer une `maxlength` d'un élément {{HTMLElement("input")}} à 42, utilisez `setAttribute("maxlength", "42")` sur cet élément.
 
-L'attribut IDL est également connu sous la forme d'une propriété JavaScript. Ce sont les attributs qu'on peut obtenir ou modifier via JavaScript sous la forme `élément.toto`. L'attribut IDL utilisera toujours la valeur de l'attribut de contenu sous-jacent, éventuellement en la modifiant pour renvoyer une valeur ou pour la modifier. Autrement dit, les attributs IDL, reflètent les attributs de contenu.
+L'attribut IDL est également connu sous la forme d'une propriété JavaScript. Ce sont les attributs qu'on peut obtenir ou modifier avec JavaScript sous la forme `élément.toto`. L'attribut IDL utilise toujours la valeur de l'attribut de contenu sous-jacent, éventuellement en la modifiant pour retourner une valeur ou pour la modifier. Autrement dit, les attributs IDL, reflètent les attributs de contenu.
 
-La plupart du temps, les attributs IDL renverront leurs valeurs, telles qu'elles sont utilisées. Par exemple, le type (l'attribut `type`) par défaut des éléments {{HTMLElement("input")}} vaut `"text"`, et si on définit `input.type="tototruc"`, l'élément `<input>` se comportera comme un élément de type `text` (en termes d'apparence et de comportement) mais le contenu de l'attribut `type` sera "tototruc". Cependant, l'attribut de type IDL renverra la chaîne `"text"`.
+La plupart du temps, les attributs IDL retournent leurs valeurs, telles qu'elles sont utilisées. Par exemple, le type (l'attribut `type`) par défaut des éléments {{HTMLElement("input")}} vaut `"text"`, et si on définit `input.type="tototruc"`, l'élément `<input>` se comporte comme un élément de type `text` (en termes d'apparence et de comportement) mais le contenu de l'attribut `type` est «&nbsp;tototruc&nbsp;». Cependant, l'attribut de type IDL retourne la chaîne de caractères `"text"`.
 
-Les attributs IDL ne sont pas toujours des chaînes de caractères. `input.maxlength` est un nombre par exemple (un entier long signé pour être précis). Lorsqu'on manipule des attributs IDL on utilisera toujours le type défini pour l'interface. Ainsi, `input.maxlength` renverra toujours un nombre et si on souhaite le définir, il faudra le faire avec un nombre, si on passe une valeur d'un autre type, cette valeur sera convertie grâce aux mécanismes de conversion habituels de JavaScript.
+Les attributs IDL ne sont pas toujours des chaînes de caractères. `input.maxlength` est un nombre par exemple (un entier long signé pour être précis). Lorsque vous manipulez des attributs IDL, utilisez toujours le type défini pour l'interface. Ainsi, `input.maxlength` retourne toujours un nombre et si on souhaite le définir, il faut le faire avec un nombre, si on passe une valeur d'un autre type, cette valeur est convertie grâce aux mécanismes de conversion habituels de JavaScript.
 
-Les attributs IDL peuvent [refléter d'autres types <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/urls-and-fetching.html) tels que les unsigned long, les URL, les booléens, etc. Malheureusement, il n'existe pas de règles claires et la façon dont les attributs IDL se comportent en conjonction avec leurs attributs de contenu correspondants, cela dépend de l'attribut. La plupart du temps, il suivra [les règles énoncées dans la spécification <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/urls-and-fetching.html), mais parfois, il ne le fera pas. Les spécifications HTML essaient de rendre cela aussi convivial que possible pour les développeur·euse·s, mais pour diverses raisons (principalement historiques), certains attributs se comportent bizarrement (`select.size`, par exemple) et vous devriez lire les spécifications pour comprendre comment ils se comportent exactement.
+Les attributs IDL peuvent [refléter d'autres types <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/urls-and-fetching.html) tels que les entiers longs qui n'est pas signé, les URL, les booléens, etc. Malheureusement, il n'existe pas de règles claires et la façon dont les attributs IDL se comportent en conjonction avec leurs attributs de contenu correspondants, cela dépend de l'attribut. La plupart du temps, il suit [les règles énoncées dans la spécification <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/urls-and-fetching.html), mais parfois, il ne le fait pas. Les spécifications HTML essaient de rendre cela aussi convivial que possible pour les développeur·euse·s, mais pour diverses raisons (principalement historiques), certains attributs se comportent bizarrement (`select.size`, par exemple) et vous devez lire les spécifications pour comprendre comment ils se comportent exactement.
 
 ## Attributs booléens
 
-Certains attributs de contenu (ex. `required`, `readonly`, `disabled`) sont des [attributs booléens <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes). Si un attribut booléen est présent, sa valeur correspondra à _vrai_ (_true_), s'il est absent, sa valeur correspondra à _faux_ (_false_).
+Certains attributs de contenu (ex. `required`, `readonly`, `disabled`) sont des [attributs booléens <sup>(angl.)</sup>](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes). Si un attribut booléen est présent, sa valeur correspond à _vrai_ (_true_), s'il est absent, sa valeur correspond à _faux_ (_false_).
 
-HTML5 définit des restrictions sur les valeurs autorisées des attributs booléens&nbsp;: Si l'attribut est présent, sa valeur doit être soit la chaîne vide (équivalente, l'attribut peut avoir une valeur non attribuée), soit une valeur qui est une correspondance ASCII insensible à la casse pour le nom canonique de l'attribut, sans espace avant ou après. Les exemples suivants sont des façons valides de baliser un attribut booléen&nbsp;:
+HTML5 définit des restrictions sur les valeurs autorisées des attributs booléens&nbsp;: Si l'attribut est présent, sa valeur doit être soit la chaîne de caractères vide (équivalente, l'attribut peut avoir une valeur non attribuée), soit une valeur qui est une correspondance ASCII insensible à la casse pour le nom canonique de l'attribut, sans espace avant ou après. Les exemples suivants sont des façons valides de baliser un attribut booléen&nbsp;:
 
 ```html-nolint
 <div itemscope>Ce fragment est du HTML valide mais du XML invalide.</div>
@@ -1465,7 +1463,7 @@ HTML5 définit des restrictions sur les valeurs autorisées des attributs boolé
 </div>
 ```
 
-Pour être tout à fait explicite, les valeurs `"true"` et `"false"` ne sont pas autorisées pour les attributs booléens. Pour représenter une valeur fausse, il faudra ne pas écrire l'attribut du tout. Cette règle peut entraîner quelques incompréhensions&nbsp;: si on écrit `checked="false"` l'attribut `checked` sera présent et donc considéré comme _vrai_ (_true_).
+Pour être tout à fait explicite, les valeurs `"true"` et `"false"` ne sont pas autorisées pour les attributs booléens. Pour représenter une valeur fausse, il faut ne pas écrire l'attribut du tout. Cette règle peut entraîner quelques incompréhensions&nbsp;: si on écrit `checked="false"` l'attribut `checked` est présent et donc considéré comme _vrai_ (_true_).
 
 ## Attributs du gestionnaire d'évènements
 
@@ -1494,7 +1492,7 @@ Pour être tout à fait explicite, les valeurs `"true"` et `"false"` ne sont pas
 
 En plus des attributs répertoriés dans le tableau ci-dessus, les [gestionnaires d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utilisation_des_propriété_onevent) globaux — tel que [`onclick`](/fr/docs/Web/API/Element/click_event) — peuvent également être définis comme étant des [attributs du contenu](#attribut_de_contenu_ou_attribut_idl) sur tous les éléments.
 
-Tous les attributs du gestionnaire d'évènements acceptent une chaîne de caractères. La chaîne de caractères sera utilisée pour synthétiser une [fonction JavaScript](/fr/docs/Web/JavaScript/Reference/Functions) comme `function nom(/*argument*/) {corps}`, où `nom` est le nom de l'attribut , et `corps` est la valeur de l'attribut. Le gestionnaire reçoit les mêmes paramètres que son homologue du gestionnaire d'évènements JavaScript — la plupart des gestionnaires ne reçoivent qu'un seul paramètre `event`, tandis que `onerror` en reçoit cinq&nbsp;: `event`, `source`, `lineno`, `colno`, `error`. Cela signifie que vous pouvez, en général, utiliser la variable `event` dans l'attribut.
+Tous les attributs du gestionnaire d'évènements acceptent une chaîne de caractères. La chaîne de caractères est utilisée pour synthétiser une [fonction JavaScript](/fr/docs/Web/JavaScript/Reference/Functions) comme `function nom(/*argument*/) {corps}`, où `nom` est le nom de l'attribut, et `corps` est la valeur de l'attribut. Le gestionnaire reçoit les mêmes paramètres que son homologue du gestionnaire d'évènements JavaScript — la plupart des gestionnaires ne reçoivent qu'un seul paramètre `event`, tandis que `onerror` en reçoit cinq&nbsp;: `event`, `source`, `lineno`, `colno`, `error`. Cela signifie que vous pouvez, en général, utiliser la variable `event` dans l'attribut.
 
 ```html
 <div onclick="console.log(event)">Cliquez sur moi !</div>
