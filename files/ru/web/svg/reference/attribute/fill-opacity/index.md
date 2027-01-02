@@ -39,7 +39,7 @@ slug: Web/SVG/Reference/Attribute/fill-opacity
 
 Следующие группы элементов могут быть использованы с атрибутом `fill-opacity`:
 
-- [Элементы графических форм (Shape elements](/en-US/SVG/Element#shape))
+- [Элементы формы](/ru/docs/Web/SVG/Reference/Element#элементы_формы)
 - [Текстовые элементы](/en-US/SVG/Element#textcontent)
 
 ## Смотрите также

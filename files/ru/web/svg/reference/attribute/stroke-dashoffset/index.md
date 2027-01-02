@@ -94,5 +94,5 @@ svg {
 
 Следующие элементы могут использовать атрибут `stroke-dashoffset`
 
-- [Элементы форм](/ru/docs/Web/SVG/Reference/Element#shape)
+- [Элементы формы](/ru/docs/Web/SVG/Reference/Element#элементы_формы)
 - [Текстовые элементы](/ru/docs/Web/SVG/Reference/Element#textcontent)
