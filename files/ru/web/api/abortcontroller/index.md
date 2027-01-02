@@ -22,7 +22,7 @@ slug: Web/API/AbortController
 ## Методы
 
 - {{domxref("AbortController.abort()")}}
-  - : Прерывает DOM запрос до момента его завершения. Это даёт возможность обрывать [fetch запросы](/ru/docs/Web/API/Window/fetch), потребителей любых ответов с {{domxref("Body")}} и потоки.
+  - : Прерывает асинхронную операцию. Например, метод может отменить [запрос `fetch()`](/ru/docs/Web/API/Window/fetch), прервать чтение [тела ответа](/ru/docs/Web/API/Response/body) или остановить обработку потока.
 
 ## Примеры
 
