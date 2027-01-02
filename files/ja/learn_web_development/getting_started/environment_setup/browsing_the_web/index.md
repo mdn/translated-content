@@ -2,7 +2,7 @@
 title: ウェブの閲覧
 slug: Learn_web_development/Getting_started/Environment_setup/Browsing_the_web
 l10n:
-  sourceCommit: 03e93e0948768ea78474e77a53795698ebca5836
+  sourceCommit: 2a563c927890794b513523649ccfbbe48d336465
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Environment_setup/Installing_software", "Learn_web_development/Getting_started/Environment_setup/Code_editors", "Learn_web_development/Getting_started/Environment_setup")}}
@@ -155,7 +155,7 @@ l10n:
 
 ### AI の活用
 
-AI が生成した検索結果は、情報を受け取るための非常に一般的な方法です。 AI は基本的にはとても強力な検索能力を発揮します。バックグラウンドで大量の検索を実行し、その結果を一つのわかりやすい回答にまとめます。一般的な選択肢としては [ChatGPT](https://chatgpt.com)、[Google Gemini](https://gemini.google.com/app)、[Microsoft Copilot](https://copilot.microsoft.com) などがあり、チャット形式で直接アクセスするか、 AI を利用したアプリ内ヘルプや自動化システムを介してアクセスします。
+AI が生成した検索結果は、情報を受け取るための非常に一般的な方法です。 AI は基本的にはとても強力な検索能力を発揮します。バックグラウンドで大量の検索を実行し、その結果を一つのわかりやすい回答にまとめます。一般的な選択肢としては [ChatGPT](https://chatgpt.com)、[Google Gemini](https://gemini.google.com/app)、[Microsoft Copilot](https://copilot.com) などがあり、チャット形式で直接アクセスするか、 AI を利用したアプリ内ヘルプや自動化システムを介してアクセスします。
 
 コーディングを学習するときも、 AI のチャットプロンプトはさまざまな方法で役立ちます。
 

@@ -3,15 +3,12 @@ title: ウェブサイトの公開
 short-title: 公開
 slug: Learn_web_development/Getting_started/Your_first_website/Publishing_your_website
 l10n:
-  sourceCommit: 06e6e54baef7032c4e81ca93291fde0a0585de8b
+  sourceCommit: 2a563c927890794b513523649ccfbbe48d336465
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/Adding_interactivity", "Learn_web_development/Getting_started/Web_standards", "Learn_web_development/Getting_started/Your_first_website")}}
 
-ウェブサイトを構成するコードやファイルの整理が終わったら、それをオンラインで公開して、人々が見つけられるようにする必要があります。この記事では、簡単なサンプルコードを手軽にオンラインに公開する方法を説明します。
-
-> [!NOTE]
-> この記事に沿って進めるには、ローカルコンピューター上にサンプルウェブサイトが利用できる必要があります。少なくとも有効な `index.html` ファイルが含まれている必要があります。まだ作成していない場合は、このモジュールのこれまでの記事を[ウェブサイトをどんな外見にするか](/ja/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like)から順に学習して、ウェブサイトを作成することをお勧めします。
+ウェブサイトを構成するコードやファイルの整理が終わったら、それをオンラインで公開して、人々が見つけられるようにする必要があります。この記事では、[サンプルウェブサイト](/ja/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like)をオンラインに公開する方法を説明します。
 
 <table>
   <tbody>
@@ -26,7 +23,7 @@ l10n:
       <td>
         <ul>
           <li>ウェブサイトを公開すべき基本的なツールと概念 — ホスト、ドメイン、 FTP プログラム。</li>
-          <li>他のホストオプションにはどのようなものがあるか。例えば、Google App Engine、GitHub、CodePen など。</li>
+          <li>他のホストオプションにはどのようなものがあるか。例えば、GitHub や CodePen など。</li>
           <li>GitHub Pages を使用したウェブサイトの公開。</li>
           <li>ホスティング、支払方法、ウェブサイトをオンラインで公開する方法。</li>
           <li>ドメインの登録方法。</li>
@@ -36,84 +33,117 @@ l10n:
   </tbody>
 </table>
 
-## どんな選択肢があるのか
+## 選択肢
 
-ウェブサイトの公開には、さまざまな方法があるため、複雑なテーマです。この記事では、すべての可能な方法を説明するつもりはありません。その代わりに、初心者にとって実用的な 3 つのアプローチのメリットとデメリットを説明します。そして、多くの読者がすぐに使える方法を紹介します。
+ウェブサイトの公開にはさまざまな方法があるため、複雑なテーマです。この記事では、最も一般的な方法を説明します。
 
-### ホストとドメイン名を手に入れる
+- ホスティングとドメイン名を取得する（小規模なプロジェクトでは低コスト）
+- ウェブベースの IDE を使用する（基本的なウェブサイトでは無料）
+- オンライン公開ツールを使用する（基本的なウェブサイトでは無料）
 
-コンテンツやウェブサイトの見え方をより自由に制御するために、多くのプロやビジネスは、ウェブホスティングとドメイン名の購入を選択します。
+## ホスティングとドメイン名を取得する
 
-- ウェブホスティングとは、ホスティング会社の[ウェブサーバー](/ja/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server)上のファイルスペースを借りることです。ウェブサイトのファイルはウェブサーバー上に置きます。ウェブサーバーは、ウェブサイトのコンテンツをウェブサイトの訪問者に提供します。
-- [ドメイン名](/ja/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name) は、`https://www.mozilla.org` や `https://www.bbc.co.uk` のように、ウェブサイトを見つけるための固有のウェブアドレスです。ドメイン名は、**ドメインレジストラー**から何年でも借りることができます。
+コンテンツやウェブサイトの外観をより自由に制御するために、プロフェッショナルや企業の多くはウェブホスティングとドメイン名を購入します。
 
-ウェブホスティングとドメイン名の両方を同じ会社から取得している場合、両者が連携するように自動的に設定される傾向があります。しかし、別個の会社から取得している場合や、ホスティング会社を別の会社に変更したい場合は、ドメイン名を正しいサーバーを指すようにするためのちょっとした設定を行う必要があります。これは、ユーザーがそのウェブアドレスにアクセスした際に、ウェブサイトが表示されるようにするためです。通常、この設定を行うのが最適で、ドメイン登録業者のウェブサイトにログインし、ドメインの[ネームサーバー](https://kinsta.com/blog/what-is-a-nameserver/)を、ホスティング会社が指定したものに設定します。
+- ウェブホスティングとは、ホスティング会社の[ウェブサーバー](/ja/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server)上のファイルスペースを借りることです。ウェブサイトのファイルはウェブサーバーに置きます。ウェブサーバーは、ウェブサイトのコンテンツを訪問者に提供します。基本的な静的ファイルのホスティングでは無料のウェブホスティングサービスもあれば、月額で小額（たとえば 5～10 ドル）の料金を請求するものもあります。
+- [ドメイン名](/ja/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name)は、`https://www.mozilla.org` や `https://www.bbc.co.uk` のように、ウェブサイトを見つけるための固有のウェブアドレスです。ドメイン名は、**ドメインレジストラー**から必要な年数だけ借りることができます。通常、ドメイン名は年間 5～15 ドルです。価格は次の要因によって異なります。
+  - トップレベルドメインレジストリー: `.com`、`.org`、`.io` などのトップレベルドメイン (TLD) は、レジストラーの料金を設定する異なるレジストリーによって管理されています。一部の国では、レジストリー料金を収入源として高い価格を設定しています。`.io` や `.ai` などの人気の TLD は、標準的な `.com` よりもはるかに高額になる場合があります。
+  - レジストラーの価格設定: 一部のレジストラーは特定のドメイン名を高く売る場合があります。たとえば、需要と供給によって同じ TLD がレジストラーごとに異なる価格になる場合があります。また、特に `ai.com` のような短い名前では、一部の「プレミアム」ドメイン名はより高額になる場合があります。
+  - ドメイン名に関連するサービス: 一部のレジストラーは、初年度のみ割引価格で更新時に値上げする価格や、レジストラーが提供するメールサービスなどの追加オプションを提供しています。
 
-企業は、ウェブサーバーにファイルを転送するためにさまざまな仕組みを使用しています。多くの企業では複数の選択肢を持ち、代表的なものとしては次のようなものがあります。
+ウェブホスティングとドメイン名を同じ会社から取得すると、自動的に関連付けられる場合があります。ただし、別々の会社から取得したり、ホスティングを変更したりする場合は、ドメイン名を正しいサーバーに関連付けるように、ドメイン名が示すウェブアドレスをブラウザーに入力したときにウェブサイトが表示されるように設定する必要があります。ホスティングプロバイダーは、`my-app.pages.dev` や `my-app.github.io` のようなドメインのサブドメイン、または公開 IP アドレスの形でウェブアドレスを提供します。DNS レコードを設定して、A レコードまたは CNAME レコードを追加します。
 
-- ドラッグ＆ドロップインターフェイス（これについては、後ほど [GitHub 経由での公開](#github_経由での公開)で例をご紹介します）。
-- {{Glossary("FTP", "FTP（ファイル転送プロトコル）")}}プログラム。FTP プログラムにはさまざまな種類がありますが、一般的には、ホスティング会社から指定された情報（通常はユーザー名、パスワード、ホスト名）を使用してウェブサーバーに接続する必要があります。その後、プログラムは 2 つのウィンドウにローカルファイルとウェブサーバー上のファイルを示し、ファイルのやり取りを行う方法を提供します。
-- ウェブサイトのソースコードを GitHub のリポジトリー（下記参照）に保管し、ホスティング会社にアクセス権限を付与して、ソースコードを取得し、必要に応じてビルドを行い、公開する方法。
-- 一部の企業では、ファイルの転送に使用できる[コマンドラインツール](/ja/docs/Learn_web_development/Getting_started/Environment_setup/Command_line)を提供しています。
+### ホスティングとドメイン名を見つけるためのヒント
 
-#### ホスティングとドメインを見つけるためのヒント
+- MDN は、特定の商用ホスティング会社やドメイン名レジストラーを推奨していません。ホスティング会社やレジストラーを見つけるには、「ウェブホスティング」や「ドメイン名」で検索してください。すべてのレジストラーに、希望するドメイン名が利用可能か確認する機能があります。
+- 自宅やオフィスの{{Glossary("ISP", "インターネットサービスプロバイダー")}}が、小規模なウェブサイト向けに限定的なホスティングを提供している場合があります。利用可能な機能は限定的ですが、最初の実験には十分な場合があります。
+- [Neocities](https://neocities.org/)、[Google Sites](https://sites.google.com/)、[WordPress](https://wordpress.com/) のような無料サービスもあります。利用範囲は限定される場合がありますが、最初の実験には十分です。
 
-- MDN は、特定の商用ホスティング会社やドメイン名レジストラーを推奨してはいません。ホスティング会社やレジストラーを見つけるには、「ウェブホスティング」や「ドメイン名」で検索してください。どのレジストラーにも、希望するドメイン名が利用可能かどうかを確認する機能があります。
-- 自宅やオフィスの{{Glossary("ISP", "インターネットサービスプロバイダー")}}が、小規模なウェブサイトのための限定的なホスティングを提供している場合もあります。利用できる機能は限られていますが、初めての試みには最適かもしれません。
-- [Neocities](https://neocities.org/)、[Google Sites](https://sites.google.com/)、[WordPress](https://wordpress.com/) のような無料のサービスもあります。こうしたサービスの範囲は限定的である場合もありますが、初期の実験を行うには十分です。
+## サーバーへの公開
 
-### オンラインツールの利用
+企業は、静的ファイルをウェブサーバーに転送するためにさまざまな仕組みを使用します。多くの企業では複数の選択肢があります。代表的なものには、[(S)FTP クライアント](/ja/docs/Glossary/FTP)や [RSync](https://ja.wikipedia.org/wiki/Rsync) の使用、ウェブサイトのソースコードを [GitHub リポジトリー](https://github.com/)に保管し、ホスティング会社にソースコードを取得して必要に応じてビルドし公開するアクセス権を付与する方法があります。
 
-ウェブサイトをオンラインで公開できるツールもあります。
+以降の節で、(S)FTP と RSync について詳しく説明します。
 
-- [GitHub](https://github.com/) は、「ソーシャルコーディング」サイトです。コードリポジトリーをアップロードして [Git](https://git-scm.com/) **バージョン管理システム**に保存することができます。このシステムは既定でオープンソースになっており、世界中の誰もが GitHub のコードを見つけ、それを使い、そこから学び、改良することができます。また、 GitHub には [GitHub Pages](https://pages.github.com/) という便利な機能があり、ウェブサイトのコードをウェブ上で公開することができます。
-- [Netlify](https://www.netlify.com/) は、GitHub リポジトリーから直接静的ウェブサイトをホスティングできるウェブホスティングプラットフォームです。同時に、デプロイプレビュー、サーバーレス機能、フォーム処理など、数多くの追加機能も提供しています。
-- [Fly.io](https://fly.io/) は、アプリケーションやデータベースをユーザーの近くに展開することができるプラットフォームです。バックエンドサービスが要求されるウェブアプリケーションを保有している場合に、特に適しています。
+### (S)FTP
 
-これらのオプションは、一般的に無料で利用できますが、機能には制限があります。
+各オペレーティングシステムには、ファイルマネージャーの一部として (S)FTP クライアントが含まれています。Windows エクスプローラー、Nautilus（一般的な Linux ファイルマネージャー）、Mac Finder はすべてこの機能を備えています。ただし、サーバーパスワードを保存できる専用の (S)FTP クライアントを選ぶ人もよくいます。ローカルディレクトリーとリモートディレクトリーを左右に並べて表示できます。
 
-### CodePen のようなウェブベースの IDE の利用
+(S)FTP クライアントをインストールする場合は、次のような信頼性が高く無料の選択肢があります。すべてのプラットフォーム向けの [FileZilla](https://filezilla-project.org/)、Windows 向けの [WinSCP](https://winscp.net/eng/index.php)、Mac または Windows 向けの [Cyberduck](https://cyberduck.io/) などです。
 
-ウェブアプリの開発環境をエミュレートするウェブアプリは数多くあり、HTML、CSS、JavaScriptを書き込むことができる上に、それらがレンダリングされて出力ペインに表示されます。一般的に、これらのツールは簡単で、学習にも適しており、コードを共有するのにも適しています（例えば、別のオフィスにいる同僚とテクニックを共有したり、デバッグの助けを求めたりする場合など）。また、（基本的な機能については）無料です。レンダリングされたページを、固有のウェブアドレスでホスティングしてくれます。ただし、機能は限られており、通常は資産（画像など）のホスティングスペースは提供されていません。
+一般に、ホスティングプロバイダーから FTP 接続のための次のような情報が提供されます。
 
-これらを試してみて、一番合ったものを見つけてみましょう。
+> - SFTP サーバー: `sftp://demozilla.examplehostingprovider.net`
+> - ユーザー名: `demozilla`
+> - パスワード: `quickbrownfox`
+> - ポート: `5548`
+> - ウェブ上に公開するには、ファイルを `Public/htdocs` ディレクトリーに置きます。
+
+選択したクライアントでこの情報をどこに入力するかは、クライアントのドキュメントを参照してください。
+
+接続すると、(S)FTP クライアントは通常、リモート FTP サーバーのファイルシステムを表示する単一ペインビュー、または片側にリモート、反対側にローカルのファイルシステムを表示する2ペインビューを提供します。情報の表示方法にかかわらず、通常はローカルのサイトファイルをリモート側にドラッグ＆ドロップして、正しい場所に置きます。前述のように、（少なくとも静的ファイルの場合の）既定の場所は通常 `Public/htdocs` です。
+
+### Rsync
+
+{{Glossary("Rsync")}} はローカルとリモートの間でファイルを同期するツールです。通常はコマンドラインで使用されるため、(S)FTP より高度なツールとされていますが、Windows と macOS 向けの [Acrosync](https://acrosync.com/mac.html)、すべてのプラットフォーム向けの [Grsync](https://www.opbyte.it/grsync/) などの GUI クライアントもあります。
+
+基本的なコマンドは次の形です。
+
+```bash
+rsync [-options] -e "ssh [SSH DETAILS GO HERE]" SOURCE user@x.x.x.x:DESTINATION
+```
+
+- `-options` はダッシュに続く 1 文字以上のオプションです。たとえば、詳細なエラーメッセージには `-v`、バックアップを作成するには `-b` を使用します。完全な一覧は [rsync man page](https://linux.die.net/man/1/rsync) を参照してください（「Options summary」を検索してください）。
+- `-e "ssh [SSH DETAILS GO HERE]"` は、保護された接続を提供する SSH の詳細を含みます。
+- `SOURCE` は、ファイルをコピー元とするローカルファイルまたはディレクトリーへのパスです。
+- `user@` は、ファイルをコピー先のリモートサーバー上のユーザーの資格情報です。
+- `x.x.x.x` はリモートサーバーの IP アドレスです。
+- `DESTINATION` は、ディレクトリーやファイルをリモートサーバー上でコピーする場所へのパスです。
+
+このような詳細はホスティングプロバイダーから提供されます。
+
+詳細とその他の例:
+
+- [How to Use Rsync to Copy/Sync Files Between Servers](https://www.atlantic.net/vps-hosting/how-to-use-rsync-copy-sync-files-servers/) を参照してください。
+- 必要事項の詳細は [How To Copy Files With Rsync Over SSH](https://www.digitalocean.com/community/tutorials/how-to-copy-files-with-rsync-over-ssh) にあります。
+
+## CodePen などのウェブベースの IDE の利用
+
+ウェブサイト開発環境をエミュレートするウェブアプリは多数あり、HTML、CSS、JavaScript を記述すると、レンダリングした結果を出力ペインに表示できます。一般的に、これらのツールは使いやすく、学習やコード共有（たとえば別のオフィスにいる同僚と技術を共有したり、デバッグの助けを求めたりする場合）に適しており、基本機能については無料です。レンダリングされたページは固有のウェブアドレスでホスティングされます。ただし、機能は限られており、これらのアプリは画像などのアセットをホスティングする領域を提供しないことがよくあります。
+
+いくつか試して、どれが最も合うか確認してください。
 
 - [Scrimba](https://scrimba.com/new?via=mdn) <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
 - [JSFiddle](https://jsfiddle.net/)
 - [JSBin](https://jsbin.com/)
 - [CodePen](https://codepen.io/)
 
-## GitHub 経由での公開
+## オンライン公開ツールの利用
 
-では、GitHub Pages 経由でサイトを公開する方法を試してみましょう。
+ウェブサイトをオンライン公開できるツールがあります。
 
-1. まず、 [GitHub にサインアップして](https://github.com/)、メールアドレスの認証を受けましょう。
-2. 次に ファイルを入れるための[リポジトリーを作成](https://github.com/new)しましょう。このページで次のようにします。
-   1. このページ上の、 _Repository name_ ボックスに _ユーザー名_.github.io と入力してください。 _ユーザー名_ はあなたのユーザー名です。例えば、Bob Smith であれば _bobsmith.github.io_ と入力します。
-   2. ページの最下部にある _Create repository_ ボタンをクリックしてください。
-3. 次のページで、_uploading an existing file_ というリンクを探してクリックしてください。これでファイルのアップロードページが表示されます。
-4. この時点で、ローカルファイルシステムからウェブページ上にファイルをドラッグ＆ドロップして、GitHub リポジトリーにアップロードするのが最適です。その手順は次のとおりです。
-   1. お使いのコンピューターで、ファイルエクスプローラーまたは Finder のウィンドウを開いてください。
-   2. ファイルエクスプローラーとウェブブラウザーのウィンドウの両方が見えるようにしてください。画面上でそれらを隣り合わせに配置してください。
-   3. ファイルエクスプローラーのウィンドウで、サンプルウェブサイトが含まれているフォルダーまで移動してください。
-      > [!NOTE]
-      > フォルダーの中に `index.html` ファイルがあるかを確認しましょう。
-   4. サンプルウェブサイトのファイルをすべて選択します（例えば、キーボードショートカットの <kbd>Ctrl</kbd> + <kbd>A</kbd> を使用するか、macOS では <kbd>Cmd</kbd> + <kbd>A</kbd> を使用します）。
-   5. ファイルエクスプローラーからファイルをドラッグし、GitHub ページの "Drag files here to add them to your repository" というセクションにドロップしてください。
-   6. このセクションの境界線とテキストが変化し、ファイルをドロップできる状態であることを示します。この場所でファイルをドロップしてください。
-   7. ページ下部の _Commit changes_ ボタンをクリックしてください。
-5. ウェブサイトをオンライン上で見るために、ブラウザーから _username_.github.io に移動しましょう。例えば、ユーザー名が _chrisdavidmills_ なら、[_chrisdavidmills_.github.io](https://chrisdavidmills.github.io/) に移動しましょう。
+- [GitHub](https://github.com/) は「ソーシャルコーディング」サイトです。[Git](https://git-scm.com/) **バージョン管理システム**にコードリポジトリーをアップロードして保存できます。その後、コードプロジェクトで共同作業できます。既定でオープンソースなので、世界中の誰も GitHub のコードを見つけて利用、学習、改善できます。[GitHub Pages](https://pages.github.com/) は、ウェブサイトのコードをウェブ上で公開できる便利な機能です。
+- [Netlify](https://www.netlify.com/) は、GitHub リポジトリーから直接静的ウェブサイトをホスティングできるウェブホスティングプラットフォームです。デプロイプレビュー、サーバーレス関数、フォーム処理などの追加機能もいくつか提供しています。
 
-   > [!NOTE]
-   > ウェブサイトが公開されるまで、数分かかることがあります。すぐに表示されない場合は、数分待ってから再度試してください。
+これらのオプションは、一般的に機能が限定された無料プランがあります。
 
-もっと詳しく知りたい人は [GitHub Pages Help](https://docs.github.com/en/pages/getting-started-with-github-pages) を見てください。
+## 推奨する方法
+
+初心者の場合は、使いやすさから GitHub Pages をおすすめします。
+
+1. アカウントをお持ちでない場合は、[GitHub に登録](https://github.com/)してください。
+2. [サイト用リポジトリーの作成](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#creating-a-repository-for-your-site)にある手順に従って、サイトを保存するリポジトリーを作成します。
+3. GitHub UI を使用して、新しいリポジトリーにサイトファイルをアップロードします。[GitHub リポジトリーへのファイルの追加](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository#adding-a-file-to-a-repository-on-github)で手順を確認できます。
+4. リポジトリーを GitHub Pages でコンテンツを公開するように設定します。手順は[ブランチから公開](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)を参照してください。
+5. しばらくすると、`https://username.github.io/repositoryname/` にサイトが公開されましたというメモが表示されます。たとえば GitHub ユーザー名が `bobsmith` でリポジトリー名が `my-first-website` の場合、`https://bobsmith.github.io/my-first-website/` にサイトが公開されましたというメモが表示されます。「Visit site」ボタンが表示されるので、クリックするとサイトを閲覧できます。
+
+> [!NOTE]
+> 独自ドメインをお持ちで、それを GitHub Pages サイトに関連付けたい場合は、[GitHub Pages サイトのカスタムドメインを設定する](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)ガイドを参照してください。
 
 ## 参考文献
 
 - [ウェブサーバーとは何か](/ja/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server)
 - [ドメイン名を理解する](/ja/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name)
-- [ウェブサイトで何かするのにいくらかかるか?](/ja/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website)
 - [Deploy a Website](https://www.codecademy.com/learn/deploy-a-website): Codecademy の良いチュートリアルで、もう少し詳しく追加のテクニック含めて示しています。
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/Adding_interactivity", "Learn_web_development/Getting_started/Web_standards", "Learn_web_development/Getting_started/Your_first_website")}}

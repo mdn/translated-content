@@ -2,7 +2,7 @@
 title: ウェブ動画コーデックガイド
 slug: Web/Media/Guides/Formats/Video_codecs
 l10n:
-  sourceCommit: 64d995ef99a84226348832ed398e9edc7809e53e
+  sourceCommit: 2a563c927890794b513523649ccfbbe48d336465
 ---
 
 このガイドでは、ウェブ上で使用する可能性の高い、または使用を検討している動画コーデックを紹介し、その機能の概要と互換性や有用性に関する懸念、そして自分のプロジェクトの動画に適したコーデックを選ぶためのアドバイスを提供します。
@@ -1147,12 +1147,7 @@ HEVC は独占的な形式で、多くの特許で保護されています。ラ
     <tr>
       <th scope="row">ライセンス</th>
       <td>
-        独占的。
-        <a href="https://www.via-la.com/licensing-programs/mpeg-4-visual/"
-          >ライセンスの取得</a
-        >は、 <a href="https://www.via-la.com/">Via LA</a> や <a href="https://about.att.com/innovation/ip/patents"
-          >AT&#x26;T</a
-        > から必要に応じて
+        Via LA の MPEG-4 Visual 特許プールに含まれるすべての特許は、2026 年 7 月 19 日までに失効しました。
       </td>
     </tr>
   </tbody>
