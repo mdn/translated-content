@@ -1,17 +1,18 @@
 ---
 title: Element：append() 方法
+short-title: append()
 slug: Web/API/Element/append
 l10n:
-  sourceCommit: 542ef6cfd82288925e0a9238b47933f03e2dddca
+  sourceCommit: bd15d43260b7e72b1066c04d9d9f3b79129c619c
 ---
 
 {{APIRef("DOM")}}
 
-**`Element.append()`** 方法在当前 `Element` 的最后一个子节点之后插入一组 {{domxref("Node")}} 对象或字符串对象。被插入的字符串对象等价为 {{domxref("Text")}} 节点。
+**`Element.append()`** 方法在当前元素的最后一个子节点之后插入一组 {{domxref("Node")}} 对象或字符串。每个字符串都会作为一个 {{domxref("Text")}} 节点插入。
 
-其与 {{domxref("Node.appendChild()")}} 的差异：
+与 {{domxref("Node.appendChild()")}} 的区别：
 
-- `Element.append()` 允许附加字符串对象，而 `Node.appendChild()` 只接受 {{domxref("Node")}} 对象。
+- `Element.append()` 也接受字符串，而 `Node.appendChild()` 只接受 {{domxref("Node")}} 对象。
 - `Element.append()` 没有返回值，而 `Node.appendChild()` 返回附加的 {{domxref("Node")}} 对象。
 - `Element.append()` 可以附加多个节点和字符串，而 `Node.appendChild()` 只能附加一个节点。
 
@@ -26,7 +27,7 @@ append(param1, param2, /* …, */ paramN)
 ### 参数
 
 - `param1`、…、`paramN`
-  - : 一组要插入的 {{domxref("Node")}} 或字符串对象。
+  - : 要插入的一组 {{domxref("Node")}} 对象或字符串。
 
 ### 返回值
 
