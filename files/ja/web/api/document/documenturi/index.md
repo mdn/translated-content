@@ -3,24 +3,18 @@ title: "Document: documentURI プロパティ"
 short-title: documentURI
 slug: Web/API/Document/documentURI
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: b9569fcd65bb09ea7e032ef0938185eccdc2d9c4
 ---
 
 {{ApiRef("DOM")}}
 
-**`documentURI`** は {{domxref("Document")}} インターフェイスのプロパティで、文書の位置を文字列で返します。
+**`documentURI`** は {{domxref("Document")}} インターフェイスの読み取り専用プロパティで、文書の位置を文字列で返します。
 
 ## 値
 
 文字列です。
 
 ## 例
-
-### JavaScript
-
-```js
-document.getElementById("url").textContent = document.documentURI;
-```
 
 ### HTML
 
@@ -29,6 +23,12 @@ document.getElementById("url").textContent = document.documentURI;
   URL:<br />
   <span id="url">URL がここに入ります</span>
 </p>
+```
+
+### JavaScript
+
+```js
+document.getElementById("url").textContent = document.documentURI;
 ```
 
 ### 結果

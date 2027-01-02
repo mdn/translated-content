@@ -3,10 +3,10 @@ title: "MediaQueryList: media プロパティ"
 short-title: media
 slug: Web/API/MediaQueryList/media
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: b9569fcd65bb09ea7e032ef0938185eccdc2d9c4
 ---
 
-{{APIRef("CSSOM")}}
+{{APIRef("CSSOM view API")}}
 
 **`media`** は {{DOMxRef("MediaQueryList")}} インターフェイスの読み取り専用プロパティであり、シリアライズされたメディアクエリーを表す文字列を返します。
 
@@ -16,17 +16,7 @@ l10n:
 
 ## 例
 
-この例では、 `(max-width: 600px)` のメディアクエリーを実行し、 `MediaQueryList` の `media` プロパティの結果の値を {{HTMLElement("span")}} の中に表示します。
-
-### JavaScript
-
-```js
-let mql = window.matchMedia("(max-width: 600px)");
-
-document.querySelector(".mq-value").innerText = mql.media;
-```
-
-この JavaScript コードは一致させるメディアクエリーを単に {{DOMxRef("Window.matchMedia", "matchMedia()")}} に渡してコンパイルし、それから `<span>` の {{DOMxRef("HTMLElement.innerText", "innerText")}} に {{DOMxRef("MediaQueryList.media", "media")}} プロパティの結果の値を設定します。
+この例では、`(width <= 600px)` のメディアクエリーを実行し、`MediaQueryList` の `media` プロパティの結果の値を {{HTMLElement("span")}} の中に表示します。
 
 ### HTML
 
@@ -34,19 +24,29 @@ document.querySelector(".mq-value").innerText = mql.media;
 <span class="mq-value"></span>
 ```
 
-シンプルな `<span>` は出力を受け取るためのものです。
+`<span>` は出力を受け取るためのものです。
 
 ```css hidden
 .mq-value {
   font:
-    18px arial,
+    18px "Arial",
     sans-serif;
   font-weight: bold;
-  color: #88f;
+  color: #8888ff;
   padding: 0.4em;
-  border: 1px solid #dde;
+  border: 1px solid #ddddee;
 }
 ```
+
+### JavaScript
+
+```js
+let mql = window.matchMedia("(width <= 600px)");
+
+document.querySelector(".mq-value").innerText = mql.media;
+```
+
+この JavaScript コードは一致させるメディアクエリーを {{DOMxRef("Window.matchMedia", "matchMedia()")}} に渡してコンパイルし、それから `<span>` の {{DOMxRef("HTMLElement.innerText", "innerText")}} に結果の `media` プロパティの値を設定します。
 
 ### 結果
 

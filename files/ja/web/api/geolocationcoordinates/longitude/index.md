@@ -3,7 +3,7 @@ title: "GeolocationCoordinates: longitude プロパティ"
 short-title: longitude
 slug: Web/API/GeolocationCoordinates/longitude
 l10n:
-  sourceCommit: d8f04d843dd81ab8cea1cfc0577ae3c5c9b77d5c
+  sourceCommit: b9569fcd65bb09ea7e032ef0938185eccdc2d9c4
 ---
 
 {{securecontext_header}}{{APIRef("Geolocation API")}}
@@ -13,7 +13,8 @@ l10n:
 
 ## 値
 
-`longitude` の値は `Coordinates` オブジェクトによって記述された地球上の場所の地理的な経度を 10 進数で表したものです。この値は World Geodetic System 1984 仕様 (WGS 84) で定義されています。
+`longitude` の値は `Coordinates` オブジェクトによって記述された地球上の場所の地理的な経度を 10 進数で表したものです。
+この値は World Geodetic System 1984 仕様 (WGS 84) で定義されています。
 
 > [!NOTE]
 > ゼロ子午線（本初子午線、基準子午線とも呼ばれる）は、多くの人が思い浮かべるグリニッジ子午線と正確には同じではありません。これは [IERS 基準子午線](https://ja.wikipedia.org/wiki/IERS基準子午線) であり、 5.3 [秒](<https://ja.wikipedia.org/wiki/度_(角度)>) （102 メートル/335 フィート）だけ[グリニッジ子午線](https://ja.wikipedia.org/wiki/グリニッジ子午線)より東に位置しています。これは[グローバルポジショニングシステム](https://ja.wikipedia.org/wiki/グローバル・ポジショニング・システム) (GPS) で使われている規格と同じものです。
@@ -21,6 +22,18 @@ l10n:
 ## 例
 
 この単純な例では、ユーザーの位置情報を取得し、その結果の座標を表示します。
+
+### HTML
+
+結果を表示するための HTML は次のようになります。
+
+```html
+<p>
+  あなたの位置は北緯 <span id="latitude">0.00</span>° 東経
+  <span id="longitude">0.00</span>° です。
+</p>
+<button id="get-location">現在の位置を取得</button>
+```
 
 ### JavaScript
 
@@ -42,23 +55,14 @@ button.addEventListener("click", () => {
 });
 ```
 
-ボタン要素と緯度経度が描画される 2 つの要素をより参照しやすくするための変数を設定した後、 {{domxref("EventTarget.addEventListener", "addEventListener()")}} を {{HTMLElement("button")}} 要素で呼び出してイベントリスナーを確立しています。ユーザーがボタンをクリックすると、位置情報を取得して表示するようにします。
+ボタン要素と緯度経度が描画される 2 つの要素をより参照しやすくするための変数を設定した後、 {{domxref("EventTarget.addEventListener", "addEventListener()")}} を {{HTMLElement("button")}} 要素で呼び出してイベントリスナーを確立しています。
+ユーザーがボタンをクリックすると、位置情報を取得して表示するようにします。
 
-{{domxref("Element/click_event", "click")}} イベントを受信すると、{{domxref("Geolocation.getCurrentPosition", "getCurrentPosition()")}} を呼び出し、端末の現在位置を要求しています。これは非同期のリクエストなので、決定した位置を表す {{domxref("GeolocationPosition")}} オブジェクトを put で受け取るコールバックを用意します。
+{{domxref("Element/click_event", "click")}} イベントを受信すると、{{domxref("Geolocation.getCurrentPosition", "getCurrentPosition()")}} を呼び出し、端末の現在位置を要求しています。
+これは非同期のリクエストなので、決定した位置を表す {{domxref("GeolocationPosition")}} オブジェクトを put で受け取るコールバックを用意します。
 
-`GeolocationPosition` オブジェクトから、 {{domxref("GeolocationCoordinates/latitude", "position.coords.latitude")}} と `position.coords.longitude` を用いてユーザーの緯度と経度を取得し、表示される座標を更新できるようにします。 2 つの{{HTMLElement("span")}}要素は、小数点以下2桁の値に変換された後、対応する値を表示するように更新されます。
-
-### HTML
-
-結果を表示するための HTML は次のようになります。
-
-```html
-<p>
-  あなたの位置は北緯 <span id="latitude">0.00</span>° 東経
-  <span id="longitude">0.00</span>° です。
-</p>
-<button id="get-location">現在の位置を取得</button>
-```
+`GeolocationPosition` オブジェクトから、 {{domxref("GeolocationCoordinates/latitude", "position.coords.latitude")}} と `position.coords.longitude` を用いてユーザーの緯度と経度を取得し、表示される座標を更新できるようにします。
+2 つの{{HTMLElement("span")}}要素は、小数点以下2桁の値に変換された後、対応する値を表示するように更新されます。
 
 ### 結果
 
