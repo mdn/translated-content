@@ -1,83 +1,95 @@
 ---
 title: Égalité stricte (===)
 slug: Web/JavaScript/Reference/Operators/Strict_equality
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur d'égalité stricte (`===`) vérifie si ses deux opérandes sont égaux et renvoie un booléen correspondant au résultat. À la différence de [l'opérateur d'égalité](/fr/docs/Web/JavaScript/Reference/Operators/Equality), l'opérateur d'égalité stricte considère toujours des opérandes de types différents comme étant différents.
+L'opérateur **d'égalité stricte (`===`)** vérifie si ses deux opérandes sont égaux et retourne un booléen correspondant au résultat. À la différence de [l'opérateur d'égalité](/fr/docs/Web/JavaScript/Reference/Operators/Equality), l'opérateur d'égalité stricte considère toujours des opérandes de types différents comme étant différents.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Strict equality operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur d'égalité stricte (===)")}}
 
 ```js interactive-example
 console.log(1 === 1);
-// Expected output: true
+// Résultat attendu : true
 
-console.log("hello" === "hello");
-// Expected output: true
+console.log("bonjour" === "bonjour");
+// Résultat attendu : true
 
 console.log("1" === 1);
-// Expected output: false
+// Résultat attendu : false
 
 console.log(0 === false);
-// Expected output: false
+// Résultat attendu : false
 ```
 
 ## Syntaxe
 
-```js
-x === y;
+```js-nolint
+x === y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 8 (égalité) ou plus.
+- `y`
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 9 (opérateurs relationnels) ou plus.
+
+### Valeur de retour
+
+`true` si `x` et `y` sont égaux selon [l'égalité stricte](/fr/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#égalité_stricte_avec), sinon `false`.
 
 ## Description
 
-Les opérateurs d'égalité stricte (`===` et `!==`) utilisent [l'algorithme de comparaison d'égalité stricte](https://www.ecma-international.org/ecma-262/5.1/#sec-11.9.6) pour comparer deux opérandes.
+Les opérateurs d'égalité stricte (`===` et `!==`) utilisent la sémantique [IsStrictlyEqual](/fr/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#égalité_stricte_avec).
 
-- Si les opérandes sont de types différents, on renvoie `false`.
-- Si les deux opérandes sont des objets, on renvoie `true` uniquement s'ils réfèrent au même objet.
-- Si les deux opérandes valent `null` ou si les deux opérandes valent `undefined`, on renvoie `true`.
-- Si au moins l'un des opérandes vaut `NaN`, on renvoie `false`.
-- Sinon, on compare la valeur des deux opérandes :
-  - Les nombres doivent avoir la même valeur. `+0` and `-0` sont considérés comme égaux.
-  - Les chaînes de caractères doivent avoir les mêmes caractères, dans le même ordre.
-  - Les booléens doivent avoir la même valeur (tous les deux `true` ou tous les deux `false`).
+- Si les opérandes sont de types différents, retourne `false`.
+- Si les deux opérandes sont des objets, retourne `true` uniquement s'ils réfèrent au même objet.
+- Si les deux opérandes sont `null` ou les deux opérandes sont `undefined`, retourne `true`.
+- Si l'un des opérandes est `NaN`, retourne `false`.
+- Sinon, compare les valeurs des deux opérandes&nbsp;:
+  - Les nombres doivent avoir les mêmes valeurs numériques. `+0` et `-0` sont considérés comme ayant la même valeur.
+  - Les chaînes de caractères doivent avoir les mêmes caractères dans le même ordre.
+  - Les booléens doivent être tous les deux `true` ou tous les deux `false`.
 
-La différence fondamentale avec [l'opérateur d'égalité](/fr/docs/Web/JavaScript/Reference/Operators/Equality) (`==`) est que, lorsque les opérandes sont de types différents, `==` tentera une conversion vers un type commun avant la comparaison.
+La différence la plus notable entre cet opérateur et [l'égalité](/fr/docs/Web/JavaScript/Reference/Operators/Equality) (`==`) est que si les opérandes sont de types différents, l'opérateur `==` tente de les convertir au même type avant de les comparer.
 
 ## Exemples
 
-### Comparaison d'opérandes de même type
+### Comparer des opérandes du même type
 
 ```js
-console.log("hello" === "hello"); // true
-console.log("hello" === "hola"); // false
+"bonjour" === "bonjour"; // true
+"bonjour" === "hola"; // false
 
-console.log(3 === 3); // true
-console.log(3 === 4); // false
+3 === 3; // true
+3 === 4; // false
 
-console.log(true === true); // true
-console.log(true === false); // false
+true === true; // true
+true === false; // false
 
-console.log(null === null); // true
+null === null; // true
 ```
 
-### Comparaison d'opérandes de types différents
+### Comparer des opérandes de types différents
 
 ```js
-console.log("3" === 3); // false
-
-console.log(true === 1); // false
-
-console.log(null === undefined); // false
+"3" === 3; // false
+true === 1; // false
+null === undefined; // false
+3 === new Number(3); // false
 ```
 
-### Comparaison d'objets
+### Comparer des objets
 
 ```js
 const objet1 = {
-  name: "coucou",
+  cle: "valeur",
 };
 
 const objet2 = {
-  name: "coucou",
+  cle: "valeur",
 };
 
 console.log(objet1 === objet2); // false
@@ -94,6 +106,6 @@ console.log(objet1 === objet1); // true
 
 ## Voir aussi
 
-- [L'opérateur d'inégalité](/fr/docs/Web/JavaScript/Reference/Operators/Inequality)
-- [L'opérateur d'égalité](/fr/docs/Web/JavaScript/Reference/Operators/Equality)
-- [L'opérateur d'inégalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_inequality)
+- [Égalité (`==`)](/fr/docs/Web/JavaScript/Reference/Operators/Equality)
+- [Inégalité (`!=`)](/fr/docs/Web/JavaScript/Reference/Operators/Inequality)
+- [Inégalité stricte (`!==`)](/fr/docs/Web/JavaScript/Reference/Operators/Strict_inequality)

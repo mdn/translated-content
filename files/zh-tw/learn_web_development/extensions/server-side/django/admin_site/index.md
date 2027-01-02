@@ -213,7 +213,7 @@ class BookAdmin(admin.ModelAdmin):
 > [!NOTE]
 > Getting the `genre` may not be a good idea here, because of the "cost" of the database operation. We're showing you how because calling functions in your models can be very useful for other reasons — for example to add a _Delete_ link next to every item in the list.
 
-將以下程式碼添加到`Book`模型（**models.py**）。 這會從`genre`記錄的的頭三個值（如果有的話）創建一個字符串, 和創建一個在管理者網站中出現的`short_description`標題。
+將以下程式碼添加到`Book`模型（**models.py**）。 這會從`genre`記錄的頭三個值（如果有的話）創建一個字符串, 和創建一個在管理者網站中出現的`short_description`標題。
 
 ```python
     def display_genre(self):

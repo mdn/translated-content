@@ -1,22 +1,23 @@
 ---
-title: <integer>
+title: "`<integer>` データ型"
+short-title: <integer>
 slug: Web/CSS/Reference/Values/integer
 l10n:
-  sourceCommit: f69b6693212029ce4b9fa0c753729044577af548
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-**`<integer>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、 {{cssxref("number")}} の特殊型であり、正と負の整数を表現します。整数は数多くの CSS プロパティや記述子で使用することができます。例えば {{cssxref("column-count")}}, {{cssxref("counter-increment")}}, {{cssxref("grid-column")}}, {{cssxref("grid-row")}}, {{cssxref("z-index")}} プロパティや {{cssxref("@counter-style/range", "range")}} 記述子などです。
+**`<integer>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、{{cssxref("number")}} の特殊型であり、正または負の整数を表します。整数は多くの CSS プロパティや記述子で使用できます。例えば、{{cssxref("column-count")}}、{{cssxref("counter-increment")}}、{{cssxref("grid-column")}}、{{cssxref("grid-row")}}、{{cssxref("z-index")}} プロパティや {{cssxref("@counter-style/range", "range")}} 記述子などです。
 
 ## 構文
 
-`<integer>` データ型は 1 桁から数桁の 10 進数、 0 から 9 までを含み、任意でその前に単一の `+` または `-` の符号が付きます。整数に関連付けられた単位はありません。
+`<integer>` データ型は `0` から `9` までの 10 進数字が 1 桁以上からなり、先頭に単一の `+` または `-` の符号を付けることもできます。整数に関連付けられた単位はありません。
 
 > [!NOTE]
 > 有効な `<integer>` の値の公式な範囲はなく、仕様書は範囲を指定していません。
 
 ## 補間
 
-アニメーション時には、 `<integer>` データ型の値は離散的に整数を使用して{{Glossary("interpolation", "補間")}}されます。実数、すなわち浮動小数点で計算が行われた場合、離散値は [floor 関数](https://ja.wikipedia.org/wiki/%E5%BA%8A%E9%96%A2%E6%95%B0%E3%81%A8%E5%A4%A9%E4%BA%95%E9%96%A2%E6%95%B0)を使って求められます。補間の速度は、アニメーションに結びつけられた[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)で決められます。
+アニメーション時には、`<integer>` データ型の値は整数単位の離散的なステップで{{Glossary("interpolation", "補間")}}されます。補間の計算は、値を実数（浮動小数点数）として扱って行います。離散値は[床関数](https://ja.wikipedia.org/wiki/%E5%BA%8A%E9%96%A2%E6%95%B0%E3%81%A8%E5%A4%A9%E4%BA%95%E9%96%A2%E6%95%B0)を使って求めます。補間の速度は、アニメーションに関連付けられた[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)で決まります。
 
 ## 例
 
@@ -28,7 +29,7 @@ l10n:
 -456        負の整数
 0           ゼロ
 +0          ゼロ、先頭の + つき
--0          ゼロ、先頭の - なし
+-0          ゼロ、先頭の - あり
 ```
 
 ### 無効な整数

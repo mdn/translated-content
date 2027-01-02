@@ -2,7 +2,7 @@
 title: <pattern>
 slug: Web/SVG/Reference/Element/pattern
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<pattern>`** は [SVG](/ja/docs/Web/SVG) の要素で、ある領域をカバーするために、 X 座標と Y 座標の間隔を繰り返して (「タイル」) 再描画することができるグラフィックオブジェクトを定義します。
@@ -14,6 +14,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("height")}}
   - : この属性はパターンタイルの高さを指定します。

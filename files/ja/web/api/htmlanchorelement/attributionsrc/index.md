@@ -3,12 +3,12 @@ title: "HTMLAnchorElement: attributionSrc プロパティ"
 short-title: attributionSrc
 slug: Web/API/HTMLAnchorElement/attributionSrc
 l10n:
-  sourceCommit: e9e2ec643ac69c132f31427a0b586ab2cf83ed58
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
-{{APIRef("Attribution Reporting API")}}{{securecontext_header}}{{SeeCompatTable}}
+{{APIRef("Attribution Reporting API")}}{{securecontext_header}}{{non-standard_header}}
 
-**`attributionSrc`** は {{domxref("HTMLAnchorElement")}} インターフェイスのプロパティで、{{htmlelement("a")}} 要素の [`attributionsrc`](/ja/docs/Web/HTML/Reference/Elements/a#attributionsrc) 属性をプログラムから取得および設定ます。`attributionsrc` は、ブラウザーに {{httpheader("Attribution-Reporting-Eligible")}} ヘッダーを送信するように指定します。サーバー側では、レスポンスで {{httpheader("Attribution-Reporting-Register-Source")}} ヘッダーを送信し、[ナビゲーションベースの帰属元](/ja/docs/Web/API/Attribution_Reporting_API/Registering_sources#navigation-based_attribution_sources)を登録するために使用されます。
+**`attributionSrc`** は {{domxref("HTMLAnchorElement")}} インターフェイスのプロパティで、{{htmlelement("a")}} 要素の [`attributionsrc`](/ja/docs/Web/HTML/Reference/Elements/a#attributionsrc) 属性をプログラムから取得および設定します。`attributionsrc` は、ブラウザーに {{httpheader("Attribution-Reporting-Eligible")}} ヘッダーを送信するように指定します。サーバー側では、レスポンスで {{httpheader("Attribution-Reporting-Register-Source")}} ヘッダーを送信し、[ナビゲーションベースの帰属元](/ja/docs/Web/API/Attribution_Reporting_API/Registering_sources#navigation-based_attribution_sources)を登録するために使用されます。
 
 ブラウザーは、ナビゲーションレスポンスを受信すると、ナビゲーションベースの帰属ソース（{{httpheader("Attribution-Reporting-Register-Source")}} レスポンスヘッダーで指定されたもの）に関連付けられたソースデータを格納します。
 
@@ -39,7 +39,7 @@ l10n:
 ### 空の attributionSrc の設定
 
 ```html
-<a href="https://shop.example"> Click to visit our shop </a>
+<a href="https://shop.example">当店を訪問</a>
 ```
 
 ```js
@@ -50,12 +50,11 @@ aElem.attributionSrc = "";
 ### URL を格納するアトリビューション Src を設定するには
 
 ```html
-<a href="https://ourshop.example"> Click to visit our shop </a>
+<a href="https://ourshop.example">当店を訪問</a>
 ```
 
 ```js
-// encode the URLs in case they contain special characters
-// such as '=' that would be improperly parsed.
+// '=' などの特殊文字が不適切に構文解析されないよう URL を符号化
 const encodedUrlA = encodeURIComponent("https://a.example/register-source");
 const encodedUrlB = encodeURIComponent("https://b.example/register-source");
 

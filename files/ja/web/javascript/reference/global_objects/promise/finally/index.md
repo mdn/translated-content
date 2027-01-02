@@ -3,10 +3,10 @@ title: Promise.prototype.finally()
 short-title: finally()
 slug: Web/JavaScript/Reference/Global_Objects/Promise/finally
 l10n:
-  sourceCommit: a99bc85f30c0c5a8dc5c85b7b552b442d411a082
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-**`finally()`** は {{jsxref("Promise")}} インスタンスのメソッドで、プロミスが決定したとき（履行されたか拒否されたかのどちらか）に呼び出される関数を準備します。直ちに他の {{jsxref("Promise")}} オブジェクトを返すため、プロミスの他のメソッドを[連鎖](/ja/docs/Web/JavaScript/Guide/Using_promises#連鎖)呼び出しすることができます。
+**`finally()`** は {{jsxref("Promise")}} インスタンスのメソッドで、プロミスが決定したとき（履行されたか拒否されたかのどちらか）に呼び出される関数を準備します。直ちにもう一つの {{jsxref("Promise")}} オブジェクトを返すため、プロミスの他のメソッドを[連鎖](/ja/docs/Web/JavaScript/Guide/Using_promises#連鎖)呼び出しすることができます。
 
 このメソッドは通常、[`finally`](/ja/docs/Web/JavaScript/Reference/Statements/try...catch#the_finally_block) ブロックと同様に、プロミスの結果にかかわらず、クリーンアップ処理を実行するためのものです。これによって、プロミスの {{jsxref("Promise/then", "then()")}} ハンドラーと {{jsxref("Promise/catch", "catch()")}} ハンドラーでコードが重複することを避けることができます。
 
@@ -26,12 +26,15 @@ function checkMail() {
 checkMail()
   .then((mail) => {
     console.log(mail);
+    // 予想される結果（履行された場合）: "Mail has arrived"
   })
   .catch((err) => {
     console.error(err);
+    // 予想される結果（拒否された場合）: Error: Failed to arrive
   })
   .finally(() => {
     console.log("Experiment completed");
+    // 予想される結果: "Experiment completed"
   });
 ```
 
@@ -118,7 +121,7 @@ fetch(myRequest)
 
 ## 関連情報
 
-- [`Promise.prototype.finally` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-promise)
+- [`Promise.prototype.finally` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/promise)
 - [es-shims による `Promise.prototype.finally` のポリフィル](https://www.npmjs.com/package/promise.prototype.finally)
 - {{jsxref("Promise")}}
 - {{jsxref("Promise.prototype.then()")}}

@@ -3,7 +3,7 @@ title: "ARIA : rôle region"
 short-title: region
 slug: Web/Accessibility/ARIA/Reference/Roles/region_role
 l10n:
-  sourceCommit: 05c1aed375bab88f322b15319e45fb326e4a341c
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle **`region`** sert à identifier les zones d'un document jugées importantes par l'auteur·ice. Il s'agit d'un repère générique permettant d'aider à la navigation lorsqu'aucun autre rôle de repère n'est approprié.
@@ -18,7 +18,7 @@ Le rôle **`region`** sert à identifier les zones d'un document jugées importa
 
 Le rôle `region` est un [repère ARIA](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#3._rôles_de_repères). Il doit être réservé aux sections de contenu suffisamment importantes pour que les utilisateur·ice·s veuillent pouvoir y accéder facilement et les retrouver dans un résumé de la page. Le rôle region est un terme générique, à utiliser uniquement si la section à identifier ne correspond pas à un autre rôle de repère, comme [`banner`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role), [`main`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/main_role), [`contentinfo`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/contentinfo_role), [`complementary`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/complementary_role) ou [`navigation`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/navigation_role).
 
-Chaque élément avec le rôle `region` doit inclure un label décrivant la finalité du contenu, de préférence avec [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) référant à un titre visible. Si aucun titre visible n'est présent, utilisez [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label).
+Chaque élément avec le rôle `region` doit inclure une étiquette décrivant la finalité du contenu, de préférence avec [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) référant à un titre visible. Si aucun titre visible n'est présent, utilisez [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label).
 
 Le contenu d'un repère `region` doit avoir du sens s'il est séparé du contenu principal du document.
 
@@ -42,7 +42,7 @@ L'utilisation de l'élément {{HTMLElement("section")}} communique automatiqueme
 
 ## Problèmes d'accessibilité
 
-À utiliser avec parcimonie&nbsp;! Les [rôles de repère](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#3._rôles_de_repères) sont conçus pour identifier les grandes sections du document. En utiliser trop peut créer du «&nbsp;bruit&nbsp;» pour les lecteur·ice·s d'écran, rendant la compréhension de la structure globale plus difficile.
+À utiliser avec parcimonie&nbsp;! Les [rôles de repère](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#3._rôles_de_repères) sont conçus pour identifier les grandes sections du document. En utiliser trop peut créer du «&nbsp;bruit&nbsp;» pour les lecteurs d'écran, rendant la compréhension de la structure globale plus difficile.
 
 N'utilisez le rôle `region` que si aucun autre élément de sectionnement de contenu ou rôle de repère pertinent ne s'applique. Si plusieurs régions existent sur une page, il peut être utile de revoir la structure globale du document.
 
@@ -54,7 +54,7 @@ L'utilisation de l'élément HTML {{HTMLElement("section")}} communique automati
 
 ### Labelliser les repères
 
-S'il y a plus d'un repère `region` dans un document, fournissez un label unique à chacun. Ce label permet à l'utilisateur·ice de technologie d'assistance de comprendre rapidement la finalité de chaque repère.
+S'il y a plus d'un repère `region` dans un document, fournissez une étiquette unique à chacun. Cette étiquette permet à l'utilisateur·ice de technologie d'assistance de comprendre rapidement la finalité de chaque repère.
 
 ```html
 <div role="region" aria-labelledby="use-discretion">
@@ -74,7 +74,7 @@ S'il y a plus d'un repère `region` dans un document, fournissez un label unique
 </div>
 ```
 
-Dans cet exemple, le label de la région est généré par l'attribut [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby).
+Dans cet exemple, l'étiquette de la région est générée par l'attribut [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby).
 
 ### Zones de contenu défilantes avec texte débordant
 

@@ -2,7 +2,7 @@
 title: Plantilla de página de propiedad CSS
 slug: MDN/Writing_guidelines/Page_structures/Page_types/CSS_property_page_template
 l10n:
-  sourceCommit: 5c739c00c318740ed42a431b64867048c4fe449d
+  sourceCommit: 941d0926a5a5ff24fc422f394539c8a011ed5af8
 ---
 
 > [!NOTE]
@@ -121,6 +121,8 @@ Incluye los casos de uso comunes como un bloque de código y describe los subval
 Incluye una frase, como una de las siguientes, para indicar cómo se construye el valor de la propiedad:
 
 ```md
+Esta propiedad se especifica como un solo valor:
+
 Esta propiedad se especifica como uno de los siguientes valores de palabra clave:
 
 Esta propiedad se especifica como un único valor de la siguiente lista:
@@ -148,6 +150,10 @@ Si la propiedad forma parte de una forma abreviada (shorthand), incluye formas a
 La propiedad `nombre-de-la-propiedad`, junto con la propiedad \{{cssxref("propiedad-hermana")}}, también se puede establecer usando la forma abreviada \{{cssxref("propiedad-abreviada")}}.
 ```
 
+## Accesibilidad
+
+Esta es una sección opcional. Incluye pautas de accesibilidad, mejores prácticas y posibles preocupaciones que los desarrolladores deben tener en cuenta al usar esta propiedad. También puedes incluir alternativas o soluciones cuando corresponda.
+
 ## Definición formal
 
 `\{{CSSInfo}}`
@@ -159,10 +165,6 @@ _Para usar esta macro, elimina las comillas invertidas y la barra invertida en e
 `\{{CSSSyntax}}`
 
 _Para usar esta macro, elimina las comillas invertidas y la barra invertida en el archivo markdown._
-
-## Accesibilidad
-
-Esta es una sección opcional. Incluye pautas de accesibilidad, mejores prácticas y posibles preocupaciones que los desarrolladores deben tener en cuenta al usar esta propiedad. También puedes incluir alternativas o soluciones cuando corresponda.
 
 ## Ejemplos
 

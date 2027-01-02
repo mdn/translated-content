@@ -3,10 +3,8 @@ title: Iterator.prototype.includes()
 short-title: includes()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/includes
 l10n:
-  sourceCommit: 8330e7c1afd31d53ae12c3271e96d681bba9e223
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
-
-{{SeeCompatTable}}
 
 **`includes()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、{{jsxref("Array.prototype.includes()")}} と似ています。指定された値と等しい要素が見つかった場合は `true` を返します。一方、そのような要素が見つからないままイテレーターが終了した場合は、`false` を返します。
 
@@ -106,6 +104,7 @@ console.log(fibonacci().includes(8, 10)); // false
 
 ## 関連情報
 
+- [`Iterator.prototype.includes` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.includes` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.prototype.every()")}}

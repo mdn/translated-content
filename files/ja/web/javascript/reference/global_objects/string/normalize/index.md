@@ -3,7 +3,7 @@ title: String.prototype.normalize()
 short-title: normalize()
 slug: Web/JavaScript/Reference/Global_Objects/String/normalize
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`normalize()`** は {{jsxref("String")}} 値のメソッドで、この文字列の Unicode 正規化形式を返します。
@@ -15,7 +15,7 @@ const name1 = "\u0041\u006d\u00e9\u006c\u0069\u0065";
 const name2 = "\u0041\u006d\u0065\u0301\u006c\u0069\u0065";
 
 console.log(`${name1}, ${name2}`);
-// 予想される結果: "Amélie, Amélie"
+// 予想される結果: "Amélie, Amélie"
 console.log(name1 === name2);
 // 予想される結果: false
 console.log(name1.length === name2.length);

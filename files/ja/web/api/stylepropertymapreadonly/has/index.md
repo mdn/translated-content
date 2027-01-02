@@ -1,6 +1,9 @@
 ---
-title: StylePropertyMapReadOnly.has()
+title: "StylePropertyMapReadOnly: has() メソッド"
+short-title: has()
 slug: Web/API/StylePropertyMapReadOnly/has
+l10n:
+  sourceCommit: 285179734bb0505a755c76aa556b6cb12d81b643
 ---
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
@@ -9,13 +12,13 @@ slug: Web/API/StylePropertyMapReadOnly/has
 
 ## 構文
 
-```js
-var boolean = StylePropertyMapReadOnly.has(property);
+```js-nolint
+has(property)
 ```
 
 ### 引数
 
-- property
+- `property`
   - : プロパティの名前です。
 
 ### 返値
@@ -24,14 +27,16 @@ var boolean = StylePropertyMapReadOnly.has(property);
 
 ## 例
 
-ここでは、 `has()` メソッドを使用して、 padding-top プロパティが button 要素の style 属性に存在するかどうかを確認します。
+### 基本的な使い方
+
+ここでは、 `has()` メソッドを使用して、`padding-top` プロパティがボタン要素の `style` 属性内に存在するかどうかを確認します。
 
 ```js
 // button 要素を取得
-const buttonEl = document.querySelector('.example');
+const buttonEl = document.querySelector(".example");
 
 // style 属性内のものを attributeStyleMap および has() で検索
-const hasPadTop = buttonEl.attributeStyleMap.has('padding-top);
+const hasPadTop = buttonEl.attributeStyleMap.has("padding-top");
 
 console.log(hasPadTop); // padding-top が style 属性にあれば true を記録
 ```

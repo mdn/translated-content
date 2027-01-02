@@ -3,7 +3,7 @@ title: Uint8Array.fromHex()
 short-title: fromHex()
 slug: Web/JavaScript/Reference/Global_Objects/Uint8Array/fromHex
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Uint8Array.fromHex()`** は静的メソッドで、新しい {{jsxref("Uint8Array")}} オブジェクトを 16 進文字列から作成します。
@@ -65,7 +65,7 @@ console.log(bytes); // Uint8Array [ 202, 254, 208, 13 ]
 
 ## 関連情報
 
-- [`Uint8Array.fromHex` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#uint8array-to--from-base64-and-hex)
+- [`Uint8Array.fromHex` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [es-shims による `Uint8Array.fromHex` のポリフィル](https://www.npmjs.com/package/es-arraybuffer-base64)
 - {{jsxref("Uint8Array")}}
 - {{jsxref("Uint8Array.prototype.setFromHex()")}}

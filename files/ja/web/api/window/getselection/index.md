@@ -1,18 +1,21 @@
 ---
-title: Window.getSelection()
+title: "Window: getSelection() メソッド"
+short-title: getSelection()
 slug: Web/API/Window/getSelection
 l10n:
-  sourceCommit: 964126ef650d6d6c11287db3f0e5c747bc5e36ac
+  sourceCommit: 3869033353873623537ef2d810c1406a7299b49c
 ---
 
-{{ ApiRef() }}
+{{APIRef("Selection API")}}
 
-**`Window.getSelection()`** メソッドは、ユーザーが選択した文字列の範囲やキャレットの現在位置を示す {{domxref("Selection")}} オブジェクトを返します。
+**`getSelection()`** は {{domxref("Window")}} インターフェイスのメソッドで、ウィンドウの文書 ({{domxref("document")}}) に関連付けられた {{domxref("Selection")}} オブジェクトを返します。このオブジェクトは、ユーザーが選択したテキストの範囲またはキャレットの現在位置を表します。
+
+`window.getSelection()` は `window.document.getSelection()` の短縮形です。詳しくは {{domxref("Document.getSelection()")}} を参照してください。
 
 ## 構文
 
-```js
-getSelection();
+```js-nolint
+getSelection()
 ```
 
 ### 引数
@@ -21,45 +24,21 @@ getSelection();
 
 ### 返値
 
-A {{domxref("Selection")}} オブジェクト。
+{{domxref("Selection")}} オブジェクト。ただし、関連付けられた文書に[閲覧コンテキスト](/ja/docs/Glossary/Browsing_context)がない場合（例えば、文書に接続されていない {{htmlelement("iframe")}} 内のウィンドウ）は `null` を返します。
 
-文字列へ型変換すると、空の文字列 (`""`) を追加するか {{domxref("Selection.toString()")}} を使って、選択された文字列を返します。
-
-表示されていない {{htmlelement("iframe")}} に対して呼び出された場合（例えば `display: none` が設定されている場合）、 Firefox は `null` を、他のブラウザーは `None` を設定した {{domxref("Selection.type")}} オブジェクトを返します。
+表示されていない {{htmlelement("iframe")}}（例えば、`display: none` が設定されている場合）に対して呼び出すと、Firefox は `null` を返します。一方、ほかのブラウザーは {{domxref("Selection.type")}} が `None` に設定された {{domxref("Selection")}} オブジェクトを返します。
 
 ## 例
 
-```js
-function foo() {
-  const selObj = window.getSelection();
-  alert(selObj);
-  const selRange = selObj.getRangeAt(0);
-  // 以下、取得した選択文字列に対して何らかの処理を行う
-}
-```
-
-## メモ
-
-### Selection オブジェクトの文字列表現
-
-JavaScript では、文字列が渡されることを前提としている関数 ({{ Domxref("window.alert()") }} や {{ Domxref("document.write()") }}) にオブジェクトが渡されると、そのオブジェクトの {{jsxref("Object.toString", "toString()")}} メソッドが呼び出され、その結果が関数へ渡されます。このため、実際はプロパティとメソッドを持つオブジェクトなのに、文字列であるかのように見えてしまいます。
-
-上の例では、 `selObj.toString()` が {{domxref("window.alert()")}} へ渡されるときに自動的に呼び出されます。しかし、 JavaScript の [String](/ja/docs/Web/JavaScript/Reference/Global_Objects/String) のプロパティや、 [`length`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/length)、[`substr`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/substr) などのメソッドを直接 {{domxref("Selection")}} オブジェクトに対して使おうとすると、オブジェクトにその名前のプロパティやメソッドが存在しないはエラーとなり、存在する場合は予期せぬ結果を返すでしょう。 `Selection` オブジェクトを文字列として使うなら、下記のように `toString()` メソッドを呼び出してください。
+### Selection オブジェクトを取得
 
 ```js
-const selectedText = selObj.toString();
+const selection = window.getSelection();
+const selRange = selection.getRangeAt(0);
+// 選択範囲に対して何らかの処理を行う
+
+console.log(selection); // Selection オブジェクト
 ```
-
-- `selObj` は `Selection` オブジェクトです。
-- `selectedText` は文字列です。 (選択された文字列)
-
-### 関連オブジェクト
-
-同じように機能する {{domxref("Document.getSelection()")}} を呼び出すことができます。
-
-現在 `getSelection()` は Firefox、Edge (旧)、Internet Explorer では、 {{htmlelement("textarea")}} と {{htmlelement("input")}} 要素の内容に対して動作しないことは知っておくとよいでしょう。{{domxref("HTMLInputElement.setSelectionRange()")}} または `selectionStart` と `selectionEnd` プロパティを使用すると、この問題を回避することができます。
-
-_選択_ と _フォーカス_ の違いに注意してください。{{domxref("Document.activeElement")}} はフォーカスされた要素を返します。
 
 ## 仕様書
 
@@ -71,7 +50,7 @@ _選択_ と _フォーカス_ の違いに注意してください。{{domxref(
 
 ## 関連情報
 
-- [選択 API](/ja/docs/Web/API/Selection)
+- [選択 API](/ja/docs/Web/API/Selection_API)
 - {{domxref("Selection")}}
 - {{domxref("Range")}}
 - {{domxref("Document.getSelection()")}}

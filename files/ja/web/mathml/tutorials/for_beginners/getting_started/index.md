@@ -3,7 +3,7 @@ title: MathML を始めよう
 short-title: 始めよう
 slug: Web/MathML/Tutorials/For_beginners/Getting_started
 l10n:
-  sourceCommit: 6b01bafc68dffb3a50f70882d2ba24cd6f9d886f
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 {{NextMenu("Web/MathML/Tutorials/For_beginners/Text_containers", "Web/MathML/Tutorials/For_beginners")}}
@@ -29,7 +29,7 @@ MathML は HTML と同じ構文を用いて要素と属性のツリーを表し�
 
 `<mfrac>` 要素は分子（最初の子）と分母（2 つ目の子）を持つ分数を指定します。ブラウザーではこのように表示されます。
 
-{{ EmbedLiveSample('Inserting_formulas_in_HTML', 700, 100, "", "") }}
+{{ EmbedLiveSample('inserting_formulas_in_html', 700, 100, "", "") }}
 
 > [!WARNING]
 > 分数の代わりに "1 3" と表示される場合は、ブラウザーが MathML に対応していない可能性があります。詳しくは[ブラウザー互換性表](/ja/docs/Web/MathML/Reference/Element/math#ブラウザーの互換性)を調べてください。
@@ -51,7 +51,7 @@ MathML は HTML と同じ構文を用いて要素と属性のツリーを表し�
 </p>
 ```
 
-{{ EmbedLiveSample('The_display_attribute', 700, 100, "", "") }}
+{{ EmbedLiveSample('the_display_attribute', 700, 100, "", "") }}
 
 また、現れる微妙な変化にもお気づきでしょう。分数のテキストと縦の空間が少し大きくなります。 `display="block"` 属性がないと、周囲のテキストの流れを避けるために高さが最小になります。 `display="block"` 属性を使うと、その代わりに数式の読みやすさが優先されます。
 
@@ -149,11 +149,11 @@ MathML は HTML と同じ構文を用いて要素と属性のツリーを表し�
 </ol>
 ```
 
-{{ EmbedLiveSample('nested_expressions', 700, 200, "", "") }}
+{{ EmbedLiveSample('nested-expressions', 700, 200, "", "") }}
 
 ## まとめ
 
-この記事では、 HTML 文書内に数式を挿入するために `<math>` 要素を使用する方法を見ていきました。 `display="block"` を使用する場合としない場合の `<math>` 要素のレンダリングの違いについて学びました。さらに、他にもいくつかの MathML 要素に出会いました。分数を表す `<mfrac>`、グループ化を表す `<mrow>`、そして最後にいくつかのテキスト要素です。これらの[テキストコンテナー](/ja/docs/Web/MathML/Tutorials/For_beginners/Text_containers)については次の記事で詳しく分析します。
+この記事では、HTML 文書内に数式を挿入するために `<math>` 要素を使用する方法を見ていきました。`display="block"` を使用する場合としない場合の `<math>` 要素のレンダリングの違いについて学びました。さらに、他にもいくつかの MathML 要素に出会いました。分数を表す `<mfrac>`、グループ化を表す `<mrow>`、そして最後にいくつかのテキスト要素です。これらの[テキストコンテナー](/ja/docs/Web/MathML/Tutorials/For_beginners/Text_containers)については次の記事で詳しく分析します。
 
 ## 関連情報
 

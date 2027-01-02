@@ -3,7 +3,7 @@ title: String.prototype.anchor()
 short-title: anchor()
 slug: Web/JavaScript/Reference/Global_Objects/String/anchor
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`anchor()`** は {{jsxref("String")}} 値のメソッドで、{{HTMLElement("a")}} 要素に name を付けたものに文字列を埋め込んだ文字列 (`<a name="...">str</a>`) を生成します。
@@ -68,7 +68,7 @@ document.body.appendChild(elem);
 
 ## 関連情報
 
-- [`String.prototype.anchor` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.anchor` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.anchor` のポリフィル](https://www.npmjs.com/package/es-string-html-methods)
 - [HTML ラッパーメソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#html_ラッパーメソッド)
 - {{HTMLElement("a")}}

@@ -6,15 +6,15 @@ l10n:
   sourceCommit: 8cc63f7e6619446ea38f6a38c457a597a9af564b
 ---
 
-{{ApiRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}
 
-La propriété **`password`** de l'interface {{domxref("HTMLAnchorElement")}} est une chaîne de caractères contenant la partie mot de passe du `href` de l'élément HTML `<a>`. Si l'URL ne contient pas de mot de passe, cette propriété contient une chaîne vide (`""`).
+La propriété **`password`** de l'interface {{DOMxRef("HTMLAnchorElement")}} est une chaîne de caractères contenant la partie mot de passe du `href` de l'élément HTML `<a>`. Si l'URL ne contient pas de mot de passe, cette propriété contient une chaîne de caractères vide (`""`).
 
-Cette propriété peut être modifiée pour changer le mot de passe de l'URL. Si l'URL ne possède pas de {{domxref("HTMLAnchorElement.host", "host")}} ou si son schéma est `file:`, la modification n'a aucun effet.
+Cette propriété peut être modifiée pour changer le mot de passe de l'URL. Si l'URL ne possède pas de {{DOMxRef("HTMLAnchorElement.host", "host")}} ou si son schéma est `file:`, la modification n'a aucun effet.
 
 Le mot de passe est {{Glossary("Percent-encoding", "encodé en pourcentage")}} lors de l'écriture, mais n'est pas décodé lors de la lecture.
 
-Voir {{domxref("URL.password")}} pour plus d'informations.
+Voir {{DOMxRef("URL.password")}} pour plus d'informations.
 
 ## Valeur
 
@@ -38,4 +38,4 @@ anchor.password; // retourne 'flabada'
 
 ## Voir aussi
 
-- L'interface {{domxref("HTMLAnchorElement")}} à laquelle elle appartient.
+- L'interface {{DOMxRef("HTMLAnchorElement")}} à laquelle elle appartient.

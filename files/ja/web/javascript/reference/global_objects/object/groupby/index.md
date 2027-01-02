@@ -3,7 +3,7 @@ title: Object.groupBy()
 short-title: groupBy()
 slug: Web/JavaScript/Reference/Global_Objects/Object/groupBy
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 > [!NOTE]
@@ -28,7 +28,7 @@ const result = Object.groupBy(inventory, ({ quantity }) =>
   quantity < 6 ? "restock" : "sufficient",
 );
 console.log(result.restock);
-// [{ name: "bananas", type: "fruit", quantity: 5 }]
+// 予想される結果: Array [Object { name: "bananas", type: "fruit", quantity: 5 }]
 ```
 
 ## 構文
@@ -132,7 +132,7 @@ const result2 = Object.groupBy(inventory, myCallback);
 
 ## 関連情報
 
-- [`Object.groupBy` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#array-grouping)
+- [`Object.groupBy` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [es-shims による `Object.groupBy` のポリフィル](https://www.npmjs.com/package/object.groupby)
 - [インデックス付きコレクション](/ja/docs/Web/JavaScript/Guide/Indexed_collections)
 - {{jsxref("Array.prototype.reduce()")}}

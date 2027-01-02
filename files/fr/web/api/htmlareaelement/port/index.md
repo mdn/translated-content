@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`port`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant le numéro de port du `href` de l'élément `<area>`. Si le port est celui par défaut pour le protocole (`80` pour `ws:` et `http:`, `443` pour `wss:` et `https:`, et `21` pour `ftp:`), cette propriété contient une chaîne vide, `""`.
+La propriété **`port`** de l'interface {{DOMxRef("HTMLAreaElement")}} est une chaîne de caractères contenant le numéro de port du `href` de l'élément `<area>`. Si le port est celui par défaut pour le protocole (`80` pour `ws:` et `http:`, `443` pour `wss:` et `https:`, et `21` pour `ftp:`), cette propriété contient une chaîne de caractères vide, `""`.
 
 Cette propriété peut être définie pour modifier le port de l'URL. Si l'URL ne possède pas de {{DOMxRef("HTMLAnchorElement.host", "host")}} ou si son schéma est `file:`, alors la modification de cette propriété n'a aucun effet. Les numéros de port invalides sont également ignorés sans message d'erreur.
 

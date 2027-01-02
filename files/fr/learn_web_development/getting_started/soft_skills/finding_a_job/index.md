@@ -2,7 +2,7 @@
 title: Trouver un emploi
 slug: Learn_web_development/Getting_started/Soft_skills/Finding_a_job
 l10n:
-  sourceCommit: da7287ff61b6ea4db7f9a5e07be11263b525b7d0
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Soft_skills/Workflows_and_processes", "Learn_web_development/Core", "Learn_web_development/Getting_started/Soft_skills")}}
@@ -319,7 +319,7 @@ Soyez patient·e. Même les meilleur·e·s candidat·e·s reçoivent plusieurs r
 
 ## Voir aussi
 
-- [Être embauché·e <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j/~0156?via=mdn) sur Scrimba
+- [Être embauché·e <sup>(angl.)</sup>](https://scrimba.com/frontend-path-c0j/~0156?via=mdn) sur Scrimba <sup>Partenaire d'apprentissage</sup>
 - [101 des questions d'entretien technique&nbsp;: Le guide ultime pour réussir votre entretien technique <sup>(angl.)</sup>](https://learntocodewith.me/posts/technical-interview/) sur learntocodewith.me (2022)
 - [30 astuces pour les questions d'entretien technique et conseils pour y répondre <sup>(angl.)</sup>](https://www.coursera.org/articles/technical-interview-questions) sur Coursera (2023)
 - [Comment décrocher son premier poste de développeur·euse](/fr/blog/how-to-land-your-first-developer-job/) sur le blog MDN (2024)

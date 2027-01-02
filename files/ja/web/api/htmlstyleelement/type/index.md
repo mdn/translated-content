@@ -3,7 +3,7 @@ title: "HTMLStyleElement: type プロパティ"
 short-title: type
 slug: Web/API/HTMLStyleElement/type
 l10n:
-  sourceCommit: 595cba0e07c70eda7f08a12890e00ea0281933d3
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}

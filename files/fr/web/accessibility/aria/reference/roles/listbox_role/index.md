@@ -3,7 +3,7 @@ title: "ARIA : rôle listbox"
 short-title: listbox
 slug: Web/Accessibility/ARIA/Reference/Roles/listbox_role
 l10n:
-  sourceCommit: 65692fd4d256d5647749b7c7005dcf53d425a533
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 <!-- cSpell:ignore labelled -->
@@ -114,6 +114,14 @@ Lorsque l'utilisateur·ice clique sur une option, appuie sur <kbd>Espace</kbd> l
 > [!NOTE]
 > La première règle de l'utilisation d'ARIA est que si vous pouvez utiliser une fonctionnalité native avec la sémantique et le comportement dont vous avez besoin déjà intégrés, au lieu de réutiliser un élément et **d'ajouter** un rôle, un état ou une propriété ARIA pour le rendre accessible, alors faites-le. L'élément {{HTMLElement("select")}} avec des éléments {{HTMLElement("option")}} descendants gère toutes les interactions nécessaires de manière native.
 
+## Bonnes pratiques
+
+- Pour être accessible au clavier, les auteur·ice·s doivent [gérer la sélection <sup>(angl.)</sup>](https://w3c.github.io/aria/#managingfocus) de tous les descendants de ce rôle.
+- Il est recommandé que les auteur·ice·s utilisent un style différent pour la sélection lorsque la liste n'est pas focalisée, par exemple, une sélection non active est souvent affichée avec une couleur de fond plus claire.
+- Si la boîte de liste ne fait pas partie d'un autre composant, elle doit avoir la propriété [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) définie.
+- Si une ou plusieurs entrées ne sont pas des enfants DOM de la boîte de liste, des propriétés `aria-*` supplémentaires doivent être définies (voir [Bonnes pratiques ARIA <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)).
+- S'il y a une raison valable [d'étendre](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) la boîte de liste, le rôle [`combobox`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role) peut être plus approprié.
+
 ## Exemples
 
 ### Exemple 1 : une liste de sélection simple qui utilise l'attribut `aria-activedescendant`
@@ -165,14 +173,6 @@ Cela peut être plus facilement géré avec les éléments HTML natifs {{HTMLEle
 - [Exemple de liste déroulante <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-scrollable/)&nbsp;: Liste déroulante à sélection unique qui défile pour révéler plus d'options, similaire à HTML {{HTMLElement("select")}} avec l'attribut `size` supérieur à un.
 - [Exemple de liste déroulante avec options groupées <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-grouped/)&nbsp;: Liste déroulante à sélection unique avec options groupées, similaire à HTML {{HTMLElement("select")}} avec l'attribut `size` supérieur à `"1"` et options regroupées avec des éléments `optgroup`.
 - [Exemple de listes déroulantes avec options ré-organisables <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/)&nbsp;: Exemples de listes déroulantes à sélection unique et multiple avec des barres d'outils accompagnantes où les options peuvent être ajoutées, déplacées et supprimées.
-
-## Bonnes pratiques
-
-- Pour être accessible au clavier, les auteur·ice·s doivent [gérer la sélection <sup>(angl.)</sup>](https://w3c.github.io/aria/#managingfocus) de tous les descendants de ce rôle.
-- Il est recommandé que les auteur·ice·s utilisent un style différent pour la sélection lorsque la liste n'est pas focalisée, par exemple, une sélection non active est souvent affichée avec une couleur de fond plus claire.
-- Si la boîte de liste ne fait pas partie d'un autre composant, elle doit avoir la propriété [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) définie.
-- Si une ou plusieurs entrées ne sont pas des enfants DOM de la boîte de liste, des propriétés `aria-*` supplémentaires doivent être définies (voir [Bonnes pratiques ARIA <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)).
-- S'il y a une raison valable [d'étendre](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) la boîte de liste, le rôle [`combobox`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role) peut être plus approprié.
 
 ## Spécifications
 

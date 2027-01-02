@@ -1,9 +1,9 @@
 ---
-title: "`animation-timeline` プロパティ (CSS)"
+title: "`animation-timeline` プロパティ"
 short-title: animation-timeline
 slug: Web/CSS/Reference/Properties/animation-timeline
 l10n:
-  sourceCommit: a8b7faffbd3fdeae5c0be97793d963d8a31cd1cf
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
 **`animation-timeline`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 CSS アニメーションの進行を制御するのに使われるタイムラインを指定します。
@@ -11,24 +11,25 @@ l10n:
 ## 構文
 
 ```css
-/* 単一のアニメーション */
+/* キーワード値 */
 animation-timeline: none;
 animation-timeline: auto;
 
-/* 単一のアニメーション名付きタイムライン */
+/* 名前付きタイムライン */
 animation-timeline: --timeline_name;
 
-/* 単一のアニメーション無名スクロール進行タイムライン */
+/* 無名スクロール進行タイムライン */
 animation-timeline: scroll();
-animation-timeline: scroll(scroller axis);
+animation-timeline: scroll(x root);
 
-/* 単一のアニメーション無名ビューの進行タイムライン */
+/* 無名ビュー進行タイムライン */
 animation-timeline: view();
-animation-timeline: view(axis inset);
+animation-timeline: view(inline);
+animation-timeline: view(x 200px auto);
 
-/* 複数のアニメーション */
-animation-timeline: --progressBarTimeline, --carouselTimeline;
-animation-timeline: none, --slidingTimeline;
+/* 複数の値 */
+animation-timeline: --progress-bar-timeline, --carousel-timeline;
+animation-timeline: auto, view(20% 80%), none, scroll(inline nearest);
 
 /* グローバル値 */
 animation-timeline: inherit;

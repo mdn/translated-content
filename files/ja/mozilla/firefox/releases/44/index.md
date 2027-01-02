@@ -1,11 +1,12 @@
 ---
-title: Firefox 44 for developers
+title: Firefox 44 開発者向けリリースノート
+short-title: Firefox 44
 slug: Mozilla/Firefox/Releases/44
 l10n:
-  sourceCommit: e488eba036b2fee56444fd579c3759ef45ff2ca8
+  sourceCommit: 1ddd95504b4507beeda0f08bd772eb167922b86a
 ---
 
-[Firefox の最新の開発者向け機能を試すには、 Firefox Developer Edition をインストールしてください](https://www.mozilla.org/ja/firefox/developer/)。 Firefox 44 は、米国時間 2016 年 1 月 26 日にリリースされました。この記事では、ウェブ開発者だけでなく、 Firefox や Gecko の開発者、アドオン開発者にとっても有用な主な変更点を挙げています。
+[Firefox Developer Edition](https://www.firefox.com/ja-JP/channel/desktop/developer/) をインストールすると、Firefox の最新の開発者向け機能を試せます。Firefox 44 は、2016 年 1 月 26 日にリリースされました。この記事では、ウェブ開発者だけでなく、Firefox および Gecko 開発者、アドオン開発者に役立つ主な変更点をまとめています。
 
 ## ウェブ開発者向けの変更点一覧
 
@@ -13,9 +14,9 @@ l10n:
 
 主要なもの:
 
-- [メモリーツール](https://firefox-source-docs.mozilla.org/devtools-user/memory/index.html)
-- [アニメーションインスペクターの改良](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/work_with_animations/index.html)
-- [新しいウォーターフォールマーカー: DomContentLoaded、load、ワーカーメッセージ](https://web.archive.org/web/20211207010020/https://firefox-source-docs.mozilla.org/devtools-user/performance/waterfall/index.html#markers)
+- [メモリーツール](https://firefox-source-docs.mozilla.org/devtools-user/memory/index.html)<sup>(英語)</sup>
+- [アニメーションインスペクターの改良](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/work_with_animations/index.html)<sup>(英語)</sup>
+- [新しいウォーターフォールマーカー: DomContentLoaded、load、ワーカーメッセージ](https://web.archive.org/web/20211207010020/https://firefox-source-docs.mozilla.org/devtools-user/performance/waterfall/index.html#markers)<sup>(英語)</sup>
 
 [Firefox 43 と Firefox 44 の間で修正された開発ツールのすべてのバグ。](https://bugzilla.mozilla.org/buglist.cgi?resolution=FIXED&classification=Client%20Software&chfieldto=2015-11-03&query_format=advanced&chfield=resolution&chfieldfrom=2015-09-19&chfieldvalue=FIXED&bug_status=RESOLVED&bug_status=VERIFIED&component=Developer%20Tools&component=Developer%20Tools%3A%203D%20View&component=Developer%20Tools%3A%20Canvas%20Debugger&component=Developer%20Tools%3A%20Console&component=Developer%20Tools%3A%20Debugger&component=Developer%20Tools%3A%20Framework&component=Developer%20Tools%3A%20Graphic%20Commandline%20and%20Toolbar&component=Developer%20Tools%3A%20Inspector&component=Developer%20Tools%3A%20Memory&component=Developer%20Tools%3A%20Netmonitor&component=Developer%20Tools%3A%20Object%20Inspector&component=Developer%20Tools%3A%20Performance%20Tools%20%28Profiler%2FTimeline%29&component=Developer%20Tools%3A%20Responsive%20Mode&component=Developer%20Tools%3A%20Scratchpad&component=Developer%20Tools%3A%20Source%20Editor&component=Developer%20Tools%3A%20Storage%20Inspector&component=Developer%20Tools%3A%20Style%20Editor&component=Developer%20Tools%3A%20User%20Stories&component=Developer%20Tools%3A%20Web%20Audio%20Editor&component=Developer%20Tools%3A%20WebGL%20Shader%20Editor&component=Developer%20Tools%3A%20WebIDE&product=Firefox&list_id=12582678)
 
@@ -33,7 +34,7 @@ l10n:
 
 - 標準外のプロパティ `-moz-math-display` および `-moz-window-shadow` が、ウェブコンテンツで使用できなくなりました ([Firefox bug 1207002](https://bugzil.la/1207002)、[Firefox bug 1211040](https://bugzil.la/1211040)、[Firefox bug 1212607](https://bugzil.la/1212607))。
 - {{cssxref("font-style")}} で、`oblique` と `italic` の両方を使用できる場合は、両者を区別するようになりました ([Firefox bug 543715](https://bugzil.la/543715))。
-- 未対応であるにもかかわらず {{cssxref("@page/marks")}}、{{cssxref("orphans")}}、{{cssxref("page")}}、{{cssxref("size")}}、{{cssxref("widows")}} の各プロパティがパースされ、{{cssxref("@supports")}} で誤って対応済みであると報告していました。この問題を修正してパースしないように、また対応済みとしないようになりました ([Firefox bug 1215702](https://bugzil.la/1215702))。
+- 未対応であるにもかかわらず、{{cssxref("@page/marks", "marks")}}、{{cssxref("orphans")}}、{{cssxref("page")}}、{{cssxref("@page/size", "size")}}、{{cssxref("widows")}} の各プロパティが構文解析され、{{cssxref("@supports")}} で誤って対応済みであると報告していました。この問題を修正し、これらのプロパティを構文解析せず、対応済みとしてもいないようにしました ([Firefox bug 1215702](https://bugzil.la/1215702))。
 - 内部で使用する値 `-moz-mac-unified-toolbar` を、{{cssxref("appearance")}} プロパティで使用できる値から外しました ([Firefox bug 1206468](https://bugzil.la/1206468))。
 - いくつかの `-webkit` 接頭辞付きプロパティおよび値を、ウェブ互換性のために対応しました。設定項目 `layout.css.prefixes.webkit` で制御しており、既定値は `false` です ([Firefox bug 837211](https://bugzil.la/837211))。
   - `-webkit-animation`
@@ -81,8 +82,8 @@ l10n:
 #### 変更点
 
 - グローバルレベルにおける [`let`](/ja/docs/Web/JavaScript/Reference/Statements/let) および [`const`](/ja/docs/Web/JavaScript/Reference/Statements/const) のバインディングを、ES2015 に準拠させました。[Firefox bug 589199](https://bugzil.la/589199) およびブログ記事 ["Breaking changes in let and const in Firefox Nightly 44"](https://blog.mozilla.org/addons/2015/10/14/breaking-changes-let-const-firefox-nightly-44/) をご覧ください。また、`let` が既定でウェブ JavaScript （厳格モードおよび非厳格モード）で使用できるようになり、バージョンのオプトインが不要になりました ([Firefox bug 932517](https://bugzil.la/932517))。
-- [型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays) ({{jsxref("Int8Array", "Int8Array")}} や {{jsxref("ArrayBuffer", "ArrayBuffer")}} など) のコンストラクターを {{jsxref("new")}} 演算子をつけずに関数として呼び出した場合に、ES6 仕様に従って {{jsxref("TypeError")}} が発生するようになりました ([Firefox bug 980945](https://bugzil.la/980945)、[Firefox bug 1214936](https://bugzil.la/1214936))。
-- {{jsxref("RegExp")}} のスティッキーフラグが、ES2015 標準の [anchored sticky regular expressions](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky#anchored_sticky_flag) に従うようになりました ([Firefox bug 773687](https://bugzil.la/773687))。
+- [型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays) ({{jsxref("Int8Array", "Int8Array")}} や {{jsxref("ArrayBuffer", "ArrayBuffer")}} など) のコンストラクターと {{jsxref("ArrayBuffer", "ArrayBuffer")}} コンストラクターを {{jsxref("new")}} 演算子なしで関数として呼び出した場合、ES2015 仕様に従って {{jsxref("TypeError")}} が発生するようになりました ([Firefox bug 980945](https://bugzil.la/980945)、[Firefox bug 1214936](https://bugzil.la/1214936))。
+- {{jsxref("RegExp")}} の sticky フラグが、ES2015 標準の[アンカー付き sticky 正規表現](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky#アンカーになる-sticky-フラグ)に従うようになりました ([Firefox bug 773687](https://bugzil.la/773687))。
 - JavaScript シェル (SpiderMonkey の REPL) の既定 JS バージョンが、ウェブ互換の JS バージョンになりました (JS1.7 以降ではありません) ([Firefox bug 1192329](https://bugzil.la/1192329))。
 
 #### 廃止
@@ -111,7 +112,7 @@ l10n:
 - {{domxref("OffscreenCanvas")}} API の実験的な実装を追加し、レンダリングコンテキスト ([WebGL](/ja/docs/Web/API/WebGL_API) など) が[ウェブワーカー](/ja/docs/Web/API/Web_Workers_API)内で実行することができるようになりました。この実験的な API を使用するには、about:config で `gfx.offscreencanvas.enabled` を `true` に設定してください ([Firefox bug 709490](https://bugzil.la/709490))。この API に含まれるものは以下のとおりです。
   - {{domxref("OffscreenCanvas")}} インターフェイス
   - {{domxref("HTMLCanvasElement.transferControlToOffscreen()")}}
-  - {{domxref("WebGLRenderingContext.commit()")}}
+  - `WebGLRenderingContext.commit()`
   - この API を有効にすると、いくつかの WebGL インターフェイスもワーカーで使用可能になりました。
 
 #### WebGL
@@ -201,16 +202,12 @@ _変更なし。_
 ### JavaScript コードモジュール
 
 - Sqlite.jsm で `LIKE` に対応しました ([Firefox bug 1188760](https://bugzil.la/1188760))。
-- [Snackbars.jsm](/ja/docs/Mozilla/Add-ons/Firefox_for_Android/API/Snackbars.jsm) モジュールを [Android 版 Firefox](/ja/docs/Mozilla/Firefox_for_Android) に追加しました ([Firefox bug 1215026](https://bugzil.la/1215026))。
+- [Snackbars.jsm](https://web.archive.org/web/20160423072423/https://developer.mozilla.org/en-US/Add-ons/Firefox_for_Android/API/Snackbars.jsm)<sup>(英語)</sup> モジュールを [Android 版 Firefox](https://web.archive.org/web/20210518020027/https://developer.mozilla.org/en-US/docs/Mozilla/Firefox_for_Android)<sup>(英語)</sup> に追加しました ([Firefox bug 1215026](https://bugzil.la/1215026))。
 
 ### XPCOM
 
-- `nsIDOMWindow` インターフェイスが空になりました。存在していたアイテムは使用されない、他のインターフェイスに移転、あるいは C++ に限り使用するものになりました。C++ コードから利用できるアイテムは、[nsPIDOMWindow](https://searchfox.org/mozilla-central/source/dom/base/nsPIDOMWindow.h) インターフェイスに存在しています ([Firefox bug 1216401](https://bugzil.la/1216401))。
+- `nsIDOMWindow` インターフェイスが空になりました。存在していたアイテムは使用されない、他のインターフェイスに移動、あるいは C++ に限り使用するものになりました。C++ コードから利用できるアイテムは、[nsPIDOMWindow](https://searchfox.org/firefox-main/source/dom/base/nsPIDOMWindow.h) インターフェイスに存在しています ([Firefox bug 1216401](https://bugzil.la/1216401))。
 
 ### その他
 
-- Firefox 44 での大幅な変更 ([bug 1202902](https://bugzil.la/1202902)) により、[cfx](/ja/docs/Mozilla/Add-ons/SDK/Tools/cfx) でパックしたアドオンが動作しなくなります。再びアドオンが互換性を持つようにするために、[jpm](/ja/docs/Mozilla/Add-ons/SDK/Tools/jpm) を使用してください。 [_cfx_ から _jpm_ への移行ガイド](/ja/docs/Mozilla/Add-ons/SDK/Tools/cfx_to_jpm)を参照してください。
-
-## 過去のバージョン
-
-{{Firefox_for_developers}}
+- Firefox 44 での互換性を破る変更 ([bug 1202902](https://bugzil.la/1202902))により、[cfx](https://web.archive.org/web/20201201072958/https://developer.mozilla.org/en-US/docs/Archive/Add-ons/Add-on_SDK/Tools/cfx)<sup>(英語)</sup>でパックしたアドオンは動作しなくなります。アドオンを再び互換性のあるものにするには、[jpm](https://web.archive.org/web/20210221222338/https://developer.mozilla.org/en-US/docs/Archive/Add-ons/Add-on_SDK/Tools/jpm)<sup>(英語)</sup>を使用してください。[_cfx_ から _jpm_ への移行ガイド](https://web.archive.org/web/20181116093809/https://developer.mozilla.org/en-US/docs/Archive/Add-ons/Add-on_SDK/Tools/cfx_to_jpm)<sup>(英語)</sup>を参照してください。

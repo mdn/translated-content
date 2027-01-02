@@ -41,7 +41,7 @@ Dans cet article, nous allons principalement nous concentrer sur la manipulation
 
 ## Le modèle objet du document (<i lang="en">Document Object Model</i>)
 
-Le document chargé dans chaque onglet de votre navigateur, et donc son contenu, est accessible via un modèle objet du document — <i lang="en">Document Objet Model</i> en anglais, ou DOM. Il s'agit d'une structure arborescente créée par le navigateur et qui permet aux langages de programmation d'accéder facilement à la structure HTML — par exemple, le navigateur lui-même l'utilise pour appliquer différents styles aux éléments correspondants sur la page, tandis qu'un développeur comme vous et moi peut l'utiliser pour manipuler le DOM avec du JavaScript après que la page ait été chargée.
+Le document chargé dans chaque onglet de votre navigateur, et donc son contenu, est accessible par un modèle objet du document — <i lang="en">Document Objet Model</i> en anglais, ou DOM. Il s'agit d'une structure arborescente créée par le navigateur et qui permet aux langages de programmation d'accéder facilement à la structure HTML — par exemple, le navigateur lui-même l'utilise pour appliquer différents styles aux éléments correspondants sur la page, tandis qu'un développeur comme vous et moi peut l'utiliser pour manipuler le DOM avec du JavaScript après que la page ait été chargée.
 
 Nous avons créé une simple page d'exemple, [`dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example.html) ([voir en direct](https://mdn.github.io/learning-area/javascript/apis/document-manipulation/dom-example.html)). Essayez de l'ouvrir dans votre navigateur — c'est une page très simple qui contient un élément [`<section>`](/fr/docs/Web/HTML/Reference/Elements/section), à l'intérieur duquel se trouve une image et un paragraphe avec un lien. Le code source HTML ressemble à ça&nbsp;:
 
@@ -94,11 +94,11 @@ Vous pouvez voir ici que chaque élément et morceau de texte dans le document p
 
 Il est utile de vous familiariser avec ces termes avant de travailler avec le DOM, puisqu'un certain nombre de documentations les utilisent. Vous les avez peut-être déjà rencontrés si vous avez étudié le CSS (par exemple avec sélecteur descendant, sélecteur enfant).
 
-## Apprentissage actif&nbsp;: manipulations basiques du DOM
+## Manipulations simples du DOM
 
 Pour commencer l'apprentissage de la manipulation du DOM, commençons par un exemple concret.
 
-1. Faites une copie locale de la page [`dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example.html) et de l'[image](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dinosaur.png) qui l'accompagne.
+1. Faites une copie locale de la page [`dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example.html) et de [l'image](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dinosaur.png) qui l'accompagne.
 2. Ajoutez un élément `<script></script>` juste avant la balise fermante `</body>`.
 3. Pour manipuler un élément dans le DOM, vous allez d'abord sélectionner cet élément et stocker une référence à cet élément dans une variable. À l'intérieur de votre élément `<script>`, ajoutez la ligne suivante&nbsp;:
 
@@ -263,7 +263,7 @@ Dans les deux prochaines sections, nous verrons un exemple d'utilisation plus co
 > [!NOTE]
 > Vous pouvez trouver la [version finale de `dom-example.html`](https://github.com/mdn/learning-area/blob/main/javascript/apis/document-manipulation/dom-example-manipulated.html) sur GitHub ([le voir en direct aussi](https://mdn.github.io/learning-area/javascript/apis/document-manipulation/dom-example-manipulated.html)).
 
-## Apprentissage actif&nbsp;: une liste de courses dynamique
+## Créer une liste de courses dynamique
 
 Pour clore cet article, nous aimerions vous proposer un petit challenge&nbsp;: nous voulons créer une liste de courses simple qui nous permette d'ajouter des articles à la liste de façon dynamique, le tout grâce à un champ de formulaire et un bouton. Quand vous ajoutez une valeur au champ et appuyez sur le bouton&nbsp;:
 
@@ -271,9 +271,61 @@ Pour clore cet article, nous aimerions vous proposer un petit challenge&nbsp;: n
 - Chaque article de la liste doit avoir un bouton qui, quand on le presse, supprime cet élément de la liste.
 - Le champ doit être vidé et reprendre le focus pour que vous puissiez entrer directement un nouvel article.
 
-La démo terminée doit ressembler à ça&nbsp;:
+La démonstration finale doit ressembler à ce qui suit — essayez-la avant de la construire&nbsp;!
 
-![](shopping-list.png)
+```html hidden live-sample___dynamic-shopping-list
+<h1>Ma liste de courses</h1>
+
+<form>
+  <label for="item">Entrer un nouvel article :</label>
+  <input type="text" name="item" id="item" />
+  <button>Ajouter</button>
+</form>
+
+<ul></ul>
+```
+
+```css hidden live-sample___dynamic-shopping-list
+li {
+  margin-bottom: 10px;
+}
+
+li button {
+  font-size: 12px;
+  margin-left: 20px;
+}
+```
+
+```js hidden live-sample___dynamic-shopping-list
+const list = document.querySelector("ul");
+const input = document.querySelector("input");
+const button = document.querySelector("button");
+
+button.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  const myItem = input.value;
+  input.value = "";
+
+  const listItem = document.createElement("li");
+  const listText = document.createElement("span");
+  const listBtn = document.createElement("button");
+
+  listItem.appendChild(listText);
+  listText.textContent = myItem;
+  listItem.appendChild(listBtn);
+  listBtn.textContent = "Delete";
+  list.appendChild(listItem);
+
+  listBtn.addEventListener("click", () => {
+    list.removeChild(listItem);
+  });
+
+  input.focus();
+});
+```
+
+{{EmbedLiveSample("dynamic-shopping-list", "100%", 300)}}
 
 Pour compléter l'exercice, suivez les étapes ci-dessous, et assurez-vous que votre exemple se comporte comme décrit ci-dessus.
 
@@ -281,7 +333,7 @@ Pour compléter l'exercice, suivez les étapes ci-dessous, et assurez-vous que v
 2. Créez trois variables, contenant des références aux éléments de liste [`<ul>`](/fr/docs/Web/HTML/Reference/Elements/ul), de champ [`<input>`](/fr/docs/Web/HTML/Reference/Elements/input) et de bouton [`<button>`](/fr/docs/Web/HTML/Reference/Elements/button).
 3. Créez une [fonction](/fr/docs/Learn_web_development/Core/Scripting/Functions) qui sera déclenchée lorsqu'on clique sur le bouton.
 4. À l'intérieur du corps de la fonction, commencez par stocker la [valeur actuelle](/fr/docs/Web/API/HTMLInputElement#propriétés) (propriété `value`) du champ dans une variable.
-5. Ensuite, videz le champ en définissant sa valeur comme une chaîne vide — `''`.
+5. Ensuite, videz le champ en définissant sa valeur comme une chaîne de caractères vide — `''`.
 6. Créez trois nouveaux éléments&nbsp;: un élément de liste [`<li>`](/fr/docs/Web/HTML/Reference/Elements/li), un [`<span>`](/fr/docs/Web/HTML/Reference/Elements/span) et un bouton [`<button>`](/fr/docs/Web/HTML/Reference/Elements/button), et stockez-les chacun dans des variables.
 7. Attachez le `<span>` et le `<button>` comme enfants de `<li>`.
 8. Définissez le contenu texte du `<span>` comme égal à la valeur du champ que vous avez récupéré précédemment, et le contenu du bouton à «&nbsp;Supprimer&nbsp;».

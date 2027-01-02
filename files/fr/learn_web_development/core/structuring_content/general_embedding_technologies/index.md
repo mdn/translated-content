@@ -3,7 +3,7 @@ title: Des objets aux cadres intégrés — les technologies d'intégration
 short-title: Technologies d'intégration
 slug: Learn_web_development/Core/Structuring_content/General_embedding_technologies
 l10n:
-  sourceCommit: d50a52075711e21da27bce5ee24f6334b56cf0f3
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 Les développeur·euse·s pensent généralement à intégrer des médias tels que des images, des vidéos et de l'audio dans des pages web. Dans cet article, nous faisons un pas de côté en examinant certains éléments qui permettent d'intégrer une grande variété de types de contenus dans vos pages web&nbsp;: les éléments {{HTMLElement("iframe")}}, {{HTMLElement("embed")}} et {{HTMLElement("object")}}. Ces éléments permettent d'intégrer des ressources externes telles que d'autres pages Web et des fichiers PDF.
@@ -129,7 +129,7 @@ Parfois, il est pertinent d'intégrer du contenu tiers — comme des vidéos You
 
 En plus de la sécurité, vous devez également être attentif·ive aux questions de propriété intellectuelle. La plupart des contenus sont protégés par le droit d'auteur·ice, hors ligne comme en ligne, même ceux auxquels vous ne vous attendez pas (par exemple, la plupart des images sur [Wikimedia Commons <sup>(angl.)</sup>](https://commons.wikimedia.org/wiki/Main_Page)). N'affichez jamais de contenu sur votre page web à moins d'en être propriétaire ou que les propriétaires vous aient donné une autorisation écrite et sans équivoque. Les sanctions pour violation du droit d'auteur·ice sont sévères. Encore une fois, on n'est jamais trop prudent.
 
-Si le contenu est sous licence, vous devez respecter les conditions de la licence. Par exemple, le contenu de MDN est [sous licence CC-BY-SA](/fr/docs/MDN/Writing_guidelines/Attrib_copyright_license#documentation). Cela signifie que vous devez [nous créditer correctement <sup>(angl.)</sup>](https://wiki.creativecommons.org/wiki/Best_practices_for_attribution) lorsque vous citez notre contenu, même si vous y apportez des modifications substantielles.
+Si le contenu est sous licence, vous devez respecter les conditions de la licence. Par exemple, le contenu de MDN est [sous licence CC-BY-SA](/fr/docs/MDN/Writing_guidelines/Attrib_copyright_license#documentation). Cela signifie que vous devez [nous créditer correctement <sup>(angl.)</sup>](https://wiki.creativecommons.org/Best_practices_for_attribution) lorsque vous citez notre contenu, même si vous y apportez des modifications substantielles.
 
 #### Utiliser HTTPS
 

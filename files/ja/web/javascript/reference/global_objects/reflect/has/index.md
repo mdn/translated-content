@@ -3,7 +3,7 @@ title: Reflect.has()
 short-title: has()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/has
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Reflect.has()`** は静的メソッドで、[`in`](/ja/docs/Web/JavaScript/Reference/Operators/in) 演算子と似ていますが、関数として存在します。
@@ -49,7 +49,7 @@ Reflect.has(target, propertyKey)
 
 ## 解説
 
-`Reflect.has()` は、オブジェクトにプロパティが存在するかどうかを調べる反射的意味づけを提供します。つまり、`Reflect.has(target, propertyKey)` は意味づけ的に次のものと同等です。
+`Reflect.has()` は、オブジェクトにプロパティが存在するかどうかを調べるリフレクション機能を提供します。つまり、`Reflect.has(target, propertyKey)` は意味的に次と等価です。
 
 ```js
 propertyKey in target;
@@ -68,7 +68,7 @@ Reflect.has({ x: 0 }, "y"); // false
 // プロトタイプチェーンのプロパティがあるため、true が返る
 Reflect.has({ x: 0 }, "toString");
 
-// Proxy with .has() handler method
+// .has() ハンドラーメソッドを持つ Proxy
 obj = new Proxy(
   {},
   {
@@ -87,7 +87,7 @@ Reflect.has(obj, "dormitory"); // false
 const a = { foo: 123 };
 const b = { __proto__: a };
 const c = { __proto__: b };
-// The prototype chain is: c -> b -> a
+// プロトタイプチェーンは c -> b -> a
 Reflect.has(c, "foo"); // true
 ```
 
@@ -101,7 +101,7 @@ Reflect.has(c, "foo"); // true
 
 ## 関連情報
 
-- [`Reflect.has` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-reflect)
+- [`Reflect.has` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - [`in`](/ja/docs/Web/JavaScript/Reference/Operators/in)
 - [`handler.has()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/has)

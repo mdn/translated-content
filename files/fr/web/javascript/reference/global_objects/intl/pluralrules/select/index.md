@@ -33,7 +33,7 @@ select(number)
 ### Paramètres
 
 - `number`
-  - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}) ou chaîne de caractères pour obtenir une règle de pluriel. Les chaînes de caractères sont analysées de la même manière que dans la [conversion de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique), sauf que `select()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
+  - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}) ou chaîne de caractères pour obtenir une règle de pluriel. Les chaînes de caractères sont analysées de la même manière que dans la [conversion de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), sauf que `select()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
 
 ### Valeur de retour
 

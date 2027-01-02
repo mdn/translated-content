@@ -52,7 +52,7 @@ function validate(inputID) {
 }
 ```
 
-Il est essentiel de définir le message comme une chaîne vide s'il n'y a pas d'erreur. Tant que le message d'erreur n'est pas vide, le formulaire ne passera pas la validation et ne sera pas soumis.
+Il est essentiel de définir le message comme une chaîne de caractères vide s'il n'y a pas d'erreur. Tant que le message d'erreur n'est pas vide, le formulaire ne passera pas la validation et ne sera pas soumis.
 
 ## Spécifications
 

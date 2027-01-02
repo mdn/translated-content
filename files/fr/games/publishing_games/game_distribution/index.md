@@ -86,7 +86,7 @@ Si vous souhaitez obtenir plus d'informations sur les différents types de bouti
 
 ### Les boutiques de jeux pour ordinateur
 
-Afin d'élargir votre audience, vous pouvez également viser l'écosystème des jeux pour ordinateur avec vos jeux en HTML - gardez toutefois à l'esprit tous les jeux de catégorie AAA qui captent la majeure partie du marché, et demandez vous bien si cela correspond à votre stratégie ou non. Pour faire les choses proprement sur ordinateur, vous devez apporter un support aux trois systèmes d'exploitation: Windows, Mac OS et Linux. La plus grosse plateforme en ligne de distribution de jeux est de loin [Steam](https://steamcommunity.com/) — les développeur·euse·s indépendant·e·s peuvent intégrer Steam avec le programme [Steam Direct <sup>(angl.)</sup>](https://partner.steamgames.com/steamdirect). Rappelez-vous que vous devez gérer les problématiques multi-plateformes vous-même en téléversant des versions différentes pour chaque plateforme.
+Afin d'élargir votre audience, vous pouvez également viser l'écosystème des jeux pour ordinateur avec vos jeux en HTML - gardez toutefois à l'esprit tous les jeux de catégorie AAA qui captent la majeure partie du marché, et demandez vous bien si cela correspond à votre stratégie ou non. Pour faire les choses proprement sur ordinateur, vous devez apporter un support aux trois systèmes d'exploitation&nbsp;: Windows, Mac OS et Linux. La plus grosse plateforme en ligne de distribution de jeux est de loin [Steam](https://steamcommunity.com/) — les développeur·euse·s indépendant·e·s peuvent intégrer Steam avec le programme [Steam Direct <sup>(angl.)</sup>](https://partner.steamgames.com/steamdirect). Rappelez-vous que vous devez gérer les problématiques multi-plateformes vous-même en téléversant des versions différentes pour chaque plateforme.
 
 Au-delà de Steam, il existe des initiatives qui font beaucoup parler d'elles, comme [Humble Bundle](https://www.humblebundle.com/), où les jeux indépendants les plus populaires sont présentés à une audience plus large. Mais voyez-le plutôt comme une excellente opportunité de se faire connaître que de gagner beaucoup d'argent, car le prix que l'on paie pour des jeux dans un lot est généralement assez faible.
 
@@ -96,9 +96,9 @@ Le web est le premier et le meilleur choix pour les jeux HTML, mais si vous souh
 
 ### Outils disponibles
 
-Il existe toute une variété d'outils, à choisir en fonction de vos compétences, de vos cadriciels favoris ou des plateformes que vous visez. Tout l'enjeu consiste à choisir le meilleur outil pour réaliser la tâche que vous souhaitez réaliser.
+Il existe toute une variété d'outils, à choisir en fonction de vos compétences, de vos cadriciels (<i lang="en">fameworks</i> en anglais) favoris ou des plateformes que vous visez. Tout l'enjeu consiste à choisir le meilleur outil pour réaliser la tâche que vous souhaitez réaliser.
 
-- [Ejecta <sup>(angl.)</sup>](https://impactjs.com/ejecta) — un outil conçu spécifiquement pour packager les jeux créés avec le cadriciel [ImpactJS <sup>(angl.)</sup>](https://impactjs.com/) pour iOS, par ailleurs développé par le créateur d'ImpactJS. L'outil propose une intégration fluide avec ImpactJS, mais ne supporte qu'un cadriciel et app store.
+- [Ejecta <sup>(angl.)</sup>](https://impactjs.com/ejecta) — un outil conçu spécifiquement pour packager les jeux créés avec le cadriciel [ImpactJS <sup>(angl.)</sup>](https://impactjs.com/) pour iOS, par ailleurs développé par le créateur d'ImpactJS. L'outil propose une intégration fluide avec ImpactJS, mais ne supporte qu'un cadriciel et magasin d'applications.
 - [NW.js <sup>(angl.)</sup>](https://nwjs.io/) — anciennement connu sous le nom de Node-Webkit, c'est la solution à privilégier lorsqu'on souhaite construire des jeux d'ordinateur qui fonctionnent sur Windows, Mac et Linux. Les distributions sont empaquetées grâce au moteur WebKit afin d'offrir un rendu sur n'importe quelle plateforme.
 
 Parmi les autres outils existants, on peut citer&nbsp;:

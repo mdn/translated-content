@@ -18,7 +18,7 @@ L'interface {{domxref("VideoTrack")}} représente une seule piste vidéo d'un é
 - {{domxref("VideoTrack.label", "label")}} {{ReadOnlyInline}}
   - : Un {{jsxref("String")}} fournissant une étiquette lisible par l'homme pour la piste. Par exemple, une piste dont le `type` est `"signe"` peut avoir l'`étiquette` `"Une interprétation en langue des signes"`. Cette chaîne est vide si aucune étiquette n'est fournie.
 - {{domxref("VideoTrack.language", "language")}} {{ReadOnlyInline}}
-  - : Un {{jsxref("String")}} spécifiant la langue principale de la piste vidéo, ou une chaîne vide si elle est inconnue. La langue est spécifié en tant que code de langue BCP 47 ({{RFC(5646)}}), tel que `"en-US"` ou `"pt-BR"`.
+  - : Un {{jsxref("String")}} spécifiant la langue principale de la piste vidéo, ou une chaîne de caractères vide si elle est inconnue. La langue est spécifié en tant que code de langue BCP 47 ({{RFC(5646)}}), tel que `"en-US"` ou `"pt-BR"`.
 - {{domxref("VideoTrack.sourceBuffer", "sourceBuffer")}} {{ReadOnlyInline}}
   - : Le {{domxref("SourceBuffer")}} qui a créé la piste. Renvoie null si la piste n'a pas été créée par un {{domxref("SourceBuffer")}} ou le {{domxref("SourceBuffer")}} a été supprimé de l'attribut {{domxref("MediaSource.sourceBuffers")}} de sa source média parent.
 

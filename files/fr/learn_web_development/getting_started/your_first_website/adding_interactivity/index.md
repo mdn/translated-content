@@ -229,7 +229,7 @@ Nous allons maintenant modifier le titre de la page pour afficher un message de 
 
 ## Un nom d'utilisateur null ?
 
-Lorsque vous exécutez l'exemple et que la boîte de dialogue vous invite à saisir votre nom, essayez d'appuyer sur le bouton _Annuler_. Vous devez obtenir un titre affichant _Mozilla est génial, null_. Cela se produit parce que la valeur est définie sur [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) lorsque vous annulez la saisie. En JavaScript, _null_ est une valeur spéciale qui représente l'absence de valeur.
+Lorsque vous exécutez l'exemple et que la boîte de dialogue vous invite à saisir votre nom, essayez d'appuyer sur le bouton _Annuler_. Vous devez obtenir un titre affichant _Mozilla est génial, null_. Cela se produit parce que la valeur est définie sur {{JSxRef("null")}} lorsque vous annulez la saisie. En JavaScript, _null_ est une valeur spéciale qui représente l'absence de valeur.
 
 Essayez aussi de cliquer sur _OK_ sans saisir de nom. Vous devez obtenir un titre affichant _Mozilla est génial_, car vous avez défini `monNom` sur une chaîne de caractères vide.
 

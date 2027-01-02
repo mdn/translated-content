@@ -2,9 +2,8 @@
 title: "ARIA : rôle article"
 short-title: article
 slug: Web/Accessibility/ARIA/Reference/Roles/article_role
-original_slug: Web/Accessibility/ARIA/Roles/article_role
 l10n:
-  sourceCommit: a84b606ffd77c40a7306be6c932a74ab9ce6ab96
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `article` indique qu'une section d'une page peut tout à fait être autonome sur sa propre page, sur un document ou un site web donné. Il est généralement associé au contenu relatif comme les commentaires, les messages sur un forum, les articles d'un journal ou plus généralement pour des éléments regroupés à plusieurs sur une même page.
@@ -19,7 +18,7 @@ Le rôle `article` indique qu'une section d'une page peut tout à fait être aut
 <div role="article">...</div>
 ```
 
-Dans l'exemple qui précède, on a deux articles côte à côte sur une même page qui pourraient partager la même structure et être liés l'un à l'autre.
+Dans l'exemple qui précède, on a deux articles côte à côte sur une même page qui peuvent partager la même structure et être liés l'un à l'autre.
 
 > [!NOTE]
 > Plutôt qu'un élément `<div>` avec un rôle `article`, on utilise plutôt un élément {{HTMLElement("article")}}. **On privilégie toujours les éléments natifs s'ils sont disponibles.**
@@ -71,6 +70,10 @@ Ce rôle ne prend pas en charge d'interactions au clavier particulières.
 > [!NOTE]
 > **On privilégie toujours les éléments natifs s'ils sont disponibles.** À la place d'un élément `<div>` avec le rôle `article`, on doit utiliser un élément `<article>`.
 
+## Ordre de précédence
+
+Ce rôle correspond à l'élément {{HTMLElement("article")}} en HTML et, si possible, c'est cet élément qui doit être utilisé. Ce rôle ne requiert pas la présence de rôles spécifiques parmi les éléments enfants. Il s'agit du seul rôle autorisé pour un enfant direct d'un élément ayant le rôle [`feed`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/feed_role).
+
 ## Exemples
 
 Voir [l'exemple d'affichage de recommandations de restaurants <sup>(angl.)</sup>](https://www.w3.org/TR/wai-aria-practices-1.1/examples/feed/feedDisplay.html) ainsi que [la documentation associée <sup>(angl.)</sup>](https://www.w3.org/WAI/ARIA/apg/patterns/feed/examples/feed/), tirés des bonnes pratiques WAI-ARIA 1.1 pour les flux.
@@ -78,10 +81,6 @@ Voir [l'exemple d'affichage de recommandations de restaurants <sup>(angl.)</sup>
 ## Spécifications
 
 {{Specifications}}
-
-## Ordre de précédence
-
-Ce rôle correspond à l'élément {{HTMLElement("article")}} en HTML et, si possible, c'est cet élément qui doit être utilisé. Ce rôle ne requiert pas la présence de rôles spécifiques parmi les éléments enfants. Il s'agit du seul rôle autorisé pour un enfant direct d'un élément ayant le rôle [`feed`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/feed_role).
 
 ## Voir aussi
 

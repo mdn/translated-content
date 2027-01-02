@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`value`** de l'interface {{DOMxRef("HTMLButtonElement")}} représente la valeur de l'élément {{HTMLElement("button")}} sous forme de chaîne de caractères, ou la chaîne vide si aucune valeur n'est définie. Elle reflète l'attribut [`value`](/fr/docs/Web/HTML/Reference/Elements/button#value) de l'élément.
+La propriété **`value`** de l'interface {{DOMxRef("HTMLButtonElement")}} représente la valeur de l'élément {{HTMLElement("button")}} sous forme de chaîne de caractères, ou la chaîne de caractères vide si aucune valeur n'est définie. Elle reflète l'attribut [`value`](/fr/docs/Web/HTML/Reference/Elements/button#value) de l'élément.
 
 ## Valeur
 

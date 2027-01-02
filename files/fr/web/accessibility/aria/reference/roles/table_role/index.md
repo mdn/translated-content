@@ -3,7 +3,7 @@ title: "ARIA : rôle table"
 short-title: table
 slug: Web/Accessibility/ARIA/Reference/Roles/table_role
 l10n:
-  sourceCommit: 705109e85b6c5a9142260c58a617ef295b3b1316
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `table` identifie l'élément comme une structure de tableau non interactive contenant des données organisées en rangées et colonnes, similaire à l'élément HTML natif {{HTMLElement("table")}}.
@@ -88,6 +88,10 @@ Aucune. Pour les colonnes triables, voir le rôle ARIA [columnheader](/fr/docs/W
 > [!NOTE]
 > La première règle d'utilisation d'ARIA est&nbsp;: si vous pouvez utiliser une fonctionnalité native avec la sémantique et le comportement requis déjà intégrés, au lieu de détourner un élément et **d'ajouter** un rôle, un état ou une propriété ARIA pour le rendre accessible, faites-le. Utilisez l'élément HTML {{HTMLElement("table")}} plutôt que le rôle ARIA table chaque fois que possible.
 
+## Bonnes pratiques
+
+Utilisez uniquement {{HTMLElement("table")}}, {{HTMLElement("tbody")}}, {{HTMLElement("thead")}}, {{HTMLElement("tr")}}, {{HTMLElement("th")}}, {{HTMLElement("td")}}, etc., pour la structure des tableaux de données. Vous pouvez ajouter ces rôles ARIA pour garantir l'accessibilité si la sémantique native du tableau est supprimée, par exemple avec du CSS. Un cas d'usage pertinent du rôle ARIA table est lorsque la propriété CSS display remplace la sémantique native d'un tableau, comme avec `display: grid`. Dans ce cas, vous pouvez utiliser les rôles ARIA table pour rétablir la sémantique.
+
 ## Exemples
 
 ```html
@@ -127,10 +131,6 @@ Aucune. Pour les colonnes triables, voir le rôle ARIA [columnheader](/fr/docs/W
 ```
 
 Ce qui précède est un extrait d'un tableau. Bien que le tableau complet comporte 81 entrées, comme indiqué par la propriété [`aria-rowcount`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowcount), seules quatre sont actuellement visibles. Les colonnes sont triables, mais ne sont pas triées actuellement, comme indiqué par la propriété [`aria-sort`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-sort) sur les en-têtes de colonne.
-
-## Bonnes pratiques
-
-Utilisez uniquement {{HTMLElement("table")}}, {{HTMLElement("tbody")}}, {{HTMLElement("thead")}}, {{HTMLElement("tr")}}, {{HTMLElement("th")}}, {{HTMLElement("td")}}, etc., pour la structure des tableaux de données. Vous pouvez ajouter ces rôles ARIA pour garantir l'accessibilité si la sémantique native du tableau est supprimée, par exemple avec du CSS. Un cas d'usage pertinent du rôle ARIA table est lorsque la propriété CSS display remplace la sémantique native d'un tableau, comme avec `display: grid`. Dans ce cas, vous pouvez utiliser les rôles ARIA table pour rétablir la sémantique.
 
 ## Spécifications
 

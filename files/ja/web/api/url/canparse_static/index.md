@@ -3,14 +3,14 @@ title: "URL: canParse() 静的メソッド"
 short-title: canParse()
 slug: Web/API/URL/canParse_static
 l10n:
-  sourceCommit: 7c7a078585a36eef960de1d93d28b20691486b99
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{ApiRef("URL API")}}
+{{APIRef("URL API")}} {{AvailableInWorkers}}
 
 **`URL.canParse()`** は {{domxref("URL")}} の静的メソッドで、絶対 URL、またはベース URL と結合した相対 URL が解析可能で有効かどうかを示す論理値を返します。
 
-これは `URL` を [try...catch](/ja/docs/Web/JavaScript/Reference/Statements/try...catch) ブロック内で組み立てるための高速で簡単な代替手段です。
+これは、`URL` を [try...catch](/ja/docs/Web/JavaScript/Reference/Statements/try...catch) ブロック内で組み立てるための高速で簡単な代替手段です。
 これは [`URL()` コンストラクター](/ja/docs/Web/API/URL/URL)が成功するのと同じ値に対しては `true` を返し、コンストラクターが例外を発生させる値に対しては `false` を返します。
 
 ## 構文
@@ -108,4 +108,4 @@ if ("canParse" in URL) {
 ## 関連情報
 
 - {{domxref("URL.URL", "URL()")}}
-- [`URL.canParse()` のポリフィル](https://github.com/zloirock/core-js#url-and-urlsearchparams)が [`core-js`](https://github.com/zloirock/core-js) で利用できます
+- [`URL.canParse()` のポリフィル](https://core-js.io/docs/features/web-standards/url)<sup>(英語)</sup>が [`core-js`](https://core-js.io/) で利用できます

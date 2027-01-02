@@ -3,7 +3,7 @@ title: Date.prototype.setYear()
 short-title: setYear()
 slug: Web/JavaScript/Reference/Global_Objects/Date/setYear
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 98972b1f827b7374e28aee591a73044ffd8fb758
 ---
 
 **`setYear()`** は {{jsxref("Date")}} インスタンスのメソッドで、現地時間に基づき、指定された日時の「年」を変更します。
@@ -39,7 +39,7 @@ setYear(yearValue)
 
 ### setYear() の使用
 
-最初の 2 行は「年」を 1996 に設定します。3 行目は、「年」を 2000 に設定します。
+最初の 2 回の `setYear()` 呼び出しは「年」を 1996 に設定します。3 回目は「年」を 2000 に設定します。
 
 ```js
 const theBigDay = new Date();

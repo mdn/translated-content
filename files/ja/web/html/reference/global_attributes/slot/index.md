@@ -1,9 +1,9 @@
 ---
-title: HTML slot グローバル属性
+title: "`slot` グローバル属性"
 short-title: slot
 slug: Web/HTML/Reference/Global_attributes/slot
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`slot`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、[シャドウ DOM](/ja/docs/Web/API/Web_components/Using_shadow_DOM) のシャドウツリー内にあるスロットを、ある要素に割り当てます。 `slot` 属性をもつ要素には、 {{HTMLElement("slot")}} 要素に [`name`](/ja/docs/Web/HTML/Reference/Elements/slot#name) 属性の値を指定することで生成されたスロットの値がその `slot` 属性の値と一致する生成されたスロットに割り当てられます。

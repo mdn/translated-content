@@ -218,7 +218,7 @@ body {
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("Localization", "Localisation")}}
+- L'entrée du glossaire {{Glossary("Localization", "Localisation")}}
 - Un élément HTML connexe&nbsp;: {{HTMLElement("bdo")}}
 - Les propriétés CSS {{CSSxRef("direction")}} et {{CSSxRef("unicode-bidi")}}
 - [Le balisage en incise et texte bidirectionnel en HTML (W3C) <sup>(angl.)</sup>](https://www.w3.org/International/articles/inline-bidi-markup/)

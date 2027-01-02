@@ -3,7 +3,7 @@ title: Symbol.asyncDispose
 short-title: asyncDispose
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/asyncDispose
 l10n:
-  sourceCommit: 5d6f5187d1c657edec7e735d3cc5ad36907e2030
+  sourceCommit: 46bc51a679f027efc49508a449f7539ee1adca22
 ---
 
 **`Symbol.asyncDispose`** は静的データプロパティであり、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.asyncDispose` を表します。 {{jsxref("Statements/await_using", "await using")}} 宣言は、変数の初期化子において、変数がスコープ外になった際に呼び出すメソッドとしてこのシンボルを検索します。
@@ -41,11 +41,11 @@ class Disposable {
 
   async [Symbol.asyncDispose]() {
     await this.#fileHandle.close();
-    this.disposed = true;
+    this.#disposed = true;
   }
 
   get isDisposed() {
-    return this.disposed;
+    return this.#disposed;
   }
 }
 
@@ -67,7 +67,7 @@ console.log(resource.isDisposed); // true
 
 ## 関連情報
 
-- [`Symbol.asyncDispose` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#explicit-resource-management)
+- [`Symbol.asyncDispose` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("Symbol.dispose")}}
 - {{jsxref("Statements/await_using", "await using")}}

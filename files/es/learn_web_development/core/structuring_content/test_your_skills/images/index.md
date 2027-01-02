@@ -1,69 +1,173 @@
 ---
 title: "Pon a prueba tus habilidades: imágenes HTML"
+short-title: "Prueba: Imágenes"
 slug: Learn_web_development/Core/Structuring_content/Test_your_skills/Images
-original_slug: Learn_web_development/Core/Structuring_content/HTML_images/Test_your_skills:_HTML_images
 l10n:
-  sourceCommit: 8e2641ebe076ab89299c77a51ece882de4ba5efb
+  sourceCommit: 2066cc916dfdcbb782340bf0ce562b230e947cba
 ---
 
-{{learnsidebar}}
+{{PreviousMenuNext("Learn_web_development/Core/Structuring_content/HTML_images", "Learn_web_development/Core/Structuring_content/HTML_video_and_audio", "Learn_web_development/Core/Structuring_content")}}
 
-El objetivo de esta prueba de habilidad es evaluar tu entendimiento sobre las [imágenes y como incrustarlas en HTML](/es/docs/Learn_web_development/Core/Structuring_content/HTML_images).
+El objetivo de esta prueba de habilidades es ayudarte a evaluar si entiendes las [imágenes y cómo incrustarlas en HTML](/es/docs/Learn_web_development/Core/Structuring_content/HTML_images).
 
 > [!NOTE]
-> Puedes experimentar tus soluciones en los editores interactivos de abajo. No obstante, sería de gran ayuda que descargues el código y que usaras una herramienta en línea como [CodePen](https://codepen.io/), [jsFiddle](https://jsfiddle.net/), o [Glitch](https://glitch.com/) para trabajar en las actividades.
->
-> Si te quedas atorado, puedes pedirnos ayuda — visita la sección de [Evaluación o ayuda adicional](#assessment_or_further_help) al final de esta página.
+> Para obtener ayuda, lee nuestra guía de uso de [Pon a prueba tus habilidades](/es/docs/Learn_web_development). También puedes contactarnos a través de uno de nuestros [canales de comunicación](/es/docs/MDN/Community/Communication_channels).
 
-## Actividad 1
+## Imágenes 1
 
-En esta tarea, te pedimos que incrustes una imagen simple de unos arándanos en la página. Para esto necesitas:
+En esta tarea, queremos que incrustes en la página una imagen de unos arándanos.
 
-- Agregar la dirección de la imagen en el atributo más indicado para incrustar la imagen en la página. La imagen se llama `blueberries.jpg`, y se encuentra en una carpeta que está dentro de la carpeta `images`.
-- Agregar texto alternativo en el atributo más indicado para describir la imagen, para las personas que no pueden verla.
-- Dale al elemento `<img>` el `width` (ancho) y `height` (alto) apropiado para que se muestre en la relación de aspecto correcta, y se reserve el suficiente espacio en la página para mostrarla. El tamaño intrínseco de la imagen es 615 x 419 pixeles.
+Para completar la tarea:
 
-Prueba a actualizar este ejemplo vivo de código para recrear el ejemplo finalizado.
+1. Añade la ruta de la imagen en el atributo adecuado para incrustarla en la página. La imagen se llama `blueberries.jpg` y está disponible en la ruta `https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/blueberries.jpg?raw=true`.
+2. Añade un texto alternativo en el atributo adecuado para describir la imagen a las personas que no pueden verla.
+3. Dale al elemento `<img>` un atributo `width` de `400` y un atributo `height` adecuado para que se muestre con la {{glossary("aspect ratio", "relación de aspecto")}} correcta y no provoque un nuevo renderizado al cargarse. El {{glossary("intrinsic size", "tamaño intrínseco")}} de la imagen es de 615 x 419 píxeles.
 
-{{EmbedGHLiveSample("learning-area/html/multimedia-and-embedding/tasks/images/images1.html", '100%', 700)}}
+El punto de partida de la tarea se ve así:
 
-> [!CALLOUT]
->
-> [Descarga el punto inicial para esta actividad](https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/images1-download.html) para trabajar desde tu propio editor o en un editor en línea.
+{{ EmbedLiveSample('images-1', "100%", 200) }}
 
-## Actividad 2
+Este es el código de este punto de partida:
 
-En esta tarea, actualmente ya tienes una imagen con todas sus características, pero nos gustaría que agregaras una etiqueta flotante que aparece cuando pasas el ratón por encima. Deberías colocar la información más apropiada en dicha etiqueta.
+```html live-sample___images-1
+<h1>Inserción básica de imagen</h1>
 
-Intenta actualizar el siguiente código vivo para recrear el ejemplo finalizado:
+<img />
 
-{{EmbedGHLiveSample("learning-area/html/multimedia-and-embedding/tasks/images/images2.html", '100%', 1000)}}
+<p>Deberías ver una foto de unos arándanos arriba.</p>
+```
 
-> [!CALLOUT]
->
-> [Descarga el punto inicial para esta actividad](https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/images2-download.html) para trabajar desde tu propio editor o en un editor en línea.
+<!-- Código CSS compartido/de configuración -->
 
-## Actividad 3
+```css hidden live-sample___images-1 live-sample___images-2 live-sample___images-3 live-sample___images-1-finished live-sample___images-2-finished live-sample___images-3-finished
+body {
+  background-color: white;
+  color: #333333;
+  font:
+    1em / 1.4 "Helvetica Neue",
+    "Helvetica",
+    "Arial",
+    sans-serif;
+  padding: 1em;
+  margin: 0;
+}
 
-En esta actividad, se te proporciona una imagen con todas sus características así como un texto descriptivo. Lo que debes hacer es agregar elementos que asocien a la imagen con la descripción.
+* {
+  box-sizing: border-box;
+}
 
-Intenta actualizar el siguiente código vivo para recrear el ejemplo finalizado:
+img {
+  border: 1px solid black;
+}
+```
 
-{{EmbedGHLiveSample("learning-area/html/multimedia-and-embedding/tasks/images/images3.html", '100%', 1000)}}
+El contenido actualizado debería verse así:
 
-> [!CALLOUT]
->
-> [Descarga el punto inicial para esta actividad](https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/images3-download.html) para trabajar desde tu propio editor o en un editor en línea.
+{{ EmbedLiveSample('images-1-finished', "100%", 460) }}
 
-## Evaluación o ayuda adicional
+<details>
+<summary>Haz clic aquí para ver la solución</summary>
 
-Puedes practicar estos ejemplos en los editores interactivos mencionados anteriormente.
+Tu HTML terminado debería verse así:
 
-Si deseas que tu trabajo sea asesorado o estás atorado y necesitas ayuda:
+```html-nolint live-sample___images-1-finished
+<h1>Inserción básica de imagen</h1>
 
-1. Pon tu trabajo en un editor en línea que se pueda compartir, como [CodePen](https://codepen.io/), [jsFiddle](https://jsfiddle.net/), o [Glitch](https://glitch.com/). Puedes escribir el código por tu cuenta o usar los archivos iniciales que se proporcionan en las secciones de arriba.
-2. Escribe una publicación en la que pides asesoría y/o ayuda en el [foro de Discourse de MDN en la categoría de aprendizaje](https://discourse.mozilla.org/c/mdn/learn/250). Tu publicación debe incluir:
-   - Un texto descriptivo, como "Necesito asesoría para la prueba de habilidad de imágenes en HTML, actividad 1"
-   - Detalles de lo que ya has intentado y lo que quieres que nosotros hagamos; por ejemplo, dinos si estás atorado y necesitas ayuda o quieres una evaluación.
-   - Un enlace al ejemplo en el cual necesitas ayuda o requieres evaluación, en un editor en línea (como se mencionó en el paso 1 arriba). Esta es una buena práctica a adoptar, puesto que es muy difícil ayudar a alguien con un problema de código si no puedes ver su código.
-   - Un enlace a la página de la actividad o evaluación en cuestión, de esta manera podemos encontrar la pregunta en la que necesitas ayuda.
+<img src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/blueberries.jpg?raw=true"
+     alt="arándanos" width="400" height="273" />
+
+<p>Deberías ver una foto de unos arándanos arriba.</p>
+```
+
+Calculamos el valor correcto de `height` con el cálculo 400 x 419/615.
+
+</details>
+
+## Imágenes 2
+
+En esta tarea ya tienes una imagen con todas sus características, pero queremos que añadas una información sobre herramientas (_tooltip_) que aparezca al pasar el ratón por encima de la imagen. Deberías poner en ella información adecuada.
+
+El punto de partida de la tarea se ve así:
+
+{{ EmbedLiveSample('images-2', "100%", 600) }}
+
+Este es el código de este punto de partida:
+
+```html live-sample___images-2
+<h1>Título básico de imagen</h1>
+
+<img
+  src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/larch.jpg?raw=true"
+  alt="Varios árboles altos de hoja perenne llamados alerces" />
+```
+
+No incluimos el contenido terminado de esta tarea, porque se ve igual que el punto de partida.
+
+<details>
+<summary>Haz clic aquí para ver la solución</summary>
+
+Tu HTML terminado debería verse así:
+
+```html-nolint live-sample___images-2-finished
+<h1>Título básico de imagen</h1>
+
+<img
+  src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/larch.jpg?raw=true"
+  alt="Varios árboles altos de hoja perenne llamados alerces"
+  title="Y ahora, el número 1: el alerce" />
+```
+
+</details>
+
+## Imágenes 3
+
+En esta tarea se te proporcionan una imagen con todas sus características y un texto de pie de imagen. Lo que tienes que hacer es añadir elementos que asocien la imagen con el pie de imagen.
+
+El punto de partida de la tarea se ve así:
+
+{{ EmbedLiveSample('images-3', "100%", 600) }}
+
+Este es el código de este punto de partida:
+
+```html live-sample___images-3
+<h1>Imagen y pie de imagen</h1>
+
+<img
+  src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/firefox.png?raw=true"
+  alt="Un zorro abstracto en llamas envolviendo una esfera azul"
+  width="446"
+  height="460" />
+El logotipo de Firefox de 2019
+```
+
+```css hidden live-sample___images-3 live-sample___images-3-finished
+figcaption {
+  font-style: italic;
+}
+```
+
+El contenido actualizado debería verse así:
+
+{{ EmbedLiveSample('images-3-finished', "100%", 640) }}
+
+<details>
+<summary>Haz clic aquí para ver la solución</summary>
+
+Tu HTML terminado debería verse así:
+
+```html live-sample___images-3-finished
+<h1>Imagen y pie de imagen</h1>
+
+<figure>
+  <img
+    src="https://github.com/mdn/learning-area/blob/main/html/multimedia-and-embedding/tasks/images/firefox.png?raw=true"
+    alt="Un zorro abstracto en llamas envolviendo una esfera azul"
+    width="446"
+    height="460" />
+  <figcaption>El logotipo de Firefox de 2019</figcaption>
+</figure>
+```
+
+</details>
+
+{{PreviousMenuNext("Learn_web_development/Core/Structuring_content/HTML_images", "Learn_web_development/Core/Structuring_content/HTML_video_and_audio", "Learn_web_development/Core/Structuring_content")}}

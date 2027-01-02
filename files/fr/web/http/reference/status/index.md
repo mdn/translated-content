@@ -2,7 +2,7 @@
 title: Codes de statut de réponse HTTP
 slug: Web/HTTP/Reference/Status
 l10n:
-  sourceCommit: a4c63d2855b2f557e7d1ee821dee65011d569a41
+  sourceCommit: 77bc3cd58bad9a95a48ed5aff36c32f25448d590
 ---
 
 Les codes de statut de réponse HTTP indiquent si une requête [HTTP](/fr/docs/Web/HTTP) a été exécutée avec succès ou non. Les réponses sont regroupées en cinq classes&nbsp;:

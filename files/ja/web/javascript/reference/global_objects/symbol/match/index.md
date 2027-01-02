@@ -3,7 +3,7 @@ title: Symbol.match
 short-title: match
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/match
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Symbol.match`** は静的データプロパティで、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.match` を表します。{{jsxref("String.prototype.match()")}} メソッドは第 1 引数に対して、入力文字列と現在のオブジェクトとの照合に使われるメソッドを、このシンボルで探します。このシンボルは、オブジェクトが[正規表現として扱われる](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes)べきかどうかを決定するためにも使用されます。
@@ -15,16 +15,16 @@ l10n:
 ```js interactive-example
 const regexp = /foo/;
 // console.log('/foo/'.startsWith(regexp));
-// 予想される結果 (Chrome): Error: First argument to String.prototype.startsWith must not be a regular expression
-// 予想される結果 (Firefox): Error: Invalid type: first can't be a Regular Expression
-// 予想される結果 (Safari): Error: Argument to String.prototype.startsWith cannot be a RegExp
+// 予想される結果 (Chrome): TypeError: First argument to String.prototype.startsWith must not be a regular expression
+// 予想される結果 (Firefox): TypeError: Invalid type: first can't be a Regular Expression
+// 予想される結果 (Safari): TypeError: Argument to String.prototype.startsWith cannot be a RegExp
 
 regexp[Symbol.match] = false;
 
 console.log("/foo/".startsWith(regexp));
 // 予想される結果: true
 
-console.log("/baz/".endsWith(regexp1));
+console.log("/baz/".endsWith(regexp));
 // 予想される結果: false
 ```
 
@@ -70,7 +70,7 @@ re[Symbol.match] = false;
 
 ## 関連情報
 
-- [`Symbol.match` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
+- [`Symbol.match` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - {{jsxref("Symbol.matchAll")}}
 - {{jsxref("Symbol.replace")}}
 - {{jsxref("Symbol.search")}}

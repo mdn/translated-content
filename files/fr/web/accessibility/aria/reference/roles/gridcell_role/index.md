@@ -3,7 +3,7 @@ title: "ARIA : rôle gridcell"
 short-title: gridcell
 slug: Web/Accessibility/ARIA/Reference/Roles/gridcell_role
 l10n:
-  sourceCommit: 7d55f113b5a05afe6ada6bb9b76bd3b0458f077d
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `gridcell` est utilisé pour créer une cellule dans une [grille](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/grid_role) ou un [arbre de grille](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/treegrid_role). Il est destiné à imiter la fonctionnalité de l'élément HTML {{HTMLElement("td")}} pour le regroupement d'informations de style tableau.
@@ -104,6 +104,14 @@ Dans un [arbre de grille](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/treegr
 - [`aria-rowindex`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-rowindex)
   - : Identifie la position d'un élément par rapport aux autres lignes du regroupement d'informations de style tableau.
 
+## Problèmes d'accessibilité
+
+Le support de `gridcell` et de certains rôles et propriétés ARIA liés à `gridcell` est faible avec les technologies d'assistance. Si possible, utilisez à la place [le balisage de table HTML](/fr/docs/Web/HTML/Reference/Elements/table).
+
+## Bonnes pratiques
+
+La première règle de l'ARIA est la suivante&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le au lieu de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. En tant que tel, il est recommandé d'utiliser [les balises de tableau HTML natif](/fr/docs/Web/HTML/Reference/Elements/table) au lieu de recréer la forme et la fonctionnalité d'une table avec ARIA et JavaScript.
+
 ## Exemples
 
 L'exemple suivant crée un regroupement d'informations de style tableau&nbsp;:
@@ -140,14 +148,6 @@ L'exemple suivant crée un regroupement d'informations de style tableau&nbsp;:
   </div>
 </div>
 ```
-
-## Problèmes d'accessibilité
-
-Le support de `gridcell` et de certains rôles et propriétés ARIA liés à `gridcell` est faible avec les technologies d'assistance. Si possible, utilisez à la place [le balisage de table HTML](/fr/docs/Web/HTML/Reference/Elements/table).
-
-## Bonnes pratiques
-
-La première règle de l'ARIA est la suivante&nbsp;: si un élément ou un attribut HTML natif possède la sémantique et le comportement dont vous avez besoin, utilisez-le au lieu de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. En tant que tel, il est recommandé d'utiliser [les balises de tableau HTML natif](/fr/docs/Web/HTML/Reference/Elements/table) au lieu de recréer la forme et la fonctionnalité d'une table avec ARIA et JavaScript.
 
 ## Spécifications
 

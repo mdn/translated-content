@@ -2,7 +2,7 @@
 title: DataView
 slug: Web/JavaScript/Reference/Global_Objects/DataView
 l10n:
-  sourceCommit: 377c7d317e7ffd477bc8b1273f0e215978b76dd1
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`DataView`** ビューは、バイナリーの {{jsxref("ArrayBuffer")}} 内の複数の数値型を、プラットフォームの[エンディアン](/ja/docs/Glossary/Endianness)を意識することなく読み書きするための低水準インターフェイスを提供します。
@@ -33,7 +33,7 @@ console.log(littleEndian); // true または false
 
 ## インスタンスプロパティ
 
-これらのプロパティは `DataView.prototype` 上に定義られており、すべての `DataView` インスタンスで共有されます。
+これらのプロパティは `DataView.prototype` 上に定義されており、すべての `DataView` インスタンスで共有されます。
 
 - {{jsxref("DataView.prototype.buffer")}}
   - : この `DataView` によって参照される {{jsxref("ArrayBuffer")}} を返します。
@@ -42,7 +42,7 @@ console.log(littleEndian); // true または false
 - {{jsxref("DataView.prototype.byteOffset")}}
   - : {{jsxref("ArrayBuffer")}} の開始位置からこの `DataView` までのオフセットを（バイト単位で）返します。
 - {{jsxref("Object/constructor", "DataView.prototype.constructor")}}
-  - : インスタンスオブジェクトを作成したコンストラクター関数です。`DataView`インスタンスの場合、初期値は {{jsxref("DataView/DataView", "DataView")}} コンストラクターです。
+  - : インスタンスオブジェクトを作成したコンストラクター関数です。`DataView` インスタンスの場合、初期値は {{jsxref("DataView/DataView", "DataView")}} コンストラクターです。
 - `DataView.prototype[Symbol.toStringTag]`
   - : [`[Symbol.toStringTag]`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag) プロパティの初期値は文字列 `"DataView"` です。このプロパティは {{jsxref("Object.prototype.toString()")}} で使用されています。
 
@@ -115,6 +115,6 @@ view.getInt16(1); // 42
 
 ## 関連情報
 
-- [`DataView` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-typed-arrays)
+- [`DataView` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - {{jsxref("ArrayBuffer")}}
 - {{jsxref("SharedArrayBuffer")}}

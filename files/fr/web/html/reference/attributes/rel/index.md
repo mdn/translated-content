@@ -3,7 +3,7 @@ title: "Attribut HTML : `rel`"
 short-title: rel
 slug: Web/HTML/Reference/Attributes/rel
 l10n:
-  sourceCommit: bf7ff749b987d530e9a6c07f23ac66f94d968e57
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
 L'attribut **`rel`** définit la relation entre une ressource liée et le document courant. Il est valide sur {{HTMLElement("link")}}, {{HTMLElement("a")}}, {{HTMLElement("area")}} et {{HTMLElement("form")}}. Les valeurs acceptées dépendent de l'élément sur lequel l'attribut est utilisé.
@@ -111,7 +111,7 @@ L'attribut `rel` n'a pas de valeur par défaut. Si l'attribut est omis ou si auc
   - : Pertinent comme valeur de l'attribut `rel` pour les éléments {{HTMLElement("a")}} et {{HTMLElement("area")}}. Donne un lien permanent pour l'élément parent {{HTMLElement("article")}} le plus proche, s'il existe. S'il n'y a pas d'élément `<article>` parent, donne un lien permanent pour la section à laquelle l'élément de liaison est le plus associé.
 - `canonical`
   - : Valide pour {{HTMLElement("link")}}, définit l'URL préférée pour le document actuel, ce qui aide les moteurs de recherche à réduire le contenu dupliqué.
-- `compression-dictionary` {{Experimental_Inline}}
+- `compression-dictionary`
   - : Valide pour {{HTMLElement("link")}}, définit un {{Glossary("Compression dictionary transport", "dictionnaire de compression")}} qui peut être utilisé pour compresser les téléchargements futurs des ressources de ce site afin que la taille des téléchargements soit plus petite qu'avec une compression standard.
 - `dns-prefetch`
   - : Pertinent pour l'élément {{HTMLElement("link")}} aussi bien dans le {{HTMLElement("body")}} que dans le {{HTMLElement("head")}}, indique au navigateur d'effectuer de manière préemptive la résolution DNS pour l'origine de la ressource cible. Utile pour les ressources dont l'utilisateur·ice a probablement besoin, cela permet de réduire la latence et d'améliorer les performances lorsque l'utilisateur·ice accède effectivement à la ressource, car le navigateur a déjà effectué la résolution DNS pour l'origine de la ressource définie. Voir [dns-prefetch](/fr/docs/Web/Performance/Guides/dns-prefetch) décrit dans [les indications sur les ressources <sup>(angl.)</sup>](https://w3c.github.io/resource-hints/).

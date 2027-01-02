@@ -117,7 +117,7 @@ console.log(typeof strObj); // "object"
 > [!WARNING]
 > Vous devez rarement utiliser `String` comme constructeur.
 
-Les chaînes de caractères primitives et les objets `String` donnent également des résultats différents lorsqu'ils sont utilisés avec {{JSxRef("Global_Objects/eval", "eval()")}}. Les primitives passées à `eval` sont traitées comme du code source&nbsp;; les objets `String` sont traités comme tous les autres objets, en renvoyant l'objet. Par exemple&nbsp;:
+Les chaînes de caractères primitives et les objets `String` donnent également des résultats différents lorsqu'ils sont utilisés avec {{JSxRef("Global_Objects/eval", "eval()")}}. Les primitives passées à `eval` sont traitées comme du code source&nbsp;; les objets `String` sont traités comme tous les autres objets, en retournant l'objet. Par exemple&nbsp;:
 
 ```js
 const s1 = "2 + 2"; // crée une chaîne de caractères primitive
@@ -140,7 +140,7 @@ De nombreuses opérations intégrées qui attendent des chaînes de caractères 
 
 - Les chaînes de caractères sont retournées telles quelles.
 - [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined) se transforme en `"undefined"`.
-- [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) se transforme en `"null"`.
+- {{JSxRef("null")}} se transforme en `"null"`.
 - `true` se transforme en `"true"`&nbsp;; `false` se transforme en `"false"`.
 - Les nombres se transforment avec le même algorithme que [`toString(10)`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number/toString).
 - Les [grands entiers](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt) se transforment avec le même algorithme que [`toString(10)`](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt/toString).
@@ -305,7 +305,7 @@ Ces propriétés sont des propriétés propres à chaque instance de `String`.
 - {{JSxRef("String.prototype.valueOf()")}}
   - : Retourne la valeur primitive de l'objet défini. Remplace la méthode {{JSxRef("Object.prototype.valueOf()")}}.
 - [`String.prototype[Symbol.iterator]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator)
-  - : Retourne un nouvel objet itérateur qui parcourt les points de code d'une valeur de chaîne de caractères, en renvoyant chaque point de code sous forme de valeur de chaîne de caractères.
+  - : Retourne un nouvel objet itérateur qui parcourt les points de code d'une valeur de chaîne de caractères, en retournant chaque point de code sous forme de valeur de chaîne de caractères.
 
 ## Méthodes de conversion HTML
 
@@ -357,7 +357,7 @@ La seule échappement qu'elles effectuent est de remplacer `"` dans la valeur de
 
 ### Conversion en chaîne de caractères
 
-La fonction `String()` est un moyen plus fiable de convertir des valeurs en chaînes de caractères que d'appeler la méthode `toString()` sur la valeur, car la première fonctionne lorsqu'elle est utilisée sur [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) et {{JSxRef("undefined")}}. Par exemple&nbsp;:
+La fonction `String()` est un moyen plus fiable de convertir des valeurs en chaînes de caractères que d'appeler la méthode `toString()` sur la valeur, car la première fonctionne lorsqu'elle est utilisée sur {{JSxRef("null")}} et {{JSxRef("undefined")}}. Par exemple&nbsp;:
 
 ```js
 // Vous ne pouvez pas accéder aux propriétés de null ou undefined

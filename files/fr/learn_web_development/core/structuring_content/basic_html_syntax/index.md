@@ -2,12 +2,12 @@
 title: Syntaxe de base du HTML
 slug: Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
 l10n:
-  sourceCommit: d19dec85109590176f946fcceef48c787d578b1e
+  sourceCommit: 7f12590ecad9194461b33e378e4d83f4c194c661
 ---
 
 {{NextMenu("Learn_web_development/Core/Structuring_content/Webpage_metadata", "Learn_web_development/Core/Structuring_content")}}
 
-Dans cet article, nous abordons les fondamentaux du HTML, y compris la terminologie, la syntaxe et la structure. Au fil de votre lecture, vous réaliserez quelques défis interactifs pour vous familiariser avec l'écriture du HTML de base.
+Dans cet article, nous abordons les fondamentaux du HTML, y compris la terminologie, la syntaxe et la structure. Au fil de votre lecture, vous réalisez quelques défis interactifs pour vous familiariser avec l'écriture du HTML de base.
 
 <table>
   <tbody>
@@ -34,7 +34,7 @@ Dans cet article, nous abordons les fondamentaux du HTML, y compris la terminolo
 
 ## Qu'est-ce que le HTML ?
 
-Le {{Glossary("HTML")}} (pour <i lang="en">HyperText Markup Language</i> en anglais) est un _langage de balisage_ qui indique aux navigateurs web comment structurer les pages web que vous visitez. Le HTML se compose d'une série {{Glossary("Element", "d'éléments")}}, que vous utilisez pour encadrer, envelopper ou _baliser_ différentes parties du contenu afin de les faire apparaître ou agir d'une certaine manière. Les {{Glossary("Tag", "balises")}} encadrantes peuvent transformer du contenu en hyperlien vers une autre page, mettre des mots en italique, etc. Par exemple, considérez la ligne de texte suivante&nbsp;:
+Le {{Glossary("HTML")}} (pour <i lang="en">HyperText Markup Language</i> en anglais) est un _langage de balisage_ qui indique aux navigateurs web comment structurer les pages web que vous visitez. Le HTML se compose d'une série {{Glossary("Element", "d'éléments")}}, que vous utilisez pour encadrer, envelopper ou _baliser_ différentes parties du contenu afin de les faire apparaître ou agir d'une certaine manière. Les {{Glossary("Tag", "balises")}} encadrantes peuvent transformer du contenu en hyperliens vers une autre page, mettre des mots en italique, etc. Par exemple, considérez la ligne de texte suivante&nbsp;:
 
 ```plain
 Mon chat est très grincheux
@@ -88,7 +88,7 @@ Si vous faites une erreur, vous pouvez effacer votre travail avec le bouton _Ré
 Ceci est mon texte
 ```
 
-{{EmbedLiveSample('basic_html_1', "100%", 60)}}
+{{EmbedLiveSample("basic_html_1", "100%", 60)}}
 
 <details>
 <summary>Cliquez ici pour afficher la solution</summary>
@@ -103,7 +103,7 @@ Votre ligne HTML finale doit ressembler à ceci&nbsp;:
 
 ### Éléments imbriqués
 
-Il est possible de placer des éléments à l'intérieur d'autres éléments. Cela s'appelle _l'imbrication_. Si nous voulions affirmer que notre chat est **très** grincheux, nous pourrions encadrer le mot _très_ avec un élément HTML {{HTMLElement("strong")}}, ce qui donne au mot une mise en forme de texte plus marquée&nbsp;:
+Il est possible de placer des éléments à l'intérieur d'autres éléments. Cela s'appelle _l'imbrication_. Si nous voulons affirmer que notre chat est **très** grincheux, nous pourrions encadrer le mot _très_ avec un élément HTML {{HTMLElement("strong")}}, ce qui donne au mot une mise en forme de texte plus marquée&nbsp;:
 
 ```html
 <p>Mon chat est <strong>très</strong> grincheux.</p>
@@ -136,7 +136,7 @@ Par exemple, l'élément HTML {{HTMLElement("br")}} insère un saut de ligne dan
 
 Ceci s'affiche comme suit&nbsp;:
 
-{{EmbedLiveSample('void-example', "100%", 100)}}
+{{EmbedLiveSample("void-example", "100%", 100)}}
 
 > [!NOTE]
 > Dans certains exemples HTML, vous pouvez voir un `/` ajouté à la fin de la balise d'un élément vide, par exemple `<br />`. Il s'agit d'un style différent de syntaxe de balisage, qui n'est pas incorrect, mais cette «&nbsp;barre oblique de fermeture&nbsp;» n'est pas nécessaire.
@@ -196,7 +196,7 @@ Votre élément HTML final doit ressembler à ceci&nbsp;:
 
 ### Les attributs booléens
 
-Il arrive que vous voyiez des attributs HTML écrits sans valeur. Ce sont des {{Glossary("Boolean/HTML", "attributs booléens")}}. Quand un attribut booléen est ajouté, sa valeur est définie à `true`, peu importe la valeur qui lui est assignée (même sans valeur). Si un attribut n'est pas inclus dans une balise HTML, sa valeur est définie à `false`.
+Il arrive que vous voyez des attributs HTML écrits sans valeur. Ce sont des {{Glossary("Boolean/HTML", "attributs booléens")}}. Quand un attribut booléen est ajouté, sa valeur est définie à `true`, peu importe la valeur qui lui est assignée (même sans valeur). Si un attribut n'est pas inclus dans une balise HTML, sa valeur est définie à `false`.
 
 Par exemple, prenez l'attribut [`disabled`](/fr/docs/Web/HTML/Reference/Elements/input#disabled), que vous pouvez affecter aux éléments de formulaire ({{HTMLElement("input")}}) pour empêcher l'utilisateur·ice d'y saisir des données. Par exemple&nbsp;:
 
@@ -246,7 +246,7 @@ Cependant, vous rencontrez rapidement des problèmes si vous omettez les guillem
 <a href=https://www.mozilla.org/ title=La page d'accueil Mozilla>mon site web favori</a>
 ```
 
-Parce que les guillemets ne sont pas inclus autour de la valeur de l'attribut `title`, le navigateur l'interprète comme trois attributs&nbsp;: un attribut `title` avec la valeur `La`, et deux attributs booléens — `page` et `d'accueil Mozilla`. Évidemment, ce n'est pas ce que nous voulions&nbsp;! Si vous utilisez un appareil avec un pointeur de souris, vous pouvez essayer de survoler le lien pour voir l'infobulle du titre (elle affiche «&nbsp;La&nbsp;» au lieu de «&nbsp;La page d'accueil Mozilla&nbsp;»).
+Parce que les guillemets ne sont pas inclus autour de la valeur de l'attribut `title`, le navigateur l'interprète comme trois attributs&nbsp;: un attribut `title` avec la valeur `La`, et deux attributs booléens — `page` et `d'accueil Mozilla`. Évidemment, ce n'est pas ce que nous voulons&nbsp;! Si vous utilisez un appareil avec un pointeur de souris, vous pouvez essayer de survoler le lien pour voir l'infobulle du titre (elle affiche «&nbsp;La&nbsp;» au lieu de «&nbsp;La page d'accueil Mozilla&nbsp;»).
 
 {{EmbedLiveSample('bad-no-quotes', 700, 100)}}
 
@@ -320,7 +320,7 @@ Les parties de cet exemple sont les suivantes&nbsp;:
 De nos jours, le doctype est un artefact historique qui doit être inclus pour que tout fonctionne correctement. `<!doctype html>` est la chaîne de caractères la plus courte qui soit un doctype valide, et il doit être inclus en haut de toutes les pages web. C'est tout ce que vous avez besoin de savoir&nbsp;!
 
 1. `<html></html>`&nbsp;: l'élément {{HTMLElement("html")}}. Cet élément englobe tout le contenu de la page. Il est parfois appelé l'élément racine.
-2. `<head></head>`&nbsp;: l'élément {{HTMLElement("head")}}. Cet élément sert de conteneur pour les informations sur la page qui ne font _pas_ partie du contenu visible par les utilisateur·ice·s. Cela peut inclure des mots-clés et une description de la page à afficher dans les résultats de recherche, du CSS pour la mise en forme du contenu, des déclarations d'encodage de caractères, et plus encore. Vous en apprendrez davantage sur l'en-tête de la page dans l'article suivant.
+2. `<head></head>`&nbsp;: l'élément {{HTMLElement("head")}}. Cet élément sert de conteneur pour les informations sur la page qui ne font _pas_ partie du contenu visible par les utilisateur·ice·s. Cela peut inclure des mots-clés et une description de la page à afficher dans les résultats de recherche, du CSS pour la mise en forme du contenu, des déclarations d'encodage de caractères, et plus encore. Vous en apprenez davantage sur l'en-tête de la page dans l'article suivant.
 3. `<meta charset="utf-8">`&nbsp;: un élément {{HTMLElement("meta")}}. Cet élément représente des métadonnées qui décrivent la page. L'attribut [`charset`](/fr/docs/Web/HTML/Reference/Elements/meta#charset) définit l'encodage des caractères utilisé par votre document. UTF-8 inclut la plupart des caractères de la grande majorité des langues écrites humaines, ce qui signifie que la page peut afficher différentes langues sans problème. Il n'y a aucune raison de ne pas le définir, et cela peut éviter certains problèmes plus tard.
 4. `<title></title>`&nbsp;: l'élément {{HTMLElement("title")}}. Il définit le titre de la page, c'est-à-dire le titre qui apparaît dans l'onglet du navigateur où la page est chargée. Le titre de la page est également utilisé pour décrire la page lorsqu'elle est ajoutée aux favoris.
 5. `<body></body>`&nbsp;: l'élément {{HTMLElement("body")}}. Il contient _tout_ le contenu affiché sur la page, y compris le texte, les images, les vidéos, les jeux, les pistes audio lisibles, etc.
@@ -451,14 +451,14 @@ Vous pouvez voir que le premier paragraphe n'est pas correctement affiché, car 
 
 ## Commentaires en HTML
 
-En HTML, comme pour la plupart des langages de programmation, il existe un mécanisme permettant d'écrire des commentaires dans le code. Les commentaires sont ignorés par le navigateur et sont donc invisibles à l'utilisateur·ice. Leur but est de permettre d'inclure des notes dans le code pour expliquer son fonctionnement. Cela peut s'avérer très utile si vous revenez à une base de code après une longue absence et que vous ne vous en souvenez plus, ou si quelqu'un d'autre commence à travailler dessus sans l'avoir vue auparavant.
+HTML dispose d'un mécanisme permettant d'écrire des commentaires dans le code. Les navigateurs n'affichent pas les commentaires&nbsp;; par conséquent, le contenu à l'intérieur des commentaires est invisible pour l'utilisateur·ice. Les commentaires permettent d'inclure des notes dans votre code pour expliquer son fonctionnement. C'est utile si vous revenez à une base de code après une longue absence et que vous ne vous en souvenez plus, ou si quelqu'un d'autre commence à travailler dessus sans l'avoir vue auparavant.
 
 Pour écrire un commentaire HTML, entourez-le des marqueurs spéciaux `<!--` et `-->`, comme montré ci-dessous&nbsp;:
 
 ```html live-sample___comment-example
 <p>Je ne suis pas dans un commentaire</p>
 
-<!-- <p>Je suis dans un commentaire!</p> -->
+<!-- <p>Je le suis !</p> -->
 ```
 
 Le rendu est le suivant&nbsp;:
@@ -466,6 +466,9 @@ Le rendu est le suivant&nbsp;:
 {{EmbedLiveSample("comment-example", 700, 100)}}
 
 Seul le premier paragraphe s'affiche dans la sortie en direct&nbsp;; la seconde ligne n'est pas rendue, car il s'agit d'un commentaire HTML.
+
+> [!NOTE]
+> Bien que les commentaires HTML ne soient pas affichés sur la page Web, ils restent visibles dans le code source de la page, que toute personne peut inspecter à l'aide des [outils de développement](/fr/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools) de son navigateur. Par conséquent, vous ne devez jamais inclure d'informations sensibles dans les commentaires HTML.
 
 ## Résumé
 

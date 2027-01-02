@@ -1,12 +1,12 @@
 ---
-title: HTML enterkeyhint グローバル属性
+title: "`enterkeyhint` グローバル属性"
 short-title: enterkeyhint
 slug: Web/HTML/Reference/Global_attributes/enterkeyhint
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
-**`enterkeyhint`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、属性であり、仮想キーボードの \[Enter] キーにどのようなアクションラベル（またはアイコン）を表示するかを定義する[列挙型](/ja/docs/Glossary/Enumerated)属性です。
+**`enterkeyhint`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、属性であり、仮想キーボードの <kbd>Enter</kbd> キーにどのようなアクションラベル（またはアイコン）を表示するかを定義する[列挙型](/ja/docs/Glossary/Enumerated)属性です。
 
 {{InteractiveExample("HTML デモ: enterkeyhint", "tabbed-shorter")}}
 
@@ -19,9 +19,9 @@ l10n:
 ## 解説
 
 [フォームコントロール](/ja/docs/Learn_web_development/Extensions/Forms)（[`<textarea>`](/ja/docs/Web/HTML/Reference/Elements/textarea) や [`<input>`](/ja/docs/Web/HTML/Reference/Elements/input) 要素など）や [`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable) を使用している要素は、
-[`inputmode`](/ja/docs/Web/HTML/Reference/Global_attributes/inputmode) 属性を指定して、どのような仮想キーボードを使用するかを制御することができます。さらに使い勝手を向上させるために、 \[Enter] キーをどのようにラベル付けするか （またはどのアイコンを表示するか） を示す `enterkeyhint` 属性を指定することで、\[Enter] キーを特別にカスタマイズすることができます。\[Enter] キーは通常、ユーザーが次に何をすべきかを表します。よくある操作としては、テキストの送信、改行の挿入、検索などがあります。
+[`inputmode`](/ja/docs/Web/HTML/Reference/Global_attributes/inputmode) 属性を指定して、どのような仮想キーボードを使用するかを制御することができます。さらに使い勝手を向上させるために、 <kbd>Enter</kbd> キーをどのようにラベル付けするか （またはどのアイコンを表示するか） を示す `enterkeyhint` 属性を指定することで、<kbd>Enter</kbd> キーを特別にカスタマイズすることができます。<kbd>Enter</kbd> キーは通常、ユーザーが次に何をすべきかを表します。よくある操作としては、テキストの送信、改行の挿入、検索などがあります。
 
-もし `enterkeyhint` 属性が指定されなければ、ユーザーエージェントは [`inputmode`](/ja/docs/Web/HTML/Reference/Global_attributes/inputmode), [`type`](/ja/docs/Web/HTML/Reference/Elements/input#input_types), [`pattern`](/ja/docs/Web/HTML/Reference/Elements/input#pattern) 属性から文脈に合った情報を得て、適した \[Enter] キーのラベル（またはアイコン）を表示するかもしれません。
+もし `enterkeyhint` 属性が指定されなければ、ユーザーエージェントは [`inputmode`](/ja/docs/Web/HTML/Reference/Global_attributes/inputmode), [`type`](/ja/docs/Web/HTML/Reference/Elements/input#input_types), [`pattern`](/ja/docs/Web/HTML/Reference/Elements/input#pattern) 属性から文脈に合った情報を得て、適した <kbd>Enter</kbd> キーのラベル（またはアイコン）を表示するかもしれません。
 
 ### 値
 

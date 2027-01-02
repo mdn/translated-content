@@ -3,7 +3,7 @@ title: "`<rt>` ルビテキスト要素"
 short-title: <rt>
 slug: Web/HTML/Reference/Elements/rt
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 100cf25d92d3953f3c70ecaa2af637d5e42179d8
 ---
 
 **`<rt>`** は [HTML](/ja/docs/Web/HTML) の要素で、ルビによる注釈（振り仮名）のルビテキストの部分を指定します。東アジアの組版において発音、翻訳、音写などの情報を提供するために使用します。 `<rt>` 要素は常に {{HTMLElement("ruby")}} 要素の中で使用されます。
@@ -21,8 +21,6 @@ ruby {
   font-size: 2em;
 }
 ```
-
-より多くの例については {{HTMLElement("ruby")}} 要素についての記事を参照してください。
 
 ## 属性
 
@@ -47,6 +45,8 @@ body {
 #### 結果
 
 {{EmbedLiveSample("Using_ruby_annotations", 600, 60)}}
+
+より多くの例については {{HTMLElement("ruby")}} 要素を参照してください。
 
 ## 技術的概要
 

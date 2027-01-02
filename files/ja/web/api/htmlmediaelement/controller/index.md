@@ -3,7 +3,7 @@ title: "HTMLMediaElement: controller プロパティ"
 short-title: controller
 slug: Web/API/HTMLMediaElement/controller
 l10n:
-  sourceCommit: 595cba0e07c70eda7f08a12890e00ea0281933d3
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}{{Non-standard_Header}}
@@ -12,7 +12,7 @@ l10n:
 
 ## 値
 
-`MediaController` オブジェクトまたは、要素にメディアコントローラーが割り当てられていない場合は `null`。既定値は `null` です。
+`MediaController` オブジェクトまたは、要素にメディアコントローラーが割り当てられていない場合は `null`。デフォルト値は `null` です。
 
 ## 仕様書
 

@@ -3,10 +3,10 @@ title: "Element: MozMousePixelScroll イベント"
 short-title: MozMousePixelScroll
 slug: Web/API/Element/MozMousePixelScroll_event
 l10n:
-  sourceCommit: d0b23f3f26637aa405ee9ee0a0892fc6e9b742ef
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}{{ Non-standard_header() }}
+{{APIRef("UI Events")}}{{Non-standard_header}}
 
 Firefox 専用の、標準外、かつ廃止予定の **`MozMousePixelScroll`** イベントは、マウスホイールなどが操作されたときに {{domxref("Element")}} で非同期に発生します。これは {{ domxref("MouseScrollEvent") }} インターフェイスで表されます。
 
@@ -15,12 +15,16 @@ Firefox 専用の、標準外、かつ廃止予定の **`MozMousePixelScroll`** 
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("MozMousePixelScroll", (event) => {});
+```js-nolint
+addEventListener("MozMousePixelScroll", (event) => { })
+```
 
-onMozMousePixelScroll = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onMozMousePixelScroll = (event) => { }
 ```
 
 ## イベント型

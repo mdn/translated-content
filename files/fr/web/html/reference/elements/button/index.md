@@ -113,7 +113,7 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
     Cet attribut est également disponible sur les éléments [`<input type="image">`](/fr/docs/Web/HTML/Reference/Elements/input/image) et [`<input type="submit">`](/fr/docs/Web/HTML/Reference/Elements/input/submit).
 
 - `formtarget`
-  - : Lorsque l'attribut **`type`** possède la valeur `submit`, cet attribut indique le contexte de navigation (onglet, fenêtre, frame) associé avec le formulaire, sa cible. Outre un attribut **`id`** valide du document, il peut prendre l'une de ces valeurs particulières:
+  - : Lorsque l'attribut **`type`** possède la valeur `submit`, cet attribut indique le contexte de navigation (onglet, fenêtre, cadre) associé avec le formulaire, sa cible. Outre un attribut **`id`** valide du document, il peut prendre l'une de ces valeurs particulières&nbsp;:
     - `_self`&nbsp;: Charge la réponse dans le même contexte de navigation que le contexte actuel. Il s'agit de la valeur par défaut si l'attribut n'est pas défini.
     - `_blank`&nbsp;: Charge la réponse dans un nouveau contexte de navigation sans nom — généralement un nouvel onglet ou une nouvelle fenêtre, selon les paramètres du navigateur de l'utilisateur·ice.
     - `_parent`&nbsp;: Charge la réponse dans le contexte de navigation parent de celui en cours. S'il n'y a pas de parent, cette option se comporte de la même manière que `_self`.
@@ -126,16 +126,16 @@ Cet élément inclut les [attributs universels](/fr/docs/Web/HTML/Reference/Glob
   - : Le nom du bouton, envoyé en tant que paire avec la valeur (`value`) du bouton comme partie des données du formulaire.
 
 - `popovertarget`
-  - : Transforme un `<button>` en un élément de contrôle d'un élément contextuel flottant (<i lang="en">popover</i> en anglais)&nbsp;; il prend comme valeur `id` de l'élément élément contextuel flottant à contrôler. Voir la page sur [l'API Popover](/fr/docs/Web/API/Popover_API) pour plus de détails.
+  - : Transforme un `<button>` en un élément de contrôle d'un élément de fenêtre contextuelle (<i lang="en">popover</i> en anglais)&nbsp;; il prend comme valeur `id` de l'élément élément de fenêtre contextuelle à contrôler. Voir la page sur [l'API Popover](/fr/docs/Web/API/Popover_API) pour plus de détails.
 
 - `popovertargetaction`
-  - : Définit l'action à effectuer sur l'élément contextuel flottant (<i lang="en">popover</i> en anglais) cible lorsqu'un bouton est activé. Les valeurs possibles sont&nbsp;:
+  - : Définit l'action à effectuer sur l'élément de fenêtre contextuelle (<i lang="en">popover</i> en anglais) cible lorsqu'un bouton est activé. Les valeurs possibles sont&nbsp;:
     - `"hide"`
-      - : Le bouton masque l'élément contextuel flottant cible. Si l'élément contextuel flottant cible est déjà masqué, rien ne se passe.
+      - : Le bouton masque l'élément de fenêtre contextuelle cible. Si l'élément de fenêtre contextuelle cible est déjà masqué, rien ne se passe.
     - `"show"`
-      - : Le bouton affiche l'élément contextuel flottant cible. Si l'élément contextuel flottant cible est déjà affiché, rien ne se passe.
+      - : Le bouton affiche l'élément de fenêtre contextuelle cible. Si l'élément de fenêtre contextuelle cible est déjà affiché, rien ne se passe.
     - `"toggle"`
-      - : Le bouton affiche l'élément contextuel flottant cible s'il est masqué, ou le masque s'il est affiché. Si `popovertargetaction` n'est pas défini, le bouton se comporte comme s'il avait la valeur `"toggle"`.
+      - : Le bouton affiche l'élément de fenêtre contextuelle cible s'il est masqué, ou le masque s'il est affiché. Si `popovertargetaction` n'est pas défini, le bouton se comporte comme s'il a la valeur `"toggle"`.
 
 - `type`
   - : Le comportement par défaut du bouton. Les valeurs possibles sont&nbsp;:
@@ -158,7 +158,7 @@ Si vos boutons ne servent pas à envoyer des données de formulaire à un serveu
 
 Bien que `<button type="button">` n'ait pas de comportement par défaut, on peut utiliser des gestionnaires d'évènements scriptés pour déclencher certaines actions. Un bouton peut déclencher des actions grâce à [JavaScript](/fr/docs/Learn_web_development/Core/Scripting), par exemple pour retirer un élément d'une liste.
 
-Par défaut, les agents utilisateurs appliquent le style `display: flow-root` aux boutons, ce qui établit un [contexte de formatage de bloc](/fr/docs/Web/CSS/Guides/Display/Block_formatting_context) et centre les enfants du bouton horizontalement et verticalement tant qu'ils ne débordent pas. Si le bouton est défini comme conteneur flex ou grid, ses enfants se comportent comme des éléments flex ou grid. Un bouton avec `display: inline` est mis en forme comme si la valeur était `display: inline-block`.
+Par défaut, les agents utilisateurs appliquent le style `display: flow-root` aux boutons, ce qui établit un [contexte de formatage de bloc](/fr/docs/Web/CSS/Guides/Display/Block_formatting_context) et centre les enfants du bouton horizontalement et verticalement tant qu'ils ne débordent pas. Si le bouton est défini comme conteneur flexible ou grille, ses enfants se comportent comme des éléments flexibles ou grille. Un bouton avec `display: inline` est mis en forme comme si la valeur est `display: inline-block`.
 
 ## Accessibilité
 
@@ -188,7 +188,7 @@ Pour fournir un nom accessible à un bouton icône, il faut placer un texte dans
 
 Si vous souhaitez masquer visuellement le texte du bouton, il existe une méthode accessible qui consiste à utiliser [une combinaison de propriétés CSS <sup>(angl.)</sup>](https://www.a11yproject.com/posts/how-to-hide-content/) pour le retirer visuellement de l'écran tout en le laissant accessible aux technologies d'assistance.
 
-Cependant, il est important de noter que laisser le texte du bouton visible peut aider les personnes qui ne sont pas familières avec la signification de l'icône ou qui ne comprennent pas la fonction du bouton. Cela est particulièrement important pour les personnes peu technophiles ou dont la culture apporte une autre interprétation à l'icône utilisée.
+Cependant, il est important de noter que laisser le texte du bouton visible peut aider les personnes qui ne sont pas familières avec la signification de l'icône ou qui ne comprennent pas la fonction du bouton. C'est particulièrement important pour les personnes peu technophiles ou dont la culture apporte une autre interprétation à l'icône utilisée.
 
 - [Qu'est-ce qu'un nom accessible&nbsp;? | Vispero <sup>(angl.)</sup>](https://vispero.com/resources/what-is-an-accessible-name/)
 - [MDN Comprendre WCAG, explications de la règle 4.1](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Robust#règle_4.1_—_compatible_maximiser_la_compatibilité_avec_les_agent·e·s_utilisateur·ice·s_actuels_et_futurs_y_compris_les_technologies_dassistance)
@@ -222,7 +222,7 @@ Il est préférable de ne pas surcharger l'anneau de sélection (<i lang="en">fo
 
 La pseudo-classe {{CSSxRef(":focus-visible")}} peut être utilisée pour appliquer des styles à un élément qui a {{CSSxRef(":focus")}} uniquement lorsque les heuristiques de l'agent utilisateur déterminent que la sélection doit être mis en évidence, par exemple lorsqu'un `<button>` reçoit la sélection au clavier. Voir [`:focus` contre `:focus-visible`](/fr/docs/Web/CSS/Reference/Selectors/:focus-visible#focus_contre_focus-visible) pour plus d'informations.
 
-Le ratio de contraste des couleurs est déterminé en comparant la luminosité des valeurs de couleur du texte du bouton et de l'arrière-plan avec l'arrière-plan sur lequel le bouton est placé. Pour respecter les [Règles pour l'accessibilité des contenus Web (WCAG) <sup>(angl.)</sup>](https://www.w3.org/WAI/standards-guidelines/wcag/), un ratio de 4,5:1 est requis pour le contenu textuel et de 3:1 pour les grands textes. (Un grand texte est défini comme un texte de 18,66px et {{CSSxRef("font-weight", "bold")}} ou plus, ou de 24px ou plus.)
+La proportion de contraste des couleurs est déterminée en comparant la luminosité des valeurs de couleur du texte du bouton et de l'arrière-plan avec l'arrière-plan sur lequel le bouton est placé. Pour respecter les [Règles pour l'accessibilité des contenus Web (WCAG) <sup>(angl.)</sup>](https://www.w3.org/WAI/standards-guidelines/wcag/), une proportion de 4,5:1 est requise pour le contenu textuel et de 3:1 pour les grands textes. (Un grand texte est défini comme un texte de 18,66px et {{CSSxRef("font-weight", "bold")}} ou plus, ou de 24px ou plus.)
 
 - [WebAIM&nbsp;: vérificateur de contraste des couleurs <sup>(angl.)</sup>](https://webaim.org/resources/contrastchecker/)
 - [MDN Comprendre WCAG, explications de la règle 1.4](/fr/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#règle_1.4_—_faciliter_la_perception_visuelle_et_auditive_du_contenu_notamment_en_séparant_le_premier_plan_de_larrière-plan)
@@ -371,7 +371,7 @@ function journaliser(text) {
 
 #### JavaScript
 
-The code uses a `close` event listener to log the dialog's `returnValue`.
+Le code utilise un écouteur d'évènement `close` pour enregistrer la `returnValue` du dialogue.
 
 ```js
 const dialog = document.getElementById("confirmer-dialogue");
@@ -414,11 +414,11 @@ dialog.addEventListener("close", () => {
         <a href="/fr/docs/Web/HTML/Guides/Content_categories#contenu_interactif"
           >contenu interactif</a
         >,
-        <a href="/fr/docs/Web/HTML/Guides/Content_categories#listed_éléments_listés">listable</a
+        <a href="/fr/docs/Web/HTML/Guides/Content_categories#listed_éléments_listés">listé</a
         >,
         <a href="/fr/docs/Web/HTML/Guides/Content_categories#labelable_éléments_étiquetables">étiquetable</a
         >,
-        <a href="/fr/docs/Web/HTML/Guides/Content_categories#submittable_éléments_participants_à_lenvoi_du_formulaire">soumettable</a
+        <a href="/fr/docs/Web/HTML/Guides/Content_categories#submittable_éléments_participants_à_lenvoi_du_formulaire">participant à l'envoi du formulaire</a
         >,
         <a href="/fr/docs/Web/HTML/Guides/Content_categories#contenu_associé_aux_formulaires">associé aux formulaires</a
         > et

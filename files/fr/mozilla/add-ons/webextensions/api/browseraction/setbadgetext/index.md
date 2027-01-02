@@ -24,15 +24,15 @@ Cette API est également disponible sous `chrome.browserAction.setBadgeText()`.
     - `text`
       - : `string` or `null`. N'importe quel nombre de caractères peut être passé, mais seulement quatre environ peuvent tenir dans l'espace.
 
-        Utilisez une chaîne vide - `""` - si vous ne voulez pas de badge.
+        Utilisez une chaîne de caractères vide - `""` - si vous ne voulez pas de badge.
 
-        Si un `tabId` est spécifié, `null` supprime le texte du badge spécifique à l'onglet afin que l'onglet hérite du texte global du badge. Dans le cas contraire, le texte du badge global devient `""`.
+        Si un `tabId` est défini, `null` supprime le texte du badge spécifique à l'onglet afin que l'onglet hérite du texte global du badge. Dans le cas contraire, le texte du badge global devient `""`.
 
-        Si un `windowId` est spécifié, `null` supprime le texte du badge spécifique à la fenêtre afin que l'onglet hérite du texte global du badge. Dans le cas contraire, le texte du badge global devient `""`.
+        Si un `windowId` est défini, `null` supprime le texte du badge spécifique à la fenêtre afin que l'onglet hérite du texte global du badge. Dans le cas contraire, le texte du badge global devient `""`.
 
-    - `tabId`{{optional_inline}}
+    - `tabId` {{Optional_Inline}}
       - : `integer`. Définir le texte du badge uniquement pour l'onglet donné. Le texte est réinitialisé lorsque l'utilisateur navigue dans cet onglet vers une nouvelle page.
-    - `windowId`{{optional_inline}}
+    - `windowId` {{Optional_Inline}}
       - : `integer`. Définir le texte du badge pour la fenêtre donnée.
 
 <!---->

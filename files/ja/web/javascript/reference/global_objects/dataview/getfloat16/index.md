@@ -3,10 +3,10 @@ title: DataView.prototype.getFloat16()
 short-title: getFloat16()
 slug: Web/JavaScript/Reference/Global_Objects/DataView/getFloat16
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-**`getFloat16()`** は {{jsxref("DataView")}} インスタンスのメソッドで、この `DataView` の指定されたバイトオフセットから 2 バイトを読み取り、 16 ビット浮動小数点数として解釈します。アラインメント制約はありません。境界内の任意のオフセットからマルチバイト値を取得できます。
+**`getFloat16()`** は {{jsxref("DataView")}} インスタンスのメソッドで、この `DataView` の指定されたバイトオフセットから 2 バイトを読み取り、16 ビット浮動小数点数として解釈します。アラインメント制約はありません。境界内の任意のオフセットからマルチバイト値を取得できます。
 
 {{InteractiveExample("JavaScript デモ: DataView.prototype.getFloat16()")}}
 
@@ -64,7 +64,7 @@ console.log(dataview.getFloat16(1)); // 0.00001537799835205078
 
 ## 関連情報
 
-- [`DataView.prototype.getFloat16` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#float16-methods)
+- [`DataView.prototype.getFloat16` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [JavaScript の型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
 - {{jsxref("DataView")}}
 - {{jsxref("ArrayBuffer")}}

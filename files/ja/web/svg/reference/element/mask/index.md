@@ -2,7 +2,7 @@
 title: <mask>
 slug: Web/SVG/Reference/Element/mask
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<mask>`** は [SVG](/ja/docs/Web/SVG) の要素で、現在のオブジェクトを背景に合成するためのアルファマスクを定義します。マスクは {{SVGAttr("mask")}} プロパティと CSS の {{cssxref("mask-image")}} プロパティを使用して使用/参照します。
@@ -12,6 +12,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("height")}}
   - : この属性はマスク領域の高さを定義します。

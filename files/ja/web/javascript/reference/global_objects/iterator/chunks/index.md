@@ -3,10 +3,8 @@ title: Iterator.prototype.chunks()
 short-title: chunks()
 slug: Web/JavaScript/Reference/Global_Objects/Iterator/chunks
 l10n:
-  sourceCommit: e316526e520d8163e9151dca8973eb777b5285e0
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
-
-{{SeeCompatTable}}
 
 **`chunks()`** は {{jsxref("Iterator")}} インスタンスのメソッドで、元のイテレーターから要素を連続した配列のチャンクに分割する新しい[イテレーターヘルパーオブジェクト](/ja/docs/Web/JavaScript/Reference/Global_Objects/Iterator#イテレーターヘルパーオブジェクト)を返します。このヘルパーオブジェクトが反復処理されるたびに、基盤となるイテレーターから指定された数の要素を取得し、それらをまとめて返します。
 
@@ -81,7 +79,7 @@ for (const row of rows.take(5)) {
 
 ## 関連情報
 
-- [`Iterator.prototype.chunks` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterator-chunking)
+- [`Iterator.prototype.chunks` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/iterator)
 - [es-shims による `Iterator.prototype.chunks` のポリフィル](https://www.npmjs.com/package/es-iterator-helpers)
 - {{jsxref("Iterator")}}
 - {{jsxref("Iterator.prototype.windows()")}}

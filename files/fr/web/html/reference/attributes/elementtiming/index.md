@@ -6,11 +6,11 @@ l10n:
   sourceCommit: b50ed7ac1c2ca21b4b5cfb594474a17da3f2e6c2
 ---
 
-L'attribut **`elementtiming`** sert à indiquer qu'un élément doit être suivi par des objets {{domxref("PerformanceObserver")}} utilisant le type `"element"`. Pour plus de détails, voir l'interface {{domxref("PerformanceElementTiming")}}.
+L'attribut **`elementtiming`** sert à indiquer qu'un élément doit être suivi par des objets {{DOMxRef("PerformanceObserver")}} utilisant le type `"element"`. Pour plus de détails, voir l'interface {{DOMxRef("PerformanceElementTiming")}}.
 
-Cet attribut peut être appliqué aux éléments HTML {{htmlelement("img")}}, {{SVGElement("image")}} à l'intérieur d'un {{SVGElement("svg")}}, aux images d'affiche des éléments {{htmlelement("video")}}, aux éléments ayant une {{cssxref("background-image")}}, et aux éléments contenant des nœuds de texte, comme un {{htmlelement("p")}}.
+Cet attribut peut être appliqué aux éléments HTML {{HTMLElement("img")}}, {{SVGElement("image")}} à l'intérieur d'un {{SVGElement("svg")}}, aux images d'affiche des éléments {{HTMLElement("video")}}, aux éléments ayant une image d'arrière-plan ({{CSSxRef("background-image")}}), et aux éléments contenant des nœuds de texte, comme un paragraphe ({{HTMLElement("p")}}).
 
-Dans le DOM, cet attribut est reflété par la propriété {{domxref("Element.elementTiming")}}.
+Dans le DOM, cet attribut est reflété par la propriété {{DOMxRef("Element.elementTiming")}}.
 
 ## Notes d'utilisation
 
@@ -20,7 +20,7 @@ La valeur donnée pour `elementtiming` devient un identifiant pour l'élément o
 <img alt="alt" src="img.jpg" elementtiming="étiquette pour l'élément" />
 ```
 
-De bons candidats pour les éléments que vous pourriez vouloir observer sont&nbsp;:
+De bons candidats pour les éléments que vous voulez observer sont&nbsp;:
 
 - L'image principale d'un article.
 - Le titre d'un article de blog.
@@ -40,5 +40,5 @@ De bons candidats pour les éléments que vous pourriez vouloir observer sont&nb
 
 ## Voir aussi
 
-- {{domxref("PerformanceElementTiming")}}
-- {{domxref("Element.elementTiming")}}
+- L'interface API {{DOMxRef("PerformanceElementTiming")}}
+- La propriété API {{DOMxRef("Element.elementTiming")}}

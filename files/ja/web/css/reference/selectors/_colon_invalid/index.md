@@ -1,12 +1,14 @@
 ---
-title: CSS `:invalid` 擬似クラス
+title: "`:invalid` 擬似クラス"
 short-title: :invalid
 slug: Web/CSS/Reference/Selectors/:invalid
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
-**`:invalid`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、 {{HTMLElement("input")}} 要素や {{HTMLElement("form")}} 要素のうち内容が[検証](/ja/docs/Web/HTML/Guides/Constraint_validation)に失敗したものを表します。
+**`:invalid`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、内容が[検証](/ja/docs/Web/HTML/Guides/Constraint_validation)に失敗した {{HTMLElement("form")}}、{{HTMLElement("fieldset")}}、{{HTMLElement("input")}}、その他のフォーム要素を表します。
+
+この擬似クラスは、ユーザーにフィールドのエラーを強調表示するのに便利です。
 
 {{InteractiveExample("CSS デモ: :invalid", "tabbed-shorter")}}
 
@@ -25,23 +27,19 @@ input:invalid {
 ```
 
 ```html-nolint interactive-example
-<form>
-  <label for="email">メールアドレス:</label>
-  <input id="email" name="email" type="email" value="na@me@example.com" />
+<label for="email">メールアドレス:</label>
+<input id="email" name="email" type="email" value="na@me@example.com" />
 
-  <label for="secret">秘密のコード: (小文字)</label>
-  <input id="secret" name="secret" type="text" value="test" pattern="[a-z]+" />
+<label for="secret">秘密のコード: (小文字)</label>
+<input id="secret" name="secret" type="text" value="test" pattern="[a-z]+" />
 
-  <label for="age">年齢: (18 以上)</label>
-  <input id="age" name="age" type="number" value="5" min="18" />
+<label for="age">年齢: (18 以上)</label>
+<input id="age" name="age" type="number" value="5" min="18" />
 
-  <label
-    ><input name="tos" type="checkbox" required checked /> - 規約に同意しますか？</label
-  >
-</form>
+<label
+  ><input name="tos" type="checkbox" required checked /> - 規約に同意しますか？</label
+>
 ```
-
-この擬似クラスは、フィールドのエラーをユーザーに強調表示するのに便利です。
 
 ## 構文
 
@@ -150,6 +148,12 @@ input:required:invalid {
 
   <button type="submit" name="send">送信</button>
 </form>
+```
+
+```js hidden
+document.querySelector("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+});
 ```
 
 #### CSS

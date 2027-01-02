@@ -1,11 +1,12 @@
 ---
-title: <position>
+title: "`<position>` データ型"
+short-title: <position>
 slug: Web/CSS/Reference/Values/position_value
 l10n:
-  sourceCommit: 8fd626a7b7f1fcb19193325bbac5b87e719f83ea
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-**`<position>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、 2 次元の座標を表し、要素ボックスからの相対的な位置を示すために用いられます。 {{cssxref("background-position")}}, {{cssxref("object-position")}}, {{cssxref("mask-position")}}, {{cssxref("offset-position")}}, {{cssxref("offset-anchor")}}, {{cssxref("transform-origin")}} で使用されています。
+**`<position>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、二次元の座標を表し、要素ボックスからの相対的な位置を示すために用いられます。{{cssxref("background-position")}}、{{cssxref("object-position")}}、{{cssxref("mask-position")}}、{{cssxref("offset-position")}}、{{cssxref("offset-anchor")}}、{{cssxref("transform-origin")}} で使用されています。
 
 > [!NOTE]
 > `<position>` 値で記述される最終的な位置は、要素ボックスの中である必要はありません。
@@ -20,16 +21,16 @@ l10n:
 
 オフセット値を指定する場合は、相対的な {{cssxref("&lt;percentage&gt;")}} 値か絶対的な {{cssxref("&lt;length&gt;")}} 値のどちらかで指定することができます。正の数は右または下（適切な方）に向けたオフセットで、負の数は逆方向のオフセットです。
 
-単一のオフセット値のみが指定された場合は X 座標を定義し、もう一方の軸は既定値の `center` に設定されます。
+単一のオフセット値のみが指定された場合は X 座標を定義し、もう一方の軸はデフォルトの `center` に設定されます。
 
 ```css
 /* 値 1 つの構文 */
-keyword                  /* 水平位置または垂直位置。もう一方の軸は既定値の center になる */
-value                    /* X 座標の位置。 Y 座標は既定値の 50% になる */
+keyword                  /* 水平位置または垂直位置。もう一方の軸はデフォルトの center になる */
+value                    /* X 座標の位置。Y 座標はデフォルトの 50% になる */
 
 /* 値 2 つの構文 */
 keyword keyword          /* それぞれの方向のキーワード（順不同） */
-keyword value            /* キーワードで定義された辺からのオフセット */
+keyword value            /* 水平方向の位置を表すキーワード、垂直方向の位置を表す値 */
 value keyword            /* 水平位置を表す値、垂直位置を表すキーワード */
 value value              /* それぞれの方向（水平、垂直）の距離の値 */
 
@@ -42,7 +43,7 @@ keyword value keyword value /* それぞれの値はその前のキーワード�
 
 ## 補間
 
-アニメーション時、座標の横軸と縦軸の値が独立して補間されます。ただし、補間の速度は両方の座標で 1 つの[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)が用いられるため、座標は直線的に移動します。
+アニメーション時、点の横座標と縦座標は個別に補間されます。ただし、両方の座標で 1 つの[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)が用いられて補間速度が決まるため、点は直線的に移動します。
 
 ### 形式文法
 

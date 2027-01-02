@@ -6,9 +6,9 @@ l10n:
   sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
 ---
 
-{{ApiRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}
 
-La propriété **`pathname`** de l'interface {{domxref("HTMLAnchorElement")}} est une chaîne de caractères commençant par `'/'` suivie du chemin de l'URL, sans la chaîne de requête ni le fragment (ou une chaîne vide s'il n'y a pas de chemin).
+La propriété **`pathname`** de l'interface {{DOMxRef("HTMLAnchorElement")}} est une chaîne de caractères commençant par `'/'` suivie du chemin de l'URL, sans la chaîne de caractères de requête ni le fragment (ou une chaîne de caractères vide s'il n'y a pas de chemin).
 
 ## Valeur
 
@@ -32,4 +32,4 @@ anchor.pathname; // retourne '/fr/docs/HTMLAnchorElement'
 
 ## Voir aussi
 
-- L'interface {{domxref("HTMLAnchorElement")}} à laquelle elle appartient.
+- L'interface {{DOMxRef("HTMLAnchorElement")}} à laquelle elle appartient.

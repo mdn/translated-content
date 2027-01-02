@@ -3,10 +3,10 @@ title: "XSLTProcessor: reset() メソッド"
 short-title: reset()
 slug: Web/API/XSLTProcessor/reset
 l10n:
-  sourceCommit: 01bad23f0d2ef51538bdb071282c56faf79395c6
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 `reset()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、このプロセッサーからすべての引数 (`<xsl:param>`) および XSLT スタイルシートを除去します。これにより、`XSLTProcessor` は作成されたときの元の状態に戻ります。
 
@@ -85,15 +85,15 @@ const xsltDoc2 = parser.parseFromString(xsltString2, "application/xml");
 
 const xsltProcessor = new XSLTProcessor();
 
-// Import the first XSLT stylesheet and transform the first XML
+// 最初の XSLT スタイルシートをインポートし、最初の XML を変換
 xsltProcessor.importStylesheet(xsltDoc1);
 let resultFragment = xsltProcessor.transformToFragment(xmlDoc1, document);
 document.getElementById("result").appendChild(resultFragment);
 
-// Reset the XSLTProcessor instance
+// XSLTProcessor インスタンスをリセット
 xsltProcessor.reset();
 
-// Import the second XSLT stylesheet and transform the second XML
+// 2 番目の XSLT スタイルシートをインポートし、2 番目の XML を変換
 xsltProcessor.importStylesheet(xsltDoc2);
 resultFragment = xsltProcessor.transformToFragment(xmlDoc2, document);
 document.getElementById("result").appendChild(document.createElement("hr"));

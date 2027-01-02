@@ -2,7 +2,7 @@
 title: Attribution et licences de droits d'auteur
 slug: MDN/Writing_guidelines/Attrib_copyright_license
 l10n:
-  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 Le contenu de MDN Web Doc est disponible gratuitement et sous diverses licences libres.
@@ -24,7 +24,7 @@ Par exemple, pour fournir une attribution pour cette page, vous pouvez écrire&n
 > [Attributions et licence de copyright](/fr/docs/MDN/Writing_guidelines/Attrib_copyright_license) par les [Contributrices et contributeurs de Mozilla](/fr/docs/MDN/Community/Roles_teams#contributeur) est sous licence [CC-BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
 
 Vous pouvez également faire pointer «&nbsp;les contributrices et contributeurs de Mozilla&nbsp;» vers un fichier `contributors.txt` lié dans le pied de page de la page de référence pour obtenir la liste des auteur·ice·s, si c'est pertinent.
-Voir [Pratiques recommandées en matière d'attribution <sup>(angl.)</sup>](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) pour de plus amples explications.
+Voir [Pratiques recommandées en matière d'attribution <sup>(angl.)</sup>](https://wiki.creativecommons.org/Recommended_practices_for_attribution) pour de plus amples explications.
 
 ### Échantillons de code
 

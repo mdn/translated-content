@@ -2,7 +2,7 @@
 title: <view>
 slug: Web/SVG/Reference/Element/view
 l10n:
-  sourceCommit: d22284cbba8b64afd6ad8c965d4ac2c927c59550
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<view>`** は [SVG](/ja/docs/Web/SVG) の要素で、 SVG 文書の具体的なビューを定義します。特定のビューは、`<view>` 要素の [`id`](/ja/docs/Web/HTML/Reference/Global_attributes/id) を URL のターゲットフラグメントとして参照することで表示できます。
@@ -13,13 +13,26 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+この要素では `role` 属性を使用できません。
+
+### 特有の属性
+
 - {{SVGAttr("preserveAspectRatio")}}
   - : この属性は、 SVG の断片が{{glossary("aspect ratio", "アスペクト比")}}異なるコンテナーに埋め込まれた場合、どのように変形するべきかを定義します。
     値の型: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; 既定値: `xMidYMid meet`; アニメーション: **可**
 - {{SVGAttr("viewBox")}}
   - : この属性は、現在の SVG 断片の SVG ビューポートの境界を定義します。
     値の型: **[\<list-of-numbers>](/ja/docs/Web/SVG/Guides/Content_type#list-of-ts)**; 既定値: none; アニメーション: **可**
-- {{SVGAttr("zoomAndPan")}} {{Deprecated_Inline}}
+- {{SVGAttr("zoomAndPan")}} {{deprecated_inline}}
   - : この属性は、SVG文書が拡大・縮小およびパン操作することができるかどうかを指定します。
     値の型: **disable | magnify**; 既定値: magnify; アニメーション: **不可**
 

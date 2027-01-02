@@ -3,7 +3,7 @@ title: "ARIA : rôle term"
 short-title: term
 slug: Web/Accessibility/ARIA/Reference/Roles/term_role
 l10n:
-  sourceCommit: a8b25483994fa47cf949b432ddf34a6bce2ddb2e
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `term` peut être utilisé pour un mot ou une expression avec une [`definition`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/definition_role) associée (optionnelle).
@@ -30,6 +30,14 @@ Aucune.
 ### Fonctionnalités JavaScript requises
 
 Aucune.
+
+## Problèmes d'accessibilité
+
+N'utilisez pas le rôle `term` sur des éléments interactifs comme les liens, car cela peut gêner l'accès des utilisateur·ice·s de technologies d'assistance à l'élément.
+
+## Bonnes pratiques
+
+Laissez le terme lui-même définir le nom accessible. N'utilisez pas `aria-label` ni `aria-labelledby`.
 
 ## Exemples
 
@@ -72,14 +80,6 @@ Ou sans ARIA (mais ce n'est peut-être pas la présentation souhaitée)&nbsp;:
   </dd>
 </dl>
 ```
-
-## Problèmes d'accessibilité
-
-N'utilisez pas le rôle `term` sur des éléments interactifs comme les liens, car cela peut gêner l'accès des utilisateur·ice·s de technologies d'assistance à l'élément.
-
-## Bonnes pratiques
-
-Laissez le terme lui-même définir le nom accessible. N'utilisez pas `aria-label` ni `aria-labelledby`.
 
 ## Spécifications
 

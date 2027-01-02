@@ -1,9 +1,9 @@
 ---
-title: HTML inputmode グローバル属性
+title: "`inputmode` グローバル属性"
 short-title: inputmode
 slug: Web/HTML/Reference/Global_attributes/inputmode
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`inputmode`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、ユーザーが要素やその内容を編集する際に入力されるデータの型のヒントとなる[列挙型](/ja/docs/Glossary/Enumerated)属性です。
@@ -20,7 +20,7 @@ l10n:
 - `none`
   - : 仮想キーボードなし。
     ページが独自のキーボード入力を実装している場合のためのものです。
-- `text` (既定値)
+- `text` (デフォルト値)
   - : ユーザーの現在のロケールにおける標準的な入力キーボードです。
 - `decimal`
   - : 実数を入力するキーボードで、数字とユーザーのロケール上で適切な区切り文字 (ふつうは <kbd>.</kbd> または <kbd>,</kbd>) を含みます。

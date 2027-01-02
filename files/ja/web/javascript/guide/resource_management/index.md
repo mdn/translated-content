@@ -174,7 +174,7 @@ MyReader.prototype[Symbol.dispose] = MyReader.prototype.releaseLock;
 - `using` および `await using` はオプトインです。リソースを `let`、`const`、`var` を使用して宣言した場合、他の破棄されない値と同様に、自動的な破棄は行われません。
 - `using` および `await using` を使用するには、リソースが破棄可能（または非同期破棄可能）である必要があります。リソースがそれぞれ `[Symbol.dispose]()` または `[Symbol.asyncDispose]()` メソッドを持たない場合、その宣言行で `TypeError` が発生します。ただし、リソースは `null` または `undefined` であっても構わないため、条件に応じてリソースを取得することができます。
 - `const` と同様に、`using` と `await using` の変数には再代入はできませんが、それらが保持するオブジェクトのプロパティを変更することは可能です。ただし、`[Symbol.dispose]()`/`[Symbol.asyncDispose]()` メソッドは宣言時にすでに保存されるため、宣言後にメソッドを変更してもクリーンアップには影響しません。
-- スコープとリソースのライフタイムを混同する際には、いくつか注意点があります。例については、[`using`](/ja/docs/Web/JavaScript/Reference/Statements/using#examples) を参照してください。
+- スコープとリソースのライフタイムを混同する際には、いくつか注意点があります。例については、[`using`](/ja/docs/Web/JavaScript/Reference/Statements/using#例) を参照してください。
 
 ## `DisposableStack` オブジェクトと `AsyncDisposableStack` オブジェクト
 

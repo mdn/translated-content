@@ -32,9 +32,9 @@ x / y
 ### Paramètres
 
 - `x`
-  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 12 (multiplication) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 12 (multiplication) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 - `y`
-  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 13 (exponentiation) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique).
+  - : Une expression avec une [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) de 13 (exponentiation) ou plus. Sa valeur est convertie en [un nombre ou un grand entier](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre).
 
 ### Valeur de retour
 
@@ -42,7 +42,7 @@ Un nombre ou un grand entier représentant le quotient de `x` divisé par `y`. L
 
 ## Description
 
-L'opérateur `/` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [forcer les deux opérandes à des valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_numérique) et teste leurs types. Il effectue une division de grands entiers si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue une division de nombres. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
+L'opérateur `/` est surchargé pour deux types d'opérandes&nbsp;: nombre et [grand entier](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt). Il commence par [forcer les deux opérandes à des valeurs numériques](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_en_nombre) et teste leurs types. Il effectue une division de grands entiers si les deux opérandes deviennent des grands entiers&nbsp;; sinon, il effectue une division de nombres. Une {{JSxRef("TypeError")}} est levée si un opérande devient un grand entier mais que l'autre devient un nombre.
 
 Lorsque la division numérique est effectuée, les résultats sont généralement cohérents avec les mathématiques (sauf pour les erreurs d'arrondi), y compris les interactions avec `Infinity` (par exemple, `Infinity` divisé par un nombre positif fini reste `Infinity`). Le signe du résultat est positif lorsque les deux opérandes ont le même signe, et négatif sinon (`0` et `-0` ont des signes différents). Quelques cas limites&nbsp;:
 

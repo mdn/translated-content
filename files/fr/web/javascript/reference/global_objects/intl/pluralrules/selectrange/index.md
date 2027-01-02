@@ -17,7 +17,7 @@ selectRange(startRange, endRange)
 ### Paramètres
 
 - `startRange`
-  - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}) ou chaîne de caractères représentant le début de l'intervalle. Les chaînes de caractères sont analysées de la même manière que dans la [conversion de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_numérique), sauf que `selectRange()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
+  - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}) ou chaîne de caractères représentant le début de l'intervalle. Les chaînes de caractères sont analysées de la même manière que dans la [conversion de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre), sauf que `selectRange()` utilise la valeur exacte que représente la chaîne de caractères, évitant ainsi toute perte de précision lors de la conversion implicite en nombre.
 - `endRange`
   - : Un nombre ({{JSxRef("Number")}}), grand entier ({{JSxRef("BigInt")}}) ou chaîne de caractères représentant la fin de l'intervalle.
 

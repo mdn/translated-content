@@ -2,7 +2,7 @@
 title: <menclose>
 slug: Web/MathML/Reference/Element/menclose
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 {{Non-standard_header}}
@@ -32,7 +32,7 @@ l10n:
     | `verticalstrike`     | ![Verticalstrike サンプルレンダリング](verticalstrike.svg)         | <math><menclose notation="verticalstrike"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>     | コンテンツ上の垂直取り消し線                                                                  |
     | `horizontalstrike`   | ![Horizontalstrike サンプルレンダリング](horizontalstrike.svg)     | <math><menclose notation="horizontalstrike"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>   | コンテンツ上の水平取り消し線                                                                  |
     | `madruwb`            | ![Madruwb サンプルレンダリング](madruwb.svg)                       | <math><menclose notation="madruwb"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>            | [アラビアの階乗記号](https://ja.wikipedia.org/wiki/現代アラビア語における数学表記#算術と代数) |
-    | `updiagonalarrow`    | ![Madruwb サンプルレンダリング](updiagonalarrow.svg)               | <math><menclose notation="updiagonalarrow"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>    | 斜め矢印                                                                                      |
+    | `updiagonalarrow`    | ![Updiagonalarrow サンプルレンダリング](updiagonalarrow.svg)       | <math><menclose notation="updiagonalarrow"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>    | 斜め矢印                                                                                      |
     | `phasorangle`        | ![Phasorangle サンプルレンダリング](phasorangle.svg)               | <math><menclose notation="phasorangle"><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></menclose></math>        | フェザー角                                                                                    |
 
 ## 例
@@ -66,7 +66,7 @@ body {
 
 ブラウザーでの表示例：
 
-{{ EmbedLiveSample('menclose_example', 700, 200, "", "") }}
+{{ EmbedLiveSample('examples', 700, 200, "", "") }}
 
 ## 技術的概要
 

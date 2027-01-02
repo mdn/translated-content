@@ -3,10 +3,10 @@ title: "`background-repeat` プロパティ"
 short-title: background-repeat
 slug: Web/CSS/Reference/Properties/background-repeat
 l10n:
-  sourceCommit: c4e64810ce10fb5cb1eebfcd8b6f526866fd0982
+  sourceCommit: c9bd79b922249ab12372c2aaba4effbe7caf12ad
 ---
 
-**`background-repeat`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、背景画像をどのように反復するかを設定します。背景画像は水平軸方向と垂直軸方向に繰り返したり、まったく反復しないようにしたりすることができます。
+**`background-repeat`** は [CSS](/ja/docs/Web/CSS) プロパティで、背景画像をどのように繰り返すかを設定します。背景画像は水平軸と垂直軸に繰り返したり、まったく繰り返さないようにしたりすることができます。
 
 {{InteractiveExample("CSS デモ: background-repeat")}}
 
@@ -49,13 +49,6 @@ background-repeat: space repeat;
 }
 ```
 
-## 構成要素のプロパティ
-
-このプロパティは以下の CSS プロパティの一括指定です。
-
-- {{cssxref("background-repeat-x")}}
-- {{cssxref("background-repeat-y")}}
-
 ## 構文
 
 ```css
@@ -95,7 +88,7 @@ background-repeat: unset;
   - : 画像は、切り取られることなく敷き詰められるだけ反復して表示されます。最初と最後の画像は領域の両端に配置され、余白が画像同士の間に均等に配分されます。{{cssxref("background-position")}} プロパティは、画像が 1 つだけ切り取られることなく表示できる場合を除き、無視されます。`space` を使用していて背景画像が切り取られるのは、領域幅を超える背景画像が指定された場合のみです。
 
 - `round`
-  - : 利用可能な空間が大きくなるにつれ、繰り返される画像は、もう 1 つ追加する余裕ができるまで（隙間なく）引き伸ばされます。これは、`<repeat-style>` 値の中で唯一、背景画像の歪みにつながる可能性がある値です。これは、背景画像の{{glossary("aspect ratio","アスペクト比")}}が背景描画領域のものと異なる場合に発生します。
+  - : 利用可能な空間が大きくなるにつれ、繰り返される画像は、もう 1 つ追加する余裕ができるまで（隙間なく）引き伸ばされます。これは、`<repeat-style>` 値の中で唯一、背景画像の歪みにつながる可能性がある値です。これは、背景画像の{{glossary("aspect ratio","アスペクト比")}}が背景描画領域と異なる場合に発生します。
 
 - `repeat-x`
   - : `repeat no-repeat` の短縮形で、背景画像は水平方向にのみ繰り返され、描画領域の幅が背景画像の幅の倍数でない場合は、端の画像が切り取られます。

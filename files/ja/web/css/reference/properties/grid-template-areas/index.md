@@ -1,11 +1,14 @@
 ---
-title: grid-template-areas
+title: "`grid-template-areas` プロパティ"
+short-title: grid-template-areas
 slug: Web/CSS/Reference/Properties/grid-template-areas
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
-**`grid-template-areas`** は [CSS](/ja/docs/Web/CSS) のプロパティで、グリッド内でセルを確立し、名前を割り当てることにより、名前付きの {{glossary("grid areas", "グリッド領域")}} を指定します。
+**`grid-template-areas`** は [CSS](/ja/docs/Web/CSS) のプロパティで、グリッド内でセルを確立し、名前を割り当てることにより、名前付きの{{glossary("grid areas", "グリッド領域")}}を指定します。
+
+これらの領域は特定のグリッドアイテムに関連付けられていませんが、グリッド配置プロパティである {{cssxref("grid-row-start")}}、{{cssxref("grid-row-end")}}、{{cssxref("grid-column-start")}}、{{cssxref("grid-column-end")}}と、その一括指定プロパティである {{cssxref("grid-row")}}、{{cssxref("grid-column")}}、{{cssxref("grid-area")}} から参照できます。
 
 {{InteractiveExample("CSS デモ: grid-template-areas")}}
 
@@ -70,8 +73,6 @@ grid-template-areas:
   grid-area: c;
 }
 ```
-
-これらの領域は、特定のグリッドアイテムに関連付けられていませんが、グリッド配置プロパティである {{cssxref("grid-row-start")}}, {{cssxref("grid-row-end")}}, {{cssxref("grid-column-start")}}, {{cssxref("grid-column-end")}} およびそれらの一括指定プロパティ {{cssxref("grid-row")}}, {{cssxref("grid-column")}}, {{cssxref("grid-area")}} で参照することができます。
 
 ## 構文
 

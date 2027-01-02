@@ -3,12 +3,12 @@ title: "HTMLTableCellElement: bgColor プロパティ"
 short-title: bgColor
 slug: Web/API/HTMLTableCellElement/bgColor
 l10n:
-  sourceCommit: 21fddb9643fae34dce16aec8eb5dd86cc29e0b7c
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}
 
-The **`HTMLTableCellElement.bgColor`** property is used to set the background color of a cell or get the value of the obsolete [`bgColor`](/ja/docs/Web/HTML/Reference/Elements/td#bgcolor) attribute, if present.
+**`HTMLTableCellElement.bgColor`** プロパティは、セルの背景色を設定するため、または存在する場合は古い [`bgColor`](/ja/docs/Web/HTML/Reference/Elements/td#bgcolor) 属性の値を取得するために使用されます。
 
 > [!NOTE]
 > このプロパティは非推奨となっており、背景色の設定には CSS を使用すべきです。代わりに {{cssxref("background-color")}} プロパティを使用してください。

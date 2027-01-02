@@ -1,16 +1,14 @@
 ---
-title: Sloppy モード
+title: Sloppy mode (Sloppy モード)
 slug: Glossary/Sloppy_mode
+l10n:
+  sourceCommit: 7d4f930455a349e3c73836500add3d4840c76f5d
 ---
 
-{{GlossarySidebar}}
+{{Glossary("ECMAScript")}} 5 以降では、スクリプトで新しい[厳格モード](/ja/docs/Web/JavaScript/Reference/Strict_mode)を有効にできます。厳格モードでは、JavaScript の動作がいくつかの点で変更されます。これにより、堅牢性が高まり、エラーを理解しやすくなります。
 
-{{Glossary("ECMAScript")}} 5 以降では、スクリプトで新しい [Strict モード](/ja/docs/Web/JavaScript/Reference/Strict_mode) モードをオプトインできます。これにより、JavaScript のセマンティクスがいくつかの方法で変更され、復元力が向上し、問題が発生したときに何が起こっているのかを理解しやすくなります。
+JavaScript の通常モード（厳格モードでない場合）は、**sloppy モード**と呼ばれることもあります。これは正式な呼称ではありませんが、JavaScript のコードを本格的に書いていると、この呼称を目にすることがあるでしょう。
 
-JavaScript の通常の非厳密モードは、**Sloppy モード**と呼ばれることもあります。これは正式な呼称ではありませんが、真面目に JavaScript のコードを書くことに時間を費やしていると、この呼称に出くわすことがあるでしょう。
+## 関連情報
 
-## 関連項目
-
-### 一般知識
-
-- "[Strict Mode](http://speakingjs.com/es5/ch07.html#strict_mode)" in chapter 7 ("JavaScript Syntax") in the book Speaking _JavaScript_.
+- 書籍 _Speaking JavaScript_ の第 7 章「JavaScript の構文」にある[厳格モード](https://exploringjs.com/es5/ch07.html#_strict_mode)<sup>(英語)</sup>

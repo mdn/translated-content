@@ -3,7 +3,7 @@ title: Reflect.getOwnPropertyDescriptor()
 short-title: getOwnPropertyDescriptor()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/getOwnPropertyDescriptor
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Reflect.getOwnPropertyDescriptor()`** は静的メソッドで、{{jsxref("Object.getOwnPropertyDescriptor()")}} と似ています。オブジェクトに指定されたプロパティが存在する場合、そのプロパティ記述子を返します。存在しない場合は {{jsxref("undefined")}} を返します。
@@ -36,7 +36,7 @@ Reflect.getOwnPropertyDescriptor(target, propertyKey)
 - `target`
   - : プロパティを探す対象のオブジェクト。
 - `propertyKey`
-  - : 所有しているプロパティ記述子を取得するためのプロパティ名。
+  - : 固有プロパティ記述子を取得するプロパティ名です。
 
 ### 返値
 
@@ -45,11 +45,11 @@ Reflect.getOwnPropertyDescriptor(target, propertyKey)
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : `target` がオブジェクトではない場合
+  - : `target` がオブジェクトでない場合に発生します。
 
 ## 解説
 
-`Reflect.getOwnPropertyDescriptor()` は、オブジェクトのプロパティ記述子を取得する反射的意味づけを提供します。{{jsxref("Object.getOwnPropertyDescriptor()")}} との唯一の違いは、オブジェクト以外の対象の処理方法です。`Reflect.getOwnPropertyDescriptor()` は対象がオブジェクトでない場合に {{jsxref("TypeError")}} を発生しますが、`Object.getOwnPropertyDescriptor()` はそれをオブジェクトに変換します。
+`Reflect.getOwnPropertyDescriptor()` は、オブジェクトのプロパティ記述子を取得するリフレクション機能を提供します。{{jsxref("Object.getOwnPropertyDescriptor()")}} との唯一の違いは、オブジェクト以外の対象の処理方法です。`Reflect.getOwnPropertyDescriptor()` は対象がオブジェクトでない場合に {{jsxref("TypeError")}} を発生させますが、`Object.getOwnPropertyDescriptor()` はそれをオブジェクトに強制変換します。
 
 `Reflect.getOwnPropertyDescriptor()` は、`target` の `[[GetOwnProperty]]` [オブジェクト内部メソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy#object_internal_methods) を呼び出します。
 
@@ -70,7 +70,7 @@ Reflect.getOwnPropertyDescriptor([], "length");
 
 ### Object.getOwnPropertyDescriptor() との違い
 
-このメソッドへの最初の引数がオブジェクトではない (プリミティブであった) 場合、 {{jsxref("TypeError")}} が発生します。 {{jsxref("Object.getOwnPropertyDescriptor")}} だと、非オブジェクトである最初の引数は強制的にオブジェクトに変換されます。
+このメソッドへの最初の引数がオブジェクトでない（プリミティブ）場合、{{jsxref("TypeError")}} が発生します。{{jsxref("Object.getOwnPropertyDescriptor")}} の場合、非オブジェクトである最初の引数はオブジェクトに強制変換されます。
 
 ```js
 Reflect.getOwnPropertyDescriptor("foo", 0);
@@ -90,7 +90,7 @@ Object.getOwnPropertyDescriptor("foo", 0);
 
 ## 関連情報
 
-- [`Reflect.getOwnPropertyDescriptor` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-reflect)
+- [`Reflect.getOwnPropertyDescriptor` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - {{jsxref("Object.getOwnPropertyDescriptor()")}}
 - [`handler.getOwnPropertyDescriptor()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/getOwnPropertyDescriptor)

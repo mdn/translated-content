@@ -3,12 +3,13 @@ title: "HTMLFontElement: size プロパティ"
 short-title: size
 slug: Web/API/HTMLFontElement/size
 l10n:
-  sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
-{{ APIRef("HTML DOM") }}
+{{APIRef("HTML DOM")}}
 
-廃止された **`HTMLFontElement.size`** プロパティは、HTML の [`size`](/ja/docs/Web/HTML/Reference/Elements/font#size) 属性を反映した文字列です。これは 1 から 7 までのフォントサイズか、例えば -2 や +1 のような既定値 3 からの相対値を格納します。
+廃止された **`HTMLFontElement.size`** プロパティは、HTML の [`size`](/ja/docs/Web/HTML/Reference/Elements/font#size) 属性を反映した文字列です。
+これは 1 から 7 までのフォントサイズか、例えば -2 や +1 のようなデフォルト値 3 からの相対値を格納します。
 
 文字列の形式は以下の HTML マイクロ構文のいずれかに従う必要があります。
 
@@ -29,7 +30,7 @@ l10n:
     <tr>
       <td>相対的なサイズ文字列</td>
       <td>
-        <em>+x または -x、x は 3に対する相対数（結果は 1 〜 7 の範囲でなければなりません）</em>
+        <em>+x または -x、x は 3 に対する相対数（結果は 1 〜 7 の範囲でなければなりません）</em>
       </td>
       <td>
         <code>+2<br />-1</code>
@@ -53,7 +54,7 @@ f.size = "6";
 
 ## 仕様書
 
-`<font>` 要素は非推奨となり、対応しなくなりましたので `<font>.size` も非対応となりました。
+{{Specifications}}
 
 ## ブラウザーの互換性
 

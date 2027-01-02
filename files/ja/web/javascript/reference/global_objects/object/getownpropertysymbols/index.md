@@ -3,7 +3,7 @@ title: Object.getOwnPropertySymbols()
 short-title: getOwnPropertySymbols()
 slug: Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertySymbols
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Object.getOwnPropertySymbols()`** は静的メソッドで、与えられたオブジェクト上で直接見つかるシンボルプロパティすべての配列を返します。
@@ -74,5 +74,6 @@ console.log(objectSymbols[0]); // Symbol(a)
 
 ## 関連情報
 
+- [`Object.getOwnPropertySymbols` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - {{jsxref("Object.getOwnPropertyNames()")}}
 - {{jsxref("Symbol")}}

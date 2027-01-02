@@ -3,7 +3,7 @@ title: RegExp.escape()
 short-title: escape()
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/escape
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`RegExp.escape()`** は静的メソッドで、文字列内の潜在的な正規表現構文文字を[エスケープ](/ja/docs/Web/JavaScript/Reference/Regular_expressions#エスケープシーケンス)し、[リテラルパターン](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Literal_character)として {{jsxref("RegExp/RegExp", "RegExp()")}} コンストラクターで安全に使用できる新しい文字列を返します。
@@ -28,9 +28,9 @@ RegExp.escape(string)
 - 文字列の最初の文字が、 10 進数の数字（0～9）または ASCII 文字（a～z、A～Z）である場合、 `\x` の[文字エスケープ](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)構文を使用してエスケープされます。例えば、 `RegExp.escape("foo")` は `"\\x66oo"` を返します（以下、文字列リテラル内の 2 つのバックスラッシュは、単一のバックスラッシュ文字を表します）。この段階では、このエスケープされた文字列が、直前に `\1`、`\x0`、`\u000` などが続く大きなパターンに埋め込まれた場合、先頭の文字がエスケープシーケンスの一部として解釈されないように保証します。
 - 正規表現の[構文文字](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Literal_character#解説)（`^`, `$`, `\`, `.`, `*`, `+`, `?`, `(`, `)`, `[`, `]`, `{`, `}`, `|`, および区切り文字の `/`）は、前に `\` 文字を挿入することでエスケープされます。例えば、 `RegExp.escape("foo.bar")` は `"\\x66oo\\.bar"` を返し、 `RegExp.escape("(foo)")` は `"\\(foo\\)"` を返します。
 - 他の区切り記号（`,`, `-`, `=`, `<`, `>`, `#`, `&`, `!`, `%`, `:`, `;`, `@`, `~`, `'`, `` ` ``, `"` など）は、 `\x` 構文を使用してエスケープされます。例えば、 `RegExp.escape("foo-bar")` は `"\\x66oo\\x2dbar"` を返します。これらの文字は、例えば `/foo\-bar/u` は構文エラーとなるため、 `\` の接頭辞を付けることでエスケープすることはできません。
-- 固有の[文字エスケープ](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)シーケンスがある文字、 `\f` (U+000C FORM FEED), `\n` (U+000A LINE FEED), `\r` (U+000D CARRIAGE RETURN), `\t` (U+0009 CHARACTER TABULATION), `\v` (U+000B LINE TABULATION) は、そのエスケープシーケンスに置きかられます。例えば、 `RegExp.escape("foo\nbar")` は `"\\x66oo\\nbar"` を返します。
+- 固有の[文字エスケープ](/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)シーケンスがある文字、 `\f` (U+000C FORM FEED), `\n` (U+000A LINE FEED), `\r` (U+000D CARRIAGE RETURN), `\t` (U+0009 CHARACTER TABULATION), `\v` (U+000B LINE TABULATION) は、そのエスケープシーケンスに置き換えられます。例えば、 `RegExp.escape("foo\nbar")` は `"\\x66oo\\nbar"` を返します。
 - 空白文字は `"\\x20"` としてエスケープされます。
-- その他の非 ASCII の[改行およびホワイトスペース文字](/ja/docs/Web/JavaScript/Reference/Lexical_grammar#ホワイトスペース)は、 UTF-16 コード単位を表す 1～2 件の `\uXXXX` エスケープシーケンスに置き換えられます。例えば、 `RegExp.escape("foo\u2028bar")` は `"\\x66oo\\u2028bar"` を返します。
+- その他の非 ASCII の[改行およびホワイトスペース文字](/ja/docs/Web/JavaScript/Reference/Lexical_grammar#ホワイトスペース)は、UTF-16 コード単位を表す 1～2 個の `\uXXXX` エスケープシーケンスに置き換えられます。例えば、 `RegExp.escape("foo\u2028bar")` は `"\\x66oo\\u2028bar"` を返します。
 - [孤立サロゲート](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_characters_unicode_code_points_and_grapheme_clusters)は、その `\uXXXX` エスケープシーケンスに置き換えられます。例えば、 `RegExp.escape("foo\uD800bar")` は `"\\x66oo\\ud800bar"` を返します。
 
 ### 例外
@@ -103,6 +103,6 @@ function removeDomain(text, domain) {
 
 ## 関連情報
 
-- [`RegExp.escape` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#regexp-escaping)
-- [es-shims による `Reflect.escape` のポリフィル](https://www.npmjs.com/package/regexp.escape)
+- [`RegExp.escape` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
+- [es-shims による `RegExp.escape` のポリフィル](https://www.npmjs.com/package/regexp.escape)
 - {{jsxref("RegExp")}}

@@ -150,5 +150,5 @@ Sur l'axe secondaire, la propriété `row-gap` crée un espacement entre les lig
 - [Alignement des boîtes dans une disposition multi-colonnes](/fr/docs/Web/CSS/Guides/Box_alignment/In_multi-column_layout)
 - [Alignement des boîtes pour les dispositions bloc, positionnées absolument et tableaux](/fr/docs/Web/CSS/Guides/Box_alignment/In_block_abspos_tables)
 - [Alignement des éléments dans un conteneur flexible](/fr/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items)
-- L'entrée de glossaire {{Glossary("Cross axis", "Axe secondaire")}}
-- L'entrée de glossaire {{Glossary("Main axis", "Axe principal")}}
+- L'entrée du glossaire {{Glossary("Cross axis", "Axe secondaire")}}
+- L'entrée du glossaire {{Glossary("Main axis", "Axe principal")}}

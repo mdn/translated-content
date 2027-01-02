@@ -12,7 +12,7 @@ La propriété **`accept`** de l'interface {{DOMxRef("HTMLInputElement")}} refl�
 
 ## Valeur
 
-Une chaîne de caractères représentant la valeur de `accept` de l'élément ou une chaîne vide si aucun `accept` n'est explicitement défini.
+Une chaîne de caractères représentant la valeur de `accept` de l'élément ou une chaîne de caractères vide si aucun `accept` n'est explicitement défini.
 
 ## Exemple
 

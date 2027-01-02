@@ -3,7 +3,7 @@ title: "ARIA : rôle main"
 short-title: main
 slug: Web/Accessibility/ARIA/Reference/Roles/main_role
 l10n:
-  sourceCommit: 5e815d522e796fb2209fa8470616b37e31c572b4
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle de repère `main` est utilisé pour indiquer le contenu principal d'un document. La zone de contenu principal se compose de contenu qui est directement lié ou qui développe le sujet central d'un document, ou la fonction principale d'une application.
@@ -35,21 +35,6 @@ L'élément {{HTMLElement("main")}} a un rôle de `main`. Les développeur·euse
 - [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) ou `aria-labelledby`
   - : Identifiez le nom accessible avec [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) si un en-tête visible est présent. Sinon, inclure un [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) peut être utile pour orienter les utilisateur·ice·s de technologies d'assistance, en particulier dans les applications à page unique où les changements de contenu principal se produisent sans générer d'évènement de chargement de page.
 
-## Exemple
-
-```html
-<body>
-  <!-- navigation principale -->
-
-  <div role="main">
-    <h1>La Première Guerre d'Indochine</h1>
-    <!-- contenu de l'article -->
-  </div>
-
-  <!-- barre latérale et pied de page -->
-</body>
-```
-
 ## Problèmes d'accessibilité
 
 ### Utiliser un seul rôle `main` par document
@@ -74,7 +59,7 @@ C'est également utile d'inclure un nom accessible pour aider à orienter les ut
 
 ## Bonnes pratiques
 
-### Préférer HTML
+### Privilégier le HTML
 
 L'utilisation de l'élément {{HTMLElement("main")}} communique automatiquement que l'élément a un rôle `main`. Si possible, préférez utiliser l'élément sémantique `<main>` à la place du rôle `main`.
 
@@ -111,6 +96,21 @@ Qui est l'équivalent de&nbsp;:
 ```
 
 - [WebAIM&nbsp;: Les liens «&nbsp;Passer à la navigation&nbsp;» <sup>(angl.)</sup>](https://webaim.org/techniques/skipnav/)
+
+## Exemple
+
+```html
+<body>
+  <!-- navigation principale -->
+
+  <div role="main">
+    <h1>La Première Guerre d'Indochine</h1>
+    <!-- contenu de l'article -->
+  </div>
+
+  <!-- barre latérale et pied de page -->
+</body>
+```
 
 ## Spécifications
 

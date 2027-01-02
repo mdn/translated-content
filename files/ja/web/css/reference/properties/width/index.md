@@ -1,11 +1,12 @@
 ---
-title: width
+title: "`width` プロパティ"
+short-title: width
 slug: Web/CSS/Reference/Properties/width
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
-**`width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の幅を設定します。既定では、このプロパティは[コンテンツ領域](/ja/docs/Web/CSS/Guides/Box_model/Introduction#コンテンツ領域)の幅を設定しますが、 {{cssxref("box-sizing")}} を `border-box` に設定すると、[境界領域](/ja/docs/Web/CSS/Guides/Box_model/Introduction#境界領域)の幅を設定します。
+**`width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の幅を設定します。デフォルトでは、このプロパティは[コンテンツ領域](/ja/docs/Web/CSS/Guides/Box_model/Introduction#コンテンツ領域)の幅を設定しますが、 {{cssxref("box-sizing")}} を `border-box` に設定すると、[境界領域](/ja/docs/Web/CSS/Guides/Box_model/Introduction#境界領域)の幅を設定します。
 
 {{InteractiveExample("CSS デモ: width")}}
 
@@ -58,8 +59,6 @@ width: auto;
 /* <length> 値 */
 width: 300px;
 width: 25em;
-width: anchor-size(width);
-width: anchor-size(--my-anchor inline, 120%);
 
 /* <percentage> 値 */
 width: 75%;
@@ -68,9 +67,14 @@ width: 75%;
 width: max-content;
 width: min-content;
 width: fit-content;
-width: fit-content(20em);
 width: auto;
 width: stretch;
+
+/* 関数値 */
+width: fit-content(20em);
+width: anchor-size(width);
+width: anchor-size(--my-anchor inline, 120%);
+width: calc-size(max-content, size / 2);
 
 /* グローバル値 */
 width: inherit;
@@ -94,8 +98,12 @@ width: unset;
   - : 本来の最小の幅です。
 - {{cssxref("fit-content")}}
   - : 利用できる空間を使用しますが、 [max-content](/ja/docs/Web/CSS/Reference/Values/max-content) を超えないようにします。すなわち、 `min(max-content, max(min-content, stretch))` です。
+- {{cssxref("anchor-size()")}}
+  - : アンカー要素の寸法を基準にして幅を設定します。アンカー位置指定要素の `width` を定義する場合、第一引数はデフォルトで関連付けられたアンカーの幅になります。アンカー位置指定要素以外に適用した場合は、幅を代替値に設定します。代替値が定義されていない場合、この宣言は無視されます。
+- {{cssxref("calc-size()")}}
+  - :幅を変更された内在的な寸法に設定します。
 - [`fit-content(<length-percentage>)`](/ja/docs/Web/CSS/Reference/Values/fit-content_function)
-  - : 利用可能な空間に対して fit-content 式を使用し、指定された引数に置き換えられます。すなわち `min(max-content, max(min-content, <length-percentage>))` です。
+  - : 利用可能な空間に対して fit-content 式を使用し、指定された引数に置き換えます。幅は `min(最大寸法, max(最小寸法, <length-percentage>))` という式に従って制限されます。
 - `stretch`
   - : 要素の[マージンボックス](/ja/docs/Learn_web_development/Core/Styling_basics/Box_model#ボックスの構成)の幅を、[包含ブロック](/ja/docs/Web/CSS/Guides/Display/Containing_block#包含ブロックの識別)の幅に設定します。マージンボックスが包含ブロック内で利用できる空間をすべて満たそうとするため、 `100%` と似たような動作をしますが、結果として得られるサイズは [box-sizing](/ja/docs/Web/CSS/Reference/Properties/box-sizing) で決定されるボックスではなく、マージンボックスに適用されます。
 
@@ -116,25 +124,61 @@ width: unset;
 
 ## 例
 
-### 既定の幅
+### デフォルトの幅
+
+この例では、基本的な使い方とデフォルト値の `auto` を示します。
+
+#### HTML
+
+クラス名を指定した段落を含む 2 つの段落を記載します。
+
+```html
+<p>MDN コミュニティは、とても優れたドキュメントを作成しています。</p>
+<p class="has-width">
+  MDN コミュニティは、とても優れたドキュメントを作成しています。
+</p>
+```
+
+#### CSS
+
+すべての段落に金色の背景を設定し、2 番目の段落の `width` を明示的に `auto` に設定します。
 
 ```css
-p.gold {
+p {
   background: gold;
+}
+p.has-width {
+  width: auto;
 }
 ```
 
-```html-nolint
-<p class="gold">MDN コミュニティは非常に優れたドキュメントを作成しています。</p>
+#### 結果
+
+{{EmbedLiveSample("デフォルトの幅", 600, 100)}}
+
+`width` のデフォルト値は `auto`なので、両方の段落の幅は同じになります。
+
+### 長さの単位を使用
+
+この例では、長さによる幅の値を示します。
+
+#### HTML
+
+テキストを含む 2 個の {{htmlelement("div")}} 要素を記載します。
+
+```html
+<div class="px_length">px で幅を指定</div>
+<div class="em_length">em で幅を指定</div>
 ```
 
-{{EmbedLiveSample('Default_width', '500px', '64px')}}
+#### CSS
 
-### ピクセル数と em 単位
+`px_length` 要素の幅は `200px`、`em_length` 要素の幅は `20em` に設定します。描画時に 2 つを区別できるよう、両方の要素には異なる {{cssxref("background-color")}}、{{cssxref("color")}}、{{cssxref("border")}} の値も設定します。
 
 ```css
 .px_length {
   width: 200px;
+
   background-color: red;
   color: white;
   border: 1px solid black;
@@ -142,92 +186,125 @@ p.gold {
 
 .em_length {
   width: 20em;
+
   background-color: white;
   color: red;
   border: 1px solid black;
 }
 ```
 
+#### 結果
+
+{{EmbedLiveSample("長さの単位を使用", 600, 60)}}
+
+`px_length` 要素の幅は常に 200pxです。`em_length` 要素の描画幅はフォントサイズによって変わります。
+
+### パーセント値を使用
+
+この例では、パーセント値の使い方を示します。
+
+#### HTML
+
+テキストを含む 1 個の {{htmlelement("div")}} 要素を記載します。
+
 ```html
-<div class="px_length">px で測定された幅</div>
-<div class="em_length">em で測定された幅</div>
+<div class="percent">パーセント値による幅</div>
 ```
 
-{{EmbedLiveSample('Example using pixels and ems', '500px', '64px')}}
+#### CSS
 
-### パーセント値の例
+要素の幅を、親コンテナーの幅の `20%` に設定します。
 
 ```css
 .percent {
   width: 20%;
+
   background-color: silver;
   border: 1px solid red;
 }
 ```
 
-```html
-<div class="percent">パーセント値の幅</div>
-```
+#### 結果
 
-{{EmbedLiveSample('Example using percentage', '500px', '64px')}}
+{{EmbedLiveSample("パーセント値を使用", 600, 60)}}
 
-### max-content の例
+### 内在的な寸法を使用
 
-```css
-p.max-green {
-  background: lightgreen;
-  width: max-content;
-}
-```
-
-```html-nolint
-<p class="max-green">MDN コミュニティは非常に優れたドキュメントを作成しています。</p>
-```
-
-{{EmbedLiveSample('Example using "max-content"', '500px', '64px')}}
-
-### min-content の例
-
-```css
-p.min-blue {
-  background: lightblue;
-  width: min-content;
-}
-```
-
-```html-nolint
-<p class="min-blue">MDN コミュニティは非常に優れたドキュメントを作成しています。</p>
-```
-
-{{EmbedLiveSample('Example using "min-content"', '500px', '155px')}}
-
-### Stretch width to fill the containing block
+この例では、`max-content` と `min-content` を比較し、`calc-size` を紹介します。
 
 #### HTML
 
+同じ内容の段落を 3 つ記載します。クラス名のみ異なります。
+
+```html-nolint
+<p class="max-green">MDN コミュニティは、とても優れたドキュメントを作成しています。</p>
+<p class="min-blue">MDN コミュニティは、とても優れたドキュメントを作成しています。</p>
+<p class="min-pink">MDN コミュニティは、とても優れたドキュメントを作成しています。</p>
+```
+
+#### CSS
+
+1 番目の段落の `width` を `max-content` に、2 番目を `min-content` に、3 番目を `calc-size()` 関数を使用して `min-content` の 2 倍の寸法に設定します。区別できるように、それぞれ異なる {{cssxref("background-color")}} と {{cssxref("border-style")}} を指定します。
+
+```css
+p.max-green {
+  width: max-content;
+
+  background-color: lightgreen;
+  border-style: dotted;
+}
+
+p.min-blue {
+  width: min-content;
+
+  background-color: lightblue;
+  border-style: dashed;
+}
+
+p.min-pink {
+  width: calc-size(min-content, size * 2);
+
+  background-color: pink;
+  border-style: solid;
+}
+```
+
+```css hidden
+@supports not (width: calc-size(min-content, size * 2)) {
+  body::before {
+    content: "このブラウザーはまだ calc-size() 関数に対応していません。";
+    background-color: wheat;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+  }
+}
+```
+
+#### 結果
+
+{{EmbedLiveSample("内在的な寸法を使用", 600, 230)}}
+
+`max-content` の例はテキストと同じ幅です。`min-content` の例は最も長い単語と同じ幅です。`calc-size()` の例は `min-content` の 2 倍の幅に設定されています。
+
+### stretch キーワードを使用
+
+この例では、[フレックスボックス](/ja/docs/Web/CSS/Guides/Flexible_box_layout)コンテナー内で `stretch` 値を使用する方法を示します。
+
+#### HTML
+
+親コンテナーと 2 個の子要素を記載します。
+
 ```html
 <div class="parent">
-  <div class="child">text</div>
-</div>
-
-<div class="parent">
+  <div class="child">テキスト</div>
   <div class="child stretch">stretch</div>
 </div>
 ```
 
 #### CSS
 
-```css hidden
-@supports not (width: stretch) {
-  .parent {
-    display: none !important;
-  }
-
-  body::after {
-    content: "このブラウザーはまだ `stretch` 値には対応していません。";
-  }
-}
-```
+親要素をフレックスコンテナーにするために {{cssxref("display")}} プロパティを使用し、2 番目の子要素の `width` を `stretch` に設定します。
 
 ```css
 .parent {
@@ -246,9 +323,93 @@ p.min-blue {
 }
 ```
 
+```css hidden
+@supports not (width: stretch) {
+  body::before {
+    content: "このブラウザーはまだ stretch 値に対応していません。";
+    background-color: wheat;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+  }
+}
+```
+
 #### 結果
 
-{{EmbedLiveSample('Stretch width to fill the containing block', 'auto', 250)}}
+{{EmbedLiveSample("stretch キーワードを使用", "auto", 100)}}
+
+デフォルトでは、フレックスアイテムは内容と同じ幅になります。`stretch` 値は、要素を利用できる空間の最大幅にし、要素のマージンボックスを包含ブロックの幅に制限します。
+
+### anchor-size() 関数を使用
+
+この例では、アンカー位置指定要素の幅をアンカーの高さの倍数として定義するために `anchor-size()` 関数を使用する方法を示します。
+
+#### HTML
+
+アンカー要素とアンカーを基準に配置する情報ボックス要素の 2 個の {{htmlelement("div")}} 要素を記載します。
+
+```html
+<div class="anchor">⚓︎</div>
+
+<div class="infobox">
+  <p>情報ボックス。</p>
+</div>
+```
+
+#### CSS
+
+アンカーとなる `<div>` に {{cssxref("anchor-name")}} を指定してアンカー要素として宣言します。位置指定要素の {{cssxref("position")}} プロパティを `absolute` に設定し、{{cssxref("position-anchor")}} プロパティでアンカー要素に関連付けます。また、アンカーに絶対的な {{cssxref("height")}} と `width` を設定し、アンカー位置指定要素の幅をアンカーの幅に設定するため、`width` プロパティの値として `anchor-size()` 関数を使用します。加えて、情報ボックスの {{cssxref("left")}} の位置を定義するためにも `anchor-size()` 関数を使用し、アンカーと情報ボックスの間隔をアンカーの高さの4分の1にします。
+
+```css hidden
+.anchor {
+  anchor-name: --my-anchor;
+  width: 120px;
+  height: 60px;
+
+  font-size: 2rem;
+  background-color: lightpink;
+  text-align: center;
+  align-content: center;
+  outline: 1px solid black;
+}
+
+.infobox {
+  position-anchor: --my-anchor;
+  position: absolute;
+  position-area: right;
+  width: anchor-size(width);
+
+  left: calc(anchor-size(height) / 4);
+
+  align-content: center;
+  color: darkblue;
+  background-color: azure;
+  outline: 1px solid #dddddd;
+}
+```
+
+```css hidden
+body {
+  padding: 5em;
+}
+
+@supports not (width: anchor-size(width)) {
+  body::before {
+    content: "このブラウザーは anchor-size() 関数の値に対応していません。";
+    background-color: wheat;
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+  }
+}
+```
+
+#### 結果
+
+{{EmbedLiveSample("anchor-size() 関数を使用", "auto", 200)}}
+
+情報ボックスの幅は、常にアンカー要素の幅と同じであることに注意してください。
 
 ## 仕様書
 
@@ -264,7 +425,8 @@ p.min-blue {
 - {{cssxref("box-sizing")}}
 - {{cssxref("min-width")}}, {{cssxref("max-width")}}
 - {{cssxref("block-size")}}, {{cssxref("inline-size")}}
-- {{cssxref("anchor-size()")}}
 - SVG の {{SVGAttr("width")}} 属性
 - [CSS 基本ボックスモデル入門](/ja/docs/Web/CSS/Guides/Box_model/Introduction)
 - [CSS ボックスモデル](/ja/docs/Web/CSS/Guides/Box_model)モジュール
+- [CSS アンカー位置指定](/ja/docs/Web/CSS/Guides/Anchor_positioning)モジュール
+- [CSS 値と単位](/ja/docs/Web/CSS/Guides/Values_and_units)モジュール

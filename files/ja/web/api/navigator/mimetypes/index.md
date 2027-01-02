@@ -3,12 +3,12 @@ title: "Navigator: mimeTypes プロパティ"
 short-title: mimeTypes
 slug: Web/API/Navigator/mimeTypes
 l10n:
-  sourceCommit: cfb7587e3e3122630ad6cbd94d834ecadbe0a746
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{ ApiRef("HTML DOM") }}
 
-{{domxref("MimeTypeArray")}} オブジェクトを返します。このオブジェクトには、ブラウザーが認識し対応している MIME タイプを表す {{domxref("MimeType")}} オブジェクトのリストが含まれています。
+**`mimeTypes`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、ブラウザーが認識し対応している MIME タイプを表す {{domxref("MimeType")}} オブジェクトのリストを含む {{domxref("MimeTypeArray")}} オブジェクトを返します。
 この配列を使用して、指定した形式のファイルを処理するために使用できる有効なプラグインに関する情報を取得することができます。
 返されたオブジェクトの名前付きプロパティは列挙できません（非常に古いバージョンのブラウザーを除く）。
 

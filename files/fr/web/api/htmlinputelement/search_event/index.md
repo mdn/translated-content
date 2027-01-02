@@ -12,7 +12,7 @@ L'évènement **`search`** de l'interface {{DOMxRef("HTMLInputElement")}} est d�
 
 Il existe plusieurs façons d'initier une recherche, par exemple en appuyant sur <kbd>Entrée</kbd> lorsque l'élément {{HTMLElement("input")}} a le focus, ou, si l'attribut [`incremental`](/fr/docs/Web/HTML/Reference/Elements/input#incremental) est présent, après un délai défini par l'agent utilisateur écoulé depuis la dernière frappe (les nouvelles frappes réinitialisant le délai, de sorte que le déclenchement de l'évènement {{Glossary("debounce", "empêche le rebond")}}).
 
-Les implémentations des agents utilisateurs actuelles de `<input type="search">` disposent d'un contrôle supplémentaire pour effacer le champ. L'utilisation de ce contrôle déclenche également l'évènement `search`. Dans ce cas la propriété `value` de l'élément {{HTMLElement("input")}} sera la chaîne vide.
+Les implémentations des agents utilisateurs actuelles de `<input type="search">` disposent d'un contrôle supplémentaire pour effacer le champ. L'utilisation de ce contrôle déclenche également l'évènement `search`. Dans ce cas la propriété `value` de l'élément {{HTMLElement("input")}} sera la chaîne de caractères vide.
 
 Cet évènement n'est pas annulable.
 

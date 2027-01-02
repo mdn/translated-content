@@ -3,7 +3,7 @@ title: String.prototype.padStart()
 short-title: padStart()
 slug: Web/JavaScript/Reference/Global_Objects/String/padStart
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`padStart()`** は {{jsxref("String")}} 値のメソッドで、指定された文字列でこの文字列をパディングし（必要に応じて繰り返したり切り捨てたりして）、結果の文字列が指定された長さを示すようにします。パディングは、この文字列の先頭から適用されます。
@@ -78,6 +78,6 @@ console.log(leftFillNum(num, 5)); // "00123"
 
 ## 関連情報
 
-- [`String.prototype.padStart` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.padStart` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.padStart` のポリフィル](https://www.npmjs.com/package/string.prototype.padstart)
 - {{jsxref("String.prototype.padEnd()")}}

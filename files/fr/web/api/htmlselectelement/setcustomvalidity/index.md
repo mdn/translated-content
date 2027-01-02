@@ -19,7 +19,7 @@ setCustomValidity(string)
 ### Paramètres
 
 - `string`
-  - : La chaîne de caractères contenant le message d'erreur. Une chaîne vide supprime toute erreur de validité personnalisée.
+  - : La chaîne de caractères contenant le message d'erreur. Une chaîne de caractères vide supprime toute erreur de validité personnalisée.
 
 ### Valeur de retour
 

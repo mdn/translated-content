@@ -3,7 +3,7 @@ title: 基本的なテキストとフォントのスタイル設定
 short-title: テキストとフォントの基本
 slug: Learn_web_development/Core/Text_styling/Fundamentals
 l10n:
-  sourceCommit: b485ca57cda5f1f9cf52c28fafc9ee5c075c27d2
+  sourceCommit: 544ba1de341583a75c4bf8578f6a7dc87203b68c
 ---
 
 {{NextMenu("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling")}}
@@ -286,10 +286,10 @@ p {
 
 ### フォントサイズ
 
-前のモジュールの [CSS の値と単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units)の記事で、[長さとサイズの単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#長さ)を確認しました。 フォントサイズ（{{cssxref("font-size")}} プロパティで設定）は、これらの単位のほとんど（および[パーセント](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#percentages)などの他の単位）で測定された値を取ることができますが、テキストのサイズを設定するために使用する最も一般的な単位は次のとおりです。
+前のモジュールの [CSS の値と単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units)の記事で、[長さとサイズの単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#長さ)を確認しました。フォントサイズ（{{cssxref("font-size")}} プロパティで設定）は、これらの単位のほとんど（および[パーセント値](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units#パーセント値)などの他の単位）で測定された値を取ることができますが、テキストのサイズを設定するために使用する最も一般的な単位は次のとおりです。
 
 - `px` (pixels): テキストを表示したい高さのピクセル数。これは絶対的な単位です。それはほとんどどんな状況でもページ上のフォントの同じ最終的な計算値になります。
-- `em`: 1 `em`は、現在スタイル設定している要素の親要素に設定されているフォント サイズ（具体的には、親要素の中に格納されている大文字の M の幅）に等しくなります。異なるフォントサイズを設定した入れ子要素がたくさんある場合、これは動作がトリッキーになる可能性がありますが、下記で説明するように実現可能です。面倒でしょうか？慣れてしまえばとても自然なことですし、 `em` を使用することで、テキストだけでなくすべてのもののサイズを設定することができます。ウェブサイト全体のサイズを `em` を使用して設定することができるので、メンテナンスが簡単になります。
+- `em`: フォントサイズに基づく相対的な長さの単位です。`font-size` に使用する場合、`1em` は親要素の計算値のフォントサイズに等しいため、入れ子になった `em` の値は累乗されます。例えば、ある要素の中に別の要素を入れ子にし、両方で `font-size: 1.2em` を設定すると、内側のフォントサイズは、外側の要素の親要素のフォントサイズの 1.44 倍になります。その他のプロパティでは、`1em` は要素自身の計算値のフォントサイズに等しいため、`padding`、`margin`、`width` などの長さは要素のテキストに比例して変倍します。
 - `rem`: これは `em` と同じように動作しますが、1 `rem` は親要素ではなく、文書のルート要素（つまり {{htmlelement("html") }}）に設定したフォントサイズに等しくなります。これにより、フォントサイズの計算がとても簡単になります。
 
 要素の `font-size` は、その要素の親要素から継承されます。 これはすべてドキュメント全体のルート要素 — {{htmlelement("html")}} — で始まり、`font-size` はブラウザー間で標準で `16px` に設定されています。 ルート要素内の段落（またはブラウザーによって設定された異なるサイズを持たない他の要素）は、最終サイズが `16px` になります。 他の要素はデフォルトのサイズが異なる場合があります。 例えば、 {{htmlelement("Heading_Elements", "h1")}} 要素のサイズはデフォルトで `2em` に設定されているため、最終的なサイズは `32px` になります。

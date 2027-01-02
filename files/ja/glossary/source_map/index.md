@@ -1,20 +1,20 @@
 ---
-title: Source map（ソースマップ）
+title: Source map (ソースマップ)
 slug: Glossary/Source_map
 l10n:
   sourceCommit: 7d4f930455a349e3c73836500add3d4840c76f5d
 ---
 
-**ソースマップ** は、ブラウザーが受信した縮小または変換されたコードと元の変更されていない形式をマッピングする {{Glossary("JSON")}} ファイル形式です。これにより、デバッグ時に元のコードを再構築して使用できるようになります。
+**ソースマップ** は、ブラウザーが受信した縮小化または変換後のコードと、元の未変更のコードとの対応関係を記録する {{Glossary("JSON")}} ファイル形式です。これにより、デバッグ時に元のコードを再構築して使用できるようになります。
 
-ブラウザで実行されるコードは、開発者が作成した元のソースコードから何らかの形で変換されることがよくあります。これにはいくつかの理由があります。
+ブラウザーで実行されるコードは、開発者が作成した元のソースコードから何らかの形で変換されることがよくあります。これにはいくつかの理由があります。
 
 - ソースファイルを結合および縮小することで、サーバーからのコード配信をより効率的にするため。
-- 最新の機能を古いバージョンの同等の機能に変換することで、古いブラウザをサポートするため。
-- {{Glossary("TypeScript")}} や [Sass](https://sass-lang.com/) など、ブラウザがサポートしていない言語を使用するため。
+- 最新の機能を古いバージョンの同等の機能に変換することで、古いブラウザーに対応するため。
+- {{Glossary("TypeScript")}} や [Sass](https://sass-lang.com/) など、ブラウザーが対応していない言語を使用するため。
 
-このような状況では、ブラウザがダウンロードした変換後の状態のソースよりも、元のソースをデバッグする方が直感的です。
-ブラウザは、リソースの {{HTTPHeader("SourceMap")}} HTTP ヘッダー、または生成されたコード内の `sourceMappingURL` アノテーションを介してソースマップを検出します。
+このような状況では、ブラウザーがダウンロードした変換後のソースよりも、元のソースをデバッグする方が直感的です。
+ブラウザーは、リソースの {{HTTPHeader("SourceMap")}} HTTP ヘッダー、または生成されたコード内の `sourceMappingURL` アノテーションを通じてソースマップを検出します。
 
 ## 例
 
@@ -29,7 +29,7 @@ ul {
 }
 ```
 
-ビルドプロセス中に、 SCSS は CSS に変換されます。
+ビルドプロセス中に、SCSS は CSS に変換されます。
 ソースマップファイル `index.css.map` が生成され、末尾のコメントで CSS からリンクされます。
 
 ```css
@@ -43,7 +43,7 @@ ul li {
 /*# sourceMappingURL=index.css.map */
 ```
 
-このマップファイルには、元の SCSS と生成された CSS のマッピングだけでなく、エンコードされた元の SCSS ソースコードも含まれています。ブラウザの CSS パーサーでは無視されますが、ブラウザの DevTools では使用されます。
+このマップファイルには、元の SCSS と生成された CSS の対応関係だけでなく、エンコードされた元の SCSS ソースコードも含まれています。ブラウザーの CSS パーサーでは無視されますが、ブラウザーの DevTools では使用されます。
 
 ```json
 {
@@ -56,11 +56,11 @@ ul li {
 }
 ```
 
-ソースマップを使用すると、ブラウザの DevTools で元の SCSS ファイル内の特定の行にリンクし、ソースコードを表示できます。
+ソースマップを使用すると、ブラウザーの DevTools で元の SCSS ファイル内の特定の行にリンクし、ソースコードを表示できます。
 
-![Firefox DevTools focused on the li element in the DOM inspector. The style panel shows transformed CSS without nesting and a link to the third line of the index.scss file.](inspector.png)
+![DOM インスペクターで li 要素を選択した Firefox DevTools。スタイルパネルには、入れ子構造を展開した変換後の CSS と、index.scss ファイルの 3 行目へのリンクが表示されている。](inspector.png)
 
-![Firefox DevTools with the index.scss file opened in the style editor. The editor is focused on the source code's third line in SCSS format with nesting.](style-editor.png)
+![スタイルエディターで index.scss ファイルを開いた Firefox DevTools。エディターでは、入れ子構造を含む SCSS 形式のソースコードの 3 行目にフォーカスが当たっている。](style-editor.png)
 
 ## 関連情報
 

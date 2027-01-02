@@ -3,7 +3,7 @@ title: Intl.getCanonicalLocales()
 short-title: getCanonicalLocales()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/getCanonicalLocales
 l10n:
-  sourceCommit: 6356aa3911fe6cf953e0b04c3b285fe95e4b5355
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`Intl.getCanonicalLocales()`** メソッドは、正規のロケール名を含む配列を返します。重複は省略され、要素は構造的に有効な言語タグとして検証されます。
@@ -21,7 +21,7 @@ try {
   Intl.getCanonicalLocales("EN_US");
 } catch (err) {
   console.log(err.toString());
-  // 期待される結果: RangeError: invalid language tag: "EN_US"
+  // 予想される結果 (Firefox): 'RangeError: invalid language tag: "EN_US"'
 }
 ```
 

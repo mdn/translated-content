@@ -6,7 +6,7 @@ l10n:
   sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
 ---
 
-{{Glossary("response Header", "L'en-tête de réponse")}} HTTP **`X-Powered-By`** est un en-tête non standard permettant d'identifier l'application ou le cadriciel qui a généré la réponse.
+{{Glossary("response Header", "L'en-tête de réponse")}} HTTP **`X-Powered-By`** est un en-tête non standard permettant d'identifier l'application ou le cadriciel (<i lang="en">famework</i> en anglais) qui a généré la réponse.
 
 <table class="properties">
   <tbody>

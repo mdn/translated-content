@@ -45,7 +45,7 @@ lignes
    le HTML qu'il contient -->
 <!--
 <p>
-   Ce contenu ne sera pas affiché.
+   Ce contenu n'est pas affiché.
 </p>
 -->
 ```

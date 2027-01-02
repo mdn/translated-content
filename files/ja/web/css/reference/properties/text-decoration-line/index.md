@@ -1,11 +1,14 @@
 ---
-title: text-decoration-line
+title: "`text-decoration-line` プロパティ"
+short-title: text-decoration-line
 slug: Web/CSS/Reference/Properties/text-decoration-line
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`text-decoration-line`** は [CSS](/ja/docs/Web/CSS) のプロパティで、下線や上線など、要素内の文字列に使われる装飾の種類を設定します。
+
+複数のテキスト装飾関連プロパティを一度に設定する場合は、一括指定の {{cssxref("text-decoration")}} プロパティを使うと便利なことがあります。
 
 {{InteractiveExample("CSS デモ: text-decoration-line")}}
 
@@ -57,8 +60,6 @@ p {
 }
 ```
 
-複数の line-decoration に関するプロパティを一度に設定するときは、代わりに一括指定の {{cssxref("text-decoration")}} プロパティを使用したほうが便利かもしれません。
-
 ## 構文
 
 ```css
@@ -83,9 +84,9 @@ text-decoration-line: revert-layer;
 text-decoration-line: unset;
 ```
 
-`text-decoration-line` プロパティは `none` または以下のリストにある **1 つ以上の**空白で区切られた値を指定します。
-
 ### 値
+
+このプロパティは、`none` または以下のリストから選択したキーワード値を空白区切りで並べて指定します。
 
 - `none`
   - : テキストの装飾を行いません。

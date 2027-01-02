@@ -106,7 +106,7 @@ ctx.fillRect(10, 10, 100, 100);
       <th scope="row">Contenu autorisé</th>
       <td>
         Transparent mais sans aucun descendant étant du
-        <a href="/fr/docs/Web/HTML/Guides/Content_categories#interactive_content"
+        <a href="/fr/docs/Web/HTML/Guides/Content_categories#contenu_interactif"
           >contenu interactif</a
         >
         à l'exception des éléments {{HTMLElement("a")}},
