@@ -1,5 +1,5 @@
 ---
-title: Content Security Policy
+title: コンテンツセキュリティポリシー
 slug: Mozilla/Add-ons/WebExtensions/Content_Security_Policy
 l10n:
   sourceCommit: f99d00a1c3697e26a679925954e26564e7e79b98
