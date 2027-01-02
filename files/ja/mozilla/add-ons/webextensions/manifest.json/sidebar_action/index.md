@@ -1,14 +1,14 @@
 ---
 title: sidebar_action
 slug: Mozilla/Add-ons/WebExtensions/manifest.json/sidebar_action
+l10n:
+  sourceCommit: ba3c8980510073ee92674aa71cb2c8c5b71294ab
 ---
-
-{{AddonSidebar}}
 
 <table class="fullwidth-table standard-table">
   <tbody>
     <tr>
-      <th scope="row" style="width: 30%">型</th>
+      <th scope="row">型</th>
       <td><code>Object</code></td>
     </tr>
     <tr>
@@ -16,30 +16,39 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/sidebar_action
       <td>いいえ</td>
     </tr>
     <tr>
+      <th scope="row">マニフェストのバージョン</th>
+      <td>2 またはそれ以降</td>
+    </tr>
+    <tr>
       <th scope="row">例</th>
       <td>
-        <pre class="brush: json no-line-numbers">
+        <pre class="brush: json">
 "sidebar_action": {
   "default_icon": {
     "16": "button/geo-16.png",
     "32": "button/geo-32.png"
   },
   "default_title": "My sidebar",
-  "default_panel": "sidebar/sidebar.html"
+  "default_panel": "sidebar/sidebar.html",
+  "open_at_install":true
 }</pre
         >
       </td>
     </tr>
+    <tr>
+      <th scope="row"> </th>
+      <td></td>
+    </tr>
   </tbody>
 </table>
 
-[サイドバー](/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Sidebars)はブラウザーウィンドウの左側の、ウェブページの横に表示されるペインです。ブラウザーはユーザーに現在利用できるサイドバーを表示して表示するサイドバーを選ぶ UI を提供します。
+[サイドバー](/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Sidebars)は、ブラウザーウィンドウの左側、ウェブページの横に表示されるペインです。ブラウザーは、現在利用できるサイドバーをユーザーに表示し、表示するサイドバーを選択できる UI を提供します。
 
-sidebar_action キーによりサイドバーの既定のプロパティを定義できます。このプロパティは {{WebExtAPIRef("sidebarAction")}} API.を使って変更できます。
+sidebar_action キーを使用すると、サイドバーのデフォルトのプロパティを定義できます。これらのプロパティは {{WebExtAPIRef("sidebarAction")}} API を使用して実行時に変更できます。
 
 ## 構文
 
-`sidebar_action` キーは下記に載っているプロパティを持つことのあるオブジェクトです。唯一の必須プロパティは `default_panel` です。
+`sidebar_action` キーは、以下に示すプロパティを任意に設定できるオブジェクトです。必須のプロパティは `default_panel` だけです。
 
 <table class="fullwidth-table standard-table">
   <thead>
@@ -51,53 +60,63 @@ sidebar_action キーによりサイドバーの既定のプロパティを定�
   </thead>
   <tbody>
     <tr>
-      <td><code>browser_style</code></td>
+      <td>
+        <code>
+          <a href="/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles">
+            browser_style
+          </a>
+        </code>
+        <br />{{optional_inline}}
+        <br />マニフェスト V3 では {{deprecated_inline}}
+      </td>
       <td><code>Boolean</code></td>
       <td>
-        <p>オプション、デフォルトでは <code>true</code>。</p>
+        <p>省略可能。デフォルトは次のとおりです。</p>
+        <ul>
+          <li>マニフェスト V2、および Firefox 115 より前のマニフェスト V3では <code>true</code></li>
+          <li>Firefox 115 以降のマニフェスト V3では <code>false</code></li>
+        </ul>
+        <div class="notecard warning">
+          <p>
+            <code>browser_style</code> を <code>true</code> に設定しないでください。Firefox 118 以降、マニフェスト V3 では対応していません。<a href="/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles#manifest_v3_migration"><code>browser_style</code> のマニフェスト V3 移行</a>を参照してください。
+          </p>
+        </div>
         <p>
-          Use this to include a stylesheet in your popup that will make it look
-          consistent with the browser's UI and with other extensions that use
-          the <code>browser_style</code> property.
+          Firefox では、スタイルシートは <code>chrome://browser/content/extension.css</code> または macOS の <code>chrome://browser/content/extension-mac.css</code> にあります。寸法を設定する場合、このスタイルシートが <code>box-sizing: border-box</code> を設定することに注意してください（<a href="/ja/docs/Web/CSS/Reference/Properties/box-sizing">box-sizing</a>を参照）。
         </p>
       </td>
     </tr>
     <tr>
-      <td><code>default_icon</code></td>
-      <td><code>Object</code> or <code>String</code></td>
+      <td><code>default_icon</code>
+      <br />{{optional_inline}}</td>
+      <td><code>Object</code> または <code>String</code></td>
       <td>
         <p>
-          これはサイドバーのアイコンを指定するのに使います。このアイコンはブラウザーのUI内でサイドバーを開いたり閉じたりするのに表示されます。
+          サイドバーのアイコンを指定します。アイコンはブラウザーの UI に表示され、サイドバーを開閉するために使用できます。
         </p>
         <p>
-          Icons are specified as URLs relative to the manifest.json file itself.
+          アイコンは、manifest.json ファイル自体からの相対 URL として指定します。
         </p>
-        <p>You can specify a single icon file by supplying a string here:</p>
-        <pre class="brush: json no-line-numbers">
-"default_icon": "path/to/geo.svg"</pre
-        >
+        <p>文字列を指定して単一のアイコンファイルを指定できます。</p>
+        <pre class="brush: json">"default_icon": "path/to/geo.svg"</pre>
         <p>
-          To specify multiple icons in different sizes, specify an object here.
-          The name of each property is the icon's height in pixels, and must be
-          convertible to an integer. The value is the URL. For example:
+          異なるサイズの複数のアイコンを指定するには、オブジェクトを指定します。
+          各プロパティの名前はアイコンの高さ（ピクセル単位）で、整数に変換できる必要があります。値は URL です。例を示します。
         </p>
-        <pre class="brush: json no-line-numbers">
+        <pre class="brush: json">
     "default_icon": {
       "16": "path/to/geo-16.png",
       "32": "path/to/geo-32.png"
     }</pre
         >
         <p>
-          See
-          <a
-            href="/ja/Add-ons/WebExtensions/manifest.json/browser_action#Choosing_icon_sizes"
-            >Choosing icon sizes</a
-          >
-          for more guidance on this.
+          詳しくは<a
+            href="/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action#アイコンサイズの選択"
+            >アイコンサイズの選択</a
+          >を参照してください。
         </p>
         <p>
-          This property is optional: if it is omitted, the sidebar doesn't get
-          an icon.
+          このプロパティは省略可能です。省略した場合、サイドバーにはアイコンが付きません。
         </p>
       </td>
     </tr>
@@ -107,55 +126,68 @@ sidebar_action キーによりサイドバーの既定のプロパティを定�
       <td>
         <p>サイドバーのコンテンツを指定する HTML ファイルのパス。</p>
         <p>
-          HTML ファイルには、普通のウェブページと同様に CSS と JavaScript
-          ファイルを
-          <code><a href="/ja/docs/Web/HTML/Reference/Elements/link">&#x3C;link></a></code>
+          HTML ファイルには、普通のウェブページと同様に CSS と JavaScript ファイルを
+          <code
+            ><a href="/ja/docs/Web/HTML/Reference/Elements/link">&#x3C;link></a></code
+          >
           と
           <code
-            ><a href="/ja/docs/Web/HTML/Reference/Elements/script">&#x3C;script></a></code
+            ><a href="/ja/docs/Web/HTML/Reference/Elements/script"
+              >&#x3C;script></a
+            ></code
           >
           要素を使って入れることができます。
         </p>
         <p>
-          普通のウェブページと異なり、パネル内で実行される JavaScript はすべての
-          <a href="/ja/Add-ons/WebExtensions/API">WebExtension APIs</a>
-          にアクセスできます(もちろん、拡張機能が持っている<a
+          通常のウェブページとは異なり、パネル内で実行される JavaScript は、すべての
+          <a href="/ja/docs/Mozilla/Add-ons/WebExtensions/API"
+            >WebExtension API</a
+          > にアクセスするためには、
+          拡張機能に適切な<a
             href="/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions"
             >権限</a
-          >に従います)。
+          >を持っている必要があります。
         </p>
         <p>このプロパティは必須です。</p>
         <p>
           これは<a
-            href="/ja/Add-ons/WebExtensions/Internationalization#Internationalizing_manifest.json"
+            href="/ja/docs/Mozilla/Add-ons/WebExtensions/Internationalization#internationalizing_manifest.json"
             >ローカライズ可能なプロパティです。</a
           >
         </p>
       </td>
     </tr>
     <tr>
-      <td><code>default_title</code></td>
+      <td><code>default_title</code>
+      <br />{{optional_inline}}</td>
       <td><code>String</code></td>
       <td>
         <p>
-          サイドバーのタイトル。これはブラウザーのUIの中でサイドバーを一覧したり開くのに使われ、サイドバーが開いた時には上に表示されます。
+          サイドバーのタイトルです。ブラウザーの UI でサイドバーを一覧表示したり開いたりするために使用され、サイドバーを開いたときに上部に表示されます。
         </p>
         <p>
-          This property is optional: if it is omitted, the sidebar's title is
-          the extension's
+          このプロパティは省略可能です。省略した場合、サイドバーのタイトルは拡張機能の
           <code
-            ><a href="/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name"
+            ><a
+              href="/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name"
               >name</a
             ></code
-          >.
+          >になります。
         </p>
         <p>
-          This is a
-          <a
-            href="/ja/Add-ons/WebExtensions/Internationalization#Internationalizing_manifest.json"
-            >localizable property</a
-          >.
+          これは<a
+            href="/ja/docs/Mozilla/Add-ons/WebExtensions/Internationalization#internationalizing_manifest.json"
+            >ローカライズ可能なプロパティ</a
+          >です。
         </p>
+      </td>
+    </tr>
+    <tr>
+      <td><code>open_at_install</code>
+      <br />{{optional_inline}}</td>
+      <td><code>Boolean</code></td>
+      <td>
+        省略可能。デフォルトは <code>true</code>です。インストール時にサイドバーを開くかどうかを指定します。デフォルトの動作では、インストール完了時にサイドバーが開きます。
       </td>
     </tr>
   </tbody>
@@ -167,13 +199,18 @@ sidebar_action キーによりサイドバーの既定のプロパティを定�
 "sidebar_action": {
   "default_icon": "sidebar.svg",
   "default_title": "My sidebar!",
-  "default_panel": "sidebar.html",
-  "browser_style": true
+  "default_panel": "sidebar.html"
 }
 ```
 
-For a simple example of an extension that uses a sidebar, see [annotate-page](https://github.com/mdn/webextensions-examples/tree/master/annotate-page).
+サイドバーを使用する拡張機能の簡単な例については、[annotate-page](https://github.com/mdn/webextensions-examples/tree/main/annotate-page)を参照してください。
 
 ## ブラウザーの互換性
 
 {{Compat}}
+
+## 関連情報
+
+- [`browser_action`](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action)
+- [`page_action`](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/page_action)
+- [ブラウザースタイル](/ja/docs/Mozilla/Add-ons/WebExtensions/user_interface/Browser_styles)
