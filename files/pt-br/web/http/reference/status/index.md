@@ -147,7 +147,7 @@ Os códigos de status listados abaixo são definidos por [RFC 9110](https://http
 - {{HTTPStatus(421, "421 Misdirected Request")}}
   - : A requisição foi direcionada a um servidor inapto a produzir a resposta.
     Pode ser enviado por um servidor que não está configurado para produzir respostas para a combinação de esquema e autoridade inclusas na URI da requisição.
-- {{HTTPStatus(422, "422 Unprocessable Content")}} ({{Glossary("WebDAV")}})
+- {{HTTPStatus(422, "422 Unprocessable Content")}}
   - : A solicitação foi bem formada, mas não pôde ser atendida devido a erros semânticos.
 - {{HTTPStatus(423, "423 Locked")}} ({{Glossary("WebDAV")}})
   - : O recurso que está sendo acessado está bloqueado.

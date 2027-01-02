@@ -111,7 +111,7 @@ HTTP 응답 상태 코드는 특정 HTTP 요청이 성공적으로 완료되었�
   - : 서버는 커피를 찻 주전자에 끓이는 것을 거절합니다.
 - {{HTTPStatus(421, "421 Misdirected Request")}}
   - : 서버로 유도된 요청은 응답을 생성할 수 없습니다. 이것은 서버에서 요청 URI와 연결된 스킴과 권한을 구성하여 응답을 생성할 수 없을 때 보내집니다.
-- {{HTTPStatus(422, "422 Unprocessable Entity")}} ({{Glossary("WebDAV")}})
+- {{HTTPStatus(422, "422 Unprocessable Content")}}
   - : 요청은 잘 만들어졌지만, 문법 오류로 인하여 따를 수 없습니다.
 - {{HTTPStatus(423, "423 Locked")}} ({{Glossary("WebDAV")}})
   - : 리소스는 접근하는 것이 잠겨있습니다.
