@@ -2,14 +2,12 @@
 title: while
 slug: Web/JavaScript/Reference/Statements/while
 l10n:
-  sourceCommit: 2982fcbb31c65f324a80fd9cec516a81d4793cd4
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
-
-{{jsSidebar("Statements")}}
 
 **`while`** 문은 테스트 조건이 참으로 평가되는 동안, 지정된 문을 실행하는 반복을 생성합니다. 문이 실행되기 전에 조건이 평가됩니다.
 
-{{InteractiveExample("JavaScript Demo: Statement - While")}}
+{{InteractiveExample("JavaScript Demo: while statement")}}
 
 ```js interactive-example
 let n = 0;
