@@ -1,13 +1,12 @@
 ---
-title: offset
+title: "`offset` プロパティ"
+short-title: offset
 slug: Web/CSS/Reference/Properties/offset
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`offset`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素を定義された経路に沿って動かすのに必要なすべてのプロパティを設定します。
-定義されたパスに沿って要素をアニメーションするために必要なすべてのプロパティを設定します。 offset プロパティは、オフセット変換を定義するのに役立ちます。これは、[座標変換](/ja/docs/Web/CSS/Guides/Transforms/Using)であり、
-要素内の点 ([offset-anchor](/ja/docs/Web/CSS/Reference/Properties/offset-anchor)) を、パス ([offset-path](/ja/docs/Web/CSS/Reference/Properties/offset-path)) 上のさまざまな点 ([offset-distance](/ja/docs/Web/CSS/Reference/Properties/offset-distance)) にあるオフセット位置 ([offset-position](/ja/docs/Web/CSS/Reference/Properties/offset-position)) に配置し、またオプションで、パスの方向に従うように要素を回転 ([offset-rotate](/ja/docs/Web/CSS/Reference/Properties/offset-rotate)) することもできます。
+**`offset`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素を定義された経路に沿って動かすために必要なすべてのプロパティを設定します。オフセットプロパティはオフセット変換、つまり[座標変換](/ja/docs/Web/CSS/Guides/Transforms/Using)を定義するのに役立ちます。オフセット変換は、要素内の点 ([offset-anchor](/ja/docs/Web/CSS/Reference/Properties/offset-anchor))を経路 ([offset-path](/ja/docs/Web/CSS/Reference/Properties/offset-path))上のさまざまな位置 ([offset-distance](/ja/docs/Web/CSS/Reference/Properties/offset-distance))にあるオフセット位置 ([offset-position](/ja/docs/Web/CSS/Reference/Properties/offset-position))へ揃えます。必要に応じて、経路の方向に合わせて要素を回転 ([offset-rotate](/ja/docs/Web/CSS/Reference/Properties/offset-rotate))させることもできます。
 
 > [!NOTE]
 > 仕様書の早期の版では、このプロパティを `motion` と呼んでいました。

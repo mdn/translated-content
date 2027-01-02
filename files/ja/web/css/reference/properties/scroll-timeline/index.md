@@ -1,15 +1,16 @@
 ---
-title: scroll-timeline
+title: "`scroll-timeline` プロパティ"
+short-title: scroll-timeline
 slug: Web/CSS/Reference/Properties/scroll-timeline
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`scroll-timeline`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、[名前付きスクロール進行タイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#名前付きスクロール進行タイムライン) を定義します。これは、スクロール可能な要素（_スクローラー_）を上下（または左右）にスクロールすることで進行します。
+**`scroll-timeline`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、[名前付きスクロール進行タイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#名前付きスクロール進行タイムライン)を定義します。スクロール可能な要素（_スクローラー_）を上下（または左右）にスクロールすることで進行します。
 
 ## 構成要素のプロパティ
 
-このプロパティは以下の CSS プロパティの一括指定です。
+このプロパティは、次の順で以下の CSS プロパティの一括指定です。
 
 - {{cssxref("scroll-timeline-name")}}
 - {{cssxref("scroll-timeline-axis")}}
@@ -47,7 +48,7 @@ scroll-timeline: unset;
 
 `scroll-timeline` 一括指定プロパティは、`scroll-timeline-name` と `scroll-timeline-axis` のプロパティの値の組み合わせとして、コンテナー要素に適用することができます。これは、タイムラインを提供するスクローラーに設定します。コンテナーにスクロールするためのオーバーフローがない場合、またはオーバーフローが非表示またはクリップされている場合、タイムラインは作成されません。
 
-{{cssxref("scroll-timeline-name")}} の値は、`none` に設定されていない場合、{{cssxref("dashed-ident")}} でなければならず、すなわち `--` で始まる必要があります。このことは、名前が標準の CSS キーワードと衝突するのを避けるためにも役立ちます。この名前は、要素の {{cssxref("animation-timeline")}} プロパティの値として使用することができます。これにより、その[アニメーションタイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#named_scroll_progress_timelines)を定義するスクロールコンテナー要素を指定し、スクロールに応じてアニメーションの進行を駆動します。
+{{cssxref("scroll-timeline-name")}} の値は、`none` に設定されていない場合、{{cssxref("dashed-ident")}} でなければならず、すなわち `--` で始まる必要があります。このことは、名前が標準の CSS キーワードと衝突するのを避けるためにも役立ちます。この名前は、要素の {{cssxref("animation-timeline")}} プロパティの値として使用することができます。これにより、その[アニメーションタイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#名前付きスクロール進行タイムライン)を定義するスクロールコンテナー要素を指定し、スクロールに応じてアニメーションの進行を駆動します。
 
 オプションのスクロール軸の値 {{cssxref("axis")}} は {{cssxref("scroll-timeline-axis")}} を定義し、省略した場合はデフォルトで `block` となります。名前と軸の両方が指定される場合、順序は `<scroll-timeline-name>` の値に続いて `<axis>` の値でなければなりません。`<axis>` が最初に記述されている場合、宣言は不正な状態となり無視されます。
 
@@ -79,7 +80,7 @@ scroll-timeline: unset;
 
 #### CSS
 
-コンテナーの高さを`300px`に設定し、垂直方向にスクロールできるようにします。
+コンテナーの高さを `300px` に設定し、垂直方向にスクロールできるようにします。
 
 `scroll-timeline` プロパティを使用して、コンテナーを `--square-timeline` という名前付きのスクロールタイムラインのソースとして定義し、デフォルトの垂直スクロールバーをタイムラインコントローラーとして明示的に設定します。
 
@@ -96,7 +97,7 @@ scroll-timeline: unset;
 }
 ```
 
-正方形の基本スタイルを提供します。`rotateAnimation` に {{cssxref("animation-name")}} プロパティを使用して適用します。 デフォルトでは、時間ベースの文書タイムラインが使用されます。`animation-timeline` プロパティを以上で名前付きした `--square-timeline` タイムラインに設定することで、コンテナーのスクロールに応じて進行するスクロールベースのタイムラインに従って正方形が回転するように設定します。
+正方形に基本的なスタイルを設定します。{{cssxref("animation-name")}} プロパティに `rotateAnimation` を指定して適用します。デフォルトでは、時間ベースの文書タイムラインが使用されます。`animation-timeline` プロパティを、前述で定義した `--square-timeline` タイムラインに設定すると、コンテナーのスクロールに応じて進行するスクロールベースのタイムラインに沿って正方形を回転させることができます。
 
 ```css
 #square {
@@ -139,7 +140,7 @@ scroll-timeline: unset;
       background-color: wheat;
       display: block;
       text-align: center;
-      padding: 1em;
+      padding: 1rem 0;
     }
   }
 }

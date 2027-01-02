@@ -1,8 +1,9 @@
 ---
-title: padding
+title: "`padding` プロパティ"
+short-title: padding
 slug: Web/CSS/Reference/Properties/padding
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
 **`padding`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素の全四辺の[パディング領域](/ja/docs/Web/CSS/Guides/Box_model/Introduction#パディング領域)を一度に設定します。

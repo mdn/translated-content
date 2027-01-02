@@ -1,11 +1,12 @@
 ---
-title: scroll-margin-inline
+title: "`scroll-margin-inline` プロパティ"
+short-title: scroll-margin-inline
 slug: Web/CSS/Reference/Properties/scroll-margin-inline
 l10n:
-  sourceCommit: a14f56b06eabf3b182ae4bc0e02634a8ccc01f20
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-`scroll-margin-inline` は[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、インライン方向のスクロールマージンを設定します。
+**`scroll-margin-inline`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、要素のインライン方向におけるスクロールマージンを設定します。
 
 {{InteractiveExample("CSS デモ: scroll-margin-inline")}}
 

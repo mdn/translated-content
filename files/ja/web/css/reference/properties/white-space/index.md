@@ -1,12 +1,12 @@
 ---
-title: "`white-space` CSS プロパティ"
+title: "`white-space` プロパティ"
 short-title: white-space
 slug: Web/CSS/Reference/Properties/white-space
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`white-space`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素内の{{Glossary("whitespace", "ホワイトスペース")}}をどのように扱うかを設定します。
+**`white-space`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素内の{{Glossary("whitespace", "ホワイトスペース")}}をどのように扱うかを設定します。
 
 {{InteractiveExample("CSS デモ: white-space")}}
 
@@ -70,7 +70,7 @@ white-space: preserve nowrap;
 - 行を自動折り返しの場面で折り返すことができるかどうか。
 
 > [!NOTE]
-> 要素の内部で折り返しを行うには、代わりに {{CSSxRef("overflow-wrap")}}, {{CSSxRef("word-break")}}, {{CSSxRef("hyphens")}} を使用してください。
+> 単語の途中で改行するには、代わりに {{CSSxRef("overflow-wrap")}}、{{CSSxRef("word-break")}}、{{CSSxRef("hyphens")}} を使用してください。
 
 ## 構成要素のプロパティ
 
@@ -117,7 +117,7 @@ white-space: unset;
 - `pre-wrap`
   - : 連続するホワイトスペースはそのまま残されます。行の折り返しは、改行文字や {{HTMLElement("br")}} 要素のあるときか、行ボックスを埋めるのに必要なときに行います。`preserve wrap` と同等です。
 - `pre-line`
-  - : 連続するホワイトスペースは[統合して](/ja/docs/Web/CSS/Guides/Text/Whitespace#統合と変換) 1 つにします。行の折り返しは、改行文字や {{HTMLElement("br")}} 要素のあるときか、行ボックスを埋めるのに必要なときに行われます。
+  - : 連続するホワイトスペースは[統合して](/ja/docs/Web/CSS/Guides/Text/Whitespace#統合と変換) 1 つにします。行の折り返しは、改行文字や {{HTMLElement("br")}} 要素のあるときか、行ボックスを埋めるのに必要なときに行われます。`preserve-breaks wrap` と同等です。
 
 > [!NOTE]
 > `white-space` プロパティを一括指定プロパティとして使用するのは、比較的新しい機能です（[ブラウザーの互換性](#ブラウザーの互換性)を参照）。元々、6 つのキーワード値を持っていましたが、`nowrap` の値は {{cssxref("text-wrap-mode")}} の値として解釈され、`break-spaces` の値は {{cssxref("white-space-collapse")}} の値として解釈されるようになりました。上記の 4 つのキーワードは今でも `white-space` に固有のものです が、これらは個別指定の同等表現を持っています。`white-space` を一括指定にする変更により、受け入れられる値がさらに多くのキーワードや組み合わせ（`wrap` や `collapse` など）に拡張されます。
@@ -320,7 +320,7 @@ CSS の `white-space` プロパティで、既定では折り返しを行わな�
 
 #### HTML
 
-`<text>` 要素内のテキストは、改行が検出されるように複数行に分割する必要があります。最初の行の後、残りの行は空白を削除する必要があります。
+`<text>` 要素内のテキストは、改行を検出できるように複数行に分割する必要があります。最初の行の後、残りの行では先頭の空白を削除します。
 
 ```html-nolint
 <svg viewBox="0 0 320 150">

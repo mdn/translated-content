@@ -1,8 +1,9 @@
 ---
-title: interest-delay
+title: "`interest-delay` プロパティ"
+short-title: interest-delay
 slug: Web/CSS/Reference/Properties/interest-delay
 l10n:
-  sourceCommit: e00212a2a707a57b49b58b37a6a6c978aaef2bbd
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
 {{SeeCompatTable}}
@@ -11,7 +12,7 @@ l10n:
 
 ## 構成要素のプロパティ
 
-`interest-delay` プロパティは、以下のプロパティの一括指定です。
+このプロパティは、以下のプロパティの一括指定です。
 
 - {{cssxref("interest-delay-start")}}
 - {{cssxref("interest-delay-end")}}

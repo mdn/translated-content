@@ -1,8 +1,9 @@
 ---
-title: place-self
+title: "`place-self` プロパティ"
+short-title: place-self
 slug: Web/CSS/Reference/Properties/place-self
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
 **`place-self`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、アイテムのブロック軸およびインライン軸に沿ったアイテムの配置 (すなわち {{cssxref("align-self")}} および {{cssxref("justify-self")}} プロパティ) を一度に指定することができます。このプロパティは、ブロックレベルのボックス、絶対位置指定のボックス、グリッドアイテムに適用されます。 2 番目の値が設定されていない場合、最初の値がそちらにも使用されます。
@@ -88,6 +89,8 @@ place-self: unset;
 ```
 
 ### 値
+
+このプロパティは、以下に示すキーワード値を 1 つまたは 2 つ指定します。
 
 - `auto`
   - : 親の {{cssxref("align-items")}} の値で計算します。

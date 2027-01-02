@@ -1,11 +1,12 @@
 ---
-title: grid-area
+title: "`grid-area` プロパティ"
+short-title: grid-area
 slug: Web/CSS/Reference/Properties/grid-area
 l10n:
-  sourceCommit: 1dbba9f7a2c2e35c6e01e8a63159e2aac64b601b
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
-**`grid-area`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、グリッドアイテムの寸法と{{glossary("grid", "グリッド")}}内での位置を指定し、線、スパン、指定するために、グリッド配置に線や区間を指定したり、何も指定しなかったり（自動）することで、{{glossary("grid areas", "グリッド領域")}}の端を指定します。
+**`grid-area`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、グリッドアイテムの寸法と{{glossary("grid", "グリッド")}}内での位置を指定します。グリッド配置に線や区間を指定するか、何も指定せずに自動配置するかによって、{{glossary("grid areas", "グリッド領域")}}の各辺の位置を決定します。
 
 {{InteractiveExample("CSS デモ: grid-area")}}
 

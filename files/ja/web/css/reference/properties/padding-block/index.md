@@ -1,8 +1,9 @@
 ---
-title: padding-block
+title: "`padding-block` プロパティ"
+short-title: padding-block
 slug: Web/CSS/Reference/Properties/padding-block
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
 ---
 
 **`padding-block`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、論理的なブロック方向の先頭と末尾のパディングを設定します。これは要素の書字方向やテキストの向きに応じて物理的なパディングに対応づけられます。
@@ -83,7 +84,7 @@ padding-block: unset;
 
 ### 値
 
-`padding-block` プロパティは、 {{CSSxRef("padding-left")}} プロパティと同じ値を取ります。
+`padding-block` プロパティは、 {{CSSxRef("padding-top")}} プロパティと同じ値を取ります。
 
 ## 解説
 
