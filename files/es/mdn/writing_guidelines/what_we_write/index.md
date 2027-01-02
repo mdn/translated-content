@@ -18,7 +18,7 @@ Todo el contenido de MDN Web Docs debe ser relevante para la sección de tecnolo
 Evaluaremos caso por caso los enlaces salientes a sitios comerciales que sean relevantes para el tema desde el que se enlazan. Su valor para ayudar a los desarrolladores web debe ser mayor que el beneficio comercial para el sitio enlazado.
 
 > [!NOTE]
-> Verás enlaces a sitios comerciales en la sección [Aprende desarrollo web](/es/docs/Learn_web_development) de MDN, pero los usamos con moderación y solo enlazamos a socios educativos de confianza. Puedes leer más al respecto en [Guía de escritura para Aprende desarrollo web > Enlaces e integraciones de socios](/es/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds).
+> Verás enlaces a sitios comerciales en la sección [Aprende desarrollo web](/es/docs/Learn_web_development) de MDN, pero los usamos con moderación y solo enlazamos a socios educativos de confianza. Puedes leer más al respecto en [Guía de escritura para Aprende desarrollo web > Enlaces e integraciones de socios](/es/docs/MDN/Writing_guidelines/Learning_content#enlaces_externos_o_embebidos).
 
 ### Neutralidad
 

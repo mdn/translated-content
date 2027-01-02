@@ -74,7 +74,7 @@ Mantén breve el contenido introductorio. Todas las demás explicaciones deben i
 
 `\{{InheritanceDiagram}}`
 
-_Para usar el [macro domxref](/es/docs/MDN/Writing_guidelines/Page_structures/Macros/Commonly_used_macros#linking_to_reference_pages) en las secciones siguientes, elimina las comillas invertidas y la barra invertida en el archivo markdown._
+_Para usar el [macro domxref](/es/docs/MDN/Writing_guidelines/Page_structures/Macros/Commonly_used_macros#enlaces_a_páginas_de_referencia) en las secciones siguientes, elimina las comillas invertidas y la barra invertida en el archivo markdown._
 
 ## Constructor
 

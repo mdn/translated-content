@@ -476,7 +476,7 @@ Al hacer referencia a otra página o sección de una página en MDN por su títu
 
 Sigue un estilo coherente al vincular a secciones dentro de una página:
 
-- **Correcto**: "For more information, refer to the [Allocation in JavaScript](/es/docs/Web/JavaScript/Guide/Memory_management#allocation_in_javascript) section in the _Memory management_ guide."
+- **Correcto**: "For more information, refer to the [Allocation in JavaScript](/es/docs/Web/JavaScript/Guide/Memory_management#reserva_de_memoria_en_javascript) section in the _Memory management_ guide."
 
 Si la sección a la que te estás vinculando está en la misma página, puedes sugerir la ubicación de la sección usando frases descriptivas.
 
