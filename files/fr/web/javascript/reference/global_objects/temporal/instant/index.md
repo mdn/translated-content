@@ -94,7 +94,7 @@ Ces propriétés sont définies sur `Temporal.Instant.prototype` et partagées p
 - {{JSxRef("Temporal/Instant/until", "Temporal.Instant.prototype.until()")}}
   - : Retourne un nouvel objet {{JSxRef("Temporal.Duration")}} représentant la durée entre cet instant et un autre instant (sous une forme convertible par {{JSxRef("Temporal/Instant/from", "Temporal.Instant.from()")}}). La durée est positive si l'autre instant est après cet instant, et négative si avant.
 - {{JSxRef("Temporal/Instant/valueOf", "Temporal.Instant.prototype.valueOf()")}}
-  - : Lève un objet {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.Instant` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+  - : Lève un objet {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.Instant` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 
 ## Spécifications
 

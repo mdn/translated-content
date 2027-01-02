@@ -3,7 +3,7 @@ title: En-têtes HTTP
 short-title: En-têtes
 slug: Web/HTTP/Reference/Headers
 l10n:
-  sourceCommit: bd5271a96d814ed6876e974186c465f1b3959e07
+  sourceCommit: 6d2e3efdf9ac0f62935d504c1fe87f5128e81f37
 ---
 
 Les **en-têtes HTTP** permettent au client et au serveur de transmettre des informations supplémentaires avec un message dans une requête ou une réponse.
@@ -55,6 +55,18 @@ Les en-têtes peuvent aussi être groupés selon comment ils sont traités par {
   - : La date et l'heure après lesquelles la réponse est considérée comme périmée.
 - {{HTTPHeader("No-Vary-Search")}} {{Experimental_Inline}}
   - : Définit un ensemble de règles qui déterminent comment les paramètres de requête d'une URL affectent la correspondance du cache. Ces règles dictent si la même URL avec des paramètres différents doit être enregistrée comme des entrées distinctes dans le cache du navigateur.
+
+### Transport par dictionnaire de compression
+
+[Le transport par dictionnaire de compression](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport) est une méthode qui consiste à utiliser un dictionnaire de compression partagé pour réduire la taille des réponses HTTP, plutôt que d'utiliser le dictionnaire statique standard de {{Glossary("Brotli compression", "compression Brotli")}} ou {{Glossary("Zstandard compression", "compression Zstandard")}}.
+
+- {{HTTPHeader("Available-Dictionary")}} {{Experimental_Inline}}
+  - : Un navigateur peut utiliser cet en-tête de requête pour indiquer le meilleur dictionnaire dont il dispose pour que le serveur l'utilise pour la compression.
+- {{HTTPHeader("Dictionary-ID")}} {{Experimental_Inline}}
+  - : Utilisé lorsqu'un navigateur dispose déjà d'un dictionnaire pour une ressource et que le serveur a fourni un `id` pour le dictionnaire dans l'en-tête `Use-As-Dictionary`.
+    Les requêtes pour des ressources pouvant utiliser le dictionnaire comportent un en-tête `Available-Dictionary` et un `id` du dictionnaire fourni par le serveur dans l'en-tête `Dictionary-ID`.
+- {{HTTPHeader("Use-As-Dictionary")}} {{Experimental_Inline}}
+  - : Liste les critères de correspondance pour lesquels le dictionnaire peut être utilisé lors de futures requêtes.
 
 ## En-têtes conditionnels
 
@@ -250,6 +262,8 @@ Les requêtes d'intervalle sont utiles pour des applications comme les lecteurs 
 
 - {{HTTPHeader("Cross-Origin-Embedder-Policy")}} (COEP)
   - : Permet à un serveur d'indiquer une règle pour le chargement des ressources d'autres origines pour un document donné.
+- {{HTTPHeader("Cross-Origin-Embedder-Policy-Report-Only")}}
+  - : Signale les ressources inter-origines chargées en mode `no-cors` qui sont bloquées par {{HTTPHeader("Cross-Origin-Embedder-Policy")}}, sans les bloquer.
 - {{HTTPHeader("Cross-Origin-Opener-Policy")}} (COOP)
   - : Empêche l'ouverture/le contrôle d'une fenêtre par d'autres domaines.
 - {{HTTPHeader("Cross-Origin-Resource-Policy")}} (CORP)
@@ -466,18 +480,6 @@ Les indications client relatives au réseau permettent au serveur de choisir les
   - : Le temps d'aller-retour (RTT) au niveau de la couche d'application, exprimée en millisecondes, et qui inclut le temps de traitement du serveur. Cet en-tête s'inscrit dans [l'API <i lang="en">Network Information</i>](/fr/docs/Web/API/Network_Information_API).
 - {{HTTPHeader("Save-Data")}} {{Experimental_Inline}}
   - : Une chaîne de caractères `on` indiquant la préférence de l'agent utilisateur pour un usage de données réduit.
-
-### Transport par dictionnaire de compression
-
-[Le transport par dictionnaire de compression](/fr/docs/Web/HTTP/Guides/Compression_dictionary_transport) est une méthode qui consiste à utiliser un dictionnaire de compression partagé pour réduire la taille des réponses HTTP, plutôt que d'utiliser le dictionnaire statique standard de {{Glossary("Brotli compression", "compression Brotli")}} ou {{Glossary("Zstandard compression", "compression Zstandard")}}.
-
-- {{HTTPHeader("Available-Dictionary")}} {{Experimental_Inline}}
-  - : Un navigateur peut utiliser cet en-tête de requête pour indiquer le meilleur dictionnaire dont il dispose pour que le serveur l'utilise pour la compression.
-- {{HTTPHeader("Dictionary-ID")}} {{Experimental_Inline}}
-  - : Utilisé lorsqu'un navigateur dispose déjà d'un dictionnaire pour une ressource et que le serveur a fourni un `id` pour le dictionnaire dans l'en-tête `Use-As-Dictionary`.
-    Les requêtes pour des ressources pouvant utiliser le dictionnaire comportent un en-tête `Available-Dictionary` et un `id` du dictionnaire fourni par le serveur dans l'en-tête `Dictionary-ID`.
-- {{HTTPHeader("Use-As-Dictionary")}} {{Experimental_Inline}}
-  - : Liste les critères de correspondance pour lesquels le dictionnaire peut être utilisé lors de futures requêtes.
 
 ### Confidentialité
 

@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
 
-Firefox 4 は 2011 年 3 月 22 日にリリースされ、パフォーマンスの向上、HTML5 やその他の進化するウェブ技術への対応強化、セキュリティのさらなる改善を実現しました。この記事では、この次期リリースについてのとっかかりの情報と、ウェブ開発者、アドオン開発者、そして、Gecko プラットフォーム開発者向けに利用可能になる機能の一覧を提供します。
+Firefox 4 は 2011 年 3 月 22 日にリリースされ、パフォーマンスの向上、HTML5 やその他の進化するウェブ技術への対応強化、セキュリティのさらなる改善を実現しました。この記事では、このリリースと、ウェブ開発者、アドオン開発者、Gecko プラットフォーム開発者が利用できる機能についての情報を提供します。
 
 ## ウェブ開発者向け機能
 
@@ -17,13 +17,13 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
 - [ウェブフォーム](/ja/docs/Learn_web_development/Extensions/Forms)
   - : ウェブフォームの改善の概説。これらの変更点には {{HTMLElement("input")}} 要素における入力種類の追加、データ検証などが含まれています。
 - [HTML5 セクション](/ja/docs/Web/HTML/Reference/Elements/Heading_Elements)
-  - : Gecko は文書におけるセクションに関する新しい HTML5 要素をサポートします。: {{HTMLElement("article")}}、{{HTMLElement("section")}}、{{HTMLElement("nav")}}、{{HTMLElement("aside")}}、 {{HTMLElement("hgroup")}}、{{HTMLElement("header")}} および {{HTMLElement("footer")}}。
+  - : Gecko は文書におけるセクションに関する新しい HTML5 要素、{{HTMLElement("article")}}、{{HTMLElement("section")}}、{{HTMLElement("nav")}}、{{HTMLElement("aside")}}、{{HTMLElement("hgroup")}}、{{HTMLElement("header")}}、{{HTMLElement("footer")}} に対応しました。
 - [HTML5 の hidden 属性](/ja/docs/Web/HTML/Reference/Global_attributes/hidden)
-  - : この属性は、すべての要素に共通であり、ウェブページでユーザーに現在は関係しないコンテントを隠すために用いられます。
+  - : この属性は、すべての要素に共通であり、ウェブページでユーザーに現在は関係しないコンテンツを隠すために用いられます。
 - その他の HTML5 要素
-  - : Gecko は次の新しい HTML5 要素もサポートします。: {{HTMLElement("mark")}}、{{HTMLElement("figure")}} および {{HTMLElement("figcaption")}}。
+  - : Gecko は新しい HTML5 要素 {{HTMLElement("mark")}}、{{HTMLElement("figure")}}、{{HTMLElement("figcaption")}} にも対応しました。
 - [WebSocket](/ja/docs/Web/API/WebSockets_API)
-  - : ウェブアプリケーションとサーバーの間でリアルタイムコミュニケーションを行うための WebSocket API を利用するためのガイド。
+  - : ウェブアプリケーションとサーバーの間でリアルタイムコミュニケーションを行うための新しい WebSocket API を利用するためのガイド。Firefox 4 に実装された WebSocket は最終的な標準とは互換性がなく、通常は使用すべきではないことに注意してください。
 
 #### キャンバスの改良
 
@@ -43,21 +43,21 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
 - `Canvas2DContext.lineCap` および `Canvas2DContext.lineJoin` が認識できない値を設定したときに例外を投げなくなりました。
 - `Canvas2DContext.globalCompositeOperation` が認識できない値を設定したときに例外を投げなくなりました。また、非標準の値 `darker` をサポートしなくなりました。
 - 他のブラウザーでは実装されておらず、非推奨 な要素である `<spacer>` 要素のサポートが無くなりました。
-- The `<isindex>` 要素が、{{domxref("Document.createElement()")}} メソッドによって作成されたときに、 一切プロパティもメソッドも持たない単純な要素として作成されるようになりました。
-- Gecko に {{HTMLElement("input")}} 要素での `click()`メソッドの呼び出しが追加されました。このメソッドを用いることでファイル選択ダイアログが開けます。[ウェブアプリケーションからファイルを利用する](/ja/docs/Web/API/File_API/Using_files_from_web_applications) の記事内の [例](/ja/docs/Web/API/File_API/Using_files_from_web_applications) を参照してください。
+- `<isindex>` 要素が、{{domxref("Document.createElement()")}} メソッドによって作成されたときに、一切プロパティもメソッドも持たない単純な要素として作成されるようになりました。
+- Gecko に {{HTMLElement("input")}} 要素での `click()` メソッドの呼び出しが追加されました。このメソッドを用いることでファイル選択ダイアログが開けます。[ウェブアプリケーションからファイルを利用する](/ja/docs/Web/API/File_API/Using_files_from_web_applications)の記事内の[例](/ja/docs/Web/API/File_API/Using_files_from_web_applications#click_メソッドを使用して非表示の_input_要素を使用する)を参照してください。
 - {{HTMLElement("input")}} 要素に新しい `mozactionhint` 属性が追加されました。これを用いることで仮想キーボード上でのエンターキーのラベルを指定できます。
 - {{HTMLElement("script")}} 要素が {{HTMLElement("iframe")}}、{{HTMLElement("noembed")}}、{{HTMLElement("noframes")}} 要素の中でも実行されるようになりました。以前のバージョンの Firefox ではこれらの要素内での実行はされませんでした。これは仕様準拠であり、他のブラウザーの挙動と合致します。
 
 ### CSS
 
-- [CSS 座標変換](/ja/docs/Web/CSS/Guides/Transitions/Using)
-  - : 新しい CSS 座標変換サポートが Firefox 4 で利用できるようになりました。
-- CSS での算出値
+- [CSS トランジション](/ja/docs/Web/CSS/Guides/Transitions/Using)
+  - : 新たに CSS トランジションへの対応が Firefox 4 で利用できるようになりました。
+- CSS での計算値
   - : `-moz-calc` のサポートが追加されました。これを用いることで、{{cssxref("length")}} の値を数式で指定できます。
 - セレクターのグルーピング
   - : セレクターをグループ化しコンビネータを分解する `:-moz-any` がサポートされました。
 - 背景画像の部分領域のサポート
-  - : {{cssxref("-moz-image-rect")}} 関数を用いることで、画像の一部分の領域 (subrectangle)を背景画像として利用できるようになります。
+  - : {{cssxref("-moz-image-rect")}} 関数を用いることで、画像の一部分の矩形領域を {{cssxref("background-image")}} として利用できるようになります。
 - CSS touch プロパティ群
   - : touch プロパティ群が追加されました。詳細と正式な記事名は後日追記予定です。
 - [CSS 背景として任意の要素を使用する](/ja/docs/Web/CSS/Reference/Values/element)
@@ -86,7 +86,7 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
     <tr>
       <td>{{cssxref("resize")}}</td>
       <td>
-        サイズ変更可能な要素の方向を制御できます。
+        要素のサイズを変更できる方向を制御できます。
       </td>
     </tr>
   </tbody>
@@ -205,18 +205,18 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
 
 #### 小さな CSS の変更
 
-- {{cssxref("text-shadow")}} プロパティのぼかし範囲が 300 までに制限されるようになりました。これは健全さとパフォーマンスの理由によるものです。
+- {{cssxref("text-shadow")}} プロパティのぼかし半径が 300px までに制限されるようになりました。これは合理性とパフォーマンスの理由によるものです。
 - {{cssxref("overflow")}} プロパティがテーブルグループ要素 (`<thead>`、`<tbody>`、および `<tfoot>`) に適用されなくなりました。
-- `-moz-appearance` プロパティが要素に境界のない Aero Glass の見た目を適用する `-moz-win-borderless-glass 値をサポートするようになりました。`
+- `-moz-appearance` プロパティが、要素に境界のない Aero Glass の見た目を適用する `-moz-win-borderless-glass` 値に対応するようになりました。
 - [`-moz-device-pixel-ratio`](/ja/docs/Web/CSS/Reference/At-rules/@media/-moz-device-pixel-ratio) メディア機能が追加されました。これを用いることで、[メディアクエリー](/ja/docs/Web/CSS/Guides/Media_queries)で用いられる、CSS ピクセルを基準としたデバイスのピクセル比率を指定できます。
 - Gecko の CSS {{cssxref("length")}} 単位の 扱いが他のブラウザーにより良く適合するように、また、絶対的長さをデバイスの DPI を基準にした画面ピクセル数により的確に変換するように修正されました。
 
-### グラフィックとビデオ
+### グラフィックと動画
 
 - [WebGL](/ja/docs/Web/API/WebGL_API)
   - : 開発中の WebGL 標準が Firefox でサポートされました。
-- [WebM ビデオのサポート](/ja/docs/Web/Media/Guides/Formats/Containers#webm)
-  - : 新しいオープンな [WebM](http://www.webmproject.org/) 動画形式が Gecko2.0 でサポートされます。
+- [WebM 動画のサポート](/ja/docs/Web/Media/Guides/Formats/Containers#webm)
+  - : 新しいオープンな [WebM](https://www.webmproject.org/) 動画形式が Gecko 2.0 でサポートされます。
 - [SMIL による SVG アニメーション](/ja/docs/Web/SVG/Guides/SVG_animation_with_SMIL)
   - : SVG の SMIL アニメーションのサポートが利用できるようになりました。
 - 画像と CSS 背景としての SVG の利用
@@ -224,15 +224,15 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
 - メディア要素での `buffered` 属性サポート
   - : {{HTMLElement("video")}} および {{HTMLElement("audio")}} 要素での `buffered` 属性がサポートされました。これを用いることでメディアファイルでバッファリングされた範囲が判断可能になります。これをサポートするために {{domxref("TimeRanges")}} DOM インターフェイスが実装されました。
 - メディア要素での `preload` 属性
-  - : HTML5 仕様から `preload` 属性が実装されました。これは以前実装された（そしてもうサポートされない）`autobuffer` 属性を置き換えものです。これは {{HTMLElement("video")}} および {{HTMLElement("audio")}} 要素、同様に `nsIDOMHTMLMediaElement` インターフェイスを実装した要素で利用できます。
+  - : HTML5 仕様の `preload` 属性が実装されました。これは以前実装された（そしてもうサポートされない）`autobuffer` 属性を置き換えるものです。これは {{HTMLElement("video")}} および {{HTMLElement("audio")}} 要素、そして `nsIDOMHTMLMediaElement` インターフェイスに影響します。
 - SVG text 位置指定の改善
-  - : SVG {{SVGElement("text")}} and {{SVGElement("tspan")}} 要素で `x`、`y`、`dx`、および `dy` プロパティの値のためのリストを指定できるようになりました。これを用いることで、文字列中の各文字の位置を個別に制御できます。
+  - : SVG {{SVGElement("text")}} および {{SVGElement("tspan")}} 要素で `x`、`y`、`dx`、`dy` プロパティの値のためのリストを指定できるようになりました。これを用いることで、文字列中の各文字の位置を個別に制御できます。
 
 ### DOM
 
 - [JavaScript 型付き配列](/ja/docs/Web/JavaScript/Guide/Typed_arrays)ガイド
   - : JavaScript 型付き配列 (typed arrays) のサポートが追加されました。これを用いることで、ネイティブデータ型を用いた生のデータを含むバッファーを扱えます。[ファイル API](/ja/docs/Web/API/File)、[WebGL](/ja/docs/Web/API/WebGL_API)、および [WebSockets](/ja/docs/Web/API/WebSockets_API) を含む、いくつかの API でこれを用いることができます。
-- 範囲の境界領域の保持
+- 範囲の境界矩形の取得
   - : {{domxref("Range")}} オブジェクトに {{domxref("range.getClientRects()")}} および {{domxref("range.getBoundingClientRect()")}} メソッドが追加されました。
 - 任意の要素上でのマウスイベントのキャプチャ
   - : Internet Explorer 由来の `setCapture()` と `releaseCapture()`API のサポートが追加されました。[Firefox バグ 503943](https://bugzil.la/503943) を参照してください。
@@ -241,11 +241,11 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
 - `MozBeforePaint` を用いたアニメーション
   - : 追加された新しいイベントと `window.mozRequestAnimationFrame()` メソッドおよび `window.mozAnimationStartTime` プロパティを組み合わせることで、互いに同期したアニメーションを作成する方法が提供されます。
 - タッチイベントとマルチタッチイベント
-  - : タッチイベントとマルチタッチイベントのサポートが追加されました。
+  - : タッチイベントとマルチタッチイベントの対応が追加されました。
 
 #### HTML 要素の DOM インターフェイスの変更
 
-いくつかの HTML 要素に関連づけられた DOM インターフェイスが、以下のように、 HTML5 仕様で要求されるひとつのインターフェイスに変更されました。
+いくつかの HTML 要素に関連づけられた DOM インターフェイスが、以下のように、HTML5 仕様で要求されるインターフェイスに変更されました。
 
 | Firefox 3.6 でのインターフェイス                      | Firefox 4 でのインターフェイス                | HTML 要素                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ----------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -258,7 +258,7 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
 - `wrap` DOM 属性を利用することで、{{HTMLElement("textarea")}} 要素の折り返しを DOM によってコントロールできるようになりました。[バグ 41464](https://bugzil.la/41464)
 - {{domxref("Document.createElement()")}} を用いて作成されてドキュメントに追加された {{HTMLElement("script")}} 要素が、標準で HTML5 仕様に従って動作するようになりました。 `src` 属性で指定されたスクリプトは（順番を調整することはせずに）実行可能になりしだい実行され、`src` 属性で指定されていないスクリプトは同期的に実行されます。`src` 属性を持つ挿入されたスクリプトを挿入された順番で実行するには、それらに `.async=false` を指定します。
 - DOM の {{domxref("File")}} オブジェクトが `url` プロパティを提供するようになりました。
-- `XMLHttpRequest` で [FormData](/ja/docs/Web/API/XMLHttpRequest_API/Using_XMLHttpRequest#using_formdata_objects) がサポートされました。
+- `XMLHttpRequest` で [FormData](/ja/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects) がサポートされました。
 - {{domxref("HTMLElement.isContentEditable")}} プロパティが実装されました。
 - {{domxref("Document.currentScript")}} プロパティを用いることで、現在実行されている {{HTMLElement("script")}} 要素のスクリプトを判別できます。新しく追加された {{domxref("Element/beforescriptexecute_event", "beforescriptexecute")}} および {{domxref("Element/afterscriptexecute_event", "afterscriptexecute")}} イベントは script 要素の実行前後に発生します。
 - {{domxref("DataTransfer")}} オブジェクトに `mozSourceNode` プロパティが追加されました。
@@ -285,17 +285,17 @@ Gecko は現在 [HTML5](/ja/docs/Glossary/HTML5) パーサーを利用するよ�
 ### セキュリティ
 
 - [Content Security Policy (CSP)](/ja/docs/Web/HTTP/Guides/CSP)
-  - : Content Security Policy (CSP) は Mozilla が提案するウェブデザイナーとサーバー管理者がウェブサイトの相互利用でどのようなコンテンツを指定するかの仕様です。目的はクロスサイトスクリプティングを含む攻撃とデータインジェクション攻撃を判定し、軽減することです。
+  - : Content Security Policy (CSP) は、ウェブデザイナーとサーバー管理者がウェブサイト上のコンテンツの相互作用を指定できるようにするための Mozilla の提案です。目的はクロスサイトスクリプティングやデータインジェクションなどの攻撃を検出し、軽減することです。
 - [HTTP Strict Transport Security](/ja/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security)
   - : HTTP Strict Transport Security はウェブサイトがブラウザーに HTTP を用いる代わりに HTTPS を用いてのみやり取りすべきであることを伝えるセキュリティ機能です。
 - [X-FRAME-OPTIONS レスポンスヘッダー](/ja/docs/Web/HTTP/Reference/Headers/X-Frame-Options)
-  - : Internet Explorer 8 で導入された X-FRAME-OPTIONS HTTP レスポンスヘッダーが Firefox でサポートされるようになりました。これを用いることでサイトがページをフレーム内で用いることができるかどうか、フレーム内で利用可能ならば、同じドメイン内に限定するかどうかを指示することができます。
+  - : Internet Explorer 8 で導入された X-FRAME-OPTIONS HTTP レスポンスヘッダーが Firefox でサポートされるようになりました。これを用いることでサイトがページをフレーム内で用いることができるかどうか、フレーム内で利用可能ならば、同じオリジンに限定するかどうかを指示することができます。
 - [User Agent 文字列](/ja/docs/Web/HTTP/Reference/Headers/User-Agent/Firefox) の変更
   - : [HTTP リクエストで送ったデータとエントロピーの総量を減少させるべき](https://bugzil.la/572650)にあるように、 ユーザーエージェント文字列から暗号の強度を表す文字列と言語を表す文字列が削除されました。
 
 ### JavaScript
 
-JavaScript 1.8.5 で実装される変更の概要については、[JavaScript 1.8.5 の新機能](https://web.archive.org/web/20210516173330/https://developer.mozilla.org/en-US/docs/Archive/Web/JavaScript/New_in_JavaScript/1.8.5) を参照してください。Firefox 4 における JavaScript は ECMASCript 5 標準へのさらなる順守となる予定です。
+JavaScript 1.8.5 で実装される変更の概要については、[JavaScript 1.8.5 の新機能](https://web.archive.org/web/20210516173330/https://developer.mozilla.org/en-US/docs/Archive/Web/JavaScript/New_in_JavaScript/1.8.5)<sup>(英語)</sup> を参照してください。Firefox 4 における JavaScript は ECMAScript 5 標準にさらに準拠する予定です。
 
 ### 開発者ツール
 
@@ -303,15 +303,15 @@ JavaScript 1.8.5 で実装される変更の概要については、[JavaScript 
   - : ウェブコンソールツールはウェブ開発者および拡張開発者のデバッグ作業の補助に役立ちます。
 
 > [!NOTE]
-> Gecko 2.0 のメモ(Firefox 4 / Thunderbird 3.3 / SeaMonkey 2.1)エラーコンソールは Firefox 4 からデフォルトで無効化されます。`devtools.errorconsole.enabled` 設定を `true` に変更し、ブラウザーを再起動することで再び有効にすることができます。
+> エラーコンソールは Gecko 2.0 以降、デフォルトで無効化されます。`devtools.errorconsole.enabled` 設定を `true` に変更し、ブラウザーを再起動することで再び有効にすることができます。
 
 ## Mozilla およびアドオン開発者向けの変更
 
-Firefox 4 向けに既存の拡張を更新する上で役立つ Tips は、[Updating extensions for Firefox 4](/ja/docs/Mozilla/Firefox/Releases/4/Updating_extensions_for_Firefox_4) を参照してください。ここでは既存のアドオンの互換性を破壊する主な変更点のいくつかを取り上げているだけです。ですから、上記記事も必ず読んでください。
+Firefox 4 向けに既存の拡張機能を更新する上で役立つヒントは、[Firefox 4 用拡張機能の更新](/ja/docs/Mozilla/Firefox/Releases/4/Updating_extensions_for_Firefox_4) を参照してください。既存のアドオンとの互換性を損なう重要な変更がいくつかあるため、必ずこの記事を読んでください。
 
 テーマ開発者であるならば、注意する必要がある重要な変更点を理解するために [Theme changes in Firefox 4](https://web.archive.org/web/20210515184532/https://developer.mozilla.org/en-US/docs/Archive/Themes/Theme_changes_in_Firefox_4) を読むべきです。
 
-### 新しい JavaScript コードモジュール
+### JavaScript コードモジュール
 
 - [Services.jsm](https://web.archive.org/web/20210417185248/https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Services.jsm)
   - : `Services.jsm` コードモジュールは preferences service や window mediator などのよく用いられているサービスへの参照を簡単に取得できるようにするゲッターを提供します。
@@ -357,8 +357,8 @@ Firefox 4 向けに既存の拡張を更新する上で役立つ Tips は、[Upd
 - 新たに `showOnlyTheseTabs` メソッドが追加されました。これは Firefox Panorama で用いられています。
 - 新たに `getIcon` メソッドが追加されました。これを用いると、`<xul:browser>` 要素から引っ張り出す必要無しに、 タブのファビコンを得ることができます。
 - 新たに `tabbrowser.tabs` プロパティが追加されました。これを用いると、簡単に `<xul:tabbrowser>` 要素内のタブの一覧を取得できます。
-- 新たに `pinTab` と `unpinTab` メソッドが追加されました。これを用いると、タブのアイコン化およびタブのアイコン化の解除ができます（つまり、アイコンタブと通常タブを切り替えます）。
-- `getTabModalPromptBox` メソッドと `<xul:tabbrowser>` 要素の `tabmodalPromptShowing` 属性がタブモーダルアラートのサポートのために追加されました。
+- 新たに `pinTab` と `unpinTab` メソッドが追加されました。これを用いると、タブの固定と固定の解除ができます（つまり、アプリタブと通常のタブを切り替えます）。
+- `getTabModalPromptBox` メソッドと `<xul:tabbrowser>` 要素の `tabModalPromptShowing` 属性がタブモーダルアラートのサポートのために追加されました。
 
 #### ポップアップに対する変更点
 
@@ -372,25 +372,26 @@ Firefox 4 向けに既存の拡張を更新する上で役立つ Tips は、[Upd
 
 #### 小さな XUL の変更
 
-- `readonly` 属性がフィールドで正しく動作するようになりました。
+- `readonly` 属性が XBL フィールドで正しく動作するようになりました。
 - `<xul:resizer>` 要素でウィンドウをリサイズする代わりにリサイズする要素を指定できる `element` 属性を用いることができるようになりました。
 - `<xul:resizer>` 要素に `type` 属性が追加され、これを用いることで、要素の変わりにウィンドウのリサイズグリップを指定し、ウィンドウのリサイズグリップが 2 度描画されることを防ぐことができます。
-- "active" 属性は XUL ウィンドウでは設定されません。背景ウィンドウに異なるスタイルを指定するための新しい `:-moz-window-inactive` 擬似クラスを利用してください。
+- "active" 属性はアクティブな XUL ウィンドウで設定されなくなりました。背景ウィンドウに異なるスタイルを指定するための新しい `:-moz-window-inactive` 擬似クラスを利用してください。
 - `emptytext` 属性は非推奨になりました。代わりに `placeholder` を用いるべきです。
 - `<xul:popup>` 要素はサポートされません。代わりに `<xul:menupopup>` を持ちいるべきです。
 - `<xul:window>` 要素が `accelerated` 属性を提供するようになりました。true の場合、ハードウェアレイヤーマネージャがウィンドウをアクセラレーションすることが許可されます。
-- `<xul:stack>` 要素が `bottom` と `right` 要素をサポートするようになりました。
+- `<xul:stack>` 要素が `bottom` と `right` 属性をサポートするようになりました。
+- `<xul:toolbox>` のカスタマイズ中にイベントが発生するようになり、ツールバーの変更を検出できるようになりました。
 - `<xul:tree>` 要素での `alternatingbackground` 属性はサポートされません。代わりに `:-moz-tree-row` 擬似クラスを利用できます。
-- anonid chevronPopup を持っていたブックマークツールバーのオーバーフローボタンは無名になりました。それは PlacesChevron の id を持っています。
+- anonid が `chevronPopup` であったブックマークツールバーのオーバーフローボタンは無名ではなくなり、ID が `PlacesChevron` になりました。
 - `<xul:tabs>` 要素に `tabbox` プロパティが追加されました。これは古い `_tabbox` プロパティを置き換えます。古い方のプロパティは非推奨です（そして決してドキュメント化されません）。
 - XUL `<xul:window>` 要素に `drawintitlebar` 属性が追加されました。この値が `true` であれば、ウィンドウのコンテント領域にはタイトルバーが含まれており、タイトルバー内に描画することを許可します。
-- 新たに `TabPinned` および `TabUnpinned` イベントが追加され、これを用いることで、タブがアイコン化したかアイコン化が解除されたかを検知できます。
+- 新たに `TabPinned` および `TabUnpinned` イベントが追加され、これを用いることで、タブが固定されたか固定が解除されたかを検知できます。
 - 新しい `TabAttrModified` イベントはタブの `label`、`crop`、`busy`、 `image`、あるいは、`selected` 属性のいずれかが変化したときに送られます。
-- `<xul:tab>` 要素に `pinned` 属性が追加されました。これを用いることで、タブが現在アイコン化されているかどうか判定できます。
+- `<xul:tab>` 要素に `pinned` 属性が追加されました。これを用いることで、タブが現在固定されているかどうか判定できます。
 - `<xul:tree>` 要素上の `setDirectionIndicator` クラスは何もしないことがありましたが、一切利用されないようになりました。
 - `<xul:window>` 要素に `chromemargin` 属性が追加され、これを用いることで、ウィンドウの両端の Chrome とコンテントのマージンを設定できます。例えば、タイトルバーに描画するためにこれを用いることができます。
-- `<xul:window>` 要素に `disablechrome` 属性が追加されました。これは `about:addons のように`ブラウザー内 UI に表示するために用いるときにウィンドウで Chrome のほどんどを隠すために用いることができます。
-- `<xul:window>` 要素に `disablefastfind` 属性が追加されました。これを用いることで、ウィンドウ内のページ内検索バーを無効にできます。このときコンテント内でページ検索バーはサポートされません。例えば、これはアドオンパネルで使われています。
+- `<xul:window>` 要素に `disablechrome` 属性が追加されました。これは `about:addons` のようなブラウザー内 UI を表示するためにウィンドウが使われる場合に、chrome の大部分を隠すために使用できます。
+- `<xul:window>` 要素に `disablefastfind` 属性が追加されました。これはコンテンツがページ内検索バーに対応していない場合に、ウィンドウ内の検索バーを無効にするために使用できます。例えば、アドオンパネルで使われています。
 - ツールバーをツールボックスの外部に置けるようになりました。`<xul:toolbar>` 要素の `toolboxid` プロパティを設定することで、以前のように `<xul:toolbox>` 要素のメンバーとして扱うことができます。また、`<xul:toolbox>` 要素に `externalToolbars` プロパティが追加されました。このプロパティによって、そのツールボックスのメンバーとして扱われるツールバーのすべての一覧を取得できます。
 - デバッグ目的向けに logging XUL テンプレートのロギングのサポートが追加されました。
 
@@ -419,11 +420,11 @@ Firefox 4 向けに既存の拡張を更新する上で役立つ Tips は、[Upd
 - [Gecko 2.0 における XPCOM の変更](https://web.archive.org/web/20210514105748/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Guide/Changes_in_Gecko_2.0)
   - : Firefox 4 で互換性に影響を与える XPCOM への変更についての詳細。
 - [Components.utils.getGlobalForObject()](https://web.archive.org/web/20210625071536/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Language_Bindings/Components.utils.getGlobalForObject)
-  - : この新しいメソッドはオブジェクトが属しているグローバルオブジェクトを返します。これは現在削除された `__parent__ の一般的用途を置き換えます。`
+  - : この新しいメソッドはオブジェクトが属しているグローバルオブジェクトを返します。これは削除された `__parent__` の一般的な用途を置き換えます。
 
 ### Places
 
-- Places クエリーの結果が複数のオブザーバによって提供されるようになり、それらのクエリーは非同期で実行される可能性があります。このことにより、`nsINavHistoryResult`、`nsINavHistoryQueryOptions`、および`nsINavHistoryContainerResultNode` インターフェイスにいくつかの変更があります。より大きな変更は、`nsINavHistoryResultViewer` インターフェイスが `nsINavHistoryResultObserver` に改名されたことです。
+- Places クエリーの結果を複数のオブザーバーが監視できるようになり、それらのクエリーは非同期で実行される場合があります。このことにより、`nsINavHistoryResult`、`nsINavHistoryQueryOptions`、`nsINavHistoryContainerResultNode` インターフェイスにいくつかの変更があります。より大きな変更は、`nsINavHistoryResultViewer` インターフェイスが `nsINavHistoryResultObserver` に改名されたことです。
 - いくつかの [新しい通知](https://web.archive.org/web/20210703204149/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Observer_Notifications) が追加されました。この通知を用いると、ブラウザーが Places サービスのシャットダウンプロセスをより確実に追跡できます。これらのうち、ほとんどは内部での利用のためにのみ用意されたものですが、`places-connection-closed` 通知は Places サービスが自身のシャットダウンプロセスを完了したときを知るために利用可能です。
 - いくつかの Places のメソッドで配列サイズ出力を指定する引数がオプションになりました。
 - `<menupopup type="places">` のサポートが削除されました。代わりに、以前は自動で行なわれていた Places の情報を持つメニューを手動で作成して配置する必要があります。詳細は[メニュービューを用いて Places 情報を表示する](https://web.archive.org/web/20201028190050/https://developer.mozilla.org/en-US/docs/Mozilla/Displaying_Place_information_using_views#menu_view)を参照してください。
@@ -432,11 +433,11 @@ Firefox 4 向けに既存の拡張を更新する上で役立つ Tips は、[Upd
 
 - `nsIDocShell` および `nsIWebBrowser` インターフェイスに新しく `isActive` 属性が追加されました。これは現在表示されていないドキュメントのためにコードパスを最適化することを許可するために用いることができます。
 - `nsIMemory` のメソッドである `isLowMemory()` は非推奨になりました。低メモリー状況を監視するには ["memory-pressure" 通知](https://web.archive.org/web/20210516060454/https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM/Reference/Interface/nsIMemory#low_memory_notifications) を用いることが推奨されます。
-- HTTP チャンネル上でリダイレクトを扱う API が非同期で動作できるように変更されました。`nsIChannelEventSink.onChannelRedirect()` を用いてリダイレクトを扱う実装を行なっているコードは `nsIChannelEventSink.asyncOnChannelRedirect` を代わりに用いて更新する必要があります。これはリダイレクトが正常に完了したときに呼び出されるコールバックハンドラーを受け入れます。
+- HTTP チャンネル上でリダイレクトを扱う API が非同期で動作できるように変更されました。`nsIChannelEventSink.onChannelRedirect()` を用いてリダイレクトを扱う実装を行なっているコードは `nsIChannelEventSink.asyncOnChannelRedirect()` を代わりに用いて更新する必要があります。これはリダイレクトが正常に完了したときに呼び出されるコールバックハンドラーを受け入れます。
 - `nsINavHistoryResultObserver.batching()` メソッドが追加されました。このメソッドは Places 操作をバッチにグループ化する方法を提供し、送られてくる更新通知の数を減少させ、その結果、オブザーバが（ビューをリフレッシュするような）相対的にタスクを追加するときのパフォーマンスを向上させます。
 - 長い間廃止状態であった `nsIPref` インターフェイスがついに削除されました。まだ `nsIPrefService` に移行していないなら、今がそのときです。
 - `nsISessionStore` および `nsISessionStartup` インターフェイスがユーザーの要求に応じたセッションリストアのサポートへの変更を受けとるようになりました。`nsISessionStore.restoreLastSession()` メソッドを参照してください。
-- `nsIPrincipal` のメソッドである `nsIPrincipal.subsumes()` および `nsIPrincipal.checkMayLoad()` が `origin`、`csp、` および `URI` 属性同様に、スクリプトから利用可能になりました。以前はこれらはネイティブコードからのみ利用可能でした。
+- `nsIPrincipal` のメソッドである `nsIPrincipal.subsumes()` および `nsIPrincipal.checkMayLoad()` が `origin`、`csp`、`URI` 属性と同様に、スクリプトから利用可能になりました。以前はこれらはネイティブコードからのみ利用可能でした。
 - `nsIPrompt` インターフェイスがタブモーダルアラートをサポートするようになりました。詳細は[タブモーダルプロンプトの利用](https://web.archive.org/web/20210513121539/https://developer.mozilla.org/en-US/docs/Mozilla/Using_tab-modal_prompts)を参照してください。
 - `nsIEffectiveTLDService.getPublicSuffixFromHost()` メソッドがピリオド (".") で始まるホスト名を正しく拒否するようになりました。
 - `mozIJSSubScriptLoader.loadSubScript()` メソッドには、スクリプトの文字セットを指定できるオプション引数が追加されました。引数が指定されない場合、ASCII が使用されます（従来通り）。
@@ -457,7 +458,7 @@ Firefox 4 向けに既存の拡張を更新する上で役立つ Tips は、[Upd
 - Firefox 内に含まれるリソースのほとんどが単一の JAR アーカイブである `omni.jar` にまとめられました。これにより、 I/O が減少し、その結果、起動パフォーマンスが向上しています。詳細は [omni.jar について](https://web.archive.org/web/20210620190432/https://developer.mozilla.org/en-US/docs/Mozilla/About_omni.ja_%28formerly_omni.jar%29)を読んでください。
 - `accessibility.disablecache` 設定はサポートされなくなりました。これはデバッグ目的で公開されており、もはや用いられません。
 - バージョンアップによって GUID が変更になるアドオンが正しく更新されるようになりました。
-- プラットフォーム固有のディレクトリーを削除した副作用として、各プラットフォーム向けに異なった設定を提供することができなくなりました。
+- アドオンのバンドル内のプラットフォーム固有のディレクトリーを削除した副作用として、各プラットフォーム向けに異なったデフォルト設定を提供することができなくなりました。
 - デフォルトで、[拡張はインストール時に展開されなくなりました](https://web.archive.org/web/20130707104214/https://blog.mozilla.org/mwu/2010/09/10/extensions-now-installed-packed/)。その代わりに XPI ファイルから直接実行されます。拡張は古い挙動を選択するために[インストールマニフェスト](https://web.archive.org/web/20210421140209/https://developer.mozilla.org/en-US/docs/Archive/Add-ons/Install_Manifests)内で [unpack](https://web.archive.org/web/20210421140209/https://developer.mozilla.org/en-US/docs/Archive/Add-ons/Install_Manifests#unpack) プロパティを使用できます。バイナリーコンポーネントや、[js-ctypes](https://web.archive.org/web/20210528115949/https://developer.mozilla.org/en-US/docs/Mozilla/js-ctypes) を利用して読み込まれる DLL、[検索プラグイン](/ja/docs/Web/XML/Guides/OpenSearch)、辞書、ウィンドウアイコンは展開される必要があるように指定しなければなりません。[SQLite データベースを生成する](https://web.archive.org/web/20201109001036/https://developer.mozilla.org/en-US/docs/Archive/Add-ons/Overlay_Extensions/XUL_School/Local_Storage#sqlite)拡張や、拡張ディレクトリーからファイルシステムへ相対的に何かをコピーする拡張も、それらのコードを変更する必要があるかもしれません。
 - カスタマイズされた Firefox に[アプリケーションスタートアップ時に自動でインストールされる](https://web.archive.org/web/20180604010849/https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Customizing_Firefox#including_extensions_with_your_distribution_of_firefox)拡張を含められるようになりました。
 

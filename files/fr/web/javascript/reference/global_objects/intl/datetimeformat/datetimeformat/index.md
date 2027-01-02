@@ -3,7 +3,7 @@ title: Constructeur Intl.DateTimeFormat()
 short-title: Intl.DateTimeFormat()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat
 l10n:
-  sourceCommit: 5e0388c53dfc75003e83f79181797c3f66455971
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 Le constructeur **`Intl.DateTimeFormat()`** crée des objets {{JSxRef("Intl.DateTimeFormat")}}.
@@ -51,9 +51,9 @@ Intl.DateTimeFormat(locales, options)
 ### Paramètres
 
 - `locales` {{Optional_Inline}}
-  - : Une chaîne de caractères avec une {{Glossary("BCP 47 language tag", "balise de langue BCP 47")}} ou une instance {{JSxRef("Intl.Locale")}}, ou un tableau de tels identifiants de locale. La locale par défaut de l'environnement d'exécution est utilisée lorsque `undefined` est passé ou lorsqu'aucun des identifiants de locale spécifiés n'est pris en charge. Pour la forme générale et l'interprétation de l'argument `locales`, voir [la description du paramètre sur la page principale de `Intl`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#argument_locales).
+  - : Une chaîne de caractères avec une {{Glossary("BCP 47 language tag", "balise de langue BCP 47")}} ou une instance {{JSxRef("Intl.Locale")}}, ou un tableau de tels identifiants de locale. La locale par défaut de l'environnement d'exécution est utilisée lorsque `undefined` est passé ou lorsqu'aucun des identifiants de locale définis n'est pris en charge. Pour la forme générale et l'interprétation de l'argument `locales`, voir [la description du paramètre sur la page principale de `Intl`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl#argument_locales).
 
-    The following Unicode extension keys are allowed:
+    Les clés d'extension Unicode suivantes sont autorisées&nbsp;:
     - `nu`
       - : Voir [`numberingSystem`](#numberingsystem).
     - `ca`
@@ -71,7 +71,7 @@ Intl.DateTimeFormat(locales, options)
 - `calendar`
   - : Le calendrier à utiliser, tel que `"chinese"`, `"gregory"`, `"persian"`, etc. Pour une liste des types de calendriers pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_calendriers_pris_en_charge)&nbsp;; la valeur par défaut dépend de la locale. Cette option peut aussi être définie avec la clé d'extension Unicode `ca`&nbsp;; si les deux sont fournies, cette propriété `options` prévaut.
 - `numberingSystem`
-  - : Le système de numération à utiliser pour le formatage des nombres, tel que `"arab"`, `"hans"`, `"mathsans"`, etc. Pour une liste des types de systèmes de numération pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge)&nbsp;; la valeur par défaut dépend de la locale. Cette option peut aussi être définie avec la clé d'extension Unicode `nu`&nbsp;; si les deux sont fournies, cette propriété de `options` prévaut.
+  - : Le système de numération à utiliser pour le formatage des nombres, tel que `"arab"`, `"hanidec"`, `"mathsans"`, etc. Pour une liste des types de systèmes de numération pris en charge, voir [`Intl.supportedValuesOf()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/supportedValuesOf#types_de_systèmes_de_numération_pris_en_charge)&nbsp;; la valeur par défaut dépend de la locale. Cette option peut aussi être définie avec la clé d'extension Unicode `nu`&nbsp;; si les deux sont fournies, cette propriété de `options` prévaut.
 - `hour12`
   - : Indique s'il faut utiliser une horloge sur 12 heures (par opposition à 24 heures). Les valeurs possibles sont `true` et `false`&nbsp;; la valeur par défaut dépend de la locale. Lorsque `true`, cette option définit `hourCycle` sur `"h11"` ou `"h12"`, selon la locale. Lorsque `false`, elle définit `hourCycle` sur `"h23"`. `hour12` surcharge à la fois la balise d'extension de locale `hc` et l'option `hourCycle`, si l'une ou l'autre ou les deux sont présentes.
 - `hourCycle`
@@ -280,7 +280,7 @@ console.log(
     timeZone: "UTC",
   }).format(date),
 );
-// > 4 at night"  (même formatage pour en-GB quelle que soit la valeur de dayPeriod)
+// "4 at night"  (même formatage pour en-GB quelle que soit la valeur de dayPeriod)
 
 console.log(
   new Intl.DateTimeFormat("fr", {
@@ -290,7 +290,7 @@ console.log(
     timeZone: "UTC",
   }).format(date),
 );
-// > "4 mat."  (même formatage pour fr avec narrow ou short)
+// "4 mat."  (même formatage pour fr avec narrow ou short)
 
 console.log(
   new Intl.DateTimeFormat("fr", {
@@ -300,7 +300,7 @@ console.log(
     timeZone: "UTC",
   }).format(date),
 );
-// > "4 du matin"
+// "4 du matin"
 ```
 
 ### Utiliser `timeZoneName`

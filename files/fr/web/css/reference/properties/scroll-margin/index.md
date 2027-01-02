@@ -153,7 +153,7 @@ Parlons du CSS. Le conteneur externe est mis en forme comme ceci&nbsp;:
 
 Les parties principales pertinentes pour l'accrochage au défilement sont `overflow-x: scroll`, qui garantit que le contenu défile et n'est pas masqué, et `scroll-snap-type: x mandatory`, qui dicte que l'accrochage au défilement doit se produire le long de l'axe horizontal, et que le défilement s'arrête toujours sur un point d'accrochage.
 
-Les éléments enfants sont mis en forme comme suit&nbsp;²:
+Les éléments enfants sont mis en forme comme suit&nbsp;:
 
 ```css
 .scroller > div {

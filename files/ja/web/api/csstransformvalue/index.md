@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 930683b0618a36a5bb497cfaedced2f4de767889
 ---
 
-{{APIRef("CSS Typed OM")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`CSSTransformValue`** は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Object_Model) のインターフェイスで、 CSS の {{CSSxref('transform')}} プロパティで使用される `transform-list` の値を表します。
 

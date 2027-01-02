@@ -3,7 +3,7 @@ title: Symbol.prototype.description
 short-title: description
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/description
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`description`** は {{JSxRef("Symbol")}} 値のアクセサープロパティで、このシンボルの説明を格納した文字列を返し、シンボルに説明がない場合は `undefined` を返します。
@@ -57,6 +57,6 @@ Symbol.for("foo").description; // "foo"
 
 ## 関連情報
 
-- [`Symbol.prototype.description` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
+- [`Symbol.prototype.description` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - [es-shims による `Symbol.prototype.description` のポリフィル](https://www.npmjs.com/package/symbol.prototype.description)
 - {{jsxref("Symbol.prototype.toString()")}}

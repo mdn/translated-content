@@ -3,16 +3,14 @@ title: "HTMLGeolocationElement: isValid プロパティ"
 short-title: isValid
 slug: Web/API/HTMLGeolocationElement/isValid
 l10n:
-  sourceCommit: fce59e0706ab0114d9968c23722dccfacaebf998
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
-{{APIRef("Navigation API")}}
+{{APIRef("Navigation API")}}{{SeeCompatTable}}
 
-**`isValid`** は {{domxref("HTMLGeolocationElement")}} インターフェイスの読み取り専用プロパティで、関連付けられた {{htmlelement("geolocation")}} 要素が有効であるか無効である（ブロックされている）かを示す論理値を返します。
+**`isValid`** は {{domxref("HTMLGeolocationElement")}} インターフェイスの読み取り専用プロパティで、関連付けられた {{htmlelement("geolocation")}} 要素が有効であるか無効であるかを示す論理値を返します。`<geolocation>` 要素が無効である場合（[無効化とブロック](/ja/docs/Web/HTML/Guides/Permission_elements#検証とブロック)を参照）、機能しなくなります。
 
-`<geolocation>` 要素に対して[ブロッカー](/ja/docs/Web/HTML/Reference/Elements/geolocation#geolocation_のブロック)が有効になっている場合、機能が停止されます（無効化）。この状態は理由に応じて一時的または永続的です。
-
-無効である理由は、{{domxref("HTMLGeolocationElement.invalidReason")}} プロパティを通じて返すことができます。可能性のある理由の完全なリストについては、そのページを参照してください。
+無効である理由は、{{domxref("HTMLGeolocationElement.invalidReason")}} プロパティを通じて返すことができます。
 
 ## 値
 
@@ -34,7 +32,7 @@ l10n:
 ```js
 const geo = document.querySelector("geolocation");
 console.log(geo.isValid);
-// true。`<geolocation>` 要素が何らかの理由でブロックされていないため
+// true。`<geolocation>` 要素が有効である場合
 ```
 
 `isValid` に関するもっと完全な例については {{domxref("HTMLGeolocationElement.invalidReason")}} ページを参照してください。

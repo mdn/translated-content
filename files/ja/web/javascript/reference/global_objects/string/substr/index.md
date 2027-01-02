@@ -3,15 +3,15 @@ title: String.prototype.substr()
 short-title: substr()
 slug: Web/JavaScript/Reference/Global_Objects/String/substr
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`substr()`** は {{jsxref("String")}} 値のメソッドで、この文字列の一部を、指定した位置から後方向に指定した文字数だけ返します。
 
 > [!NOTE]
-> `substr()` は ECMAScript 仕様書にはありません。[付録 B: ウェブブラウザーのための追加 ECMAScript 機能](https://tc39.es/ecma262/multipage/additional-ecmascript-features-for-web-browsers.html) で定義されており、ブラウザー以外のランタイムでは通常オプションです。従って、コードのクロスプラットフォームの親和性を最大にするには、代わりに標準の [`String.prototype.substring()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/substring) または [`String.prototype.slice()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/slice) メソッドを使用するよう勧められています。これら 3 つのメソッドの比較が [`String.prototype.substring()` page](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/substring#the_difference_between_substring_and_substr) にあります。
+> `substr()` は ECMAScript 仕様書にはありません。[付録 B: ウェブブラウザーのための追加 ECMAScript 機能](https://tc39.es/ecma262/multipage/additional-ecmascript-features-for-web-browsers.html)で定義されており、ブラウザー以外のランタイムでは通常オプションです。従って、コードのクロスプラットフォームの親和性を最大にするには、代わりに標準の [`String.prototype.substring()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/substring) または [`String.prototype.slice()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/slice) メソッドを使用するよう勧められています。これら 3 つのメソッドの比較が [`String.prototype.substring()` ページ](/ja/docs/Web/JavaScript/Reference/Global_Objects/String/substring#substring_と_substr_の違い)にあります。
 
-{{InteractiveExample("JavaScript デモ: String.substr()")}}
+{{InteractiveExample("JavaScript デモ: String.prototype.substr()")}}
 
 ```js interactive-example
 const str = "Mozilla";
@@ -61,16 +61,16 @@ substr(start, length)
 <!-- cSpell:ignore ozilla -->
 
 ```js
-const aString = "Mozilla";
+const string = "Mozilla";
 
-console.log(aString.substr(0, 1)); // 'M'
-console.log(aString.substr(1, 0)); // ''
-console.log(aString.substr(-1, 1)); // 'a'
-console.log(aString.substr(1, -1)); // ''
-console.log(aString.substr(-3)); // 'lla'
-console.log(aString.substr(1)); // 'ozilla'
-console.log(aString.substr(-20, 2)); // 'Mo'
-console.log(aString.substr(20, 2)); // ''
+console.log(string.substr(0, 1)); // 'M'
+console.log(string.substr(1, 0)); // ''
+console.log(string.substr(-1, 1)); // 'a'
+console.log(string.substr(1, -1)); // ''
+console.log(string.substr(-3)); // 'lla'
+console.log(string.substr(1)); // 'ozilla'
+console.log(string.substr(-20, 2)); // 'Mo'
+console.log(string.substr(20, 2)); // ''
 ```
 
 ## 仕様書
@@ -83,7 +83,7 @@ console.log(aString.substr(20, 2)); // ''
 
 ## 関連情報
 
-- [`String.prototype.substr` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.substr` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [es-shims による `String.prototype.substr` のポリフィル](https://www.npmjs.com/package/string.prototype.substr)
 - {{jsxref("String.prototype.slice()")}}
 - {{jsxref("String.prototype.substring()")}}

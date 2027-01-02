@@ -2,10 +2,10 @@
 title: globalThis
 slug: Web/JavaScript/Reference/Global_Objects/globalThis
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
-La propriété globale **`globalThis`** contient la valeur [globale de `this`](/fr/docs/Web/JavaScript/Reference/Operators/this#dans_le_contexte_global), qui est généralement similaire à [l'objet global](/fr/docs/Glossary/Global_object).
+La propriété globale **`globalThis`** contient la valeur [globale de `this`](/fr/docs/Web/JavaScript/Reference/Operators/this#dans_le_contexte_global), qui est généralement similaire à {{Glossary("Global_object", "l'objet global")}}.
 
 {{InteractiveExample("Démonstration JavaScript&nbsp;: globalThis", "shorter")}}
 
@@ -38,7 +38,7 @@ La propriété `globalThis` fournit une méthode standard pour accéder à la va
 
 ### HTML et WindowProxy
 
-Dans de nombreux moteurs, `globalThis` est une référence à l'objet global réel, mais dans les navigateurs web, en raison des considérations de sécurité liées aux cadres intégrés et aux fenêtres croisées, il référence un {{JSxRef("Proxy")}} autour de l'objet global réel auquel vous n'avez pas accès directement. Cette distinction est rarement pertinente dans l'usage courant, mais il est important d'en être conscient.
+Dans de nombreux moteurs, `globalThis` est une référence à l'objet global réel, mais dans les navigateurs web, en raison des considérations de sécurité liées aux cadres intégrés et aux fenêtres croisées, il référence un {{Glossary("WindowProxy")}} autour de l'objet global réel auquel vous n'avez pas accès directement. Cette distinction est rarement pertinente dans l'usage courant, mais il est important d'en être conscient.
 
 ### Nommage
 

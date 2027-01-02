@@ -279,7 +279,7 @@ Ces propriétés sont définies sur `Temporal.ZonedDateTime.prototype` et partag
 - {{JSxRef("Temporal/ZonedDateTime/until", "Temporal.ZonedDateTime.prototype.until()")}}
   - : Retourne un nouvel objet {{JSxRef("Temporal.Duration")}} représentant la durée entre cette date et heure et une autre date et heure (sous une forme convertible par {{JSxRef("Temporal/ZonedDateTime/from", "Temporal.ZonedDateTime.from()")}}). La durée est positive si l'autre date et heure est après cette date et heure, et négative si elle est avant.
 - {{JSxRef("Temporal/ZonedDateTime/valueOf", "Temporal.ZonedDateTime.prototype.valueOf()")}}
-  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.ZonedDateTime` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#contrainte_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
+  - : Lève une {{JSxRef("TypeError")}}, ce qui empêche les instances de `Temporal.ZonedDateTime` d'être [converties implicitement en primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#conversion_de_primitive) lorsqu'elles sont utilisées dans des opérations arithmétiques ou de comparaison.
 - {{JSxRef("Temporal/ZonedDateTime/with", "Temporal.ZonedDateTime.prototype.with()")}}
   - : Retourne un nouvel objet `Temporal.ZonedDateTime` représentant cette date et heure avec certains champs remplacés par de nouvelles valeurs.
 - {{JSxRef("Temporal/ZonedDateTime/withCalendar", "Temporal.ZonedDateTime.prototype.withCalendar()")}}

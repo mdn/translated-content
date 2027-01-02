@@ -3,7 +3,7 @@ title: "`<details>` 詳細折りたたみ要素"
 short-title: <details>
 slug: Web/HTML/Reference/Elements/details
 l10n:
-  sourceCommit: 44a1a0348720bbd1b1085c7d92b93b4fd311a3dd
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`<details>`** は [HTML](/ja/docs/Web/HTML) の要素で、ウィジェットが「開いた」状態になった時のみ情報が表示される折りたたみウィジェットを作成します。概要やラベルは {{HTMLElement("summary")}} 要素を使用して提供する必要があります。
@@ -161,7 +161,18 @@ details.addEventListener("toggle", (event) => {
 
 ### 外見のカスタマイズ
 
-では、いくらか CSS を適用して折りたたみボックスの外見をカスタマイズしましょう。
+この例では CSS を使用して折りたたみボックスの外見をカスタマイズします。
+
+#### HTML
+
+```html
+<details>
+  <summary>システム要件</summary>
+  <p>
+    オペレーティングシステムを実行するコンピューターが必要です。コンピューターには、メモリーと、できれば何らかの長期記憶装置が必要です。入力装置および何らかの出力装置も推奨されます。
+  </p>
+</details>
+```
 
 #### CSS
 
@@ -200,17 +211,6 @@ details:open > summary {
 
 > [!NOTE]
 > ブラウザーが {{cssxref(":open")}} 擬似クラスに対応していない場合、属性セレクター `details[open]` を使用して、 `<details>` 要素が開いている状態のときにスタイルを設定することができます。
-
-#### HTML
-
-```html
-<details>
-  <summary>システム要件</summary>
-  <p>
-    オペレーティングシステムを実行するコンピューターが必要です。コンピューターには、メモリーと、できれば何らかの長期記憶装置が必要です。入力装置および何らかの出力装置も推奨されます。
-  </p>
-</details>
-```
 
 #### 結果
 

@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`value`** de l'interface {{DOMxRef("HTMLOptionElement")}} représente la valeur de l'élément HTML {{HTMLElement("option")}} sous forme de chaîne de caractères, ou une chaîne vide si aucune valeur n'est définie. Elle reflète l'attribut [`value`](/fr/docs/Web/HTML/Reference/Elements/option#value) de l'élément, s'il est présent. Sinon, elle retourne ou définit le contenu de l'élément, comme la propriété {{DOMxRef("Node.textContent", "textContent")}}.
+La propriété **`value`** de l'interface {{DOMxRef("HTMLOptionElement")}} représente la valeur de l'élément HTML {{HTMLElement("option")}} sous forme de chaîne de caractères, ou une chaîne de caractères vide si aucune valeur n'est définie. Elle reflète l'attribut [`value`](/fr/docs/Web/HTML/Reference/Elements/option#value) de l'élément, s'il est présent. Sinon, elle retourne ou définit le contenu de l'élément, comme la propriété {{DOMxRef("Node.textContent", "textContent")}}.
 
 ## Valeur
 

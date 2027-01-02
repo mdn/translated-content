@@ -1,16 +1,16 @@
 ---
 title: HSTS
 slug: Glossary/HSTS
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**HTTP Strict Transport Security** を使用すると、ウェブサイトはブラウザーに、HTTP でサイトを決して読み込まず、HTTP でサイトにアクセスしようとするすべての試みを HTTPS リクエストに自動的に変換するよう伝えることができます。これは、サーバーがリソースとともに送信する 1 つの HTTP ヘッダー {{HTTPHeader("Strict-Transport-Security")}} で構成されます。
 
-**HTTP Strict Transport Security** を使用すると、ウェブサイトはブラウザーに、HTTP を使用してサイトを読み込まないことと、HTTP を使用してサイトにアクセスしようとするすべての試みを HTTPS リクエストへ自動的に変換する必要があることを通知することができます。 これは、{{HTTPHeader("Strict-Transport-Security")}} という 1 つの HTTP ヘッダーで構成され、サーバーによってリソースとともに送り返されます。
-
-言い換えれば、URL でプロトコルを HTTP から HTTPS に変更するだけで、より安全に動作することをブラウザーに伝え、すべてのリクエストに対してそれを行うようにブラウザーに依頼します。
+つまり、URL のプロトコルを HTTP から HTTPS に変更しても問題なく機能し、より安全であることをブラウザーに伝え、その変更をすべてのリクエストに適用するよう求めます。
 
 ## 関連情報
 
 - {{HTTPHeader("Strict-Transport-Security")}}
-- OWASP の記事: [HTTP Strict Transport Security](https://www.owasp.org/index.php/HTTP_Strict_Transport_Security)
+- [HTTP Strict Transport Security 早見表](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html)<sup>(英語)</sup> (OWASP)
 - Wikipedia 上の [HTTP Strict Transport Security](https://ja.wikipedia.org/wiki/HTTP_Strict_Transport_Security)

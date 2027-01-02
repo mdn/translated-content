@@ -1,9 +1,9 @@
 ---
-title: "`border` プロパティ (CSS)"
+title: "`border` プロパティ"
 short-title: border
 slug: Web/CSS/Reference/Properties/border
 l10n:
-  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
+  sourceCommit: 3f221b9845703eb21db70cdc321f843d5c1c072b
 ---
 
 **`border`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、要素の境界を設定します。これは {{Cssxref("border-width")}}, {{Cssxref("border-style")}}, {{Cssxref("border-color")}} の値を設定します。
@@ -56,6 +56,16 @@ border: 4mm ridge rgb(211 220 50 / 0.6);
 - {{cssxref("border-style")}}
 - {{cssxref("border-color")}}
 
+### リセットのみのサブプロパティ
+
+このプロパティは、以下の CSS プロパティを初期値にリセットします。
+
+- {{cssxref("border-image-outset")}}
+- {{cssxref("border-image-repeat")}}
+- {{cssxref("border-image-slice")}}
+- {{cssxref("border-image-source")}}
+- {{cssxref("border-image-width")}}
+
 ## 構文
 
 ```css
@@ -79,12 +89,9 @@ border: revert-layer;
 border: unset;
 ```
 
-`border` プロパティは、以下に挙げる値の 1 ～ 3 つを使用して指定します。値の順序は問いません。
-
-> [!NOTE]
-> style が指定されていない場合は境界線は表示されません。 style のデフォルト値が `none` だからです。
-
 ### 値
+
+このプロパティには、以下の値の 1 ～ 3 個を空白区切りで指定します。
 
 - `<line-width>`
   - : 境界線の太さを設定します。指定されなかった場合はデフォルトで `medium` になります。 {{Cssxref("border-width")}} を参照してください。
@@ -95,7 +102,11 @@ border: unset;
 
 ## 解説
 
-他の一括指定プロパティと同様、省略された部分値は[初期値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#初期値)に設定されます。重要なことですが、 `border` は {{cssxref("border-image")}} のカスタム値を指定することができず、初期値、つまり `none` に設定します。
+一括指定の `border` プロパティは、要素の境界線の 4 辺すべてに幅、種類、色を設定します。構成要素のプロパティの値を 1 ～ 3 個、順不同で指定します。
+
+省略された部分値は[初期値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#初期値)に設定されます。境界線を表示するには、`<line-style>` の値を指定する必要があります。種類のデフォルト値が `none` だからです。
+
+なお、一括指定の `border` プロパティでは、{{cssxref("border-image")}} のカスタム値は指定できず、初期値の `none` にリセットされます。
 
 `border` による一括指定は、四辺をすべて同じに設定したい場合に特に便利です。しかし、それぞれが異なる場合は、それぞれの辺に異なる値を設定できる個別指定の {{cssxref("border-width")}}、 {{cssxref("border-style")}}、 {{cssxref("border-color")}} プロパティを使用してください。他に、一度に一つの境界線を対象とした、物理的 ({{cssxref("border-top")}} など) や論理的 ({{cssxref("border-block-start")}} など) な境界線プロパティを使用することもできます。
 

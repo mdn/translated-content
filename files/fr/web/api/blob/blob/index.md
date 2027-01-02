@@ -1,40 +1,44 @@
 ---
-title: Blob()
+title: "Blob : constructeur Blob()"
+short-title: Blob()
 slug: Web/API/Blob/Blob
+l10n:
+  sourceCommit: 6d97bc4fcbb8896f7b15e32d5128df5bb3b4efe4
 ---
 
-{{APIRef("File API")}}
+{{APIRef("File API")}}{{AvailableInWorkers}}
 
-Le constructeur **`Blob()`** retourne un nouvel objet {{domxref("Blob")}}. Le contenu d'un blob consiste en une concaténation de valeurs données dans le tableau passé en paramètre.
+Le constructeur **`Blob()`** retourne un nouvel objet {{DOMxRef("Blob")}}. Le contenu d'un blob consiste en une concaténation des valeurs données dans le paramètre `blobParts`.
 
 ## Syntaxe
 
-```js
-var aBlob = new Blob(array);
-var aBlob = new Blob(array, options);
+```js-nolint
+new Blob(blobParts)
+new Blob(blobParts, options)
 ```
 
 ### Paramètres
 
-- `array`
-  - : Un tableau ({{jsxref("Array")}}) d'objets de type {{jsxref("ArrayBuffer")}}, {{jsxref("TypedArray")}}, {{domxref("Blob")}}, {{jsxref("String")}}, ou un mélange de tels objets qui seront insérés dans le {{domxref("Blob")}}. Les chaînes `DOMString` seront encodées en UTF-8.
-- `options` {{optional_inline}}
-  - : Un paramètre optionnel qui est un dictionnaire `BlobPropertyBag` et qui peut être utilisé pour définir les deux attributs suivants :
-    - `type` : cet attribut représente le type MIME du contenu du tableau qui sera inséré dans le blob. La valeur par défaut pour cette propriété est la chaîne vide `""`.
-    - `endings` : cet attribut spécifie la façon dont les chaînes qui contiennent des sauts de lignes (`\n`) doivent être retranscrites. Il peut prendre l'une de ces valeurs :
-      - `"native"` indiquera que les caractères de fin doivent être adaptés pour correspondre à ceux utilisés par le système d'exploitation
-      - `"transparent"` indiquera que les fin de lignes sont stockées telles quelles dans le blob (aucune modification).
+- `blobParts` {{Optional_Inline}}
+  - : Un objet [itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_») tel qu'un tableau ({{JSxRef("Array")}}), contenant des {{JSxRef("ArrayBuffer")}}, des {{JSxRef("TypedArray")}}, des {{JSxRef("DataView")}}, des {{DOMxRef("Blob")}}, des chaînes de caractères, ou un mélange de ces éléments, qui sont placés à l'intérieur du {{DOMxRef("Blob")}}. Les chaînes de caractères doivent être des Unicode bien formés, et les substituts isolés sont assainis en utilisant le même algorithme que {{JSxRef("String.prototype.toWellFormed()")}}.
+    La chaîne de caractères résultante est encodée en UTF-8.
 
-      La valeur par défaut pour cet attribut est `"transparent"`. {{non-standard_inline}}
+- `options` {{Optional_Inline}}
+  - : Un objet qui peut définir l'une des propriétés suivantes&nbsp;:
+    - `type` {{Optional_Inline}}
+      - : Le {{Glossary("MIME type", "type MIME")}} des données qui sont stockées dans le blob. La valeur par défaut est la chaîne de caractères vide, (`""`).
+    - `endings` {{Optional_Inline}}
+      - : Comment interpréter les caractères de nouvelle ligne (`\n`) dans le contenu, si les données sont du texte. La valeur par défaut, `transparent`, copie les caractères de nouvelle ligne dans le blob sans les modifier. Pour convertir les nouvelles lignes selon la convention native du système hôte, définissez la valeur `native`.
+
+### Valeur de retour
+
+Un nouvel objet {{DOMxRef("Blob")}} contenant les données définies.
 
 ## Exemples
 
 ```js
-// Un tableau qui contient une seule DOMString
-var aFileParts = ['<a id="a"><b id="b">Coucou :) !</b></a>'];
-
-// Le blob
-var oMyBlob = new Blob(aFileParts, { type: "text/html" });
+const blobParts = ['<q id="a"><span id="b">salut !</span></q>']; // un tableau contenant une seule chaîne de caractères
+const blob = new Blob(blobParts, { type: "text/html" }); // le blob
 ```
 
 ## Spécifications
@@ -44,7 +48,3 @@ var oMyBlob = new Blob(aFileParts, { type: "text/html" });
 ## Compatibilité des navigateurs
 
 {{Compat}}
-
-## Voir aussi
-
-- Le déprécié {{domxref("BlobBuilder")}} qui a été remplacé par ce constructeur.

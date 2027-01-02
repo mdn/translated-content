@@ -1,40 +1,53 @@
 ---
 title: "SyntaxError: Unexpected token"
 slug: Web/JavaScript/Reference/Errors/Unexpected_token
+l10n:
+  sourceCommit: 1474534461893381d54c502e655f334b5568e597
 ---
+
+L'exception JavaScript «&nbsp;unexpected token&nbsp;» se produit lorsque l'analyseur ne voit pas un jeton qu'il reconnaît à la position donnée, donc il ne peut pas comprendre la structure du programme. Cela peut être une simple faute de frappe.
 
 ## Message
 
-```
-SyntaxError: expected expression, got "x"
-SyntaxError: expected property name, got "x"
-SyntaxError: expected target, got "x"
-SyntaxError: expected rest argument name, got "x"
-SyntaxError: expected closing parenthesis, got "x"\SyntaxError: expected '=>' after argument list, got "x"
+```plain
+SyntaxError: Unexpected token ';' (basé sur le moteur V8)
+SyntaxError: Unexpected identifier 'x' (basé sur le moteur V8)
+SyntaxError: Unexpected number (basé sur le moteur V8)
+SyntaxError: Unexpected string (basé sur le moteur V8)
+SyntaxError: Unexpected regular expression (basé sur le moteur V8)
+SyntaxError: Unexpected template string (basé sur le moteur V8)
+
+SyntaxError: unexpected token: identifier (Firefox)
+SyntaxError: expected expression, got "x" (Firefox)
+SyntaxError: expected property name, got "x" (Firefox)
+SyntaxError: expected target, got "x" (Firefox)
+SyntaxError: expected meta, got "x" (Firefox)
+SyntaxError: expected rest argument name, got "x" (Firefox)
+SyntaxError: expected closing parenthesis, got "x" (Firefox)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-La syntaxe du langage « attendait » un élément mais quelque chose d'autre est écrit à la place dans le script. Cela peut simplement être dû à une coquille dans le code.
+Un élément syntaxique spécifique est attendu, mais autre chose a été fourni. Cela peut être une simple faute de frappe.
 
 ## Exemples
 
 ### Expression attendue
 
-Lorsqu'on enchaîne des expressions, par exemple, les virgules ne sont pas autorisées en fin d'expression :
+Par exemple, lors du chaînage d'expressions, les virgules finales ne sont pas autorisées.
 
-```js example-bad
+```js-nolint example-bad
 for (let i = 0; i < 5,; ++i) {
   console.log(i);
 }
-// SyntaxError: expected expression, got ')'
+// Uncaught SyntaxError: expected expression, got ';'
 ```
 
-Pour corriger cette erreur, on peut retirer la virgule superflue ou bien ajouter une autre expression :
+La correction consiste à omettre la virgule ou à ajouter une autre expression&nbsp;:
 
 ```js example-good
 for (let i = 0; i < 5; ++i) {
@@ -44,34 +57,27 @@ for (let i = 0; i < 5; ++i) {
 
 ### Parenthèses manquantes
 
-Il peut également arriver que des parenthèses manquent autour des instructions `if` :
+Parfois, vous oubliez des parenthèses autour des instructions `if`&nbsp;:
 
-```js example-bad
-function round(n, upperBound, lowerBound){
-  if(n > upperBound) || (n < lowerBound){
-    throw 'Number ' + String(n) + ' is more than ' + String(upperBound) + ' or less than ' + String(lowerBound);
-  }else if(n < ((upperBound + lowerBound)/2)){
+```js-nolint example-bad
+function round(n, upperBound, lowerBound) {
+if (n > upperBound) || (n < lowerBound) { // Parenthèse manquante ici !
+    throw new Error(`Number ${n} is more than ${upperBound} or less than ${lowerBound}`);
+  } else if (n < (upperBound + lowerBound) / 2) {
     return lowerBound;
-  }else{
+  } else {
     return upperBound;
   }
 } // SyntaxError: expected expression, got '||'
 ```
 
-Si on compte les parenthèses ouvrantes et fermantes, c'est correct mais on peut voir que le OU logique (`||`) n'est contenu au sein d'aucune paire de parenthèses.
+Les parenthèses peuvent sembler correctes au premier abord, mais notez comment le `||` se trouve à l'extérieur des parenthèses. La correction consiste à mettre des parenthèses autour du `||`&nbsp;:
 
-Pour corriger ce problème, il suffit d'ajouter une paire de parenthèses englobante :
-
-```js example-good
+```js-nolint example-good
 function round(n, upperBound, lowerBound) {
-  if (n > upperBound || n < lowerBound) {
-    throw (
-      "Number " +
-      String(n) +
-      " is more than " +
-      String(upperBound) +
-      " or less than " +
-      String(lowerBound)
+  if ((n > upperBound) || (n < lowerBound)) {
+    throw new Error(
+      `Le nombre ${n} est plus grand que ${upperBound} ou moins grand que ${lowerBound}`,
     );
   } else if (n < (upperBound + lowerBound) / 2) {
     return lowerBound;
@@ -80,3 +86,29 @@ function round(n, upperBound, lowerBound) {
   }
 }
 ```
+
+### Une erreur de structure plus haut a perturbé le sens
+
+Parfois, l'erreur est causée par des problèmes de structure qui ne se trouvent pas directement à l'emplacement de l'erreur, vous devez donc chercher autour pour détecter d'éventuelles erreurs. Par exemple, vous avez l'intention de déclarer une méthode d'un objet, mais vous l'avez déclarée comme une propriété à la place&nbsp;:
+
+```js-nolint example-bad
+const MonComposant = {
+  mounted: {
+    document.getElementById("app").classList.add("loaded");
+  }
+}
+```
+
+Le `.` après `document` est inattendu, car JavaScript analyse les `{}` comme un littéral d'objet au lieu d'un corps de fonction, donc il s'attend à un `:`. Le problème est résolu en déclarant `mounted` comme une fonction.
+
+```js-nolint example-good
+const MonComposant = {
+  mounted() {
+    document.getElementById("app").classList.add("loaded");
+  }
+}
+```
+
+## Voir aussi
+
+- L'objet natif {{JSxRef("SyntaxError")}}

@@ -3,14 +3,14 @@ title: "Window: setTimeout() メソッド"
 short-title: setTimeout()
 slug: Web/API/Window/setTimeout
 l10n:
-  sourceCommit: 051d02b402b7f76c2078b12283aa18318c34c38b
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("HTML DOM")}}
 
 > [!WARNING]
 > `code` 引数が使用された場合、このメソッドはその値を JavaScript として動的に実行します。
-> このような API は[インジェクションシンク](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)と呼ばれ、[クロスサイトスクリプティング (XSS)](/ja/docs/Web/Security/Attacks/XSS)攻撃の攻撃経路となる可能性があります。
+> このような API は[インジェクションシンク](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)と呼ばれ、[クロスサイトスクリプティング (XSS)](/ja/docs/Web/Security/Attacks/XSS) 攻撃の攻撃経路となる可能性があります。
 >
 > このリスクを軽減するには、文字列の代わりに常に {{domxref("TrustedScript")}} オブジェクトを代入し、[信頼型の強制](/ja/docs/Web/API/Trusted_Types_API#csp_を使用した信頼型の強制)を行うようにしてください。
 > 情報については、[セキュリティ上の注意事項](#セキュリティ上の注意事項)を参照してください。
@@ -472,7 +472,7 @@ document.getElementById("cancel").addEventListener("click", clearMessage);
 
 ## 関連情報
 
-- [`setTimeout` のポリフィルで、コールバックに引数を渡すことができるもの (`core-js`)](https://github.com/zloirock/core-js#settimeout-and-setinterval)
+- [`setTimeout` のポリフィルで、コールバックに引数を渡すことができるもの (`core-js`)](https://core-js.io/docs/features/web-standards/settimeout-setinterval)
 - {{domxref("Window.clearTimeout()")}}
 - {{domxref("WorkerGlobalScope.setTimeout()")}}
 - {{domxref("Window.setInterval()")}}

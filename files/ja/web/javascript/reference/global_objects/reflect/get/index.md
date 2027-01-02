@@ -3,7 +3,7 @@ title: Reflect.get()
 short-title: get()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/get
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Reflect.get()`** は静的メソッドで、[プロパティアクセサー](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)構文と同様に実装されていますが、関数として存在します。
@@ -37,9 +37,9 @@ Reflect.get(target, propertyKey, receiver)
 - `target`
   - : プロパティを取得する対象のオブジェクト。
 - `propertyKey`
-  - : 設定するプロパティ名。
+  - : 取得するプロパティ名です。
 - `receiver` {{optional_inline}}
-  - : ゲッターがあった場合、 `target` への呼び出しで使用する `this` の値を提供します。
+  - : ゲッターが見つかった場合に、`target` への呼び出しで使用する `this` 値です。デフォルトは `target` です。
 
 ### 返値
 
@@ -48,11 +48,11 @@ Reflect.get(target, propertyKey, receiver)
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : `target` がオブジェクトではなかった場合。
+  - : `target` がオブジェクトでない場合に発生します。
 
 ## 解説
 
-`Reflect.get()` は[プロパティアクセサー](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)の反射的意味づけを提供します。つまり、`Reflect.get(target, propertyKey, receiver)` は意味的に次のものと同等です：
+`Reflect.get()` は[プロパティアクセサー](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)のリフレクション機能を提供します。つまり、`Reflect.get(target, propertyKey, receiver)` は意味的に次と等価です。
 
 ```js
 target[propertyKey];
@@ -85,7 +85,7 @@ const obj2 = new Proxy(
 );
 Reflect.get(obj2, "foo"); // "foobar"
 
-// 取得ハンドラー及びレシーバー付きプロキシー
+// 取得ハンドラーとレシーバー付きプロキシー
 const obj3 = new Proxy(
   { p: 1, foo: 2 },
   {
@@ -107,7 +107,7 @@ Reflect.get(obj3, "foo", { foo: 3 }); // "3bar"
 
 ## 関連情報
 
-- [`Reflect.get` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-reflect)
+- [`Reflect.get` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - [プロパティアクセサー](/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors)
 - [`handler.get()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/get)

@@ -2,7 +2,7 @@
 title: ウェブ開発の学習について
 slug: Learn_web_development/About
 l10n:
-  sourceCommit: be1922d62a0d31e4e3441db0e943aed8df736481
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 MDN ウェブ開発の学習は、現代のウェブ業界においてフロントエンドウェブ開発者として就業し、長く活躍するために必要な基礎的なスキルと知識を学べるよう設計されています。本リソースは、私たちがウェブに求める価値――アクセシビリティ、持続可能性、使いやすさ、パフォーマンス、そしてコミュニティ――を体現しています。教育者、開発者、学生の皆さんが本リソースを活用し、それぞれの仕事や教育、開発するプロダクトの中でこれらの価値を広めていただければ幸いです。
@@ -22,9 +22,9 @@ MDN ウェブ開発の学習は、現代のウェブ業界においてフロン�
 - ブラウザーの基本的な仕組みや情報の扱い方、標準で得られるインタラクティブ性に関する理解が不足している。その結果、解決策が過度に複雑になり、アクセシビリティも低下する。
 - 問題解決力、チームワーク、調査力などの重要なソフトスキルが不足している。
 
-その結果、私たちは人々がより優れたスキルを習得し、就職の可能性を高め、より良く、よりアクセスしやすく、より責任ある未来のウェブを構築できるよう支援するカリキュラムを作成しました。私たちは、彼らが成功するための最高の機会を得られるようにしたいと考えています。私たちは[2024 年初頭に MDN カリキュラムを公開しました](/ja/blog/mdn-curriculum-launch/)。
+その結果、私たちは人々がより優れたスキルを習得し、就職の可能性を高め、より良く、よりアクセスしやすく、より責任ある未来のウェブを構築できるよう支援するカリキュラムを作成しました。私たちは、彼らが成功するための最高の機会を得られるようにしたいと考えています。私たちは [2024 年初頭に MDN カリキュラムを公開しました](/ja/blog/mdn-curriculum-launch/)。
 
-しかしながら、MDN 上にカリキュラム／学習パスウェイと学習コンテンツという2つの学習リソースが存在することはユーザーにとって分かりにくいというフィードバックがすぐに寄せられました。そのため、[2024 年 12 月にカリキュラムを学習エリアに統合しました](/ja/docs/Learn_web_development/Changelog#december_2024)。
+しかしながら、MDN 上にカリキュラム／学習パスウェイと学習コンテンツという 2 つの学習リソースが存在することはユーザーにとって分かりにくいというフィードバックがすぐに寄せられました。そのため、[2024 年 12 月にカリキュラムを学習エリアに統合しました](/ja/docs/Learn_web_development/Changelog#december_2024)。
 
 ## 対象者
 
@@ -78,7 +78,7 @@ _フロントエンド開発者_ という言葉は曖昧で、人によって�
 また、このカリキュラムでは明示的に取り上げていない分野がいくつかあります。具体的には以下のとおりです。
 
 - バックエンドの言語/プラットフォームの網羅的な解説。HTTP やサーバーサイド技術の仕組みを理解することはすべてのウェブ開発者にとって有用であるため、[Node.js (Express)](/ja/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs) および [Python (Django)](/ja/docs/Learn_web_development/Extensions/Server-side/Django) については簡単に紹介しています。しかし、複数のプラットフォームにわたる網羅的な解説は提供していません。これは MDN の対象範囲外です。
-- 従来型のリレーショナルデータベース (例: [MySQL](https://dev.mysql.com/doc/)、[Postgres](https://www.postgresql.org/)) や、その他のサーバーサイドのデータストア (例: [MongoDB](https://www.mongodb.com/)、[Google Cloud Datastore](https://cloud.google.com/products/datastore))などのクラウドデータベースの詳細な解説。[サーバーサイドウェブサイトプログラミング](/ja/docs/Learn_web_development/Extensions/Server-side) モジュールにおいて、これらの技術について簡単な紹介を行っています。
+- 従来型のリレーショナルデータベース (例: [MySQL](https://dev.mysql.com/doc/)、[Postgres](https://www.postgresql.org/)) や、その他のサーバーサイドのデータストア (例: [MongoDB](https://www.mongodb.com/)、[Firestore](https://cloud.google.com/products/firestore))などのクラウドデータベースの詳細な解説。[サーバーサイドウェブサイトプログラミング](/ja/docs/Learn_web_development/Extensions/Server-side) モジュールにおいて、これらの技術について簡単な紹介を行っています。
 - クラウドプラットフォーム (例: [Amazon AWS](https://aws.amazon.com/)、[Google Cloud Platform](https://console.cloud.google.com/)、[Microsoft Azure](https://azure.microsoft.com/)) やコンテナ化ツール (例: [Kubernetes](https://kubernetes.io/)、[Docker](https://www.docker.com/)) など、プロビジョニングや自動化に関する DevOps の詳細なトピックは扱いません。ただし、GitHub や自動テストツールなど、DevOps 分野に含まれるツールの一部については軽く触れます。これらはフロントエンド開発者の領域とも明確に重なるためです。
 - [開発者のためのデザイン](/ja/docs/Learn_web_development/Core/Design_for_developers)で説明されている基本的な知識を超えるグラフィックデザイン。
 - プロダクトマネジメントやプログラムマネジメントなどの役割に関連するスキル (例: 組織化、調査、計画)。
@@ -115,7 +115,7 @@ _フロントエンド開発者_ という言葉は曖昧で、人によって�
 
 #### MDN はどのようにして Scrimba のコースが高品質でベストプラクティスに従っていると判断していますか？
 
-Scrimba は、提携について検討を始める以前から高い評価を得ていました。しかし、コミュニティの評価だけに頼ったわけではありません。Scrimba の [Frontend Developer Career Path](https://scrimba.com/the-frontend-developer-career-path-c0j:details?via=mdn) (FDCP)を詳細にレビューし、ベストプラクティスの網羅性や[コア学習モジュール](/ja/docs/Learn_web_development/Core)への準拠を重視しながら、改善点についてフィードバックを行いました。Scrimba は私たちのフィードバックをすべて反映し、FDCP は以前よりもさらに良いものになりました。現在はカリキュラムコアに準拠しているため、MDN の標準にも適合していると確信しています。
+Scrimba は、提携について検討を始める以前から高い評価を得ていました。しかし、コミュニティの評価だけに頼ったわけではありません。Scrimba の [Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn) (FDCP) を詳細にレビューし、ベストプラクティスの網羅性や[コア学習モジュール](/ja/docs/Learn_web_development/Core)への準拠を重視しながら、改善点についてフィードバックを行いました。Scrimba は私たちのフィードバックをすべて反映し、FDCP は以前よりもさらに良いものになりました。現在はカリキュラムコアに準拠しているため、MDN の標準にも適合していると確信しています。
 
 #### MDN は Scrimba とユーザーデータを共有していますか？
 
@@ -129,6 +129,6 @@ Scrimba の多くのコンテンツは有料ですが、登録後に無料で利
 
 また、Scrimba のコースは MDN ウェブ開発の学習を利用するために必須ではありません。カリキュラムコアを体系的に学びたい人向けの補助的な選択肢です。MDN の記事を通じて、すべての学習内容を無料で学ぶことも可能です。
 
-#### Scrimba の Frontend Developer Career Path を修了すると認定は受けられますか？
+#### Scrimba の Frontend Developer Path を修了すると認定は受けられますか？
 
-はい。Frontend Developer Career Path のすべてのトピックを修了すると、修了証を取得できます。詳しくは [Where can I find my completion certificate?](https://forum.scrimba.com/t/where-can-i-find-my-completion-certificate/43?via=mdn) を参照してください。
+はい。Frontend Developer Path のすべてのトピックを修了すると、修了証を取得できます。詳しくは [Where can I find my completion certificate?](https://forum.scrimba.com/t/where-can-i-find-my-completion-certificate/43?via=mdn) を参照してください。

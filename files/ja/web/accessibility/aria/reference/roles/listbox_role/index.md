@@ -3,8 +3,10 @@ title: "ARIA: listbox ロール"
 short-title: listbox
 slug: Web/Accessibility/ARIA/Reference/Roles/listbox_role
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
+
+<!-- cSpell:ignore labelled -->
 
 `listbox` ロールは、1 つまたは複数の静的なアイテムをユーザーが選択できるリストに使用します。HTML の {{HTMLElement('select')}} 要素とは異なり、画像を含むことができます。
 
@@ -115,6 +117,14 @@ HTML の選択要素や、1 アイテムしか選択できない場合はラジ�
 > [!NOTE]
 > ARIA の使用の第一のルールは、要素を転用して ARIA のロール、ステート、プロパティを追加することでアクセス可能にするのではなく、必要としている意味論と振る舞いがすでに組み込まれているネイティブな機能を使用できることです。 `<option>` 要素を子孫に持つ `<select>` 要素は、必要な全ての操作をネイティブに処理します。
 
+## ベストプラクティス
+
+- キーボードからアクセス可能にするために、作成者はこのロールの全ての子孫の[フォーカスを管理](https://w3c.github.io/aria/#managingfocus)<sup>(英語)</sup>すべきです。
+- リストがフォーカスされていない場合、作成者は選択に異なるスタイルを使用することをお勧めします。例えば、アクティブでない選択は、より明るい背景色で表示されることが多いです。
+- リストボックスが別のウィジェットの一部でない場合は、[`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) プロパティを設定すべきです。
+- 1 つ以上の項目がリストボックスの DOM の子ではない場合、追加の `aria-*` プロパティを設定する必要があります（[ARIA のベストプラクティス](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)<sup>(英語)</sup>を参照）。
+- リストボックスを[展開](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded)する正当な理由がある場合は、[`combobox`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role) ロールの方がより適切かもしれません。
+
 ## 例
 
 ### 例 1: aria-activedescendant を使用する単一選択リストボックス
@@ -166,14 +176,6 @@ listbox.addEventListener("keypress", listItemKeyEvent);
 - [スクロール可能なリストボックスの例](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-scrollable/)<sup>(英語)</sup>: 1 より大きい `size` 属性を持つ HTML の `<select>` と同様な、スクロールしてより多くの選択肢を表示する単一選択リストボックス。
 - [折りたたみ可能なドロップダウンリストボックスの例](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-grouped/)<sup>(英語)</sup>: 属性 `size="1"` を持つ HTML の `<select>` と同様な、アクティブにすると展開される単一選択の折りたたみ可能なリストボックス。
 - [並べ替え可能な選択肢を持つリストボックスの例](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/)<sup>(英語)</sup>: 選択肢の追加、移動、および削除が可能なツールバーが付属する、単一選択リストボックスと複数選択リストボックスの両方の例。
-
-## ベストプラクティス
-
-- キーボードからアクセス可能にするために、作成者はこのロールの全ての子孫の[フォーカスを管理](https://www.w3.org/TR/wai-aria-1.1/#managingfocus)<sup>(英語)</sup>すべきです。
-- リストがフォーカスされていない場合、作成者は選択に異なるスタイリングを使用することをお勧めします。 例えば、アクティブでない選択は、より明るい背景色で表示されることが多いです。
-- リストボックスが別のウィジェットの一部でない場合は、[`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) プロパティを設定すべきです。
-- 1 つ以上の項目が DOM 上でリストボックスの子でない場合、追加の `aria-*` プロパティを設定する必要があります（[ARIA のベストプラクティス](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)<sup>(英語)</sup>を参照）。
-- リストボックスを[展開](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded)する正当な理由がある場合は、[`combobox`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role) ロールの方がより適切かもしれません。
 
 ## 仕様書
 

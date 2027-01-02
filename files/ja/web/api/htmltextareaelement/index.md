@@ -2,7 +2,7 @@
 title: HTMLTextAreaElement
 slug: Web/API/HTMLTextAreaElement
 l10n:
-  sourceCommit: a61be259435257328a25c462cb0f42bc91981a6f
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{APIRef("HTML DOM")}}
@@ -98,14 +98,13 @@ _親インターフェイスである {{DOMxRef("HTMLElement")}} から継承し
 
 入力していくとテキストエリアが自動拡張するようにします。
 
-#### JavaScript
+#### HTML
 
-```js
-function autoGrow(field) {
-  if (field.scrollHeight > field.clientHeight) {
-    field.style.height = `${field.scrollHeight}px`;
-  }
-}
+```html
+<fieldset>
+  <legend>あなたのコメント</legend>
+  <p><textarea class="no-scrollbars"></textarea></p>
+</fieldset>
 ```
 
 #### CSS
@@ -118,16 +117,18 @@ textarea.no-scrollbars {
 }
 ```
 
-#### HTML
+#### JavaScript
 
-```html
-<form>
-  <fieldset>
-    <legend>あなたのコメント</legend>
-    <p><textarea class="no-scrollbars" onkeyup="autoGrow(this);"></textarea></p>
-    <p><input type="submit" value="送信" /></p>
-  </fieldset>
-</form>
+```js
+function autoGrow(field) {
+  if (field.scrollHeight > field.clientHeight) {
+    field.style.height = `${field.scrollHeight}px`;
+  }
+}
+
+document.querySelector("textarea").addEventListener("keyup", (e) => {
+  autoGrow(e.target);
+});
 ```
 
 {{EmbedLiveSample('自動拡張するテキストエリアの例', 600, 300)}}
@@ -137,8 +138,9 @@ textarea.no-scrollbars {
 いくつかの HTML タグをテキストエリアに挿入します。
 
 ```js live-sample___insert-html
+const textArea = document.querySelector("#my-text-area");
+
 function insert(startTag, endTag) {
-  const textArea = document.myForm.myTextArea;
   const start = textArea.selectionStart;
   const end = textArea.selectionEnd;
   const oldText = textArea.value;
@@ -161,7 +163,7 @@ function insertURL() {
   if (newURL) {
     insert(`<a href="${newURL}">`, "</a>");
   } else {
-    document.myForm.myTextArea.focus();
+    textArea.focus();
   }
 }
 
@@ -182,26 +184,24 @@ code.addEventListener("click", (e) => insert("<code>", "</code>"));
 .intLink {
   cursor: pointer;
   text-decoration: underline;
-  color: #0000ff;
+  color: blue;
 }
 ```
 
 ```html live-sample___insert-html
-<form name="myForm">
-  <p>
-    [
-    <span class="intLink" id="format-strong"><strong>Bold</strong></span> |
-    <span class="intLink" id="format-em"><em>Italic</em></span> |
-    <span class="intLink" id="format-link">URL</span> |
-    <span class="intLink" id="format-code">code</span> ]
-  </p>
+<p>
+  [
+  <span class="intLink" id="format-strong"><strong>太字</strong></span> |
+  <span class="intLink" id="format-em"><em>斜体</em></span> |
+  <span class="intLink" id="format-link">URL</span> |
+  <span class="intLink" id="format-code">code</span> ]
+</p>
 
-  <p>
-    <textarea name="myTextArea" rows="10" cols="50">
+<p>
+  <textarea id="my-text-area" name="myTextArea" rows="10" cols="50">
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut facilisis, arcu vitae adipiscing placerat, nisl lectus accumsan nisi, vitae iaculis sem neque vel lectus. Praesent tristique commodo lorem quis fringilla. Sed ac tellus eros. 
-    </textarea>
-  </p>
-</form>
+  </textarea>
+</p>
 ```
 
 {{EmbedLiveSample('insert-html', , '300', , , , , 'allow-modals')}}

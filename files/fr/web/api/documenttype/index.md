@@ -1,40 +1,39 @@
 ---
 title: DocumentType
 slug: Web/API/DocumentType
+l10n:
+  sourceCommit: 20bf311572eeb3dfaaec345144b81120bd9eda03
 ---
 
 {{APIRef("DOM")}}
 
-L'interface **`DocumentType`** représente un nœud ({{domxref("Node")}}) contenant un _doctype_.
+L'interface **`DocumentType`** représente un nœud ({{DOMxRef("Node")}}) contenant un doctype.
 
 {{InheritanceDiagram}}
 
-## Propriétés
+## Propriétés d'instance
 
-_Cette interface hérite de propriétés de la part de son parent, {{domxref("Node")}}, et implémente l'interface {{domxref("ChildNode")}}._
+_Hérite des propriétés de son parent, {{DOMxRef("Node")}}._
 
-- ...
+- {{DOMxRef("DocumentType.name")}} {{ReadOnlyInline}}
+  - : Le type du document. Il est toujours `"html"` pour les documents HTML, mais peut varier pour les documents XML.
+- {{DOMxRef("DocumentType.publicId")}} {{ReadOnlyInline}}
+  - : Une chaîne de caractères avec un identifiant du type de document. Vide si le doctype donné ne définit pas d'ID public.
+- {{DOMxRef("DocumentType.systemId")}} {{ReadOnlyInline}}
+  - : Une chaîne de caractères contenant l'URL vers le DTD associé. Vide si le doctype donné ne définit pas d'ID système.
 
-  {{domxref("DocumentType.entities")}} {{readonlyInline}} {{deprecated_inline}}
-  - : Une {{domxref ("NamedNodeMap")}} des entités déclarées dans la DTD. Chaque noeud de cette carte implémente l'interface {{domxref ("Entity")}}.
+## Méthodes d'instance
 
-- {{domxref("DocumentType.internalSubset")}} {{readonlyInline}} {{deprecated_inline}}
-  - : Un {{jsxref("String")}} du sous-ensemble interne, ou null s'il n'y en a pas. Par exemple "\<! ELEMENT foo (bar)">
-- {{domxref("DocumentType.name")}} {{readonlyInline}}
-  - : une {{jsxref("String")}}, par exemple, `"html"` pour `<!DOCTYPE HTML>`.
-- {{domxref("DocumentType.notations")}} {{readonlyInline}} {{deprecated_inline}}
-  - : une {{domxref ("NamedNodeMap")}} avec les notations déclarées dans la DTD. Chaque nœud de cette carte implémente l'interface {{domxref ("Notation")}}.
-- {{domxref("DocumentType.publicId")}} {{readonlyInline}}
-  - : une {{jsxref("String")}}, par exemple `"-//W3C//DTD HTML 4.01//EN"`, chaîne vide pour HTML5.
-- {{domxref("DocumentType.systemId")}} {{readonlyInline}}
-  - : une {{jsxref("String")}}, par exemple, `"http://www.w3.org/TR/html4/strict.dtd"`, chaîne vide pour HTML5.
+_Hérite des méthodes de son parent, {{DOMxRef("Node")}}._
 
-## Méthodes
-
-_Cette interface hérite de méthodes de la part de son parent, {{domxref("Node")}}, et implémente l'interface {{domxref("ChildNode")}}._
-
-- {{domxref("ChildNode.remove()")}} {{experimental_inline}}
-  - : Cette méthode retire l'objet de la liste des enfants de son élément parent.
+- {{DOMxRef("DocumentType.after()")}}
+  - : Insère un ensemble d'objets {{DOMxRef("Node")}} ou de chaînes de caractères dans la liste des enfants du parent de l'objet, juste après ce nœud.
+- {{DOMxRef("DocumentType.before()")}}
+  - : Insère un ensemble d'objets {{DOMxRef("Node")}} ou de chaînes de caractères dans la liste des enfants du parent de l'objet, juste avant ce nœud.
+- {{DOMxRef("DocumentType.remove()")}}
+  - : Supprime cet objet de la liste des enfants de son parent.
+- {{DOMxRef("DocumentType.replaceWith()")}}
+  - : Remplace le type de document par un ensemble de nœuds donnés.
 
 ## Spécifications
 
@@ -46,6 +45,5 @@ _Cette interface hérite de méthodes de la part de son parent, {{domxref("Node"
 
 ## Voir aussi
 
-- [L'index des interfaces du DOM](/fr/docs/Web/API/Document_Object_Model)
-- {{domxref("Entity")}}
-- {{domxref("Notation")}}
+- [L'index des interfaces DOM](/fr/docs/Web/API/Document_Object_Model)
+- La méthode {{DOMxRef("DOMImplementation.createDocumentType()")}} pour créer un nouveau nœud `DocumentType`.

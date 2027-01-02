@@ -2,7 +2,7 @@
 title: Intl.DurationFormat
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat
 l10n:
-  sourceCommit: c43e46090257fbfd33c4dd5cac0cdbd1d5d1c274
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 L'objet **`Intl.DurationFormat`** permet la mise en forme des durées sensible à la langue.
@@ -29,7 +29,7 @@ Ces propriétés sont définies sur `Intl.DurationFormat.prototype` et partagée
 ## Méthodes d'instance
 
 - {{JSxRef("Intl/DurationFormat/format", "Intl.DurationFormat.prototype.format()")}}
-  - : Fonction accesseur qui met en forme une durée selon la locale et les options de mise en forme de cet objet `DurationFormat`.
+  - : Met en forme une durée selon la locale et les options de mise en forme de cet objet `DurationFormat`.
 - {{JSxRef("Intl/DurationFormat/formatToParts", "Intl.DurationFormat.prototype.formatToParts()")}}
   - : Retourne un tableau ({{JSxRef("Array")}}) d'objets représentant la durée mise en forme en parties.
 - {{JSxRef("Intl/DurationFormat/resolvedOptions", "Intl.DurationFormat.prototype.resolvedOptions()")}}

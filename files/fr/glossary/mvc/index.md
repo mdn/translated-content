@@ -45,7 +45,7 @@ En tant que développeur·euse web, ce modèle vous est probablement familier m�
 
 Aux débuts du Web, l'architecture MVC était principalement implémentée côté serveur, le client demandant des mises à jour avec des formulaires ou des liens, et recevant des vues mises à jour à afficher dans le navigateur. Aujourd'hui, la logique est de plus en plus poussée côté client avec l'apparition des bases de données locales et de [l'API Fetch](/fr/docs/Web/API/Fetch_API) permettant des mises à jour partielles de page selon les besoins.
 
-Des frameworks web comme [AngularJS <sup>(angl.)</sup>](https://fr.wikipedia.org/wiki/AngularJS) et [Ember.js <sup>(angl.)</sup>](https://fr.wikipedia.org/wiki/Ember.js) implémentent tous une architecture MVC, bien que de façon légèrement différente.
+Des cadriciels (<i lang="en">fameworks</i> en anglais) web comme [AngularJS <sup>(angl.)</sup>](https://fr.wikipedia.org/wiki/AngularJS) et [Ember.js <sup>(angl.)</sup>](https://fr.wikipedia.org/wiki/Ember.js) implémentent tous une architecture MVC, bien que de façon légèrement différente.
 
 ## Voir aussi
 

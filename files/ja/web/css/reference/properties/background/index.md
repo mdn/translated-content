@@ -1,5 +1,5 @@
 ---
-title: "`background` プロパティ (CSS)"
+title: "`background` プロパティ"
 short-title: background
 slug: Web/CSS/Reference/Properties/background
 l10n:
@@ -215,4 +215,4 @@ background: repeat scroll 0% 0% / auto padding-box border-box none transparent;
 
 - {{cssxref("box-decoration-break")}}
 - [グラデーションの使用](/ja/docs/Web/CSS/Guides/Images/Using_gradients)
-- [複数の背景の使用](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
+- [複数の背景画像の使用](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)

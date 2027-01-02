@@ -10,7 +10,7 @@ l10n:
 
 L'en-tête HTTP {{HTTPHeader("Permissions-Policy")}} avec la directive **`autoplay`** contrôle si le document courant est autorisé à lire automatiquement les médias demandés avec l'interface {{DOMxRef("HTMLMediaElement")}}.
 
-Plus précisément, lorsqu'une politique définie bloque l'utilisation de cette fonctionnalité et qu'aucun geste de l'utilisateur·ice n'a été effectué, la promesse ({{JSxRef("Promise")}}) retournée par {{DOMxRef("HTMLMediaElement.play()")}} sera rejetée avec une {{DOMxRef("DOMException")}}. L'attribut [`autoplay`](/fr/docs/Web/HTML/Reference/Elements/audio#autoplay) sur les éléments HTML {{HTMLElement("audio")}} et {{HTMLElement("video")}} sera ignoré.
+Plus précisément, lorsqu'une politique définie bloque l'utilisation de cette fonctionnalité et qu'aucun geste de l'utilisateur·ice n'a été effectué, la promesse ({{JSxRef("Promise")}}) retournée par {{DOMxRef("HTMLMediaElement.play()")}} est rompue avec une {{DOMxRef("DOMException")}}. L'attribut [`autoplay`](/fr/docs/Web/HTML/Reference/Elements/audio#autoplay) sur les éléments HTML {{HTMLElement("audio")}} et {{HTMLElement("video")}} est ignoré.
 
 > [!NOTE]
 > Pour plus de détails sur la lecture automatique et le blocage de la lecture automatique, voir l'article [Guide de la lecture automatique pour les médias et les API Web Audio](/fr/docs/Web/Media/Guides/Autoplay).

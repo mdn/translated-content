@@ -3,14 +3,14 @@ title: "Navigator: buildID プロパティ"
 short-title: buildID
 slug: Web/API/Navigator/buildID
 l10n:
-  sourceCommit: ef75c1741b450c2331204be5563ee964ad5f4c48
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{ApiRef("HTML DOM")}}{{Non-standard_Header}}
 
-ブラウザーのビルド識別子を返します。最近のブラウザーでは、このプロパティはプライバシーの目的で、固定のタイムスタンプを返すようになり、例えば Firefox 64 系列では `20181001000000` となります。
+**`buildID`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、ブラウザーのビルド識別子を返します。最近のブラウザーでは、このプロパティはプライバシーの目的で、固定のタイムスタンプを返すようになり、例えば Firefox 64 系列では `20181001000000` となります。
 
-### 値
+## 値
 
 アプリケーションのビルド識別子を表す文字列です。 ビルド識別子は `YYYYMMDDHHMMSS` の形式です。
 

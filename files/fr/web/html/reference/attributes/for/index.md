@@ -6,7 +6,7 @@ l10n:
   sourceCommit: b50ed7ac1c2ca21b4b5cfb594474a17da3f2e6c2
 ---
 
-L'attribut **`for`** est un attribut autorisé pour les éléments HTML {{HTMLElement("label")}} et {{HTMLElement("output")}}. Lorsqu'il est utilisé sur un élément `<label>`, il indique l'élément de formulaire que ce label décrit. Lorsqu'il est utilisé sur un élément `<output>`, il permet une relation explicite entre les éléments, qui représentent les valeurs, qui sont utilisées dans le résultat représenté par `<output>`.
+L'attribut **`for`** est un attribut autorisé pour les éléments HTML {{HTMLElement("label")}} et {{HTMLElement("output")}}. Lorsqu'il est utilisé sur un élément `<label>`, il indique l'élément de formulaire que cette étiquette décrit. Lorsqu'il est utilisé sur un élément `<output>`, il permet une relation explicite entre les éléments, qui représentent les valeurs, qui sont utilisées dans le résultat représenté par `<output>`.
 
 {{InteractiveExample("Démonstration HTML&nbsp;: for", "tabbed-shorter")}}
 
@@ -61,7 +61,7 @@ lastNameEl.addEventListener("input", updateOutput);
 
 ## Notes d'utilisation
 
-Lorsqu'il est utilisé comme attribut de `<label>`, l'attribut `for` a une valeur qui est l'`id` de l'élément de formulaire, auquel il se rapporte.
+Lorsqu'il est utilisé comme attribut de `<label>`, l'attribut `for` a une valeur qui est un `id` de l'élément de formulaire, auquel il se rapporte.
 
 ```html
 <label for="username">Votre nom</label> <input type="text" id="username" />

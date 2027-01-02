@@ -2,7 +2,7 @@
 title: Attributs universels
 slug: Web/HTML/Reference/Global_attributes
 l10n:
-  sourceCommit: f398f522d05bb8bfe739ac2417b00712b7888494
+  sourceCommit: 4d218f9fdff30e8e01a26402b9f9615c9527ccf6
 ---
 
 Les **attributs universels** sont des attributs communs à l'ensemble des éléments HTML. Ces attributs peuvent donc être ajoutés sur tous les éléments (dans certains cas, les attributs n'ont aucun effet).
@@ -30,6 +30,10 @@ En plus des attributs universels HTML, il existe également les attributs univer
   - : Indique qu'un élément est sélectionné au chargement de la page, ou dès que l'élément HTML {{HTMLElement("dialog")}} auquel il appartient est affiché. Cet attribut est un booléen, initialement à false.
 - [`class`](/fr/docs/Web/HTML/Reference/Global_attributes/class)
   - : Une liste de classes séparées par des espaces pour l'élément. Les classes permettent au CSS et à JavaScript de sélectionner et d'accéder à des éléments spécifiques avec les [sélecteurs de classe](/fr/docs/Web/CSS/Reference/Selectors/Class_selectors) ou des fonctions comme la méthode {{DOMxRef("Document.getElementsByClassName()")}}.
+- [`containertiming`](/fr/docs/Web/HTML/Reference/Global_attributes/containertiming) {{Experimental_Inline}}
+  - : Une chaîne de caractères qui marque l'élément comme racine de conteneur à observer par les objets {{DOMxRef("PerformanceObserver")}} utilisant le type `"container"`&nbsp;; sa valeur identifie le conteneur.
+- [`containertimingignore`](/fr/docs/Web/HTML/Reference/Global_attributes/containertimingignore) {{Experimental_Inline}}
+  - : Un attribut booléen qui exclut l'élément et ses descendants de la contribution au minutage de tout élément ancêtre marqué avec `containertiming`.
 - [`contenteditable`](/fr/docs/Web/HTML/Reference/Global_attributes/contenteditable)
   - : Un attribut {{Glossary("Enumerated", "énuméré")}} qui indique si l'élément est éditable par l'utilisateur·ice. Si c'est le cas, le navigateur modifie son interface pour permettre l'édition. L'attribut doit prendre l'une des valeurs suivantes&nbsp;:
     - `true` ou la chaîne de caractères vide, ce qui indique que l'élément est éditable&nbsp;;
@@ -127,7 +131,7 @@ En plus des attributs universels HTML, il existe également les attributs univer
 
 Les attributs HTML de gestionnaire d'évènements sont déconseillés&nbsp;: voir la [référence des attributs HTML](/fr/docs/Web/HTML/Reference/Attributes#event_handler_attributes) pour leur fonctionnement.
 
-Bien que les attributs listés ci-dessous s'appliquent à tous les éléments, ils ne sont pas utiles sur tous les éléments. Par exemple, l'attribut HTML `onvolumechange` est accepté par tous les éléments et attache un écouteur d'évènement pour `volumechange`, mais seuls les éléments média reçoivent un évènement `volumechange` déclenché par le navigateur. Pour les autres éléments, vous pouvez uniquement utiliser {{DOMxRef("EventTarget.dispatchEvent()")}} pour déclencher manuellement un tel évènement. [Certains attributs](/fr/docs/Web/HTML/Reference/Elements/body#event_attributes) peuvent être définis sur {{HTMLElement("body")}}, mais ils écoutent alors les évènements sur `window`.
+Bien que les attributs listés ci-dessous s'appliquent à tous les éléments, ils ne sont pas utiles sur tous les éléments. Par exemple, l'attribut HTML `onvolumechange` est accepté par tous les éléments et attache un écouteur d'évènement pour `volumechange`, mais seuls les éléments média reçoivent un évènement `volumechange` déclenché par le navigateur. Pour les autres éléments, vous pouvez uniquement utiliser {{DOMxRef("EventTarget.dispatchEvent()")}} pour déclencher manuellement un tel évènement. [Certains attributs](/fr/docs/Web/HTML/Reference/Elements/body#attributs_dévènement) peuvent être définis sur {{HTMLElement("body")}}, mais ils écoutent alors les évènements sur `window`.
 
 - {{DOMxRef("HTMLMediaElement/abort_event", "onabort")}}
 - {{DOMxRef("Element/animationcancel_event", "onanimationcancel")}}

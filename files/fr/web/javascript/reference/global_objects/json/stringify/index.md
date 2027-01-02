@@ -39,7 +39,7 @@ JSON.stringify(value, replacer, space)
 - `value`
   - : La valeur à convertir en chaîne de caractères JSON.
 - `replacer` {{Optional_Inline}}
-  - : Une fonction qui modifie le comportement du processus de transformation, ou un tableau de chaînes de caractères et de nombres qui définit les propriétés de `value` à inclure dans le résultat. Si `replacer` est un tableau, tous les éléments de ce tableau qui ne sont pas des chaînes de caractères ou des nombres (qu'ils soient primitifs ou objets enveloppants), y compris les valeurs {{JSxRef("Symbol")}}, sont complètement ignorés. Si `replacer` n'est ni une fonction ni un tableau (par exemple, [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) ou non fourni), toutes les propriétés de l'objet dont la clé est une chaîne de caractères sont incluses dans la chaîne de caractères JSON résultante.
+  - : Une fonction qui modifie le comportement du processus de transformation, ou un tableau de chaînes de caractères et de nombres qui définit les propriétés de `value` à inclure dans le résultat. Si `replacer` est un tableau, tous les éléments de ce tableau qui ne sont pas des chaînes de caractères ou des nombres (qu'ils soient primitifs ou objets enveloppants), y compris les valeurs {{JSxRef("Symbol")}}, sont complètement ignorés. Si `replacer` n'est ni une fonction ni un tableau (par exemple, {{JSxRef("null")}} ou non fourni), toutes les propriétés de l'objet dont la clé est une chaîne de caractères sont incluses dans la chaîne de caractères JSON résultante.
 - `space` {{Optional_Inline}}
   - : Une chaîne de caractères ou un nombre utilisé pour insérer des espaces (y compris l'indentation, les caractères de saut de ligne, etc.) dans la chaîne de caractères JSON produite afin d'en faciliter la lecture.
 
@@ -47,7 +47,7 @@ JSON.stringify(value, replacer, space)
 
     Si c'est une chaîne de caractères, la chaîne de caractères (ou les 10 premiers caractères de la chaîne de caractères, si elle est plus longue) est insérée avant chaque objet ou tableau imbriqué.
 
-    Si `space` n'est ni une chaîne de caractères ni un nombre (qu'il s'agisse d'un primitif ou d'un objet enveloppant) — par exemple, [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) ou non fourni — aucun espace n'est utilisé.
+    Si `space` n'est ni une chaîne de caractères ni un nombre (qu'il s'agisse d'un primitif ou d'un objet enveloppant) — par exemple, {{JSxRef("null")}} ou non fourni — aucun espace n'est utilisé.
 
 ### Valeur de retour
 
@@ -66,8 +66,8 @@ Une chaîne de caractères JSON qui représente la valeur indiquée.
 
 - Les objets {{JSxRef("Boolean")}}, {{JSxRef("Number")}}, {{JSxRef("String")}} et {{JSxRef("BigInt")}} (obtenus avec [`Object()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/Object)) sont convertis en leur valeur primitive correspondante lors de la conversion, conformément à la sémantique de conversion traditionnelle. Les objets {{JSxRef("Symbol")}} (obtenus avec [`Object()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/Object)) sont traités comme de simples objets.
 - Tenter de sérialiser des valeurs {{JSxRef("BigInt")}} lève une exception. Cependant, si le BigInt possède une méthode `toJSON()` (par modification dynamique&nbsp;: `BigInt.prototype.toJSON = ...`), cette méthode peut fournir le résultat de la sérialisation. Cette contrainte garantit qu'un comportement de sérialisation approprié (et, très probablement, sa dé-sérialisation associée) est toujours explicitement fourni par l'utilisateur·ice.
-- Les valeurs {{JSxRef("undefined")}}, {{JSxRef("Function")}} et {{JSxRef("Symbol")}} ne sont pas des valeurs JSON valides. Si de telles valeurs sont rencontrées lors de la conversion, elles sont soit omises (lorsqu'elles se trouvent dans un objet), soit transformées en [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) (lorsqu'elles se trouvent dans un tableau). `JSON.stringify()` peut retourner `undefined` lorsqu'on lui passe des valeurs «&nbsp;pures&nbsp;» comme `JSON.stringify(() => {})` ou `JSON.stringify(undefined)`.
-- Les nombres {{JSxRef("Infinity")}} et {{JSxRef("NaN")}}, ainsi que la valeur [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null), sont tous considérés comme `null`. (Mais contrairement aux valeurs du point précédent, elles ne sont jamais omises.)
+- Les valeurs {{JSxRef("undefined")}}, {{JSxRef("Function")}} et {{JSxRef("Symbol")}} ne sont pas des valeurs JSON valides. Si de telles valeurs sont rencontrées lors de la conversion, elles sont soit omises (lorsqu'elles se trouvent dans un objet), soit transformées en {{JSxRef("null")}} (lorsqu'elles se trouvent dans un tableau). `JSON.stringify()` peut retourner `undefined` lorsqu'on lui passe des valeurs «&nbsp;pures&nbsp;» comme `JSON.stringify(() => {})` ou `JSON.stringify(undefined)`.
+- Les nombres {{JSxRef("Infinity")}} et {{JSxRef("NaN")}}, ainsi que la valeur {{JSxRef("null")}}, sont tous considérés comme `null`. (Mais contrairement aux valeurs du point précédent, elles ne sont jamais omises.)
 - Les tableaux sont sérialisés comme des tableaux (délimités par des crochets). Seuls les indices de 0 à `length - 1` (inclus) sont sérialisés&nbsp;; les autres propriétés sont ignorées.
 - L'objet JSON brut spécial créé avec {{JSxRef("JSON.rawJSON()")}} est sérialisé comme le texte JSON brut qu'il contient (en accédant à sa propriété `rawJSON`).
 - Pour les autres objets&nbsp;:

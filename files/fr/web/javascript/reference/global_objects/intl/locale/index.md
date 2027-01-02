@@ -2,7 +2,7 @@
 title: Intl.Locale
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 L'objet **`Intl.Locale`** est une propriété native de l'objet `Intl` représentant l'identifiant d'une locale Unicode.
@@ -41,11 +41,36 @@ Traditionnellement, l'API Intl utilisait des chaînes de caractères pour repré
 | {{JSxRef("Intl/Locale/calendar", "calendar")}}               | `ca` (extension)                               |
 | {{JSxRef("Intl/Locale/caseFirst", "caseFirst")}}             | `kf` (extension)                               |
 | {{JSxRef("Intl/Locale/collation", "collation")}}             | `co` (extension)                               |
+| {{JSxRef("Intl/Locale/firstDayOfWeek", "firstDayOfWeek")}}   | `fw` (extension)                               |
 | {{JSxRef("Intl/Locale/hourCycle", "hourCycle")}}             | `hc` (extension)                               |
 | {{JSxRef("Intl/Locale/numberingSystem", "numberingSystem")}} | `nu` (extension)                               |
 | {{JSxRef("Intl/Locale/numeric", "numeric")}}                 | `kn` (extension)                               |
 
 Les informations ci-dessus sont fournies telles quelles lors de la construction de l'objet `Locale`, sans consulter de base de données externe. L'objet `Intl.Locale` fournit également certaines méthodes qui retournent des informations sur les informations réelles de la locale, telles que les calendriers, les collations et les systèmes de numérotation disponibles.
+
+### Préférences régionales
+
+Les méthodes {{JSxRef("Intl/Locale/getCalendars", "getCalendars()")}}, {{JSxRef("Intl/Locale/getHourCycles", "getHourCycles()")}}, et {{JSxRef("Intl/Locale/getWeekInfo", "getWeekInfo()")}} retournent les conventions de date/heure, qui dépendent de la région de la locale (et parfois de la langue&nbsp;; par exemple, l'anglais canadien `en-CA` et le français canadien `fr-CA` peuvent avoir des conventions différentes). La région est déterminée comme suit&nbsp;:
+
+- Une sous-étiquette d'extension `rg` valide, si elle est présente, est consultée en premier. La valeur est un code de région suivi de 1 à 4 caractères alphanumériques. L'analyseur `Intl` ne se soucie pas des caractères suffixes, mais selon Unicode, elle doit être `"zzzz"` pour désigner une région entière, ou un [identifiant de sous-division <sup>(angl.)</sup>](https://github.com/unicode-org/cldr/blob/main/common/validity/subdivision.xml). Par exemple, les balises `"en-US-u-rg-gbzzzz"` ou `"en-US-u-rg-gbsct"` (`gbsct` désigne la sous-division de l'Écosse) font que la plupart des méthodes de localisation sélectionnent l'anglais américain et les conventions américaines, mais les trois méthodes de convention de date/heure consultent les conventions britanniques à la place.
+- Si `rg` n'est pas présent, est invalide, ou si la région définie ne fournit pas de données de conventions, la sous-étiquette de région est utilisée si elle est présente. Cela doit être le cas le plus courant, comme `en-US` pour les États-Unis, `zh-CN` pour la Chine, etc.
+- Si la sous-étiquette de région n'est pas présente, la sous-étiquette d'extension `sd` est utilisée si elle est présente et valide. Elle suit la même grammaire que la sous-étiquette d'extension `rg`. Selon Unicode, elle doit être un ID de sous-division cohérent avec la sous-étiquette de région si elle est présente. Pour les besoins de `Intl`, cependant, vous n'avez généralement pas besoin de `sd` si vous avez déjà une région, car la région a priorité de toute façon. Par exemple, la balise `"en-u-sd-gbsct"` fait que la plupart des méthodes de localisation sélectionnent l'anglais américain et les conventions américaines (`en` est généralement traité comme `en-US`), mais les trois méthodes de convention de date/heure consultent les conventions britanniques à la place.
+- Si l'extension `sd` n'est pas présente ou est invalide, la [région la plus probable](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/maximize) de la locale est utilisée, en revenant à la région mondiale (`"001"`).
+
+Comparez les exemples suivants&nbsp;:
+
+```js
+new Intl.Locale("en").getHourCycles(); // ["h12"] ; convention américaine
+
+new Intl.Locale("en-GB").getHourCycles(); // ["h23"] ; convention britannique
+new Intl.Locale("en-u-rg-gbzzzz").getHourCycles(); // ["h23"]
+new Intl.Locale("en-u-sd-gbsct").getHourCycles(); // ["h23"]
+
+new Intl.Locale("en-US-u-rg-gbzzzz").getHourCycles(); // ["h23"]
+new Intl.Locale("en-US-u-sd-gbsct").getHourCycles(); // ["h12"]
+```
+
+Ni `rg` ni `sd` ne sont exposés par une propriété `Intl.Locale` et ne peuvent pas être personnalisés par une option de constructeur. Les valeurs retournées par ces méthodes peuvent également être affectées par d'autres sous-étiquettes d'extension, comme documenté dans leurs pages respectives.
 
 ## Constructeur
 
@@ -57,15 +82,17 @@ Les informations ci-dessus sont fournies telles quelles lors de la construction 
 Ces propriétés sont définies sur `Intl.Locale.prototype` et partagées par toutes les instances de `Intl.Locale`.
 
 - {{JSxRef("Intl/Locale/baseName", "Intl.Locale.prototype.baseName")}}
-  - : Retourne les informations de base et principales sur la `Locale` sous forme d'une sous-chaîne de la chaîne de données complète.
+  - : Retourne les informations de base et principales sur la `Locale` sous forme d'une sous-chaîne de caractères de la chaîne de caractères de données complète.
 - {{JSxRef("Intl/Locale/calendar", "Intl.Locale.prototype.calendar")}}
-  - : Retourne la partie de la `Locale` qui indique l'ère du calendrier de la locale.
+  - : Retourne la partie de la `Locale` qui indique le type de calendrier de la locale.
 - {{JSxRef("Intl/Locale/caseFirst", "Intl.Locale.prototype.caseFirst")}}
-  - : Retourne si la casse est prise en compte pour les règles de collation de la locale.
+  - : Retourne si les lettres majuscules ou minuscules sont triées en premier dans les règles de collation de la locale.
 - {{JSxRef("Intl/Locale/collation", "Intl.Locale.prototype.collation")}}
-  - : Retourne le type de collation pour la `Locale`, utilisé pour ordonner les chaînes selon les règles de la locale.
+  - : Retourne le type de collation pour la `Locale`, utilisé pour ordonner les chaînes de caractères selon les règles de la locale.
 - {{JSxRef("Object/constructor", "Intl.Locale.prototype.constructor")}}
   - : La fonction constructeur qui a créé l'objet instance. Pour les instances `Intl.Locale`, la valeur initiale est le constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale")}}.
+- {{JSxRef("Intl/Locale/firstDayOfWeek", "Intl.Locale.prototype.firstDayOfWeek")}}
+  - : Retourne le premier jour de la semaine défini pour la locale.
 - {{JSxRef("Intl/Locale/hourCycle", "Intl.Locale.prototype.hourCycle")}}
   - : Retourne la convention de format de l'heure utilisée par la locale.
 - {{JSxRef("Intl/Locale/language", "Intl.Locale.prototype.language")}}
@@ -102,7 +129,7 @@ Ces propriétés sont définies sur `Intl.Locale.prototype` et partagées par to
 - {{JSxRef("Intl/Locale/maximize", "Intl.Locale.prototype.maximize()")}}
   - : Retourne les valeurs les plus probables pour la langue, le script et la région de la locale en fonction des valeurs existantes.
 - {{JSxRef("Intl/Locale/minimize", "Intl.Locale.prototype.minimize()")}}
-  - : Tente de supprimer les informations sur la locale qui seraient ajoutées en appelant {{JSxRef("Intl/Locale/maximize", "maximize()")}}.
+  - : Tente de supprimer les informations sur la locale qui sont ajoutées en appelant {{JSxRef("Intl/Locale/maximize", "maximize()")}}.
 - {{JSxRef("Intl/Locale/toString", "Intl.Locale.prototype.toString()")}}
   - : Retourne la chaîne de caractères de l'identifiant complet de la locale.
 
@@ -110,7 +137,7 @@ Ces propriétés sont définies sur `Intl.Locale.prototype` et partagées par to
 
 ### Utilisation simple
 
-Dans sa forme la plus simple, le constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}} prend une chaîne d'identifiant de locale comme argument&nbsp;:
+Dans sa forme la plus simple, le constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}} prend une chaîne de caractères d'identifiant de locale comme argument&nbsp;:
 
 ```js
 const us = new Intl.Locale("en-US");

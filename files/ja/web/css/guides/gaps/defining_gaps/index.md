@@ -6,7 +6,7 @@ l10n:
   sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
-[グリッド](/ja/docs/Web/CSS/Guides/Grid_layout)、 [フレックスボックス](/ja/docs/Web/CSS/Guides/Flexible_box_layout)、[段組み](/ja/docs/Web/CSS/Guides/Multicol_layout)レイアウトを作成する際、[CSS 隙間プロパティ](/ja/docs/Web/CSS/Guides/Gaps#properties) を使用することで、列や行間の隙間 (gap) を定義・制御することができます。
+[グリッド](/ja/docs/Web/CSS/Guides/Grid_layout)、[フレックスボックス](/ja/docs/Web/CSS/Guides/Flexible_box_layout)、[段組み](/ja/docs/Web/CSS/Guides/Multicol_layout)レイアウトを作成する際、[CSS 隙間プロパティ](/ja/docs/Web/CSS/Guides/Gaps#properties)を使用することで、列や行間の隙間 (gap) を定義・制御することができます。
 
 {{cssxref("margin")}} および {{cssxref("padding")}} プロパティは個々のボックス周囲の視覚的な隙間を指定しますが、CSS 隙間モジュールの[プロパティ](/ja/docs/Web/CSS/Guides/Gaps#properties)を使用することで、{{glossary("gutters", "溝")}}やギャップを含むレイアウトにおいて、隣接するボックス間の隙間を指定することができます。
 
@@ -27,7 +27,7 @@ l10n:
 
 例えば、`gap: 20px` が `100px` × `100px` のボックスからなる 4×4 のグリッドに設定されている場合、グリッドのサイズは `460px` × `460px` になります。それぞれのボックスのサイズは `100px` × `100px` ですが、水平方向に 2 行にまたがるグリッドアイテムの高さは `220px` になります。3 行にまたがらせる場合は、その高さは `340px` になります。4 行すべてにまたがらせる場合は、その高さは `460px` になります。
 
-溝の隙間はは、アイテム間の最小間隔を設定します。{{cssxref("justify-content")}} および {{cssxref("align-content")}} プロパティの値によって、さらに間隔を追加することができ、それにより対応する隙間のサイズは大きくなります。
+溝の隙間は、アイテム間の最小間隔を設定します。{{cssxref("justify-content")}} および {{cssxref("align-content")}} プロパティの値によって、さらに間隔を追加することができ、それにより対応する隙間のサイズは大きくなります。
 
 溝は、暗黙のグリッド上のトラックの間でのみ現れます。グリッドがトラック間で断片化されている場合、それらのトラックの間には溝の隙間は追加されません。最初のトラックの前や最後のトラックの後には溝はありません。トラックが折りたたまれている場合、そのトラックには溝がありません。
 

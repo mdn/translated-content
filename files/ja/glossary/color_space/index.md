@@ -2,10 +2,10 @@
 title: Color space (色空間)
 slug: Glossary/Color_space
 l10n:
-  sourceCommit: f69b6693212029ce4b9fa0c753729044577af548
+  sourceCommit: 423161782178b119c64cd0b41bff8df20dc84a56
 ---
 
-**色空間** (Color spaces) とは、座標ベースの色配置の基本となる色モデルにおける色の名前付きの組織を指します。色モデルは、色の構成要素（例えば、[`hwb()`](/ja/docs/Web/CSS/Reference/Values/color_value/hwb) 色の `h`、`w`、`b` チャンネル）が色空間とどのように関連するかを定義します。ほとんどの色空間は、色を表す 3 次元または 4 次元のグリッドです。各次元（または軸）は、異なるチャンネルに対応します。色は複数の色空間で表現でき、ある色空間から別の色空間に変換しても、見た目は同じままです。
+**色空間**とは、座標に基づいて色を配置する色モデルで、色を名前付きで体系化したものです。色モデルは、色の構成要素（例えば、{{cssxref("color_value/hwb")}} 色の `h`、`w`、`b` チャンネル）が色空間とどのように関連するかを定義します。ほとんどの色空間は、色を表す 3 次元または 4 次元のグリッドです。各次元（または軸）は、異なるチャンネルに対応します。色は複数の色空間で表現でき、ある色空間から別の色空間に変換しても、見た目は同じままです。
 
 色空間は、特定の色範囲を分類し定義します。それぞれの色空間は、数学モデルと関連するルールセットによって定義されます。それぞれの色空間には、表現可能な色範囲を示す定義された{{glossary("Gamut", "色域")}}があります。これらのルールにより、異なる機器やソフトウェア間でも、一貫性のある再現可能な色表現が可能になります。
 
@@ -13,21 +13,21 @@ sRGB 色空間（標準の赤、緑、青）はウェブ用に作成されまし
 
 ## 名前付き色空間
 
-定義済み [RGB 色空間](#rgb_色空間)には `srgb`、`srgb-linear`、`display-p3`、`a98-rgb`、`prophoto-rgb`、`rec2020` があります。定義済み [CIELAB 色空間](#cielab_色空間)には `lab-d50`、`lab-d65` があります。定義済み [XYZ 色空間](#xyz_色空間)には `xyz-d50`、`xyz-d65`（および `xyz-d65` の別名である `xyz`）があります。
+定義済み [RGB 色空間](#rgb_色空間)には `srgb`、`srgb-linear`、`display-p3`、`display-p3-linear`、`a98-rgb`、`prophoto-rgb`、`rec2020` があります。定義済み [CIELAB 色空間](#cielab_色空間)には `lab-d50`、`lab-d65` があります。定義済み [XYZ 色空間](#xyz_色空間)には `xyz-d50`、`xyz-d65`（および `xyz-d65` の別名である `xyz`）があります。
 
-色空間は[直交座標系または極座標系](https://ericportis.com/posts/2024/okay-color-spaces/)です。直交色空間には `srgb`、`srgb-linear`、`display-p3`、`a98-rgb`、`prophoto-rgb`、`rec2020`、`lab`、`oklab`、`xyz-d50`、`xyz-d65`（または `xyz`）があります。極色空間には `hsl`、`hwb`、`lch`、`oklch` があります。
+色空間は[直交座標系または極座標系](https://ericportis.com/posts/2024/okay-color-spaces/)です。直交色空間には `srgb`、`srgb-linear`、`display-p3`、`display-p3-linear`、`a98-rgb`、`prophoto-rgb`、`rec2020`、`lab`、`oklab`、`xyz-d50`、`xyz-d65`（または `xyz`）があります。極色空間には `hsl`、`hwb`、`lch`、`oklch` があります。
 
 ### RGB 色空間
 
-RGBは、赤、緑、青の 3 つの基本要素の混合色として色を表現する色モデルです。これらの要素が組み合わさると、さまざまな色合いが生まれます。 sRGB または「標準 RGB」は、 RGB 色の基本となる色空間です。 sRGB は、 PC や {{glossary("world wide web", "ウェブ")}}ベースの画像システムの表示仕様を標準化することを目的としています。現在では、タグ付けされていない、または埋め込みカラープロファイルのないものについては、通常、この色空間が想定されています。
+RGB は、赤、緑、青の 3 つの基本要素の混合色として色を表現する色モデルです。これらの要素が組み合わさると、さまざまな色合いが生まれます。sRGB または「標準 RGB」は、{{Glossary("RGB")}} 色の基本となる色空間です。sRGB は、PC や {{glossary("world wide web", "ウェブ")}} ベースの画像システムの表示仕様を標準化することを目的としています。現在では、タグ付けされていない、またはカラープロファイルが埋め込まれていない色には、通常この色空間が想定されています。
 
-Adobe RGB 色空間など、 sRGB 色空間よりも広い{{glossary("gamut","色域")}}を表現できる RGB 色空間がいくつかあります。 sRGB と Adobe RGB (`a98-rgb`) の座標は異なります。 色の RGB 要素を表現する方法は数多くあります。 {{Glossary("CSS")}} では、 16 進数表記の 24 ビット整数（例えば、 `#add8e6` は水色）で表すか、 [`rgb()`](/ja/docs/Web/CSS/Reference/Values/color_value/rgb) 関数記法で 0 から 255 までの 3 つの別々の数値（例えば、 `rgb(46 139.5 87)`）として表すことができます。
+Adobe RGB 色空間など、sRGB 色空間よりも広い{{glossary("gamut","色域")}}を表現できる RGB 色空間がいくつかあります。sRGB と Adobe RGB (`a98-rgb`) の座標は異なります。色の RGB 要素を表現する方法は数多くあります。{{Glossary("CSS")}} では、16 進数表記の 24 ビット整数（例えば、`#add8e6` は水色）で表すか、{{cssxref("color_value/rgb")}} 関数記法で 0 から 255 までの 3 つの別々の数値（例えば、`rgb(46 139.5 87)`）として表すことができます。
 
-CSS の sRGB 色における `<color>` の値 sRGB 色空間には、{{cssxref("hex-color")}}、{{cssxref("named-color")}}、{{cssxref("color_value/rgb", "rgb()")}}、{{cssxref("color_value/hsl", "hsl()")}}（色相、彩度、明度）や {{cssxref("color_value/hwb", "hwb()")}} （色相、白色度、黒色度）があります。また、`srgb`、`srgb-linear`、`a98-rgb`、`prophoto-rgb` 色空間が [`color()`](/ja/docs/Web/CSS/Reference/Values/color_value/color) 関数のためにあります。
+CSS の sRGB 色空間では、`<color>` 値として {{cssxref("hex-color")}}、{{cssxref("named-color")}}、{{cssxref("color_value/rgb", "rgb()")}}、{{cssxref("color_value/hsl", "hsl()")}}（色相、彩度、明度）、{{cssxref("color_value/hwb", "hwb()")}}（色相、白色度、黒色度）があります。また、{{cssxref("color_value/color")}} 関数では `srgb`、`srgb-linear`、`a98-rgb`、`prophoto-rgb` の色空間も使用できます。
 
-HSV （色相、彩度、明度）の色空間および同義語である HSB （色相、彩度、輝度）は、 CSS では [`hwb()`](/ja/docs/Web/CSS/Reference/Values/color_value/hwb) として表されます。名前付きの色は、特定の 16 進数値にマッピングされた単なるキーワードです。これらのさまざまな色表記を sRGB に変換するのは、数学的には簡単です。なお、 {{cssxref("&lt;color&gt;","currentColor","#currentcolor_キーワード")}} は任意の色を使用でき、 sRGB に限定されるものではありません。
+HSV（色相、彩度、明度）の色空間および同義語である HSB（色相、彩度、輝度）は、CSS では {{cssxref("color_value/hwb")}} として表されます。名前付きの色は、特定の 16 進数値にマッピングされた単なるキーワードです。これらのさまざまな色表記を sRGB に変換するのは、数学的には簡単です。なお、{{cssxref("&lt;color&gt;","currentColor","#currentcolor_キーワード")}} は任意の色を使用でき、sRGB に限定されるものではありません。
 
-`rgb()` 色関数は、sRGB色空間を表現できる唯一の色関数ではありません。 [`HSL`](/ja/docs/Web/CSS/Reference/Values/color_value/hsl) （色相-彩度-明度）や [`HWB`](/ja/docs/Web/CSS/Reference/Values/color_value/hwb) （色相-白色度-黒度）のような円筒座標系も、ウェブ上で sRGB 色を表現するために使用されています。
+`rgb()` 色関数は、sRGB 色空間を表現できる唯一の色関数ではありません。[`HSL`](/ja/docs/Web/CSS/Reference/Values/color_value/hsl)（色相-彩度-明度）や [`HWB`](/ja/docs/Web/CSS/Reference/Values/color_value/hwb)（色相-白色度-黒度）のような円筒座標系も、ウェブ上で sRGB 色を表現するために使用されています。
 
 - `srgb` 色空間
   - : sRGB カラー空間、または「標準 RGB」は標準 RGB（赤、緑、青）色空間です。 モニター、プリンター、ウェブで使用するために作成されました。 最も広く使用されている色空間であり、ほとんどのオペレーティングシステム、ソフトウェアプログラム、モニター、プリンターが対応しています。 sRGB は `r`、`g`、`b` をベースにしており、色域内の値は `0` から `1` の範囲です。 白色点は D65 です。
@@ -36,7 +36,10 @@ HSV （色相、彩度、明度）の色空間および同義語である HSB �
   - : 定義済みの線形光の sRGB 色空間である `srgb-linear` は、ガンマエンコード方式ではなく、線形光の伝達関数を使用している点を除いては、 `srgb` と同じです。 `srgb-linear` 色空間では、 3 つの `r`、`g`、`b` 値が数値パラメーターとして受け入れられ、色域内の色は `0` から `1` の範囲となります。白色点は D65 です。
 
 - `display-p3` 色空間
-  - : Apple が定義した [**Display P3**](https://www.color.org/chardata/rgb/DisplayP3.xalter) 色空間は、 DCI-P3 色域、 D65 ホワイトポイント、 sRGB ガンマ曲線を結合したものです。これは、現在の広色域モニターに典型的な広色域空間であり、sRGB色域よりも鮮やかな緑や赤を実現します。 `display-p3` は、`r`、`g`、`b` を基にしており、色域内の値の範囲は `0` から `1` です。ホワイトポイントは D65 です。
+  - : Apple が定義した [**Display P3**](https://registry.color.org/rgb-registry/displayp3) 色空間は、DCI-P3 色域、D65 白色点、sRGB ガンマ曲線を組み合わせたものです。これは、現在の広色域モニターに典型的な広色域空間であり、sRGB 色域よりも鮮やかな緑や赤を実現します。`display-p3` 色空間は `r`、`g`、`b` の各チャンネルに基づき、色域内の値は `0` から `1` の範囲です。白色点は D65 です。
+
+- `display-p3-linear` 色空間
+  - : 定義済みの `display-p3-linear` 色空間は `display-p3` に似ていますが、線形光の伝達関数を使用し、ガンマエンコード方式を使用しません。これにより、表示される色の精度が高まります。`display-p3-linear` 色空間は `r`、`g`、`b` の各チャンネルに基づき、色域内の値は `0` から `1` の範囲です。白色点は D65 です。
 
 - `a98-rgb` 色空間
   - : `a98-rgb` は、 CMYK のすべての色をRGBで表すように設計された Adobe® 1998 RGB 色空間です。 [CIELab 色空間](#cielab_色空間)で指定された可視色の約 50% を再現でき、他にも複数の RGB 色空間よりもシアン・グリーン系の色相を網羅しています。色域内の `r`、`g`、`b` 値の範囲は `0` から `1` です。伝達曲線はガンマ関数であり、 1/2.2 に非常に近い値です。 白色点は D65 です。
@@ -85,8 +88,8 @@ CIELab 色空間（Lab、LCH、Oklab、OkLCh など）は、端末に依存し�
 
 ## 関連情報
 
-- `@media` の {{cssxref("@media/color-gamut", "color-gamut")}} 特性
-- [CSS データ型: `<color>`](/ja/docs/Web/CSS/Reference/Values/color_value)
+- `@media` の {{cssxref("@media/color-gamut")}} 特性
+- {{cssxref("&lt;color&gt;")}} CSS データ型
 - [sRGB 色空間](https://webstore.iec.ch/en/publication/6168)
 - [CIELAB 色空間](https://ja.wikipedia.org/wiki/Lab色空間) (Wikipedia)
 - [CIE 1931 色空間](https://ja.wikipedia.org/wiki/CIE_1931_色空間) (Wikipedia)

@@ -23,7 +23,7 @@ namedItem(name)
 
 ### Valeur de retour
 
-Le premier {{DOMxRef("Element")}} dans la {{DOMxRef("HTMLAllCollection")}} correspondant au `name`, ou [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null), s'il n'y en a aucun.
+Le premier {{DOMxRef("Element")}} dans la {{DOMxRef("HTMLAllCollection")}} correspondant au `name`, ou {{JSxRef("null")}}, s'il n'y en a aucun.
 
 ## Spécifications
 

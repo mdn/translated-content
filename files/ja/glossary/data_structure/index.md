@@ -1,14 +1,12 @@
 ---
 title: Data structure (データ構造)
 slug: Glossary/Data_structure
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**データ構造**は、データを効率的に利用できるように整理する特定の方法です。
 
-**データ構造**は、データを効率的に使用できるように整理する特別な方法です。
+## 関連情報
 
-## より詳しく知る
-
-### 一般知識
-
-- Wikipedia 上の [データ構造](https://ja.wikipedia.org/wiki/データ構造)
+- [データ構造](https://ja.wikipedia.org/wiki/データ構造) - ウィキペディア

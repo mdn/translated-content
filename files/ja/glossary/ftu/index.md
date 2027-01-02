@@ -1,10 +1,10 @@
 ---
 title: FTU
 slug: Glossary/FTU
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+FTU（First Time Use、ファーストタイムユース）とは、{{glossary("Firefox OS")}} 端末で新たにインストールされた {{glossary("Gecko")}} のバージョンを実行したときに読み込まれるアプリです。
 
-FTU ( First Time Use、ファーストタイムユース) は、{{glossary("Firefox OS")}} 端末上に新しくインストールした {{glossary("Gecko")}} の起動時に読み込まれるアプリです。
-
-FTU は、タイムゾーンや WiFi の詳細、デフォルト言語、連絡先のインポートといった、様々な重要オプションの設定や、端末の詳細確認に使う「Phone Tour」に使うことができます。
+FTU では、タイムゾーン、Wi-Fi の詳細、デフォルトの言語、連絡先のインポートなど、多くの重要なオプションを設定できます。また、"Phone Tour" を利用して端末について詳しく知ることもできます。

@@ -3,12 +3,12 @@ title: "XSLTProcessor: clearParameters() メソッド"
 short-title: clearParameters()
 slug: Web/API/XSLTProcessor/clearParameters
 l10n:
-  sourceCommit: d8fd9326867083bc2ce88d1128aba888ad5312fd
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
-`clearParameters()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、プロセッサーにインポートされたスタイルシートからすべての引数 (`<xsl:param>`) とその値を除去します。その後、 `XSLTProcessor` は、 XSLT スタイルシートで指定された既定値を使用します。
+`clearParameters()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、プロセッサーにインポートされたスタイルシートからすべての引数 (`<xsl:param>`) とその値を除去します。その後、 `XSLTProcessor` は、 XSLT スタイルシートで指定されたデフォルト値を使用します。
 
 ## 構文
 
@@ -28,7 +28,7 @@ clearParameters()
 
 ### clearParameters() の使用
 
-例えば、 `clearParameters()` を使用して、 XSLT スタイルシートで指定された既定値にすべての引数をリセットすることができます。
+例えば、 `clearParameters()` を使用して、 XSLT スタイルシートで指定されたデフォルト値にすべての引数をリセットすることができます。
 
 #### HTML
 
@@ -51,7 +51,7 @@ const xsltString = `
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
   <xsl:param name="showItems" select="'yes'"/>
   <xsl:template match="/">
-    <!-- If showItems is 'yes', display the list of items -->
+    <!-- showItems が 'yes' の場合、項目のリストを表示 -->
     <xsl:if test="$showItems = 'yes'">
       <ul>
         <xsl:for-each select="items/item">
@@ -59,7 +59,7 @@ const xsltString = `
         </xsl:for-each>
       </ul>
     </xsl:if>
-    <!-- If showItems is 'no', display a message -->
+    <!-- showItems が 'no' の場合、メッセージを表示 -->
     <xsl:if test="$showItems = 'no'">
       <div>No content to show</div>
     </xsl:if>
@@ -74,15 +74,15 @@ const xsltDoc = parser.parseFromString(xsltString, "application/xml");
 const xsltProcessor = new XSLTProcessor();
 xsltProcessor.importStylesheet(xsltDoc);
 
-// Set the 'showItems' parameter to 'no' and perform the first transformation
+// 'showItems' 引数を 'no' に設定し、最初の変換を実行
 xsltProcessor.setParameter(null, "showItems", "no");
 let resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 document.getElementById("result").appendChild(resultFragment);
 
-// Add a horizontal rule to separate the results
+// 結果を区切るために水平線を追加
 document.getElementById("result").appendChild(document.createElement("hr"));
 
-// Clear all parameters, resetting 'showItems' to its default value ('yes')
+// すべての引数をクリアし、'showItems' をデフォルト値 ('yes') にリセット
 xsltProcessor.clearParameters();
 resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 document.getElementById("result").appendChild(resultFragment);

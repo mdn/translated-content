@@ -2,7 +2,7 @@
 title: 全称セレクター
 slug: Web/CSS/Reference/Selectors/Universal_selectors
 l10n:
-  sourceCommit: ca0d81a57fd36cf5da9621c44171d0f333f3f3e1
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 CSS の**全称セレクター** (universal selector) (`*`) は、すべての種類の要素に一致します。
@@ -36,10 +36,21 @@ CSS の**全称セレクター** (universal selector) (`*`) は、すべての�
 
 ## 例
 
+### HTML
+
+```html
+<p class="warning">
+  <span lang="ja-jp">緑色の span</span> が赤い段落の中にあります。
+</p>
+<p id="maincontent" lang="ja-br">
+  <span class="warning">赤い span</span> が緑色の段落の中にあります。
+</p>
+```
+
 ### CSS
 
 ```css
-* [lang^="en"] {
+* [lang^="ja"] {
   color: green;
 }
 
@@ -55,21 +66,10 @@ CSS の**全称セレクター** (universal selector) (`*`) は、すべての�
   float: left;
 }
 
-/* 浮動要素の後の兄弟要素で自動的に浮動を解除する */
+/* 浮動要素の次の兄弟要素の回り込みを自動的に解除する */
 .floating + * {
   clear: left;
 }
-```
-
-### HTML
-
-```html
-<p class="warning">
-  <span lang="en-us">A green span</span> in a red paragraph.
-</p>
-<p id="maincontent" lang="en-gb">
-  <span class="warning">A red span</span> in a green paragraph.
-</p>
 ```
 
 ### 結果

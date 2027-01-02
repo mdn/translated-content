@@ -1,44 +1,59 @@
 ---
 title: Inégalité stricte (!==)
 slug: Web/JavaScript/Reference/Operators/Strict_inequality
+l10n:
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
-L'opérateur d'inégalité stricte (`!==`) vérifie si ses deux opérandes ne sont pas égaux et renvoie un booléen correspondant au résultat. À la différence de [l'opérateur d'inégalité](/fr/docs/Web/JavaScript/Reference/Operators/Inequality), l'opérateur d'inégalité stricte considère toujours des opérandes de types différents comme étant différents.
+L'opérateur **d'inégalité stricte (`!==`)** vérifie si ses deux opérandes ne sont pas égaux et retourne un booléen correspondant au résultat. À la différence de [l'opérateur d'inégalité](/fr/docs/Web/JavaScript/Reference/Operators/Inequality), l'opérateur d'inégalité stricte considère toujours des opérandes de types différents comme étant différents.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Strict inequality operator")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: l'opérateur d'inégalité stricte (!==)")}}
 
 ```js interactive-example
 console.log(1 !== 1);
-// Expected output: false
+// Résultat attendu : false
 
-console.log("hello" !== "hello");
-// Expected output: false
+console.log("bonjour" !== "bonjour");
+// Résultat attendu : false
 
 console.log("1" !== 1);
-// Expected output: true
+// Résultat attendu : true
 
 console.log(0 !== false);
-// Expected output: true
+// Résultat attendu : true
 ```
 
 ## Syntaxe
 
-```js
-x !== y;
+```js-nolint
+x !== y
 ```
+
+### Paramètres
+
+- `x`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 8 (égalité) ou plus.
+- `y`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 9 (opérateurs relationnels) ou plus.
+
+### Valeur de retour
+
+`true` si `x` et `y` sont inégaux selon [l'égalité stricte](/fr/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness#égalité_stricte_avec), sinon `false`.
 
 ## Description
 
-L'opérateur d'inégalité stricte vérifie que ses deux opérandes ne sont pas égaux. Il s'agit de la négation de [l'opérateur d'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality). Les deux expressions suivantes fourniront toujours le même résultat :
+L'opérateur d'inégalité stricte vérifie si ses opérandes ne sont pas égaux.
+C'est la négation de [l'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality), donc les deux lignes suivantes donnent toujours le même résultat&nbsp;:
 
 ```js
 x !== y;
+
 !(x === y);
 ```
 
-Pour plus de détails sur l'algorithme de comparaison utilisé, voir [la page sur l'opérateur d'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality).
+Pour plus de détails sur l'algorithme de comparaison, voir la page pour [l'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality).
 
-À l'instar de l'opérateur d'égalité stricte, l'opérateur d'inégalité stricte considèrera toujours des opérandes de types différents comme étant différents :
+Comme l'opérateur d'égalité stricte, l'opérateur d'inégalité stricte considère toujours les opérandes de types différents comme étant différents&nbsp;:
 
 ```js
 3 !== "3"; // true
@@ -46,40 +61,38 @@ Pour plus de détails sur l'algorithme de comparaison utilisé, voir [la page su
 
 ## Exemples
 
-### Comparaison d'opérandes de même type
+### Comparer des opérandes du même type
 
 ```js
-console.log("hello" !== "hello"); // false
-console.log("hello" !== "hola"); // true
+"bonjour" !== "bonjour"; // false
+"bonjour" !== "hola"; // true
 
-console.log(3 !== 3); // false
-console.log(3 !== 4); // true
+3 !== 3; // false
+3 !== 4; // true
 
-console.log(true !== true); // false
-console.log(true !== false); // true
+true !== true; // false
+true !== false; // true
 
-console.log(null !== null); // false
+null !== null; // false
 ```
 
-### Comparaison d'opérandes de types différents
+### Comparer des opérandes de types différents
 
 ```js
-console.log("3" !== 3); // true
-
-console.log(true !== 1); // true
-
-console.log(null !== undefined); // true
+"3" !== 3; // true
+true !== 1; // true
+null !== undefined; // true
 ```
 
-### Comparaison d'objets
+### Comparer des objets
 
 ```js
 const objet1 = {
-  name: "coucou",
+  cle: "valeur",
 };
 
 const objet2 = {
-  name: "coucou",
+  cle: "valeur",
 };
 
 console.log(objet1 !== objet2); // true
@@ -96,6 +109,6 @@ console.log(objet1 !== objet1); // false
 
 ## Voir aussi
 
-- [L'opérateur d'inégalité](/fr/docs/Web/JavaScript/Reference/Operators/Inequality)
-- [L'opérateur d'égalité](/fr/docs/Web/JavaScript/Reference/Operators/Equality)
-- [L'opérateur d'égalité stricte](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality)
+- [Égalité (`==`)](/fr/docs/Web/JavaScript/Reference/Operators/Equality)
+- [Inégalité (`!=`)](/fr/docs/Web/JavaScript/Reference/Operators/Inequality)
+- [Égalité stricte (`===`)](/fr/docs/Web/JavaScript/Reference/Operators/Strict_equality)

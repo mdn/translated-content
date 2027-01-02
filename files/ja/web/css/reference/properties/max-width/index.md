@@ -1,11 +1,14 @@
 ---
-title: max-width
+title: "`max-width` プロパティ"
+short-title: max-width
 slug: Web/CSS/Reference/Properties/max-width
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`max-width`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の最大幅を設定します。これは {{Cssxref("width")}} プロパティの[使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)が、 `max-width` で指定した値を上回ることを防ぎます。
+
+`max-width` は {{cssxref("width")}} を上書きしますが、{{cssxref("min-width")}} は `max-width` を上書きします。
 
 {{InteractiveExample("CSS デモ: max-width")}}
 
@@ -43,8 +46,6 @@ max-width: 20ch;
   color: white;
 }
 ```
-
-`max-width` は {{cssxref("width")}} を上書きしますが、 {{cssxref("min-width")}} は `max-width` を上書きします。
 
 ## 構文
 

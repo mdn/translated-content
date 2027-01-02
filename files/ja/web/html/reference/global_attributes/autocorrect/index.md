@@ -1,9 +1,9 @@
 ---
-title: HTML autocorrect グローバル属性
+title: "`autocorrect` グローバル属性"
 short-title: autocorrect
 slug: Web/HTML/Reference/Global_attributes/autocorrect
 l10n:
-  sourceCommit: 0754cd805a8e010d2e3a2a065f634a3bcf358252
+  sourceCommit: 9c70c6ff09189cad43d40e241fbd2fe67349c3c2
 ---
 
 **`autocorrect`** は[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)で、[列挙型](/ja/docs/Glossary/Enumerated)属性であり、編集可能なテキストの綴りや句読点の誤りを自動修正するかどうかを制御します。
@@ -18,8 +18,8 @@ l10n:
 - {{htmlelement("textarea")}} 要素。
 - 任意の要素に [`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable) 属性が設定されているもの。
 
-編集可能な要素には既定では自動修正機能が有効になっていますが、 {{htmlelement("form")}} 要素内では、既定値がフォームから継承されることがあります。
-属性を明示的に設定するには、既定値を上書きします。
+編集可能な要素にはデフォルトでは自動修正機能が有効になっていますが、 {{htmlelement("form")}} 要素内では、デフォルト値がフォームから継承されることがあります。
+属性を明示的に設定するには、デフォルト値を上書きします。
 
 ## 値
 
@@ -34,9 +34,9 @@ l10n:
 {{htmlelement("input")}} 要素型のうち、自動修正に対応していないものは、常に `off` の状態になります。[`password`](/ja/docs/Web/HTML/Reference/Elements/input/password)、[`email`](/ja/docs/Web/HTML/Reference/Elements/input/email)、[`url`](/ja/docs/Web/HTML/Reference/Elements/input/url) です。
 
 編集可能なその他の要素については、上記以外の値を設定しても、常に `on` として扱われます。
-`<form>` 内に含まれていない要素の既定値は `on` です。
+`<form>` 内に含まれていない要素のデフォルト値は `on` です。
 
-`<form>` に含まれている場合、そのフォームに `autocorrect` の既定値が設定されている場合は、{{htmlelement("button")}}、{{htmlelement("fieldset")}}、{{htmlelement("input")}}、{{htmlelement("output")}}、{{htmlelement("select")}}、{{htmlelement("textarea")}} の各要素はその値を継承します。
+`<form>` に含まれている場合、そのフォームに `autocorrect` のデフォルト値が設定されている場合は、{{htmlelement("button")}}、{{htmlelement("fieldset")}}、{{htmlelement("input")}}、{{htmlelement("output")}}、{{htmlelement("select")}}、{{htmlelement("textarea")}} の各要素はその値を継承します。
 
 ## 例
 

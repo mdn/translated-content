@@ -271,7 +271,7 @@ function setTabHandler(tab, tabPos) {
 
 ### 添加 HTML
 
-首先，我们需要一些额外的内容在当前的主内容中。添加下列{{htmlelement("section")}} 在你的 {{htmlelement("body")}} 标签之中，放在在已存在的部分之中：
+首先，我们需要一些额外的内容在当前的主内容中。添加下列{{htmlelement("section")}} 在你的 {{htmlelement("body")}} 标签之中，放在已存在的部分之中：
 
 ```html
 <section class="fake-content">

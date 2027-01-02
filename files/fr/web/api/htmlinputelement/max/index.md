@@ -8,11 +8,11 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`max`** de l'interface {{DOMxRef("HTMLInputElement")}} reflète l'attribut [`max`](/fr/docs/Web/HTML/Reference/Elements/input#max) de l'élément HTML {{HTMLElement("input")}}, qui définit généralement la valeur maximale valide pour un champ de saisie numérique ou de date-heure. Si l'attribut n'est pas explicitement défini, la propriété `max` est une chaîne vide.
+La propriété **`max`** de l'interface {{DOMxRef("HTMLInputElement")}} reflète l'attribut [`max`](/fr/docs/Web/HTML/Reference/Elements/input#max) de l'élément HTML {{HTMLElement("input")}}, qui définit généralement la valeur maximale valide pour un champ de saisie numérique ou de date-heure. Si l'attribut n'est pas explicitement défini, la propriété `max` est une chaîne de caractères vide.
 
 ## Valeur
 
-Une chaîne de caractères représentant la valeur `max` de l'élément ou une chaîne vide si aucun `max` n'est explicitement défini.
+Une chaîne de caractères représentant la valeur `max` de l'élément ou une chaîne de caractères vide si aucun `max` n'est explicitement défini.
 
 ## Exemple
 

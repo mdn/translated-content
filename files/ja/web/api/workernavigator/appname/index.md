@@ -1,20 +1,21 @@
 ---
-title: WorkerNavigator.appName
+title: "WorkerNavigator: appName プロパティ"
+short-title: appName
 slug: Web/API/WorkerNavigator/appName
 l10n:
-  sourceCommit: f7dae62645a2c735ed6f6ed63f664bf279fdfc4b
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{AvailableInWorkers("worker")}}
 
-**`WorkerNavigator.appName`** プロパティの値は、どのブラウザーでも常に "`Netscape`" です。 このプロパティは互換性のためにのみ残されています。
+**`appName`** は {{domxref("WorkerNavigator")}} インターフェイスの読み取り専用プロパティで、どのブラウザーでも常に `"Netscape"` です。このプロパティは互換性のためにのみ残されています。
 
 > [!NOTE]
-> このプロパティが実際のブラウザー名を返すことに頼ってはいけません。すべてのブラウザーがこのプロパティの値として "`Netscape`" を返します。
+> このプロパティが実際のブラウザー名を返すことを期待しないでください。すべてのブラウザーがこのプロパティの値として `"Netscape"` を返します。
 
 ## 値
 
-文字列 "`Netscape`" です。
+文字列 `"Netscape"` です。
 
 ## 仕様書
 

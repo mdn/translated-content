@@ -32,7 +32,7 @@ Boolean(value)
 ```
 
 > [!NOTE]
-> `Boolean()` peut être appelé avec ou sans [`new`](/fr/docs/Web/JavaScript/Reference/Operators/new), mais avec des effets différents. Voir [Valeur de retour](#valeur_de_retour).
+> `Boolean()` peut être appelé avec ou sans {{JSxRef("new")}}, mais avec des effets différents. Voir [Valeur de retour](#valeur_de_retour).
 
 ### Paramètres
 
@@ -41,19 +41,19 @@ Boolean(value)
 
 ### Valeur de retour
 
-Lorsque `Boolean()` est appelé comme une fonction (sans [`new`](/fr/docs/Web/JavaScript/Reference/Operators/new)), il retourne `value` [converti en valeur primitive booléenne](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#conversion_en_booléen).
+Lorsque `Boolean()` est appelé comme une fonction (sans {{JSxRef("new")}}), il retourne `value` [converti en valeur primitive booléenne](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#conversion_en_booléen).
 
 Lorsque `Boolean()` est appelé comme constructeur (avec `new`), il convertit `value` en valeur primitive booléenne et retourne un objet {{JSxRef("Boolean")}} enveloppant, qui **n'est pas** une valeur primitive.
 
 > [!WARNING]
-> Vous ne devriez presque jamais utiliser `Boolean` comme constructeur.
+> Vous ne devez presque jamais utiliser `Boolean` comme constructeur.
 
 ## Description
 
-La valeur passée en premier paramètre est [convertie en valeur booléenne](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#conversion_en_booléen). Si la valeur est omise ou vaut `0`, `-0`, `0n`, [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null), `false`, {{JSxRef("NaN")}}, {{JSxRef("undefined")}}, ou la chaîne vide (`""`), alors l'objet a une valeur initiale de `false`. Toutes les autres valeurs, y compris n'importe quel objet, un tableau vide (`[]`) ou la chaîne `"false"`, créent un objet avec une valeur initiale de `true`.
+La valeur passée en premier paramètre est [convertie en valeur booléenne](/fr/docs/Web/JavaScript/Reference/Global_Objects/Boolean#conversion_en_booléen). Si la valeur est omise ou vaut `0`, `-0`, `0n`, {{JSxRef("null")}}, `false`, {{JSxRef("NaN")}}, {{JSxRef("undefined")}}, ou la chaîne de caractères vide (`""`), alors l'objet a une valeur initiale de `false`. Toutes les autres valeurs, y compris n'importe quel objet, un tableau vide (`[]`) ou la chaîne de caractères `"false"`, créent un objet avec une valeur initiale de `true`.
 
 > [!NOTE]
-> Lorsque la propriété non standard [`document.all`](/fr/docs/Web/API/Document/all) est utilisée comme argument pour ce constructeur, le résultat est un objet `Boolean` avec la valeur `false`. Cette propriété est historique et non standard et ne doit pas être utilisée.
+> Lorsque la propriété non standard {{DOMxRef("document.all")}} est utilisée comme argument pour ce constructeur, le résultat est un objet `Boolean` avec la valeur `false`. Cette propriété est historique et non standard et ne doit pas être utilisée.
 
 ## Exemples
 
@@ -88,4 +88,4 @@ const bObjProto = new Boolean({});
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("Boolean", "Booléen")}}
+- L'entrée du glossaire {{Glossary("Boolean", "Booléen")}}

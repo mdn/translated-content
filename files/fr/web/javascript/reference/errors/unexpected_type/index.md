@@ -1,70 +1,77 @@
 ---
 title: 'TypeError: "x" is (not) "y"'
 slug: Web/JavaScript/Reference/Errors/Unexpected_type
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;_x_ is (not) _y_&nbsp;» se produit lorsqu'un type inattendu est rencontré. Le plus souvent, il s'agit de valeurs {{JSxRef("undefined")}} ou {{JSxRef("null")}} inattendues.
 
 ## Message
 
-```
-TypeError: Unable to get property {x} of undefined or null reference (Edge)
-TypeError: "x" is (not) "y" (Firefox)
-```
+```plain
+TypeError: Cannot read properties of undefined (reading 'x') (basé sur le moteur V8)
+TypeError: "x" is undefined (Firefox)
+TypeError: "undefined" is not an object (Firefox)
+TypeError: undefined is not an object (evaluating 'obj.x') (Safari)
 
-Exemples&nbsp;:
-
-```
-TypeError: "x" is undefined
-TypeError: "x" is null
-TypeError: "undefined" is not an object
-TypeError: "x" is not an object or null
-TypeError: "x" is not a symbol
+TypeError: "x" is not a symbol (basé sur le moteur V8 & Firefox)
+TypeError: Symbol.keyFor requires that the first argument be a symbol (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}.
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-Un type inattendu a été rencontré. Cela se produit la plupart du temps avec les valeurs {{jsxref("undefined")}} ou {{jsxref("null")}}.
+Un type inattendu a été rencontré. Cela se produit la plupart du temps avec les valeurs {{JSxRef("undefined")}} ou {{JSxRef("null")}}.
 
-Certaines méthodes comme {{jsxref("Object.create()")}} ou {{jsxref("Symbol.keyFor()")}} ont des contraintes sur le type de valeur qui peut être passé en argument.
+De plus, certaines méthodes, comme {{JSxRef("Object.create()")}} ou {{JSxRef("Symbol.keyFor()")}}, nécessitent un type spécifique, qui doit être fourni.
 
 ## Exemples
 
-### Exemples invalides
+### Cas invalides
+
+Vous ne pouvez pas invoquer une méthode sur une variable `undefined` ou `null`.
 
 ```js example-bad
-// undefined et null : des valeurs
-// sur lesquelles la méthode substring
-// ne fonctionnera pas
-var toto = undefined;
+const toto = undefined;
 toto.substring(1); // TypeError: toto is undefined
 
-var toto = null;
-toto.substring(1); // TypeError: toto is null
-
-// Certaines méthodes nécessitent une valeur
-// d'un type spécifique
-var toto = {};
-Symbol.keyFor(toto); // TypeError: toto is not a symbol
-
-var toto = "truc";
-Object.create(toto); // TypeError: "toto" is not an object or null
+const toto2 = null;
+toto2.substring(1); // TypeError: toto2 is null
 ```
 
-### Résoudre le problème
+Certaines méthodes peuvent nécessiter un type spécifique.
 
-Pour résoudre ce problème et écarter les cas où la valeur vaut `undefined`, on peut par exemple utiliser l'opérateur [`typeof`](/fr/docs/Web/JavaScript/Reference/Operators/typeof).
+```js example-bad
+const toto = {};
+Symbol.keyFor(toto); // TypeError: toto is not a symbol
 
-```js
-if (typeof toto !== "undefined") {
-  // Désormais, on sait que toto est bien
-  // défini et on peut poursuivre.
+const toto2 = "bar";
+Object.create(toto2); // TypeError: "toto2" is not an object or null
+```
+
+### Corriger le problème
+
+Pour corriger les erreurs liées aux valeurs `undefined` ou `null`, vous pouvez d'abord tester si la valeur est `undefined` ou `null`.
+
+```js example-good
+if (toto !== undefined && toto !== null) {
+  // Maintenant, nous savons que toto est défini, nous pouvons continuer en toute sécurité.
+}
+```
+
+Ou, si vous êtes sûr que `toto` n'est pas une autre valeur {{Glossary("Falsy", "équivalente à faux")}} comme `""` ou `0`, ou si le filtrage de ces cas n'est pas un problème, vous pouvez simplement tester sa véracité.
+
+```js example-good
+if (toto) {
+  // Maintenant, nous savons que toto est équivalent à vrai, il n'est donc pas nécessairement null/undefined.
 }
 ```
 
 ## Voir aussi
 
-- {{jsxref("undefined")}}
-- {{jsxref("null")}}
+- La valeur {{JSxRef("undefined")}}
+- La valeur {{JSxRef("null")}}

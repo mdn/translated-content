@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété en lecture seule **`accessKeyLabel`** de l'interface {{DOMxRef("HTMLElement")}} retourne une chaîne de caractères contenant la touche d'accès attribuée par le navigateur à l'élément (si elle existe)&nbsp;; sinon, elle retourne une chaîne vide.
+La propriété en lecture seule **`accessKeyLabel`** de l'interface {{DOMxRef("HTMLElement")}} retourne une chaîne de caractères contenant la touche d'accès attribuée par le navigateur à l'élément (si elle existe)&nbsp;; sinon, elle retourne une chaîne de caractères vide.
 
 ## Exemples
 

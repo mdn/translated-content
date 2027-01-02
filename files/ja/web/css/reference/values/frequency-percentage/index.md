@@ -1,22 +1,22 @@
 ---
-title: CSS `<frequency-percentage>` データ型
+title: "`<frequency-percentage>` データ型"
 short-title: <frequency-percentage>
 slug: Web/CSS/Reference/Values/frequency-percentage
 l10n:
   sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-**`<frequency-percentage>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、 {{Cssxref("frequency")}} または {{Cssxref("percentage")}} が取りうる値を表します。周波数の値、例えば音声の高さは、現在どの CSS プロパティでも使用されていません。
+**`<frequency-percentage>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、{{Cssxref("frequency")}} または {{Cssxref("percentage")}} が取りうる値を表します。周波数の値、例えば声の高さは、現在どの CSS プロパティでも使用されていません。
 
 ## 構文
 
-`<frequency-percentage>` の値は {{Cssxref("frequency")}} または {{Cssxref("percentage")}} です。それぞれの構文についての詳細はそれぞれのリファレンスページを参照してください。
+`<frequency-percentage>` の値は {{Cssxref("frequency")}} または {{Cssxref("percentage")}} です。それぞれの構文の詳細は、各リファレンスページを参照してください。
 
 ## 解説
 
 ### calc() での使用
 
-許可されている型として `<frequency-percentage>` が指定されているところでは、これはパーセント値が周期として解決されるので、 {{cssxref("calc()")}} の式で利用することができます。
+`<frequency-percentage>` が許可される型として指定されている場合、パーセント値は周波数として解決されるため、{{cssxref("calc()")}} 式で使用できます。
 
 ## 形式文法
 
@@ -43,7 +43,7 @@ l10n:
 ```plain example-good
 12Hz     正の整数
 4.3Hz    整数以外
-14KhZ    単位は大文字小文字の区別がないが、 SI 以外の大文字小文字の使い分けは推奨しない。
+14KhZ    単位では大文字と小文字を区別しないが、SI に準拠しない大文字小文字の表記は推奨されない。
 +0Hz     先頭に + が付いた単位付きのゼロ
 -0kHz    先頭に - が付いた単位付きのゼロ
 ```

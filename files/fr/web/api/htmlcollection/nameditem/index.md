@@ -25,7 +25,7 @@ namedItem(key)
 
 ### Valeur de retour
 
-Le premier objet {{DOMxRef("Element")}} dans la {{DOMxRef("HTMLCollection")}} correspondant à `key`, ou [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) s'il n'y en a pas. Retourne toujours `null` si `key` est la chaîne vide.
+Le premier objet {{DOMxRef("Element")}} dans la {{DOMxRef("HTMLCollection")}} correspondant à `key`, ou {{JSxRef("null")}} s'il n'y en a pas. Retourne toujours `null` si `key` est la chaîne de caractères vide.
 
 ## Exemple
 

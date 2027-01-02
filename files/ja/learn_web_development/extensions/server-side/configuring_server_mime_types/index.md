@@ -87,7 +87,7 @@ JavaScript の MIME タイプに関する情報を探していると、JavaScrip
 
 目標は、サーバーを設定して各文書に対して正しい {{HTTPHeader("Content-Type")}} ヘッダーを送信するようにすることです。
 
-- Apache ウェブサーバーを使用している場合は、[Apache の設定: .htaccess](/ja/docs/Learn/Server-side/Apache_Configuration_htaccess) の **_メディア型と文字エンコーディング_** の節で、様々な文書の種類とそれに対応する MIME タイプの例を調べてください。
+- Apache ウェブサーバーを使用している場合は、[Apache の設定: .htaccess](/ja/docs/Learn_web_development/Extensions/Server-side/Apache_Configuration_htaccess) の **_メディア型と文字エンコーディング_** の節で、様々な文書の種類とそれに対応する MIME タイプの例を調べてください。
 - Nginx を使用している場合、Nginx には `.htaccess` に相当するツールがないので、変更はすべてメインの設定ファイルに入ることに注意してください。
 - サーバーサイドスクリプトやフレームワークを使用してコンテンツを生成している場合、コンテンツの種類を示す方法は、使用しているツールによって異なります。
 

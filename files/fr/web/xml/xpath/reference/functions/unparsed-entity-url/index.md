@@ -19,7 +19,7 @@ string unparsed-entity-url(chaîne)
 
 ### Retour
 
-L'URI de l'entité non analysée récupérée dans la DTD, si elle existe. Autrement, une chaîne vide.
+L'URI de l'entité non analysée récupérée dans la DTD, si elle existe. Autrement, une chaîne de caractères vide.
 
 ### Définition
 

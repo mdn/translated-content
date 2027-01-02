@@ -3,7 +3,7 @@ title: "Document : méthode startViewTransition()"
 short-title: startViewTransition()
 slug: Web/API/Document/startViewTransition
 l10n:
-  sourceCommit: 3114d1b72a4d46d314caa7f73f775a1f6f7407dc
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 {{APIRef("View Transition API")}}
@@ -101,7 +101,7 @@ changeColorButton.addEventListener("keypress", changeColor);
 Si les transitions de vue sont prises en charge, cliquer sur le bouton fait passer la couleur d'une à une autre sur 2 secondes.
 Sinon, la couleur d'arrière-plan est définie à l'aide d'une méthode de secours, sans animation.
 
-{{EmbedLiveSample("color_change", "100%", 120)}}
+{{EmbedLiveSample("Utilisation simple", "100%", 120)}}
 
 ## Spécifications
 

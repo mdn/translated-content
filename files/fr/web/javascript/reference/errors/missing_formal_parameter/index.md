@@ -1,71 +1,79 @@
 ---
 title: "SyntaxError: missing formal parameter"
 slug: Web/JavaScript/Reference/Errors/Missing_formal_parameter
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;missing formal parameter&nbsp;» se produit lorsqu'il y a une déclaration de fonction avec des paramètres invalides.
 
 ## Message
 
-```
+```plain
 SyntaxError: missing formal parameter (Firefox)
+SyntaxError: Unexpected number '3'. Expected a parameter pattern or a ')' in parameter list. (Safari)
+SyntaxError: Unexpected string literal "x". Expected a parameter pattern or a ')' in parameter list. (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
-« _Formal parameter_ » (ou « paramètre formel ») est une façon de désigner un paramètre d'une fonction. Ici, certains des paramètres de la fonction sont invalides. Lorsqu'on déclare une fonction, les paramètres doivent être des identifiants et non des valeurs (telles que des nombres, des chaînes de caractères ou des objets). La déclaration et l'appel de la fonction forment deux étapes distinctes. Les déclarations utilisent uniquement des identifiants comme paramètres. Lorsqu'on appelle une fonction, on fournit les valeurs à utiliser.
+Un «&nbsp;paramètre formel&nbsp;» est une façon sophistiquée de désigner un «&nbsp;paramètre de fonction&nbsp;». Votre déclaration de fonction est dépourvue de paramètres valides. Dans la déclaration d'une fonction, les paramètres doivent être des [identifiants](/fr/docs/Glossary/Identifier), et non des valeurs comme des nombres, des chaînes de caractères ou des objets. La déclaration et l'appel d'une fonction sont deux étapes distinctes. Les déclarations nécessitent des identifiants comme paramètres, et ce n'est qu'en appelant (invoquant) la fonction que vous fournissez les valeurs que la fonction doit utiliser.
 
-En JavaScript, les identifiants peuvent contenir n'importe quel caractère alphanumérique (ou "$" or "\_") et ne doivent pas commencer par un nombre. Un identifiant n'est pas une chaîne de caractères, une chaîne de caractères est une donnée alors qu'un identifiant fait partie du code.
+En [JavaScript](/fr/docs/Glossary/JavaScript), les identifiants ne peuvent contenir que des caractères alphanumériques (ou «&nbsp;$&nbsp;» ou «&nbsp;\_&nbsp;»), et ne peuvent pas commencer par un chiffre. Un identifiant diffère d'une **chaîne de caractères** par le fait qu'une chaîne de caractères est une donnée, tandis qu'un identifiant fait partie du code.
 
 ## Exemples
 
-Lorsqu'on définit une fonction, les paramètres doivent être des identifiants. Aucune des fonctions suivantes ne répond à ce critère (elles lèvent donc toutes une erreur) car elles utilisent des valeurs :
+### Fournir des paramètres de fonction corrects
 
-```js example-bad
+Les paramètres de fonction doivent être des identifiants lors de la définition d'une fonction. Toutes ces déclarations de fonction échouent, car elles fournissent des valeurs pour leurs paramètres&nbsp;:
+
+```js-nolint example-bad
 function carre(3) {
   return nombre * nombre;
-};
+}
 // SyntaxError: missing formal parameter
 
-function salutation("Coucou") {
-  return salut;
-};
+function saluer("Heyoo") {
+  return salutation;
+}
 // SyntaxError: missing formal parameter
 
-function log({ obj: "value"}) {
+function journaliser({ obj: "valeur"}) {
   console.log(arg)
-};
+}
 // SyntaxError: missing formal parameter
 ```
 
-Il faut utiliser des identifiants lors de la déclaration des fonctions :
+Vous devez utiliser des identifiants dans les déclarations de fonction&nbsp;:
 
 ```js example-good
 function carre(nombre) {
   return nombre * nombre;
 }
 
-function salutation(salut) {
-  return salut;
+function saluer(salutation) {
+  return salutation;
 }
 
-function log(arg) {
+function journaliser(arg) {
   console.log(arg);
 }
 ```
 
-Ensuite, on pourra appeler ces fonctions avec les arguments voulus :
+Vous pouvez ensuite appeler ces fonctions avec les arguments que vous souhaitez&nbsp;:
 
 ```js
 carre(2); // 4
-salutation("Coucou"); // "Coucou"
-log({ obj: "value" }); // Object { obj: "value" }
+
+saluer("Heyoo"); // "Heyoo"
+
+journaliser({ obj: "valeur" }); // { obj: "valeur" }
 ```
 
 ## Voir aussi
 
-- Les autres erreurs relatives aux paramètres formels :
-  - [SyntaxError: Malformed formal parameter](/fr/docs/Web/JavaScript/Reference/Errors/Missing_formal_parameter)
-  - [SyntaxError: redeclaration of formal parameter "x"](/fr/docs/Web/JavaScript/Reference/Errors/Redeclared_parameter)
+- [<i lang="en">SyntaxError: redeclaration of formal parameter "x"</i>](/fr/docs/Web/JavaScript/Reference/Errors/Redeclared_parameter)

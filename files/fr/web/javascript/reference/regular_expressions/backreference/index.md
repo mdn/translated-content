@@ -2,7 +2,7 @@
 title: "Rétro-référence : \\1, \\2"
 slug: Web/JavaScript/Reference/Regular_expressions/Backreference
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Une **rétro-référence** (<i lang="en">backreference</i> en anglais) fait référence à la sous-correspondance d'un [groupe capturant](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Capturing_group) précédent et correspond au même texte que ce groupe. Pour les [groupes capturant nommés](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Named_capturing_group), vous pouvez préférer utiliser la syntaxe de [rétro-référence nommée](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Named_backreference).
@@ -37,10 +37,24 @@ La rétro-référence doit faire référence à un groupe capturant existant. Si
 /(a)\2/u; // SyntaxError: Invalid regular expression: Invalid escape
 ```
 
-En [mode non sensible à Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode), les rétro-références invalides deviennent des [séquences d'échappement octales historiques](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#séquences_déchappements). Il s'agit d'une [syntaxe obsolète pour la compatibilité du Web](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#regexp), et vous ne devez pas vous y fier.
+L'ensemble de la séquence de chiffres décimaux est interprété comme le numéro du groupe capturant. Par exemple, `\12` fait référence au douzième groupe capturant, et non au premier groupe capturant suivi d'un `2` littéral.
+
+En [mode non sensible à Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#mode_sensible_à_lunicode), si ce groupe capturant n'existe pas, l'échappement est interprété différemment selon son premier chiffre&nbsp;:
+
+- Si cela commence par `1` à `7`, cela devient une [séquence d'échappement octale historique](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#séquences_déchappements), consommant jusqu'à trois chiffres octaux avec une valeur maximale de `0o377`. Les chiffres restants sont des caractères littéraux.
+- Si cela commence par `8` ou `9`, cela devient un [échappement d'identité](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape), correspondant au chiffre lui-même. Les chiffres restants sont des caractères littéraux.
+
+L'analyseur ne réessaie pas un numéro de groupe capturant plus court.
+
+Il s'agit de [syntaxes obsolètes pour la compatibilité web](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#regexp), et vous ne devez pas vous y fier.
 
 ```js
 /(a)\2/.test("a\x02"); // true
+/(a)\12/.test("a\n"); // true ; octal 12, pas une rétro-référence au groupe 1 suivi de 2
+/\18/.test("\x018"); // true ; octal 1 suivi d'un 8 littéral
+/\1234/.test("S4"); // true ; octal 123 suivi d'un 4 littéral
+/\400/.test(" 0"); // true ; octal 40 suivi d'un 0 littéral
+/\89/.test("89"); // true ; échappement d'identité suivi d'un 9 littéral
 ```
 
 Si le groupe capturant référencé ne correspond pas (par exemple, parce qu'il appartient à une alternative qui ne correspond pas dans une [alternance](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Disjunction)), ou si le groupe n'a pas encore correspondu (par exemple, parce qu'il se trouve à droite de la rétro-référence), la rétro-référence réussit toujours (comme si elle correspond à la chaîne de caractères vide).

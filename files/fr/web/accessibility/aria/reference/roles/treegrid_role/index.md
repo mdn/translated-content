@@ -3,7 +3,7 @@ title: "ARIA : rôle treegrid"
 short-title: treegrid
 slug: Web/Accessibility/ARIA/Reference/Roles/treegrid_role
 l10n:
-  sourceCommit: 96758f3d8ce1e5fbd9d58053bdef103eec1de108
+  sourceCommit: 9a211854aefbe716aabfcebb0b2f0de2c1a52b23
 ---
 
 Le rôle `treegrid` identifie un élément comme étant une grille dont les lignes peuvent être développées ou réduites, de la même manière qu'une «&nbsp;arborescence&nbsp;» (<i lang="en">tree</i> en anglais).

@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("Web Notifications")}}{{securecontext_header}} {{AvailableInWorkers}}
 
-`permission` は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、ユーザーが現在のオリジンに対してウェブ通知を表示することを許可したかどうか、現在の許可状態を表します。
+`permission` は {{domxref("Notification")}} インターフェイスの読み取り専用の静的プロパティで、現在のオリジンでウェブ通知を表示することについてユーザーが与えた許可状態を示します。
 
 ## 値
 
@@ -23,22 +23,22 @@ l10n:
 
 ## 例
 
-以下のスニペットは、まず通知に対応しているかどうかをチェックし、現在のオリジンで通知を送信するための許可が付与されているかどうかをチェックし、必要であれば許可を要求してから通知を送信したい場合に使用することができます。
+以下のスニペットは、通知に対応しているか、現在のオリジンで通知を送信する許可が付与されているかを確認し、必要に応じて許可を要求してから通知を送信する例です。
 
 ```js
 function notifyMe() {
   if (!("Notification" in window)) {
-    // ブラウザーが通知に対応しているかどうかをチェックする
+    // 通知に対応しているか確認
     alert("このブラウザーはデスクトップ通知に対応していません。");
   } else if (Notification.permission === "granted") {
-    // 通知の許可が既に得られているかどうかをチェックする
-    // それならば、通知を作成する
+    // 通知の表示許可がすでに付与されているか確認
+    // 付与されていれば通知を作成
     const notification = new Notification("こんにちは！");
     // …
   } else if (Notification.permission !== "denied") {
-    // そうでなければ、ユーザーに許可を求める必要がある
+    // ユーザーに通知の表示許可を要求
     Notification.requestPermission().then((permission) => {
-      // ユーザーが許可したら、通知を作成する
+      // ユーザーが許可した場合は通知を作成
       if (permission === "granted") {
         const notification = new Notification("こんにちは！");
         // …
@@ -46,8 +46,7 @@ function notifyMe() {
     });
   }
 
-  // 最後に、ユーザーが通知を拒否していて、あなたが敬意を
-  // 払いたい場合は、これ以上相手を煩わせることはありません。
+  // ユーザーが通知を拒否した場合は、これ以上煩わせない
 }
 ```
 

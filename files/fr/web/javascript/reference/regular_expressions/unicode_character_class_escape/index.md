@@ -2,7 +2,7 @@
 title: "Classe de caractères Unicode échappés : \\p{...}, \\P{...}"
 slug: Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape
 l10n:
-  sourceCommit: 7d4628c5144f459ddb081a3e58d0e56f0c2db673
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Une **classe de caractères Unicode échappés** (<i lang="en">unicode character class escape</i> en anglais) est un type de [classe de caractères échappés](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape) qui correspond à un ensemble de caractères défini par une propriété Unicode. Elle n'est prise en charge qu'en [mode compatible Unicode](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode). Lorsque l'indicateur [`v`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets) est activé, il peut également être utilisé pour correspondre à des chaînes de caractères de longueur finie.
@@ -85,7 +85,7 @@ histoire.match(/\p{Letter}/gu);
 // Forme équivalente (alias court) :
 histoire.match(/\p{L}/gu);
 
-// Forme également équivalente (conjonction de toutes les sous-catégories à l'aide d'alias courts)
+// Forme également équivalente (disjonction de toutes les sous-catégories à l'aide d'alias courts)
 histoire.match(/\p{Lu}|\p{Ll}|\p{Lt}|\p{Lm}|\p{Lo}/gu);
 ```
 
@@ -126,15 +126,15 @@ Si un caractère est utilisé dans un ensemble limité de scripts, la propriét�
 
 ### Échapper les propriétés Unicode et classes de caractères
 
-Avec les expressions rationnelles JavaScript, vous pouvez également utiliser des [classes de caractères](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes), notamment `\w` et `\d`, pour faire correspondre des lettres ou des chiffres. Toutefois, ces formes ne correspondent qu'aux caractères du script _latin_ (autrement dit, de `a` à `z` et de `A` à `Z` pour `\w`, et de `0` à `9` pour `\d`). Comme le montre [cet exemple](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes), il peut être assez compliqué de travailler avec des textes non latins.
+Avec les expressions rationnelles JavaScript, il est également possible d'utiliser des [classes de caractères](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes), notamment `\w` et `\d`, pour faire correspondre des lettres ou des chiffres. Toutefois, ces formes ne correspondent qu'aux caractères du script _latin_ (autrement dit, de `a` à `z` et de `A` à `Z` pour `\w`, et de `0` à `9` pour `\d`). Comme le montre [cet exemple](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes#rechercher_un_mot_à_partir_de_caractères_unicode), il peut être assez compliqué de travailler avec des textes non latins.
 
-Les catégories d'échappement de propriétés Unicode couvrent beaucoup plus de caractères, et `\p{Letter}` ou `\p{Number}` fonctionne avec n'importe quel script.
+Les catégories d'échappement de propriétés Unicode couvrent beaucoup plus de caractères, et `\p{Letter}` et `\p{Number}` fonctionnent avec n'importe quel script.
 
 ```js
 // Essai d'utilisation de plages pour contourner les limites de \w :
 
 const texteNonAnglais = "Приключения Алисы в Стране чудес";
-const regexpMotBMP = /([\u0000-\u0019\u0021-\uFFFF])+/gu;
+const regexpMotBMP = /([\u0000-\u001F\u0021-\uFFFF])+/gu;
 // Le BMP va de U+0000 à U+FFFF, mais l'espace est U+0020
 
 console.table(texteNonAnglais.match(regexpMotBMP));

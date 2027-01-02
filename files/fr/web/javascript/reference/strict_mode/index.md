@@ -1,251 +1,312 @@
 ---
-title: Le mode strict
+title: Mode strict
 slug: Web/JavaScript/Reference/Strict_mode
+l10n:
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
-Le mode strict de [ECMAScript 5](https://www.ecma-international.org/publications/standards/Ecma-262.htm) permet de choisir une variante restrictive de JavaScript. Le mode strict n'est pas seulement un sous-ensemble de JavaScript : il possède _intentionnellement_ des sémantiques différentes du code normal. Les navigateurs ne supportant pas le mode strict exécuteront le code d'une façon légèrement différente de ceux le supportant, il ne faut donc pas compter sur le mode strict pour éviter des tests sur les navigateurs qui ne le supportent pas. Les codes en mode strict et en mode non-strict peuvent coexister, ce qui permet de réécrire les scripts en mode strict de façon incrémentale.
-
-Le mode strict apporte quelques changements à la sémantique « normale » de JavaScript:
-
-1. Le mode strict élimine quelques erreurs silencieuses de JavaScript en les changeant en erreurs explicites (une exception sera levée).
-2. Le mode strict corrige les erreurs qui font qu'autrement il est difficile pour les moteurs JavaScript d'effectuer des optimisations. Le code sera donc exécuté plus rapidement en mode strict, sans changer une seule ligne si cela n'est pas nécessaire.
-3. Le mode strict interdit les mot-clés susceptibles d'être définis dans les futures versions de ECMAScript.
-
-Voir la page [Passer au mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) pour plus de détails quant à la migration d'une base de code non-stricte vers une base de code compatible avec le mode strict.
-
 > [!NOTE]
-> Le mode non strict (celui actif par défaut) est parfois appelé « _sloppy mode_ » en anglais. Bien que ce ne soit pas la dénomination officielle, on la rencontre occasionnellement.
+> Parfois, vous voyez le mode par défaut, non strict, appelé _[mode négligent](/fr/docs/Glossary/Sloppy_mode)_. Ce n'est pas un terme officiel, mais soyez-en conscient, juste au cas où.
+
+Le mode strict de JavaScript permet de _choisir_ une variante restrictive de JavaScript, ce qui revient implicitement à _refuser_ le «&nbsp;[mode négligent](/fr/docs/Glossary/Sloppy_mode)&nbsp;». Le mode strict n'est pas seulement un sous-ensemble&nbsp;: il possède _intentionnellement_ des sémantiques différentes du code normal. Les codes en mode strict et en mode non-strict peuvent coexister, ce qui permet aux scripts d'adopter progressivement le mode strict.
+
+Le mode strict apporte plusieurs changements aux sémantiques normales de JavaScript&nbsp;:
+
+1. Élimine certaines erreurs silencieuses de JavaScript en les transformant en erreurs levées.
+2. Corrige des erreurs qui rendent difficile l'optimisation par les moteurs JavaScript&nbsp;: le code en mode strict peut parfois s'exécuter plus rapidement que le code identique en mode non-strict.
+3. Interdit certaines syntaxes susceptibles d'être définies dans de futures versions d'ECMAScript.
 
 ## Invoquer le mode strict
 
-Le mode strict s'applique à des _scripts entiers_ ou à des _fonctions individuelles_. Il ne peut s'appliquer à des blocs d'instructions entourés d'accolades `{}`; essayer de l'appliquer dans ces contextes ne fera rien. Les codes présents dans {{JSxRef("Global_Objects/eval", "eval()")}}, {{jsxref("Function")}}, les attributs d'événements et les chaînes passées à [`setTimeout`](/fr/docs/Web/API/Window/setTimeout), ou autres sont des scripts entiers, et invoquer le mode strict à l'intérieur de ceux-ci fonctionnera comme prévu.
+Le mode strict s'applique aux _scripts entiers_ ou aux _fonctions individuelles_. Il ne s'applique pas aux [blocs d'instructions](/fr/docs/Web/JavaScript/Reference/Statements/block) entourés d'accolades `{}`&nbsp;; tenter de l'appliquer à de tels contextes ne produit aucun effet. Le code [`eval()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/eval), le code [`Function()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/Function), les attributs de [gestionnaire d'évènement](/fr/docs/Web/HTML/Reference/Attributes#attributs_du_gestionnaire_dévènements), les chaînes de caractères passées à {{DOMxRef("Window.setTimeout", "setTimeout()")}}, et les fonctions associées sont soit des corps de fonctions, soit des scripts entiers, et l'invocation du mode strict dans ces contextes fonctionne comme prévu.
 
 ### Le mode strict pour les scripts
 
-Pour invoquer le mode strict pour un script entier, on ajoutera l'instruction exacte `"use strict";` (ou `'use strict';`) avant toutes les autres instructions.
+Pour invoquer le mode strict pour un script entier, mettez l'instruction _exacte_ `"use strict";` (ou `'use strict';`) avant toutes les autres instructions.
 
 ```js
-// Script entier en mode strict
+// Syntaxe du mode strict pour un script entier
 "use strict";
-var v = "Allo ! Je suis en mode strict !";
+const v = "Salut ! Je suis un script en mode strict !";
 ```
-
-Cette syntaxe possède un piège dans lequel [est déjà tombé](https://bugzilla.mozilla.org/show_bug.cgi?id=579119) un site web connu : il n'est pas possible de concaténer du script en mode strict et du code en mode non-strict. En effet, si on concatène du code non-strict à la suite d'un code strict, tout le code sera considéré comme strict. De même si on concatène du code strict à la suite d'un code non-strict, le code entier aura l'air non-strict. Ainsi, on peut concaténer entre eux des codes stricts sans aucun problème et de même concaténer uniquement des codes non-stricts sans problème. En revanche, lorsqu'on mélange les deux, cela pose un problème. Lors d'une phase de transition, il est donc recommandé de n'activer le mode strict que fonction par fonction.
-
-Il est aussi possible d'adopter une approche qui consiste à englober le code du script dans une fonction et à donner à cette dernière le mode strict. Ce procédé élimine le problème de concaténation mais cela signifie aussi qu'on doit exporter chaque variable globale hors de la fonction principale nouvellement créée.
 
 ### Le mode strict pour les fonctions
 
-De même, pour activer le mode strict pour une fonction, on placera l'instruction exacte `"use strict";` (ou `'use strict';`) dans le corps de la fonction avant toute autre déclaration.
+De même, pour activer le mode strict pour une fonction, mettez l'instruction _exacte_ `"use strict";` (ou `'use strict';`) dans le corps de la fonction avant toute autre instruction.
 
 ```js
-function strict() {
-  // Syntaxe en mode strict au niveau de la fonction
+function maFonctionStrict() {
+  // Syntaxe du mode strict au niveau de la fonction
   "use strict";
-  function nested() {
-    return "Ho que oui, je le suis !";
+  function imbriquee() {
+    return "Et moi aussi !";
   }
-  return "Allô ! Je suis une fonction en mode strict ! " + nested();
+  return `Salut ! Je suis une fonction en mode strict ! ${imbriquee()}`;
 }
-function notStrict() {
+function maFonctionNonStrict() {
   return "Je ne suis pas strict.";
+}
+```
+
+La directive `"use strict"` ne peut être appliquée qu'au corps des fonctions avec des paramètres simples. L'utilisation de `"use strict"` dans des fonctions avec des paramètres [du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters), [par défaut](/fr/docs/Web/JavaScript/Reference/Functions/Default_parameters), ou [décomposé](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) est une [erreur de syntaxe](/fr/docs/Web/JavaScript/Reference/Errors/Strict_non_simple_params).
+
+```js-nolint example-bad
+function somme(a = 1, b = 2) {
+  // SyntaxError: "use strict" not allowed in function with default parameter
+  "use strict";
+  return a + b;
 }
 ```
 
 ### Mode strict pour les modules
 
-ECMAScript 2015 a vu apparaître les modules JavaScript. Le code de ces modules est automatiquement en mode strict et aucune instruction n'est nécessaire pour passer dans ce mode.
+Le contenu entier des [modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules) est automatiquement en mode strict, sans qu'aucune instruction ne soit nécessaire pour l'activer.
 
 ```js
-function maFonctionDeModule() {
-  // étant dans un module, le code présent
-  // ici sera d'office en mode strict
+function maFonctionStrict() {
+  // étant dans un module, je suis d'office en mode strict
 }
-export default maFonctionDeModule;
+export default maFonctionStrict;
 ```
 
-## Différences du mode strict
+### Mode strict pour les classes
 
-Le mode strict modifie à la fois la syntaxe et le comportement à l'exécution. Les changements se déclinent généralement en trois catégories : ceux qui convertissent les fautes en erreurs (comme des erreurs de syntaxe ou les erreurs d'exécution), ceux qui simplifient comment une variable pour un nom donné est traitée, simplifiant {{JSxRef("Global_Objects/eval", "eval()")}} et {{jsxref("Functions/arguments","arguments")}} et ceux qui permettent d'écrire plus simplement du code JavaScript pérenne qui anticipe les évolutions futures d'ECMAScript.
+Toutes les parties du corps d'une [classe](/fr/docs/Web/JavaScript/Reference/Classes) sont en mode strict, y compris les [déclarations de classe](/fr/docs/Web/JavaScript/Reference/Statements/class) et les [expressions de classe](/fr/docs/Web/JavaScript/Reference/Operators/class).
+
+```js
+class C1 {
+  // Tout le code ici est évalué en mode strict
+  test() {
+    delete Object.prototype;
+  }
+}
+new C1().test(); // TypeError, because test() is in strict mode
+
+const C2 = class {
+  // Tout le code ici est évalué en mode strict
+};
+
+// Le code ici peut ne pas être en mode strict
+delete Object.prototype; // Ne lève pas d'erreur
+```
+
+## Changements en mode strict
+
+Le mode strict modifie à la fois la syntaxe et le comportement à l'exécution. Les changements se déclinent généralement en ces catégories&nbsp;:
+
+- changements convertissant les fautes en erreurs (comme des erreurs de syntaxe ou à l'exécution)
+- changements simplifiant la résolution des références de variables
+- changements simplifiant `eval` et `arguments`
+- changements facilitant l'écriture de JavaScript «&nbsp;sécurisé&nbsp;»
+- changements anticipant l'évolution future d'ECMAScript.
 
 ### Convertir les fautes en erreurs
 
-Le mode strict change quelques fautes précédemment acceptées, en erreurs. JavaScript a été conçu pour les développeurs novices et, quelquefois, il ne crée pas d'erreur explicite pour certaines instructions qui devraient être des erreurs. Parfois cela règle un problème immédiatement, mais cela peut aussi créer d'autres erreurs, plus loin dans le code. Le mode strict traite ces fautes comme des erreurs afin qu'elles soient découvertes et rapidement traitées.
+Le mode strict transforme certaines erreurs qui étaient auparavant tolérées en erreurs réelles. JavaScript a été conçu pour être facile à utiliser pour les développeur·euse·s novices, et parfois il attribue des sémantiques non-erreur à des opérations qui doivent être des erreurs. Parfois, cela résout le problème immédiat, mais parfois cela crée des problèmes plus graves à l'avenir. Le mode strict considère ces erreurs comme des erreurs afin qu'elles soient détectées et corrigées rapidement.
 
-Premièrement, en mode strict, il est impossible de créer accidentellement des variables globales. En mode normal, ne pas déclarer une variable lors d'une affectation (oublier l'instruction {{jsxref("Statements/var","var")}}) crée une nouvelle propriété sur l'objet global et le code continue de fonctionner (même si ça peut être une source de problèmes par la suite). Les affectations qui pourraient accidentellement créer des variables globales lèveront une erreur en mode strict:
+#### Affecter à des variables qui ne sont pas déclarées
+
+En mode strict, il est impossible de créer accidentellement des variables globales. En mode non strict, une faute de frappe dans une variable lors d'une affectation crée une nouvelle propriété sur l'objet global et continue de «&nbsp;fonctionner&nbsp;». Les affectations qui créent accidentellement des variables globales déclenchent une erreur en mode strict&nbsp;:
+
+<!-- cSpell:ignore variableAvecFate -->
 
 ```js
 "use strict";
-variableMalDéclarée = 17; // lève une ReferenceError
+let variableAvecFaute;
+
+// En supposant qu'aucune variable globale variableAvecFate n'existe
+// cette ligne déclenche une ReferenceError à cause de la
+// faute de frappe dans « variableAvecFate » (il manque un « u »)
+variableAvecFate = 17;
 ```
 
-Deuxièmement, le mode strict fait en sorte que les affectations qui échoueraient silencieusement lèveront aussi une exception. Par exemple, {{jsxref("NaN")}} est une variable globale en lecture seule. En mode normal, une affectation à `NaN` ne fera rien ; le développeur ne recevra aucun retour par rapport à cette faute. En mode strict, affecter une valeur quelconque à `NaN` lèvera une exception. Toute affectation qui échouera silencieusement en mode non-strict (affectation à une propriété en lecture seule, affectation à une propriété sans méthode `set`, affectation à une nouvelle propriété sur un objet [non-extensible](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions)) lèvera une exception en mode strict :
+#### Échouer à affecter des propriétés d'objet
+
+En mode strict, certaines affectations déclenchent des erreurs au lieu d'échouer silencieusement. Il existe trois façons d'échouer une affectation de propriété&nbsp;:
+
+- affectation à une propriété de données ne pouvant pas être modifiée
+- affectation à une propriété d'accès en lecture seule
+- affectation à une nouvelle propriété sur un objet [ne pouvant pas être étendu](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/isExtensible)
+
+Par exemple, {{JSxRef("NaN")}} est une variable globale non modifiable. En mode non strict, affecter une valeur à `NaN` ne fait rien&nbsp;; le·la développeur·euse ne reçoit aucun retour d'échec. En mode strict, affecter une valeur à `NaN` déclenche une exception.
 
 ```js
 "use strict";
 
-// Affectation à une propriété globale en lecture seule
-var undefined = 5; // déclenche une exception TypeError
-var Infinity = 5; // déclenche une exception TypeError
+// Affecter à une variable globale qui n'est pas modifiable
+undefined = 5; // TypeError
+Infinity = 5; // TypeError
 
-// Affectation à une propriété en lecture seule
-var obj1 = {};
+// Affecter à une propriété qui n'est pas modifiable
+const obj1 = {};
 Object.defineProperty(obj1, "x", { value: 42, writable: false });
-obj1.x = 9; // lève un TypeError
+obj1.x = 9; // TypeError
 
-// Affectation à une propriété qui n'a qu'une méthode get
-var obj2 = {
+// Affecter à une propriété d'accesseur en lecture seule
+const obj2 = {
   get x() {
     return 17;
   },
 };
-obj2.x = 5; // lève un TypeError
+obj2.x = 5; // TypeError
 
-// Affectation d'une nouvelle propriété à un objet non-extensible
-var gele = {};
-Object.preventExtensions(gele);
-gele.nouvelleProp = "ohé"; // lève un TypeError
+// Affecter à une nouvelle propriété sur un objet ne pouvant pas être étendu
+const fixe = {};
+Object.preventExtensions(fixe);
+fixe.newProp = "ohai"; // TypeError
 ```
 
-Troisièmement, le mode strict lèvera une exception lors d'une tentative de suppression d'une propriété non-supprimable (là où cela ne produisait aucun effet en mode non strict) :
+#### Échouer à supprimer des propriétés d'objet
+
+Les tentatives de [suppression](/fr/docs/Web/JavaScript/Reference/Operators/delete) d'une propriété non configurable ou autrement indélébile (par exemple, elle est interceptée par le gestionnaire [`deleteProperty`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/deleteProperty) d'un mandataire qui retourne `false`) déclenchent une exception en mode strict (alors qu'avant la tentative, il n'y a eu aucun effet)&nbsp;:
 
 ```js
 "use strict";
-delete Object.prototype; // lève une TypeError
+delete Object.prototype; // TypeError
+delete [].length; // TypeError
 ```
 
-Quatrièmement, le mode strict, avant Gecko 34, requiert que toutes les propriétés nommées dans un objet littéral soient uniques. En mode non-strict, les propriétés peuvent être spécifiées deux fois, JavaScript ne retenant que la dernière valeur de la propriété. Cette duplication en devient alors une source de confusion, surtout dans le cas où, dans une modification de ce même code, on se met à changer la valeur de la propriété autrement qu'en changeant la dernière instance. Les noms de propriété en double sont une erreur de syntaxe en mode strict :
+Le mode strict interdit également la suppression de noms simples. `delete name` en mode strict est une erreur de syntaxe&nbsp;:
 
-```js
+```js-nolint example-bad
 "use strict";
-var o = { p: 1, p: 2 }; // !!! erreur de syntaxe
+
+var x;
+delete x; // erreur de syntaxe
 ```
 
-> [!NOTE]
-> Cela n'est plus le cas avec ECMAScript 2015 ([bug Firefox 1041128](https://bugzil.la/1041128)).
+Si le nom est une propriété globale configurable, préfixez-le avec {{JSxRef("globalThis")}} pour le supprimer.
 
-Cinquièmement, le mode strict requiert que les noms de paramètres de fonction soient uniques. En mode non-strict, le dernier argument dupliqué cache les arguments précédents ayant le même nom. Ces arguments précédents demeurent disponibles via `arguments[i]`, ils ne sont donc pas complètement inaccessibles. Pourtant, cette cachette n'a guère de sens et n'est probablement pas souhaitable (cela pourrait cacher une faute de frappe, par exemple). Donc en mode strict, les doublons de noms d'arguments sont une erreur de syntaxe :
+```js example-good
+"use strict";
 
-```js
+delete globalThis.x;
+```
+
+#### Noms de paramètres dupliqués
+
+Le mode strict exige que les noms de paramètres de fonction soient uniques. En mode non strict, le dernier argument dupliqué masque les arguments précédemment nommés de manière identique. Ces arguments précédents restent accessibles par {{JSxRef("Function/arguments", "arguments")}}, ils ne sont donc pas complètement inaccessibles. Cependant, ce masquage a peu de sens et est probablement indésirable (il peut masquer une faute de frappe, par exemple), donc en mode strict, les noms de paramètres dupliqués sont une erreur de syntaxe&nbsp;:
+
+```js-nolint example-bad
 function somme(a, a, c) {
-  // !!! erreur de syntaxe
+  // erreur de syntaxe
   "use strict";
-  return a + b + c; // Ce code va planter s'il est exécuté
+  return a + a + c; // mauvais si ce code s'exécute
 }
 ```
 
-Sixièmement, le mode strict interdit la syntaxe octale. La syntaxe octale ne fait pas partie d'ECMAScript 5, mais elle est supportée dans tous les navigateurs en préfixant le nombre octal d'un zéro : `0644 === 420` et `"\045" === "%"`. La notation octale est supportée en utilisant le préfixe "`0o`" :
+C'est également une erreur de syntaxe en mode non strict d'avoir des noms de paramètres dupliqués, si la fonction a un paramètre par défaut, un paramètre de repos ou un paramètre décomposé.
 
-```js
-let a = 0o10; // Notation octale ES2015
-```
+#### Littéraux octaux hérités
 
-Les développeurs novices croient parfois qu'un zéro débutant un nombre n'a pas de signification sémantique, alors ils l'utilisent comme moyen d'aligner des colonnes de nombres mais ce faisant, ils changent la valeur du nombre ! La syntaxe octale est rarement utile et peut être utilisée de manière fautive, donc le mode strict le considère comme étant une erreur de syntaxe :
+Le mode strict [interdit un littéral octal préfixé par `0`](/fr/docs/Web/JavaScript/Reference/Errors/Deprecated_octal_literal). En mode non strict, un nombre commençant par `0`, tel que `0644`, est interprété comme un nombre octal (`0644 === 420`), si tous les chiffres sont inférieurs à 8. Les développeur·euse·s débutant·e·s croient parfois qu'un préfixe zéro initial n'a pas de signification sémantique, ils peuvent donc l'utiliser comme dispositif d'alignement — mais cela change la signification du nombre&nbsp;! Une syntaxe à zéro initial pour l'octal est rarement utile et peut être utilisée par erreur, donc le mode strict en fait une erreur de syntaxe&nbsp;:
 
-```js
+```js-nolint example-bad
 "use strict";
-var somme =
-  015 + // !!! erreur de syntaxe
+const somme =
+  015 + // erreur de syntaxe
   197 +
   142;
 ```
 
-Septièmement, le mode strict, à partir d'ECMAScript 2015 interdit de définir des propriétés sur des valeurs primitives. Sans mode strict, de telles définitions sont ignorées. En activant le mode strict cela lèvera une exception {{jsxref("TypeError")}}.
+La manière standardisée de désigner les littéraux octaux est avec le préfixe `0o`. Par exemple&nbsp;:
 
-```js
-(function () {
-  "use strict";
-
-  false.true = ""; // TypeError
-  (14).calvados = "maison"; // TypeError
-  "une chaîne".de = "caractères"; // TypeError
-})();
+```js example-good
+const sommeAvecOctal = 0o10 + 8;
+console.log(sommeAvecOctal); // 16
 ```
 
-### Simplifier l'utilisation des variables
+Les séquences d'échappement octales, telles que `"\45"`, qui est égale à `"%"`, peuvent être utilisées pour représenter des caractères par des numéros de code de caractère {{Glossary("ASCII")}} étendus en octal. En mode strict, c'est une [erreur de syntaxe](/fr/docs/Web/JavaScript/Reference/Errors/Deprecated_octal_escape_sequence). Plus formellement, il est interdit d'avoir `\` suivi de tout chiffre décimal autre que `0`, ou `\0` suivi d'un chiffre décimal&nbsp;; par exemple `\9` et `\07`.
 
-Le mode strict simplifie la façon dont les noms de variables sont mis en correspondance avec les définitions de variables dans le code. De nombreuses optimisations du compilateur reposent sur la capacité à dire à quel endroit la variable _X_ est stockée : cela est essentiel pour optimiser pleinement le code JavaScript. JavaScript rend parfois cette mise en correspondance impossible à réaliser avant l'exécution du code. Le mode strict élimine la plupart des cas où cela se produit, de sorte que le compilateur peut mieux optimiser le code en mode strict.
+#### Définir des propriétés sur des valeurs primitives
 
-Premièrement, le mode strict interdit l'utilisation de `with`. Le problème avec `with` est que tout nom de variable à l'intérieur du bloc peut faire référence à une propriété de l'objet qui lui est passé, ou encore à une variable déclarée à l'extérieur du bloc, globale ou non, à l'exécution : il est impossible de le savoir d'avance. Le mode strict fait de `with` une erreur de syntaxe, donc il n'y a aucune chance pour qu'un nom déclaré dans un `with` fasse référence à un lieu inconnu à l'exécution :
+Le mode strict interdit de définir des propriétés sur des valeurs [primitives](/fr/docs/Glossary/Primitive). L'accès à une propriété sur une primitive crée implicitement un objet englobant qui est non observable, donc en mode non strict, la définition de propriétés est ignorée (opération sans effet). En mode strict, un {{JSxRef("TypeError")}} est levé.
 
 ```js
 "use strict";
-var x = 17;
+
+false.true = ""; // TypeError
+(14).voguer = "maison"; // TypeError
+"with".vous = "très loin"; // TypeError
+```
+
+#### Noms de propriétés dupliqués
+
+Les noms de propriétés dupliqués étaient considérés comme une {{JSxRef("SyntaxError")}} en mode strict. Avec l'introduction des [noms de propriétés calculés](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer#noms_de_propriétés_calculés), rendant la duplication possible à l'exécution, cette restriction a été supprimée dans ES2015.
+
+```js
+"use strict";
+const o = { p: 1, p: 2 }; // erreur de syntaxe avant ECMAScript 2015
+```
+
+> [!NOTE]
+> Faire en sorte que le code qui provoquait auparavant une erreur ne provoque plus d'erreur est toujours considéré comme rétrocompatible. C'est un bon aspect du langage d'être strict sur le fait de lancer des erreurs&nbsp;: cela laisse de la place pour de futurs changements sémantiques.
+
+### Simplifier la gestion des portées
+
+Le mode strict simplifie la manière dont les noms de variables sont associés à des définitions de variables particulières dans le code. De nombreuses optimisations du compilateur reposent sur la capacité à dire que la variable _X_ est stockée à _cet_ emplacement&nbsp;: c'est crucial pour optimiser pleinement le code JavaScript. JavaScript rend parfois cette association de base entre nom et définition de variable impossible à effectuer avant l'exécution. Le mode strict supprime la plupart des cas où cela se produit, permettant ainsi au compilateur d'optimiser mieux le code en mode strict.
+
+#### Suppression de l'instruction `with`
+
+Le mode strict interdit l'utilisation de {{JSxRef("with")}}. Le problème avec `with` est que tout nom à l'intérieur du bloc peut correspondre soit à une propriété de l'objet qui lui est passé, soit à une variable dans la portée environnante (ou même globale), à l'exécution&nbsp;: il est impossible de savoir à l'avance lequel. Le mode strict fait de `with` une erreur de syntaxe, de sorte qu'aucun nom dans un `with` ne peut faire référence à un emplacement inconnu à l'exécution&nbsp;:
+
+```js-nolint example-bad
+"use strict";
+const x = 17;
 with (obj) {
-  // !!! erreur de syntaxe
-  // Si on n'était pas en mode strict, serait-ce var x,
-  // ou serait-ce plutôt obj.x?  Il est impossible en général
-  // de le dire sans faire tourner le code, donc
-  // le nom ne peut pas être optimisé.
+  // Erreur de syntaxe
+  // Si ce n'est pas le mode strict, est-ce const x, ou est-ce plutôt
+  // obj.x ? Il est impossible en général de le dire sans exécuter le
+  // code, donc le nom ne peut pas être optimisé.
   x;
 }
 ```
 
-Au lieu d'utiliser `with`, on peut très bien assigner l'objet à une variable avec un nom court, puis accéder aux propriétés correspondantes à cette variable.
+L'alternative consistant à affecter l'objet à une variable de nom court, puis à accéder à la propriété correspondante sur cette variable, est prête à remplacer `with`.
 
-Deuxièmement, [`eval` en mode strict ne doit pas créer de variables dont la portée dépasse celle du `eval`](https://whereswalden.com/2011/01/10/new-es5-strict-mode-support-new-vars-created-by-strict-mode-eval-code-are-local-to-that-code-only/). En mode non-strict, `eval("var x;")` crée la variable `x` dans le code appelant `eval`. Ce qui signifie qu'en général, dans une fonction contenant un appel à `eval`, tous les noms qui ne réfèrent pas à un paramètre ou une variable locale devront être mis en correspondance avec une définition de variable lors de l'exécution (puisque cet `eval` a introduit une nouvelle variable qui serait susceptible de modifier la variable externe). En mode strict, `eval` ne crée des variables que pour le code étant évalué, ainsi `eval` ne peut pas réaliser d'affectation à une variable externe ou à une variable locale :
+#### Évaluation sans fuite
+
+En mode strict, [`eval` n'introduit pas de nouvelles variables dans la portée environnante <sup>(angl.)</sup>](https://whereswalden.com/2011/01/10/new-es5-strict-mode-support-new-vars-created-by-strict-mode-eval-code-are-local-to-that-code-only/). Hors mode strict, `eval("var x;")` introduit une variable `x` dans la fonction environnante ou dans la portée globale. Cela signifie que, en général, dans une fonction contenant un appel à `eval`, chaque nom ne se référant pas à un argument ou à une variable locale doit être associé à une définition particulière à l'exécution (parce que cet `eval` peut avoir introduit une nouvelle variable qui masque la variable externe). En mode strict, `eval` crée des variables uniquement pour le code évalué, donc `eval` ne peut pas affecter si un nom se réfère à une variable externe ou à une variable locale&nbsp;:
 
 ```js
 var x = 17;
-var evalX = eval("'use strict'; var x = 42; x");
-console.log(x === 17);
-console.log(evalX === 42);
+var evalX = eval("'use strict'; var x = 42; x;");
+console.assert(x === 17);
+console.assert(evalX === 42);
 ```
 
-De la même manière, si la fonction `eval` est invoquée par une expression de la forme `eval(...)` dans un code en mode strict, le code sera aussi évalué en mode strict. Le code peut déclarer explicitement le mode strict, mais il est inutile de le faire.
+Que la chaîne de caractères passée à `eval()` soit évaluée en mode strict dépend de la manière dont `eval()` est invoqué ([évaluation directe ou indirecte](/fr/docs/Web/JavaScript/Reference/Global_Objects/eval#évaluation_directe_et_indirecte)).
 
-```js
-function strict1(str) {
-  "use strict";
-  return eval(str); // str sera évalué en mode strict
-}
-function strict2(f, str) {
-  "use strict";
-  return f(str); // pas de eval(...) : str est strict si et seulement si il est déclaré en mode strict
-}
-function nonstrict(str) {
-  return eval(str); // str est strict si et seulement si il est déclaré en mode strict
-}
+#### Déclarations de fonctions à portée de bloc
 
-strict1("'Mode strict!'");
-strict1("'use strict'; 'Mode strict!'");
-strict2(eval, "'Mode non-strict.'");
-strict2(eval, "'use strict'; 'Mode strict!'");
-nonstrict("'Mode non-strict.'");
-nonstrict("'use strict'; 'Mode strict!'");
-```
-
-Ainsi, les noms dans le code `eval` en mode strict se comportent de la même façon que les noms dans le code en mode strict n'étant pas évalués comme le résultat de `eval`.
-
-Troisièmement, le mode strict interdit la suppression des variables déclarées. `delete name` en mode strict est une erreur de syntaxe:
-
-```js
-"use strict";
-eval("var x; delete x;"); // !!! erreur de syntaxe
-```
+La spécification du langage JavaScript, depuis ses débuts, n'autorisait pas les déclarations de fonctions imbriquées dans des instructions de bloc. Cependant, c'était si intuitif que la plupart des navigateurs l'ont implémenté comme une grammaire d'extension. Malheureusement, la sémantique des implémentations a divergé, et il est devenu impossible pour la spécification du langage de concilier toutes les implémentations. Par conséquent, les [déclarations de fonctions à portée de bloc](/fr/docs/Web/JavaScript/Reference/Statements/function#déclarations_de_fonctions_à_portée_de_bloc) ne sont définies explicitement qu'en mode strict (alors qu'elles étaient autrefois interdites en mode strict), tandis que le comportement en mode non strict reste divergent selon les navigateurs.
 
 ### Rendre `eval` et `arguments` plus simples
 
-Le mode strict rend {{jsxref("Functions/arguments","arguments")}} et {{JSxRef("Global_Objects/eval", "eval()")}} moins « étranges ». Les deux impliquent une quantité de comportements étranges dans le code en mode non-strict : `eval` afin d'ajouter et d'enlever des liaisons et pour changer les valeurs de liaisons, et `arguments` via ses propriétés indexées faisant référence à des arguments nommés. Le mode strict permet de mieux traîter `eval` et `arguments` comme des mots-clés à part entière, bien qu'une _réparation_ complète ne devrait pas arriver avant une version future d'ECMAScript.
+Le mode strict rend [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments) et [`eval`](/fr/docs/Web/JavaScript/Reference/Global_Objects/eval) moins magiques de manière bizarre. Les deux impliquent un comportement assez magique hors du mode strict&nbsp;: `eval` pour ajouter ou supprimer des liaisons et pour modifier les valeurs des liaisons, et `arguments` pour synchroniser les arguments nommés avec ses propriétés indexées. Le mode strict fait de grands progrès pour traiter `eval` et `arguments` comme des mots-clés.
 
-Premièrement, les chaînes `eval` et `arguments` ne peuvent pas être utilisées comme identificateur. Tous les exemples suivants entraînent des erreurs de syntaxe :
+#### Empêcher la liaison ou l'affectation de `eval` et `arguments`
 
-```js
+Les noms `eval` et `arguments` ne peuvent pas être liés ou affectés dans la syntaxe du langage. Toutes ces tentatives sont des erreurs de syntaxe&nbsp;:
+
+```js-nolint example-bad
 "use strict";
 eval = 17;
 arguments++;
 ++eval;
-var obj = { set p(arguments) {} };
-var eval;
+const obj = { set p(arguments) {} };
+let eval;
 try {
 } catch (arguments) {}
 function x(eval) {}
 function arguments() {}
-var y = function eval() {};
-var f = new Function("arguments", "'use strict'; return 17;");
+const y = function eval() {};
+const f = new Function("arguments", "'use strict'; return 17;");
 ```
 
-Deuxièmement, en mode strict on ne donnera pas d'alias aux propriétés de `arguments` avec les objets créées dans la fonction. En code normal, dans une fonction dont le premier argument est `arg`, modifier `arg` modifiera aussi `arguments[0]`, et vice versa (à moins qu'aucun argument ne soit fourni ou que `arguments[0]` soit supprimé). Les objets de `arguments` pour les fonctions en mode strict stockent les argument originaux, au moment où la fonction a été appelée. `arguments[i]` ne reflète pas la valeur de l'argument nommé correspondant, et vice-versa.
+#### Pas de synchronisation entre les indices des paramètres et ceux de `arguments`
+
+Le code en mode strict ne synchronise pas les indices de l'objet `arguments` avec chaque liaison de paramètre. Dans une fonction en mode non strict dont le premier argument est `arg`, affecter `arg` affecte également `arguments[0]`, et inversement (sauf si aucun argument n'a été fourni ou si `arguments[0]` est supprimé). Les objets `arguments` pour les fonctions en mode strict stockent les arguments originaux lors de l'appel de la fonction. `arguments[i]` ne suit pas la valeur du paramètre nommé correspondant, et un paramètre nommé ne suit pas la valeur dans `arguments[i]`.
 
 ```js
 function f(a) {
@@ -253,125 +314,120 @@ function f(a) {
   a = 42;
   return [a, arguments[0]];
 }
-var pair = f(17);
-console.log(pair[0] === 42);
-console.log(pair[1] === 17);
-```
-
-Troisièmement, `arguments.callee` n'est plus supporté. En temps normal `arguments.callee` contient la référence de la fonction courante. Il suffit d'appeler la fonction courante par son nom si elle n'est pas anonyme. `arguments.callee` en mode strict est une propriété non supprimable qui lèvera une erreur si elle est définie ou récupérée :
-
-```js
-"use strict";
-var f = function () {
-  return arguments.callee;
-};
-f(); // lève une TypeError
+const pair = f(17);
+console.assert(pair[0] === 42);
+console.assert(pair[1] === 17);
 ```
 
 ### « Sécuriser » JavaScript
 
-Le mode strict permet d'écrire plus simplement du code JavaScript sûr. Certains sites web fournissent aujourd'hui des outils pour que les utilisateurs puissent écrire du JavaScript qui sera exécuté sur le site pour les autres utilisateurs. Dans un navigateur web, le JavaScript peut accéder à certaines informations privées de l'utilisateur. Il faut donc transformer le JavaScript écrit par un utilisateur externe pour que le code correspondant soit exécuté de façon sécurisée pour les autres utilisateurs. Pour ce faire, il faut effectuer des vérifications au moment de l'exécution. En effet, JavaScript est suffisamment flexible pour que vérifier du code avant l'exécution soit très complexe voire impossible. En revanche, vérifier le comportement du code lors de l'exécution a un coût sur les performances. Pour réduire ce nombre de vérifications et bénéficier de meilleures performances dans ce scénario, on peut restreindre le code qui peut être envoyé à du code en mode strict.
+Le mode strict facilite l'écriture de JavaScript «&nbsp;sécurisé&nbsp;». Certains sites Web offrent désormais des moyens pour les utilisateur·ice·s d'écrire du JavaScript qui est exécuté par le site _au nom d'autres utilisateur·ice·s_. Le JavaScript dans les navigateurs peut accéder aux informations privées de l'utilisateur·ice, donc ce JavaScript doit être partiellement transformé avant d'être exécuté, afin de censurer l'accès aux fonctionnalités interdites. La flexibilité de JavaScript rend cela pratiquement impossible sans de nombreuses vérifications à l'exécution. Certaines fonctions du langage sont si omniprésentes que l'exécution de vérifications à l'exécution a un coût de performance considérable. Quelques ajustements du mode strict, plus l'exigence que le JavaScript envoyé par l'utilisateur·ice soit du code en mode strict et qu'il soit invoqué d'une certaine manière, réduisent considérablement le besoin de ces vérifications à l'exécution.
 
-Tout d'abord, la valeur passée en tant que `this` à une fonction n'est pas nécessairement transformée en un objet en mode strict. Pour une fonction « normale », `this` est toujours un objet : soit l'objet fourni si la valeur fournie pour `this` était un objet, soit la valeur, transformée en un objet quand c'est un booléen, une chaîne de caractères ou un nombre. Cette valeur peut également être l'objet global si `this` vaut `null` ou `undefined` lorsqu'il est passé à la fonction. (Les fonctions {{jsxref("Function.prototype.call()")}}, {{jsxref("Function.prototype.apply()")}} ou {{jsxref("Function.prototype.bind()")}} peuvent être utilisées lorsqu'on souhaite spécifier une certaine valeur pour `this`.) Cette conversion automatique en objet a un certain coût en termes de performances mais cela peut également exposer l'objet global ce qui est dangereux dans les navigateurs : en effet, l'objet global permet d'accéder à certaines fonctionnalités qui rendraient le code non-sécurisé. Ainsi, en mode strict, la valeur `this` n'est pas transformée en un objet et si elle n'est pas définie, `this` sera {{jsxref("undefined")}} :
+#### Pas de substitution de `this`
+
+La valeur passée comme `this` à une fonction en mode strict n'est pas forcée à devenir un objet (c'est-à-dire «&nbsp;encapsulée&nbsp;»). Pour une fonction en mode non strict, `this` est toujours un objet&nbsp;: soit l'objet fourni, si appelé avec un `this` de type objet&nbsp;; soit la valeur encapsulée de `this`, si appelé avec un primitif comme `this`&nbsp;; soit l'objet global, si appelé avec `undefined` ou `null` comme `this`. (Utilisez {{JSxRef("Function/call", "call()")}}, {{JSxRef("Function/apply", "apply()")}}, ou {{JSxRef("Function/bind", "bind()")}} pour définir un `this` particulier.) Non seulement l'encapsulation automatique est un coût en termes de performance, mais exposer l'objet global dans les navigateurs est un risque pour la sécurité, car l'objet global donne accès à des fonctionnalités que les environnements JavaScript «&nbsp;sécurisés&nbsp;» doivent restreindre. Ainsi, pour une fonction en mode strict, le `this` défini n'est pas encapsulé dans un objet, et si non défini, `this` est `undefined` au lieu de {{JSxRef("globalThis")}}&nbsp;:
 
 ```js
 "use strict";
-function fun() {
+function fonc() {
   return this;
 }
-console.log(fun() === undefined);
-console.log(fun.call(2) === 2);
-console.log(fun.apply(null) === null);
-console.log(fun.call(undefined) === undefined);
-console.log(fun.bind(true)() === true);
+console.assert(fonc() === undefined);
+console.assert(fonc.call(2) === 2);
+console.assert(fonc.apply(null) === null);
+console.assert(fonc.call(undefined) === undefined);
+console.assert(fonc.bind(true)() === true);
 ```
 
-Cela signifie entre autres qu'il est impossible de faire référence à l'objet `window` du navigateur grâce à `this` au sein d'une fonction en mode strict.
+#### Supprimer les propriétés de parcours de pile
 
-Ensuite, en mode strict, il n'est plus possible de remonter la pile d'appels grâce aux extensions communément implémentées. Par exemple, dans du code non strict, lorsqu'une fonction `fun` est en train d'être appelée, `fun.caller` fait référence à la fonction qui a appelé `fun` la dernière et `fun.arguments` correspond à l'objet `arguments` pour cet appel à `fun`. Ces deux extensions posent problème pour la sécurité car elles permettent au code d'accéder à des fonctions privilégiées et à leurs arguments (éventuellement non sécurisés). Si `fun` est passée en mode strict, `fun.caller` et `fun.arguments` seront des propriétés non-supprimables qui lèveront une exception pour chaque tentative d'accès ou de modification :
+En mode strict, il n'est plus possible de «&nbsp;parcourir&nbsp;» la pile JavaScript. De nombreuses implémentations ont l'habitude de mettre en œuvre certaines fonctionnalités d'extension qui permettent de détecter l'appelant en amont d'une fonction. Lorsqu'une fonction `fonc` est en cours d'appel, [`fonc.caller`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/caller) est la fonction qui a le plus récemment appelé `fonc`, et [`fonc.arguments`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/arguments) est les `arguments` pour cet appel de `fonc`. Les deux extensions posent problème pour le JavaScript «&nbsp;sécurisé&nbsp;», car elles permettent au code «&nbsp;sécurisé&nbsp;» d'accéder aux fonctions «&nbsp;privilégiées&nbsp;» et à leurs arguments (potentiellement non sécurisés). Si `fonc` est en mode strict, `fonc.caller` et `fonc.arguments` sont des propriétés qui lèvent une erreur lorsqu'elles sont définies ou récupérées&nbsp;:
 
 ```js
-function restricted() {
+function restreinte() {
   "use strict";
-  restricted.caller; // lève une TypeError
-  restricted.arguments; // lève une TypeError
+  restreinte.caller; // lève une TypeError
+  restreinte.arguments; // lève une TypeError
 }
-function privilegedInvoker() {
-  return restricted();
+function invocateurPrivilegie() {
+  return restreinte();
 }
-privilegedInvoker();
+invocateurPrivilegie();
 ```
 
-Enfin, pour une fonction en mode strict, `arguments` ne permet pas d'accéder aux variables passées à la fonction lors de l'appel. Dans certaines anciennes implémentations d'ECMAScript, `arguments.caller` était un objet dont les propriétés étaient des alias pour les variables passées à la fonction. Cela entraîne [un problème de sécurité](https://stuff.mit.edu/iap/2008/facebook/) car cela empêche de cacher des valeurs privilégiées via l'abstraction des fonctions. Cela empêche aussi de nombreuses optimisations. Pour ces raisons, les navigateurs récents n'implémentent plus cet objet. Cependant, étant donné sa présence historique, en mode strict, `arguments.caller` est une propriété non-supprimable qui déclenche une exception pour toute tentative d'accès ou de modification :
-
-```js
-"use strict";
-function fun(a, b) {
-  "use strict";
-  var v = 12;
-  return arguments.caller; // lève une TypeError
-}
-fun(1, 2); // n'expose pas v (ni a ou b)
-```
-
-### Prévoir la suite : les prochaines versions d'ECMAScript
-
-Les prochaines versions d'ECMAScript inclueront certainement une nouvelle syntaxe, de nouveaux mots-clés. Le mode strict d'ECMAScript 5 applique certaines restrictions qui permettent de prévoir les transitions à venir lorsque des changements auront lieu. Il sera ainsi plus simple de modifier le code si les erreurs relatives à une nouvelle syntaxe sont mises en avant grâce au mode strict.
-
-Premièrement, en mode strict, une liste d'identifiants fait partie des mots-clés réservés. Ces termes sont : `implements`, `interface`, `let`, `package`, `private`, `protected`, `public`, `static`, et `yield`. En mode strict, il est donc impossible de nommer des variables ou des arguments avec ces noms.
-
-```js
-function package(protected) {
-  // !!!
-  "use strict";
-  var implements; // !!!
-
-  // !!!
-  interface: while (true) {
-    break interface; // !!!
-  }
-
-  function private() {} // !!!
-}
-function fun(static) {
-  "use strict";
-} // !!!
-```
-
-Deux défauts liés à Mozilla Firefox : tout d'abord si votre code est en JavaScript 1.7 ou supérieur (par exemple pour du code qui concerne le chrome dans les extensions ou lorsqu'on utilise les balises `<script type="">`) et qu'il est en mode strict, `let` et `yield` fonctionnent de la façon dont ils fonctionnaient originellement au sein de Firefox. En revanche, pour du code strict utilisé sur une page web et chargé avec `<script src="">` ou `<script>...</script>`, on ne pourra pas utiliser `let`/`yield` comme identifiants. Ensuite, bien qu'ES5 réserve les mots-clés `class`, `enum`, `export`, `extends`, `import`, et `super` pour le mode strict et le mode non strict, les versions antérieures à Firefox 5 ne réservaient ces mots-clés que pour le mode strict.
-
-Deuxièmement, [le mode strict interdit les déclarations de fonctions qui ne sont pas au niveau le plus haut d'un script ou d'une fonction](https://whereswalden.com/2011/01/24/new-es5-strict-mode-requirement-function-statements-not-at-top-level-of-a-program-or-function-are-prohibited/). En mode normal, il est possible de déclarer une fonction n'importe où avec une déclaration de fonction (voir {{jsxref("Statements/function","function")}}). Ceci ne fait pas partie de la spécification ECMAScript et est donc une extension. [Le mode strict interdit cela](https://wiki.ecmascript.org/doku.php?id=conventions:no_non_standard_strict_decls), ce qui permet de lever toute ambiguité par rapport aux futures spécifications ECMAScript sur cette fonctionnalité. On notera que les instructions de fonctions écrites en dehors du plus haut niveau sont autorisées avec ES2015 :
+De même, [`arguments.callee`](/fr/docs/Web/JavaScript/Reference/Functions/arguments/callee) n'est plus pris en charge. En mode négligent, `arguments.callee` fait référence à la fonction englobante. Ce cas d'utilisation n'est pas pertinent&nbsp;: nommez la fonction englobante&nbsp;! De plus, `arguments.callee` entrave considérablement les optimisations telles que l'incise des fonctions, car il faut pouvoir fournir une référence à la fonction qui n'est pas mise en incise si l'on accède à `arguments.callee`. Pour les fonctions en mode strict, `arguments.callee` est une propriété non supprimable qui lève une erreur lorsqu'elle est définie ou récupérée&nbsp;:
 
 ```js
 "use strict";
-if (true) {
-  function f() {} // !!! erreur de syntaxe
-  f();
+function f() {
+  return arguments.callee;
 }
-
-for (var i = 0; i < 5; i++) {
-  function f2() {} // !!! erreur de syntaxe
-  f2();
-}
-
-function truc() {
-  // OK
-  function bidule() {} // OK également
-}
+f(); // lève une TypeError
 ```
 
-Cette interdiction n'est pas, à proprement parler, liée au mode strict. En effet, de telles déclarations de fonctions ne font pas partie d'ES5. Cependant, c'est un choix du comité ECMAScript que cette interdiction soit implémentée.
+### Préparer JavaScript pour l'avenir
 
-## Le mode strict dans les navigateurs
+#### Mots réservés supplémentaires
 
-Désormais, l'ensemble des navigateurs majeurs implémentent le mode strict. Cependant, il existe toujours un certain nombre de disparités et certains navigateurs actuels ou avec leurs anciennes versions ne supportent pas le mode strict. Le mode strict modifie des éléments de sémantique de JavaScript ; faire appel au mode strict pour des navigateurs qui ne le supportent pas peut donc entraîner des erreurs indésirables. Pour cette raison, il faut faire attention à la façon dont on exécute du code strict et bien tester ce code sur l'ensemble des navigateurs : ceux qui supportent le mode strict comme ceux qui ne supportent pas ce mode.
+Les [mots réservés](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#mots_réservés) sont des identificateurs qui ne peuvent pas être utilisés comme noms de variables. Le mode strict réserve davantage de noms que le mode négligent, certains étant déjà utilisés dans le langage, et d'autres étant réservés pour l'avenir afin de faciliter la mise en œuvre des extensions de syntaxe futures.
+
+- `implements`
+- `interface`
+- {{JSxRef("let")}}
+- `package`
+- `private`
+- `protected`
+- `public`
+- [`static`](/fr/docs/Web/JavaScript/Reference/Classes/static)
+- {{JSxRef("yield")}}
+
+## Passer au mode strict
+
+Le mode strict a été conçu de manière à ce que la transition vers celui-ci puisse se faire progressivement. Il est possible de modifier chaque fichier individuellement et même de passer le code en mode strict jusqu'au niveau de granularité des fonctions.
+
+Vous pouvez migrer une base de code vers le mode strict en ajoutant d'abord `"use strict"` à un morceau de code source, puis en corrigeant toutes les erreurs d'exécution, tout en faisant attention aux différences sémantiques.
+
+### Erreurs de syntaxe
+
+Lors de l'ajout de `'use strict';`, les cas suivants lèvent une {{JSxRef("SyntaxError")}} avant l'exécution du script&nbsp;:
+
+- La syntaxe octale `const n = 023;`
+- L'instruction {{JSxRef("with")}}
+- L'utilisation de {{JSxRef("delete")}} sur un nom de variable `delete myVariable`;
+- L'utilisation de [`eval`](/fr/docs/Web/JavaScript/Reference/Global_Objects/eval) ou [`arguments`](/fr/docs/Web/JavaScript/Reference/Functions/arguments) comme nom de variable ou d'argument de fonction
+- L'utilisation de l'un des nouveaux [mots-clés réservés](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#reserved_words) (en prévision des futures fonctionnalités du langage)&nbsp;: `implements`, `interface`, `let`, `package`, `private`, `protected`, `public`, `static` et `yield`
+- La déclaration de deux paramètres de fonction portant le même nom `function f(a, b, b) {}`
+- La déclaration du même nom de propriété deux fois dans un littéral d'objet `{a: 1, b: 3, a: 7}`. Cette contrainte a été supprimée par la suite ([bogue 1041128 <sup>(angl.)</sup>](https://bugzil.la/1041128)).
+
+Ces erreurs sont utiles, car elles révèlent des erreurs évidentes ou de mauvaises pratiques. Elles se produisent avant l'exécution du code, ce qui les rend facilement détectables tant que le code est analysé par le moteur d'exécution.
+
+### Nouvelles erreurs d'exécution
+
+JavaScript échoue silencieusement dans les contextes où ce qui est fait doit être une erreur. Le mode strict lève une exception dans de tels cas. Si votre base de code contient de tels cas, des tests sont nécessaires pour s'assurer que rien n'est cassé. Vous pouvez vérifier ces erreurs au niveau de granularité des fonctions.
+
+- L'affectation à une variable non déclarée lève une {{JSxRef("ReferenceError")}}. Cela a pour effet de créer une propriété sur l'objet global, ce qui est rarement le comportement attendu. Si vous voulez vraiment définir une valeur sur l'objet global, affectez-la explicitement comme propriété de `globalThis`.
+- L'échec de l'affectation à une propriété d'objet (par exemple, si elle est en lecture seule) lève une {{JSxRef("TypeError")}}. En mode non strict, cela échoue silencieusement.
+- La suppression d'une propriété non supprimable lève une {{JSxRef("TypeError")}}. En mode non strict, cela échoue silencieusement.
+- L'accès à [`arguments.callee`](/fr/docs/Web/JavaScript/Reference/Functions/arguments/callee), [`strictFunction.caller`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/caller), ou [`strictFunction.arguments`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/arguments) lève une {{JSxRef("TypeError")}} si la fonction est en mode strict. Si vous utilisez `arguments.callee` pour appeler la fonction de manière récursive, vous pouvez utiliser une expression de fonction nommée à la place.
+
+### Différences sémantiques
+
+Ces différences sont très subtiles. Il est possible qu'une suite de tests ne détecte pas ce genre de différence subtile. Un examen attentif de votre base de code est probablement nécessaire pour s'assurer que ces différences n'affectent pas la sémantique de votre code. Heureusement, cet examen attentif peut être effectué progressivement à l'échelle des fonctions.
+
+- `this`
+  - : En mode négligent, les appels de fonction comme `f()` passent l'objet global comme valeur de `this`. En mode strict, il est maintenant `undefined`. Lorsque qu'une fonction est appelée avec [`call`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/call) ou [`apply`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/apply), si la valeur est une valeur primitive, celle-ci est encapsulée dans un objet (ou l'objet global pour `undefined` et `null`). En mode strict, la valeur est passée directement sans conversion ni remplacement.
+- `arguments`
+  - : En mode négligent, la modification d'une valeur dans l'objet `arguments` modifie l'argument nommé correspondant. Cela complique les optimisations pour les moteurs JavaScript et rend le code plus difficile à lire/comprendre. En mode strict, l'objet `arguments` est créé et initialisé avec les mêmes valeurs que les arguments nommés, mais les modifications apportées à l'objet `arguments` ou aux arguments nommés ne se reflètent pas l'une dans l'autre.
+- `eval`
+  - : Le code en mode strict, `eval` ne crée pas de nouvelle variable dans la portée à partir de laquelle il a été appelé. De plus, bien sûr, en mode strict, la chaîne de caractères est évaluée avec les règles du mode strict. Des tests approfondis doivent être effectués pour s'assurer que rien ne se casse. Ne pas utiliser `eval` si vous n'en avez pas vraiment besoin peut être une autre solution pragmatique.
+- Déclarations de fonction à portée de bloc
+  - : En mode négligent, une déclaration de fonction à l'intérieur d'un bloc peut être visible en dehors du bloc et même appelable. En mode strict, une déclaration de fonction à l'intérieur d'un bloc n'est visible qu'à l'intérieur du bloc.
+
+## Spécifications
+
+{{Specifications}}
 
 ## Voir aussi
 
-- [Where's Walden? » New ES5 strict mode support: now with poison pills!](https://whereswalden.com/2010/09/08/new-es5-strict-mode-support-now-with-poison-pills/) (billet en anglais)
-- [Where's Walden? » New ES5 strict mode requirement: function statements not at top level of a program or function are prohibited](https://whereswalden.com/2011/01/24/new-es5-strict-mode-requirement-function-statements-not-at-top-level-of-a-program-or-function-are-prohibited/) (billet en anglais)
-- [Where's Walden? » New ES5 strict mode support: new vars created by strict mode eval code are local to that code only](https://whereswalden.com/2011/01/10/new-es5-strict-mode-support-new-vars-created-by-strict-mode-eval-code-are-local-to-that-code-only/) (billet en anglais)
-- [John Resig - ECMAScript 5 Strict Mode, JSON, and More](https://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/) (billet en anglais)
-- [ECMA-262-5 in detail. Chapter 2. Strict Mode.](https://dmitrysoshnikov.com/ecmascript/es5-chapter-2-strict-mode/) (billet en anglais)
-- [Tableau de compatibilité pour le mode strict](https://kangax.github.io/compat-table/es5/#Strict_mode) (Kangax)
-- [Passer au mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode)
+- Le guide [des modules JavaScript](/fr/docs/Web/JavaScript/Guide/Modules)
+- [La grammaire lexicale](/fr/docs/Web/JavaScript/Reference/Lexical_grammar)

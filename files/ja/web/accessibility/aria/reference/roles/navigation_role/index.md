@@ -3,7 +3,7 @@ title: "ARIA: navigation ロール"
 short-title: navigation
 slug: Web/Accessibility/ARIA/Reference/Roles/navigation_role
 l10n:
-  sourceCommit: 5e815d522e796fb2209fa8470616b37e31c572b4
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `navigation` ロールは、ウェブサイトやページコンテンツをナビゲートするために使用される主要なリンクのグループを識別するために使用します。
@@ -38,28 +38,13 @@ l10n:
 
 なし。
 
-## 例
-
-```html
-<div role="navigation" aria-label="顧客サービス">
-  <ul>
-    <li><a href="#">ヘルプ</a></li>
-    <li><a href="#">注文追跡</a></li>
-    <li><a href="#">出荷と配達</a></li>
-    <li><a href="#">返品</a></li>
-    <li><a href="#">お問い合わせ</a></li>
-    <li><a href="#">お店を探す</a></li>
-  </ul>
-</div>
-```
-
-## アクセシビリティの考慮
+## アクセシビリティの注意事項
 
 [ランドマークロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles#3._ランドマークロール)は、文書のより大きな全体的なセクションを識別するために、控えめに使用することを意図しています。 あまりにも多くのランドマークロールを使用すると、スクリーンリーダーで「ノイズ」が発生し、ページ全体のレイアウトを理解することが難しくなります。
 
 ## ベストプラクティス
 
-### 好ましい HTML
+### HTML を推奨
 
 {{HTMLElement('nav')}} 要素を使用すると、自動的にそのセクションが`navigation` ロールを持つことを伝えます。 可能な限り、`<nav>` 要素を代わりに使用することをお勧めします。
 
@@ -104,6 +89,21 @@ l10n:
 #### 冗長な説明
 
 スクリーンリーダーは、ランドマークロールの種類をアナウンスします。 このため、ラベルでランドマークが何であるかを説明する必要はありません。 例えば、`aria-label="主要なナビゲーション"` の `role="navigation"` の宣言は、「主要なナビゲーションナビゲーション」のように重複してアナウンスされます。
+
+## 例
+
+```html
+<div role="navigation" aria-label="顧客サービス">
+  <ul>
+    <li><a href="#">ヘルプ</a></li>
+    <li><a href="#">注文追跡</a></li>
+    <li><a href="#">出荷と配達</a></li>
+    <li><a href="#">返品</a></li>
+    <li><a href="#">お問い合わせ</a></li>
+    <li><a href="#">お店を探す</a></li>
+  </ul>
+</div>
+```
 
 ## 仕様書
 

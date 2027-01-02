@@ -1,58 +1,60 @@
 ---
 title: "ARIA: button ロール"
+short-title: button
 slug: Web/Accessibility/ARIA/Reference/Roles/button_role
-original_slug: Web/Accessibility/ARIA/Roles/button_role
 l10n:
-  sourceCommit: 02e1bfcad5fd0de845fb033d331c3c027afa2d6e
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-`button` ロールは、ユーザーによってアクティブ化されたときに反応を引き起こすクリック可能な要素のためのものです。 `role="button"` を追加すると、この要素がボタンであるものの、ボタンの機能を提供していないことをスクリーンリーダーに伝えます。代わりに {{HTMLElement("button")}} または {{HTMLElement("input")}} に `type="button"` を付けたものを使用してください。
+`button` ロールは、ユーザーがアクティブ化したときに応答するクリック可能な要素を示します。`role="button"` を追加すると、要素がボタンであることをスクリーンリーダーに伝えますが、クリックイベントやキーボード操作など、一般的なボタンの機能は提供しません。こうした機能は自分で追加できますが、通常は代わりに {{HTMLElement("button")}} または `type="button"` を指定した {{HTMLElement("input")}} を使用してください。
 
 ## 解説
 
-button ロールは、スクリーンリーダーなどの支援技術に対して、要素をボタンとして識別するものです。ボタンは、フォームを送信する、ダイアログを開く、アクションを取り消す、新しいレコードを挿入する、情報を表示するなどのコマンドを実行するために使用されるウィジェットです。 `role="button"` を追加すると、その要素がボタンであることを支援技術に指示しますが、ボタンの機能は提供しません。代わりに {{HTMLElement("button")}} または {{HTMLElement("input")}} に `type="button"` を付けたものを使用してください。
+`button` ロールは、スクリーンリーダーなどの支援技術に対して、要素をボタンとして識別します。ボタンは、フォームの送信、ダイアログを開くこと、操作の取り消し、新しいレコードの挿入、情報の表示などを実行するウィジェットです。`role="button"` を追加すると、その要素がボタンであることを支援技術に伝えますが、クリックイベントやキーボード操作など、一般的なボタンの機能は提供しません。こうした機能は自分で追加できますが、通常は代わりに {{HTMLElement("button")}} または `type="button"` を指定した {{HTMLElement("input")}} を使用してください。
 
 `button` ロールは [`aria-pressed`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed) 属性との組み合わせで、[トグルボタンを生成](#トグルボタン)するために使用することができます。
 
 ```html
-<div id="saveChanges" tabindex="0" role="button" aria-pressed="false">Save</div>
+<div id="saveChanges" tabindex="0" role="button" aria-pressed="false">
+  変更を保存
+</div>
 ```
 
 上記の例ではフォーカス可能なボタンを作成していますが、ボタンの外観や機能を含めるには、 JavaScript と CSS が必要です。 {{HTMLElement("button")}} や {{HTMLElement("input")}} に `type="button"` を付けた要素を使用すると、これらの機能が既定で提供されます。
 
 ```html
-<button type="button" id="saveChanges">Save</button>
+<button type="button" id="saveChanges">変更を保存</button>
 ```
 
 > [!NOTE]
-> `role="button"` を意味論的な `<button>` や `<input type="button">` 要素の代わりに使用する場合は、要素をフォーカス可能にし、 {{domxref("Element/click_event", "click")}} イベントと {{domxref("Element/keydown_event", "keydown")}} イベントのイベントハンドラーを定義する必要があります。これは、あらゆる形のユーザー入力を処理するために、 <kbd>Enter</kbd> キーと <kbd>Space</kbd> キーを取り扱うことを含みます。[公式の WAI-ARIA サンプルコード](https://www.w3.org/TR/wai-aria-practices/examples/button/button.html)を参照してください。
+> `role="button"` を意味を持つ `<button>` 要素や `<input type="button">` 要素の代わりに使用する場合は、要素をフォーカス可能にし、{{domxref("Element/click_event", "click")}} イベントと {{domxref("Element/keydown_event", "keydown")}} イベントのイベントハンドラーを定義する必要があります。あらゆる形のユーザー入力を処理するには、<kbd>Enter</kbd> キーと <kbd>Space</kbd> キーの両方を扱います。詳しくは[公式の WAI-ARIA サンプルコード](https://www.w3.org/WAI/ARIA/apg/patterns/button/examples/button/)を参照してください。<sup>(英語)</sup>
 
 通常のボタンウィジェットに加えて、ボタン以外の要素を使用してトグルボタンまたはメニューボタンを作成する場合は、`role="button"` を含める必要があります。
 
-トグルボタンは、オフ (押されていない) またはオン (押されている) のいずれかが可能な 2 つの状態のボタンです。 [`aria-pressed`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed) 属性の `true` または `false` の値で、ボタンをトグルボタンとして認識します。
+トグルボタンは、オフ（押されていない）またはオン（押されている）のいずれかになる 2 つの状態を持つボタンです。[`aria-pressed`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed) 属性の `true` または `false` の値で、ボタンをトグルボタンとして認識します。
 
 メニューボタンは、メニューを制御するボタンであり、 [`aria-haspopup`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-haspopup) プロパティ属性に `menu` または `true` が設定されています。
 
-### すべての子孫が表示用途になる
+### すべての子孫は表示用になる
 
-プラットフォームのアクセシビリティ API で表わす際に、ユーザーインターフェイスのコンポーネントの種類によっては、テキストしか含むことができないことがあります。アクセシビリティ API には、 `button` に含まれる意味づけされた要素を表現する方法がありません。この制限に対応するため、ブラウザーでは、`button` 要素のすべての子孫要素に自動的に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを適用します。これは、意味的な子をサポートしていないロールであるためです。
+プラットフォームのアクセシビリティ API で表わす際に、ユーザーインターフェイスのコンポーネントの種類によっては、テキストしか含むことができないことがあります。アクセシビリティ API には、`button` に含まれる意味を持つ要素を表現する方法がありません。この制限に対応するため、ブラウザーは任意の `button` 要素のすべての子孫要素に [`presentation`](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/presentation_role) ロールを自動的に適用します。これは、`presentation` ロールが意味を持つ子要素に対応しないためです。
 
 例えば、見出しを含む以下の `button` 要素を考えてみましょう。
 
 ```html
-<div role="button"><h3>Title of my button</h3></div>
+<div role="button"><h3>このボタンの見出し</h3></div>
 ```
 
 `button` の子孫は表示用途になるので、以下のコードと等価になります。
 
 ```html
-<div role="button"><h3 role="presentation">Title of my button</h3></div>
+<div role="button"><h3 role="presentation">このボタンの見出し</h3></div>
 ```
 
 支援技術のユーザーの視点からは、見出しが存在しないことになります。上記のコード片は以下のものと[アクセシビリティツリー](/ja/docs/Glossary/Accessibility_tree)上では同じになるからです。
 
 ```html
-<div role="button">Title of my button</div>
+<div role="button">このボタンの見出し</div>
 ```
 
 ### 関連する WAI-ARIA のロール、ステート、プロパティ
@@ -68,7 +70,7 @@ button ロールは、スクリーンリーダーなどの支援技術に対し�
 
 ### トグルボタン
 
-トグルボタンには通常、押された状態と押されていない状態の 2 つの状態があります。 3 番目の混合 (mixed) 状態は、他のトグルボタンやチェックボックスなど、すべてが同じ値を共有するわけではない他の要素を制御するトグルボタンで使用できます。 要素がトグルボタンであるかどうかは、 (要素がネイティブなボタン要素でない場合に) ボタン (`button`) ロールに加えて [`aria-pressed`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed) 属性で示すことができます。
+トグルボタンには通常、押された状態と押されていない状態の 2 つの状態があります。3 つ目の混合状態は、他のトグルボタンやチェックボックスなど、すべてが同じ値を共有するわけではない要素を制御するトグルボタンで使用できます。要素がトグルボタンであるかどうかは、ネイティブのボタン要素でない場合、ボタン (`button`) ロールに加えて [`aria-pressed`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed) 属性で示すことができます。
 
 - `aria-pressed` が使用されていない場合、または "undefined" 状態に設定されている場合、ボタンはトグルボタンではありません。
 - `aria-pressed="false"` が使用されている場合、ボタンは現在押されていないトグルボタンです。
@@ -77,7 +79,7 @@ button ロールは、スクリーンリーダーなどの支援技術に対し�
 
 例として、「ミュート」というラベルの付いたオーディオプレーヤーのミュートボタンは、`aria-pressed` 状態を true に設定することで、音がミュートされていることを示します。 トグルボタンのラベルは、その状態が変化しても変更してはいけません。 この例では、ラベルは「ミュート」のままで、スクリーンリーダーは、`aria-pressed` の値に応じて、「ミュートトグルボタンが押されました」や「ミュートトグルボタンが押されていません」と読み上げます。 ボタンのラベルを「ミュート」から「ミュート解除」に変わるようなデザインであれば、トグルボタンは適切ではないため、`aria-pressed` 属性は省略されます。
 
-### キーボードインタラクション
+### キーボード操作
 
 | キー             | 機能                       |
 | ---------------- | -------------------------- |
@@ -95,7 +97,20 @@ button ロールは、スクリーンリーダーなどの支援技術に対し�
 - `onclick`
   - : マウスクリックイベントやタッチイベントを使用してボタンがアクティブ化されたときに発生するイベントを処理します。
 - `onKeyDown`
-  - : キーボードの Enter キーまたは Space キーを使用してボタンがアクティブ化されたときに発生するイベントを処理します。 ([非推奨の onKeyPress](/ja/docs/Web/API/Element/keypress_event) ではないことに注意してください)
+  - : キーボードの Enter キーまたは Space キーを使用してボタンがアクティブ化されたときに発生するイベントを処理します（[非推奨の onKeyPress](/ja/docs/Web/API/Element/keypress_event) ではないことに注意してください）。
+
+## アクセシビリティの注意事項
+
+ボタンはインタラクティブなコントロールであるため、フォーカス可能です。`button` ロールを、それ自体ではフォーカスできない要素（`<span>`、`<div>`、`<p>` など）に追加する場合、ボタンをフォーカス可能にするために `tabindex` 属性を使用する必要があります。
+
+> [!WARNING]
+> リンクにボタンロールを付ける場合は注意してください。ボタンは <kbd>Space</kbd> キーまたは <kbd>Enter</kbd> キーで操作しますが、リンクは <kbd>Enter</kbd> キーで操作します。つまり、リンクをボタンのように動作させる場合、`role="button"` を追加するだけでは不十分です。ネイティブボタンと同じ動作にするには、<kbd>Space</kbd> キーを検出するキーイベントハンドラーも追加する必要があります。
+
+`button` ロールを使用すると、スクリーンリーダーは要素をボタンとして読み上げます。通常、「クリック」の後にボタンのアクセス可能な名前が続きます。アクセス可能な名前は、要素の内容、`aria-label` の値、`aria-labelledby` 属性が参照する要素、または指定されている場合は説明です。
+
+## ベストプラクティス
+
+リンクがボタンのアクションを実行する場合、その要素に `role="button"` を指定すると、支援技術を利用するユーザーが要素の機能を理解するのに役立ちます。ただし、より良い方法は、機能と ARIA ロールに合うように視覚デザインを調整することです。可能な場合は、`button` ロールではなく、ネイティブ HTML のボタン（`<button>`、`<input type="button">`、`<input type="submit">`、`<input type="reset">`、`<input type="image">`）を使用してください。ネイティブ HTML のボタンは、すべてのユーザーエージェントと支援技術に対応しており、追加のカスタマイズなしでキーボード操作とフォーカスに関する要件を満たします。
 
 ## 例
 
@@ -103,24 +118,18 @@ button ロールは、スクリーンリーダーなどの支援技術に対し�
 
 この例では、 span 要素にボタン (`button`) ロールが与えられています。 `<span>` 要素が使用されるため、ボタンをフォーカス可能にし、ページのタブ順序の一部にするために、`tabindex` 属性が必要です。 含まれている CSS スタイルは、`<span>` 要素をボタンのように見せ、ボタンにフォーカスがあるときに視覚的な合図を提供するために提供されています。
 
-`handleBtnClick` イベントハンドラーと `handleBtnKeyDown` イベントハンドラーは、マウスクリックまたは <kbd>Space</kbd> キーや <kbd>Enter</kbd> キーを使用してアクティブ化されると、ボタンのアクションを実行します。 この場合のアクションは、名前のリストに新しい名前を追加することです。
+`handleCommand` イベントハンドラーは、マウスクリックまたは <kbd>Space</kbd> キーや <kbd>Enter</kbd> キーでボタンをアクティブ化したときに処理を実行します。この例では、名前のリストに新しい名前を追加します。
 
 テキストボックスに名前を入れて、例を試してください。 ボタンを押すと、名前がリストに追加されます。
 
 #### HTML
 
 ```html
-<h1>ARIA Button Example</h1>
+<h1>ARIA ボタンの例</h1>
 <ul id="nameList"></ul>
-<label for="newName">Enter your Name: </label>
+<label for="newName">名前を入力してください: </label>
 <input type="text" id="newName" />
-<span
-  role="button"
-  tabindex="0"
-  onclick="handleCommand(event)"
-  onKeyDown="handleCommand(event)"
-  >Add Name</span
->
+<span role="button" tabindex="0">名前を追加</span>
 ```
 
 #### CSS
@@ -147,10 +156,10 @@ ul {
 
 ```js
 function handleCommand(event) {
-  // マウスクリックと Enter または Space での
-  // キーボードアクティブ化の両方を処理します
+  // マウスクリックと Enter / Space による
+  // キーボード操作を処理
 
-  // Enter と Space 以外のキー押下ではコマンドを起動しない
+  // Enter と Space 以外のキーではコマンドを起動しない
   if (
     event instanceof KeyboardEvent &&
     event.key !== "Enter" &&
@@ -159,22 +168,26 @@ function handleCommand(event) {
     return;
   }
 
-  // input 要素から新しい名前の値を取得します
+  // input 要素から新しい名前を取得
   const newNameInput = document.getElementById("newName");
   const name = newNameInput.value;
-  newNameInput.value = ""; // テキストフィールドをクリアします
-  newNameInput.focus(); // テキストフィールドにフォーカスを与えて、追加する名前を入力できるようにします。
+  newNameInput.value = ""; // テキストフィールドをクリア
+  newNameInput.focus(); // 次の名前を入力できるようフォーカス
 
-  // リストに空白のエントリーを追加しません。
+  // 空の項目は追加しない
   if (name.length > 0) {
     const listItem = document.createElement("li");
     listItem.appendChild(document.createTextNode(name));
 
-    // 新しい名前をリストに追加します。
+    // リストに名前を追加
     const list = document.getElementById("nameList");
     list.appendChild(listItem);
   }
 }
+
+const btn = document.querySelector("span[role='button']");
+btn.addEventListener("click", handleCommand);
+btn.addEventListener("keydown", handleCommand);
 ```
 
 #### 結果
@@ -188,26 +201,14 @@ function handleCommand(event) {
 #### HTML
 
 ```html
-<button
-  type="button"
-  onclick="handleBtnClick(event)"
-  onKeyDown="handleBtnKeyDown(event)">
-  Mute Audio
-</button>
+<button type="button">音声をミュート</button>
 
-<span
-  role="button"
-  tabindex="0"
-  aria-pressed="false"
-  onclick="handleBtnClick(event)"
-  onKeyDown="handleBtnKeyDown(event)">
-  Mute Audio
-</span>
+<span role="button" tabindex="0" aria-pressed="false"> 音声をミュート </span>
 
 <audio
   id="audio"
   src="https://soundbible.com/mp3/Tyrannosaurus%20Rex%20Roar-SoundBible.com-807702404.mp3">
-  Your browser does not support the `audio` element.
+  このブラウザーは `audio` 要素に対応していません。
 </audio>
 ```
 
@@ -223,7 +224,7 @@ button,
 button:active,
 button:focus,
 [role="button"][aria-pressed="true"] {
-  border: 2px solid #000;
+  border: 2px solid black;
 }
 ```
 
@@ -235,10 +236,10 @@ function handleBtnClick(event) {
 }
 
 function handleBtnKeyDown(event) {
-  // スペースや Enter が押されたかどうかを確認します
-  // "Spacebar" は IE11 に対応するため
+  // Space または Enter が押されたか確認
+  // "Spacebar" は IE11 対応
   if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {
-    // 既定のアクションを防止して Space が押されたときにスクロールするのを止める
+    // Space キーでのスクロールを防止
     event.preventDefault();
     toggleButton(event.target);
   }
@@ -247,37 +248,31 @@ function handleBtnKeyDown(event) {
 function toggleButton(element) {
   const audio = document.getElementById("audio");
 
-  // ボタンが押されているかを確認します
+  // ボタンが押されているか確認
   const pressed = element.getAttribute("aria-pressed") === "true";
 
-  // aria-pressed を反対の状態に変更します
+  // aria-pressed を反転
   element.setAttribute("aria-pressed", !pressed);
 
-  // オーディオファイルの再生状態を切り替えます
+  // オーディオファイルの再生状態を切り替え
   if (pressed) {
     audio.pause();
   } else {
     audio.play();
   }
 }
+
+const button = document.querySelector("button");
+const spanButton = document.querySelector("span[role='button']");
+button.addEventListener("click", handleBtnClick);
+button.addEventListener("keydown", handleBtnKeyDown);
+spanButton.addEventListener("click", handleBtnClick);
+spanButton.addEventListener("keydown", handleBtnKeyDown);
 ```
 
 #### 結果
 
 {{EmbedLiveSample('Toggle_button_example')}}
-
-## アクセシビリティの考慮
-
-ボタンはインタラクティブなコントロールであるため、フォーカス可能です。 ボタン (`button`) ロールがそれ自体ではフォーカスできない要素 (`<span>`、`<div>`、`<p>` など) に追加された場合、ボタンをフォーカス可能にするには `tabindex` 属性を使用する必要があります。
-
-> [!WARNING]
-> ボタンロールでリンクをマークアップするときは注意してください。 ボタンは <kbd>Space</kbd> キーや <kbd>Enter</kbd> キーを使用して操作することが期待されますが、リンクは <kbd>Enter</kbd> キーを使用して操作することが期待されます。つまり、リンクをボタンのような振る舞いで使用する場合、 `role="button"` を追加するだけでは不十分です。 ネイティブなボタンとの一貫性を保つために、<kbd>Space</kbd> キーを待ち受けするキーイベントハンドラーを追加する必要もあります。
-
-ボタン (`button`) ロールを使用すると、スクリーンリーダーは要素をボタンとしてアナウンスします。 通常、「クリック」の後にボタンのアクセス可能な名前が続きます。 アクセス可能な名前は、要素のコンテンツ、または `aria-label` の値、または `aria-labelledby` 属性によって参照される要素、または含まれている場合は説明のいずれかです。
-
-## ベストプラクティス
-
-リンクがボタンのアクションを実行する場合、要素に `role="button"` を指定すると、支援技術のユーザーが要素の機能を理解するのに役立ちます。 ただし、より良い解決策は、機能と ARIA のロールに一致するようにビジュアルデザインを調整することです。 可能な場合は、ボタン (`button`) ロールではなく、ネイティブな HTML のボタン (`<button>`、`<input type="button">`、`<input type="submit">`、`<input type="reset">`、および　`<input type="image">`) を使用することをお勧めします。 ネイティブな HTML のボタンは、すべてのユーザーエージェントと支援技術によってサポートされており、追加のカスタマイズを必要とせずに、デフォルトでキーボードとフォーカスの要件を提供します。
 
 ## 仕様書
 
@@ -290,17 +285,9 @@ function toggleButton(element) {
 - [`<input type="button">`](/ja/docs/Web/HTML/Reference/Elements/input/button)
 - [`<input type="submit">`](/ja/docs/Web/HTML/Reference/Elements/input/submit)
 - [`<input type="reset">`](/ja/docs/Web/HTML/Reference/Elements/input/reset)
-- [`aria-pressed`](https://www.w3.org/TR/wai-aria-1.1/#aria-pressed)
-- [`aria-expanded`](https://www.w3.org/TR/wai-aria-1.1/#aria-expanded)
-- [`aria-haspopup`](https://www.w3.org/TR/wai-aria-1.1/#aria-haspopup)
-- [Strong native semantics in HTML5](https://html.spec.whatwg.org/multipage/dom.html#aria-usage-note)
-- [Notes on Using ARIA in HTML](https://www.w3.org/TR/aria-in-html/)
-- [Official WAI-ARIA example code](https://www.w3.org/TR/wai-aria-practices/examples/button/button.html)
-
-<section id="Quick_links">
-
-1. [**WAI-ARIA ロール**](/ja/docs/Web/Accessibility/ARIA/Reference/Roles)
-
-   {{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/ARIA/Roles")}}
-
-</section>
+- [`aria-pressed`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed)
+- [`aria-expanded`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded)
+- [`aria-haspopup`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-haspopup)
+- [Strong native semantics in HTML5](https://html.spec.whatwg.org/multipage/dom.html#aria-usage-note)<sup>(英語)</sup>
+- [HTML での ARIA の使用に関する注意事項](https://w3c.github.io/using-aria/)<sup>(英語)</sup>
+- [公式の WAI-ARIA サンプルコード](https://www.w3.org/WAI/ARIA/apg/patterns/button/examples/button/)<sup>(英語)</sup>

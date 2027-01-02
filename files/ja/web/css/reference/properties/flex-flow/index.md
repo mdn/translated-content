@@ -1,9 +1,9 @@
 ---
-title: "`flex-flow` プロパティ (CSS)"
+title: "`flex-flow` プロパティ"
 short-title: flex-flow
 slug: Web/CSS/Reference/Properties/flex-flow
 l10n:
-  sourceCommit: 6354422058e438a2599e4eab71eaec8eb40850fa
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
 **`flex-flow`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、フレックスコンテナーの向きと折り返しの動作を同時に指定します。

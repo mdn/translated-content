@@ -3,7 +3,7 @@ title: En-tête Integrity-Policy-Report-Only
 short-title: Integrity-Policy-Report-Only
 slug: Web/HTTP/Reference/Headers/Integrity-Policy-Report-Only
 l10n:
-  sourceCommit: 5ab391405a364e5a512b8182c376261ee8a0bf18
+  sourceCommit: ea7722e995404f47bfaa0d7d0c011472d85aa972
 ---
 
 {{Glossary("response header", "L'en-tête de réponse")}} HTTP **`Integrity-Policy-Report-Only`** permet aux administrateur·ice·s de site web de signaler les ressources chargées par l'agent utilisateur qui violent les garanties de [l'intégrité des sous-ressources](/fr/docs/Web/Security/Defenses/Subresource_Integrity) si la politique d'intégrité est appliquée (en utilisant l'en-tête {{HTTPHeader("Integrity-Policy")}}).
@@ -61,7 +61,7 @@ Cet exemple montre un document qui signale à un point de terminaison de serveur
 Notez que le `integrity-endpoint` utilisé dans `Integrity-Policy-Report-Only` est défini dans l'en-tête {{HTTPHeader("Reporting-Endpoints")}}.
 
 ```http
-Reporting-Endpoints: integrity-endpoint=https://example.com/integrity, backup-integrity-endpoint=https://report-provider.exemple/integrity
+Reporting-Endpoints: integrity-endpoint="https://example.com/integrity", backup-integrity-endpoint="https://report-provider.example/integrity"
 Integrity-Policy-Report-Only: blocked-destinations=(script), endpoints=(integrity-endpoint backup-integrity-endpoint)
 ```
 
@@ -69,18 +69,20 @@ La [charge utile du rapport](/fr/docs/Web/API/Reporting_API#points_de_terminaiso
 Notez que la propriété `body.reportOnly` est `true`, car ce rapport a été déclenché par une violation de `Integrity-Policy-Report-Only`.
 
 ```json
-{
-  "age": "176279",
-  "type": "integrity-violation",
-  "url": "https://example.com",
-  "body": {
-    "documentURL": "https://example.com",
-    "blockedURL": "https://example.com/main.js",
-    "destination": "script",
-    "reportOnly": "true"
-  },
-  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
-}
+[
+  {
+    "age": 176279,
+    "type": "integrity-violation",
+    "url": "https://example.com",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+    "body": {
+      "documentURL": "https://example.com",
+      "blockedURL": "https://example.com/main.js",
+      "destination": "script",
+      "reportOnly": true
+    }
+  }
+]
 ```
 
 ## Spécifications

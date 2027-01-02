@@ -3,7 +3,7 @@ title: "RegExp : propriété multiline"
 short-title: multiline
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/multiline
 l10n:
-  sourceCommit: 8f53af45fae665627a95ac50e177b15d0228b920
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`multiline`** des instances de {{JSxRef("RegExp")}} indique si l'indicateur `m` est utilisé avec cette expression rationnelle.
@@ -35,6 +35,8 @@ console.log(regex2.test("rugby\nfootball"));
 > Pour correspondre au début et à la fin de l'ensemble de la chaîne de caractères en mode `m`, utilisez les [assertions de frontière de tampon](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) `\A`, `\z` et `\Z`.
 
 L'accesseur en écriture de `multiline` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.multiline === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 ## Exemples
 

@@ -5,7 +5,7 @@ l10n:
   sourceCommit: d76defab4ca13261e9de81ae1df125345f847b0a
 ---
 
-{{APIRef("CSS Typed Object Model API")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`CSSKeywordValue()`** コンストラクターは、新しい {{domxref("CSSKeywordValue")}} オブジェクトを生成します。これは CSS のキーワードおよびその他の識別子を表します。
 

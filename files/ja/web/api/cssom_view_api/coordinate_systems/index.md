@@ -2,7 +2,7 @@
 title: 座標系
 slug: Web/API/CSSOM_view_API/Coordinate_systems
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{DefaultAPISidebar("CSSOM view API")}}
@@ -67,28 +67,6 @@ CSS オブジェクトモデルで使用する 4 つの標準座標系があり�
 要素内のマウス座標をログ出力する例を見ていきましょう。
 マウスが内側のボックスに入ったり、内側を移動したり、内側から出たりするたびに、利用できる 4 つのシステムのそれぞれで現在のマウス座標をログ出力することで、イベントが処理されます。
 
-### JavaScript
-
-JavaScript では、コードは {{domxref("EventTarget.addEventListener", "addEventListener()")}} を呼び出して、 inner ボックスに {{domxref("Element/mouseenter_event", "mouseenter")}}、{{domxref("Element/mousemove_event", "mousemove")}}、{{domxref("Element/mouseleave_event", "mouseleave")}} のイベントハンドラーを設定します。
-それぞれのイベントに対して `setCoords()` 関数を呼び出して、`<p>` 要素の内部テキストに各システムの座標を設定しています。
-
-```js
-const log = document.querySelector(".log");
-const inner = document.querySelector(".inner");
-
-function setCoords(e) {
-  log.innerText = `
-    オフセット X/Y: ${e.offsetX}, ${e.offsetY}
-    ビューポート X/Y: ${e.clientX}, ${e.clientY}
-    ページ X/Y: ${e.pageX}, ${e.pageY}
-    画面 X/Y: ${e.screenX}, ${e.screenY}`;
-}
-
-inner.addEventListener("mousemove", setCoords);
-inner.addEventListener("mouseenter", setCoords);
-inner.addEventListener("mouseleave", setCoords);
-```
-
 ### HTML
 
 HTML は `"log"` クラスを持つ `<p>` を収めており、マウスイベントのデータを表示します。
@@ -129,6 +107,28 @@ HTML は `"log"` クラスを持つ `<p>` を収めており、マウスイベ�
   width: 100%;
   text-align: center;
 }
+```
+
+### JavaScript
+
+JavaScript では、コードは {{domxref("EventTarget.addEventListener", "addEventListener()")}} を呼び出して、 inner ボックスに {{domxref("Element/mouseenter_event", "mouseenter")}}、{{domxref("Element/mousemove_event", "mousemove")}}、{{domxref("Element/mouseleave_event", "mouseleave")}} のイベントハンドラーを設定します。
+それぞれのイベントに対して `setCoords()` 関数を呼び出して、`<p>` 要素の内部テキストに各システムの座標を設定しています。
+
+```js
+const log = document.querySelector(".log");
+const inner = document.querySelector(".inner");
+
+function setCoords(e) {
+  log.innerText = `
+    オフセット X/Y: ${e.offsetX}, ${e.offsetY}
+    ビューポート X/Y: ${e.clientX}, ${e.clientY}
+    ページ X/Y: ${e.pageX}, ${e.pageY}
+    画面 X/Y: ${e.screenX}, ${e.screenY}`;
+}
+
+inner.addEventListener("mousemove", setCoords);
+inner.addEventListener("mouseenter", setCoords);
+inner.addEventListener("mouseleave", setCoords);
 ```
 
 ### 結果

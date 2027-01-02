@@ -3,20 +3,16 @@ title: "HTMLInputElement: setSelectionRange() メソッド"
 short-title: setSelectionRange()
 slug: Web/API/HTMLInputElement/setSelectionRange
 l10n:
-  sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
+  sourceCommit: 3869033353873623537ef2d810c1406a7299b49c
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLInputElement.setSelectionRange()`** メソッドは、 {{HTMLElement("input")}} または {{HTMLElement("textarea")}} 要素の中で現在のテキストの選択範囲の開始位置と終了位置を設定します。
+**`setSelectionRange()`** は {{domxref("HTMLInputElement")}} インターフェイスのメソッドで、{{HTMLElement("input")}} 要素内の現在のテキスト選択範囲の先頭位置と末尾位置を設定します。選択状態はすぐに更新されますが、要素にフォーカスがある場合にのみ視覚的なハイライトが表示されます。
 
-オプションとして、新しいバージョンのブラウザーでは、選択が行われたとみなす方向を指定することができます。これにより、例えば、ユーザーが選択範囲を設定するのに、選択されたテキストの末尾から先頭に向けてクリックとドラッグが行われたことを示すことができます。
+このメソッドは、{{domxref("HTMLInputElement.selectionStart")}}、{{domxref("HTMLInputElement.selectionEnd")}}、{{domxref("HTMLInputElement.selectionDirection")}} の各プロパティを 1 回の呼び出しで更新します。入力要素のテキストを**すべて**選択する場合は、代わりに [`select()`](/ja/docs/Web/API/HTMLInputElement/select) メソッドを使用できます。
 
-この関数は 1 回の呼び出しで、 `HTMLInputElement.selectionStart`, `selectionEnd`, `selectionDirection` の各プロパティを更新します。
-
-[WHATWG フォーム仕様書](https://html.spec.whatwg.org/multipage/forms.html#concept-input-apply)によると、 `selectionStart`, `selectionEnd` プロパティと `setSelectionRange` メソッドは、 text, search, URL, tel, password 型の入力欄にのみ適用されることに注意してください。 Chrome のバージョン 33 以降では、それ以外の入力型でこれらのプロパティとメソッドにアクセスすると例外が発生します。例えば、 `number` 型の入力欄では、 "Failed to read the 'selectionStart' property from 'HTMLInputElement': The input element's type ('number') does not support selection" （'HTMLInputElement' の 'selectionStart' プロパティを読み取りに失敗しました。この input 要素の入力型 ('number') は選択に対応していません）となります。
-
-input 要素の**すべて**のテキストを選択したい場合は、代わりに [HTMLInputElement.select()](/ja/docs/Web/API/HTMLInputElement/select) メソッドを使用してください。
+入力要素の選択範囲は、文字の範囲かキャレット（何も選択されていない場合）のいずれかです。そのため、`selectionStart` と `selectionEnd` を同じ値に設定すると、キャレットをテキストフィールド内の特定の位置に移動できます。
 
 ## 構文
 
@@ -27,34 +23,39 @@ setSelectionRange(selectionStart, selectionEnd, selectionDirection)
 
 ### 引数
 
-`selectionEnd` が `selectionStart` より小さい場合、両方の値は `selectionEnd` として扱われます。
-
 - `selectionStart`
-  - : 選択する最初の文字の 0 から始まる位置です。位置が要素の値の長さよりも大きい場合は、要素の値の末尾の位置と見なされます。
+  - : 選択する最初の文字のゼロから始まるインデックスです。要素の値の長さを超えるインデックスは、値の末尾を指すものとして扱われます。{{domxref("HTMLInputElement/selectionStart", "selectionStart")}} プロパティを参照してください。
 - `selectionEnd`
-  - : 選択する最後の文字の*次の* 0 から始まる位置です。位置が要素の長さよりも大きい場合は、要素の値の末尾の位置と見なされます。
+  - : 選択した最後の文字の次の文字のゼロから始まるインデックスです。要素の値の長さを超えるインデックスは、値の末尾を指すものとして扱われます。`selectionEnd` が `selectionStart` より小さい場合、両方とも `selectionEnd` の値として扱われます。{{domxref("HTMLInputElement/selectionEnd", "selectionEnd")}} プロパティを参照してください。
 - `selectionDirection` {{optional_inline}}
-  - : 選択が行われたと見なされる方向を示す文字列です。取りうる値は次の通りです。
+  - : 選択が行われたと見なされる方向を示す文字列です。{{domxref("HTMLInputElement/selectionDirection", "selectionDirection")}} プロパティを参照してください。取りうる値は次の通りです。
     - `"forward"`
     - `"backward"`
-    - `"none"` 選択方向が不明または無関係な場合です。既定値です。
+    - `"none"` 選択方向が不明または無関係な場合です。デフォルト値です。
 
 ### 返値
 
 なし ({{jsxref("undefined")}})。
 
+### 例外
+
+- `InvalidStateError` {{domxref("DOMException")}}
+  - : 要素が次の入力型のいずれでもない場合に発生します。[`password`](/ja/docs/Web/HTML/Reference/Elements/input/password)、[`search`](/ja/docs/Web/HTML/Reference/Elements/input/search)、[`tel`](/ja/docs/Web/HTML/Reference/Elements/input/tel)、[`text`](/ja/docs/Web/HTML/Reference/Elements/input/text)、[`url`](/ja/docs/Web/HTML/Reference/Elements/input/url)。
+
 ## 例
 
-この例の中のボタンをクリックすると、テキストボックスの 3、4、5 番目の文字（"Mozilla" の "zil"）が選択状態になります。
+### テキストを選択
 
-### HTML
+この例では、ボタンをクリックするとテキストボックス内の 3 番目、4 番目、5 番目の文字（"Mozilla" の "zil"）が選択されます。
+
+#### HTML
 
 ```html
 <input type="text" id="text-box" size="20" value="Mozilla" />
-<button onclick="selectText()">テキストを選択</button>
+<button>テキストを選択</button>
 ```
 
-### JavaScript
+#### JavaScript
 
 ```js
 function selectText() {
@@ -62,11 +63,45 @@ function selectText() {
   input.focus();
   input.setSelectionRange(2, 5);
 }
+
+document.querySelector("button").addEventListener("click", selectText);
 ```
 
-### 結果
+#### 結果
 
-{{EmbedLiveSample("Examples")}}
+{{EmbedLiveSample("Selecting text")}}
+
+### キャレットを移動
+
+`selectionStart` と `selectionEnd` に同じ値を指定すると、テキストを選択せずにキャレットを移動できます。位置を選択してボタンをクリックし、キャレットを移動します。位置 `0` は最初の文字の前、位置 `7` は最後の文字の後です。
+
+#### HTML
+
+```html
+<input type="text" id="caret-box" size="20" value="Mozilla" />
+<label>
+  位置
+  <input type="number" id="caret-position" min="0" max="7" value="2" />
+</label>
+<button>キャレットを移動</button>
+```
+
+#### JavaScript
+
+```js
+const input = document.getElementById("caret-box");
+const position = document.getElementById("caret-position");
+
+document.querySelector("button").addEventListener("click", () => {
+  const index = position.valueAsNumber;
+  input.focus();
+  input.setSelectionRange(index, index);
+});
+```
+
+#### 結果
+
+{{EmbedLiveSample("Moving the caret")}}
 
 ## 仕様書
 

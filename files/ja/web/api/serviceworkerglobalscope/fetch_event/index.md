@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: fetch イベント"
 short-title: fetch
 slug: Web/API/ServiceWorkerGlobalScope/fetch_event
 l10n:
-  sourceCommit: 58ad1df59f2ffb9ecab4e27fe1bdf1eb5a55f89b
+  sourceCommit: 0ef94661e0944ab73b1bb9470a6f44b00255be9a
 ---
 
 {{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -14,13 +14,21 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("fetch", (event) => {});
-
-onfetch = (event) => {};
+```js-nolint
+addEventListener("fetch", (event) => { })
 ```
+
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onfetch = (event) => { }
+```
+
+## イベント型
+
+{{domxref("FetchEvent")}} です。
 
 ## 解説
 
@@ -66,10 +74,6 @@ self.addEventListener("fetch", (event) => {
 
 ハンドラー内で `respondWith()` が呼び出されなかった場合、ユーザーエージェントは自動的に元のネットワークリクエストを行います。例えば上記のコードでは `pattern1` または `pattern2` にマッチしないリクエストはすべて、サービスワーカーが存在しなかったかのように振る舞います。
 
-## イベント型
-
-{{domxref("FetchEvent")}} です。
-
 ## 例
 
 ### キャッシュからネットワークへのフォールバック
@@ -80,15 +84,15 @@ self.addEventListener("fetch", (event) => {
 async function cacheThenNetwork(request) {
   const cachedResponse = await caches.match(request);
   if (cachedResponse) {
-    console.log("Found response in cache:", cachedResponse);
+    console.log("キャッシュ内でレスポンスが見つかりました:", cachedResponse);
     return cachedResponse;
   }
-  console.log("Falling back to network");
+  console.log("ネットワークに代替します");
   return fetch(request);
 }
 
 self.addEventListener("fetch", (event) => {
-  console.log(`Handling fetch event for ${event.request.url}`);
+  console.log(`fetch イベントを処理中: ${event.request.url}`);
   event.respondWith(cacheThenNetwork(event.request));
 });
 ```
@@ -101,7 +105,7 @@ self.addEventListener("fetch", (event) => {
 async function cacheOnly(request) {
   const cachedResponse = await caches.match(request);
   if (cachedResponse) {
-    console.log("Found response in cache:", cachedResponse);
+    console.log("キャッシュ内でレスポンスが見つかりました:", cachedResponse);
     return cachedResponse;
   }
   return Response.error();

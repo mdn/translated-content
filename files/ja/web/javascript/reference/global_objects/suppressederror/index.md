@@ -2,12 +2,12 @@
 title: SuppressedError
 slug: Web/JavaScript/Reference/Global_Objects/SuppressedError
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 `SuppressedError` は、別のエラーを処理している際に発生したエラーを表すオブジェクトです。これは、{{jsxref("Statements/using", "using")}} または {{jsxref("Statements/await_using", "await using")}} を使用したリソースの破棄中に生成されます。
 
-{{jsxref("AggregateError")}} と比べると、`SuppressedError` は 別のエラーによって抑制された単一のエラーを表すのに対し、`AggregateError` は無関係なエラーのリストを表します。ただし、`SuppressedError` が抑制されたエラーのチェーン（`e.suppressed.suppressed.suppressed...`）を含められます。また、{{jsxref("Error/cause", "cause")}} とは意味的に異なります。なぜなら、そのエラーは別のエラーによって「引き起こされる」のではなく、別のエラーを処理している際に「発生する」からです。
+{{jsxref("AggregateError")}} と比べると、`SuppressedError` は別のエラーを処理している際に発生したエラーを表すのに対し、`AggregateError` は無関係なエラーのリストを表します。ただし、`SuppressedError` が抑制されたエラーのチェーン（`e.suppressed.suppressed.suppressed...`）を含められます。また、{{jsxref("Error/cause", "cause")}} とは意味的に異なります。なぜなら、そのエラーは別のエラーによって「引き起こされる」のではなく、別のエラーを処理している際に「発生する」からです。
 
 `SuppressedError` は {{jsxref("Error")}} のサブクラスです。
 
@@ -43,43 +43,45 @@ _親 {{jsxref("Error")}} からインスタンスメソッドを継承します�
 
 ## 例
 
-### SuppressedError のキャッチ
+### SuppressedError の捕捉
 
-`SuppressedError` は、[リソースの破棄](/ja/docs/Web/JavaScript/Guide/Resource_management) 中にエラーが発生したときにスローされます。エラーをスローするとスコープのクリーンアップが行われ、クリーンアップ中の各 disposer は独自のエラーをスローできます。これらのエラーはすべて `SuppressedError` インスタンスのチェーンに収集され、元のエラーが `suppressed` プロパティとして、次の disposer によってスローされた新しいエラーが `error` プロパティとして格納されます。
+`SuppressedError` は、[リソースの破棄](/ja/docs/Web/JavaScript/Guide/Resource_management)中にエラーが発生したときに報告されます
+。エラーが発生するとスコープのクリーンアップが行われ、クリーンアップ中の各ディスポーザーは独自のエラーを発生させることができます。これらのエラーはすべて `SuppressedError` インスタンスのチェーンに収集され、元のエラーが `suppressed` プロパティとして、次のディスポーザーによって報告された新しいエラーが `error` プロパティとして格納されます。
 
 ```js
 try {
   using resource1 = {
     [Symbol.dispose]() {
-      throw new Error("resource1 の破棄中にエラーが発生しました");
+      throw new Error("resource1 の破棄に失敗しました");
     },
   };
   using resource2 = {
     [Symbol.dispose]() {
-      throw new Error("resource2 の破棄中にエラーが発生しました");
+      throw new Error("resource2 の破棄に失敗しました");
     },
   };
-  throw new Error("元のエラー");
+  throw new TypeError("元のエラー");
 } catch (e) {
   console.log(e instanceof SuppressedError); // true
   console.log(e.message); // "破棄中にエラーが抑制されました"
   console.log(e.name); // "SuppressedError"
-  console.log(e.error); // Error: resource1 の破棄中にエラーが発生しました
+  console.log(e.error); // Error: resource1 の破棄に失敗しました
   console.log(e.suppressed); // SuppressedError: 破棄中にエラーが抑制されました
-  console.log(e.suppressed.error); // Error: resource2 の破棄中にエラーが発生しました
-  console.log(e.suppressed.suppressed); // Error: 元のエラー
+  console.log(e.suppressed.error); // Error: resource2 の破棄に失敗しました
+  console.log(e.suppressed.suppressed); // TypeError: 元のエラー
 }
 ```
 
-チェーンは次のようになります：
+チェーンは次のようになります。
 
 ```plain
-       SuppressedError --suppressed--> SuppressedError --suppressed--> 元のエラー
-              |                               |
-            error                           error
-              v                               v
-resource1 の破棄中にエラーが発生しました   resource2 の破棄中にエラーが発生しました
-    (破棄は後で行われます)                (破棄は先に行われます)
+     SuppressedError --suppressed--> SuppressedError --suppressed--> TypeError
+            |                               |
+          error                           error
+            |                               |
+            v                               v
+resource1 の破棄に失敗した      resource2 の破棄に失敗した
+ (破棄は後で行われます)          (破棄は先に行われます)
 ```
 
 ### SuppressedError の作成
@@ -110,7 +112,7 @@ try {
 
 ## 関連情報
 
-- [core-js における `SuppressedError` のポリフィル](https://github.com/zloirock/core-js#explicit-resource-management)
+- [core-js における `SuppressedError` のポリフィル](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - {{jsxref("Error")}}
 - {{jsxref("Statements/using", "using")}}
 - {{jsxref("Statements/await_using", "await using")}}

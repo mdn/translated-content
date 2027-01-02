@@ -2,7 +2,7 @@
 title: HTMLImageElement
 slug: Web/API/HTMLImageElement
 l10n:
-  sourceCommit: 47ed48a36b456f8ea9ab6aaa5969c55d2912edcb
+  sourceCommit: 44a5fa2aace490e0114349d9d683675b2f5cacce
 ---
 
 {{APIRef("HTML DOM")}}
@@ -22,7 +22,7 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティがあ
 
 - {{domxref("HTMLImageElement.alt")}}
   - : 文字列で、HTML の [`alt`](/ja/docs/Web/HTML/Reference/Elements/img#alt) 属性を反映します。画像が読み込まれなかった場合に表示される代替フォールバックコンテンツを表します。
-- {{domxref("HTMLImageElement.attributionSrc")}} {{securecontext_inline}} {{experimental_inline}}
+- {{domxref("HTMLImageElement.attributionSrc")}} {{securecontext_inline}} {{deprecated_inline}} {{non-standard_inline}}
   - : {{htmlelement("img")}} 要素の [`attributionsrc`](/ja/docs/Web/HTML/Reference/Elements/img#attributionsrc) 属性をプログラムで取得および設定し、その属性の値を反映します。 `attributionsrc` は、ブラウザーに画像リクエストとともに {{httpheader("Attribution-Reporting-Eligible")}} ヘッダーを送信するように指示します。サーバー側では、 {{httpheader("Attribution-Reporting-Register-Source")}} または {{httpheader("Attribution-Reporting-Register-Trigger")}} ヘッダーをレスポンスで送信し、それぞれ画像ベースの[帰属ソース](/ja/docs/Web/API/Attribution_Reporting_API/Registering_sources#html-based_event_sources)または[帰属トリガー](/ja/docs/Web/API/Attribution_Reporting_API/Registering_triggers#html-based_attribution_triggers)を登録します。
 - {{domxref("HTMLImageElement.complete")}} {{ReadOnlyInline}}
   - : 論理値で、ブラウザーが画像の取得を完了した場合、成功したかどうかに関わらず `true` を返します。つまり、読み込むべき画像を示す {{domxref("HTMLImageElement.src", "src")}} の値が存在しない場合も、この値は `true` となります。
@@ -39,7 +39,7 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティがあ
 - {{domxref("HTMLImageElement.isMap")}}
   - : HTML の [`ismap`](/ja/docs/Web/HTML/Reference/Elements/img#ismap) 属性を反映した論理値で、画像がサーバーサイドイメージマップの一部であることを示します。これは、 `<img>` 要素とそれに対応する {{HTMLElement("map")}} を用いて指定され、画像内のクリック可能な領域を示す {{HTMLElement("area")}} 要素を含むクライアントサイドイメージマップと異なるものです。画像は {{HTMLElement("a")}} 要素の中に含まれていなければなりません。詳細は `ismap` のページを参照してください。
 - {{domxref("HTMLImageElement.loading")}}
-  - : 文書の読み込みを最適化するために使用するブラウザーへのヒントを提供する文字列で、画像をすぐに読み込むか (`eager`) それとも必要に応じて読み込むか (`lazy`) を決定します。
+  - : ブラウザーが画像をすぐに読み込むか (`eager`) 必要になったときに読み込むか (`lazy`) を示す文字列です。
 - {{domxref("HTMLImageElement.naturalHeight")}} {{ReadOnlyInline}}
   - : 利用できる場合は、画像の本来の高さを CSS ピクセル数で表した整数値を返します。そうでない場合は `0` を示します。これは、画像が自然な大きさでレンダリングされた場合の高さです。
 - {{domxref("HTMLImageElement.naturalWidth")}} {{ReadOnlyInline}}
@@ -53,7 +53,7 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティがあ
 - {{domxref("HTMLImageElement.srcset")}}
   - : HTML の [`srcset`](/ja/docs/Web/HTML/Reference/Elements/img#srcset) 属性を反映した文字列です。これは、画像候補のリストをカンマ (`',', U+002C COMMA`) 区切りで指定します。それぞれの候補画像は、 URL の後にスペースが続き、その後に画像のサイズを示す特別な形式の文字列が続きます。サイズは、幅またはサイズの倍数で指定することができます。サイズの部分文字列の形式については、 {{domxref("HTMLImageElement.srcset", "srcset")}} ページをお読みください。
 - {{domxref("HTMLImageElement.useMap")}}
-  - : HTML の [`usemap`](/ja/docs/Web/HTML/Reference/Elements/img#usemap) 属性を反映した文字列です。これは、使用するイメージマップを記述した {{HTMLElement("map")}} 要素のページローカルな URL を含みます。ページローカルの URL は、ポンド（ハッシュ）記号 (`#`) の後に `<map>` 要素の ID を続けたもの、例えば `#my-map-element` のようになります。 `<map>` には、画像内のクリック可能な領域を示す {{HTMLElement("area")}} 要素が順番に入ります。
+  - : HTML の [`usemap`](/ja/docs/Web/HTML/Reference/Elements/img#usemap) 属性を反映した文字列です。これは、使用するイメージマップを記述した {{HTMLElement("map")}} 要素のページローカルな URL を含みます。ページローカルの URL は、ポンド（ハッシュ）記号 (`#`) の後に `<map>` 要素の `name` を続けたもの、例えば `#my-map-element` のようになります。 `<map>` には、画像内のクリック可能な領域を示す {{HTMLElement("area")}} 要素が順番に入ります。
 - {{domxref("HTMLImageElement.width")}}
   - : HTML の [`width`](/ja/docs/Web/HTML/Reference/Elements/img#width) 属性を反映した整数値で、画像のレンダリング幅を CSS ピクセルで表します。
 - {{domxref("HTMLImageElement.x")}} {{ReadOnlyInline}}
@@ -95,6 +95,8 @@ _親である {{domxref("HTMLElement")}} から継承したメソッドがあり
 
 ## 例
 
+### 画像要素の作成と挿入
+
 ```js
 const img1 = new Image(); // Image コンストラクター
 img1.src = "image1.png";
@@ -109,6 +111,58 @@ document.body.appendChild(img2);
 // 文書内の最初の画像を使用
 alert(document.images[0].src);
 ```
+
+### 幅と高さの取得
+
+以下の例では、さまざまな寸法の画像に対して `height` プロパティと `width` プロパティを使用する方法を示します。
+
+```html
+<p>
+  画像 1: height、width、style なし
+  <img id="image1" src="https://www.mozilla.org/images/mozilla-banner.gif" />
+</p>
+
+<p>
+  画像 2: height="50"、width="500"、style なし
+  <img
+    id="image2"
+    src="https://www.mozilla.org/images/mozilla-banner.gif"
+    height="50"
+    width="500" />
+</p>
+
+<p>
+  画像 3: height、width なし、style="height: 50px; width: 500px;"
+  <img
+    id="image3"
+    src="https://www.mozilla.org/images/mozilla-banner.gif"
+    style="height: 50px; width: 500px;" />
+</p>
+
+<div id="output"></div>
+```
+
+```js
+const arrImages = [
+  document.getElementById("image1"),
+  document.getElementById("image2"),
+  document.getElementById("image3"),
+];
+
+const objOutput = document.getElementById("output");
+let strHtml = "<ul>";
+
+for (let i = 0; i < arrImages.length; i++) {
+  const img = arrImages[i];
+  strHtml += `<li>画像${i + 1}: height=${img.height}, width=${img.width}, style.height=${img.style.height}, style.width=${img.style.width}</li>`;
+}
+
+strHtml += "</ul>";
+
+objOutput.innerHTML = strHtml;
+```
+
+{{EmbedLiveSample("幅と高さの取得", "", "300")}}
 
 ## 仕様書
 

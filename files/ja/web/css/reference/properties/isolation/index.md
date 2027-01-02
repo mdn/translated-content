@@ -1,11 +1,14 @@
 ---
-title: isolation
+title: "`isolation` プロパティ"
+short-title: isolation
 slug: Web/CSS/Reference/Properties/isolation
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`isolation`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素が新しい{{glossary("stacking context", "重ね合わせコンテキスト")}}を生成する必要があるかどうかを定義します。
+
+このプロパティは、特に {{cssxref("mix-blend-mode")}} および {{cssxref("z-index")}} と組み合わせて使用すると有用です。
 
 {{InteractiveExample("CSS デモ: isolation")}}
 
@@ -45,8 +48,6 @@ isolation: isolate;
 }
 ```
 
-このプロパティは {{cssxref("mix-blend-mode")}} との組み合わせで使用すると特に有用です。
-
 ## 構文
 
 ```css
@@ -62,9 +63,9 @@ isolation: revert-layer;
 isolation: unset;
 ```
 
-`isolation` プロパティは、以下の一覧にあるキーワード値のうちの一つで指定します。
-
 ### 値
+
+このプロパティは、次のキーワード値のいずれかを指定します。
 
 - `auto`
   - : 何れかのプロパティが必要な要素に適用された場合にのみ、新しい重ね合わせコンテキストが作成されます。

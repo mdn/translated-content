@@ -1,5 +1,5 @@
 ---
-title: "Élément HTML `<frameset>` : l'élément contenant des frames"
+title: "Élément HTML `<frameset>` : l'élément contenant des cadres"
 short-title: <frameset>
 slug: Web/HTML/Reference/Elements/frameset
 l10n:

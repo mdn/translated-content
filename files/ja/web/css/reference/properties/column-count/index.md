@@ -3,12 +3,10 @@ title: "`column-count` プロパティ (CSS)"
 short-title: column-count
 slug: Web/CSS/Reference/Properties/column-count
 l10n:
-  sourceCommit: bcbb4bd6a80292c0663b723d5466759cfaaa8315
+  sourceCommit: d1cf7346516383565b51a125c064ae3d5d893526
 ---
 
 **`column-count`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素のコンテンツを指定された段数の段組みに分割します。
-
-{{cssxref("columns")}} 一括指定プロパティを使用すると、`column-count`、{{cssxref("column-height")}}、{{cssxref("column-width")}} の各プロパティ値を、単一の宣言で設定することができます。
 
 {{InteractiveExample("CSS デモ: column-count")}}
 
@@ -63,10 +61,18 @@ column-count: unset;
 
 ### 値
 
+このプロパティは、以下のリストから単一の値で指定します。
+
 - `auto`
   - : 段組みの段数は {{cssxref("column-width")}} など、他の CSS プロパティによって決定されます。
 - {{cssxref("&lt;integer&gt;")}}
   - : 正の{{cssxref("&lt;integer&gt;", "整数")}}のみで、要素の中で流れる理想的な段の数を記述します。 {{cssxref("column-width")}} が `auto` 以外の値で一緒に設定された場合は、最大の段数を示します。
+
+## 解説
+
+`column-count` を `1` より大きい値に設定すると、段組みレイアウトが作成されます。要素のコンテンツは、指定した段数の間で均等に分配されます。
+
+`column-count` プロパティは、{{cssxref("column-height")}} プロパティおよび {{cssxref("column-width")}} プロパティとともに、一括指定の {{cssxref("columns")}} を使用して設定できます。
 
 ## 公式定義
 

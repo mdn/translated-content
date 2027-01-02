@@ -3,7 +3,7 @@ title: "ARIA : rôle columnheader"
 short-title: columnheader
 slug: Web/Accessibility/ARIA/Reference/Roles/columnheader_role
 l10n:
-  sourceCommit: 26fb7eaa7b398a35c2463fa15ab6ccfa46a9e06d
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `columnheader` identifie un élément comme étant une cellule dans une ligne contenant des informations d'en-tête pour une colonne, similaire à l'élément HTML natif {{HTMLElement("th")}} avec une portée de colonne.
@@ -26,6 +26,18 @@ Ce rôle ne prend pas en charge d'interaction spécifique au clavier.
 ### Fonctionnalités JavaScript requises
 
 JavaScript est uniquement requis si l'attribut `aria-sort` est utilisé.
+
+## Bonnes pratiques
+
+Les en-têtes de colonne doivent contenir un titre ou des informations d'en-tête pour la colonne.
+
+La première règle de l'ARIA est la suivante&nbsp;: si un élément ou un attribut HTML natif a la sémantique et le comportement requis, utilisez-le au lieu de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. Il est recommandé d'utiliser l'élément HTML natif `<th>` avec l'attribut `scope` défini sur `<th scope="col">` au lieu d'un `<div>` ou d'un autre élément. Si vous utilisez le `<th scope="col">` de HTML sémantique, l'attribut de rôle n'est pas requis, mais peut être inclus en tant que sauvegarde pour garantir que le tableau conserve sa sémantique si la sémantique par défaut est supprimée avec une valeur de propriété d'affichage CSS.
+
+L'attribut `aria-sort` peut être ajouté à un `<th scope="col">` même lorsque l'attribut de rôle ARIA n'est pas défini.
+
+### Privilégier le HTML
+
+Le rôle de `columnheader` a la même sémantique que `<th scope="col">`.
 
 ## Exemples
 
@@ -52,18 +64,6 @@ JavaScript est uniquement requis si l'attribut `aria-sort` est utilisé.
   </tbody>
 </table>
 ```
-
-## Bonnes pratiques
-
-Les en-têtes de colonne doivent contenir un titre ou des informations d'en-tête pour la colonne.
-
-La première règle de l'ARIA est la suivante&nbsp;: si un élément ou un attribut HTML natif a la sémantique et le comportement requis, utilisez-le au lieu de réutiliser un élément et d'ajouter un rôle, un état ou une propriété ARIA pour le rendre accessible. Il est recommandé d'utiliser l'élément HTML natif `<th>` avec l'attribut `scope` défini sur `<th scope="col">` au lieu d'un `<div>` ou d'un autre élément. Si vous utilisez le `<th scope="col">` de HTML sémantique, l'attribut de rôle n'est pas requis, mais peut être inclus en tant que sauvegarde pour garantir que le tableau conserve sa sémantique si la sémantique par défaut est supprimée avec une valeur de propriété d'affichage CSS.
-
-L'attribut `aria-sort` peut être ajouté à un `<th scope="col">` même lorsque l'attribut de rôle ARIA n'est pas défini.
-
-### Préférer HTML
-
-Le rôle de columnheader a la même sémantique que `<th scope="col">`.
 
 ## Spécifications
 

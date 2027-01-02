@@ -3,10 +3,10 @@ title: Propriété CSS `background-repeat`
 short-title: background-repeat
 slug: Web/CSS/Reference/Properties/background-repeat
 l10n:
-  sourceCommit: 5381238460a48ff323a93e652d15cb62598f0262
+  sourceCommit: c9bd79b922249ab12372c2aaba4effbe7caf12ad
 ---
 
-La propriété [raccourcie](/fr/docs/Web/CSS/Guides/Cascade/Shorthand_properties) [CSS](/fr/docs/Web/CSS) **`background-repeat`** définit la façon dont les images utilisées en arrière-plan sont répétées. Une image d'arrière-plan peut ainsi être répétée sur l'axe horizontal, l'axe vertical ou bien ne pas être répétée.
+La propriété [CSS](/fr/docs/Web/CSS) **`background-repeat`** définit la façon dont les images utilisées en arrière-plan sont répétées. Une image d'arrière-plan peut ainsi être répétée sur l'axe horizontal, l'axe vertical ou bien ne pas être répétée.
 
 {{InteractiveExample("Démonstration CSS&nbsp;: background-repeat")}}
 
@@ -48,13 +48,6 @@ background-repeat: space repeat;
   min-height: 100%;
 }
 ```
-
-## Propriétés constitutives
-
-Cette propriété est un raccourci pour les propriétés CSS suivantes&nbsp;:
-
-- {{CSSxRef("background-repeat-x")}}
-- {{CSSxRef("background-repeat-y")}}
 
 ## Syntaxe
 

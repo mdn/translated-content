@@ -14,7 +14,7 @@ Notez que si l'attribut `lang` n'est pas précisé, l'élément peut tout de mê
 
 ## Valeur
 
-Une chaîne de caractères. Les exemples courants sont «&nbsp;en&nbsp;» pour anglais, «&nbsp;ja&nbsp;» pour japonais, «&nbsp;es&nbsp;» pour espagnol, etc. Si non précisé, la valeur est une chaîne vide.
+Une chaîne de caractères. Les exemples courants sont «&nbsp;en&nbsp;» pour anglais, «&nbsp;ja&nbsp;» pour japonais, «&nbsp;es&nbsp;» pour espagnol, etc. Si non précisé, la valeur est une chaîne de caractères vide.
 
 ## Exemples
 

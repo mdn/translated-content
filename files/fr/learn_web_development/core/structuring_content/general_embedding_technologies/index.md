@@ -3,7 +3,7 @@ title: Des objets aux cadres intégrés — les technologies d'intégration
 short-title: Technologies d'intégration
 slug: Learn_web_development/Core/Structuring_content/General_embedding_technologies
 l10n:
-  sourceCommit: 456c370394c0cd8869feb60c4e9926f35422beaf
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 Les développeur·euse·s pensent généralement à intégrer des médias tels que des images, des vidéos et de l'audio dans des pages web. Dans cet article, nous faisons un pas de côté en examinant certains éléments qui permettent d'intégrer une grande variété de types de contenus dans vos pages web&nbsp;: les éléments {{HTMLElement("iframe")}}, {{HTMLElement("embed")}} et {{HTMLElement("object")}}. Ces éléments permettent d'intégrer des ressources externes telles que d'autres pages Web et des fichiers PDF.
@@ -129,20 +129,15 @@ Parfois, il est pertinent d'intégrer du contenu tiers — comme des vidéos You
 
 En plus de la sécurité, vous devez également être attentif·ive aux questions de propriété intellectuelle. La plupart des contenus sont protégés par le droit d'auteur·ice, hors ligne comme en ligne, même ceux auxquels vous ne vous attendez pas (par exemple, la plupart des images sur [Wikimedia Commons <sup>(angl.)</sup>](https://commons.wikimedia.org/wiki/Main_Page)). N'affichez jamais de contenu sur votre page web à moins d'en être propriétaire ou que les propriétaires vous aient donné une autorisation écrite et sans équivoque. Les sanctions pour violation du droit d'auteur·ice sont sévères. Encore une fois, on n'est jamais trop prudent.
 
-Si le contenu est sous licence, vous devez respecter les conditions de la licence. Par exemple, le contenu de MDN est [sous licence CC-BY-SA](/fr/docs/MDN/Writing_guidelines/Attrib_copyright_license#documentation). Cela signifie que vous devez [nous créditer correctement <sup>(angl.)</sup>](https://wiki.creativecommons.org/wiki/Best_practices_for_attribution) lorsque vous citez notre contenu, même si vous y apportez des modifications substantielles.
+Si le contenu est sous licence, vous devez respecter les conditions de la licence. Par exemple, le contenu de MDN est [sous licence CC-BY-SA](/fr/docs/MDN/Writing_guidelines/Attrib_copyright_license#documentation). Cela signifie que vous devez [nous créditer correctement <sup>(angl.)</sup>](https://wiki.creativecommons.org/Best_practices_for_attribution) lorsque vous citez notre contenu, même si vous y apportez des modifications substantielles.
 
 #### Utiliser HTTPS
 
-{{Glossary("HTTPS")}} est la version chiffrée de {{Glossary("HTTP")}}. Vous devez servir vos sites web en utilisant HTTPS dès que possible&nbsp;:
+{{Glossary("HTTPS")}} est la version chiffrée de {{Glossary("HTTP")}}, ce qui réduit le risque que le contenu soit lu ou modifié pendant son transfert.
 
-1. HTTPS réduit le risque que le contenu distant ait été altéré pendant le transit.
-2. HTTPS empêche le contenu intégré d'accéder au contenu de votre document parent, et inversement.
+De nos jours, tout le contenu doit être diffusé en HTTPS — les navigateurs affichent de plus en plus souvent des avertissements lorsque le contenu est diffusé en HTTP, les sous-ressources HTTP ne se chargent pas dans les pages HTTPS et de nombreuses fonctionnalités du Web nécessitent HTTPS pour fonctionner. Pour activer HTTPS sur votre site, vous devez installer un certificat de sécurité. La plupart des hébergeurs proposent HTTPS par défaut, vous n'avez donc pas besoin de configurer vous-même un certificat.
 
-Activer HTTPS sur votre site nécessite l'installation d'un certificat de sécurité spécial. De nombreux hébergeurs proposent l'hébergement avec HTTPS activé sans que vous ayez besoin de faire la moindre configuration pour mettre en place un certificat. Mais si vous devez configurer vous-même la prise en charge de HTTPS pour votre site, [Let's Encrypt <sup>(angl.)</sup>](https://letsencrypt.org/) fournit des outils et des instructions que vous pouvez utiliser pour créer et installer automatiquement le certificat nécessaire — avec une prise en charge intégrée pour les serveurs web les plus utilisés, y compris le serveur web Apache, Nginx et d'autres. Les outils Let's Encrypt sont conçus pour rendre le processus aussi simple que possible, il n'y a donc vraiment aucune bonne raison d'éviter de les utiliser ou d'autres moyens disponibles pour activer HTTPS sur votre site.
-
-> [!NOTE]
-> [GitHub Pages](/fr/docs/Learn_web_development/Core/Version_control) permet de servir du contenu en HTTPS par défaut.
-> Si vous utilisez un autre hébergeur, vous devez vérifier le support qu'il propose pour servir du contenu avec HTTPS.
+Si vous devez configurer vous-même la prise en charge de HTTPS pour votre site, [Let's Encrypt <sup>(angl.)</sup>](https://letsencrypt.org/) fournit des outils et des instructions pour créer et installer automatiquement le certificat nécessaire — avec la prise en charge de nombreux serveurs web, notamment Apache, Nginx et d'autres. Les outils de Let's Encrypt sont conçus pour rendre le processus aussi simple que possible.
 
 #### Toujours utiliser l'attribut `sandbox`
 
@@ -176,7 +171,7 @@ Si vous devez intégrer du contenu de plugin, voici le minimum d'informations do
     </tr>
     <tr>
       <td>
-        <em>Type </em>{{Glossary("MIME type", "de média")}} exact du contenu intégré
+        <em>Type</em> {{Glossary("MIME type", "de média")}} exact du contenu intégré
       </td>
       <td><a href="/fr/docs/Web/HTML/Reference/Elements/embed#type"><code>type</code></a></td>
       <td><a href="/fr/docs/Web/HTML/Reference/Elements/object#type"><code>type</code></a></td>

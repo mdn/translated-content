@@ -2,7 +2,7 @@
 title: "Assertion anticipée : (?=...), (?!...)"
 slug: Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 Une **assertion anticipée** ou «&nbsp;regard en avant&nbsp;» (<i lang="en">lookahead assertion</i> en anglais)&nbsp;: elle tente de faire correspondre l'entrée suivante avec le motif donné, mais elle ne consomme aucune partie de l'entrée — si la correspondance réussit, la position actuelle dans l'entrée reste la même.
@@ -102,7 +102,7 @@ L'exemple suivant correspond à une chaîne de caractères ASCII qui peut égale
 
 ```js
 function estPartieIdentifiantASCII(caractere) {
-  return /^(?=\p{ASCII}$)\p{ID_Start}$/u.test(caractere);
+  return /^(?=\p{ASCII}$)[$\p{ID_Continue}]$/u.test(caractere);
 }
 
 estPartieIdentifiantASCII("a"); // true

@@ -3,7 +3,7 @@ title: "Content-Security-Policy: sandbox ディレクティブ"
 short-title: sandbox
 slug: Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox
 l10n:
-  sourceCommit: ca26363fcc6fc861103d40ac0205e5c5b79eb2fa
+  sourceCommit: 85628e2c72ae955d7f2d4f42b5fce8534da77d5a
 ---
 
 HTTP の {{HTTPHeader("Content-Security-Policy")}} (CSP) における **`sandbox`** ディレクティブは、 {{HTMLElement("iframe")}} の [`sandbox`](/ja/docs/Web/HTML/Reference/Elements/iframe#sandbox) 属性と同様に、要求されたリソースに対してサンドボックスを有効にします。
@@ -32,9 +32,10 @@ HTTP の {{HTTPHeader("Content-Security-Policy")}} (CSP) における **`sandbox
 ```http
 Content-Security-Policy: sandbox;
 Content-Security-Policy: sandbox <value>;
+Content-Security-Policy: sandbox <value> <value>;
 ```
 
-`<value>` は省略可能で、以下の値の内の一つです。
+ディレクティブ値は、省略するとすべてのサンドボックス制限を適用し、以下のリストにある特定の制限を解除する値を空白区切りで 1 つ以上指定できます。
 
 - `allow-downloads`
   - : {{HTMLElement("a")}} または {{HTMLElement("area")}} 要素に [download](/ja/docs/Web/HTML/Reference/Elements/a#attr-download) 属性が付いていた場合に、ファイルのダウンロードのための操作を通してファイルのダウンロードを可能にします。
@@ -73,8 +74,20 @@ Content-Security-Policy: sandbox <value>;
 
 ## 例
 
+### 単一の制限を解除
+
+このポリシーは、ページがスクリプトを実行できるようにし、その他のサンドボックス制限はすべて維持します。
+
 ```http
 Content-Security-Policy: sandbox allow-scripts;
+```
+
+### 複数の制限を解除
+
+空白区切りの値リストを指定することで、複数の制限を解除できます。
+
+```http
+Content-Security-Policy: sandbox allow-scripts allow-forms allow-same-origin;
 ```
 
 ## 仕様書

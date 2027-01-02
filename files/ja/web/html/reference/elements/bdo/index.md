@@ -3,7 +3,7 @@ title: "`<bdo>` 双方向文字列上書き要素"
 short-title: <bdo>
 slug: Web/HTML/Reference/Elements/bdo
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 100cf25d92d3953f3c70ecaa2af637d5e42179d8
 ---
 
 **`<bdo>`** は [HTML](/ja/docs/Web/HTML) の要素で、現在のテキストの書字方向を上書きし、中のテキストが異なる書字方向で描画されるようにします。
@@ -36,8 +36,6 @@ bdo {
 }
 ```
 
-テキストの文字は指定された方向の開始位置から描画されます。それぞれの文字の向きには影響を与えません（ですから、例えば、文字は裏返しにはなりません）。
-
 ## 属性
 
 この要素には[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)があります。
@@ -47,21 +45,21 @@ bdo {
     - `ltr`: テキストを左から右へ (left-to-right) 向かわせることを意味する指定。
     - `rtl`: テキストを右から左へ (right-to-left) 向かわせることを意味する指定。
 
+## 使用上の注意
+
+テキストの文字は指定された方向の開始位置から描画されます。それぞれの文字の向きには影響を与えません（ですから、例えば、文字は裏返しにはなりません）。
+
 ## 例
 
 ```html
-<!-- 書字方向を切り替える -->
-<p>This text will go left to right.</p>
-<p><bdo dir="rtl">This text will go right to left.</bdo></p>
+<!-- 書字方向の切り替え -->
+<p>このテキストは左から右へ向かいます。</p>
+<p><bdo dir="rtl">このテキストは右から左へ向かいます。</bdo></p>
 ```
 
 ### 結果
 
 {{EmbedLiveSample('Examples')}}
-
-## メモ
-
-HTML 4 の仕様では、この要素にイベントが指定されていません。イベントは XHTML で追加されました。これは、恐らく見落としでしょう。
 
 ## 技術的概要
 

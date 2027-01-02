@@ -3,7 +3,7 @@ title: "HTMLTableElement: width プロパティ"
 short-title: width
 slug: Web/API/HTMLTableElement/width
 l10n:
-  sourceCommit: d47348199a379f68bea876a403eb510628ec4ccb
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}

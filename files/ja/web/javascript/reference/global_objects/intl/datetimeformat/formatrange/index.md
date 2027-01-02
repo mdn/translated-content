@@ -3,7 +3,7 @@ title: Intl.DateTimeFormat.prototype.formatRange()
 short-title: formatRange()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatRange
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`formatRange()`** は {{jsxref("Intl.DateTimeFormat")}} インスタンスのメソッドで、この `Intl.DateTimeFormat` オブジェクトがインスタンス化されたときに提供されたロケールとオプションに基づいて、もっとも簡明な方法で日時の範囲を書式化します。
@@ -24,11 +24,11 @@ const endDate = new Date(Date.UTC(2008, 0, 10, 11, 0, 0));
 
 const dateTimeFormat = new Intl.DateTimeFormat("en", options1);
 console.log(dateTimeFormat.formatRange(startDate, endDate));
-// 予想される結果: "Wednesday, January 10, 2007 – Thursday, January 10, 2008"
+// 予想される結果 (UTC): "Wednesday, January 10, 2007 – Thursday, January 10, 2008"
 
 const dateTimeFormat2 = new Intl.DateTimeFormat("en", options2);
 console.log(dateTimeFormat2.formatRange(startDate, endDate));
-// 予想される結果: "1/10/07 – 1/10/08"
+// 予想される結果 (UTC): "1/10/07 – 1/10/08"
 ```
 
 ## 構文
@@ -70,7 +70,7 @@ const fmt1 = new Intl.DateTimeFormat("en", {
 });
 console.log(fmt1.format(date1)); // '1/10/06, 10:00 AM'
 console.log(fmt1.formatRange(date1, date2)); // '1/10/06, 10:00 – 11:00 AM'
-console.log(fmt1.formatRange(date1, date3)); // '1/10/06, 10:00 AM – 1/20/07, 10:00 AM'
+console.log(fmt1.formatRange(date1, date3)); // '1/10/06, 10:00 AM – 1/20/06, 10:00 AM'
 
 const fmt2 = new Intl.DateTimeFormat("en", {
   year: "numeric",

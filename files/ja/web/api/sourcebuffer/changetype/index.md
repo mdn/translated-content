@@ -1,11 +1,12 @@
 ---
-title: SourceBuffer.changeType()
+title: "SourceBuffer: changeType() メソッド"
+short-title: changeType()
 slug: Web/API/SourceBuffer/changeType
 l10n:
-  sourceCommit: 48882b75978cef6a4fbc68a35e547b33f8012f93
+  sourceCommit: 93b34fcdb9cf91ff44f5dfe7f4dcd13e961962da
 ---
 
-{{APIRef("Media Source Extensions")}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
 **`changeType()`** は {{domxref("SourceBuffer")}} インターフェイスのメソッドで、今後 {{domxref("SourceBuffer.appendBuffer", "appendBuffer()")}} を呼び出すときに新しいメディアデータが準拠することを期待する MIME タイプを設定します。 これにより、コーデックまたはコンテナー型を途中で変更できます。
 
@@ -37,7 +38,11 @@ changeType(type)
 
 ## 使用上の注意
 
-親 {{domxref("MediaSource")}} が `"ended"` {{domxref("MediaSource.readyState", "readyState")}} にある場合に、`changeType()` を呼び出すと、 `readyState` プロパティが `"open"` に遷移し、親メディアソースで {{domxref("MediaSource.sourceopen_event", "sourceopen")}} という名前の単純なイベントが発生します。
+親 {{domxref("MediaSource")}} の {{domxref("MediaSource.readyState", "readyState")}} が `"ended"` である場合に、`changeType()` を呼び出すと、`readyState` プロパティが `"open"` に遷移し、親メディアソースで {{domxref("MediaSource.sourceopen_event", "sourceopen")}} という名前のイベントが発生します。
+
+## 仕様書
+
+{{Specifications}}
 
 ## ブラウザーの互換性
 

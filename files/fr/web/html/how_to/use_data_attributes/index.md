@@ -41,13 +41,13 @@ La syntaxe est simple. Tout attribut d'un élément dont le nom commence par `da
 
 ## Accéder avec du JavaScript
 
-Lire les valeurs de ces attributs avec du [JavaScript](/fr/docs/Web/JavaScript) est également très simple. Vous pourriez utiliser {{DOMxRef("Element.getAttribute", "getAttribute()")}} avec leur nom HTML complet pour les lire, mais le standard les définit d'une manière plus simple&nbsp;: un {{DOMxRef("DOMStringMap")}} peut être lu avec une propriété {{DOMxRef("HTMLElement.dataset", "dataset")}}.
+Lire les valeurs de ces attributs avec du [JavaScript](/fr/docs/Web/JavaScript) est également très simple. Vous pouvez utiliser {{DOMxRef("Element.getAttribute", "getAttribute()")}} avec leur nom HTML complet pour les lire, mais le standard les définit d'une manière plus simple&nbsp;: un {{DOMxRef("DOMStringMap")}} peut être lu avec une propriété {{DOMxRef("HTMLElement.dataset", "dataset")}}.
 
 Pour obtenir un attribut `data` avec l'objet `dataset`, repérez la propriété avec la partie du nom de l'attribut qui suit le préfixe `data-` (notez que les tirets sont convertis en {{Glossary("camel_case", "camel case")}}).
 
 ```js
 const article = document.querySelector("#voiture-electrique");
-// La ligne suivante fonctionnerait également :
+// La ligne suivante fonctionne également :
 // const article = document.getElementById("voiture-electrique")
 
 article.dataset.columns; // "3"
@@ -55,7 +55,7 @@ article.dataset.indexNumber; // "12314"
 article.dataset.parent; // "cars"
 ```
 
-Chaque propriété est une chaîne de caractères et peut être lue ou modifiée. Dans l'exemple ci-dessus, affecter `article.dataset.columns = 5` changerait la valeur de cet attribut en `"5"`.
+Chaque propriété est une chaîne de caractères et peut être lue ou modifiée. Dans l'exemple ci-dessus, affecter `article.dataset.columns = 5` change la valeur de cet attribut en `"5"`.
 
 Vous pouvez également utiliser [`document.querySelector()`](/fr/docs/Web/API/Document/querySelector) ou [`document.querySelectorAll()`](/fr/docs/Web/API/Document/querySelectorAll) avec des sélecteurs d'attributs data pour trouver un élément ou tous les éléments correspondants&nbsp;:
 
@@ -161,7 +161,7 @@ Avec les attributs data, voici une alternative que vous pouvez envisager&nbsp;:
 Cela présente plusieurs avantages&nbsp;:
 
 - Cela élimine de nombreux états invalides, comme appliquer `callout--note` sans ajouter aussi `callout`, ou appliquer plusieurs variantes simultanément.
-- Un attribut `data-variant` séparé permet une analyse statique des valeurs valides via un linter ou une vérification de type.
+- Un attribut `data-variant` séparé permet une analyse statique des valeurs valides par un analyseur ou une vérification de type.
 - Basculer la variante est plus intuitif&nbsp;: vous pouvez utiliser `div.dataset.variant = "warning";` au lieu de manipuler la propriété [`classList`](/fr/docs/Web/API/Element/classList), ce qui nécessite plusieurs étapes.
 
 ### Associer des données arbitraires à des éléments du DOM
@@ -172,10 +172,10 @@ Par exemple, dans notre exemple de [carrousel avec marge de défilement](/fr/doc
 
 ## Problèmes
 
-Ne stockez pas de contenu qui devrait être visible et accessible dans les attributs `data-*`, car les technologies d'assistance pourraient ne pas y avoir accès. De plus, les moteurs de recherche pourraient ne pas indexer les valeurs des attributs de données. Souvent, si vous souhaitez seulement afficher la valeur de l'attribut `data-*`, vous pouvez directement manipuler [`textContent`](/fr/docs/Web/API/Node/textContent).
+Ne stockez pas de contenu qui doit être visible et accessible dans les attributs `data-*`, car les technologies d'assistance peuvent ne pas y avoir accès. De plus, les moteurs de recherche peuvent ne pas indexer les valeurs des attributs de données. Souvent, si vous souhaitez seulement afficher la valeur de l'attribut `data-*`, vous pouvez directement manipuler [`textContent`](/fr/docs/Web/API/Node/textContent).
 
 ## Voir aussi
 
-- Cet article est une adaptation de [« Utiliser les attributs de données en JavaScript et CSS » <sup>(angl.)</sup>](https://hacks.mozilla.org/2012/10/using-data-attributes-in-javascript-and-css/) publié sur hacks.mozilla.org (en anglais).
+- Cet article est une adaptation de [«&nbsp;Utiliser les attributs de données en JavaScript et CSS&nbsp;» <sup>(angl.)</sup>](https://hacks.mozilla.org/2012/10/using-data-attributes-in-javascript-and-css/) publié sur hacks.mozilla.org (en anglais).
 - Les attributs personnalisés sont également pris en charge en SVG 2&nbsp;; consultez {{DOMxRef("SVGElement.dataset")}} et {{SVGAttr("data-*")}} pour davantage d'informations.
 - [Comment utiliser les attributs de données HTML <sup>(angl.)</sup>](https://www.sitepoint.com/use-html5-data-attributes/) sur SitePoint

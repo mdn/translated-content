@@ -2,7 +2,7 @@
 title: lang
 slug: Web/XML/XPath/Reference/Functions/lang
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
 `lang` 関数は、コンテキストノードの言語が渡された言語に一致するかどうかを判定し、論理値 true または false を返します。
@@ -24,7 +24,7 @@ lang(string )
 
 ## 解説
 
-- ノードの言語はそのノードの `xml:lang` 属性で決定されます。 現在のノードが `xml:lang` 属性を持たなければ、 `xml:lang` 属性を持つ直近の祖先の `xml:lang` 属性の値が現在のノードの言語を決定します。言語を判定することができなければ（どの祖先も `xml:lang` 属性を持たなければ）、この関数は false を返します。
+- ノードの言語はそのノードの `xml:lang` 属性で決定されます。現在のノードが `xml:lang` 属性を持たなければ、`xml:lang` 属性を持つ直近の祖先の `xml:lang` 属性の値が現在のノードの言語を決定します。言語を判定できなければ（どの祖先も `xml:lang` 属性を持たなければ）、この関数は false を返します。
 
 - 与えられた `string` に国コードが指定されていなければ、国コードにかかわらずその言語のどのノードにも一致します。その逆は真ではありません。
 
@@ -56,7 +56,7 @@ lang(string )
 
 ## 仕様書
 
-[XPath 1.0 4.3](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-lang)
+[XPath 1.0 4.3](https://www.w3.org/TR/xpath-10/#function-lang)<sup>(英語)</sup>
 
 ## Gecko の対応
 

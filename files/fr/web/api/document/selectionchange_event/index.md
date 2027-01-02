@@ -3,7 +3,7 @@ title: "Document : évènement selectionchange"
 short-title: selectionchange
 slug: Web/API/Document/selectionchange_event
 l10n:
-  sourceCommit: 81a7c1667ff8881e40435fa7fc7e968f9b6cd622
+  sourceCommit: 1c322acc575d927494ecff49c04159ba34aec781
 ---
 
 {{APIRef("Selection API")}}
@@ -14,11 +14,15 @@ Cet évènement n'est pas annulable et ne se propage pas.
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènement.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("selectionchange", (event) => {})
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onselectionchange = (event) => {}
 ```
 
@@ -57,7 +61,9 @@ document.addEventListener("selectionchange", () => {
   console.log(document.getSelection());
 });
 
-// Version avec onselectionchange
+// Version avec onselectionchange (mais notez que cela remplace les
+// autres écouteurs d'évènements ajoutés en utilisant onselectionchange,
+// le cas échéant)
 document.onselectionchange = () => {
   console.log(document.getSelection());
 };

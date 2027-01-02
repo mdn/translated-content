@@ -2,7 +2,7 @@
 title: HTMLMediaElement
 slug: Web/API/HTMLMediaElement
 l10n:
-  sourceCommit: 3d7c7d4e151ff1b578bef4eff10c201b761a9d7d
+  sourceCommit: 3e9f5cf16947e4710194c5c9289f4d0a9b904f76
 ---
 
 {{APIRef("HTML DOM")}}
@@ -64,29 +64,29 @@ _Cette interface hérite également des propriétés de ses ancêtres {{DOMxRef(
 - {{DOMxRef("HTMLMediaElement.playbackRate")}}
   - : Un `double` qui indique la vitesse à laquelle le média est lu.
 - {{DOMxRef("HTMLMediaElement.played")}} {{ReadOnlyInline}}
-  - : Retourne un objet {{DOMxRef('TimeRanges')}} qui contient les plages de la source média que le navigateur a lues, le cas échéant.
+  - : Retourne un objet {{DOMxRef("TimeRanges")}} qui contient les plages de la source média que le navigateur a lues, le cas échéant.
 - {{DOMxRef("HTMLMediaElement.preload")}}
   - : Une chaîne de caractères qui reflète l'attribut HTML [`preload`](/fr/docs/Web/HTML/Reference/Elements/video#preload), indiquant quelles données doivent être préchargées, le cas échéant. Les valeurs possibles sont&nbsp;: `none`, `metadata`, `auto`.
 - {{DOMxRef("HTMLMediaElement.preservesPitch")}}
-  - : Une valeur booléenne qui détermine si la hauteur du son sera préservée. Si elle est définie à `false`, la hauteur s'ajustera à la vitesse de l'audio.
+  - : Une valeur booléenne qui détermine si la hauteur du son est préservée. Si elle est définie à `false`, la hauteur s'ajuste à la vitesse de l'audio.
 - {{DOMxRef("HTMLMediaElement.readyState")}} {{ReadOnlyInline}}
   - : Retourne un `unsigned short` (énumération) indiquant l'état de préparation du média.
 - {{DOMxRef("HTMLMediaElement.remote")}} {{ReadOnlyInline}}
   - : Retourne une instance d'objet {{DOMxRef("RemotePlayback")}} associée à l'élément média.
 - {{DOMxRef("HTMLMediaElement.seekable")}} {{ReadOnlyInline}}
-  - : Retourne un objet {{DOMxRef('TimeRanges')}} qui contient les plages temporelles auxquelles l'utilisateur·ice peut accéder, le cas échéant.
+  - : Retourne un objet {{DOMxRef("TimeRanges")}} qui contient les plages temporelles auxquelles l'utilisateur·ice peut accéder, le cas échéant.
 - {{DOMxRef("HTMLMediaElement.seeking")}} {{ReadOnlyInline}}
   - : Retourne un booléen qui indique si le média est en cours de déplacement vers une nouvelle position.
 - {{DOMxRef("HTMLMediaElement.sinkId")}} {{ReadOnlyInline}} {{SecureContext_Inline}}
-  - : Retourne une chaîne de caractères qui est l'identifiant unique du périphérique audio délivrant la sortie, ou une chaîne vide si le périphérique audio par défaut de l'agent utilisateur est utilisé.
+  - : Retourne une chaîne de caractères qui est l'identifiant unique du périphérique audio délivrant la sortie, ou une chaîne de caractères vide si le périphérique audio par défaut de l'agent utilisateur est utilisé.
 - {{DOMxRef("HTMLMediaElement.src")}}
   - : Une chaîne de caractères qui reflète l'attribut HTML [`src`](/fr/docs/Web/HTML/Reference/Elements/video#src), qui contient l'URL d'une ressource média à utiliser.
 - {{DOMxRef("HTMLMediaElement.srcObject")}}
   - : Un objet qui sert de source au média associé à `HTMLMediaElement`, ou `null` si non attribué.
 - {{DOMxRef("HTMLMediaElement.textTracks")}} {{ReadOnlyInline}}
-  - : Retourne un objet {{DOMxRef('TextTrackList')}} contenant la liste des objets {{DOMxRef("TextTrack")}} contenus dans l'élément.
+  - : Retourne un objet {{DOMxRef("TextTrackList")}} contenant la liste des objets {{DOMxRef("TextTrack")}} contenus dans l'élément.
 - {{DOMxRef("HTMLMediaElement.videoTracks")}} {{ReadOnlyInline}}
-  - : Retourne un objet {{DOMxRef('VideoTrackList')}} contenant la liste des objets {{DOMxRef("VideoTrack")}} contenus dans l'élément.
+  - : Retourne un objet {{DOMxRef("VideoTrackList")}} contenant la liste des objets {{DOMxRef("VideoTrack")}} contenus dans l'élément.
 - {{DOMxRef("HTMLMediaElement.volume")}}
   - : Un `double` indiquant le volume audio, de 0.0 (silencieux) à 1.0 (le plus fort).
 
@@ -100,7 +100,7 @@ Ces propriétés sont obsolètes et ne doivent pas être utilisées, même si un
   - : Une chaîne de caractères qui reflète l'attribut HTML `mediagroup`, qui indique le nom du groupe d'éléments auquel il appartient. Un groupe d'éléments média partage un même `MediaController`.
 - `HTMLMediaElement.mozAudioCaptured` {{ReadOnlyInline}} {{Non-standard_Inline}} {{Deprecated_Inline}}
   - : Retourne un booléen. Lié à la capture de flux audio.
-- `HTMLMediaElement.mozFragmentEnd` {{Non-standard_Inline}} {{Deprecated_Inline}}
+- `HTMLMediaElement.mozFragmentEnd` {{ReadOnlyInline}} {{Non-standard_Inline}} {{Deprecated_Inline}}
   - : Un `double` qui donne accès à la fin du fragment si l'élément média possède un URI de fragment pour `currentSrc`, sinon il est égal à la durée du média.
 
 ## Méthodes d'instance
@@ -112,7 +112,7 @@ _Cette interface hérite également des méthodes de ses ancêtres {{DOMxRef("HT
 - {{DOMxRef("HTMLMediaElement.captureStream()")}}
   - : Retourne {{DOMxRef("MediaStream")}}, capture un flux du contenu média.
 - {{DOMxRef("HTMLMediaElement.canPlayType()")}}
-  - : Étant donné une chaîne de caractères définissant un type MIME de média (éventuellement avec le [paramètre `codecs`](/fr/docs/Web/Media/Guides/Formats/codecs_parameter) inclus), `canPlayType()` retourne la chaîne de caractères `probably` si le média doit pouvoir être lu, `maybe` s'il n'y a pas assez d'informations pour déterminer si le média sera lu ou non, ou une chaîne vide si le média ne peut pas être lu.
+  - : Étant donné une chaîne de caractères définissant un type MIME de média (éventuellement avec le [paramètre `codecs`](/fr/docs/Web/Media/Guides/Formats/codecs_parameter) inclus), `canPlayType()` retourne la chaîne de caractères `probably` si le média doit pouvoir être lu, `maybe` s'il n'y a pas assez d'informations pour déterminer si le média est lu ou non, ou une chaîne de caractères vide si le média ne peut pas être lu.
 - {{DOMxRef("HTMLMediaElement.fastSeek()")}}
   - : Effectue rapidement un déplacement à l'instant donné avec une faible précision.
 - {{DOMxRef("HTMLMediaElement.getStartDate()")}}
@@ -123,8 +123,6 @@ _Cette interface hérite également des méthodes de ses ancêtres {{DOMxRef("HT
   - : Met en pause la lecture du média.
 - {{DOMxRef("HTMLMediaElement.play()")}}
   - : Démarre la lecture du média.
-- {{DOMxRef("HTMLMediaElement.seekToNextFrame()")}} {{Deprecated_Inline}} {{Non-standard_Inline}}
-  - : Atteint l'image suivante dans le média. Cette méthode non standard et expérimentale permet de piloter manuellement la lecture et le rendu du média à une vitesse personnalisée, ou de parcourir le média image par image pour effectuer des filtrages ou d'autres opérations.
 - {{DOMxRef("HTMLMediaElement.setMediaKeys()")}} {{SecureContext_Inline}}
   - : Retourne un objet {{JSxRef("Promise")}}. Définit les clés {{DOMxRef("MediaKeys")}} à utiliser lors du déchiffrement du média pendant la lecture.
 - {{DOMxRef("HTMLMediaElement.setSinkId()")}} {{SecureContext_Inline}}

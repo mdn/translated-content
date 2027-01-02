@@ -3,7 +3,7 @@ title: 複数のマスクの宣言
 short-title: 複数のマスク
 slug: Web/CSS/Guides/Masking/Multiple_masks
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
 CSS マスクは、画像を使用して、要素のどの領域を表示するか、または半透明にするかを定義する手法です。CSS マスクは、アルファチャンネル、および場合によっては適用されたマスク画像の色の明るさに基づいて、要素の一部を選択的に表示または非表示にします。
@@ -145,7 +145,7 @@ mask: 100px 100px no-repeat;
 
 カンマで区切られた `mask` コンポーネントプロパティのリスト内のそれぞれの `mask-*` 値は、別個のマスクレイヤーに適用されます。前述のように、要素には複数のマスクレイヤーを適用することができます。レイヤーの数は、 `mask-image` または `mask` プロパティにカンマで区切られた値の数によって決まります。それぞれの `mask-*` 値は、順番にマスクレイヤーと照合されます。 `mask-*` プロパティの値の数値がマスクレイヤーの数よりも多い場合、余分な値は無視されます。マスク要素のプロパティの値がマスクレイヤーの数よりも少ない場合、 `mask-*` 値は繰り返されます。
 
-これらの個々のプロパティの詳細については、[CSS マスクプロパティ](/ja/docs/Web/CSS/Guides/Masking/Mask_properties) を参照してください。
+これらの個々のプロパティの詳細については、[CSS のマスクプロパティ](/ja/docs/Web/CSS/Guides/Masking/Mask_properties)を参照してください。
 
 ## 一括指定成分プロパティの並び順
 
@@ -204,6 +204,6 @@ mask: url("star.svg") top right / 100px 100px;
 ## 関連情報
 
 - [CSS マスク入門](/ja/docs/Web/CSS/Guides/Masking/Introduction)
-- [CSS マスクプロパティ](/ja/docs/Web/CSS/Guides/Masking/Mask_properties)
+- [CSS のマスクプロパティ](/ja/docs/Web/CSS/Guides/Masking/Mask_properties)
 - [CSS クリップ入門](/ja/docs/Web/CSS/Guides/Masking/Clipping)
 - [CSS マスク](/ja/docs/Web/CSS/Guides/Masking)モジュール

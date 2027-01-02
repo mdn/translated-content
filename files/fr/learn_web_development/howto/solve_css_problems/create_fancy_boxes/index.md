@@ -169,7 +169,7 @@ Voici un exemple qui illustre comment transformer la boîte en nuage :
 .joli::after {
   /* Cette déclaration est nécessaire pour afficher
      les pseudo-éléments même si leur valeur est la
-     chaîne vide */
+     chaîne de caractères vide */
   content: "";
 
   /* On positionne les pseudo-éléments à droite et à

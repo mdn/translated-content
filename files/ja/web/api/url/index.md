@@ -2,7 +2,7 @@
 title: URL
 slug: Web/API/URL
 l10n:
-  sourceCommit: 32305cc3cf274fbfdcc73a296bbd400a26f38296
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("URL API")}} {{AvailableInWorkers}}
@@ -60,28 +60,30 @@ l10n:
 - {{domxref("URL.toString", "toString()")}}
   - : URL 全体の入った文字列を返します。 {{domxref("URL.href")}} と同義ですが、値の変更に使用することはできません。
 - {{domxref("URL.toJSON", "toJSON()")}}
-  - : URL 全体の入った文字列を返します。 `href` プロパティと同じ文字列を返します。
+  - : `URL` オブジェクトを表す文字列を返します。 {{domxref("URL.toString()")}} と同じ値です。 {{jsxref("JSON.stringify()")}} によって自動的に呼び出されます。
 
 ## 使用上の注意
 
 コンストラクターは、`url` 引数と、`url` 引数が相対 URL の場合にベースとして使用するオプションの `base` 引数を受け取ります。
 
+下記の例では、末尾のスラッシュがないため "dogs" がファイル名部分です。また、相対 URL "cats" は、ベース URL のディレクトリー部分である `http://www.example.com/animals/` を基準に解釈されます。詳細については、[URL への相対参照の解決](/ja/docs/Web/API/URL_API/Resolving_relative_references)を参照してください。
+
 ```js
-const url = new URL("../cats", "http://www.example.com/dogs");
+const url = new URL("cats", "http://www.example.com/animals/dogs");
 console.log(url.hostname); // "www.example.com"
-console.log(url.pathname); // "/cats"
+console.log(url.pathname); // "/animals/cats"
 ```
 
 コンストラクターは URL を有効な URL に解釈できない場合に例外を発生させます。
 上記のコードを [`try...catch`](/ja/docs/Web/JavaScript/Reference/Statements/try...catch) ブロックの中で呼び出すか、{{domxref("URL.canParse_static", "canParse()")}} 静的メソッドを使って先に URL が有効かどうかをチェックしてください。
 
 ```js
-if (URL.canParse("../cats", "http://www.example.com/dogs")) {
-  const url = new URL("../cats", "http://www.example.com/dogs");
+if (URL.canParse("cats", "http://www.example.com/animals/dogs")) {
+  const url = new URL("cats", "http://www.example.com/animals/dogs");
   console.log(url.hostname); // "www.example.com"
-  console.log(url.pathname); // "/cats"
+  console.log(url.pathname); // "/animals/cats"
 } else {
-  console.log("無効な URL"); // 無効な URL
+  console.log("Invalid URL");
 }
 ```
 
@@ -89,7 +91,7 @@ URL を構築するために URL のプロパティを設定できます。
 
 ```js
 url.hash = "tabby";
-console.log(url.href); // "http://www.example.com/cats#tabby"
+console.log(url.href); // "http://www.example.com/animals/cats#tabby"
 ```
 
 URL は、{{RFC(3986)}} にあるルールに従ってエンコードされます。 例えば、次のとおりです。
@@ -127,7 +129,7 @@ const response = await fetch(
 
 ## 関連情報
 
-- [`URL` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#url-and-urlsearchparams)
+- [`URL` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/url)
 - [URL API](/ja/docs/Web/API/URL_API)
 - [URL とは何か](/ja/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL)
 - {{domxref("URLSearchParams")}}

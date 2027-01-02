@@ -12,7 +12,7 @@ La propriété **`capture`** de l'interface {{DOMxRef("HTMLInputElement")}} refl
 
 ## Valeur
 
-Une chaîne de caractères&nbsp;; généralement `user` ou `environment`, ou une chaîne vide (`""`).
+Une chaîne de caractères&nbsp;; généralement `user` ou `environment`, ou une chaîne de caractères vide (`""`).
 
 ## Exemple
 

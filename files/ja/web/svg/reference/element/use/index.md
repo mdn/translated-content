@@ -2,7 +2,7 @@
 title: <use>
 slug: Web/SVG/Reference/Element/use
 l10n:
-  sourceCommit: ca26363fcc6fc861103d40ac0205e5c5b79eb2fa
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<use>`** 要素は SVG 文書の中からノード取り出して、別の場所に複製します。
@@ -10,13 +10,24 @@ l10n:
 
 ## 使用コンテキスト
 
-{{SVGInfo}}
+{{svginfo}}
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA 属性
+
+- [ARIA 属性](/ja/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### 特有の属性
+
 - {{SVGAttr("href")}}
   - : 複製する必要がある要素やフラグメントへの URL です。よくある落とし穴の詳細については、[使用上のメモ](#使用上のメモ)を参照してください。<br/>_値の型_: [**`<URL>`**](/ja/docs/Web/SVG/Guides/Content_type#url); _デフォルト値_: none; _アニメーション_: **可**
-- {{SVGAttr("xlink:href")}} {{Deprecated_Inline}}
+- {{SVGAttr("xlink:href")}} {{deprecated_inline}}
   - : 複製する必要がある要素やフラグメントの [`<IRI>`](/ja/docs/Web/SVG/Guides/Content_type#iri) 参照です。 {{SVGAttr("href")}} と {{SVGAttr("xlink:href")}} の両方が存在する場合、 {{SVGAttr("href")}} で指定された値が使用されます。<br/>_値の型_: [**`<IRI>`**](/ja/docs/Web/SVG/Guides/Content_type#iri); _デフォルト値_: none; _アニメーション_: **可**
     > [!WARNING]
     > SVG 2 以降、{{SVGAttr("xlink:href")}} 属性は {{SVGAttr("href")}} に取って代わられ非推奨となりました。詳細は {{SVGAttr("xlink:href")}} ページを参照してください。
@@ -41,8 +52,7 @@ l10n:
 
 ## 例
 
-次の例は、`<use>` 要素を使用して、塗りつぶし色と線の色が異なる円を描画する方法を示しています。
-最後の円では、線は `myCircle` で既に設定されているため、`stroke="red"` は無視されます。
+次の例は、`<use>` 要素を使用して塗りつぶし色と線の色が異なる複数の円を描画する方法を示しています。
 
 ```css hidden
 html,
@@ -54,7 +64,7 @@ svg {
 
 ```html
 <svg viewBox="0 0 30 10" xmlns="http://www.w3.org/2000/svg">
-  <circle id="myCircle" cx="5" cy="5" r="4" stroke="blue" />
+  <circle id="myCircle" cx="5" cy="5" r="4" />
   <use href="#myCircle" x="10" fill="blue" />
   <use href="#myCircle" x="20" fill="white" stroke="red" />
 </svg>

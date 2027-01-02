@@ -3,7 +3,7 @@ title: "Document : évènement DOMContentLoaded"
 short-title: DOMContentLoaded
 slug: Web/API/Document/DOMContentLoaded_event
 l10n:
-  sourceCommit: a7265fc3effa7c25b9997135104370c057a65293
+  sourceCommit: 9a0e5c1cfa8d5079e22c410de757707706f1cc75
 ---
 
 {{APIRef("DOM")}}
@@ -12,7 +12,7 @@ L'évènement **`DOMContentLoaded`** se déclenche lorsque le document HTML a é
 
 `DOMContentLoaded` n'attend pas le chargement des feuilles de style, cependant les scripts différés _font_ attendre les feuilles de style, et l'évènement `DOMContentLoaded` est mis en file d'attente après les scripts différés. De plus, les scripts qui ne sont ni différés ni asynchrones (par exemple, `<script>`) attendent le chargement des feuilles de style déjà analysées.
 
-Un autre évènement, {{DOMxRef("Window/load_event", "load")}}, doit être utilisé uniquement pour détecter une page entièrement chargée. Il est courant de se tromper en utilisant `load` là où `DOMContentLoaded` serait plus approprié.
+Un autre évènement, {{DOMxRef("Window/load_event", "load")}}, doit être utilisé uniquement pour détecter une page entièrement chargée. Il est courant de se tromper en utilisant `load` là où `DOMContentLoaded` est plus approprié.
 
 Habituellement, pour éviter d'exécuter un script avant que le DOM qu'il manipule soit entièrement construit, vous pouvez simplement placer le script à la fin du corps du document, juste avant la balise de fermeture `</body>`, sans l'encapsuler dans un écouteur d'évènement.
 
@@ -20,7 +20,7 @@ Cet évènement n'est pas annulable.
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("DOMContentLoaded", (event) => { })
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
   for (let i = 0; i < 1_000_000_000; i++);
   // Ce script synchrone va retarder l'analyse du DOM,
-  // donc l'évènement DOMContentLoaded sera déclenché plus tard.
+  // donc l'évènement DOMContentLoaded est déclenché plus tard.
 </script>
 ```
 
@@ -62,11 +62,11 @@ document.addEventListener("DOMContentLoaded", (event) => {
 Parfois, votre script peut s'exécuter après que l'évènement `DOMContentLoaded` ait déjà été déclenché. Cela se produit généralement lorsque le script s'exécute de façon asynchrone. Les cas courants incluent&nbsp;:
 
 - Un module qui est importé dynamiquement après que le document soit déjà chargé.
-- Un script inclus via `<script async>`.
+- Un script inclus avec `<script async>`.
 - Un script injecté dynamiquement dans la page.
 - Du code qui reprend après une opération asynchrone, comme `await fetch(...)`, y compris après un await de haut niveau dans un module.
 
-Dans ces cas, vous devez vérifier la propriété `readyState` du document avant d'ajouter un écouteur `DOMContentLoaded`, sinon votre logique d'initialisation risque de ne pas s'exécuter du tout. Pour les scripts synchrones (sans `async`) déjà présents dans le balisage initial, cette situation ne se produit pas. Le document attend que le script s'exécute avant de déclencher `DOMContentLoaded`, vous êtes donc certain·e que la logique d'initialisation dans l'écouteur sera exécutée.
+Dans ces cas, vous devez vérifier la propriété `readyState` du document avant d'ajouter un écouteur `DOMContentLoaded`, sinon votre logique d'initialisation risque de ne pas s'exécuter du tout. Pour les scripts synchrones (sans `async`) déjà présents dans le balisage initial, cette situation ne se produit pas. Le document attend que le script s'exécute avant de déclencher `DOMContentLoaded`, vous êtes donc certain·e que la logique d'initialisation dans l'écouteur est exécutée.
 
 Considérez le fichier de script suivant isolément&nbsp;:
 
@@ -84,7 +84,7 @@ if (document.readyState === "loading") {
 }
 ```
 
-### Exemple intéractif
+### Exemple interactif
 
 #### HTML
 
@@ -94,7 +94,7 @@ if (document.readyState === "loading") {
 </div>
 
 <div class="event-log">
-  <label>Journal des événements&nbsp;:</label>
+  <label>Journal des évènements&nbsp;:</label>
   <textarea
     readonly
     class="event-log-contents"

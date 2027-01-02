@@ -15,8 +15,7 @@ l10n:
 ## 開発環境の構築
 
 Babylon.js で開発を始めるにあたっては、そんなに多くのものを必要としません。
-
-[WebGL](/ja/docs/Web/API/WebGL_API) によく対応した最新のブラウザーを使用していることを核にしてください。
+[WebGL](/ja/docs/Web/API/WebGL_API) によく対応した最新のブラウザーを使用していることを確認してください。
 作業中は、[Babylon.js のドキュメント](https://doc.babylonjs.com/)を別なタブで開いておくと便利です。
 
 IDE を使ってローカル環境で開発する場合は、実験用データを格納するためにディレクトリーを作成し、そのディレクトリー内に[最新の Babylon.js エンジン](https://doc.babylonjs.com/setup/frameworkPackages/frameworkVers/)のコピーを保存してください。
@@ -137,7 +136,7 @@ const light = new BABYLON.PointLight(
 
 ## ジオメトリー
 
-これでシーンが正しくレンダリングされたので、3D図形を追加することができます。 Babylon.js は、開発スピードを上げるために、たくさんの[定義済みプリミティブ](https://doc.babylonjs.com/features/featuresDeepDive/mesh/creation/set)を提供しており、これを使用すれば、 1 行のコードで即座に形状を作成することができます。立方体、球体、円柱、そしてもっと複雑な形状が用意されています。まず、箱型の図形を定義してみましょう。前に追加したコードの下に、次の新しいコードを追加してください。
+これでシーンが正しくレンダリングされたので、三次元の図形を追加できます。Babylon.js は、開発スピードを上げるために、たくさんの[定義済みプリミティブ](https://doc.babylonjs.com/features/featuresDeepDive/mesh/creation/set)を提供しており、これを使用すれば、1 行のコードですぐに形状を作成できます。立方体、球体、円柱、その他のより複雑な形状が用意されています。まず、箱型の図形を定義してみましょう。前に追加したコードの下に、次の新しいコードを追加してください。
 
 ```js
 const box = BABYLON.Mesh.CreateBox("box", 2, scene);
@@ -268,19 +267,19 @@ cylinder.material = cylinderMaterial;
 
 ## アニメーション
 
-すでに `position` と `rotation` を使用して、図形の位置を調整しました。また、拡大縮小も可能です。実際のアニメーションを表示するには、コードの最後にあるレンダリングループの中でこれらの値を変更し、すべてのフレームで更新されるようにする必要があります。アニメーションに使用するヘルパー変数 `t` を `renderLoop` の直前に定義し、ループ内の各フレームでデクリメントするようにします。
+すでに `position` と `rotation` を使用して、図形の位置を調整しました。また、拡大縮小もできます。実際のアニメーションを表示するには、コードの最後にあるレンダリングループの中でこれらの値を変更し、すべてのフレームで更新する必要があります。アニメーションに使用するヘルパー変数 `t` を `renderLoop` の直前に定義し、ループ内の各フレームで 0.01 ずつ減少させます。
 
 ```js
 let t = 0;
 function renderLoop() {
   scene.render();
   t -= 0.01;
-  // animation code goes here
+  // アニメーションコードをここに記述
 }
 engine.runRenderLoop(renderLoop);
 ```
 
-変数 `t` はレンダリングフレームごとに増加します。
+変数 `t` はレンダリングフレームごとに減少します。
 
 ### 回転
 

@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLSelectElement")}} retourne une chaîne de caractères représentant un message localisé qui décrit les contraintes de validation que le contrôle {{HTMLElement("select")}} ne respecte pas (le cas échéant). Il s'agit d'une chaîne vide si le contrôle n'est pas candidat à la validation des contraintes ({{DOMxRef("HTMLSelectElement.willValidate")}} vaut `false`), ou s'il respecte ses contraintes.
+La propriété en lecture seule **`validationMessage`** de l'interface {{DOMxRef("HTMLSelectElement")}} retourne une chaîne de caractères représentant un message localisé qui décrit les contraintes de validation que le contrôle {{HTMLElement("select")}} ne respecte pas (le cas échéant). Il s'agit d'une chaîne de caractères vide si le contrôle n'est pas candidat à la validation des contraintes ({{DOMxRef("HTMLSelectElement.willValidate")}} vaut `false`), ou s'il respecte ses contraintes.
 
 Si l'élément `<select>` est candidat à la validation des contraintes (`willValidate` vaut `true`) et que les contraintes ne sont pas respectées (la propriété `valid` de l'objet {{DOMxRef("HTMLSelectElement.validity")}} vaut `false`), la valeur est le message d'erreur qui serait affiché à l'utilisateur·ice lors de la validation.
 

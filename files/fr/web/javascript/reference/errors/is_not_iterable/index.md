@@ -1,71 +1,115 @@
 ---
 title: "TypeError: 'x' is not iterable"
 slug: Web/JavaScript/Reference/Errors/is_not_iterable
+l10n:
+  sourceCommit: 1474534461893381d54c502e655f334b5568e597
 ---
+
+L'exception JavaScript «&nbsp;is not iterable&nbsp;» se produit lorsque la valeur qui est [déployée](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) dans un tableau ou un appel de fonction, donnée comme opérande droit de {{JSxRef("Statements/for...of", "for...of")}}, comme argument d'une fonction telle que {{JSxRef("Promise.all")}} ou {{JSxRef("Set/Set", "Set()")}}, ou comme opérande droit d'une [destructuration](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) de tableau, n'est pas un [objet itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols). Cette erreur se produit également lorsque {{JSxRef("Array.fromAsync()")}} ou {{JSxRef("Statements/for-await...of", "for await...of")}} est utilisé avec un [objet itérable qui n'est pas asynchrone](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#les_protocoles_ditérateur_asynchrone_et_ditérable_asynchrone).
 
 ## Message
 
-```
-TypeError: 'x' is not iterable (Firefox, Chrome)
-TypeError: 'x' is not a function or its return value is not iterable (Chrome)
+```plain
+TypeError: Spread syntax requires ...iterable[Symbol.iterator] to be a function (basé sur le moteur V8 & Safari)
+TypeError: %Array%.from requires that the property of the first argument, items[Symbol.iterator], when exists, be a function (basé sur le moteur V8 & Safari)
+TypeError: Array.fromAsync requires that the property of the first argument, items[Symbol.asyncIterator], when exists, be a function (basé sur le moteur V8 & Safari)
+TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator)) (basé sur le moteur V8)
+TypeError: x is not async iterable (basé sur le moteur V8)
+TypeError: x is not iterable (basé sur le moteur V8 & Firefox)
+TypeError: undefined is not a function (near '...y of x...') (Safari)
+TypeError: Array.from: no function (Safari)
+TypeError: Type error (Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-La valeur passée comme opérande droit de [`for…of`](/fr/docs/Web/JavaScript/Reference/Statements/for...of) ou comme argument d'une fonction telle que {{jsxref("Promise.all")}} ou {{jsxref("TypedArray.from")}} n'est pas [un objet itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols). Un objet itérable peut être un objet itérable natif tel qu'un objet {{jsxref("Array")}}, {{jsxref("String")}} ou {{jsxref("Map")}} ou le résultat d'un générateur ou un objet qui implémente [le protocole itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»).
+La valeur qui est [décomposée](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) dans un tableau ou un appel de fonction, donnée comme opérande droit de {{JSxRef("Statements/for...of", "for...of")}}, ou comme argument d'une fonction telle que {{JSxRef("Promise.all")}} ou {{JSxRef("Set/Set", "Set()")}}, ou comme source d'un motif de [destructuration](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring) de tableau, n'est pas un [objet itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols). Un itérable peut être un type itérable natif tel que {{JSxRef("Array")}}, {{JSxRef("String")}} ou {{JSxRef("Map")}}, le résultat d'un générateur, ou un objet implémentant le [protocole itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»).
+
+```js
+const nonIterable1 = {};
+const nonIterable2 = { [Symbol.iterator]: 1 };
+
+[...nonIterable1];
+Math.max(...nonIterable1);
+for (const x of nonIterable1);
+new Set(nonIterable1);
+Array.from(nonIterable2);
+new Int8Array(nonIterable2);
+const [] = nonIterable1;
+```
 
 ## Exemples
 
-### Parcourir les propriétés d'un objet
-
-En JavaScript, les objets ne sont pas itérables car ils n'implémentent pas le [protocole itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»). On ne peut donc pas utiliser `for...of` afin d'en parcourir les propriétés.
+### Déstructurer un tableau non itérable
 
 ```js example-bad
-var obj = { France: "Paris", England: "London" };
-for (let p of obj) {
-  // TypeError: obj is not iterable
+const monObj = { tableauOuObj1: {}, tableauOuObj2: [42] };
+
+const {
+  tableauOuObj1: [valeur1],
+  tableauOuObj2: [valeur2],
+} = monObj; // TypeError: object is not iterable
+
+console.log(valeur1, valeur2);
+```
+
+La valeur non itérable peut se révéler être `undefined` dans certains environnements d'exécution.
+
+### Itérer sur les propriétés d'un objet
+
+En JavaScript, les {{JSxRef("Object")}} ne sont pas itérables à moins qu'ils n'implémentent le [protocole itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»).
+Par conséquent, vous ne pouvez pas utiliser {{JSxRef("Statements/for...of", "for...of")}} pour itérer sur les propriétés d'un objet.
+
+```js example-bad
+const obj = { France: "Paris", England: "London" };
+for (const p of obj) {
   // …
-}
+} // TypeError: obj is not iterable
 ```
 
-Si on souhaite utiliser un itérateur pour parcourir les propriétés (leurs noms ou leurs valeurs), on pourra utiliser les méthodes {{jsxref("Object.keys")}} ou {{jsxref("Object.entries")}} qui fournissent des itérateurs :
+À la place, vous devez utiliser {{JSxRef("Object.keys")}} ou {{JSxRef("Object.entries")}}, pour itérer sur les propriétés ou les entrées d'un objet.
 
 ```js example-good
-var obj = { France: "Paris", England: "London" };
-// On parcourt les noms des propriétés
-for (let country of Object.keys(obj)) {
-  var capital = obj[country];
-  console.log(country, capital);
+const obj = { France: "Paris", England: "London" };
+// Parcourt les noms des propriétés :
+for (const pays of Object.keys(obj)) {
+  const capitale = obj[pays];
+  console.log(pays, capitale);
 }
 
-for (const [country, capital] of Object.entries(obj))
-  console.log(country, capital);
+for (const [pays, capitale] of Object.entries(obj)) {
+  console.log(pays, capitale);
+}
 ```
 
-On pourrait également utiliser un objet {{jsxref("Map")}} :
+Une autre option pour ce cas d'utilisation peut être d'utiliser un {{JSxRef("Map")}}&nbsp;:
 
 ```js example-good
-var map = new Map();
-map.set("France", "Paris");
-map.set("England", "London");
-// On parcourt les noms des propriétés
-for (let country of map.keys()) {
-  let capital = map[country];
-  console.log(country, capital);
+const tabAssociatif = new Map();
+tabAssociatif.set("France", "Paris");
+tabAssociatif.set("England", "London");
+// Parcourt les noms des propriétés :
+for (const pays of tabAssociatif.keys()) {
+  const capitale = tabAssociatif.get(pays);
+  console.log(pays, capitale);
 }
 
-for (let capital of map.values()) console.log(capital);
+for (const capitale of tabAssociatif.values()) {
+  console.log(capitale);
+}
 
-for (const [country, capital] of map.entries()) console.log(country, capital);
+for (const [pays, capitale] of tabAssociatif.entries()) {
+  console.log(pays, capitale);
+}
 ```
 
-### Itérer grâce à un générateur
+### Itérer sur un générateur
 
-[Les générateurs](/fr/docs/Web/JavaScript/Guide/Iterators_and_generators) sont des fonctions qui, lorsqu'elles sont appelées, produisent des objets itérables.
+[Les fonctions génératrices](/fr/docs/Web/JavaScript/Guide/Iterators_and_generators#fonctions_génératrices) sont des fonctions que vous appelez pour produire un objet itérable.
 
 ```js example-bad
 function* generate(a, b) {
@@ -73,12 +117,12 @@ function* generate(a, b) {
   yield b;
 }
 
-for (let x of generate)
-  // TypeError: generate is not iterable
+for (const x of generate) {
   console.log(x);
+} // TypeError: generate is not iterable
 ```
 
-Lorsqu'elles ne sont pas appelées, l'objet {{jsxref("Function")}} correspondant au générateur peut être appelé mais il n'est pass itérable. Il ne faut donc pas oublier d'invoquer le générateur afin de parcourir les valeurs de l'itérateur qu'il produit.
+Lorsqu'elles ne sont pas appelées, l'objet {{JSxRef("Function")}} correspondant à la fonction génératrice est appelable, mais pas itérable. Appeler une fonction génératrice produit un objet itérable qui parcourt les valeurs produites pendant l'exécution de la fonction génératrice.
 
 ```js example-good
 function* generate(a, b) {
@@ -86,25 +130,26 @@ function* generate(a, b) {
   yield b;
 }
 
-for (let x of generate(1, 2)) console.log(x);
+for (const x of generate(1, 2)) {
+  console.log(x);
+}
 ```
 
-### Parcourir un itérable spécifique
+### Itérer sur un itérable personnalisé
 
-Les itérables spécifiques (_custom iterables_) peuvent être créés en implémentant la méthode {{jsxref("Symbol.iterator")}}. En implémentant cette méthode, il faut s'assurer que la valeur renvoyée est un objet qui est un itérateur. Autrement dit, l'objet renvoyé doit posséder une méthode `next()`.
+Les itérables personnalisés peuvent être créés en implémentant la méthode {{JSxRef("Symbol.iterator")}}. Vous devez vous assurer que votre méthode d'itérateur retourne un objet qui est un itérateur, c'est-à-dire qu'il doit avoir une méthode next.
 
 ```js example-bad
 const monIterableVide = {
   [Symbol.iterator]() {
-    return []; // [] est un iterable mais pas un itérateur
-    // car il n'a pas de méthode next
+    return []; // [] est itérable, mais ce n'est pas un itérateur — il n'a pas de méthode next.
   },
 };
 
 Array.from(monIterableVide); // TypeError: monIterableVide is not iterable
 ```
 
-Voici une implémentation correcte :
+Voici une implémentation correcte&nbsp;:
 
 ```js example-good
 const monIterableVide = {
@@ -119,8 +164,8 @@ Array.from(monIterableVide); // []
 ## Voir aussi
 
 - [Le protocole itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»)
-- {{jsxref("Object.keys")}}
-- {{jsxref("Object.entries")}}
-- {{jsxref("Map")}}
-- [Les générateurs](/fr/docs/Web/JavaScript/Guide/Iterators_and_generators#générateurs)
-- [`for…of`](/fr/docs/Web/JavaScript/Reference/Statements/for...of)
+- La méthode statique {{JSxRef("Object.keys()")}}
+- La méthode statique {{JSxRef("Object.entries()")}}
+- L'objet natif {{JSxRef("Map")}}
+- [Les fonctions génératrices](/fr/docs/Web/JavaScript/Guide/Iterators_and_generators#fonctions_génératrices)
+- L'instruction {{JSxRef("Statements/for...of", "for...of")}}

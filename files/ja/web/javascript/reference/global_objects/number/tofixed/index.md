@@ -3,7 +3,7 @@ title: Number.prototype.toFixed()
 short-title: toFixed()
 slug: Web/JavaScript/Reference/Global_Objects/Number/toFixed
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`toFixed()`** は {{jsxref("Number")}} 値のメソッドで、指定された小数点以下の桁数で[固定小数点表記](https://ja.wikipedia.org/wiki/固定小数点数)を使用して、これの数値を表す文字列を返します。
@@ -110,6 +110,7 @@ numObj.toFixed(6); // '12345.678900'を返す。0 を追加
 
 ## 関連情報
 
+- [現行の `Number.prototype.toFixed` の動作のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - {{jsxref("Number.prototype.toExponential()")}}
 - {{jsxref("Number.prototype.toPrecision()")}}
 - {{jsxref("Number.prototype.toString()")}}

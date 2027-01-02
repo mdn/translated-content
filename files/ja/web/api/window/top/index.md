@@ -3,12 +3,12 @@ title: "Window: top プロパティ"
 short-title: top
 slug: Web/API/Window/top
 l10n:
-  sourceCommit: cc070123f72376faec06e36622c4fc723a75325f
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
-ウィンドウ階層における最上位のウィンドウへの参照を返します。
+**`top`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、ウィンドウ階層における最上位のウィンドウへの参照を返します。
 
 ## 値
 

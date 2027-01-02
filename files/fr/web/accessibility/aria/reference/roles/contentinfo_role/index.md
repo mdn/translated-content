@@ -3,7 +3,7 @@ title: "ARIA : rôle contentinfo"
 short-title: contentinfo
 slug: Web/Accessibility/ARIA/Reference/Roles/contentinfo_role
 l10n:
-  sourceCommit: 5e815d522e796fb2209fa8470616b37e31c572b4
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 Le rôle `contentinfo` définit un pied de page, contenant des informations d'identification telles que des informations sur le droit d'auteur·ice, des liens de navigation et des déclarations de confidentialité, que l'on trouve sur chaque document d'un site. Cette section est communément appelée pied de page.
@@ -31,29 +31,7 @@ Le rôle `contentinfo` est [un repère](/fr/docs/Web/Accessibility/ARIA/Referenc
 Chaque page ne doit inclure qu'un seul repère `contentinfo`, créé soit en utilisant l'élément {{HTMLElement("footer")}} soit en déclarant `role="contentinfo"`. Les repères `contentinfo` présents dans un contenu intégré avec {{HTMLElement("iframe")}} ne comptent pas dans cette limite.
 
 > [!NOTE]
-> L'utilisation de l'élément {{HTMLElement("footer")}} communique automatiquement qu'une section a un rôle de `contentinfo`. Les développeur·euse·s devraient toujours préférer utiliser le bon élément HTML sémantique plutôt que d'utiliser ARIA, en s'assurant de {{HTMLElement("footer#accessibilité", "tester les problèmes connus")}} dans VoiceOver.
-
-## Exemples
-
-```html
-<body>
-  <!-- autre contenu de page -->
-
-  <div role="contentinfo">
-    <h2>MDN Web Docs</h2>
-    <ul>
-      <li><a href="#">Technologies du Web</a></li>
-      <li><a href="#">Apprendre le développement Web</a></li>
-      <li><a href="#">À propos du MDN</a></li>
-      <li><a href="#">Retour d'information</a></li>
-    </ul>
-    <p>
-      © 2005-2012 Mozilla et contributeurs individuels. Le contenu est
-      disponible sous <a href="#">ces licences</a>.
-    </p>
-  </div>
-</body>
-```
+> L'utilisation de l'élément {{HTMLElement("footer")}} communique automatiquement qu'une section a un rôle de `contentinfo`. Les développeur·euse·s doivent toujours préférer utiliser le bon élément HTML sémantique plutôt que d'utiliser ARIA, en s'assurant de {{HTMLElement("footer#accessibilité", "tester les problèmes connus")}} dans VoiceOver.
 
 ## Problèmes d'accessibilité
 
@@ -70,6 +48,14 @@ Il ne doit y avoir qu'un seul repère `contentinfo` par document, utilisé comme
 #### Les grands pieds de page
 
 Nichez pas d'autres éléments {{HTMLElement("footer")}} ou repères `contentinfo` supplémentaires à l'intérieur du pied de page du document. Utilisez plutôt d'autres [éléments de sectionnement de contenu](/fr/docs/Web/HTML/Reference/Elements#sectionnement_du_contenu).
+
+## Bonnes pratiques
+
+### Privilégier le HTML
+
+Lorsqu'il est un descendant immédiat de l'élément {{HTMLElement("body")}}, l'utilisation de l'élément {{HTMLElement("footer")}} communique automatiquement qu'une section a un rôle de `contentinfo` (sauf pour {{HTMLElement("footer#accessibilité", "un problème connu")}} dans VoiceOver). Si possible, préférez utiliser `<footer>` à la place.
+
+Notez qu'un élément `footer` imbriqué dans un `article`, `aside`, `main`, `nav` ou `section` n'est pas considéré comme `contentinfo`&nbsp;; il a plutôt le rôle [`sectionfooter`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role).
 
 ### Étiquetage des repères
 
@@ -104,17 +90,33 @@ S'il y a plus d'un rôle de repère `contentinfo` ou élément {{HTMLElement("fo
 
 Les lecteurs d'écran annoncent le type de rôle du repère. De ce fait, vous n'avez pas besoin de décrire ce qu'est le repère dans son étiquette. Par exemple, une déclaration de `role="contentinfo"` avec un `aria-label="Pied de page"` peut être annoncée de manière redondante comme, «&nbsp;pied de page contentinfo&nbsp;».
 
-## Bonnes pratiques
-
-### Préférer HTML
-
-Lorsqu'il est un descendant immédiat de l'élément {{HTMLElement("body")}}, l'utilisation de l'élément {{HTMLElement("footer")}} communique automatiquement qu'une section a un rôle de `contentinfo` (sauf pour {{HTMLElement("footer#accessibilité", "un problème connu")}} dans VoiceOver). Si possible, préférez utiliser `<footer>` à la place. Notez qu'un élément `footer` imbriqué dans un `article`, `aside`, `main`, `nav` ou `section` n'est pas considéré comme `contentinfo`.
-
 ### Avantages supplémentaires
 
 Certaines technologies, telles que les extensions de navigateur, peuvent générer des listes de tous les rôles de repère présents sur une page, permettant aux utilisateur·ice·s ne disposant pas de lecteurs d'écran d'identifier et de naviguer rapidement vers de grandes sections du document.
 
 - [Extension de navigateur Landmarks <sup>(angl.)</sup>](https://matatk.agrip.org.uk/landmarks/)
+
+## Exemples
+
+```html
+<body>
+  <!-- autre contenu de page -->
+
+  <div role="contentinfo">
+    <h2>MDN Web Docs</h2>
+    <ul>
+      <li><a href="#">Technologies du Web</a></li>
+      <li><a href="#">Apprendre le développement Web</a></li>
+      <li><a href="#">À propos du MDN</a></li>
+      <li><a href="#">Retour d'information</a></li>
+    </ul>
+    <p>
+      © 2005-2012 Mozilla et contributeurs individuels. Le contenu est
+      disponible sous <a href="#">ces licences</a>.
+    </p>
+  </div>
+</body>
+```
 
 ## Spécifications
 

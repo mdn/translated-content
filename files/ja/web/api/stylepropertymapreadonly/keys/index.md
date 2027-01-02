@@ -1,16 +1,19 @@
 ---
-title: StylePropertyMapReadOnly.keys()
+title: "StylePropertyMapReadOnly: keys() メソッド"
+short-title: keys()
 slug: Web/API/StylePropertyMapReadOnly/keys
+l10n:
+  sourceCommit: 285179734bb0505a755c76aa556b6cb12d81b643
 ---
 
-{{APIRef("CSS Typed Object Model API")}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-**`StylePropertyMapReadOnly.keys()`** メソッドは、 `StylePropertyMapReadOnly` の各項目のキーを含む新しい*配列イテレーター*を返します。
+**`StylePropertyMapReadOnly.keys()`** メソッドは、`StylePropertyMapReadOnly` の各項目のキーを含む新しい配列イテレーターを返します。
 
 ## 構文
 
-```js
-StylePropertyMapReadOnly.keys();
+```js-nolint
+keys()
 ```
 
 ### 引数
@@ -23,13 +26,15 @@ StylePropertyMapReadOnly.keys();
 
 ## 例
 
+### 基本的な使い方
+
 この例では、 `keys()` メソッドを使用して {{domxref('Element.computedStyleMap()')}} の中にあるプロパティにアクセスすることができます。
 
 ```js
 // button 要素を取得
 const buttonEl = document.querySelector("button");
 
-// すべての計算済みスタイルを `computedStyleMap` で受け取る
+// computedStyleMap() ですべての計算済みスタイルを取得
 const allComputedStyles = buttonEl.computedStyleMap();
 
 // keys はプロパティの反復可能なリストを返す

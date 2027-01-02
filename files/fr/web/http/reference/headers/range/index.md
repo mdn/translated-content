@@ -165,4 +165,4 @@ fetch(url, {
 - Le code de statut {{HTTPStatus("206", "206 Partial Content")}}
 - Le code de statut {{HTTPStatus("416", "416 Range Not Satisfiable")}}
 - Le guide [des requêtes de plage HTTP](/fr/docs/Web/HTTP/Guides/Range_requests)
-- L'entrée de glossaire {{Glossary("CORS-safelisted_request_header", "En-tête de requête autorisé par CORS")}}
+- L'entrée du glossaire {{Glossary("CORS-safelisted_request_header", "En-tête de requête autorisé par CORS")}}

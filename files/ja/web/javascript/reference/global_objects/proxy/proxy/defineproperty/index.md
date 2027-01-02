@@ -53,7 +53,7 @@ new Proxy(target, {
 
 ### 返値
 
-`defineProperty()` メソッドはプロパティが正しく定義されたかどうかを表す[論理値](/ja/docs/Web/JavaScript/Guide/Data_structures#論理型)を返す必要があります。それ以外の値は[論理値に強制変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)。
+`defineProperty()` メソッドはプロパティが正しく定義されたかどうかを表す[論理値](/ja/docs/Web/JavaScript/Guide/Data_structures#論理型)を返す必要があります。それ以外の値は[論理値に強制変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)。
 
 多くの操作（{{jsxref("Object.defineProperty()")}} および {{jsxref("Object.defineProperties()")}} を含む）は、`[[DefineOwnProperty]]` 内部メソッドが `false` を返す場合、{{jsxref("TypeError")}} が発生します。
 

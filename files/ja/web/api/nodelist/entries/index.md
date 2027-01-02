@@ -3,7 +3,7 @@ title: "NodeList: entries() メソッド"
 short-title: entries()
 slug: Web/API/NodeList/entries
 l10n:
-  sourceCommit: 312081aabba3885b35a81107b3c2fc53428896c5
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("DOM")}}
@@ -15,6 +15,10 @@ l10n:
 ```js-nolint
 entries()
 ```
+
+### 引数
+
+なし。
 
 ## 返値
 
@@ -47,12 +51,16 @@ Array [ 1, #text "hey" ]
 Array [ 2, <span> ]
 ```
 
+## 仕様書
+
+{{Specifications}}
+
 ## ブラウザーの互換性
 
 {{Compat}}
 
 ## 関連情報
 
-- [`NodeList.prototype.entries` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#iterable-dom-collections)
+- [`NodeList.prototype.entries` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>
 - {{domxref("Node")}}
 - {{domxref("NodeList")}}

@@ -1,11 +1,10 @@
 ---
-title: "<dashed-function>: CSS カスタム関数"
+title: "`<dashed-function>` データ型"
+short-title: <dashed-function>
 slug: Web/CSS/Reference/Values/dashed-function
 l10n:
-  sourceCommit: 8fd626a7b7f1fcb19193325bbac5b87e719f83ea
+  sourceCommit: 54134480731aef3ceae9145dc52010ec6007704e
 ---
-
-{{SeeCompatTable}}
 
 **`<dashed-function>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、[CSS カスタム関数](/ja/docs/Web/CSS/Guides/Custom_functions_and_mixins/Using_custom_functions)を呼び出す際に使用される、{{cssxref("@function")}} アットルールを使用して定義される構文を表します。
 
@@ -43,7 +42,7 @@ l10n:
 }
 ```
 
-次に、`--base-color` カスタムプロパティを `#faa6ff` の値で `:root` 要素に定義します。このプロパティを `<p>` 要素の {{cssxref("border")}} 色の値として指定し、さらにその {{cssxref("background-color")}} 値を同じ色の透明版に設定します。これは、`<dashed-function>` 構文により `--transparent()` 関数を指定し、引数として`var(--base-color)`と`0.8`を渡したものと同じものです。
+次に、`--base-color` カスタムプロパティを `#faa6ff` の値で `:root` 要素に定義します。このプロパティを `<p>` 要素の {{cssxref("border")}} 色の値として指定し、さらにその {{cssxref("background-color")}} 値を同じ色の透明版に設定します。これは、`<dashed-function>` 構文を使用して `--transparent()` 関数を指定し、`var(--base-color)` と `0.8` を引数として渡すのと同じです。
 
 ```css hidden live-sample___basic-example
 html,

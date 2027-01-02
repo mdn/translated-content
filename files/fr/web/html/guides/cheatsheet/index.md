@@ -6,17 +6,17 @@ l10n:
   sourceCommit: aff319cd81d10cfda31b13adb3263deafb284b20
 ---
 
-Lorsqu'on utilise {{Glossary("HTML")}}, une antisèche, une page rapide et récapitulative (_cheatsheet_) peut s'avérer plutôt pratique pour se souvenir rapidement de quelle balise HTML utiliser dans quel cas. MDN possède également une [documentation HTML exhaustive](/fr/docs/Web/HTML/Reference/Elements) ainsi que différents [tutoriels HTML détaillés](/fr/docs/Learn_web_development/Core/Structuring_content). Toutefois, dans la plupart des cas, il suffit juste d'une rapide vérification afin de pouvoir continuer. Cet article, sous la forme d'une antisèche synthétique, est là pour fournir des exemples de codes concis pour les usages les plus fréquents des éléments les plus utilisés.
+Lorsqu'on utilise {{Glossary("HTML")}}, une antisèche, une page rapide et récapitulative (<i lang="en">cheatsheet</i>) peut s'avérer plutôt pratique pour se souvenir rapidement de quelle balise HTML utiliser dans quel cas. MDN possède également une [documentation HTML exhaustive](/fr/docs/Web/HTML/Reference/Elements) ainsi que différents [tutoriels HTML détaillés](/fr/docs/Learn_web_development/Core/Structuring_content). Toutefois, dans la plupart des cas, il suffit juste d'une rapide vérification afin de pouvoir continuer. Cet article, sous la forme d'une antisèche synthétique, est là pour fournir des exemples de codes concis pour les usages les plus fréquents des éléments les plus utilisés.
 
 > [!NOTE]
 > Les balises HTML doivent en premier lieu être utilisées pour leur sémantique et non pour leur apparence. Il est toujours possible de modifier la mise en forme d'une balise donnée grâce à {{Glossary("CSS")}}. Aussi, quand vous utilisez HTML, soyez concentré-e sur la signification plutôt que sur l'apparence finale.
 
-## Éléments en ligne
+## Éléments en incise
 
-Un élément est une partie d'une page web. Certains éléments sont agissent comme des conteneurs&nbsp;: ils sont grands et contiennent de plus petits éléments. Certains éléments sont plus petits et sont imbriqués dans des éléments plus grands. Par défaut les éléments «&nbsp;en ligne&nbsp;» apparaissent les uns à côté des autres sur une page web. Ils prennent autant de largeur que nécessaire sur une page et s'organisent horizontalement à la façon des mots dans une phrase ou des livres dans une bibliothèque. Tous les éléments en ligne peuvent être placés à l'intérieur de l'élément `<body>`.
+Un élément est une partie d'une page web. Certains éléments sont agissent comme des conteneurs&nbsp;: ils sont grands et contiennent de plus petits éléments. Certains éléments sont plus petits et sont imbriqués dans des éléments plus grands. Par défaut les éléments «&nbsp;en incise&nbsp;» apparaissent les uns à côté des autres sur une page web. Ils prennent autant de largeur que nécessaire sur une page et s'organisent horizontalement à la façon des mots dans une phrase ou des livres dans une bibliothèque. Tous les éléments en incise peuvent être placés à l'intérieur de l'élément `<body>`.
 
 <table class="standard-table">
-  <caption>Éléments en ligne&nbsp;: usage et exemples</caption>
+  <caption>Éléments en incise&nbsp;: usage et exemples</caption>
   <thead>
     <tr>
       <th scope="col">Usage</th>
@@ -45,7 +45,7 @@ Un lien vers example.org&#x3C;/a>.</pre
       </td>
     </tr>
     <tr>
-      <td>Un conteneur en ligne</td>
+      <td>Un conteneur en incise</td>
       <td>{{HTMLElement("span")}}</td>
       <td id="span-example">
         <pre class="brush: html">
@@ -159,7 +159,7 @@ voir &#x3C;cite>Le monstrueux livre des monstres&#x3C;/cite>.</pre
       </td>
     </tr>
     <tr>
-      <td>Citation en ligne</td>
+      <td>Citation en incise</td>
       <td>{{HTMLElement("q")}}</td>
       <td id="q-example">
         <pre class="brush: html">
@@ -262,7 +262,7 @@ Les éléments de bloc, en revanche, occupent toutes la largeur de la page. Ils 
       <td id="p-example">
         <pre class="brush: html">
 &#x3C;p>Je suis un paragraphe&#x3C;/p>
-&#x3C;p>Et un autre paragraph&#x3C;/p></pre
+&#x3C;p>Et un autre paragraphe&#x3C;/p></pre
         >
         {{EmbedLiveSample("p-example", 100, 150)}}
       </td>
@@ -285,7 +285,7 @@ Ils sont alors dit :
         <pre class="brush: html">
 &#x3C;details>
   &#x3C;summary>Anti-sèche HTML&#x3C;/summary>
-  &#x3C;p>Éléments en ligne&#x3C;/p>
+  &#x3C;p>Éléments en incise&#x3C;/p>
   &#x3C;p>Éléments de bloc&#x3C;/p>
 &#x3C;/details></pre
         >

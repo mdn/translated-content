@@ -1,13 +1,12 @@
 ---
 title: MDN Web Docs の役割とチーム
+short-title: 役割とチーム
 slug: MDN/Community/Roles_teams
 l10n:
-  sourceCommit: 5963448346ef9c37aba716f785901dd007f862ea
+  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
 ---
 
-{{MDNSidebar}}
-
-MDN Web Docs プロジェクトの成功と発展は、大部分において、私たちの協力者コミュニティによるものです。協力者の中には、 MDN Web Docs を実行するための日々の作業を支援するために、自分の時間の一部を割いてくれている方もいます。メンテナンス作業を含むサイトの変更は、社員、請負業者、パートナーのネットワークによって行われますが、彼らはすべて MDN Web Docs の健全性、成長、メンテナンスに専念しています。プロジェクトは、これらの異なる形のグループからの変更を管理し取り入れるために、[GitHub の MDN の組織](https://github.com/mdn) の [役割](#役割) と [チーム](#チーム) に強く依存しています。この組織メンバーのリストは [ここに掲載されています](https://github.com/orgs/mdn/people)。
+MDN Web Docs プロジェクトの成功と発展は、大部分において、私たちの協力者コミュニティによるものです。協力者の中には、 MDN Web Docs を実行するための日々の作業を支援するために、自分の時間の一部を割いてくれている方もいます。メンテナンス作業を含むサイトの変更は、社員、請負業者、パートナーのネットワークによって行われますが、彼らはすべて MDN Web Docs の健全性、成長、メンテナンスに専念しています。プロジェクトは、これらの異なる形のグループからの変更を管理し取り入れるために、[GitHub の MDN の組織](https://github.com/mdn) の [役割](#役割) と [チーム](#チーム) に強く依存しています。組織の現在のメンバーのリストは [github.com/orgs/mdn/people](https://github.com/orgs/mdn/people) にあります。
 
 コミュニティの貢献は、このオープンソースプロジェクトに大いに役立っています。
 協力者は、 MDN Web Docs での作業によって、文章力、技術力、協調性、そして多様な背景を持つ人々と一緒に作業する能力を示すことができます。この章では、 MDN Web Docs プロジェクトでボランティアとして参加する際に、あなたが担うことのできる役割について記述します。
@@ -31,14 +30,13 @@ MDN Web Docs プロジェクトでは、[協力者](#協力者)、[組織メン�
 協力の頻度によって、たまに協力する人、積極的に協力する人のどちらにもなれます。
 自分のプロジェクトに大きな影響を与えた場合、[スポットライト協力者](#スポットライト協力者)として推薦されたり、[組織メンバー](#組織メンバー)に昇格することがあります。
 
-もしあなたが初めてここに来て、協力者になりたいと思ったら、[協力ガイド](https://github.com/mdn/content/blob/main/CONTRIBUTING.md) と [MDN の GitHub 組織内のリポジトリー](https://github.com/orgs/mdn/repositories)に目を通してみてください。
+もしあなたが初めてここに来て、協力者になりたいと思ったら、[始め方ガイド](/ja/docs/MDN/Community/Getting_started)と [MDN の GitHub 組織内のリポジトリー](https://github.com/orgs/mdn/repositories)に目を通してみてください。
 
 以下のような活動に従事することで、協力者としてプロジェクトに参加することができます。
 
 - [コミュニケーションチャンネル](/ja/docs/MDN/Community/Communication_channels)で、コミュニティの議論に参加する。
 - 他の協力者のプルリクエストや 課題を支援したり、新しい協力者に指導したりする。
-- バグ報告を送信する。MDN の [`content`](https://github.com/mdn/content) リポジトリーで[開くことのできる課題の種類](https://github.com/mdn/content/issues/new/choose)を調べてください。
-  プラットフォームのバグに気がついたら、MDN の `yari` リポジトリーで[課題を開く](https://github.com/mdn/yari/issues/new/choose)ことができます。
+- バグ報告を送信する。詳しくは[主要なリポジトリー](/ja/docs/MDN/Community/Our_repositories)を参照してください。
 - 実りある解決に向けて会話を進めるために、課題についてコメントすること。
 - （[`content`](https://github.com/mdn/content/issues) リポジトリーなどで）未解決の課題に対して、[プルリクエスト](/ja/docs/MDN/Community/Pull_requests)を送信して対応する。
 - コミュニティイベントに参加する。
@@ -46,10 +44,11 @@ MDN Web Docs プロジェクトでは、[協力者](#協力者)、[組織メン�
 
 **要件:**
 
-協力者になるには、以下に従ってください。
+協力者になるには、以下のことが必要です。
 
-- [Mozilla の行動規範](https://www.mozilla.org/en-US/about/governance/policies/participation/)
-- 協力ガイドライン（各リポジトリーの `CONTRIBUTING.md` ファイルを調べてください。例えば、これは `mdn/content` リポジトリーの [協力ガイドライン](https://github.com/mdn/content/blob/main/CONTRIBUTING.md) です）。
+- [Mozilla の行動規範](https://www.mozilla.org/en-US/about/governance/policies/participation/)に従う。
+- 各リポジトリー固有のガイドラインに従う。プロジェクト固有のヒントやガイドラインがある場合は、リポジトリーのルートにある `CONTRIBUTING.md` ファイルに記載されています。
+- 自分の貢献に責任を持つ。ツールに関係なく、提出前にすべてを見直し、コードをテストしてください。
 
 **権限:**
 
@@ -134,7 +133,7 @@ What info needs to be retained? Should we use the term 'partner maintainer' or i
 - [プルリクエストプロセス](/ja/docs/MDN/Community/Pull_requests)を通して新しいポリシーの提案、文書化、実装を行うこと。
 - MDN 組織全体の課題やディスカッションに従い、協力すること。
 - 課題またはプルリクエストが 1 週間以内に 1 人以上のメンバーからフィードバックを取得することを保証すること。
-- 保守されていないリポジトリーを[アーカイブ](https://help.github.com/articles/about-archiving-repositories/)または削除すること。
+- 保守されていないリポジトリーを[アーカイブ](https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories)または削除すること。
 - GitHub の機能について議論し、使用するものを選択し、決定事項を文書化すること。
 
 **権限:**
@@ -168,13 +167,13 @@ What info needs to be retained? Should we use the term 'partner maintainer' or i
 
 ### 招聘専門家
 
-招聘専門家は、MDN で貢献、ディスカッションやレビューへの参加などの実績を有しているか、あるいは特定の専門分野における知識が実証されている人です。
+招聘専門家は、MDN で貢献やディスカッション、レビューへの参加などの実績を有しているか、あるいは特定の専門分野における知識が実証されている人です。
 招聘専門家は、特定のトピック領域で、または MDN プロジェクトのコンポーネントを担当します。
 彼らは、自分のトピックやプロジェクト領域のプルリクエストをレビューして承認し、技術的な質問に答え、自分の特定のプロジェクトの一般的な健全性を維持する責任を負います。招聘専門家として誰かを推薦する[プロセス](#招聘専門家の推薦)を参照してください。
 
 招聘専門家は、[組織メンバー](#組織メンバー)の責任に加え、以下の責任を負います。
 
-- [レビューガイド](https://github.com/mdn/content/blob/main/REVIEWING.md)に従う。
+- [プルリクエストのレビュープロセス](/ja/docs/MDN/Community/Pull_requests#プルリクエストのレビュー)に従う。
 - 自分のトピック領域でプルリクエストされたものをレビューする。
 - 他の協力者がレビュアーになるのを支援する。
 
@@ -296,7 +295,7 @@ TODO: Revisit this PR process
 
 活動休止はプロジェクトに悪影響を及ぼします。予期せぬ遅延、協力者の減少、プロジェクトに対する信頼の喪失につながる可能性があります。協力者は積極的に行動することで、模範となり、プロジェクトに対するコミットメントを示す必要があります。
 
-コミュニティチームと連絡を取り合い、時間的な制約が変わった場合に降格や解任を避けるため、代わりに[しばらく身を引くか、名誉職に移る](#退任または名誉職の申請) という選択を積極的に行うようにしてください。
+コミュニティチームと連絡を取り合い、時間的な制約が変わった場合に降格や解任を避けるため、代わりに[しばらく身を引くか、名誉職に移る](#しばらく身を引くか名誉職の申請)という選択を積極的に行うようにしてください。
 
 ## チーム
 
@@ -318,7 +317,7 @@ TODO: Revisit this PR process
 - `@sre`: MDN Web Docs を保守しているサイト信頼性技術者
 - `@yari-content`: MDN Web Docs のすべてのコンテンツレビューアーを統括するチーム
   - アクセシビリティ、アドオン、CSS、HTML、HTTP、JavaScript、SVG、Web API、WebAssembly といった様々なトピック領域に対してサブチームが存在します。例えば、`@yari-content-css` や `@yari-content-svg` があります。
-  - また、様々な言語（ブラジルのポルトガル語、中国語、フランス語、日本語、韓国語、ロシア語、スペイン語）のサブチームもあります。例えば、`@fr-content` や `@ko-content` があります。
+  - また、様々な言語（ブラジルのポルトガル語、中国語、フランス語、日本語、韓国語、ロシア語、スペイン語）のサブチームもあります。例えば、`@yari-content-fr` や `@yari-content-ko` があります。
 
 チームのメンバーになるには、以下のことが必要です。
 

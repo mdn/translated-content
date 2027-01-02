@@ -3,16 +3,16 @@ title: "Intl.Locale : propriété numeric"
 short-title: numeric
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/numeric
 l10n:
-  sourceCommit: e509776556a47f12843b91ab5c6e9be6585698c6
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 La propriété d'accesseur **`numeric`** des instances de {{JSxRef("Intl.Locale")}} indique si cette locale possède une gestion spéciale des caractères numériques lors de la collation.
 
 ## Description
 
-À l'instar de {{JSxRef("Intl/Locale/caseFirst", "caseFirst")}}, `numeric` représente une modification des règles de collation utilisées par la locale. `numeric` est une valeur booléenne, ce qui signifie qu'elle peut être soit `true`, soit `false`. Si `numeric` est défini sur `false`, il n'y aura pas de gestion spéciale des valeurs numériques dans les chaînes de caractères. Si `numeric` est défini sur `true`, alors la locale prendra en compte les caractères numériques lors de la collation des chaînes de caractères. Cette gestion spéciale des nombres signifie que les séquences de chiffres décimaux seront comparées comme des nombres. Par exemple, la chaîne de caractères «&nbsp;A-21&nbsp;» sera considérée comme inférieure à «&nbsp;A-123&nbsp;».
+À l'instar de {{JSxRef("Intl/Locale/caseFirst", "caseFirst")}}, `numeric` représente une modification des règles de collation utilisées par la locale. `numeric` est une valeur booléenne, ce qui signifie qu'elle peut être soit `true`, soit `false`. Si `numeric` est défini sur `false`, il n'y a pas de gestion spéciale des valeurs numériques dans les chaînes de caractères. Si `numeric` est défini sur `true`, alors la locale prend en compte les caractères numériques lors de la collation des chaînes de caractères. Cette gestion spéciale des nombres signifie que les séquences de chiffres décimaux sont comparées comme des nombres. Par exemple, la chaîne de caractères «&nbsp;A-21&nbsp;» est considérée comme inférieure à «&nbsp;A-123&nbsp;».
 
-La valeur de la propriété `numeric` est définie lors de la construction, soit par la clé `kn` de l'identifiant de locale, soit par l'option `numeric` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; et si aucune n'est présente, la propriété a pour valeur `undefined`.
+La valeur de la propriété `numeric` est définie lors de la construction, soit par la clé `kn` de l'identifiant de locale, soit par l'option `numeric` du constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}}. Cette dernière prend le pas si les deux sont présentes&nbsp;; et si aucune n'est présente, la propriété a pour valeur `false`.
 
 Le mutateur d'accesseur de `numeric` est `undefined`. Vous ne pouvez pas modifier cette propriété directement.
 
@@ -26,7 +26,7 @@ Dans la [spécification des chaînes de caractères de locale Unicode <sup>(angl
 
 ```js
 const locale = new Intl.Locale("fr-Latn-FR-u-kn-false");
-console.log(locale.numeric); // "false"
+console.log(locale.numeric); // false
 ```
 
 ### Ajouter une valeur `numeric` par le biais de l'objet de configuration
@@ -35,7 +35,7 @@ Le constructeur {{JSxRef("Intl/Locale/Locale", "Intl.Locale()")}} accepte un arg
 
 ```js
 const locale = new Intl.Locale("en-Latn-US", { numeric: true });
-console.log(locale.numeric); // "true"
+console.log(locale.numeric); // true
 ```
 
 ## Spécifications

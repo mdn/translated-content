@@ -2,12 +2,12 @@
 title: <feConvolveMatrix>
 slug: Web/SVG/Reference/Element/feConvolveMatrix
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feConvolveMatrix>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、行列畳み込みフィルター効果を適用します。畳み込みとは、入力画像のピクセルと隣接するピクセルを組み合わせて、結果の画像を生成する処理です。畳み込みを利用することで、ぼかし、エッジ検出、シャープ化、エンボス加工、ベベル加工など、さまざまな画像操作を実現できます。
 
-行列畳み込みは、n × m の行列（畳み込みカーネル）に基づいており、入力画像内の指定されたピクセル値が、その近傍のピクセル値とどのように組み合わされて結果のピクセル値が生成されるかを記述するものです。各結果ピクセルは、対応するソースピクセルとその近傍のピクセルにカーネル行列を適用することで決定されます。指定されたピクセルそれぞれの色値に適用される基本的な畳み込みの式は、次のとおりです。
+行列畳み込みは、n × m の行列（畳み込みカーネル）に基づいています。この行列は、入力画像内の対象ピクセルの値とその近傍ピクセルの値をどのように組み合わせて、結果のピクセル値を生成するかを記述します。各結果ピクセルは、対応するソースピクセルとその近傍ピクセルにカーネル行列を適用して決定されます。対象ピクセルの各色値に適用する基本的な畳み込み式は、次のとおりです。
 
 <!-- prettier-ignore-start -->
 <math display="block">
@@ -15,11 +15,11 @@ l10n:
 </math>
 <!-- prettier-ignore-end -->
 
-ここで、"orderX" および "orderY" は、[`order`](/ja/docs/Web/SVG/Reference/Attribute/order) 属性の X および Y 値を表し、それ以外にも [`targetX`](/ja/docs/Web/SVG/Reference/Attribute/targetX)、 [`targetY`](/ja/docs/Web/SVG/Reference/Attribute/targetY)、[`kernelMatrix`](/ja/docs/Web/SVG/Reference/Attribute/kernelMatrix)、 [`divisor`](/ja/docs/Web/SVG/Reference/Attribute/divisor)、および [`bias`](/ja/docs/Web/SVG/Reference/Attribute/bias) 属性を指します。
+ここで、`orderX` および `orderY` は [`order`](/ja/docs/Web/SVG/Reference/Attribute/order) 属性の X 値と Y 値を表します。その他の変数は、[`targetX`](/ja/docs/Web/SVG/Reference/Attribute/targetX)、[`targetY`](/ja/docs/Web/SVG/Reference/Attribute/targetY)、[`kernelMatrix`](/ja/docs/Web/SVG/Reference/Attribute/kernelMatrix)、[`divisor`](/ja/docs/Web/SVG/Reference/Attribute/divisor)、および [`bias`](/ja/docs/Web/SVG/Reference/Attribute/bias) 属性を指します。
 
-以上の上の式において、多くのコンピュータグラフィックの教科書で説明されている畳み込みの理論と一致させるため、カーネル行列の値は、ソース画像および出力先画像に対してカーネル行列が 180 度回転させた状態で適用されることに注意してください。
+上の式では、多くのコンピュータグラフィックの教科書で説明されている畳み込み理論に合わせるため、カーネル行列をソース画像および出力先画像に対して 180 度回転させた状態で適用する点に注意してください。
 
-例を挙げると、5 ピクセル× 5 ピクセルというサイズの入力画像があり、そのうちのある色チャンネルの色値が以下の通りであるとします。
+例として、5 ピクセル × 5 ピクセルの入力画像を考えます。ある色チャンネルのピクセル値が次のとおりだとします。
 
 ```plain
 0    20  40 235 235
@@ -45,13 +45,20 @@ l10n:
  3*200 + 2*220 + 1*240) / (9+8+7+6+5+4+3+2+1)
 ```
 
-他のフィルタープリミティブと同様に、デフォルトで `linearRGB` {{glossary("color space","色空間")}} の色成分を処理します。{{svgattr("color-interpolation-filters")}} を使用することで、代わりに `sRGB` を使用することもできます。
+他のフィルタープリミティブと同様に、デフォルトで `linearRGB` {{glossary("color space","色空間")}}の色成分を処理します。{{svgattr("color-interpolation-filters")}} を使用することで、代わりに `sRGB` を使用することもできます。
 
 ## 使用コンテキスト
 
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - {{SVGAttr("order")}}

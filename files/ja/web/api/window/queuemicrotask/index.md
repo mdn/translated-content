@@ -3,7 +3,7 @@ title: "Window: queueMicrotask() メソッド"
 short-title: queueMicrotask()
 slug: Web/API/Window/queueMicrotask
 l10n:
-  sourceCommit: 5b20f5f4265f988f80f513db0e4b35c7e0cd70dc
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("HTML DOM")}}
@@ -27,7 +27,7 @@ queueMicrotask(callback)
 ### 引数
 
 - `callback`
-  - : コードを呼んでも安全だとブラウザーエンジンが判断したときに実行される {{jsxref("Operators/function", "関数")}} 。キューに入れられたマイクロタスクは全ての保留中のタスクが完了した後、制御をブラウザーのイベントループへ渡す前に実行されます。
+  - : コードを呼んでも安全だとブラウザーエンジンが判断したときに実行される関数 ({{jsxref("Function")}}) です。キューに入れられたマイクロタスクは、すべての保留中のタスクが完了した後、制御をブラウザーのイベントループへ渡す前に実行されます。
 
 ### 返値
 
@@ -73,7 +73,7 @@ MyElement.prototype.loadData = function (url) {
 ## 関連情報
 
 - {{domxref("WorkerGlobalScope.queueMicrotask()")}}
-- [`queueMicrotask` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#queuemicrotask)
+- [`queueMicrotask()` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/queue-microtask)
 - [JavaScript で queueMicrotask() によるマイクロタスクの使用](/ja/docs/Web/API/HTML_DOM_API/Microtask_guide)
 - [非同期 JavaScript](/ja/docs/Learn_web_development/Extensions/Async_JS)
 - [queueMicrotask explainer](https://github.com/fergald/docs/blob/master/explainers/queueMicrotask.md)

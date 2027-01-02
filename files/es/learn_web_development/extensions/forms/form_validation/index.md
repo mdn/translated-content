@@ -2,7 +2,7 @@
 title: Validación de formularios en el lado del cliente
 slug: Learn_web_development/Extensions/Forms/Form_validation
 l10n:
-  sourceCommit: ce12c10364f35c64184dec44be85537b7e10d91f
+  sourceCommit: 54e121d3b7683b40c309cc86bed164bc7976fb62
 ---
 
 {{PreviousMenuNext("Learn_web_development/Extensions/Forms/UI_pseudo-classes", "Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data", "Learn_web_development/Extensions/Forms")}}
@@ -179,7 +179,7 @@ input:valid {
 }
 ```
 
-```js hidden live-sample___the-required-attribute live-sample___validate-regular-expression live-sample___constraining-values
+```js hidden live-sample___simple-start-file live-sample___the-required-attribute live-sample___validate-regular-expression live-sample___constraining-values live-sample___full-example live-sample___extending-built-in-form-validation
 const form = document.querySelector("form");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -258,7 +258,7 @@ Los navegadores a menudo no permiten que el usuario escriba un valor más largo 
 
 Los atributos [`min`](/es/docs/Web/HTML/Reference/Attributes/min) y [`max`](/es/docs/Web/HTML/Reference/Attributes/max) se pueden usar para proporcionar a los campos numéricos (es decir, [`<input type="number">`](/es/docs/Web/HTML/Reference/Elements/input/number)) y a los distintos tipos de entrada de fecha un rango de valores válidos. El campo no será válido si contiene un valor fuera de este rango.
 
-Veamos otro ejemplo. Crea una nueva copia del [archivo de inicio básico](#archivo_de_inicio_básico) y guárdala en el mismo directorio como `index2.html`.
+Veamos otro ejemplo. Crea otra copia del [archivo de inicio básico](#archivo_de_inicio_básico) en el mismo directorio que tu archivo anterior y guárdala como `index2.html`.
 
 Ahora elimina el contenido del elemento `<body>` y sustitúyelo por lo siguiente:
 
@@ -313,7 +313,7 @@ Los tipos de entrada numéricos, como `number`, `range` y `date`, también puede
 
 Aquí hay un ejemplo completo que muestra el uso de las funciones de validación integradas en HTML. En primer lugar, un poco de HTML:
 
-```html
+```html live-sample___full-example
 <form>
   <p>Completa todos los campos obligatorios (*).</p>
   <fieldset>
@@ -361,7 +361,7 @@ Aquí hay un ejemplo completo que muestra el uso de las funciones de validación
 
 Y ahora, algo de CSS para añadir estilo al HTML:
 
-```css
+```css live-sample___full-example
 form {
   font: 1em sans-serif;
   max-width: 320px;
@@ -392,7 +392,7 @@ input:focus:invalid {
 
 El resultado se muestra a continuación:
 
-{{EmbedLiveSample("Full_example", "100%", 420)}}
+{{EmbedLiveSample("full-example", "100%", 480)}}
 
 También puedes pulsar el botón **Play** para abrir el ejemplo en MDN Playground y editar allí el código fuente.
 
@@ -530,7 +530,7 @@ El ejemplo anterior mostró cómo puedes añadir un mensaje personalizado para u
 
 Aquí mostramos cómo puedes ampliar la validación incorporada de [`<input type="email">`](/es/docs/Web/HTML/Reference/Elements/input/email) para aceptar únicamente direcciones con el dominio `@example.com`. Comenzamos con el {{htmlelement("form")}} HTML siguiente:
 
-```html
+```html live-sample___extending-built-in-form-validation
 <form>
   <label for="mail">Dirección de correo electrónico (solo @example.com):</label>
   <input type="email" id="mail" />
@@ -542,7 +542,7 @@ El código de validación se muestra a continuación. Ante cada entrada nueva, p
 
 Una vez que la dirección de correo electrónico es válida, el código añade una restricción personalizada y llama a `setCustomValidity()` con un mensaje de error si la dirección no termina en `@example.com`.
 
-```js
+```js live-sample___extending-built-in-form-validation
 const email = document.getElementById("mail");
 
 email.addEventListener("input", (event) => {
@@ -563,7 +563,7 @@ email.addEventListener("input", (event) => {
 
 Intenta enviar una dirección de correo electrónico no válida, una dirección válida que no termine en `@example.com` y una que sí termine en `@example.com`.
 
-{{EmbedLiveSample("extending built-in form validation", "", 200, , , , , "allow-forms")}}
+{{EmbedLiveSample("extending-built-in-form-validation", "", 200, , , , , "allow-forms")}}
 
 #### Un ejemplo más detallado
 

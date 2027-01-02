@@ -44,10 +44,10 @@ _親である {{domxref("HTMLElement")}} から継承したプロパティもあ
 - {{domxref("HTMLScriptElement.noModule")}}
   - : 論理値で、 true ならば [ES モジュール](/ja/docs/Web/JavaScript/Guide/Modules)に対応したブラウザーにおいてスクリプトの実行を停止します。 — JavaScript モジュールに対応して*いない*古いブラウザーで代替スクリプトを実行するために使用します。
 - {{domxref("HTMLScriptElement.referrerPolicy")}}
-  - : 文字列で、 HTML の [`referrerPolicy`](/ja/docs/Web/HTML/Reference/Elements/script#referrerpolicy) 属性を反映し、スクリプトを取得する際、そのスクリプトの取得が完了した時にどのリファラーを使用するかを示します。
+  - : 文字列で、HTML の [`referrerPolicy`](/ja/docs/Web/HTML/Reference/Elements/script#referrerpolicy) 属性を反映し、スクリプトを取得する際およびスクリプトによる取得の際にどのリファラーを使用するかを示します。
 - {{domxref("HTMLScriptElement.src")}}
-  - : {{domxref("TrustedScriptURL")}} または文字列で、外部スクリプトの URL を表します。これは [`src`](/ja/docs/Web/HTML/Reference/Elements/script#src) 属性を反映します。
-    これは {{HTMLElement("script")}} 要素の `src` 属性を反映したものです。
+  - : {{domxref("TrustedScriptURL")}} または文字列で、外部スクリプトの URL を表します。文書内にスクリプトを直接埋め込む代わりに使用できます。
+    これは [`src`](/ja/docs/Web/HTML/Reference/Elements/script#src) 属性を反映したものです。
 - {{domxref("HTMLScriptElement.text")}}
   - : {{HTMLElement("script")}} 要素のインラインテキストコンテンツを表すプロパティです。
     このプロパティは、{{domxref("TrustedScript")}} オブジェクトまたは文字列のどちらかを受け入れます。
@@ -127,7 +127,7 @@ affixScriptToHead("myScript2.js", () => {
 
 ### あるスクリプト種別に対応しているかどうかをチェック
 
-{{domxref("HTMLScriptElement.supports_static")}} は、ブラウザーが特定の種類のスクリプトに対応しているかどうかをチェックする統一的な仕組みを提要します。
+{{domxref("HTMLScriptElement.supports_static")}} は、ブラウザーが特定の種類のスクリプトに対応しているかどうかをチェックする統一的な仕組みを提供します。
 
 以下の例では、 `noModule` 属性の存在を代替として使用して、モジュールの対応をチェックする方法を示しています。
 

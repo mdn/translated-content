@@ -5,9 +5,9 @@ l10n:
   sourceCommit: 930683b0618a36a5bb497cfaedced2f4de767889
 ---
 
-{{APIRef("CSS Typed Object Model API")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-**`CSSKeywordValue`** は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Object_Model#css_typed_object_model) のインターフェイスで、CSS のキーワードやその他の識別子を表すオブジェクトを作成します。
+**`CSSKeywordValue`** は [CSS 型付きオブジェクトモデル API](/ja/docs/Web/API/CSS_Typed_OM_API) のインターフェイスで、CSS のキーワードやその他の識別子を表すオブジェクトを作成します。
 
 このインターフェイスのインスタンス名は{{Glossary("stringifier", "文字列化子")}}です。つまり、文字列が期待される場所で使用すると `CSSKeyword.value` の値を返します。
 

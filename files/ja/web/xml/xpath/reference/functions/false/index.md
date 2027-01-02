@@ -2,7 +2,7 @@
 title: "false"
 slug: Web/XML/XPath/Reference/Functions/false
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
 `false` 関数は論理値 false を返します。
@@ -17,7 +17,7 @@ false()
 
 論理値 `false` です。
 
-### 注
+## 解説
 
 この関数は比較の一部として役立ちます。
 
@@ -29,7 +29,7 @@ false()
 
 ## 仕様書
 
-[XPath 1.0 4.3](https://www.w3.org/TR/1999/REC-xpath-19991116/#function-false)
+[XPath 1.0 4.3](https://www.w3.org/TR/xpath-10/#function-false)<sup>(英語)</sup>
 
 ## Gecko の対応
 

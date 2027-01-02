@@ -108,7 +108,7 @@ body {
 
 - [CSS ボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment)モジュール
 - [ボックス配置の概要](/ja/docs/Web/CSS/Guides/Box_alignment/Overview)
-- [フレックスボックスのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_flexbox)
+- [フレックスボックスでのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_flexbox)
 - [段組みレイアウトのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_multi-column_layout)
 - [ブロック、絶対位置指定、表レイアウトのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_block_abspos_tables)
 - [CSS グリッドレイアウトのアイテム配置](/ja/docs/Web/CSS/Guides/Grid_layout/Box_alignment)

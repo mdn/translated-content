@@ -33,7 +33,7 @@ L'objet **`WebAssembly.Table`** est un objet JavaScript qui agit comme une struc
 
 ### Créer une nouvelle instance de `Table` WebAssembly
 
-L'exemple suivant (voir table2.html [code source <sup>(angl.)</sup>](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/table2.html) et [version en ligne <sup>(angl.)</sup>](https://mdn.github.io/webassembly-examples/js-api-examples/table2.html)) crée une nouvelle instance de Table WebAssembly avec une taille initiale de 2 éléments. Nous affichons ensuite la longueur du tableau et le contenu des deux indices (obtenus avec [`Table.prototype.get()`](/fr/docs/WebAssembly/Reference/JavaScript_interface/Table/get)) pour montrer que la longueur est de deux et que les deux éléments sont [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null).
+L'exemple suivant (voir table2.html [code source <sup>(angl.)</sup>](https://github.com/mdn/webassembly-examples/blob/main/js-api-examples/table2.html) et [version en ligne <sup>(angl.)</sup>](https://mdn.github.io/webassembly-examples/js-api-examples/table2.html)) crée une nouvelle instance de Table WebAssembly avec une taille initiale de 2 éléments. Nous affichons ensuite la longueur du tableau et le contenu des deux indices (obtenus avec [`Table.prototype.get()`](/fr/docs/WebAssembly/Reference/JavaScript_interface/Table/get)) pour montrer que la longueur est de deux et que les deux éléments sont {{JSxRef("null")}}.
 
 ```js
 const tbl = new WebAssembly.Table({ initial: 2, element: "anyfunc" });
