@@ -1,14 +1,13 @@
 ---
-title: Node (DOM)
+title: Node (ノード) (DOM)
 slug: Glossary/Node/DOM
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+{{Glossary("DOM")}} の文脈では、ノードはノードツリー内の 1 つの点です。ノードには、文書自体、要素、テキスト、コメントなどがあります。
 
-{{Glossary("DOM")}}としての node は、node tree 内の 1 点を指しています。node はドキュメント自身であり、Element(要素)やテキスト、コメント等の色々なものがあります。
+## 関連情報
 
-## 詳細
-
-### テクニカルリファレンス
-
-- WHATWG の[node tree](https://dom.spec.whatwg.org/#concept-node)仕様
+- [ノードツリー](https://dom.spec.whatwg.org/#concept-node) - WHATWG 仕様書
+- [Node](/ja/docs/Web/API/Node) オブジェクト

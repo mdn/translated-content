@@ -1,16 +1,14 @@
 ---
 title: Netscape Navigator
 slug: Glossary/Netscape_Navigator
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+Netscape Navigator、または単に Netscape は、1990 年代の主要な{{glossary("browser", "ブラウザー")}}でした。Netscape は Mosaic を基にしており、Mosaic のコードも書いたプログラマーである Marc Andreessen がチームを率いていました。
 
-Netscape Navigator または、単に Netscape は、1990 年代の主要な{{glossary("browser", "ブラウザー")}}でした。Netscape は Mosaic をベースにして作られており、開発チームは、Mosaic のコードを書いていたプログラマーである Marc Andreessen によって率いられていました。
+Netscape のおかげで、{{glossary("World Wide Web","ウェブ")}}はテキストだけでなく、グラフィカルな表現もできるようになりました。Netscape が導入した多くの閲覧機能は、後に標準となりました。Netscape は、読み込み中のウェブページを表示し、フォームや対話型コンテンツに JavaScript を使用し、セッション情報を Cookie に保存できました。しかし、技術的な優位性と初期の市場での優位にもかかわらず、1990 年代後半には {{glossary("Microsoft Internet Explorer", "Internet Explorer")}} が Netscape の市場シェアを急速に上回りました。
 
-Netscape のおかげで、{{glossary("World Wide Web","ウェブ")}}はテキストのみの表現に留まらず、よりグラフィカルになりました。多くのブラウジング機能は、Netscape が導入したことによって標準化していきました。Netscape は読み込み中にウェブページを表示したり、JavaScript によってフォームやインタラクティブなコンテンツを可能にしたり、セッション情報を Cookie に保存したりすることを可能としました。しかし、ネットスケープの技術的優位性と初期の高いシェアにもかかわらず、1990 年代後半には、{{glossary("Microsoft Internet Explorer", "Internet Explorer")}} によって急速に市場シェアを奪われました。
+## 関連情報
 
-## 詳細情報
-
-### 基礎知識
-
-- Wikipedia 上の記事 [Netscape_Navigator\_(ネットスケープコミュニケーションズ)](<https://ja.wikipedia.org/wiki/Netscape_Navigator_(ネットスケープコミュニケーションズ)>)
+- [Netscape_Navigator\_(ネットスケープコミュニケーションズ)](<https://ja.wikipedia.org/wiki/Netscape_Navigator_(ネットスケープコミュニケーションズ)>) - ウィキペディア

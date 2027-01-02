@@ -1,14 +1,13 @@
 ---
 title: OpenGL
 slug: Glossary/OpenGL
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+**OpenGL** (**Open Graphics Library**) は、二次元および三次元のベクターグラフィックを描画するための、言語を問わず複数のプラットフォームで利用できるアプリケーションプログラミングインターフェイス (API) です。この API は通常、グラフィック処理装置 (GPU) と連携して、ハードウェアアクセラレーションによるレンダリングを実現するために使用されます。
 
-**OpenGL** [(**Open Graphics Library**)](http://en.wikipedia.org/wiki/OpenGL#cite_note-3)は言語横断的な、2D と 3D ベクターグラフィックス用のマルチプラットフォーム i のアプリケーションプログラミングインターフェイス (API) です。この API は、ハードウェアで加速したレンダリングを得るため、画像プロセッサー (GPU) と相互作用させて使うことが典型的です。
+## 関連情報
 
-## さらに詳しく
-
-### 一般知識
-
-- Wikipedia での[OpenGL](https://ja.wikipedia.org/wiki/OpenGL)
+- [OpenGL](https://ja.wikipedia.org/wiki/OpenGL) - ウィキペディア
+- [OpenGL 公式ウェブサイト](https://www.opengl.org/)

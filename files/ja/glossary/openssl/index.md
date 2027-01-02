@@ -1,15 +1,13 @@
 ---
 title: OpenSSL
 slug: Glossary/OpenSSL
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+OpenSSL は、{{glossary("TLS")}} と {{glossary("SSL")}} のオープンソース実装です。
 
-OpenSSL は、{{glossary("SSL")}} と {{glossary("TLS")}} のオープンソースの実装です。
+## 関連情報
 
-## もっと学ぶ
-
-### 一般知識
-
-- Wikipedia 上の [OpenSSL](https://ja.wikipedia.org/wiki/OpenSSL)
-- [公式ウェブサイト](http://www.openssl.org/)
+- [OpenSSL](https://ja.wikipedia.org/wiki/OpenSSL) - ウィキペディア
+- [公式ウェブサイト](https://www.openssl.org/)

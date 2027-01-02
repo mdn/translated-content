@@ -1,14 +1,12 @@
 ---
-title: Node (networking)
+title: Node (ネットワーク)
 slug: Glossary/Node/networking
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+ネットワークにおいて、**ノード**はネットワーク内の接続ポイントです。物理ネットワークでは、ノードは通常、コンピューターやルーターなどの機器です。
 
-ネットワークでは、 **node** はネットワーク内の接続ポイントです。物理ネットワークでは通常、コンピューターやルーターなどのデバイスです。
+## 関連情報
 
-## 詳細情報
-
-### 基礎知識
-
-- Wikipedia 上の記事「[Node](<https://en.wikipedia.org/wiki/Node_(networking)>)」
+- [ノード（ネットワーク）](<https://ja.wikipedia.org/wiki/ノード_(ネットワーク)>)- ウィキペディア
