@@ -1,24 +1,28 @@
 ---
 title: content_scripts
 slug: Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts
+l10n:
+  sourceCommit: 2e0b9415ed31484a4830e214eff9e06e408c7261
 ---
-
-{{AddonSidebar}}
 
 <table class="fullwidth-table standard-table">
   <tbody>
     <tr>
-      <th scope="row" style="width: 50%"><p>タイプ</p></th>
+      <th scope="row">型</th>
       <td><code>Array</code></td>
     </tr>
     <tr>
-      <th scope="row">必須か</th>
+      <th scope="row">必須</th>
       <td>いいえ</td>
+    </tr>
+    <tr>
+      <th scope="row">マニフェストバージョン</th>
+      <td>2 以上</td>
     </tr>
     <tr>
       <th scope="row">例</th>
       <td>
-        <pre class="brush: json no-line-numbers language-json notranslate">
+        <pre class="brush: json">
 "content_scripts": [
   {
     "matches": ["*://*.mozilla.org/*"],
@@ -31,15 +35,15 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts
   </tbody>
 </table>
 
-与えられたパターンに URL がマッチしているページに[コンテンツスクリプト](/ja/docs/Mozilla/Add-ons/WebExtensions/Content_scripts)をロードすることをブラウザーに教えます。
+URL がパターンに一致するウェブページに、[コンテンツスクリプト](/ja/docs/Mozilla/Add-ons/WebExtensions/Content_scripts)を読み込むようブラウザーに指示します。
 
-このキーは配列です。それぞれのアイテムは以下の条件を満たすオブジェクトです:
+このキーは配列です。各項目はオブジェクトで、次の条件があります。
 
-- **必ず matches という名前のキー**を含まなければならず、これはスクリプトが読み込まれる URL パターンを指定します
-- **`js`** と **`css`** というキーを入れても**よく**、それはマッチしたページに読み込まれるスクリプトを列挙します
-- その他のプロパティを入れてもよく、それはコンテンツスクリプトがいつどのように読み込まれるか管理します
+- スクリプトを読み込む URL パターンを指定する、**`matches`** という名前のプロパティを**含めなければならない**。
+- 一致するページに読み込むスクリプトとスタイルシートを列挙する、**`js`** プロパティおよび **`css`** プロパティを含めてもよい。
+- コンテンツスクリプトをいつどのように読み込むかを制御する、その他のプロパティを含めてもよい。
 
-入れることのできるキーの詳細は下記の表にあります。
+この表は、含めることができるすべてのプロパティを詳しく説明します。
 
 <table class="fullwidth-table standard-table">
   <thead>
@@ -52,156 +56,121 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts
   <tbody>
     <tr>
       <td>
-        <a id="all_frames"><code>all_frames</code></a>
+        <a id="all_frames" href="#all_frames"><code>all_frames</code></a>
       </td>
       <td><code>Boolean</code></td>
       <td>
-        <p>
-          <code>true</code>:
-          <code
-            ><a
-              href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#js"
-              >js</a
-            ></code
-          >
-          と
-          <code
-            ><a
-              href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#css"
-              >css</a
-            ></code
-          >
-          で指定されたすべてのスクリプトを、指定した
-          URL要求にマッチするすべてのフレームに(タブの最上位フレームでなくても)挿入します。これは親のフレームだけが
-          URL要求にマッチしている子フレームには挿入しません。URL
-          要求は各フレームごとにチェックされます。
-        </p>
-        <p>
-          <code>false</code>: タブの最上位フレームで
-          URL要求にマッチしたフレームだけに挿入します。
-        </p>
-        <p>デフォルトは <code>false</code></p>
+        <dl>
+          <dt><code>true</code></dt>
+          <dd>
+            <p>
+              <code><a href="#js">js</a></code> および
+              <code><a href="#css">css</a></code> で指定したすべてのスクリプトを、指定した URL 要件に一致するすべてのフレームに挿入します。フレームがタブの最上位フレームでなくても挿入します。親フレームのみが URL 要件に一致し、子フレームは一致しない場合は、子フレームには挿入しません。URL 要件はフレームごとに個別に照合します。
+            </p>
+            <div class="notecard note">
+              <p><strong>注:</strong> iframe を使用するトラッカーや広告にも適用されます。これにより、有効にした場合、コンテンツスクリプトが一部のページで何十回も呼び出される可能性があります。</p>
+            </div>
+          </dd>
+          <dt><code>false</code></dt>
+          <dd>
+            タブ内の最上位フレームであり、URL 要件に一致するフレームだけに挿入します。
+          </dd>
+        </dl>
+        <p>デフォルトは <code>false</code>。</p>
       </td>
     </tr>
     <tr>
       <td>
-        <a id="css"><code>css</code></a>
+        <a id="css" href="#css"><code>css</code></a>
       </td>
       <td><code>Array</code></td>
       <td>
         <p>
-          manifest.json からの相対パスの配列で、マッチしたページに挿入される CSS
-          ファイルを参照する。
+          一致するページに挿入する CSS ファイルを参照する、<code>manifest.json</code> からの相対パスの配列です。ファイルの挿入順序については、<a href="#読み込み順序">読み込み順</a>を参照してください。
         </p>
-        <p>ファイルは指定した順で、DOM が読み込まれる前に挿入される。</p>
+        <div class="notecard note">
+          <p><strong>注:</strong> Firefox は、挿入先のページではなく CSS ファイル自体からの相対パスとして、挿入された CSS ファイル内の URL を解決します。</p>
+        </div>
       </td>
     </tr>
     <tr>
       <td>
-        <a id="exclude_globs"><code>exclude_globs</code></a>
+        <a id="css_origin" href="#css_origin"><code>css_origin</code></a>
+        <br />{{optional_inline}}
+      </td>
+      <td><code>String</code></td>
+      <td>
+        <p>CSS の挿入元です。</p>
+        <ul>
+          <li><code>"user"</code>: ユーザースタイルシートとして追加します。</li>
+          <li><code>"author"</code>: 作者スタイルシートとして追加します。</li>
+        </ul>
+        <p>デフォルトは <code>"author"</code>。</p>
+        <p>Firefox と Safari では、このプロパティは大文字・小文字を区別しません。</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a id="exclude_globs" href="#exclude_globs"><code>exclude_globs</code></a>
       </td>
       <td><code>Array</code></td>
       <td>
         ワイルドカードを含む文字配列。下記の
-        <a
-          href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#URL_パターンにマッチする"
-          >URL パターンにマッチする</a
-        >
+        <a href="#url_パターンに照合する">URL パターンに照合する</a>
         を見てください。
       </td>
     </tr>
     <tr>
       <td>
-        <a id="exclude_matches"><code>exclude_matches</code></a>
+        <a id="exclude_matches" href="#exclude_matches"><code>exclude_matches</code></a>
       </td>
       <td><code>Array</code></td>
       <td>
-        <a href="/ja/Add-ons/WebExtensions/match_patterns">マッチパターン</a
+        <a href="/ja/docs/Mozilla/Add-ons/WebExtensions/Match_patterns">マッチパターン</a
         >の配列。下記の
-        <a
-          href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#URL_パターンにマッチする"
-          >URL パターンにマッチする</a
+        <a href="#url_パターンに照合する">URL パターンに照合する</a
         >を見てください。
       </td>
     </tr>
     <tr>
       <td>
-        <a id="include_globs"><code>include_globs</code></a>
+        <a id="include_globs" href="#include_globs"><code>include_globs</code></a>
       </td>
       <td><code>Array</code></td>
       <td>
         ワイルドカードを含む文字配列。下記の
-        <a
-          href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#URL_パターンにマッチする"
-          >URL パターンにマッチする</a
-        >
+        <a href="#url_パターンに照合する">URL パターンに照合する</a>
         を見てください。
       </td>
     </tr>
     <tr>
       <td>
-        <a id="js"><code>js</code></a>
+        <a id="js" href="#js"><code>js</code></a>
       </td>
       <td><code>Array</code></td>
       <td>
         <p>
-          manifest.json からの相対パスの配列で、マッチしたページに挿入される
-          JavaScript ファイルを参照する。
-        </p>
-        <p>
-          ファイルは指定した順でに挿入される。つまり、例えば、ここで jQuery
-          をインクルードしてから他のコンテンツスクリプトを読み込むには、このようにします:
-        </p>
-        <pre
-          class="brush: json no-line-numbers notranslate"
-        ><code>"js": ["jquery.js", "my-content-script.js"]</code></pre>
-        <p>
-          <code
-            >こうすると <code>"my-content-script.js"</code> から jQuery
-            を使えます。</code
-          >
-        </p>
-        <p>
-          <code
-            >ファイルは
-            <code
-              ><a
-                href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#run_at"
-                >run_at</a
-              ></code
-            >
-            で指定した時に挿入されます。</code
-          >
+          一致するページに挿入する JavaScript ファイルを参照する、<code>manifest.json</code> からの相対パスの配列です。ファイルの挿入順序については、<a href="#読み込み順序">読み込み順</a>を参照してください。
         </p>
       </td>
     </tr>
     <tr>
       <td>
-        <code><a id="match_about_blank">match_about_blank</a></code>
+        <code><a id="match_about_blank" href="#match_about_blank">match_about_blank</a></code>
       </td>
       <td><code>Boolean</code></td>
       <td>
         <p>
-          コンテンツスクリプトを
-          <code>"about:blank"</code>
-          もしくは<code>"about:srcdoc"</code>のURLを持つページに挿入します。 if
-          the URL of the page that opened or created this page
-          <a
-            href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#URL_パターンにマッチする"
-            >matches the patterns</a
-          >
-          specified in the rest of the <code>content_scripts</code> key.
+          このページを開いた、または作成したページの URL が、<code>content_scripts</code> キーの残りの部分で指定された<a href="#url_パターンに照合する">パターンに一致する</a>場合、URL が <code>"about:blank"</code> または <code>"about:srcdoc"</code> のページにコンテンツスクリプトを挿入します。
         </p>
         <p>
-          This is especially useful to run scripts in empty iframes , whose URL
-          is <code>"about:blank"</code>. To do this you should also set the
-          <code>all_frames</code> key.
+          URL が <code>"about:blank"</code> の空の iframe でスクリプトを実行する場合に特に便利です。この場合も、<code>all_frames</code> キーを設定してください。
         </p>
         <p>
-          例えば、 以下のような <code>content_scripts</code> キーがあるとします:
+          例えば、次のような <code>content_scripts</code> キーがあるとします。
         </p>
-        <pre class="brush: json no-line-numbers language-json notranslate">
-"content_scripts": [
+        <pre class="brush: json">
+  "content_scripts": [
     {
       "js": ["my-script.js"],
       "matches": ["https://example.org/"],
@@ -211,26 +180,30 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts
   ]</pre
         >
         <p>
-          ユーザーが<code>https://example.org/</code>をロードすると、ページに空のiframeが埋め込まれ、
-          <code>"my-script.js"</code> がそのiframe内に読み込まれます。
+          ユーザーが <code>https://example.org/</code> を読み込むと、このページに空の iframe が埋め込まれ、<code>"my-script.js"</code> がその iframe 内に読み込まれます。
         </p>
-        <p>
-          <code>match_about_blank</code> is supported in Firefox from version
-          52. Note that in Firefox, content scripts won't be injected into empty
-          iframes at <code>"document_start"</code> even if you specify that
-          value in
-          <code
-            ><a
-              href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#run_at"
-              >run_at</a
-            ></code
-          >.
-        </p>
+        <div class="notecard note">
+          <p>
+            <strong>注:</strong> <code>match_about_blank</code> は Firefox 52 以降で対応しています。
+          </p>
+          <p>
+            Firefox では、<code>"document_start"</code> を <code><a href="#run_at">run_at</a></code> に指定しても、コンテンツスクリプトは空の iframe に挿入されません。
+          </p>
+        </div>
       </td>
     </tr>
     <tr>
       <td>
-        <a id="matches"><code>matches</code></a>
+        <code><a id="match_origin_as_fallback" href="#match_origin_as_fallback">match_origin_as_fallback</a></code>
+      </td>
+      <td><code>Boolean</code></td>
+      <td>
+        <code>true</code> の場合、文書のオリジンが不透明であっても（CSP または iframe のサンドボックスを使用したため）、オリジンが <code>matches</code> 内のパターンに一致すると、<code>about:</code>、<code>data:</code>、<code>blob:</code> ページにコードが挿入されます。<code>matches</code> 内のマッチパターンでは、ワイルドカードパス glob を指定しなければなりません。デフォルトは <code>false</code>。
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a id="matches" href="#matches"><code>matches</code></a>
       </td>
       <td><code>Array</code></td>
       <td>
@@ -238,103 +211,132 @@ slug: Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts
           <a href="/ja/docs/Mozilla/Add-ons/WebExtensions/Match_patterns"
             >マッチパターン</a
           >の配列。下記の
-          <a
-            href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#URL_パターンにマッチする"
-            >URLパターンにマッチする</a
-          >
+          <a href="#url_パターンに照合する">URL パターンに照合する</a>
           を見てください。
         </p>
-        <p>これは唯一の必須なキーです。</p>
+        <p>これは唯一の必須キーです。</p>
       </td>
     </tr>
     <tr>
       <td>
-        <a id="run_at"><code>run_at</code></a>
+        <a id="run_at" href="#run_at"><code>run_at</code></a>
       </td>
       <td><code>String</code></td>
       <td>
         <p>
-          This option determines when the scripts specified in
-          <code
-            ><a
-              href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#js"
-              >js</a
-            ></code
-          >
-          are injected. You can supply one of three strings here, each of which
-          identifies a state in the process of loading a document. The states
-          directly correspond to
-          {{domxref("Document/readyState", "Document.readyState")}}:
+          このオプションは、<code><a href="#css">css</a></code> および
+          <code><a href="#js">js</a></code> で指定したファイルを挿入するタイミングを決定します。文書の読み込みプロセスにおける状態を示す、次の三つの文字列のいずれかを指定できます。これらの状態は {{domxref("Document/readyState", "Document.readyState")}} に直接対応します。
         </p>
-        <ul>
-          <li>
-            "<code>document_start</code>": corresponds to <code>loading</code>.
-            The DOM is still loading.
-          </li>
-          <li>
-            "<code>document_end</code>": corresponds to
-            <code>interactive</code>. The DOM has finished loading, but
-            resources such as scripts and images may still be loading.
-          </li>
-          <li>
-            "<code>document_idle</code>": corresponds to <code>complete</code>.
-            The document and all its resources have finished loading.
-          </li>
-        </ul>
-        <p>The default value is <code>"document_idle"</code>.</p>
-        <p>
-          In all cases, files in
-          <code
-            ><a
-              href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#js"
-              >js</a
-            ></code
-          >
-          are injected after files in
-          <code
-            ><a
-              href="/ja/Add-ons/WebExtensions/manifest.json/content_scripts#css"
-              >css</a
-            ></code
-          >.
-        </p>
+        <dl>
+          <dt><code>"document_start"</code></dt>
+          <dd><code>loading</code> に対応します。DOM はまだ読み込み中です。</dd>
+          <dt><code>"document_end"</code></dt>
+          <dd><code>interactive</code> に対応します。DOM の読み込みは完了していますが、スクリプトや画像などのリソースがまだ読み込み中の場合があります。</dd>
+          <dt><code>"document_idle"</code></dt>
+          <dd><code>complete</code> に対応します。文書とそのリソースの読み込みがすべて完了しています。</dd>
+        </dl>
+        <p>デフォルト値は <code>"document_idle"</code>です。</p>
+        <p>どの場合でも、<code><a href="#js">js</a></code> 内のファイルは、<code><a href="#css">css</a></code> 内のファイルより後に挿入されます。</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <a id="world" href="#world"><code>world</code></a>
+      </td>
+      <td><code>String</code></td>
+      <td>
+        <p>スクリプトを実行する JavaScript の環境です。</p>
+        <dl>
+          <dt><code>"ISOLATED"</code></dt>
+          <dd>デフォルトの<a href="/ja/docs/Mozilla/Add-ons/WebExtensions/Content_scripts">コンテンツスクリプト</a>実行環境です。この環境はページのコンテキストから隔離されています。同じ文書を共有していても、グローバルスコープと利用可能な API は異なります。</dd>
+          <dt><code>"MAIN"</code></dt>
+          <dd>
+            ウェブページの実行環境です。この環境はウェブページと共有され、隔離されません。この環境のスクリプトは、コンテンツスクリプトだけが利用できる API にアクセスできません。
+            <div class="notecard warning" id="sect1">
+              <p><strong>警告:</strong> 隔離されていないため、ウェブページは実行コードを検出して干渉することがあります。ウェブページに実行コード内を通過するロジックやデータの読み取り、アクセス、変更を許容できる場合を除き、<code>MAIN</code> 環境を使用しないでください。</p>
+            </div>
+          </dd>
+        </dl>
+        <p>デフォルト値は <code>"ISOLATED"</code>です。</p>
       </td>
     </tr>
   </tbody>
 </table>
 
-## URL パターンにマッチする
+## 読み込み順序
 
-`"content_scripts"` キーは URL マッチングを元にしてコンテンツスクリプトをドキュメントに添付します: ドキュメントの URL がキーに指定されたものとマッチしたら、スクリプトは添付されます。`"content_scripts"` 内には指定に使える 4 つのキーワードがあります:
+`content_scripts` に登録されたオブジェクトは、`run_at` で指定したタイミング（最初に `document_start`、次に `document_end`、最後に `document_idle`）で、一致するウェブページに挿入されます。
+
+- `content_scripts` 配列で指定された順序に従い、`run_at` の値が一致する各オブジェクトについて、次の順で処理します。
+  - CSS は `css` 配列で指定された順に適用します。デフォルトでは、`css_origin` が `"user"` に設定されていない限り、`"author"` オリジンの CSS が優先されます。
+  - JavaScript コードは `js` 配列で指定された順に実行します。
+
+たとえば、次のキー指定を考えてみましょう。
+
+```json
+"content_scripts": [
+    {
+    "matches": ["*://*.mozilla.org/*"],
+    "js": ["jquery.js", "my-content-script.js"],
+    "run_at": "document_idle"
+  },
+  {
+    "matches": ["*://*.mozilla.org/*"],
+    "css": ["my-css.css"],
+    "js": ["another-content-script.js", "yet-another-content-script.js"],
+    "run_at": "document_idle"
+  },
+  {
+    "matches": ["*://*.mozilla.org/*"],
+    "js": ["run-first.js"],
+    "run_at": "document_start"
+  }
+]
+```
+
+mozilla.org ドメインが開かれると、ファイルは次のように読み込まれます。
+
+- `"run-first.js"`: `"document_start"` で実行するよう指定されているため。
+- `"jquery.js"`: `"document_idle"` で実行するよう指定した最初の配列に含まれているため。
+- `"my-content-script.js"`: `"document_idle"` で実行するよう指定した最初の配列の第二項目であるため。
+- `"my-css.css"`: オブジェクトの CSS は JavaScript より先に読み込まれるため。
+- `"another-content-script.js"`: `js` プロパティの最初の項目であるため。
+- `"yet-another-content-script.js"`
+
+## URL パターンに照合する
+
+`"content_scripts"` キーは URL の一致に基づいて、コンテンツスクリプトを文書に挿入します。文書の URL がキーで指定されたものに一致した場合、スクリプトが挿入されます。`"content_scripts"` 内には、この指定に使用できる四つのプロパティがあります。
 
 - `matches`: [マッチパターン](/ja/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)の配列
-- `exclude_matches:` [マッチパターン](/ja/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)の配列
-- `include_globs`: [globs](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts#globs) の配列
-- `exclude_globs:` [globs](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts#globs) の配列
+- `exclude_matches`: [マッチパターン](/ja/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)の配列
+- `include_globs`: [globs](#globs) の配列
+- `exclude_globs`: [globs](#globs) の配列
 
-これらのプロパティにマッチするには、URL は配列内で少なくとも 1 つの項目にマッチしなければなりません。例えばこのようなプロパティが与えられたら:
+これらのプロパティに一致させるには、URL が配列内の少なくとも一つの項目に一致しなければなりません。例えば、次のようなプロパティが指定された場合、
 
 ```json
 "matches": ["*://*.example.org/*", "*://*.example.com/*"]
 ```
 
-"http\://example.org/" と "http\://example.com/" の両方がマッチします。
+`http://example.org/` と `http://example.com/` の両方が一致します。
 
-`matches` は唯一必須のキーなため、その他の 3 つのキーはそれ以降のマッチ URL の制限に使われます。全体のキーにマッチするために、URL は下記のようでなければなりません:
+`matches` は唯一の必須キーであるため、ほかの三つのキーは一致する URL をさらに絞り込むために使用します。キー全体に一致させるには、URL が次の条件を満たさなければなりません。
 
-1. `matches` プロパティにマッチしている
-2. かつ、`include_globs` があれば、それにマッチする
-3. かつ、`exclude_matches` があれば、それにマッチしない
-4. かつ、`exclude_globs` があれば、それにマッチしない
+- `matches` プロパティに一致する
+- `include_globs` が指定されている場合は、それに一致する
+- `exclude_matches` が指定されている場合は、それに一致しない
+- `exclude_globs` が指定されている場合は、それに一致しない
 
 ### globs
 
-glob は単にワイルドカードを含むことのある文字列です。ワイルドカードには 2 種類あって、glob 内に組み合わせることができます:
+glob はワイルドカードを含むことがある文字列です。
 
-- "\*" は 0 個以上のキャラクターにマッチします
-- "?" はちょうど 1 個のキャラクターにマッチします
+glob には次の二種類のワイルドカードがあり、組み合わせることができます。
 
-例えば: `"*na?i"` は `"illuminati"` と `"annunaki"` にマッチし、`"sagnarelli"` にはマッチしません。
+1. `*` は零文字以上の文字列に一致します
+2. `?` はちょうど一文字に一致します
+
+例えば、`"*na?i"` は `"illuminati"` と `"annunaki"` に一致しますが、`"sagnarelli"` には一致しません。
 
 ## 例
 
@@ -347,10 +349,10 @@ glob は単にワイルドカードを含むことのある文字列です。ワ
 ]
 ```
 
-これは "borderify.js" という 1 つのコンテンツスクリプトを、HTTP か HTTPS のいずれかで配布される、"mozilla.org" かそのサブドメインのページに挿入します。
+これは、HTTP または HTTPS で配信される `mozilla.org` またはそのサブドメインのすべてのページに、単一のコンテンツスクリプト `borderify.js` を挿入します。
 
 ```json
-"content_scripts": [
+  "content_scripts": [
     {
       "exclude_matches": ["*://developer.mozilla.org/*"],
       "matches": ["*://*.mozilla.org/*"],
@@ -359,9 +361,13 @@ glob は単にワイルドカードを含むことのある文字列です。ワ
   ]
 ```
 
-これは 2 つのコンテンツスクリプトを、HTTP か HTTPS のいずれかで配布される、 "mozilla.org" かそのサブドメイン(ただし "developer.mozilla.org" を除く)のページに挿入します。
+これは、HTTP または HTTPS で配信される `mozilla.org` またはそのサブドメイン（`developer.mozilla.org` を除く）のすべてのページに、二つのコンテンツスクリプトを挿入します。
 
-コンテンツスクリプトは同じ DOM を見て、配列の順番どおりに挿入されます。よって "borderify.js" からは "jquery.js" によって追加されたグローバル変数が見えます。
+コンテンツスクリプトは同じ DOM を見て、配列の順番どおりに挿入されます。したがって、`borderify.js` は `jquery.js` によって追加されたグローバル変数を参照できます。
+
+## 仕様書
+
+{{Specifications}}
 
 ## ブラウザーの互換性
 
