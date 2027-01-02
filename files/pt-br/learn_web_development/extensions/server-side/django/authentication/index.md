@@ -250,7 +250,9 @@ LOGIN_REDIRECT_URL = '/'
 
 ### Template de logout
 
-Se você navegar para o URL de logout (`http://127.0.0.1:8000/accounts/logout/`) você verá um comportamento estranho - seu usuário será desconectado com certeza, mas será direcionado para a pagina de logout do **Admin**. Não é isso que você deseja, apenas porque o link de login nessa página o leva para a tela de login do administrador (e está disponível apenas para usuários que têm a permissão `is_staff`).
+Se você acessar `http://127.0.0.1:8000/accounts/logout/` diretamente no navegador, receberá o erro HTTP 405 (método não permitido). O navegador envia uma requisição `GET`, mas, a partir do Django 5.0, a visualização de logout exige uma requisição `POST`.
+
+Mais adiante, adicionaremos um formulário de logout à barra lateral. Primeiro, vamos criar a página que o usuário verá após sair da conta.
 
 Crie e abra /**locallibrary/templates/registration/logged_out.html**. Copie o texto abaixo:
 
@@ -263,7 +265,7 @@ Crie e abra /**locallibrary/templates/registration/logged_out.html**. Copie o te
 {% endblock %}
 ```
 
-Este modelo é muito simples. Ele apenas exibe uma mensagem informando que você foi desconectado e fornece um link que você pode pressionar para voltar à tela de login. Se você acessar o URL de logoff novamente, deverá ver esta página:
+Após o logout, este modelo exibe uma mensagem de confirmação e um link para voltar à tela de login.
 
 ![Library logout page v1](library_logout.png)
 
@@ -371,12 +373,7 @@ Este é o último modelo de redefinição de senha, exibido para notificá-lo qu
 
 ### Testando as novas páginas de autenticação
 
-Agora que você adicionou a configuração da URL e criou todos esses modelos, as páginas de autenticação agora devem funcionar!
-
-Você pode testar as novas páginas de autenticação tentando fazer login e sair da sua conta de superusuário usando estes URLs:
-
-- `http://127.0.0.1:8000/accounts/login/`
-- `http://127.0.0.1:8000/accounts/logout/`
+Para testar o login, acesse `http://127.0.0.1:8000/accounts/login/` e entre com sua conta de superusuário. Você poderá testar o logout depois de adicionar o formulário à barra lateral.
 
 Você poderá testar a funcionalidade de redefinição de senha no link na página de login. **Esteja ciente de que o Django enviará apenas emails de redefinição para endereços (usuários) que já estão armazenados em seu banco de dados!**
 
@@ -397,7 +394,7 @@ Esta seção analisa o que podemos fazer para controlar seletivamente o conteúd
 
 Você pode obter informações sobre o usuário conectado no momento em modelos com a variável de template `\{{ user }}` (isso é adicionado ao contexto do template por padrão quando você configura o projeto como fizemos em nosso esqueleto).
 
-Normalmente você primeiro testará contra a variável de template `\{{ user.is_authenticated }}` para determinar se o usuário está qualificado para ver conteúdo específico. Para demonstrar isso, em seguida, atualizaremos nossa barra lateral para exibir um link "Login" se o usuário estiver desconectado e um link "Logout" se estiverem conectados.
+Use a variável de template `\{{ user.is_authenticated }}` para verificar se o usuário está autenticado. Vamos atualizar a barra lateral para exibir o link "Login" se o usuário estiver desconectado e o botão "Logout" se estiver conectado.
 
 Abra o template base (**/locallibrary/catalog/templates/base_generic.html**) e copie o texto a seguir no bloco `sidebar`, imediatamente antes da template tag `endblock`.
 
@@ -407,7 +404,12 @@ Abra o template base (**/locallibrary/catalog/templates/base_generic.html**) e c
 
     {% if user.is_authenticated %}
       <li>User: \{{ user.get_username }}</li>
-      <li><a href="{% url 'logout'%}?next=\{{request.path}}">Logout</a></li>
+      <li>
+        <form id="logout-form" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-link">Logout</button>
+        </form>
+      </li>
     {% else %}
       <li><a href="{% url 'login'%}?next=\{{request.path}}">Login</a></li>
     {% endif %}
@@ -416,10 +418,24 @@ Abra o template base (**/locallibrary/catalog/templates/base_generic.html**) e c
 
 Como você pode ver, usamos template tags `if`-`else`-`endif` para exibir condicionalmente o texto com base em `\{{ user.is_authenticated }}` ser verdadeiro. Se o usuário estiver autenticado, sabemos que temos um usuário válido, por isso chamamos `\{{ user.get_username }}` para exibir o nome deles.
 
-Criamos os URLs dos links de logon e logout usando a template tag `url` e os nomes das respectivas configurações de URL. Observe também como anexamos `?next=\{{request.path}}` no final dos URLs. O que isso faz é adicionar um parâmetro de URL a seguir, contendo o endereço (URL) da página atual, ao final do URL vinculado. Após o usuário ter efetuado login/logout com sucesso, as visualizações usarão este valor "`next`" para redirecionar o usuário de volta à página em que ele clicou pela primeira vez no link de logon/logout.
+Criamos o link de login com a tag de template `url` e o nome `login`. O parâmetro `?next=\{{request.path}}` indica para qual página o Django deve redirecionar o usuário após o login.
+
+Para fazer logout, usamos um formulário que envia uma requisição `POST` para a URL de logout. A tag `{% csrf_token %}` inclui no formulário o token que o Django verifica ao receber a requisição.
+
+As classes `btn btn-link` do Bootstrap dão ao botão a aparência de um link. Para alinhá-lo com os outros links da barra lateral, adicione estas regras ao final de **/catalog/static/css/styles.css**:
+
+```css
+#logout-form {
+  display: inline;
+}
+#logout-form button {
+  padding: 0;
+  margin: 0;
+}
+```
 
 > [!NOTE]
-> Experimente! Se você estiver na página inicial e clicar em Login/Logout na barra lateral, depois que a operação for concluída, você deverá voltar à mesma página.
+> Experimente! Depois de fazer login, clique em "Logout" na barra lateral. Você deverá ver a página de confirmação com o link para entrar novamente.
 
 ### Testando nas views
 
@@ -599,12 +615,17 @@ O último passo é adicionar um link para esta nova página na barra lateral. Co
 
 Abra o template base (**/locallibrary/catalog/templates/base_generic.html**) e adicione a linha em negrito à barra lateral, como mostrado.
 
-```python
+```django
  <ul class="sidebar-nav">
    {% if user.is_authenticated %}
    <li>User: \{{ user.get_username }}</li>
    <li><a href="{% url 'my-borrowed' %}">My Borrowed</a></li>
-   <li><a href="{% url 'logout'%}?next=\{{request.path}}">Logout</a></li>
+   <li>
+     <form id="logout-form" method="post" action="{% url 'logout' %}">
+       {% csrf_token %}
+       <button type="submit" class="btn btn-link">Logout</button>
+     </form>
+   </li>
    {% else %}
    <li><a href="{% url 'login'%}?next=\{{request.path}}">Login</a></li>
    {% endif %}
