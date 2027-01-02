@@ -12,9 +12,23 @@ O elemento `linearGradient` permite que os autores definam gradientes lineares p
 
 {{svginfo}}
 
-## Example
+## Exemplo
 
-» [linearGradient.svg](/files/3265/linearGradient.svg)
+O exemplo abaixo preenche um retângulo com um gradiente que vai do azul ao verde, da esquerda para a direita.
+
+```html
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64">
+  <defs>
+    <linearGradient id="gradiente">
+      <stop offset="0%" stop-color="blue" />
+      <stop offset="100%" stop-color="green" />
+    </linearGradient>
+  </defs>
+  <rect width="240" height="64" fill="url(#gradiente)" />
+</svg>
+```
+
+{{EmbedLiveSample('Exemplo', 90, '100%')}}
 
 ## Atributos
 
