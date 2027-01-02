@@ -1,83 +1,90 @@
 ---
-title: Стили HTML форм
+title: Стилизация веб-форм
 slug: Learn_web_development/Extensions/Forms/Styling_web_forms
+l10n:
+  sourceCommit: b7f0930346223bb7a1b2e425e7dfdc8be3a4af5d
 ---
 
-{{LearnSidebar}}{{PreviousMenuNext("Learn_web_development/Extensions/Forms/HTML_forms_in_legacy_browsers", "Learn_web_development/Extensions/Forms/Advanced_form_styling", "Learn_web_development/Extensions/Forms")}}
+{{PreviousMenuNext("Learn_web_development/Extensions/Forms/Other_form_controls","Learn_web_development/Extensions/Forms/Advanced_form_styling","Learn_web_development/Extensions/Forms")}}
 
-В этой статье Вы узнает, как использовать CSS с HTML-формами, чтобы сделать их (надеюсь) более красивыми. Удивительно, но это может быть немного сложнее. По историческим и техническим причинам виджеты форм плохо сочетаются с CSS. Из-за этих трудностей многие разработчики предпочитают создавать свои собственные HTML-виджеты, чтобы получить контроль над своим внешним видом. Однако в современных браузерах веб-дизайнеры все больше контролируют дизайн элементов формы. Давайте приступим!
+В предыдущих статьях мы показали, как создавать веб-формы на HTML. Теперь покажем, как стилизовать их с помощью [CSS](/ru/docs/Web/CSS).
 
-## Почему так сложно стилизовать виджеты форм с помощью CSS?
+<table>
+  <tbody>
+    <tr>
+      <th scope="row">Предварительные требования:</th>
+      <td>
+        Базовое понимание
+        <a href="/ru/docs/Learn_web_development/Core/Structuring_content">HTML</a> и
+        <a href="/ru/docs/Learn_web_development/Core/Styling_basics">основ стилизации CSS</a>.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Цель:</th>
+      <td>
+        Понять, в чём состоят трудности стилизации форм, и изучить некоторые
+        базовые приёмы стилизации, которые вам пригодятся.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-На заре Интернета, примерно в 1995 году, в [HTML 2](https://www.ietf.org/rfc/rfc1866.txt) были добавлены элементы управления формой. Из-за сложности виджетов форм разработчики решили полагаться на базовую операционную систему для управления ими и их рендеринга.
+## Трудности стилизации виджетов форм
 
-Несколько лет спустя был создан CSS, и то, что было технической необходимостью, то есть использование собственных виджетов для реализации элементов управления формой, стало требованием к стилю. В первые дни CSS, стилизация элементов управления формы не была приоритетом.
+### История
 
-Поскольку пользователи привыкли к внешнему виду своих соответствующих платформ, поставщики браузеров неохотно делают элементы управления формами стилевыми; и по сей день все ещё чрезвычайно трудно перестроить все элементы управления, чтобы сделать их стилизованными.
+В 1995 году [спецификация HTML 2](https://datatracker.ietf.org/doc/html/rfc1866) ввела элементы управления формы (их также называют «виджетами форм» или «элементами форм»). Но CSS появился только в конце 1996 года, и большинство браузеров стали поддерживать его лишь спустя несколько лет; поэтому в этот промежуток браузеры полагались на операционную систему при отрисовке виджетов форм.
 
-Даже сегодня ни один браузер полностью не реализует CSS 2.1. Однако со временем поставщики браузеров улучшили свою поддержку CSS для элементов формы, и, несмотря на плохую репутацию в отношении удобства использования, теперь вы можете использовать CSS для стилизации [HTML форм](/ru/docs/Learn_web_development/Extensions/Forms).
+Даже когда CSS стал доступен, производители браузеров сначала неохотно делали элементы форм стилизуемыми, потому что пользователи привыкли к внешнему виду своих браузеров. Но ситуация изменилась, и виджеты форм теперь в основном можно стилизовать, за несколькими исключениями.
 
-### Не все виджеты созданы равными, когда задействован CSS
+### Типы виджетов
 
-В настоящее время некоторые трудности остаются при использовании CSS с формами. Эти проблемы можно разделить на три категории:
-
-#### Хорошая
-
-Некоторые элементы могут быть стилизованы с небольшим количеством проблем на разных платформах. К ним относятся следующие структурные элементы:
+#### Легко стилизуемые
 
 1. {{HTMLElement("form")}}
-2. {{HTMLElement("fieldset")}}
-3. {{HTMLElement("label")}}
-4. {{HTMLElement("output")}}
+2. {{HTMLElement("fieldset")}} и {{HTMLElement("legend")}}
+3. Однострочные текстовые элементы {{HTMLElement("input")}} (например, type text, url, email), кроме [`<input type="search">`](/en-US/docs/Web/HTML/Reference/Elements/input/search) (англ.).
+4. Многострочный {{HTMLElement("textarea")}}
+5. Кнопки (и {{HTMLElement("input")}}, и {{HTMLElement("button")}})
+6. {{HTMLElement("label")}}
+7. {{HTMLElement("output")}}
 
-Сюда также входят все виджеты текстового поля (как однострочные, так и многострочные) и кнопки.
+#### Сложнее стилизуемые
 
-#### Плохая
+- Флажки и переключатели
+- [`<input type="search">`](/en-US/docs/Web/HTML/Reference/Elements/input/search) (англ.)
 
-Некоторые элементы редко могут быть стилизованы, и могут потребовать некоторых сложных уловок, иногда требующих углублённых знаний CSS3.
+Статья [Advanced form styling](/en-US/docs/Learn_web_development/Extensions/Forms/Advanced_form_styling) (англ.) показывает, как стилизовать эти элементы.
 
-Они включают в себя элемент {{HTMLElement ("legend")}}, но его нельзя правильно расположить на всех платформах. Флажки и переключатели также не могут быть стилизованы напрямую, однако, благодаря CSS3 вы можете обойти это. Контент [`placeholder`](/ru/docs/Web/HTML/Reference/Elements/input#placeholder) не может быть стилизован каким-либо стандартным способом, однако все браузеры, которые его реализуют, также реализуют собственные псевдо-элементы CSS или псевдоклассы, которые позволяют его стилизовать.
+#### С внутренними частями, которые нельзя стилизовать одним только CSS
 
-Мы опишем, как обрабатывать эти более конкретные случаи, в статье [«Расширенные стили для HTML-форм».](/ru/docs/Learn/Forms/Advanced_form_styling)
+- [`<input type="color">`](/ru/docs/Web/HTML/Reference/Elements/input/color)
+- Элементы, связанные с датой, например [`<input type="datetime-local">`](/ru/docs/Web/HTML/Reference/Elements/input/datetime-local)
+- [`<input type="range">`](/ru/docs/Web/HTML/Reference/Elements/input/range)
+- [`<input type="file">`](/ru/docs/Web/HTML/Reference/Elements/input/file)
+  > [!NOTE]
+  > Кнопку, которая открывает окно выбора файла, можно стилизовать с помощью {{cssxref("::file-selector-button")}}. Текст рядом с ней, который называет выбранный файл, стилизовать нельзя.
+- Элементы, участвующие в создании выпадающих виджетов, включая {{HTMLElement("select")}}, {{HTMLElement("option")}}, {{HTMLElement("optgroup")}} и {{HTMLElement("datalist")}}.
+  > [!NOTE]
+  > Некоторые браузеры теперь поддерживают [настраиваемые элементы select](/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) (англ.) — набор возможностей HTML и CSS, которые вместе позволяют полностью настраивать элементы `<select>` и их содержимое так же, как любые обычные элементы DOM.
+- {{HTMLElement("progress")}} и {{HTMLElement("meter")}}
 
-#### The ugly
+Например, календарь выбора даты и кнопку элемента <select>, которая по щелчку показывает список вариантов, нельзя стилизовать одним только CSS.
 
-Some elements simply can't be styled using CSS. These include: all advanced user interface widgets, such as range, color, or date controls; and all the dropdown widgets, including {{HTMLElement("select")}}, {{HTMLElement("option")}}, {{HTMLElement("optgroup")}} and {{HTMLElement("datalist")}} elements. The file picker widget is also known not to be stylable at all. The new {{HTMLElement("progress")}} and {{HTMLElement("meter")}} elements also fall in this category.
+Статьи [Advanced form styling](/en-US/docs/Learn_web_development/Extensions/Forms/Advanced_form_styling) (англ.) и [«Как создавать собственные элементы управления формы»](/ru/docs/Learn_web_development/Extensions/Forms/How_to_build_custom_form_controls) описывают, как стилизовать эти элементы.
 
-The main issue with all these widgets, comes from the fact that they have a very complex structure, and CSS is not currently expressive enough to style all the subtle parts of those widgets. If you want to customize those widgets, you have to rely on JavaScript to build a DOM tree you'll be able to style. We explore how to do this in the article [How to build custom form widgets](/ru/docs/Learn_web_development/Extensions/Forms/How_to_build_custom_form_controls).
+> [!NOTE]
+> Некоторые проприетарные псевдоэлементы CSS, например {{cssxref('::-moz-range-track')}}, позволяют стилизовать такие внутренние компоненты, но они неодинаковы в разных браузерах и потому не очень надёжны. Мы упомянем их позже.
 
-## Basic styling
+## Стилизация простых виджетов форм
 
-To style [elements that are easy to style](#the_good) with CSS, you shouldn't face any difficulties, since they mostly behave like any other HTML element. However, the user-agent style sheet of every browser can be a little inconsistent, so there are a few tricks that can help you style them in an easier way.
+«Легко стилизуемые» виджеты из предыдущего раздела можно оформить приёмами из статей [Your first form](/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form) (англ.) и [основ стилизации CSS](/ru/docs/Learn_web_development/Core/Styling_basics). Есть и специальные селекторы — [UI-псевдоклассы](/en-US/docs/Learn_web_development/Extensions/Forms/UI_pseudo-classes) (англ.), — которые позволяют стилизовать элемент в зависимости от текущего состояния интерфейса.
 
-### Search fields
+В конце статьи мы разберём пример, но сначала рассмотрим несколько особенностей стилизации форм, о которых полезно знать.
 
-Search boxes are the only kind of text fields that can be a little tricky to style. On WebKit based browsers (Chrome, Safari, etc.), you'll have to tweak it with the `-webkit-appearance` proprietary property. We discuss this property further in the article: [Advanced styling for HTML forms](/ru/docs/Learn/Forms/Advanced_form_styling).
+### Шрифты и текст
 
-#### Example
-
-```html
-<form>
-  <input type="search" />
-</form>
-```
-
-```css
-input[type="search"] {
-  border: 1px dotted #999;
-  border-radius: 0;
-
-  -webkit-appearance: none;
-}
-```
-
-![This is a screenshot of a search filed on Chrome, with and without the use of -webkit-appearance](/files/4153/search-chrome-macos.png)
-
-As you can see on this screenshot of the search field on Chrome, the two fields have a border set as in our example. The first field is rendered without using the `-webkit-appearance` property, whereas the second is rendered using `-webkit-appearance:none`. This difference is noticeable.
-
-### Fonts and text
-
-CSS font and text features can be used easily with any widget (and yes, you can use {{cssxref("@font-face")}} with form widgets). However, browsers' behaviors are often inconsistent. By default, some widgets do not inherit {{cssxref("font-family")}} and {{cssxref("font-size")}} from their parents. Many browsers use the system default appearance instead. To make your forms' appearance consistent with the rest of your content, you can add the following rules to your stylesheet:
+Возможности CSS для шрифтов и текста легко применять к любому виджету (и да, с виджетами форм можно использовать {{cssxref("@font-face")}}). Однако поведение браузеров часто неодинаково. По умолчанию некоторые виджеты не наследуют {{cssxref("font-family")}} и {{cssxref("font-size")}} от родительских элементов. Многие браузеры вместо этого используют оформление системы по умолчанию. Чтобы внешний вид форм соответствовал остальному содержимому, можно добавить в таблицу стилей такие правила:
 
 ```css
 button,
@@ -89,17 +96,21 @@ textarea {
 }
 ```
 
-The screenshot below shows the difference; on the left is the default rendering of the element in Firefox on Mac OS X, with the platform's default font style in use. On the right are the same elements, with our font harmonization style rules applied.
+Значение {{cssxref('inherit')}} заставляет свойство принять вычисленное значение того же свойства у родительского элемента, то есть унаследовать значение родителя.
 
-![This is a screenshot of the main form widgets on Firefox on Mac OSX, with and without font harmonization](/files/4157/font-firefox-macos.png)
+Снимки экрана ниже показывают разницу. Слева — отрисовка по умолчанию элементов `<input type="text">`, `<input type="date">`, {{htmlelement('select')}}, {{htmlelement('textarea')}}, `<input type="submit">` и `<button>` в Chrome на macOS, с системным стилем шрифта платформы. Справа — те же элементы после применения приведённого выше правила.
 
-There's a lot of debate as to whether forms look better using the system default styles, or customized styles designed to match your content. This decision is yours to make, as the designer of your site, or Web application.
+![Элементы управления формы со шрифтами по умолчанию и с унаследованными шрифтами. По умолчанию одни типы используют шрифт с засечками, а другие — без засечек. Наследование должно изменить шрифты всех элементов на семейство шрифта родителя — в данном случае абзаца. Как ни странно, input типа submit не наследует шрифт родительского абзаца.](forms_fontfamily.png)
 
-### Box model
+Значения по умолчанию различались по нескольким признакам. Наследование должно изменить их шрифты на семейство шрифта родителя — в данном случае на шрифт с засечками, заданный для родительского контейнера по умолчанию. Так и происходит, со странным исключением: `<input type="submit">` в Chrome не наследует шрифт родительского абзаца. Вместо этого он использует {{cssxref('font-family#Values', 'font-family: system-ui')}}. Это ещё одна причина использовать элементы `<button>`, а не соответствующие им типы input!
 
-All text fields have complete support for every property related to the CSS box model ({{cssxref("width")}}, {{cssxref("height")}}, {{cssxref("padding")}}, {{cssxref("margin")}}, and {{cssxref("border")}}). As before, however, browsers rely on the system default styles when displaying these widgets. It's up to you to define how you wish to blend them into your content. If you want to keep the native look and feel of the widgets, you'll face a little difficulty if you want to give them a consistent size.
+Много спорят о том, выглядят ли формы лучше с системными стилями по умолчанию или с собственными стилями, подобранными под содержимое. Это решение принимаете вы как дизайнер сайта или веб-приложения.
 
-**This is because each widget has their own rules for border, padding and margin.** So if you want to give the same size to several different widgets, you have to use the {{cssxref("box-sizing")}} property:
+### Размеры блоков
+
+Все текстовые поля полностью поддерживают свойства, связанные с блочной моделью CSS, такие как {{cssxref("width")}}, {{cssxref("height")}}, {{cssxref("padding")}}, {{cssxref("margin")}} и {{cssxref("border")}}. Однако, как и раньше, при отображении этих виджетов браузеры опираются на системные стили по умолчанию. Вам решать, как вписать их в содержимое. Если вы хотите сохранить естественный вид виджетов, будет немного сложнее задать им одинаковый размер.
+
+**Так происходит потому, что у каждого виджета свои правила для границы, внутренних и внешних отступов.** Чтобы задать одинаковый размер нескольким разным виджетам, можно использовать свойство {{cssxref("box-sizing")}} вместе с согласованными значениями других свойств:
 
 ```css
 input,
@@ -107,68 +118,141 @@ textarea,
 select,
 button {
   width: 150px;
+  padding: 0;
   margin: 0;
-
-  -webkit-box-sizing: border-box; /* For legacy WebKit based browsers */
-  -moz-box-sizing: border-box; /* For legacy (Firefox <29) Gecko based browsers */
   box-sizing: border-box;
 }
 ```
 
-![This is a screenshot of the main form widgets on Chrome on Windows 7, with and without the use of box-sizing.](/files/4161/size-chrome-win7.png)
+На снимке экрана ниже левый столбец показывает отрисовку по умолчанию элементов `<input type="radio">`, `<input type="checkbox">`, `<input type="range">`, `<input type="text">`, `<input type="date">`, {{htmlelement('select')}}, {{htmlelement('textarea')}}, `<input type="submit">` и {{htmlelement('button')}}. Правый столбец показывает те же элементы после применения приведённого выше правила. Обратите внимание: так можно добиться того, чтобы все элементы занимали одинаковое пространство, несмотря на правила платформы по умолчанию для каждого вида виджета.
 
-In the screenshot above, the left column is built without {{cssxref("box-sizing")}}, while the right column uses this property with the value `border-box`. Notice how this lets us ensure that all of the elements occupy the same amount of space, despite the platform's default rules for each kind of widget.
+![Влияние свойств блочной модели на большинство типов input.](boxmodel_formcontrols1.png)
 
-### Positioning
+На снимке может быть незаметно, что переключатели и флажки по-прежнему выглядят так же, но они центрированы в горизонтальном пространстве шириной 150px, которое задаёт свойство {{cssxref('width')}}. Другие браузеры могут не центрировать эти виджеты, но они соблюдают отведённое пространство.
 
-Positioning of HTML form widgets is generally not a problem; however, there are two elements you should take special note of:
+### Размещение legend
 
-#### legend
+Элемент {{HTMLElement("legend")}} можно стилизовать, но управлять его положением бывает непросто. По умолчанию он всегда располагается поверх верхней границы родительского элемента {{HTMLElement("fieldset")}}, ближе к левому верхнему углу. Чтобы поместить его в другое место, например внутрь fieldset или ближе к левому нижнему углу, нужно использовать позиционирование.
 
-The {{HTMLElement("legend")}} element is okay to style, except for positioning. In every browser, the {{HTMLElement("legend")}} element is positioned on top of the top border of its {{HTMLElement("fieldset")}} parent. There is absolutely no way to change it to be positioned within the HTML flow, away from the top border. You can, however, position it absolutely or relatively, using the {{cssxref("position")}} property. But otherwise it is part of the fieldset border.
+Рассмотрим следующий пример:
 
-Because the {{HTMLElement("legend")}} element is very important for accessibility reasons, it will be spoken by assistive technologies as part of the label of each form element inside the fieldset, it's quite often paired with a title, and then hidden in an accessible way. For example:
-
-##### HTML
-
-```html
-<fieldset>
-  <legend>Hi!</legend>
-  <h1>Hello</h1>
-</fieldset>
+```html hidden live-sample___positioned-legend
+<form>
+  <fieldset>
+    <legend>Choose all the vegetables you like to eat</legend>
+    <ul>
+      <li>
+        <label for="carrots">Carrots</label>
+        <input
+          type="checkbox"
+          checked
+          id="carrots"
+          name="carrots"
+          value="carrots" />
+      </li>
+      <li>
+        <label for="peas">Peas</label>
+        <input type="checkbox" id="peas" name="peas" value="peas" />
+      </li>
+      <li>
+        <label for="cabbage">Cabbage</label>
+        <input type="checkbox" id="cabbage" name="cabbage" value="cabbage" />
+      </li>
+      <li>
+        <label for="cauliflower">Cauliflower</label>
+        <input
+          type="checkbox"
+          id="cauliflower"
+          name="cauliflower"
+          value="cauliflower" />
+      </li>
+      <li>
+        <label for="broccoli">Broccoli</label>
+        <input type="checkbox" id="broccoli" name="broccoli" value="broccoli" />
+      </li>
+    </ul>
+  </fieldset>
+  <fieldset>
+    <legend>What is your favorite meal?</legend>
+    <ul>
+      <li>
+        <label for="soup">Soup</label>
+        <input type="radio" checked id="soup" name="meal" value="soup" />
+      </li>
+      <li>
+        <label for="curry">Curry</label>
+        <input type="radio" id="curry" name="meal" value="curry" />
+      </li>
+      <li>
+        <label for="pizza">Pizza</label>
+        <input type="radio" id="pizza" name="meal" value="pizza" />
+      </li>
+      <li>
+        <label for="tacos">Tacos</label>
+        <input type="radio" id="tacos" name="meal" value="tacos" />
+      </li>
+      <li>
+        <label for="bolognese">Bolognese</label>
+        <input type="radio" id="bolognese" name="meal" value="bolognese" />
+      </li>
+    </ul>
+  </fieldset>
+</form>
 ```
 
-##### CSS
+```css hidden live-sample___positioned-legend
+form {
+  width: 500px;
+  margin: 0 auto;
+}
 
-```css
+fieldset {
+  position: relative;
+  margin-bottom: 20px;
+}
+
 legend {
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  position: absolute;
+  color: white;
+  background-color: black;
+  padding: 3px;
+  bottom: 0;
+  right: 0;
 }
 ```
 
-#### textarea
+{{EmbedLiveSample("positioned-legend", '100%', 400)}}
 
-By default, all browsers consider the {{HTMLElement("textarea")}} element to be an inline block, aligned to the text bottom line. This is rarely what we actually want to see. To change from `inline-block` to `block`, it's pretty easy to use the {{cssxref("display")}} property. But if you want to use it inline, it's common to change the vertical alignment:
+Чтобы разместить legend таким образом, мы использовали следующий CSS (остальные объявления для краткости опущены):
 
 ```css
-textarea {
-  vertical-align: top;
+fieldset {
+  position: relative;
+}
+
+legend {
+  position: absolute;
+  bottom: 0;
+  right: 0;
 }
 ```
 
-## Example
+Элемент `<fieldset>` тоже нужно позиционировать, чтобы `<legend>` располагался относительно него (иначе `<legend>` будет позиционироваться относительно `<body>`).
 
-Let's look at a concrete example of how to style an HTML form. This will help make a lot of these ideas clearer. We will build the following "postcard" contact form:
+Элемент {{HTMLElement("legend")}} очень важен для доступности: вспомогательные технологии произносят его как часть подписи каждого элемента формы внутри fieldset, — но использовать приём, подобный приведённому выше, допустимо. Содержимое legend по-прежнему будет произноситься так же; изменилось только его визуальное положение.
 
-![This is what we want to achieve with HTML and CSS](/files/4149/screenshot.png)
+> [!NOTE]
+> Для позиционирования `<legend>` можно также использовать свойство {{cssxref("transform")}}. Однако если переместить его, например, с помощью `transform: translateY();`, он сдвинется, но оставит некрасивый разрыв в границе `<fieldset>`, от которого непросто избавиться.
 
-If you want to follow along with this example, make a local copy of our [postcard-start.html file](https://github.com/mdn/learning-area/blob/master/html/forms/postcard-example/postcard-start.html), and follow the below instructions.
+## Конкретный пример стилизации
 
-### The HTML
+Рассмотрим конкретный пример стилизации HTML-формы. Мы создадим нарядно оформленную контактную форму в виде «открытки»; [готовую версию можно посмотреть здесь](https://mdn.github.io/learning-area/html/forms/postcard-example/).
 
-The HTML is only slightly more involved than the example we used in [the first article of this guide](/ru/docs/Learn/Forms/Your_first_form); it just has a few extra IDs and a title.
+Если вы хотите повторить этот пример, сделайте локальную копию файла [postcard-start.html](https://github.com/mdn/learning-area/blob/main/html/forms/postcard-example/postcard-start.html) и следуйте инструкциям ниже.
+
+### HTML
+
+HTML лишь немного сложнее примера из статьи [Your first form](/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form) (англ.): в нём просто есть несколько дополнительных идентификаторов и заголовок.
 
 ```html
 <form>
@@ -195,101 +279,103 @@ The HTML is only slightly more involved than the example we used in [the first a
 </form>
 ```
 
-Add the above code into the body of your HTML.
+Добавьте приведённый выше код в тело HTML-документа.
 
-### Organizing your assets
+### Организация ресурсов
 
-This is where the fun begins! Before we start coding, we need three additional assets:
+Здесь начинается самое интересное! Прежде чем писать код, нам нужны три дополнительных ресурса:
 
-1. The postcard [background](/files/4151/background.jpg) — download this image and save it in the same directory as your working HTML file.
-2. A typewriter font: [The "Secret Typewriter" font from fontsquirrel.com](https://www.fontsquirrel.com/fonts/Secret-Typewriter) — download the TTF file into the same directory as above.
-3. A handdrawn font: [The "Journal" font from fontsquirrel.com](https://www.fontsquirrel.com/fonts/Journal) — download the TTF file into the same directory as above.
+1. [Фон открытки](https://github.com/mdn/learning-area/blob/main/html/forms/postcard-example/background.jpg) — скачайте это изображение и сохраните его в том же каталоге, что и рабочий HTML-файл.
+2. Шрифт пишущей машинки: [шрифт «Veteran Typewriter» с сайта dafont.com](https://www.dafont.com/veteran-typewriter.font) — скачайте ZIP-файл, распакуйте его и скопируйте файл TTF в тот же каталог.
+3. Рукописный шрифт: [шрифт «Journal» с сайта dafont.com](https://www.dafont.com/journal.font) — скачайте ZIP-файл, распакуйте его и скопируйте файл TTF в тот же каталог.
 
-Your fonts need some more processing before you start:
+Перед началом шрифты нужно ещё обработать:
 
-1. Go to the fontsquirrel [Webfont Generator](https://www.fontsquirrel.com/tools/webfont-generator).
-2. Using the form, upload both your font files and generate a webfont kit. Download the kit to your computer.
-3. Unzip the provided zip file.
-4. Inside the unzipped contents you will find two `.woff` files and two `.woff2` files. Copy these four files into a directory called fonts, in the same directory as before. We are using two different files for each font to maximise browser compatibility; see our [Web fonts](/ru/docs/Learn_web_development/Core/Text_styling/Web_fonts) article for a lot more information.
+1. Перейдите в [генератор веб-шрифтов Transfonter](https://transfonter.org/).
+2. Нажмите кнопку «Add fonts» и загрузите оба файла TTF.
+3. После загрузки нажмите кнопку «Convert», чтобы создать набор веб-шрифтов.
+4. Скачайте набор на компьютер по ссылке «Download».
+5. Распакуйте полученный zip-файл.
+6. В распакованном содержимом вы найдёте файлы шрифтов (на момент написания — два файла `.woff` и два файла `.woff2`; в будущем это может измениться). Скопируйте эти файлы в каталог `fonts` внутри того же каталога, что и раньше. Мы используем два разных файла для каждого шрифта, чтобы обеспечить максимальную совместимость с браузерами; подробнее об этом — в статье [о веб-шрифтах](/ru/docs/Learn_web_development/Core/Text_styling/Web_fonts).
 
-### The CSS
+### CSS
 
-Now we can dig into the CSS for the example. Add all the code blocks shown below inside the {{htmlelement("style")}} element, one after another.
+Теперь можно перейти к CSS этого примера. Добавьте все показанные ниже блоки кода внутрь элемента {{htmlelement("style")}}, один за другим.
 
-First, we prepare the ground by defining our {{cssxref("@font-face")}} rules, all the basics on the {{HTMLElement("body")}} element, and the {{HTMLElement("form")}} element:
+#### Общая компоновка
+
+Сначала подготовимся: зададим правила {{cssxref("@font-face")}} и все базовые стили для элементов {{HTMLElement("body")}} и {{HTMLElement("form")}}.
+
+Найдите блоки `@font-face` в скачанном наборе веб-шрифтов, в файле `stylesheet.css`, и замените ими приведённые ниже блоки `@font-face`. Обновите пути к файлам шрифтов и убедитесь, что имена `font-family` для Journal и Veteran Typewriter заданы как `handwriting` и `typewriter` соответственно. Результат Transfonter может немного отличаться от нашего, но это нормально, если вы внесёте указанные изменения.
 
 ```css
 @font-face {
   font-family: "handwriting";
   src:
-    url("fonts/journal-webfont.woff2") format("woff2"),
-    url("fonts/journal-webfont.woff") format("woff");
+    url("fonts/Journal.woff2") format("woff2"),
+    url("fonts/Journal.woff") format("woff");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "typewriter";
   src:
-    url("fonts/veteran_typewriter-webfont.woff2") format("woff2"),
-    url("fonts/veteran_typewriter-webfont.woff") format("woff");
+    url("fonts/VeteranTypewriter.woff2") format("woff2"),
+    url("fonts/VeteranTypewriter.woff") format("woff");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 body {
-  font: 21px sans-serif;
-
-  padding: 2em;
+  font: 1.3rem sans-serif;
+  padding: 0.5em;
   margin: 0;
-
-  background: #222;
+  background: #222222;
 }
 
 form {
   position: relative;
-
   width: 740px;
   height: 498px;
   margin: 0 auto;
+  padding: 1em;
+  box-sizing: border-box;
+  background: white url("background.jpg");
 
-  background: #fff url(background.jpg);
+  /* we create our grid */
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 10em 1em 1em 1em;
 }
 ```
 
-Now we can position our elements, including the title and all the form elements:
+Обратите внимание: для компоновки формы мы использовали [CSS grid](/ru/docs/Web/CSS/Guides/Grid_layout) и [Flexbox](/ru/docs/Web/CSS/Guides/Flexible_box_layout). Так можно легко расположить элементы, включая заголовок и все элементы формы:
 
 ```css
 h1 {
-  position: absolute;
-  left: 415px;
-  top: 185px;
-
   font:
     1em "typewriter",
-    sans-serif;
-}
-
-#from {
-  position: absolute;
-  left: 398px;
-  top: 235px;
-}
-
-#reply {
-  position: absolute;
-  left: 390px;
-  top: 285px;
+    monospace;
+  align-self: end;
 }
 
 #message {
-  position: absolute;
-  left: 20px;
-  top: 70px;
+  grid-row: 1 / 5;
+}
+
+#from,
+#reply {
+  display: flex;
 }
 ```
 
-That's where we start working on the form elements themselves. First, let's ensure that the {{HTMLElement("label")}}s are given the right font:
+#### Подписи и элементы управления
+
+Теперь можно заняться самими элементами формы. Сначала зададим элементам {{HTMLElement("label")}} нужный шрифт:
 
 ```css
 label {
@@ -299,47 +385,38 @@ label {
 }
 ```
 
-The text fields require some common rules. Simply put, we remove their {{cssxref("border","borders")}} and {{cssxref("background","backgrounds")}}, and redefine their {{cssxref("padding")}} and {{cssxref("margin")}}:
+Текстовым полям нужны общие правила. Иными словами, мы убираем их {{cssxref("border","borders")}} и {{cssxref("background","backgrounds")}} и заново задаём {{cssxref("padding")}} и {{cssxref("margin")}}:
 
 ```css
 input,
 textarea {
   font:
-    0.9em/1.5em "handwriting",
+    1.4em/1.5em "handwriting",
+    cursive,
     sans-serif;
-
   border: none;
   padding: 0 10px;
   margin: 0;
-  width: 240px;
-
+  width: 80%;
   background: none;
 }
 ```
 
-When one of these fields gains focus, we highlight them with a light grey, transparent, background. Note that it's important to add the {{cssxref("outline")}} property, in order to remove the default focus highlight added by some browsers:
+Когда одно из этих полей получает фокус, мы выделяем его светло-серым прозрачным фоном (стиль фокуса всегда важен для удобства использования и доступности с клавиатуры):
 
 ```css
 input:focus,
 textarea:focus {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgb(0 0 0 / 10%);
   border-radius: 5px;
-  outline: none;
 }
 ```
 
-Now that our text fields are complete, we need to adjust the display of the single and multiple line text fields to match, since they won't typically look the same using the defaults.
+Теперь, когда текстовые поля готовы, нужно согласовать отображение однострочных и многострочных текстовых полей, потому что по умолчанию они обычно выглядят по-разному.
 
-The single-line text field needs some tweaks to render nicely in Internet Explorer. Internet Explorer does not define the height of the fields based on the natural height of the font (which is the behavior of all other browsers). To fix this, we need to add an explicit height to the field, as follows:
+#### Настройка текстовых областей
 
-```css
-input {
-  height: 2.5em; /* for IE */
-  vertical-align: middle; /* This is optional but it makes legacy IEs look better */
-}
-```
-
-{{HTMLElement("textarea")}} elements default to being rendered as a block element. The two important things here are the {{cssxref("resize")}} and {{cssxref("overflow")}} properties. Because our design is a fixed-size design, we will use the `resize` property to prevent users from resizing our multi-line text field. The {{cssxref("overflow")}} property is used to make the field render more consistently across browsers. Some browsers default to the value `auto`, while some default to the value `scroll`. In our case, it's better to be sure every one will use `auto`:
+Элементы {{HTMLElement("textarea")}} по умолчанию отображаются как строчно-блочные. Здесь важны два свойства: {{cssxref("resize")}} и {{cssxref("overflow")}}. Хотя наш дизайн имеет фиксированный размер и мы могли бы использовать свойство `resize`, чтобы запретить пользователям изменять размер многострочного текстового поля, лучше не запрещать пользователям изменять размер textarea, если они этого хотят. Свойство {{cssxref("overflow")}} используется, чтобы поле отображалось более единообразно в разных браузерах. Одни браузеры по умолчанию используют значение `auto`, другие — `scroll`. В нашем случае лучше быть уверенными, что все будут использовать `auto`:
 
 ```css
 textarea {
@@ -347,73 +424,53 @@ textarea {
 
   padding: 10px;
   margin: 10px 0 0 -10px;
-  width: 340px;
-  height: 360px;
+  width: 100%;
+  height: 90%;
 
-  resize: none;
+  border-right: 1px solid;
+
+  /* resize  : none; */
   overflow: auto;
 }
 ```
 
-The {{HTMLElement("button")}} element is really convenient with CSS; you can do whatever you want, even using [pseudo-elements](/ru/docs/Web/CSS/Reference/Selectors/Pseudo-elements):
+#### Стилизация кнопки отправки
+
+Элемент {{HTMLElement("button")}} очень удобно стилизовать с помощью CSS: можно сделать всё, что угодно, даже использовать [псевдоэлементы](/ru/docs/Web/CSS/Reference/Selectors/Pseudo-elements):
 
 ```css
 button {
-  position: absolute;
-  left: 440px;
-  top: 360px;
-
   padding: 5px;
-
   font: bold 0.6em sans-serif;
-  border: 2px solid #333;
+  border: 2px solid #333333;
   border-radius: 5px;
   background: none;
-
   cursor: pointer;
-
-  -webkit-transform: rotate(-1.5deg);
-  -moz-transform: rotate(-1.5deg);
-  -ms-transform: rotate(-1.5deg);
-  -o-transform: rotate(-1.5deg);
   transform: rotate(-1.5deg);
 }
 
-button:after {
+button::after {
   content: " >>>";
 }
 
 button:hover,
 button:focus {
-  outline: none;
-  background: #000;
-  color: #fff;
+  background: black;
+  color: white;
 }
 ```
 
-And voila!
+### Итоговый результат
+
+И готово! Ваша форма должна выглядеть примерно так:
+
+![Итоговый вид и компоновка формы после применения всей стилизации и правок, описанных выше](updated-form-screenshot.jpg)
 
 > [!NOTE]
-> If your example does not work quite like you expected and you want to check it against our version, you can find it on GitHub — see it [running live](https://mdn.github.io/learning-area/html/forms/postcard-example/) (also see [the source code](https://github.com/mdn/learning-area/tree/master/html/forms/postcard-example)).
+> Если пример работает не совсем так, как вы ожидали, и вы хотите сравнить его с нашей версией, её можно найти на GitHub — посмотрите [работающий пример](https://mdn.github.io/learning-area/html/forms/postcard-example/) (см. также [исходный код](https://github.com/mdn/learning-area/tree/main/html/forms/postcard-example)).
 
-## Conclusion
+## Заключение
 
-As you can see, as long as we want to build forms with just text fields and buttons, it's easy to style them using CSS. If you want to know more of the little CSS tricks that can make your life easier when working with form widgets, take a look at the form part of [the normalize.css project](http://necolas.github.com/normalize.css).
+Как видите, если форма состоит только из текстовых полей и кнопок, стилизовать её с помощью CSS легко. [В следующей статье](/en-US/docs/Learn_web_development/Extensions/Forms/Advanced_form_styling) (англ.) мы увидим, как работать с виджетами форм, которые относятся к категориям «сложных» и «почти нестилизуемых».
 
-[In the next article](/ru/docs/Learn/Forms/Advanced_form_styling), we will see how to handle form widgets which fall in the "bad" and "ugly" categories.
-
-{{PreviousMenuNext("Learn_web_development/Extensions/Forms/HTML_forms_in_legacy_browsers", "Learn_web_development/Extensions/Forms/Advanced_form_styling", "Learn_web_development/Extensions/Forms")}}
-
-## In this module
-
-- [Your first HTML form](/ru/docs/Learn/Forms/Your_first_form)
-- [How to structure an HTML form](/ru/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form)
-- [The native form widgets](/ru/docs/Learn/Forms/Basic_native_form_controls)
-- [Sending form data](/ru/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data)
-- [Form data validation](/ru/docs/Learn_web_development/Extensions/Forms/Form_validation)
-- [How to build custom form widgets](/ru/docs/Learn_web_development/Extensions/Forms/How_to_build_custom_form_controls)
-- [Sending forms through JavaScript](/ru/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript)
-- [HTML forms in legacy browsers](/ru/docs/Learn/Forms/HTML_forms_in_legacy_browsers)
-- [Styling HTML forms](/ru/docs/Learn_web_development/Extensions/Forms/Styling_web_forms)
-- [Advanced styling for HTML forms](/ru/docs/Learn/Forms/Advanced_form_styling)
-- [Property compatibility table for form widgets](/ru/docs/Learn_web_development/Extensions/Forms)
+{{PreviousMenuNext("Learn_web_development/Extensions/Forms/Other_form_controls","Learn_web_development/Extensions/Forms/Advanced_form_styling","Learn_web_development/Extensions/Forms")}}
