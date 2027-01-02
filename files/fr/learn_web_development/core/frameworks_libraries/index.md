@@ -11,7 +11,7 @@ Les cadriciels (<i lang="en">frameworks</i> en anglais) JavaScript sont une part
 
 En tant que futur·e développeur·euse front-end, il peut être difficile de savoir par où commencer lors de l'apprentissage des cadriciels&nbsp;: il y a tant de cadriciels si différents les uns des autres et de nouveaux qui apparaissent sans cesse, ils fonctionnent généralement de manière similaire mais font certaines choses différemment, et il y a certaines choses spécifiques à avoir en tête lors de leur utilisation.
 
-Dans cet ensemble d'articles, nous cherchons à vous donner un point de départ confortable pour vous aider à commencer votre apprentissage des cadriciels. Nous ne visons pas à vous enseigner exhaustivement tout ce que vous devez savoir sur React / ReactDOM, ou n'importe quel autre cadriciel particulier&nbsp;: les documentations fournies par les équipes de développement des cadriciels font déjà ce travail. Nous souhaitons plutôt faire simple et répondre d'abord à des questions plus fondamentales telles que&nbsp;:
+Dans cet ensemble d'articles, nous cherchons à vous donner un point de départ confortable pour vous aider à commencer votre apprentissage des cadriciels. Nous ne visons pas à vous enseigner exhaustivement tout ce que vous devez savoir sur React / ReactDOM, ou n'importe quel autre cadriciel (<i lang="en">famework</i> en anglais) particulier&nbsp;: les documentations fournies par les équipes de développement des cadriciels font déjà ce travail. Nous souhaitons plutôt faire simple et répondre d'abord à des questions plus fondamentales telles que&nbsp;:
 
 - Pourquoi devrais-je utiliser un cadriciel&nbsp;? Quels problèmes résolvent-ils pour moi&nbsp;?
 - Quelles questions devrais-je me poser pour choisir un cadriciel&nbsp;? Ai-je au moins besoin d'un cadriciel&nbsp;?
@@ -32,9 +32,9 @@ Votre code n'en est que de meilleure qualité et plus professionnel, et vous êt
 ## Guides d'introduction
 
 - [Introduction aux cadriciels côté client](/fr/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks/Introduction)
-  - : Nous commençons notre aperçu des cadriciels par un tour d'horizon général du domaine, notamment en regardant un bref historique de JavaScript et des cadriciels, la raison pour laquelle les cadriciels existent et ce qu'ils nous proposent, comment commencer à réfléchir au choix d'un cadriciel à apprendre et quelles alternatives il y a aux cadriciels côté client.
-- [Principales caractéristiques du Framework](/fr/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks/Main_features)
-  - : Chaque cadriciel JavaScript majeur a une approche différente de la mise à jour du DOM, de la gestion des évènements du navigateur et de la manière dont rendre l'expérience de développement agréable. Cet article explore les principales caractéristiques des 4 grands cadriciels, en examinant comment les cadriciels ont tendance à fonctionner à un haut niveau et les différences entre eux.
+  - : Nous commençons notre aperçu des cadriciels par un tour d'horizon général du domaine, notamment en regardant un bref historique de JavaScript et des cadriciels, la raison pour laquelle les cadriciels existent et ce qu'ils nous proposent, comment commencer à réfléchir au choix d'un cadriciel (<i lang="en">famework</i> en anglais) à apprendre et quelles alternatives il y a aux cadriciels côté client.
+- [Principales caractéristiques du cadriciel](/fr/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks/Main_features)
+  - : Chaque cadriciel (<i lang="en">famework</i> en anglais) JavaScript majeur a une approche différente de la mise à jour du DOM, de la gestion des évènements du navigateur et de la manière dont rendre l'expérience de développement agréable. Cet article explore les principales caractéristiques des 4 grands cadriciels, en examinant comment les cadriciels ont tendance à fonctionner à un haut niveau et les différences entre eux.
 
 ## Tutoriels sur React
 

@@ -1,44 +1,46 @@
 ---
-title: length
+title: arguments.length
+short-title: length
 slug: Web/JavaScript/Reference/Functions/arguments/length
+l10n:
+  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
 ---
 
-La propriété **`arguments.length`** contient le nombre d'arguments passés à la fonction.
+La propriété de données **`arguments.length`** contient le nombre d'arguments passés à la fonction.
 
-## Syntaxe
+## Valeur
 
-```js
-arguments.length;
-```
+Un entier qui n'est pas négatif.
+
+{{js_property_attributes(1, 0, 1)}}
 
 ## Description
 
-La propriété `arguments.length` fournit le nombre d'arguments qui ont été passés à la fonction. Cette quantité peut être inférieure ou supérieure au nombre de paramètres explicitement déclarés dans la définition de la fonction (voir également {{jsxref("Function.length")}}).
+La propriété `arguments.length` fournit le nombre d'arguments réellement passés à une fonction. Ce nombre peut être inférieur ou supérieur au nombre de paramètres définis (voir {{JSxRef("Function.prototype.length")}}). Par exemple, pour la fonction ci-dessous&nbsp;:
 
-## Exemple
+```js
+function func1(a, b, c) {
+  console.log(arguments.length);
+}
+```
+
+`func1.length` retourne `3`, car `func1` déclare trois paramètres formels. Cependant, `func1(1, 2, 3, 4, 5)` affiche `5`, car `func1` a été appelé avec cinq arguments. De même, `func1(1)` affiche `1`, car `func1` a été appelé avec un argument.
+
+## Exemples
 
 ### Utiliser `arguments.length`
 
 Dans cet exemple, on définit une fonction qui permet d'additionner plusieurs nombres.
 
 ```js
-function somme(x /*, y, z, ...*/) {
-  x = Number(x);
-  for (var i = 1; i < arguments.length; i++) {
-    x += Number(arguments[i]);
+function addition(base /*, num1, …, numN */) {
+  base = Number(base);
+  for (let i = 1; i < arguments.length; i++) {
+    base += Number(arguments[i]);
   }
-  return x;
+  return base;
 }
 ```
-
-```js
-résultat = somme(3, 4, 5); // renvoie 12
-résultat = somme(3, 4); // renvoie 7
-résultat = somme(103, 104, 105); // renvoie 312
-```
-
-> [!NOTE]
-> `arguments.length` ne doit pas être confondu avec {{jsxref("Function.length")}}.
 
 ## Spécifications
 
@@ -50,5 +52,7 @@ résultat = somme(103, 104, 105); // renvoie 312
 
 ## Voir aussi
 
-- {{jsxref("Function")}}
-- {{jsxref("Function.length")}}
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
+- L'objet {{JSxRef("Functions/arguments", "arguments")}}
+- [`Function`&nbsp;: `length`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/length)

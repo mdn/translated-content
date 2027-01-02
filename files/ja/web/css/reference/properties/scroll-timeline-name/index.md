@@ -1,37 +1,48 @@
 ---
-title: scroll-timeline-name
+title: "`scroll-timeline-name` プロパティ"
+short-title: scroll-timeline-name
 slug: Web/CSS/Reference/Properties/scroll-timeline-name
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
-**`scroll-timeline-name`** は [CSS](/ja/docs/Web/CSS) のプロパティで、スクロール可能な要素（_スクローラー_）を上下（または左右）にスクロールすることで進行する名前付きスクロール進行タイムラインの名前を定義するために使用します。 `scroll-timeline-name` はタイムラインを提供するスクローラーに設定します。
-
-この名前はその後、{{cssxref("animation-timeline")}} 宣言で参照され、スクロールアクションを通してアニメーションの進行を使用するコンテナーの要素を示します。
-
-> [!NOTE]
-> 要素が軸方向の寸法においてそのコンテナーをオーバーフローしない場合、またはオーバーフローが非表示またはクリップされる場合、タイムラインは作成されません。
-
-{{cssxref("scroll-timeline-axis")}} および `scroll-timeline-name` プロパティは {{cssxref("scroll-timeline")}} 一括指定プロパティを使用して設定することもできます。
+**`scroll-timeline-name`** は [CSS](/ja/docs/Web/CSS) のプロパティで、[名前付きスクロール進行タイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#名前付きスクロール進行タイムライン)の名前を定義します。
 
 ## 構文
 
 ```css
+/* キーワード値 */
 scroll-timeline-name: none;
+
+/* 名前付きタイムライン */
 scroll-timeline-name: --custom_name_for_timeline;
+
+/* グローバル値 */
+scroll-timeline-name: inherit;
+scroll-timeline-name: initial;
+scroll-timeline-name: revert;
+scroll-timeline-name: revert-layer;
+scroll-timeline-name: unset;
 ```
 
 ### 値
 
-`scroll-timeline-name` で許可されている値は次の通りです。
+このプロパティには、次のいずれかの値を指定します。
 
 - `none`
   - : このタイムラインには名前がありません。
 - `<dashed-ident>`
-  - : スクロール進行タイムラインの名前を定義する任意のカスタム識別子で、{{cssxref("animation-timeline")}} プロパティで参照することができます。
+  - : スクロール進行タイムラインの名前を定義する任意のカスタム識別子で、{{cssxref("animation-timeline")}} プロパティで参照できます。
 
-    > [!NOTE]
-    > {{cssxref("dashed-ident")}} の値は `--` から始める必要があり、これによって CSS の標準キーワードとの名前の衝突を避けることができます。
+## 解説
+
+`scroll-timeline-name` プロパティは、スクロール可能な要素（_スクローラー_）を上下（または左右）にスクロールすることで進行する、*名前付きスクロール進行タイムライン*の名前を定義します。
+
+`scroll-timeline-name` プロパティは、タイムラインを提供するスクローラーに設定します。この名前は、スクロール操作によるアニメーションの進行を制御するコンテナー要素を示すため、{{cssxref("animation-timeline")}} 宣言で参照します。
+
+要素が軸方向のサイズでコンテナーからはみ出さない場合、またはオーバーフローが非表示またはクリップされている場合、タイムラインは作成されません。
+
+`scroll-timeline-name` プロパティは、{{cssxref("scroll-timeline-axis")}} プロパティとともに、一括指定の {{cssxref("scroll-timeline")}} プロパティで設定することもできます。
 
 ## 公式定義
 
@@ -127,4 +138,5 @@ scroll-timeline-name: --custom_name_for_timeline;
 - {{cssxref("animation-timeline")}}
 - {{cssxref("scroll-timeline")}}, {{cssxref("scroll-timeline-axis")}}
 - {{cssxref("timeline-scope")}}
+- [スクロール駆動アニメーションのタイムライン](/ja/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines)
 - [CSS スクロール駆動アニメーション](/ja/docs/Web/CSS/Guides/Scroll-driven_animations)

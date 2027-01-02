@@ -126,7 +126,7 @@ Le module [de dimensionnement des boîtes CSS](/fr/docs/Web/CSS/Guides/Box_sizin
 - La valeur {{CSSxRef("max-content")}}
 - La valeur {{CSSxRef("min-content")}}
 - La valeur {{CSSxRef("fit-content")}}
-- L'entrée de glossaire {{Glossary("intrinsic size", "Taille intrinsèque")}}
+- L'entrée du glossaire {{Glossary("intrinsic size", "Taille intrinsèque")}}
 
 ## Spécifications
 

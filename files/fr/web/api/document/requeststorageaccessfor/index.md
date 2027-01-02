@@ -3,7 +3,7 @@ title: "Document : méthode requestStorageAccessFor()"
 short-title: requestStorageAccessFor()
 slug: Web/API/Document/requestStorageAccessFor
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
 ---
 
 {{APIRef("Storage Access API")}}{{Non-standard_Header}}
@@ -44,7 +44,7 @@ Les requêtes à `requestStorageAccessFor()` sont automatiquement refusées sauf
     - Le {{HTMLElement("iframe")}} intégré est en bac à sable, et le jeton `allow-storage-access-by-user-activation` n'est pas défini.
     - L'utilisation est bloquée par une [politique d'autorisations](/fr/docs/Web/HTTP/Guides/Permissions_Policy) {{HTTPHeader("Permissions-Policy/storage-access", "storage-access")}}.
     - L'utilisation est refusée par la demande d'autorisation de l'agent utilisateur pour utiliser l'API.
-- `TypeError`
+- {{JSxRef("TypeError")}}
   - : Levée si `requestedOrigin` n'est pas une URL valide.
 
 ## Description
@@ -65,7 +65,7 @@ navigator.permissions.query({
 ```
 
 > [!NOTE]
-> L'utilisation de cette fonctionnalité peut être bloquée par une [politique d'autorisations](/fr/docs/Web/HTTP/Guides/Permissions_Policy) {{HTTPHeader("Permissions-Policy/storage-access", "storage-access")}} définie sur votre serveur (la même qui contrôle le reste de l'API Storage Access). De plus, le document doit passer des vérifications supplémentaires spécifiques au navigateur, telles que les listes autorisées, les listes bloquées, la classification sur l'appareil, les paramètres utilisateur ou les heuristiques anti [usurpation de clic](/fr/docs/Web/Security/Attacks/Clickjacking).
+> L'utilisation de cette fonctionnalité peut être bloquée par une [politique d'autorisations](/fr/docs/Web/HTTP/Guides/Permissions_Policy) {{HTTPHeader("Permissions-Policy/storage-access", "storage-access")}} définie sur votre serveur (la même qui contrôle le reste de l'API Storage Access). De plus, le document doit passer des vérifications supplémentaires spécifiques au navigateur, telles que les listes autorisées, les listes bloquées, la classification sur l'appareil, les paramètres utilisateur·ice ou les heuristiques anti [usurpation de clic](/fr/docs/Web/Security/Attacks/Clickjacking).
 
 ## Exemples
 

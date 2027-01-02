@@ -2,7 +2,7 @@
 title: Intl.NumberFormat
 slug: Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 L'objet **`Intl.NumberFormat`** permet de formater des nombres en fonction de la locale.
@@ -58,21 +58,21 @@ Ces propriétés sont définies sur `Intl.NumberFormat.prototype` et partagées 
 ## Méthodes d'instance
 
 - {{JSxRef("Intl/NumberFormat/format", "Intl.NumberFormat.prototype.format()")}}
-  - : La fonction accesseur qui formate un nombre selon la locale et les options de formatage de cet objet `Intl.NumberFormat`.
+  - : La fonction accesseur qui met en forme un nombre selon la locale et les options de formatage de cet objet `Intl.NumberFormat`.
 - {{JSxRef("Intl/NumberFormat/formatRange", "Intl.NumberFormat.prototype.formatRange()")}}
-  - : La fonction accesseur qui formate une plage de nombres selon la locale et les options de formatage de l'objet `Intl.NumberFormat` à partir duquel la méthode est appelée.
+  - : Met en forme une plage de nombres selon la locale et les options de formatage de l'objet `Intl.NumberFormat` à partir duquel la méthode est appelée.
 - {{JSxRef("Intl/NumberFormat/formatRangeToParts", "Intl.NumberFormat.prototype.formatRangeToParts()")}}
   - : Retourne un tableau ({{JSxRef("Array")}}) d'objets représentant la plage de chaînes de caractères de nombres, en parties pouvant être utilisées pour un formatage personnalisé sensible à la locale.
 - {{JSxRef("Intl/NumberFormat/formatToParts", "Intl.NumberFormat.prototype.formatToParts()")}}
   - : Retourne un tableau ({{JSxRef("Array")}}) d'objets représentant la chaîne de caractères du nombre, en parties pouvant être utilisées pour un formatage personnalisé sensible à la locale.
 - {{JSxRef("Intl/NumberFormat/resolvedOptions", "Intl.NumberFormat.prototype.resolvedOptions()")}}
-  - : Retourne un nouvel objet avec des propriétés reflétant la locale et les options de collation calculées lors de l'initialisation de l'objet.
+  - : Retourne un nouvel objet avec des propriétés reflétant la locale et les options de mise en forme calculées lors de l'initialisation de l'objet.
 
 ## Exemples
 
 ### Utilisation simple
 
-Sans indiquer de locale ou d'options, le résultat sera une chaîne de caractères avec la locale et les options par défaut&nbsp;:
+Sans indiquer de locale ou d'options, le résultat est une chaîne de caractères avec la locale et les options par défaut&nbsp;:
 
 ```js
 const nombre = 3500;
@@ -83,7 +83,7 @@ console.log(new Intl.NumberFormat().format(nombre));
 
 ### Utiliser `locales`
 
-Cet exemple illustre les variations possibles des formats numériques localisés. Si vous souhaitez que votre application utilise le format de la locale de l'utilisateur, assurez vous de l'indiquer via l'argument `locales` (voire avec d'autres locales de secours)&nbsp;:
+Cet exemple illustre les variations possibles des formats numériques localisés. Si vous souhaitez que votre application utilise le format de la locale de l'utilisateur·ice, assurez vous de l'indiquer avec l'argument `locales` (voire avec d'autres locales de secours)&nbsp;:
 
 ```js
 const nombre = 123456.789;

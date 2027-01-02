@@ -3,7 +3,7 @@ title: "HTMLTableElement: frame プロパティ"
 short-title: frame
 slug: Web/API/HTMLTableElement/frame
 l10n:
-  sourceCommit: b25d8774aa7bcc6a053e26cf804ad454f51e134b
+  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
 ---
 
 {{APIRef("HTML DOM")}}
@@ -15,7 +15,7 @@ l10n:
 以下のいずれかです。
 
 - `void`
-  - : どの辺も描画しません。これが既定値です。
+  - : どの辺も描画しません。これがデフォルト値です。
 - `"above"`
   - : 上端の辺
 - `"below"`

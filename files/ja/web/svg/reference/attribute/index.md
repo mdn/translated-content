@@ -3,7 +3,7 @@ title: SVG 属性リファレンス
 short-title: 属性
 slug: Web/SVG/Reference/Attribute
 l10n:
-  sourceCommit: 27bb49e1849433e05c964c8a645c448f184380ce
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 SVG 要素は、その要素の処理や描画方法を変更する属性を使用して変更することができます。
@@ -186,7 +186,7 @@ SVG 要素は、その要素の処理や描画方法を変更する属性を使�
 
 - {{SVGAttr("r")}}
 - {{SVGAttr("radius")}}
-- {{SVGAttr("referrerPolicy")}}
+- {{SVGAttr("referrerpolicy")}}
 - {{SVGAttr("refX")}}
 - {{SVGAttr("refY")}}
 - {{SVGAttr("rel")}}
@@ -240,6 +240,7 @@ SVG 要素は、その要素の処理や描画方法を変更する属性を使�
 - {{SVGAttr("text-overflow")}}
 - {{SVGAttr("text-rendering")}}
 - {{SVGAttr("textLength")}}
+- {{SVGAttr("title")}}
 - {{SVGAttr("to")}}
 - {{SVGAttr("transform")}}
 - {{SVGAttr("transform-origin")}}
@@ -273,7 +274,7 @@ SVG 要素は、その要素の処理や描画方法を変更する属性を使�
 - {{SVGAttr("xlink:actuate")}}
 - {{SVGAttr("xlink:arcrole")}}
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
-- {{SVGAttr("xlink:role")}}
+- `xlink:role`
 - {{SVGAttr("xlink:show")}}
 - {{SVGAttr("xlink:title")}}
 - {{SVGAttr("xlink:type")}}
@@ -296,16 +297,29 @@ SVG 要素は、その要素の処理や描画方法を変更する属性を使�
 
 ### コア属性
 
-コア属性はグローバル属性です。
+コア属性はグローバル属性であり、すべての SVG 要素で使用できます。
 
 - {{SVGAttr("autofocus")}}
-- {{SVGAttr("id")}}
 - {{SVGAttr("class")}}
-- {{SVGAttr("style")}}
+- {{SVGAttr("data-*")}}
+- {{SVGAttr("id")}}
 - {{SVGAttr("lang")}}
+- {{SVGAttr("style")}}
 - {{SVGAttr("tabindex")}}
-- {{SVGAttr("xml:lang")}}
 - {{SVGAttr("xml:space")}}
+
+{{SVGAttr("xml:lang")}} 属性は、XML 文書内の SVG 要素でも使用できます。要素に `lang` と `xml:lang` の両方が設定されている場合、大文字と小文字を区別せず、値は一致していなければなりません。
+
+### ARIA 属性
+
+ARIA 属性は、`role` 属性と WAI-ARIA で定義されている `aria-*` の状態およびプロパティです。
+
+次の SVG 要素は ARIA 属性に対応しています: `a`、`circle`、`ellipse`、`foreignObject`、`g`、`image`、`line`、`path`、`polygon`、`polyline`、`rect`、`svg`、`switch`、`symbol`、`text`、`textPath`、`tspan`、`use`、`view`。
+`switch` 要素と `view` 要素は `aria-*` 属性に対応していますが、`role` 属性は使用できません。
+
+ほかの SVG 要素は描画されず、アクセシビリティツリーにも含まれないため、それらに設定した ARIA 属性は効果がありません。
+
+[ARIA 属性リファレンス](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes)と[ARIA ロールリファレンス](/ja/docs/Web/Accessibility/ARIA/Reference/Roles)を参照してください。
 
 ### 条件処理属性
 
@@ -321,7 +335,7 @@ XLink 属性は、リソースを参照することができます。
 
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
 - {{SVGAttr("xlink:type")}} {{deprecated_inline}}
-- {{SVGAttr("xlink:role")}} {{deprecated_inline}}
+- `xlink:role` {{deprecated_inline}}
 - {{SVGAttr("xlink:arcrole")}} {{deprecated_inline}}
 - {{SVGAttr("xlink:title")}} {{deprecated_inline}}
 - {{SVGAttr("xlink:show")}} {{deprecated_inline}}

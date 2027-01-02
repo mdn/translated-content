@@ -2,19 +2,19 @@
 title: TrustedHTML
 slug: Web/API/TrustedHTML
 l10n:
-  sourceCommit: 3ceedbd90089cfb6970c9bf63ff9e6f3801fcbc5
+  sourceCommit: 6bb81a788ff71f726e32d16757c99d5c45a7edf9
 ---
 
 {{APIRef("Trusted Types API")}}{{AvailableInWorkers}}
 
-**`TrustedHTML`** は{{domxref("Trusted Types API", "信頼型 API", "", "nocode")}} のインターフェイスで、開発者が[注入先](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)に挿入して HTML としてレンダリングできる文字列を表します。これらのオブジェクトは {{domxref("TrustedTypePolicy.createHTML()")}} によって作成されるため、コンストラクターはありません。
+**`TrustedHTML`** は{{domxref("Trusted Types API", "信頼型 API", "", "nocode")}} のインターフェイスで、HTML としてレンダリングする[インジェクションシンク](/ja/docs/Web/API/Trusted_Types_API#概念と使い方)に開発者が挿入できる文字列を表します。これらのオブジェクトは {{domxref("TrustedTypePolicy.createHTML()")}} によって作成されるため、コンストラクターはありません。
 
 `TrustedHTML` オブジェクトの値は、オブジェクトの作成時に設定され、公開されたセッターが存在しないため、JavaScript によって変更することはできません。
 
 ## インスタンスメソッド
 
 - {{domxref("TrustedHTML.toJSON()")}}
-  - : 格納されているデータの JSON 表現を返します。
+  - : `TrustedHTML` オブジェクトを表す文字列を返します。{{domxref("TrustedHTML.toString()")}} と同じ値です。{{jsxref("JSON.stringify()")}} によって自動的に呼び出されます。
 - {{domxref("TrustedHTML.toString()")}}
   - : 文字列で、無害化された HTML です。
 

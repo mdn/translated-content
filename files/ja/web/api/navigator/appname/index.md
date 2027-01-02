@@ -3,19 +3,19 @@ title: "Navigator: appName プロパティ"
 short-title: appName
 slug: Web/API/Navigator/appName
 l10n:
-  sourceCommit: ef75c1741b450c2331204be5563ee964ad5f4c48
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`Navigator.appName`** プロパティの値は、どのブラウザーでも常に "`Netscape`" です。このプロパティは互換性ためだけに維持されています。
+**`appName`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、どのブラウザーでも常に `"Netscape"` です。このプロパティは互換性のためだけに維持されています。
 
 > [!NOTE]
-> このプロパティが実際のブラウザー名を返すことを期待しないでください。どのブラウザーもこのプロパティの値として "`Netscape`" を返します。
+> このプロパティが実際のブラウザー名を返すことを期待しないでください。どのブラウザーもこのプロパティの値として `"Netscape"` を返します。
 
-### 値
+## 値
 
-文字列 "`Netscape`" です。
+文字列 `"Netscape"` です。
 
 ## 仕様書
 

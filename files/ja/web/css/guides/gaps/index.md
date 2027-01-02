@@ -3,7 +3,7 @@ title: CSS 隙間
 short-title: 隙間
 slug: Web/CSS/Guides/Gaps
 l10n:
-  sourceCommit: e57c161bccdd08db7e46922255e1dc3ea74058d4
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 **CSS 隙間**モジュールを使用すると、[段組み](/ja/docs/Web/CSS/Guides/Multicol_layout)、[フレックスボックス](/ja/docs/Web/CSS/Guides/Flexible_box_layout)、[グリッド](/ja/docs/Web/CSS/Guides/Grid_layout)レイアウトにおいて、アイテム間の間隔（または「隙間」）を指定できます。[CSS 段組みレイアウト](/ja/docs/Web/CSS/Guides/Multicol_layout)モジュールでは、もともと段組みコンテナー内で段間を制御する間隔や段間罫が定義されていました。本モジュールは、隙間装飾と呼ばれるこれらの視覚的な区切り要素を拡張し、グリッドとフレックスボックスにも適用できるようにしています。
@@ -458,6 +458,8 @@ blockquote p::after {
   - : グリッド、フレックスボックス、段組みレイアウトにおける隙間の理解と定義に関するガイド。パーセント値の処理方法についても記載します。
 - [CSS 隙間の罫線の定義](/ja/docs/Web/CSS/Guides/Gaps/Defining_rules)
   - : CSS 隙間の罫線を理解し定義するためのガイド。`repeat()` 関数を使用することで、罫線の色、幅、スタイルを定義する方法についても記載します。
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)
+  - : 列間罫、行間罫、罫線区間のインセットを制御するガイド。
 - [段のスタイル設定](/ja/docs/Web/CSS/Guides/Multicol_layout/Styling_columns)
   - : 段のスタイル設定と、段間の空間の制御のガイドです。
 - [段組みにおけるコンテンツの分割の処理](/ja/docs/Web/CSS/Guides/Multicol_layout/Handling_content_breaks)

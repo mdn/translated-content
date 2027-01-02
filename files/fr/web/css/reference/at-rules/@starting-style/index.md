@@ -308,7 +308,7 @@ Le code s'affiche ainsi&nbsp;:
 > Comme les fenêtres contextuelles passent de `display: none` à `display: block` à chaque affichage, la fenêtre contextuelle effectue une transition de ses styles `@starting-style` vers ses styles `[popover]:popover-open` à chaque animation d'entrée. Lorsqu'il se ferme, il passe de l'état `[popover]:popover-open` à l'état `[popover]` par défaut.
 
 > [!NOTE]
-> Vous pouvez trouver un exemple montrant la transition d'un élément {{HTMLElement("dialog")}} et de son backdrop lors de l'affichage et de la fermeture sur la page de référence `<dialog>` — voir [Transition des éléments dialog](/fr/docs/Web/HTML/Reference/Elements/dialog#transitioning_dialog_elements).
+> Vous pouvez trouver un exemple montrant la transition d'un élément {{HTMLElement("dialog")}} et de son backdrop lors de l'affichage et de la fermeture sur la page de référence `<dialog>` — voir [Transition des éléments de dialogue](/fr/docs/Web/HTML/Reference/Elements/dialog#transition_des_éléments_de_dialogue).
 
 ### Transition d'éléments lors de l'ajout et du retrait dans le DOM
 

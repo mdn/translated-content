@@ -1,18 +1,19 @@
 ---
-title: CSS `xywh()` 関数
+title: "`xywh()` 関数"
 short-title: xywh()
 slug: Web/CSS/Reference/Values/basic-shape/xywh
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: cd0970bc03cf30a9a8089954cc542a17dbe9eba3
 ---
 
-**`xywh()`** は [CSS](/ja/docs/Web/CSS) の関数で、包含ブロックの左端 (`x`) と上端 (`y`) からの距離を指定し、矩形の幅 (`w`) と高さ (`h`) を指定して矩形を作成します。これは {{cssxref("basic-shape")}} [データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)の基本シェイプ関数です。 `xywh()` 関数を {{cssxref("offset-path")}} のような CSS プロパティで使用し、要素が移動される矩形のパスを作成したり、{{cssxref("clip-path")}} でクリッピング領域の図形を定義したりすることができます。
+**`xywh()`** は [CSS](/ja/docs/Web/CSS) 関数で、包含ブロックの左端 (`x`) と上端 (`y`) からの距離、および矩形の幅 (`w`) と高さ (`h`) を指定して矩形を作成します。{{cssxref("basic-shape")}} [データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)に属する基本シェイプ関数です。CSS の {{cssxref("offset-path")}} では要素が移動する矩形のパスを作成し、{{cssxref("clip-path")}} ではクリッピング領域の形状を定義し、{{cssxref("border-shape")}} では要素の境界線の形状を定義できます。
 
 ## 構文
 
 ```css
 offset-path: xywh(0 1% 2px 3% round 0 1px 2% 3px);
 clip-path: xywh(1px 2% 3px 4em round 0 1% 2px 3em);
+border-shape: xywh(5% 5% 90% 90% round 20px);
 ```
 
 ### 値
@@ -22,7 +23,7 @@ clip-path: xywh(1px 2% 3px 4em round 0 1% 2px 3em);
 - `<length-percentage [0,∞]>`
   - : 矩形の幅と高さを、非負の {{cssxref("&lt;length-percentage&gt;")}} 値で指定します。最小値は 0 であり、最大値に制限はありません。
 - `round <'border-radius'>`
-  - : CSS の {{cssxref("border-radius")}} の一括指定プロパティと同じ構文を用いて、矩形の角の丸めの半径を指定します。この引数はオプションです。
+  - : {{cssxref("border-radius")}} 一括指定プロパティと同じ構文で、矩形の角の丸みの半径を指定します。この引数は省略可能です。
 
 ## 形式文法
 
@@ -30,9 +31,9 @@ clip-path: xywh(1px 2% 3px 4em round 0 1% 2px 3em);
 
 ## 例
 
-### offset-path を xywh() で作成
+### `xywh()` による `offset-path` の作成
 
-下記の例では、 {{cssxref("offset-path")}} プロパティは `xywh()` 関数を使用して、要素（この例ではマゼンタのボックス）が移動する経路の図形を定義しています。 `xywh()` 関数の値を変えた 2 つの異なるシナリオを示します。ボックス内の矢印はボックスの右端を指しています。
+下記の例では、{{cssxref("offset-path")}} プロパティで `xywh()` 関数を使用し、要素（ここではマゼンタのボックス）が移動するパスの形状を定義しています。`xywh()` 関数の値を変えた 2 つのケースを示します。ボックス内の矢印は右端を指しています。
 
 ```html
 <div class="container">
@@ -86,8 +87,8 @@ clip-path: xywh(1px 2% 3px 4em round 0 1% 2px 3em);
 
 {{EmbedLiveSample("Creating offset-path using xywh", "100%", 600)}}
 
-- パス 1 の矩形は、包含するブロックの左端と上端から `20px` だけオフセットされます。つまり、幅は包含ブロックの幅の `100%` であり、高さは包含ブロックの高さの `100%` です。ボックス内の矢印が、矩形のパスの角の `10%` 曲線（`round 10%` で定義する）以下に続いていることに注目してください。
-- `xywh()` の幅と高さの両方の上限は無限大なので、パス 2 の矩形で高さを `200%` に設定すると、生成される矩形は包含するブロックの 2 倍の高さになります。 `round <'border-radius'>` を指定しない場合の、ボックス内の矢印の角の振る舞いに注目してください。
+- パス 1 の矩形は、包含ブロックの左端と上端から `20px` ずつずらされています。この矩形の幅は包含ブロックの幅の `100%`、高さは包含ブロックの高さの `100%` です。ボックス内の矢印が、矩形パスの角で `round 10%` によって定義される `10%` の曲線に沿っていることに注目してください。
+- `xywh()` の幅と高さには上限がないため、パス 2 の矩形では高さを `200%` に設定すると、包含ブロックの 2 倍の高さになります。`round <'border-radius'>` を指定しない場合に、ボックス内の矢印が角でどのように動くかに注目してください。
 
 ## 仕様書
 
@@ -101,6 +102,7 @@ clip-path: xywh(1px 2% 3px 4em round 0 1% 2px 3em);
 
 - {{cssxref("basic-shape/inset","inset()")}} 関数
 - {{cssxref("basic-shape/rect","rect()")}} 関数
+- {{cssxref("border-shape")}} プロパティ
 - {{cssxref("clip-path")}} プロパティ
 - {{cssxref("offset-path")}} プロパティ
 - {{cssxref("basic-shape")}} データ型

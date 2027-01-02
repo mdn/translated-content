@@ -2,7 +2,7 @@
 title: Intl.DisplayNames
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 L'objet **`Intl.DisplayNames`** permet la traduction cohérente des noms de langues, de régions et de systèmes d'écriture.

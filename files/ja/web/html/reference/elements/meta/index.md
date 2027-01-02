@@ -1,8 +1,9 @@
 ---
-title: "<meta>: メタデータ要素"
+title: "`<meta>` メタデータ要素"
+short-title: <meta>
 slug: Web/HTML/Reference/Elements/meta
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
 ---
 
 **`<meta>`** は [HTML](/ja/docs/Web/HTML) の要素で、{{Glossary("Metadata","メタデータ")}}を表します。これは、他のメタ関連要素 ({{HTMLElement("base")}}, {{HTMLElement("link")}}, {{HTMLElement("script")}}, {{HTMLElement("style")}}, {{HTMLElement("title")}}) で表すことができないものを表します。
@@ -85,9 +86,7 @@ l10n:
     </tr>
     <tr>
       <th>タグの省略</th>
-      <td>
-        空要素であるため開始タグは必須であり、終了タグは置いてはいけません。
-      </td>
+      <td>開始タグは必須であり、終了タグは置いてはいけません。</td>
     </tr>
     <tr>
       <th>許可されている親要素</th>
@@ -114,7 +113,7 @@ l10n:
       </td>
     </tr>
     <tr>
-      <th scope="row">許可されている ARIA ロール</th>
+      <th scope="row">暗黙の ARIA ロール</th>
       <td>
         <a href="https://www.w3.org/TR/html-aria/#dfn-no-corresponding-role"
           >対応するロールなし</a

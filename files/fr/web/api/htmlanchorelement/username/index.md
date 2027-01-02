@@ -6,15 +6,15 @@ l10n:
   sourceCommit: 8cc63f7e6619446ea38f6a38c457a597a9af564b
 ---
 
-{{ApiRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}
 
-La propriété **`username`** de l'interface {{domxref("HTMLAnchorElement")}} est une chaîne de caractères contenant la partie «&nbsp;nom d'utilisateur&nbsp;» de l'attribut `href` de l'élément HTML `<a>`. Si l'URL ne contient pas de nom d'utilisateur, cette propriété contient une chaîne vide (`""`).
+La propriété **`username`** de l'interface {{DOMxRef("HTMLAnchorElement")}} est une chaîne de caractères contenant la partie «&nbsp;nom d'utilisateur·ice&nbsp;» de l'attribut `href` de l'élément HTML `<a>`. Si l'URL ne contient pas de nom d'utilisateur·ice, cette propriété contient une chaîne de caractères vide (`""`).
 
-Cette propriété peut être définie pour modifier le nom d'utilisateur de l'URL. Si l'URL ne possède pas de {{domxref("HTMLAnchorElement.host", "host")}} ou si son schéma est `file:`, alors la modification de cette propriété n'a aucun effet.
+Cette propriété peut être définie pour modifier le nom d'utilisateur·ice de l'URL. Si l'URL ne possède pas de {{DOMxRef("HTMLAnchorElement.host", "host")}} ou si son schéma est `file:`, alors la modification de cette propriété n'a aucun effet.
 
-Le nom d'utilisateur est {{Glossary("Percent-encoding", "encodé en pourcentage")}} lors de l'écriture, mais n'est pas décodé lors de la lecture.
+Le nom d'utilisateur·ice est {{Glossary("Percent-encoding", "encodé en pourcentage")}} lors de l'écriture, mais n'est pas décodé lors de la lecture.
 
-Voir {{domxref("URL.username")}} pour plus d'informations.
+Voir {{DOMxRef("URL.username")}} pour plus d'informations.
 
 ## Valeur
 
@@ -40,4 +40,4 @@ anchor.username; // retourne 'anonymous'
 
 ## Voir aussi
 
-- L'interface {{domxref("HTMLAnchorElement")}} à laquelle cette propriété appartient.
+- L'interface {{DOMxRef("HTMLAnchorElement")}} à laquelle cette propriété appartient.

@@ -3,7 +3,7 @@ title: Accept-Encoding ヘッダー
 short-title: Accept-Encoding
 slug: Web/HTTP/Reference/Headers/Accept-Encoding
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
 HTTP の **`Accept-Encoding`** は{{glossary("request header", "リクエストヘッダー")}}および{{glossary("Response header", "レスポンスヘッダー")}}で、送信者が理解できるコンテンツエンコード方式（通常は圧縮アルゴリズム）を示します。
@@ -21,7 +21,7 @@ HTTP の **`Accept-Encoding`** は{{glossary("request header", "リクエスト�
 `identity;q=0` または `*;q=0` ディレクティブによって、`identity` 値が明示的に禁止（すなわちエンコーディングしないこと）が行われていない限り、サーバーは決して {{HTTPStatus("406", "406 Not Acceptable")}} を返してはいけません。
 
 > [!NOTE]
-> IANA レジストリーが[公式なコンテンツエンコード方式の完全なリスト](https://www.iana.org/assignments/http-parameters/http-parameters.xhtml#content-coding)を管理しています。
+> IANA レジストリーが[公式なコンテンツエンコード方式の完全なリスト](https://www.iana.org/assignments/http-parameters#content-coding)を管理しています。
 > `bzip` および `bzip2` エンコード方式は標準ではありませんが、特に過去ののものに対応するために使用されることがあります。
 
 <table class="properties">
@@ -66,10 +66,10 @@ Accept-Encoding: deflate, gzip;q=1.0, *;q=0.5
   - : [Brotli](https://ja.wikipedia.org/wiki/Brotli) アルゴリズムを用いた圧縮形式です。
 - `zstd`
   - : [Zstandard](https://ja.wikipedia.org/wiki/Zstandard) アルゴリズムを用いた圧縮形式です。
-- `dcb` {{experimental_inline}}
-  - : [圧縮辞書 Brotli](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-brotl) アルゴリズムを用いた形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
-- `dcz` {{experimental_inline}}
-  - : [圧縮辞書 Zstandard](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-zstan) アルゴリズムを用いた形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
+- `dcb`
+  - : [圧縮辞書 Brotli](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-brotli) アルゴリズムを用いた形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
+- `dcz`
+  - : [圧縮辞書 Zstandard](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-zstandard) アルゴリズムを用いた形式です。[圧縮辞書転送](/ja/docs/Web/HTTP/Guides/Compression_dictionary_transport)を参照してください。
 - `identity`
   - : 等価関数を示します（つまり、圧縮も変更もありません）。この値は存在しなくても、常に受け付け可能とみなされます。
 - `*`（ワイルドカード）

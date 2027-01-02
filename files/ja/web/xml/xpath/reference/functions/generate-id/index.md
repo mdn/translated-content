@@ -2,7 +2,7 @@
 title: generate-id
 slug: Web/XML/XPath/Reference/Functions/generate-id
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 636b90011532e3fd2cf9333aaf1754fdc8de7938
 ---
 
 `generate-id` 関数は、指定されたノード集合の最初のノードの一意の ID を生成し、その ID を含む文字列を返します。
@@ -15,12 +15,12 @@ generate-id( [node-set] )
 
 ### 引数
 
-- `node-set` (任意)
+- `node-set` （省略可）
   - : このノード集合の最初のノードに対して ID が生成されます。省略すると、現在のコンテキストノードが使用されます。
 
 ### 返値
 
-生成された ID を含む文字列。
+生成された ID を含む文字列です。
 
 ## 解説
 
@@ -31,7 +31,7 @@ generate-id( [node-set] )
 
 ## 仕様書
 
-[XSLT 1.0 12.4](https://www.w3.org/TR/1999/REC-xslt-19991116/#function-generate-id)
+[XSLT 1.0 12.4](https://www.w3.org/TR/xslt-10/#function-generate-id)<sup>(英語)</sup>
 
 ## Gecko の対応
 

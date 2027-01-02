@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`srclang`** de l'interface {{DOMxRef("HTMLTrackElement")}} reflète la valeur de l'attribut [`srclang`](/fr/docs/Web/HTML/Reference/Elements/track#srclang) de l'élément HTML {{HTMLElement("track")}}, ou la chaîne vide si elle n'est pas définie.
+La propriété **`srclang`** de l'interface {{DOMxRef("HTMLTrackElement")}} reflète la valeur de l'attribut [`srclang`](/fr/docs/Web/HTML/Reference/Elements/track#srclang) de l'élément HTML {{HTMLElement("track")}}, ou la chaîne de caractères vide si elle n'est pas définie.
 
 L'attribut `srclang` est une {{Glossary("BCP 47 language tag", "étiquette de langue BCP 47")}} indiquant la langue des données de la piste de texte.
 

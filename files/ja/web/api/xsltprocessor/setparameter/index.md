@@ -3,10 +3,10 @@ title: "XSLTProcessor: setParameter() メソッド"
 short-title: setParameter()
 slug: Web/API/XSLTProcessor/setParameter
 l10n:
-  sourceCommit: ed8b0abcd17844e033c2af350e7d2b314ca56ac4
+  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
 ---
 
-{{APIRef("XSLT")}}
+{{APIRef("DOM")}}{{deprecated_inline}}
 
 `setParameter()` は {{domxref("XSLTProcessor")}} インターフェイスのメソッドで、このプロセッサーでインポートされたスタイルシート内の引数（`<xsl:param>`）の値を設定します。
 
@@ -82,10 +82,10 @@ xsltProcessor.importStylesheet(xsltDoc);
 xsltProcessor.setParameter(null, "showItems", "yes");
 xsltProcessor.setParameter(null, "highlightColor", "lightblue");
 
-// Perform the transformation from XML to HTML
+// XML から HTML への変換を実行
 const resultFragment = xsltProcessor.transformToFragment(xmlDoc, document);
 
-// Display the transformed result in the page
+// ページに変換結果を表示
 document.getElementById("result").appendChild(resultFragment);
 ```
 

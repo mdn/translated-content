@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 4b5b3e16c8260a429db07dd54420ae40794b96c2
 ---
 
-{{APIRef("Visual Viewport")}}
+{{APIRef("CSSOM view API")}}
 
 **`scrollend`** は {{domxref("VisualViewport")}} インターフェイスのイベントで、視覚的ビューポートのスクロール操作が終了したときに発行されます。これにより、スクロール操作が完了したときに要素を更新することができます。例えば、 {{domxref("VisualViewport/resize_event", "resize")}} イベントと {{domxref("VisualViewport/scroll_event", "scroll")}} イベントを使用して、ピンチズームやスクロールが行われる際に要素が視覚的ビューポートに固定されるようにし、`scrollend` を使用してスクロールが終了したときに新しいコンテンツで要素を更新することができます。
 

@@ -62,7 +62,7 @@ L'acheminement est le processus d'envoi de requêtes successives, sur la même c
 
 Tous les types de requêtes HTTP ne peuvent pas être acheminés&nbsp;: seules les méthodes {{Glossary("idempotent", "idempotentes")}}, c'est-à-dire {{HTTPMethod("GET")}}, {{HTTPMethod("HEAD")}}, {{HTTPMethod("OPTIONS")}}, {{HTTPMethod("TRACE")}}, {{HTTPMethod("PUT")}} et {{HTTPMethod("DELETE")}}, peuvent être rejouées en toute sécurité. En cas d'échec, le contenu du pipeline peut être répété.
 
-Aujourd'hui, tous les mandataires et serveurs compatibles HTTP/1.1 devraient prendre en charge l'acheminement, bien que beaucoup aient des limitations en pratique&nbsp;: une raison importante pour laquelle aucun navigateur moderne n'active cette fonctionnalité par défaut.
+Aujourd'hui, tous les mandataires et serveurs compatibles HTTP/1.1 doivent prendre en charge l'acheminement, bien que beaucoup aient des limitations en pratique&nbsp;: une raison importante pour laquelle aucun navigateur moderne n'active cette fonctionnalité par défaut.
 
 ## Fractionnement de domaine
 
@@ -71,7 +71,7 @@ Aujourd'hui, tous les mandataires et serveurs compatibles HTTP/1.1 devraient pre
 
 Comme une connexion HTTP/1.x sérialise les requêtes, même sans aucun ordre, elle ne peut pas être optimale sans une bande passante disponible suffisamment grande. Comme solution, les navigateurs ouvrent plusieurs connexions vers chaque domaine, envoyant des requêtes en parallèle. Par défaut, il y avait autrefois 2 à 3 connexions, mais cela a maintenant augmenté à une utilisation plus courante de 6 connexions parallèles. Il y a un risque de déclencher la protection {{Glossary("Denial of Service", "DoS")}} côté serveur si l'on tente de dépasser ce nombre.
 
-Si le serveur souhaite une réponse plus rapide du site Web ou de l'application, il est possible pour le serveur de forcer l'ouverture de plus de connexions. Par exemple, au lieu d'avoir toutes les ressources sur le même domaine, disons `www.example.com`, il pourrait les répartir sur plusieurs domaines, `www1.example.com`, `www2.example.com`, `www3.example.com`. Chacun de ces domaines résout vers le _même_ serveur, et le navigateur Web ouvre 6 connexions vers chacun (dans notre exemple, augmentant les connexions à 18). Cette technique s'appelle le _fractionnement de domaine_.
+Si le serveur souhaite une réponse plus rapide du site Web ou de l'application, il est possible pour le serveur de forcer l'ouverture de plus de connexions. Par exemple, au lieu d'avoir toutes les ressources sur le même domaine, disons `www.example.com`, il peut les répartir sur plusieurs domaines, `www1.example.com`, `www2.example.com`, `www3.example.com`. Chacun de ces domaines résout vers le _même_ serveur, et le navigateur Web ouvre 6 connexions vers chacun (dans notre exemple, augmentant les connexions à 18). Cette technique s'appelle le _fractionnement de domaine_.
 
 ![Sans fractionnement de domaine, un client demande six images à partir d'un domaine avec un maximum de deux requêtes en parallèle. Avec le fractionnement de domaine, les images sont disponibles à partir de deux domaines et le client peut exécuter quatre requêtes en parallèle, téléchargeant les images en moins de temps.](httpsharding.png)
 

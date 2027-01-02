@@ -2,10 +2,8 @@
 title: Transport du dictionnaire de compression
 slug: Web/HTTP/Guides/Compression_dictionary_transport
 l10n:
-  sourceCommit: 57d3803b2ba01a8ac6cf51e796d6871e4e411ff1
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
-
-{{SeeCompatTable}}
 
 Le **Transport du dictionnaire de compression** est un moyen d'utiliser un dictionnaire de compression partagé pour réduire considérablement la taille des réponses HTTP.
 

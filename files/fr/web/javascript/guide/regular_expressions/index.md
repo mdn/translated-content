@@ -2,7 +2,7 @@
 title: Expressions rationnelles
 slug: Web/JavaScript/Guide/Regular_expressions
 l10n:
-  sourceCommit: a7acf4c7a38f1df8f5d0dee1f17672968ac979d5
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Representing_dates_times", "Web/JavaScript/Guide/Indexed_collections")}}
@@ -20,7 +20,8 @@ Il est possible de construire une expression rationnelle de deux façons&nbsp;:
   const re = /ab+c/;
   ```
 
-  Lorsque les littéraux d'expression rationnelle sont utilisés, l'expression est compilée lors du chargement du script. Il est préférable d'utiliser cette méthode lorsque l'expression rationnelle reste constante, afin d'avoir de meilleurs performances.
+  La syntaxe d'un littéral d'expression rationnelle est vérifiée lors de l'analyse du script.
+  Si l'expression rationnelle reste constante, cette forme est plus concise et statiquement analysable.
 
 - Ou en appelant le constructeur de l'objet {{JSxRef("RegExp")}}, par exemple&nbsp;:
 
@@ -28,14 +29,12 @@ Il est possible de construire une expression rationnelle de deux façons&nbsp;:
   const re = new RegExp("ab+c");
   ```
 
-  L'utilisation de la fonction constructeur permet la compilation de l'expression rationnelle lors de l'exécution.
-  Utilisez la fonction constructeur lorsque vous savez que le motif de l'expression rationnelle est variable, ou si vous ne connaissez pas le motif et que vous l'obtenez d'une autre source, comme une saisie utilisateur·ice.
+  Le constructeur vérifie le motif lorsqu'il est appelé.
+  Utilisez la fonction constructeur lorsque le motif dépend d'une source de données externe, comme une saisie utilisateur·ice, et ne peut donc pas être écrit explicitement dans le code source.
 
 ## Écrire un motif d'expression rationnelle
 
 Un motif d'expression rationnelle est composé de caractères simples (comme `/abc/`), ou d'une combinaison de caractères simples et spéciaux (comme `/ab*c/` ou `/Chapitre (\d+)\.\d*/`).
-Le dernier exemple inclut des parenthèses, qui sont utilisées comme dispositif de mémoire.
-La correspondance effectuée avec cette partie du motif est mémorisée pour une utilisation ultérieure, comme décrit dans [Utiliser les groupes](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences#utiliser_les_groupes).
 
 ### Utiliser des motifs simples
 
@@ -43,6 +42,9 @@ Les motifs simples sont construits à partir de caractères pour lesquels on sou
 Une telle correspondance réussit dans les chaînes de caractères `"Salut, sais-tu où est ton arc ?" ` et `"Ils proviennent de procédés de fabrication archaïques."`.
 Dans les deux cas, la correspondance se fait avec la sous-chaîne de caractères `"arc"`.
 Il n'y a pas de correspondance dans la chaîne de caractères `"Ce nectar coûte cher"`, car bien qu'elle contienne la sous-chaîne de caractères `"ar c"`, elle ne contient pas la sous-chaîne de caractères exacte `"arc"`.
+
+> [!NOTE]
+> La plupart du temps, le code qui utilise des motifs d'expression rationnelle simples peut être converti pour utiliser des méthodes de chaîne de caractères à la place, comme {{JSxRef("String.prototype.includes()")}} ou {{JSxRef("String.prototype.startsWith()")}}. Ces méthodes prennent directement des chaînes de caractères, vous n'avez donc pas à vous soucier de [l'échappement](#échappement) des caractères spéciaux.
 
 ### Utiliser des caractères spéciaux
 
@@ -53,7 +55,7 @@ Dans la chaîne de caractères `"cbbabbbbcdebc"`, ce motif correspond à la sous
 Les pages suivantes fournissent des listes des différents caractères spéciaux qui entrent dans chaque catégorie, ainsi que des descriptions et des exemples.
 
 - Le guide [des assertions](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)
-  - : Les assertions comprennent les limites, qui indiquent le début et la fin des lignes et des mots, ainsi que d'autres motifs qui indiquent qu'une correspondance est possible, notamment les assertions avant, arrière et conditionnelles.
+  - : Les assertions comprennent les limites, qui indiquent le début et la fin des entrées, des lignes et des mots, ainsi que les assertions avant et arrière, qui vérifient le texte environnant.
 - Guide des [classes de caractères](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes)
   - : Distinguent différents types de caractères, par exemple les lettres et les chiffres.
 - Guide des [groupes et rétro-références](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
@@ -61,7 +63,7 @@ Les pages suivantes fournissent des listes des différents caractères spéciaux
 - Guide des [quantificateurs](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)
   - : Indiquent le nombre de caractères ou d'expressions à faire correspondre.
 
-Pour consulter dans un seul tableau tous les caractères spéciaux utilisables dans les expressions rationnelles, reportez-vous au tableau suivant&nbsp;:
+Le tableau suivant résume la syntaxe couverte par chaque guide&nbsp;:
 
 <table class="standard-table">
   <caption>
@@ -150,21 +152,16 @@ Pour rechercher littéralement un caractère spécial, comme `"*"`, échappez-le
 > [!NOTE]
 > Pour faire correspondre un caractère spécial, vous pouvez souvent l'encadrer dans une [classe de caractères](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) au lieu de l'échapper, par exemple `/a[*]b/`.
 
-De même, si vous écrivez un littéral d'expression rationnelle et devez faire correspondre une barre oblique (`/`), échappez-la (sinon, elle termine le motif).
+De même, si vous écrivez un littéral d'expression rationnelle et devez faire correspondre une barre oblique (`/`) en dehors d'une classe de caractères, échappez-la (sinon, elle termine le motif).
 Pour rechercher la chaîne de caractères `"/example"` suivie d'une ou plusieurs lettres, utilisez `/\/example\/[a-z]+/i` — les barres obliques inverses devant les barres obliques les rendent littérales.
 
 Pour faire correspondre une barre oblique inverse littérale, vous devez échapper la barre oblique inverse.
-Par exemple, pour faire correspondre la chaîne de caractères «&nbsp;C:\\&nbsp;» où «&nbsp;C:&nbsp;» peut être n'importe quelle lettre, vous utilisez `/[A-Z]:\\/` — la première barre oblique inverse échappe celle qui suit, donc l'expression recherche une seule barre oblique inverse littérale.
+Par exemple, pour faire correspondre la chaîne de caractères «&nbsp;C:\\&nbsp;» où «&nbsp;C:&nbsp;» peut être n'importe quelle lettre ASCII majuscule, vous utilisez `/[A-Z]:\\/` — la première barre oblique inverse échappe celle qui suit, donc l'expression recherche une seule barre oblique inverse littérale.
 
 Si vous utilisez le constructeur `RegExp` avec un littéral de chaîne de caractères, rappelez-vous que la barre oblique inverse est un caractère d'échappement dans les littéraux de chaîne de caractères, donc pour l'utiliser dans l'expression rationnelle, vous devez l'échapper au niveau du littéral de chaîne de caractères.
 `/a\*b/` et `new RegExp("a\\*b")` créent la même expression, qui recherche «&nbsp;a&nbsp;» suivi d'un «&nbsp;\*&nbsp;» littéral suivi de «&nbsp;b&nbsp;».
 
-La fonction {{JSxRef("RegExp.escape()")}} retourne une nouvelle chaîne de caractères où tous les caractères spéciaux de la syntaxe d'expressions rationnelles sont échappés. Cela vous permet de faire `new RegExp(RegExp.escape("a*b"))` pour créer une expression rationnelle qui correspond uniquement à la chaîne de caractères `"a*b"`.
-
-### Utiliser les parenthèses
-
-Les parenthèses autour de n'importe quelle partie du motif d'expression rationnelle font que cette partie de la sous-chaîne de caractères correspondante est mémorisée.
-Une fois mémorisée, la sous-chaîne de caractères peut être rappelée pour une autre utilisation. Voir [les groupes et les rétro-références](/fr/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences#utiliser_les_groupes) pour plus de détails.
+La fonction {{JSxRef("RegExp.escape()")}} retourne une nouvelle chaîne de caractères où tous les caractères spéciaux de la syntaxe d'expressions rationnelles sont échappés. Cela vous permet de faire `new RegExp(RegExp.escape("a*b"))` pour créer une expression rationnelle qui correspond à la sous-chaîne de caractères littérale `"a*b"`.
 
 ## Utiliser les expressions rationnelles en JavaScript
 
@@ -181,8 +178,8 @@ Les expressions rationnelles s'utilisent avec les méthodes {{JSxRef("RegExp/tes
 | {{JSxRef("String/replaceAll", "replaceAll()")}} | Effectue une recherche de toutes les occurrences dans une chaîne de caractères et remplace les sous-chaînes de caractères trouvées par une sous-chaîne de caractères de remplacement. |
 | {{JSxRef("String/split", "split()")}}           | Utilise une expression rationnelle ou une chaîne de caractères fixe pour diviser une chaîne de caractères en un tableau de sous-chaînes de caractères.                                |
 
-Pour vérifier si un motif correspond à une chaîne de caractères, utilisez les méthodes `test()` ou `search()`&nbsp;; pour obtenir davantage d'informations (au prix d'une exécution plus lente), utilisez les méthodes `exec()` ou `match()`.
-Lorsque la correspondance réussit, `exec()` et `match()` retournent un tableau et mettent à jour les propriétés de l'objet d'expression rationnelle associé ainsi que celles de l'objet prédéfini `RegExp`.
+Lorsque vous voulez savoir si un motif est trouvé dans une chaîne de caractères, utilisez `test()`. Pour trouver sa position, utilisez `search()`. Pour le texte correspondant, utilisez `exec()` ou `match()`.
+Si la correspondance réussit, `exec()` et `match()` retournent un tableau et peuvent mettre à jour les [propriétés statiques héritées de `RegExp`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp#propriétés_statiques).
 Lorsque la correspondance échoue, `exec()` retourne `null` (qui est converti en `false`).
 
 Dans l'exemple suivant, le script utilise la méthode `exec()` pour trouver une correspondance dans une chaîne de caractères.
@@ -249,9 +246,7 @@ Avec ces scripts, la correspondance réussit, retourne le tableau et met à jour
     <tr>
       <td rowspan="2"><code>monRegex</code></td>
       <td><code>lastIndex</code></td>
-      <td>L'index à partir duquel commencer la correspondance suivante.
-        (Cette propriété n'est définie que si l'expression rationnelle utilise l'option g, décrite dans
-        <a href="#recherche_avancée_avec_indicateurs">Recherche avancée avec des indicateurs</a>.)
+      <td>L'index à partir duquel commencer la correspondance suivante. La méthode <code>exec()</code> met à jour cette propriété uniquement si l'expression rationnelle utilise l'indicateur <code>g</code> ou <code>y</code>, décrit dans <a href="#recherche_avancée_avec_indicateurs">Recherche avancée avec indicateurs</a>.
       </td>
       <td><code>5</code></td>
     </tr>
@@ -265,7 +260,7 @@ Avec ces scripts, la correspondance réussit, retourne le tableau et met à jour
   </tbody>
 </table>
 
-Comme le montre la deuxième forme de cet exemple, vous pouvez utiliser une expression rationnelle créée à l'aide d'une déclaration d'objet sans l'affecter à une variable.
+Comme le montre la deuxième forme de cet exemple, vous pouvez utiliser un littéral d'expression rationnelle sans l'affecter à une variable.
 Dans ce cas, cependant, chaque occurrence correspond à une nouvelle expression rationnelle.
 C'est pourquoi, si vous utilisez cette forme sans l'affecter à une variable, vous ne pouvez pas accéder par la suite aux propriétés de cette expression rationnelle.
 Par exemple, supposons que vous ayez le script suivant&nbsp;:
@@ -288,12 +283,12 @@ console.log(`La valeur de lastIndex est ${/d(b+)d/g.lastIndex}`);
 ```
 
 Les occurrences de `/d(b+)d/g` dans les deux instructions correspondent à des objets d'expression rationnelle différents et possèdent donc des valeurs différentes pour leur propriété `lastIndex`.
-Pour accéder aux propriétés d'une expression rationnelle créée avec un initialiseur d'objet, affectez-la d'abord à une variable.
+Si vous devez accéder aux propriétés de la même expression rationnelle plus tard, vous devez d'abord l'affecter à une variable.
 
 ### Recherche avancée avec indicateurs
 
 Les expressions rationnelles acceptent des indicateurs facultatifs qui activent notamment la recherche globale et la recherche sans distinction de casse.
-Vous pouvez utiliser ces indicateurs séparément ou ensemble dans n'importe quel ordre, et ils font partie intégrante de l'expression rationnelle.
+Chaque indicateur peut apparaître une seule fois, dans n'importe quel ordre. Les indicateurs `u` et `v` sont mutuellement exclusifs.
 
 | Indicateur | Description                                                                                                            | Propriété correspondante                        |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
@@ -320,7 +315,7 @@ const re = new RegExp("pattern", "flags");
 
 Notez que les indicateurs font partie intégrante d'une expression rationnelle. Vous ne pouvez pas les ajouter ni les retirer ultérieurement.
 
-Par exemple, `re = /\w+\s/g` crée une expression rationnelle qui recherche un ou plusieurs caractères suivis d'une espace dans toute la chaîne de caractères.
+Par exemple, `re = /\w+\s/g` crée une expression rationnelle qui recherche un ou plusieurs caractères de mot suivis d'un caractère d'espacement, et elle recherche cette combinaison dans toute la chaîne de caractères.
 
 ```js
 const re = /\w+\s/g;
@@ -372,10 +367,10 @@ console.log(str.match(re)); // ["fee ", "fi ", "fo "]
 
 #### Utiliser les expressions rationnelles Unicode
 
-L'indicateur `u` est utilisé pour créer des expressions rationnelles «&nbsp;unicode&nbsp;»&nbsp;; c'est-à-dire des expressions rationnelles qui prennent en charge la correspondance avec du texte unicode. Une fonctionnalité importante activée en mode unicode est celle des [échappements de propriétés Unicode](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape). Par exemple, l'expression rationnelle suivante peut être utilisée pour correspondre à un «&nbsp;mot&nbsp;» unicode arbitraire&nbsp;:
+Les indicateurs `u` et `v` activent le mode compatible Unicode, qui traite l'entrée comme une séquence de points de code Unicode. Dans ce mode, vous pouvez utiliser les [échappements de propriétés Unicode](/fr/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape). Par exemple, l'expression rationnelle suivante peut être utilisée pour correspondre à un «&nbsp;mot&nbsp;» Unicode arbitraire&nbsp;:
 
 ```js
-/\p{L}*/u;
+/\p{L}+/u;
 ```
 
 Les expressions rationnelles Unicode ont également un comportement d'exécution différent. La propriété [`RegExp.prototype.unicode`](/fr/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) fournit davantage d'explications à ce sujet.

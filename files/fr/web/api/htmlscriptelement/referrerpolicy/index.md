@@ -32,11 +32,11 @@ Une chaîne de caractères&nbsp;; l'une des suivantes&nbsp;:
   - : Envoie une URL complète lors d'une requête de même origine ou inter-origines. Cette politique divulgue les origines et les chemins des ressources protégées par TLS vers des origines non sécurisées. Considérez attentivement l'impact de ce paramètre.
 
 > [!NOTE]
-> Une valeur de chaîne vide (`""`) est à la fois la valeur par défaut et la valeur de repli si `referrerpolicy` n'est pas pris en charge. Si
+> Une valeur de chaîne de caractères vide (`""`) est à la fois la valeur par défaut et la valeur de repli si `referrerpolicy` n'est pas pris en charge. Si
 > `referrerpolicy` n'est pas explicitement défini sur l'élément
 > `<script>`, il adopte une politique de référent de niveau supérieur,
 > c'est-à-dire celle définie sur l'ensemble du document ou du domaine. Si une politique de niveau supérieur n'est pas
-> disponible, la chaîne vide est traitée comme équivalente à
+> disponible, la chaîne de caractères vide est traitée comme équivalente à
 > `no-referrer-when-downgrade`.
 
 ## Exemples

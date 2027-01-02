@@ -3,7 +3,7 @@ title: Constructeur Temporal.PlainYearMonth()
 short-title: Temporal.PlainYearMonth()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/PlainYearMonth/PlainYearMonth
 l10n:
-  sourceCommit: 76c2e04d720aa8260ba7d75788ed96776aac35c6
+  sourceCommit: c44f591049bc129b356acb0a9ce281974c035113
 ---
 
 Le constructeur **`Temporal.PlainYearMonth()`** crée des objets {{JSxRef("Temporal.PlainYearMonth")}}.

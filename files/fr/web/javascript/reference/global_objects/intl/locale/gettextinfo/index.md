@@ -3,7 +3,7 @@ title: "Intl.Locale : méthode getTextInfo()"
 short-title: getTextInfo()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/getTextInfo
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
 ---
 
 La méthode **`getTextInfo()`** des instances de {{JSxRef("Intl.Locale")}} retourne le sens d'écriture des caractères comme `ltr` (pour gauche à droite) ou `rtl` (pour droite à gauche) pour la locale.
@@ -26,7 +26,7 @@ Aucun.
 Un objet représentant les informations de composition de texte associées aux données de la locale définies dans [les éléments de disposition UTS 35 <sup>(angl.)</sup>](https://www.unicode.org/reports/tr35/tr35-general.html#Layout_Elements). Il possède les propriétés suivantes&nbsp;:
 
 - `direction`
-  - : Une chaîne de caractères indiquant la direction du texte pour la locale. Peut être soit `"ltr"` (de gauche à droite) soit `"rtl"` (de droite à gauche).
+  - : Une chaîne de caractères indiquant la direction du texte pour la locale, déterminée à partir de son script (en utilisant la [sous-balise probable](/fr/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/maximize) si elle n'est pas définie explicitement). Peut être soit `"ltr"` (de gauche à droite), `"rtl"` (de droite à gauche), ou `undefined` si l'information ne peut pas être déterminée.
 
 ## Exemples
 

@@ -5,7 +5,7 @@ l10n:
   sourceCommit: d76defab4ca13261e9de81ae1df125345f847b0a
 ---
 
-{{APIRef("CSS Typed Object Model API")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`value`** は {{domxref("CSSKeywordValue")}} インターフェイスのプロパティで、 `CSSKeywordValue` の値を取得または設定します。
 

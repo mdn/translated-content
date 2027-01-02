@@ -6,7 +6,7 @@ l10n:
   sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
 ---
 
-{{APIRef("DOM XPath")}}
+{{APIRef("DOM")}}
 
 **`stringValue`** は {{domxref("XPathResult")}} インターフェイスの読み取り専用プロパティで、 {{domxref("XPathResult.resultType")}} が `STRING_TYPE` である結果の文字列値を返します。
 
@@ -20,7 +20,7 @@ l10n:
 
 #### TYPE_ERR
 
-{{domxref("XPathResult.resultType")}} が `STRING_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("XPathException")}} が発生します。
+{{domxref("XPathResult.resultType")}} が `STRING_TYPE` でない場合、 `TYPE_ERR` 型の {{domxref("DOMException")}} が発生します。
 
 ## 例
 

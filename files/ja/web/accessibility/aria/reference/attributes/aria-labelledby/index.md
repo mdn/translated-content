@@ -1,9 +1,9 @@
 ---
-title: aria-labelledby
+title: "ARIA: aria-labelledby 属性"
+short-title: aria-labelledby
 slug: Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby
-original_slug: Web/Accessibility/ARIA/Attributes/aria-labelledby
 l10n:
-  sourceCommit: 570a1b34461e2a95f0bc943b3fc15aba241813a7
+  sourceCommit: c9f3d85f24d7839c9fe36a68d8042d088d906147
 ---
 
 `aria-labelledby` 属性は、適用される要素のラベル付けを行う要素（複数可）を識別します。
@@ -18,12 +18,12 @@ l10n:
 
 アクセシブル名を作成するために参照できるコンテンツがない場合は、代わりに [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) 属性を使用してください。
 
-`aria-labelledby` の目的は `aria-label` と同じです。これはユーザーに対して、インタラクティブ要素に対して認識可能でアクセシブル名を提供します。要素に両方の属性が設定されている場合、 `aria-labelledby` が使用されます。 `aria-labelledby` は `aria-label` や {{HTMLElement('label')}}、要素の内部テキストなど、アクセシブル名を提供する他のすべてのメソッドよりも優先されます。
+`aria-labelledby` の目的は `aria-label` と同じです。これはユーザーに対して、インタラクティブ要素に対して認識可能でアクセシブル名を提供します。要素に両方の属性が設定されている場合、 `aria-labelledby` が使用されます。 `aria-labelledby` は {{HTMLElement('label')}} や要素の内部テキストなど、アクセシブル名を提供する他の多くのメソッドより優先されます。ただし、アクセシブル名を設定する上で {{domxref("Element.ariaLabelledByElements")}} が最優先になります。
 
 `aria-labelledby` および [`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) 属性は、どちらも代替テキストを計算するために他の要素を参照します。 `aria-labelledby` は要素にアクセシブル名を提供する短いテキストを参照します。 `aria-describedby` は説明を提供する詳しいコンテンツを参照するために使用します。インタラクティブ要素のアクセシブル名に適切な短いラベル付けを提供する要素が DOM にない場合、 `aria-label` を使用してインタラクティブ要素のアクセシブル名を定義します。
 
 > [!NOTE]
-> アメリカ英語では、この属性は "labeledby" と綴られるとみなされますが、 "labelledby" という綴りが確立されており、アクセシビリティ API で使用されています。
+> アメリカ英語では "labeled" は "l" が 1 つで綴られますが、 "labelledby" という綴りが確立されており、アクセシビリティ API で使用されています。
 
 次の例では `aria-labelledby` を用いて、兄弟要素のテキストコンテンツを使用してチェックボックス入力にアクセシブル名を提供しています。
 
@@ -35,6 +35,10 @@ l10n:
   aria-labelledby="tac"></span>
 <span id="tac">利用規約に同意します。</span>
 ```
+
+> [!NOTE]
+> {{htmlelement("span")}} 要素にはデフォルトで [`generic` ロール](/ja/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role)が付いており、アクセシブル名を提供できるロールも指定しない限り、 `aria-labelledby` を使用できません。
+> この例では `role="checkbox"` を指定しています。
 
 この状況では `aria-labelledby` を使用することは、 HTML の {{HTMLElement('label')}} 要素を `for` 属性で使用することに似ていますが、大きく異なる点があることに注意してください。 `aria-labelledby` 属性はアクセシブル名を定義するだけです。この属性は `<label>` の他の機能、例えばラベル付け要素をクリックすると関連付けられた入力が有効になるといった機能を提供しません。これは JavaScript で追加する必要があります。
 
@@ -50,14 +54,14 @@ l10n:
 
 ### 利点（と欠点）
 
-1. `aria-labelledby` プロパティは、ブラウザーがアクセシブル名を計算する際に最も優先されるプロパティです。このプロパティは、 `aria-label` や他の名前付け属性、要素のコンテンツなど、要素に名前を付ける他のメソッドよりも優先されることに注意してください。
+1. `aria-labelledby` プロパティは、ブラウザーがアクセシブル名を計算する際にほとんどのメソッドより優先されます。このプロパティは、 `aria-label` や要素のコンテンツなど、要素に名前を付ける他のメソッドより優先されることに注意してください。
 
    ```html
    <button aria-label="Blue" aria-labelledby="color">Red</button>
    <span id="color">Yellow</span>
    ```
 
-   この例では、アクセシブル名は "Yellow "です。
+   この例では、アクセシブル名は "Yellow" です。
 
 2. `aria-labelledby` プロパティは、値としてスペース区切りの id 参照リストを取ります。これは、複数の要素を単一のアクセシブル名にまとめることができることを示しています。自分自身で要素を参照するために、要素自身の [`id`](/ja/docs/Web/HTML/Reference/Global_attributes/id) を含めることができます。
 
@@ -88,6 +92,15 @@ l10n:
 
 - ID reference list
   - : 現在の要素をラベル付けする要素を参照する、 1 つ以上の ID 値を空白で区切ったリスト。
+
+## 関連するインターフェイス
+
+- {{domxref("Element.ariaLabelledByElements")}}
+  - : `ariaLabelledByElements` プロパティは各要素のインターフェイスに属します。
+    値は、`aria-labelledby` 属性内の `id` 参照を反映する {{domxref("Element")}} のサブクラスの配列です（[いくつかの注意事項あり](/ja/docs/Web/API/Document_Object_Model/Reflected_attributes#反映された要素の参照)）。
+- {{domxref("ElementInternals.ariaLabelledByElements")}}
+  - : `ariaLabelledByElements` プロパティは各カスタム要素のインターフェイスに属します。
+    値は、`aria-labelledby` 属性内の `id` 参照を反映する {{domxref("Element")}} のサブクラスの配列です（[いくつかの注意事項あり](/ja/docs/Web/API/Document_Object_Model/Reflected_attributes#反映された要素の参照)）。
 
 ## 関連付けられたロール
 
@@ -122,8 +135,3 @@ l10n:
 - HTML の {{HTMLElement('caption')}} 要素
 - [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
 - [`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby)
-
-<section id="Quick_links">
-<strong><a href="/ja/docs/Web/Accessibility/ARIA/Reference/Attributes">WAI-ARIA states and properties</a></strong>
-{{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/aria/Attributes")}}
-</section>

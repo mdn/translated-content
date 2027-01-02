@@ -2,7 +2,7 @@
 title: Expression async function*
 slug: Web/JavaScript/Reference/Operators/async_function*
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
 Les mots-clés **`async function*`** peuvent être utilisés pour définir une fonction génératrice asynchrone au sein d'une expression.
@@ -62,6 +62,10 @@ async function* name(param0, param1, /* …, */ paramN) {
   - : Le nom d'un paramètre formel pour la fonction. Pour la syntaxe des paramètres, voir la [référence sur les fonctions](/fr/docs/Web/JavaScript/Guide/Functions#paramètres_de_fonction).
 - `statements` {{Optional_Inline}}
   - : Les instructions qui composent le corps de la fonction.
+
+### Valeur de retour
+
+Un objet {{JSxRef("AsyncGeneratorFunction")}}.
 
 ## Description
 

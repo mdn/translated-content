@@ -3,12 +3,12 @@ title: "WorkerGlobalScope: performance プロパティ"
 short-title: performance
 slug: Web/API/WorkerGlobalScope/performance
 l10n:
-  sourceCommit: 54962bbd1d367115cfd01b4e1ba6b552e8b68eb7
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef("Performance API")}}
+{{APIRef("Performance API")}}{{AvailableInWorkers("worker")}}
 
-**`performance`** は {{domxref("WorkerGlobalScope")}} インターフェイスのプロパティで、ワーカーのスコープで実行するコードのパフォーマンス情報を収集するために使用することができる {{domxref("Performance")}} オブジェクトを返します。
+**`performance`** は {{domxref("WorkerGlobalScope")}} インターフェイスの読み取り専用プロパティで、ワーカーのスコープで実行するコードのパフォーマンス情報を収集するために使用することができる {{domxref("Performance")}} オブジェクトを返します。
 
 パフォーマンス項目はコンテキスト単位です。ワーカースレッドでマークを作成した場合、メインスレッドや他のワーカーには表示されません。
 

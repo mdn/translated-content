@@ -1,11 +1,12 @@
 ---
-title: mask
+title: "`mask` プロパティ"
+short-title: mask
 slug: Web/CSS/Reference/Properties/mask
 l10n:
-  sourceCommit: 7b291dab974ec1ceb97c83f45ce76c3afada2e63
+  sourceCommit: 3f221b9845703eb21db70cdc321f843d5c1c072b
 ---
 
-**`mask`** は [CSS](/ja/docs/Web/CSS) の[一括指定プロパティ](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)で、画像の指定した領域をマスクまたはクリップして、要素を（部分的にまたは完全に）非表示にします。これは、すべての `mask-*` プロパティの一括指定です。このプロパティは、カンマで区切られた 1 つ以上の値を受け入れ、各値は `<mask-layer>` に対応します。
+**`mask`** は [CSS](/ja/docs/Web/CSS) の[一括指定](/ja/docs/Web/CSS/Guides/Cascade/Shorthand_properties)プロパティで、画像の指定した領域をマスクまたはクリップして、要素を（部分的または完全に）非表示にします。これは、すべての `mask-*` プロパティの一括指定です。このプロパティは、カンマで区切られた 1 つ以上の値を受け入れ、各値は `<mask-layer>` に対応します。
 
 ## 構成要素のプロパティ
 
@@ -19,6 +20,17 @@ l10n:
 - {{cssxref("mask-position")}}
 - {{cssxref("mask-repeat")}}
 - {{cssxref("mask-size")}}
+
+### リセットのみのサブプロパティ
+
+このプロパティは、以下の CSS プロパティを初期値にリセットします。
+
+- {{cssxref("mask-border-mode")}}
+- {{cssxref("mask-border-outset")}}
+- {{cssxref("mask-border-repeat")}}
+- {{cssxref("mask-border-slice")}}
+- {{cssxref("mask-border-source")}}
+- {{cssxref("mask-border-width")}}
 
 ## 構文
 
@@ -66,7 +78,7 @@ mask: unset;
     - `<repeat-style>`
       - : マスク画像の反復を設定します。 {{cssxref("mask-repeat")}} を参照してください。
     - `<geometry-box>`
-      - : `<geometry-box>` 値が 1 つのみが与えられた場合は、{{cssxref("mask-origin")}} と {{cssxref("mask-clip")}} の両方が設定されます。2 つの `<geometry-box>` 値が存在する場合、1 つ目の値は `mask-origin` を設定し、2 つ目の値は `mask-clip` を設定します。
+      - : `<geometry-box>` 値が 1 つだけ指定された場合は、{{cssxref("mask-origin")}} と {{cssxref("mask-clip")}} の両方が設定されます。2 つの `<geometry-box>` 値がある場合、1 つ目の値は `mask-origin` を設定し、2 つ目の値は `mask-clip` を設定します。
     - `<geometry-box> | no-clip`
       - : マスク画像の影響を受ける範囲を設定します。 {{cssxref("mask-clip")}} を参照してください。
     - `<compositing-operator>`
@@ -76,7 +88,7 @@ mask: unset;
 
 `mask` 一括指定プロパティは、それが適用される要素の一部またはすべてを非表示にします。非表示、表示、または部分的に表示される要素の部分は、マスクの不透明（マスクのアルファチャンネル）または明るさ（輝度）によって決まります。アルファマスクでは、マスクの不透明な領域は要素を表示し、透明な領域は要素を非表示にします。輝度マスクでは、マスクの明るい不透明な領域は要素を表示し、暗い領域または透明な領域は要素を非表示にします。
 
-マスクを構成するすべてのプロパティを宣言する必要はありませんが、除外した値は、次の初期値に既定で設定されます。
+マスクを構成するすべてのプロパティを宣言する必要はありませんが、省略した値には、次の初期値がデフォルトで適用されます。
 
 ```css
 mask-image: none;

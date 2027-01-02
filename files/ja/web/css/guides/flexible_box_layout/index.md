@@ -85,7 +85,7 @@ body {
   - : 典型的なフレックスボックスの用途の一般的なデザインパターン。
 - [CSS レイアウト: フレックスボックス](/ja/docs/Learn_web_development/Core/CSS_layout/Flexbox)
   - : フレックスボックスレイアウトを使用してウェブレイアウトを作成する方法を学びます。
-- [フレックスボックスのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_flexbox)
+- [フレックスボックスでのボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment/In_flexbox)
   - : [CSS ボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment)の詳細機能のうち、フレックスボックスに特有のものです。
 - [CSS 隙間の定義](/ja/docs/Web/CSS/Guides/Gaps/Defining_gaps)
   - : グリッド、フレックスボックス、段組みレイアウトにおける隙間の理解と定義、およびパーセント値の解決方法を説明します。

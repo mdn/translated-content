@@ -1,9 +1,9 @@
 ---
-title: "`vector-effect` プロパティ (CSS)"
+title: "`vector-effect` プロパティ"
 short-title: vector-effect
 slug: Web/CSS/Reference/Properties/vector-effect
 l10n:
-  sourceCommit: 071fd0613b1b5728d2d83845ea11512cb615067a
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
 **`vector-effect`** は [CSS](/ja/docs/Web/CSS) のプロパティで、SVG における特定の[座標変換効果](/ja/docs/Web/SVG/Reference/Attribute/transform)を抑制します。これにより、地図のズーム倍率にかかわらず道路の幅が一定に保たれたり、他の座標変換の影響を受けずに図の凡例の位置やサイズを維持したりすることが可能になります。このプロパティは、{{SVGAttr("vector-effect")}} 属性を受け入れる SVG 要素でのみ使用できます。使用された場合、CSS の値は要素の `vector-effect` 属性の値をすべて上書きします。
@@ -11,7 +11,7 @@ l10n:
 ## 構文
 
 ```css
-/* キーワード */
+/* キーワード値 */
 vector-effect: none;
 vector-effect: non-scaling-stroke;
 

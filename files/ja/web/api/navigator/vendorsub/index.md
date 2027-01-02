@@ -3,16 +3,16 @@ title: "Navigator: vendorSub プロパティ"
 short-title: vendorSub
 slug: Web/API/Navigator/vendorSub
 l10n:
-  sourceCommit: ef75c1741b450c2331204be5563ee964ad5f4c48
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{ApiRef}}
+{{APIRef("HTML DOM")}}
 
-**`Navigator.vendorSub`** プロパティの値は、どのブラウザーでも常に空文字列です。
+**`vendorSub`** は {{domxref("Navigator")}} インターフェイスの読み取り専用プロパティで、どのブラウザーでも常に空文字列です。
 
-### 値
+## 値
 
-- 空文字列です。
+空文字列です。
 
 ## 仕様書
 

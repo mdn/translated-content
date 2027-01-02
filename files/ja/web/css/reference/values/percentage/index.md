@@ -1,22 +1,23 @@
 ---
-title: <percentage>
+title: "`<percentage>` データ型"
+short-title: <percentage>
 slug: Web/CSS/Reference/Values/percentage
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-**`<percentage>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、パーセント値による割合を表します。要素の親オブジェクトからの相対的な寸法を定義するためによく使われます。 {{CSSxRef("width")}}、 {{CSSxRef("height")}}, {{CSSxRef("margin")}}, {{CSSxRef("padding")}}、 {{CSSxRef("font-size")}} など、たくさんのプロパティでパーセント値を使うことができます。
+**`<percentage>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、パーセント値による割合を表します。要素の親オブジェクトからの相対的な寸法を定義するためによく使われます。{{CSSxRef("width")}}、{{CSSxRef("height")}}、{{CSSxRef("margin")}}、{{CSSxRef("padding")}}、{{CSSxRef("font-size")}} など、たくさんのプロパティでパーセント値を使うことができます。
 
 > [!NOTE]
-> 継承されるのは計算値だけです。親要素のプロパティでパーセント値が使われても、継承したプロパティではパーセント値ではなく、実数値（{{CSSxRef("&lt;length&gt;")}} 値に向けたピクセル単位の幅など）にのみアクセスできます。
+> 継承されるのは計算値だけです。親要素のプロパティでパーセント値が使われても、継承したプロパティではパーセント値ではなく、実際の値（{{CSSxRef("&lt;length&gt;")}} 値の場合はピクセル単位の幅など）にのみアクセスできます。
 
 ## 構文
 
-`<percentage>` データ型は、 {{CSSxRef("&lt;number&gt;")}} とそれに続くパーセント記号 (`%`) から成ります。任意で、先行して符号 (`+` または `-`) を、負の値が許可されない値であってもすべてのプロパティに付けることができます。他の CSS の数値と同様、記号と数値の間には空白を置きません。
+`<percentage>` データ型は、{{CSSxRef("&lt;number&gt;")}} とそれに続くパーセント記号 (`%`) から成ります。任意で、数値の前に `+` または `-` を 1 つ付けることもできます。ただし、負の値が有効でないプロパティもあります。他の CSS の寸法値と同様、符号と数値の間に空白はありません。
 
 ## 補間
 
-アニメーションをする時、 `<percentage>` データ型は浮動小数点の実数として{{Glossary("interpolation", "補間")}}が行われます。補間の速度は、アニメーションに関連付けられた[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)で定義します。
+アニメーション時、`<percentage>` データ型の値は実数（浮動小数点数）として{{Glossary("interpolation", "補間")}}されます。補間の速度は、アニメーションに関連付けられた[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)で決まります。
 
 ## 例
 
@@ -24,8 +25,8 @@ l10n:
 
 ```html
 <div class="container">
-  <div class="box1">Width: 50%, Left margin: 20%</div>
-  <div class="box2">Width: 30%, Left margin: 60%</div>
+  <div class="box1">幅: 50%、左マージン: 20%</div>
+  <div class="box2">幅: 30%、左マージン: 60%</div>
 </div>
 ```
 
@@ -53,7 +54,7 @@ l10n:
 
 ```html
 <div class="container">
-  <p>Full-size text (18px)</p>
+  <p>標準サイズのテキスト (18px)</p>
   <p><span class="half">50% (9px)</span></p>
   <p><span class="double">200% (36px)</span></p>
 </div>

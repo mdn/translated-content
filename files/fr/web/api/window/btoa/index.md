@@ -82,7 +82,7 @@ new TextDecoder().decode(base64ToBytes("YSDEgCDwkICAIOaWhyDwn6aE")); // "a Ā �
 
 Les fonctions `bytesToBase64` et `base64ToBytes` de la section précédente peuvent être utilisées directement pour convertir entre des chaînes de caractères Base64 et {{JSxRef("Uint8Array")}}.
 
-Pour de meilleures performances, la conversion asynchrone entre des URL de données base64 est possible nativement sur la plateforme web via les API {{DOMxRef("FileReader")}} et [`fetch`](/fr/docs/Web/API/Fetch_API)&nbsp;:
+Pour de meilleures performances, la conversion asynchrone entre des URL de données base64 est possible nativement sur la plateforme web avec les API {{DOMxRef("FileReader")}} et [`fetch`](/fr/docs/Web/API/Fetch_API)&nbsp;:
 
 ```js
 async function bytesToBase64DataUrl(bytes, type = "application/octet-stream") {
@@ -123,4 +123,4 @@ await dataUrlToBytes("data:application/octet-stream;base64,AAEC"); // Uint8Array
 - {{DOMxRef("WorkerGlobalScope.btoa()")}}&nbsp;: la même méthode, mais dans les contextes de worker.
 - La méthode {{DOMxRef("Window.atob()")}}
 - La méthode {{JSxRef("Uint8Array.prototype.toBase64()")}}
-- L'entrée de glossaire {{Glossary("Base64")}}
+- L'entrée du glossaire {{Glossary("Base64")}}

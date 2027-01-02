@@ -1,170 +1,110 @@
 ---
 title: Définir une méthode
 slug: Web/JavaScript/Reference/Functions/Method_definitions
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
 
-Avec ECMAScript 2015 (ES6), il est possible d'utiliser une notation plus courte pour définir des méthodes au sein des littéraux objets. On peut ainsi définir plus rapidement une fonction qui sera utilisée comme méthode.
+La **définition de méthode** est une syntaxe plus courte pour définir une propriété de fonction dans une initialisation d'objet. Elle peut également être utilisée dans les [classes](/fr/docs/Web/JavaScript/Reference/Classes).
 
-{{InteractiveExample("JavaScript Demo: Functions Definitions")}}
+{{InteractiveExample("Démonstration JavaScript&nbsp;: Définitions de méthodes")}}
 
 ```js interactive-example
 const obj = {
-  foo() {
-    return "bar";
+  toto() {
+    return "truc";
   },
 };
 
-console.log(obj.foo());
-// Expected output: "bar"
+console.log(obj.toto());
+// Résultat attendu : "truc"
 ```
 
 ## Syntaxe
 
-```js
-var obj = {
-  property( parameters… ) {},
-  *generator( parameters… ) {},
-  async property( parameters… ) {},
-  async* generator( parameters… ) {},
+```js-nolint
+({
+  property(parameters) {},
+  *generator(parameters) {},
+  async property(parameters) {},
+  async *generator(parameters) {},
 
-  // avec les noms calculés :
-  [property]( parameters… ) {},
-  *[generator]( parameters… ) {},
-  async [property]( parameters… ) {},
-
-  // avec la syntaxe pour les accesseurs
-  // mutateurs :
-  get property() {},
-  set property(value) {}
-};
+  // avec les clés calculées
+  [expression](parameters) {},
+  *[expression](parameters) {},
+  async [expression](parameters) {},
+  async *[expression](parameters) {},
+})
 ```
 
 ## Description
 
-La notation raccourcie est semblable à la syntaxe introduite par ECMAScript 5 pour les [accesseurs](/fr/docs/Web/JavaScript/Reference/Functions/get) et [mutateurs](/fr/docs/Web/JavaScript/Reference/Functions/set).
+La syntaxe raccourcie est similaire aux [accesseurs](/fr/docs/Web/JavaScript/Reference/Functions/get) et [mutateurs](/fr/docs/Web/JavaScript/Reference/Functions/set).
 
-Le code suivant :
+Le code suivant&nbsp;:
 
 ```js
-var obj = {
+const obj = {
   toto: function () {
-    /* du code */
+    // …
   },
   truc: function () {
-    /* du code */
+    // …
   },
 };
 ```
 
-Peut désormais être raccourci en :
+Vous êtes maintenant en mesure de raccourcir cela en&nbsp;:
 
 ```js
-var obj = {
+const obj = {
   toto() {
-    /* du code */
+    // …
   },
   truc() {
-    /* du code */
+    // …
   },
 };
 ```
 
-### Notation raccourcie pour les générateurs
+Les propriétés définies en utilisant cette syntaxe sont des propriétés propres de l'objet créé, et elles sont configurables, énumérables et modifiables, tout comme les propriétés normales.
 
-[Les générateurs](/fr/docs/Web/JavaScript/Reference/Statements/function*) sont des méthodes et peuvent donc être définis en utilisant la notation raccourci. Lorsqu'on les utilise :
+Les propriétés [`function*`](/fr/docs/Web/JavaScript/Reference/Statements/function*), [`async function`](/fr/docs/Web/JavaScript/Reference/Statements/async_function) et [`async function*`](/fr/docs/Web/JavaScript/Reference/Statements/async_function*) ont toutes leur propre syntaxe de méthode&nbsp;; voir les exemples ci-dessous.
 
-- L'astérisque de la notation raccourcie doit être située avant le nom de la propriété pour le générateur. Autrement dit, `* g(){}` fonctionnera mais `g*(){}` ne fonctionnera pas.
-- Les définitions des méthodes qui ne sont pas des générateurs ne peuvent pas contenir le mot-clé `yield`. Cela signifie que [l'ancienne syntaxe pour les générateurs](/fr/docs/Web/JavaScript/Reference/Instructions/Fonction_génératrice_historique) ne fonctionnera pas et déclenchera une exception {{jsxref("SyntaxError")}}. Il faut toujours utiliser `yield` avec l'astérisque (`*`).
-
-```js
-// Notation utilisant une propriété nommée (avant-ES2015)
-var obj2 = {
-  g: function* () {
-    var index = 0;
-    while (true) yield index++;
-  },
-};
-
-// La même définition, en utilisant la notation raccourcie
-var obj2 = {
-  *g() {
-    var index = 0;
-    while (true) yield index++;
-  },
-};
-
-var it = obj2.g();
-console.log(it.next().value); // 0
-console.log(it.next().value); // 1
-```
-
-### Méthodes asynchrones avec notation raccourcie
-
-[Les méthodes asynchrones](/fr/docs/Web/JavaScript/Reference/Statements/async_function) peuvent également être définies grâce à une syntaxe raccourcie.
-
-```js
-// On utilise une propriété nommée
-var obj3 = {
-  f: async function () {
-    await une_promesse;
-  },
-};
-
-// Ici, on obtient le même résultat
-// avec la notation raccourcie
-var obj3 = {
-  async f() {
-    await une_promesse;
-  },
-};
-```
-
-### Méthodes génératrices asynchrones
-
-Les méthodes génératrices peuvent également être asynchrones (cf. [`async`](/fr/docs/Web/JavaScript/Reference/Statements/async_function)) :
-
-```js
-var obj4 = {
-  f: async function* () {
-    yield 1;
-    yield 2;
-    yield 3;
-  },
-};
-
-// Le code équivalent avec la
-// notation raccourcie
-var obj4 = {
-  async *f() {
-    yield 1;
-    yield 2;
-    yield 3;
-  },
-};
-```
+Cependant, notez que la syntaxe des méthodes n'est pas équivalente à une propriété normale ayant une fonction comme valeur — il existe des différences sémantiques. Cela rend les méthodes définies dans les littéraux d'objet plus cohérentes avec les méthodes des [classes](/fr/docs/Web/JavaScript/Reference/Classes).
 
 ### Les définitions de méthodes ne sont pas constructibles
 
-Les définitions de méthodes ne sont pas des constructeurs et si on tente de les instancier, cela provoquera une exception {{jsxref("TypeError")}}.
+Les méthodes ne peuvent pas être des constructeurs&nbsp;! Elles lancent une {{JSxRef("TypeError")}} si vous essayez de les instancier. En revanche, une propriété créée en tant que fonction peut être utilisée comme constructeur.
 
-```js
-var obj = {
-  méthode() {},
+```js example-bad
+const obj = {
+  methode() {},
 };
-new obj.méthode(); // TypeError: obj.méthode is not a constructor
+new obj.methode(); // TypeError: obj.methode is not a constructor
+```
 
-var obj = {
-  *g() {},
+### Utiliser `super` dans les définitions de méthodes
+
+Seules les fonctions définies en tant que méthodes ont accès au mot-clé {{JSxRef("super")}}. `super.prop` recherche la propriété sur le prototype de l'objet sur lequel la méthode a été initialisée.
+
+```js-nolint example-bad
+const obj = {
+  __proto__: {
+    prop: "toto",
+  },
+  pasUneMethode: function () {
+    console.log(super.prop); // SyntaxError: 'super' keyword unexpected here
+  },
 };
-new obj.g(); // TypeError: obj.g is not a constructuer (changé avec ES2016)
 ```
 
 ## Exemples
 
-### Cas de test
+### Utiliser les définitions de méthodes
 
 ```js
-var obj = {
+const obj = {
   a: "toto",
   b() {
     return this.a;
@@ -173,26 +113,138 @@ var obj = {
 console.log(obj.b()); // "toto"
 ```
 
-### Noms de propriétés calculés
+### Définir des méthodes dans les classes
 
-Cette notation raccourcie peut également être utilisée avec des noms de propriétés calculés.
+Vous pouvez utiliser exactement la même syntaxe pour définir des méthodes d'instance publiques accessibles sur les instances de classe. Dans les classes, vous n'avez pas besoin de virgule entre les méthodes.
 
 ```js
-var bar = {
+class ClasseAvecMethodesInstancePublique {
+  methodePublique() {
+    return "bonjour le monde";
+  }
+  secondeMethodePublique() {
+    return "au revoir le monde";
+  }
+}
+
+const instance = new ClasseAvecMethodesInstancePublique();
+console.log(instance.methodePublique()); // "bonjour le monde"
+```
+
+Les méthodes d'instance publiques sont définies sur la propriété `prototype` de la classe et sont ainsi partagées par toutes les instances de la classe. Elles sont modifiables, non énumérables et configurables.
+
+Dans les méthodes d'instance, {{JSxRef("this")}} et {{JSxRef("super")}} fonctionnent comme dans les méthodes normales. En général, `this` fait référence à l'instance elle-même. Dans les sous-classes, `super` permet d'accéder au prototype de l'objet auquel la méthode est attachée, ce qui permet d'appeler les méthodes de la super-classe.
+
+```js
+class ClasseSimple {
+  msg = "bonjour le monde";
+  methodeSimplePublique() {
+    return this.msg;
+  }
+}
+
+class SousClasse extends ClasseSimple {
+  sousMethodePublique() {
+    return super.methodeSimplePublique();
+  }
+}
+
+const instance = new SousClasse();
+console.log(instance.sousMethodePublique()); // "bonjour le monde"
+```
+
+Les méthodes statiques et privées utilisent des syntaxes similaires, décrites dans les pages [`static`](/fr/docs/Web/JavaScript/Reference/Classes/static) et [éléments privés](/fr/docs/Web/JavaScript/Reference/Classes/Private_elements).
+
+### Noms de propriétés calculés
+
+La syntaxe des méthodes prend également en charge les [noms de propriétés calculés](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer#noms_de_propriétés_calculés).
+
+```js
+const truc = {
   toto0: function () {
     return 0;
   },
   toto1() {
     return 1;
   },
-  ["toto" + 2]() {
+  ["toto".toUpperCase()]() {
     return 2;
   },
 };
 
-console.log(bar.toto0()); // 0
-console.log(bar.toto1()); // 1
-console.log(bar.toto2()); // 2
+console.log(truc.toto0()); // 0
+console.log(truc.toto1()); // 1
+console.log(truc.TOTO()); // 2
+```
+
+### Méthodes génératrices
+
+Notez que l'astérisque (`*`) dans la syntaxe des méthodes génératrices doit se trouver _avant_ le nom de propriété de la méthode génératrice. (Ainsi, `* g(){}` fonctionne, mais `g *(){}` ne fonctionne pas.)
+
+```js
+// Utilise une propriété nommée
+const obj = {
+  g: function* () {
+    let index = 0;
+    while (true) {
+      yield index++;
+    }
+  },
+};
+
+// Le même objet utilisant la syntaxe raccourcie
+const obj2 = {
+  *g() {
+    let index = 0;
+    while (true) {
+      yield index++;
+    }
+  },
+};
+
+const it = obj2.g();
+console.log(it.next().value); // 0
+console.log(it.next().value); // 1
+```
+
+### Méthodes asynchrones
+
+```js
+// Utilise une propriété nommée
+const obj = {
+  f: async function () {
+    await unePromesse;
+  },
+};
+
+// Le même objet utilisant la syntaxe raccourcie
+const obj2 = {
+  async f() {
+    await unePromesse;
+  },
+};
+```
+
+### Méthodes génératrices asynchrones
+
+```js
+// Utilise une propriété nommée
+const obj = {
+  f: async function* () {
+    yield 1;
+    yield 2;
+    yield 3;
+  },
+};
+
+// Le même objet utilisant la syntaxe raccourcie
+const obj2 = {
+  async *f() {
+    yield 1;
+    yield 2;
+    yield 3;
+  },
+};
 ```
 
 ## Spécifications
@@ -205,6 +257,9 @@ console.log(bar.toto2()); // 2
 
 ## Voir aussi
 
-- [`get`](/fr/docs/Web/JavaScript/Reference/Functions/get)
-- [`set`](/fr/docs/Web/JavaScript/Reference/Functions/set)
-- [Grammaire lexicale de JavaScript](/fr/docs/Web/JavaScript/Reference/Lexical_grammar)
+- Le guide [pour travailler avec les objets](/fr/docs/Web/JavaScript/Guide/Working_with_objects)
+- [Les fonctions](/fr/docs/Web/JavaScript/Reference/Functions)
+- L'opérateur {{JSxRef("Functions/get", "get")}}
+- L'opérateur {{JSxRef("Functions/set", "set")}}
+- [Initialisation d'objet](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer)
+- La déclaration {{JSxRef("Statements/class", "class")}}

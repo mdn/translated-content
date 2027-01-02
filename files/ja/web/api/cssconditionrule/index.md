@@ -1,26 +1,28 @@
 ---
 title: CSSConditionRule
 slug: Web/API/CSSConditionRule
+l10n:
+  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
 
 {{ APIRef("CSSOM") }}
 
-**`CSSConditionRule`** インターフェイスを実装しているオブジェクトは、条件と文のブロックからなる単一の条件付き CSS [アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)を表します。
+**`CSSConditionRule`** インターフェイスを実装するオブジェクトは、条件と文のブロックからなる単一の条件付き CSS [アットルール](/ja/docs/Web/CSS/Guides/Syntax/At-rules)を表します。
 
-`CSSConditionRule` からは {{domxref("CSSMediaRule")}} と {{domxref("CSSSupportsRule")}} の 2 つのオブジェクトが派生しています。
+`CSSConditionRule` からは、{{domxref("CSSMediaRule")}}、{{domxref("CSSContainerRule")}}、{{domxref("CSSSupportsRule")}} の 3 つのオブジェクトが派生しています。
 
 {{InheritanceDiagram}}
 
-## プロパティ
+## インスタンスプロパティ
 
-_祖先である {{domxref("CSSRule")}} および {{domxref("CSSGroupingRule")}} から継承したプロパティもあります。_
+_祖先である {{domxref("CSSGroupingRule")}} および {{domxref("CSSRule")}} から継承したプロパティがあります。_
 
-- {{domxref("CSSConditionRule.conditionText")}}
+- {{domxref("CSSConditionRule.conditionText")}} {{ReadOnlyInline}}
   - : ルールの条件となるテキストを表します。
 
-## メソッド
+## インスタンスメソッド
 
-独自のメソッドはありません。祖先である {{domxref("CSSRule")}} および {{domxref("CSSGroupingRule")}} から継承したメソッドがあります。
+_祖先である {{domxref("CSSGroupingRule")}} および {{domxref("CSSRule")}} から継承したメソッドがあります。_
 
 ## 仕様書
 

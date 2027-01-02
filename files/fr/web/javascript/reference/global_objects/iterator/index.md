@@ -2,7 +2,7 @@
 title: Iterator
 slug: Web/JavaScript/Reference/Global_Objects/Iterator
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 160cbdef0fae0bd8361757d46bf916fdfbc9fd97
 ---
 
 L'objet **`Iterator`** est un objet qui respecte le [protocole itérateur](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérateur_») en fournissant une méthode `next()` qui retourne un objet résultat d'itérateur. Tous les itérateurs intégrés héritent de la classe `Iterator`. La classe `Iterator` fournit une méthode [`[Symbol.iterator]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Iterator/Symbol.iterator) qui retourne l'objet itérateur lui-même, rendant l'itérateur également [itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»). Elle propose aussi des méthodes utilitaires pour manipuler les itérateurs.
@@ -156,12 +156,12 @@ Ces propriétés sont définies sur `Iterator.prototype` et partagées par toute
 - `Iterator.prototype[Symbol.toStringTag]`
   - : La valeur initiale de la propriété [`[Symbol.toStringTag]`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag) est la chaîne de caractères `"Iterator"`. Cette propriété est utilisée dans {{JSxRef("Object.prototype.toString()")}}.
 
-    > [!NOTE]
-    > Contrairement à la propriété `[Symbol.toStringTag]` de la plupart des classes intégrées, `Iterator.prototype[Symbol.toStringTag]` est modifiable pour des raisons de compatibilité web.
+> [!NOTE]
+> Contrairement à la plupart des autres classes intégrées, les propriétés `constructor` et `[Symbol.toStringTag]` de `Iterator.prototype` sont implémentées comme des paires accesseur/mutateur et non comme des propriétés de données ordinaires. C'est dû à un [problème de compatibilité web <sup>(angl.)</sup>](https://github.com/tc39/proposal-iterator-helpers/issues/286). Le mutateur imite une propriété de données non modifiable (l'affectation échoue) mais permet aux sous-classes de créer leurs propres propriétés de ce type avec l'affectation.
 
 ## Méthodes d'instance
 
-- {{JSxRef("Iterator.prototype.chunks()")}} {{Experimental_Inline}}
+- {{JSxRef("Iterator.prototype.chunks()")}}
   - : Retourne un nouvel objet aide à l'itérateur qui divise les éléments de l'itérateur d'origine en morceaux de tableau consécutifs. Chaque fois que l'aide est itérée, elle obtient le nombre défini d'éléments de l'itérateur sous-jacent et les produit ensemble.
 - {{JSxRef("Iterator.prototype.drop()")}}
   - : Retourne un nouvel objet aide à l'itérateur qui ignore le nombre d'éléments donné au début de cet itérateur.
@@ -189,7 +189,7 @@ Ces propriétés sont définies sur `Iterator.prototype` et partagées par toute
   - : Retourne un nouvel objet aide à l'itérateur qui produit le nombre d'éléments donné dans cet itérateur puis se termine.
 - {{JSxRef("Iterator.prototype.toArray()")}}
   - : Crée une nouvelle instance de l'objet {{JSxRef("Array")}} remplie avec les éléments produits par l'itérateur.
-- {{JSxRef("Iterator.prototype.windows()")}} {{Experimental_Inline}}
+- {{JSxRef("Iterator.prototype.windows()")}}
   - : Retourne un nouvel objet aide à l'itérateur qui produit une fenêtre glissante d'éléments. Chaque fois que l'aide est itérée, elle produit un tableau en supprimant le premier élément de l'itération précédente et en ajoutant le prochain élément de l'itérateur d'origine.
 - [`Iterator.prototype[Symbol.dispose]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Iterator/Symbol.dispose)
   - : Appelle la méthode `return()` de `this`, si elle existe. Cela implémente le _protocole de libération_ et permet de le libérer lorsqu'il est utilisé avec {{JSxRef("Statements/using", "using")}} ou {{JSxRef("Statements/await_using", "await using")}}.

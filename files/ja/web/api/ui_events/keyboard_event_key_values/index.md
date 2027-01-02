@@ -2,7 +2,7 @@
 title: キーボードイベントの key の値
 slug: Web/API/UI_Events/Keyboard_event_key_values
 l10n:
-  sourceCommit: b7c69f770fa6634129e8368570f60c37116d9069
+  sourceCommit: c26d4cc8e9b10c504587531c49fa82b7b646be18
 ---
 
 {{DefaultAPISidebar("UI Events")}}

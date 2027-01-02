@@ -2,7 +2,7 @@
 title: Google Chrome
 slug: Glossary/Google_Chrome
 l10n:
-  sourceCommit: 74e7902b0875b6378d77df6d2d925a2d09d19f5d
+  sourceCommit: da7287ff61b6ea4db7f9a5e07be11263b525b7d0
 ---
 
 Google Chrome は Google が開発した無償の{{glossary("browser", "ブラウザー")}}です。オープンソースプロジェクトである [Chromium](https://www.chromium.org/) がベースとなっています。重要な違いについては BrowserStack の [Chrome vs Chromium: Core Differences](https://www.browserstack.com/guide/difference-between-chrome-and-chromium) ガイドで説明されています。

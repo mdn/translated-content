@@ -2,7 +2,7 @@
 title: Navigator
 slug: Web/API/Navigator
 l10n:
-  sourceCommit: d678295b8c67d19354bca1db406af1b6bc8cf1c6
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
 {{APIRef("DOM")}}
@@ -31,7 +31,7 @@ _継承しているプロパティはありません。_
   - : Cookie への設定を無視する場合は false、それ以外は true を返します。
 - {{domxref("Navigator.credentials")}} {{ReadOnlyInline}} {{SecureContext_Inline}}
   - : {{domxref("CredentialsContainer")}} インターフェイスを返し、ログインやログアウトの成功といったイベントが発生したときに、資格情報を要求してユーザーエージェントへ通知する手段を提供します。
-- {{domxref("Navigator.deviceMemory")}} {{ReadOnlyInline}} {{Experimental_Inline}}
+- {{domxref("Navigator.deviceMemory")}} {{ReadOnlyInline}} {{SecureContext_Inline}} {{non-standard_inline}}
   - : 端末のメモリーをギガバイト単位で返します。この値は 2 の累乗に最も近い値を 1024 で割った概算値です。
 - {{domxref("Navigator.devicePosture")}} {{ReadOnlyInline}} {{Experimental_Inline}}
   - : ブラウザーの {{domxref("DevicePosture")}} オブジェクトを返します。これにより、開発者は端末の現在の形態（つまり、ビューポートが展開状態か折りたたみ状態か）を照会し、形態の変化に応じてコードを実行することができます。
@@ -100,15 +100,6 @@ _継承しているプロパティはありません。_
 - {{domxref("Navigator.xr")}} {{ReadOnlyInline}} {{Experimental_Inline}} {{SecureContext_Inline}}
   - : {{domxref("XRSystem")}} オブジェクトを返します。これは [WebXR API](/ja/docs/Web/API/WebXR_Device_API) のエントリーポイントを表します。
 
-### 標準外のプロパティ
-
-- {{domxref("Navigator.buildID")}} {{ReadOnlyInline}} {{Non-standard_Inline}}
-  - : ブラウザーのビルド識別子を返します。最近のブラウザーでは、このプロパティはプライバシーの目的で、固定のタイムスタンプを返すようになり、例えば Firefox 64 系列では `20181001000000` となります。
-- {{domxref("Navigator.globalPrivacyControl")}} {{ReadOnlyInline}} {{Experimental_Inline}}
-  - : ユーザーの情報が共有または販売されることへの同意を示す論理値を返します。
-- {{domxref("Navigator.standalone")}} {{Non-standard_Inline}}
-  - : ブラウザーをスタンドアロンモードで実行しているかを示す論理値を返します。 Apple の iOS Safari だけで使用できます。
-
 ### 非推奨のプロパティ
 
 - {{domxref("Navigator.activeVRDisplays")}} {{ReadOnlyInline}} {{Deprecated_Inline}} {{Non-standard_Inline}}
@@ -138,6 +129,15 @@ _継承しているプロパティはありません。_
 - {{domxref("Navigator.vendorSub")}} {{ReadOnlyInline}}
   - : 常に空文字列を返します。
 
+### 標準外のプロパティ
+
+- {{domxref("Navigator.buildID")}} {{ReadOnlyInline}} {{Non-standard_Inline}}
+  - : ブラウザーのビルド識別子を返します。最近のブラウザーでは、このプロパティはプライバシーの目的で、固定のタイムスタンプを返すようになり、例えば Firefox 64 系列では `20181001000000` となります。
+- {{domxref("Navigator.globalPrivacyControl")}} {{ReadOnlyInline}}
+  - : ユーザーの情報が共有または販売されることへの同意を示す論理値を返します。
+- {{domxref("Navigator.standalone")}} {{ReadOnlyInline}} {{Non-standard_Inline}}
+  - : ブラウザーをスタンドアロンモードで実行しているかを示す論理値を返します。 Apple の iOS Safari だけで使用できます。
+
 ## インスタンスメソッド
 
 _継承するメソッドはありません。_
@@ -156,6 +156,8 @@ _継承するメソッドはありません。_
   - : {{domxref("Gamepad")}} オブジェクトの配列を返します。それぞれがこの端末に接続されているゲームパッドを表します。
 - {{domxref("Navigator.getInstalledRelatedApps()")}} {{Experimental_Inline}} {{SecureContext_Inline}}
   - : ユーザーがインストールしている、関連するネイティブまたは[プログレッシブウェブアプリ](/ja/docs/Web/Progressive_web_apps)を表すオブジェクトの配列で解決するプロミスを返します。
+- {{domxref("Navigator.install()")}} {{experimental_inline}}
+  - : ブラウザーに[プログレッシブウェブアプリ (PWA)](/ja/docs/Glossary/Progressive_web_apps) のインストールを指示します。
 - {{domxref("Navigator.registerProtocolHandler()")}} {{SecureContext_Inline}}
   - : 自分自身のサイトに URL などのプロトコルに関連づけたハンドラーを可能な限り登録します。
 - {{domxref("Navigator.requestMediaKeySystemAccess()")}} {{SecureContext_Inline}}

@@ -8,7 +8,7 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`currentSrc`** de l'interface {{DOMxRef("HTMLMediaElement")}} contient l'URL absolue de la ressource multimédia choisie. Cela peut se produire, par exemple, si le serveur web sélectionne un fichier multimédia en fonction de la résolution de l'affichage de l'utilisateur·ice. La valeur est une chaîne vide si la propriété `networkState` vaut `EMPTY`.
+La propriété **`currentSrc`** de l'interface {{DOMxRef("HTMLMediaElement")}} contient l'URL absolue de la ressource multimédia choisie. Cela peut se produire, par exemple, si le serveur web sélectionne un fichier multimédia en fonction de la résolution de l'affichage de l'utilisateur·ice. La valeur est une chaîne de caractères vide si la propriété `networkState` vaut `EMPTY`.
 
 ## Valeur
 

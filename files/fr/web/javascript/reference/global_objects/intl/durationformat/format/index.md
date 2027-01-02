@@ -3,7 +3,7 @@ title: "Intl.DurationFormat : méthode format()"
 short-title: format()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat/format
 l10n:
-  sourceCommit: c43e46090257fbfd33c4dd5cac0cdbd1d5d1c274
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 La méthode **`format()`** des instances de {{JSxRef("Intl.DurationFormat")}} met en forme une durée selon la locale et les options de mise en forme de cet objet {{JSxRef("Intl.DurationFormat")}}.
@@ -24,7 +24,7 @@ format(duration)
 Une chaîne de caractères représentant la `duration` donnée, mise en forme selon la locale et les options de mise en forme de cet objet {{JSxRef("Intl.DurationFormat")}}.
 
 > [!NOTE]
-> La plupart du temps, la mise en forme retournée par `format()` est cohérente. Cependant, le résultat peut varier selon les implémentations, même au sein d'une même locale — ces variations sont prévues et autorisées par la spécification. Il se peut aussi que le résultat ne soit pas celui attendu. Par exemple, la chaîne peut utiliser des espaces insécables ou être entourée de caractères de contrôle bidirectionnels. Vous ne devez pas comparer les résultats de `format()` à des constantes codées en dur.
+> La plupart du temps, la mise en forme retournée par `format()` est cohérente. Cependant, le résultat peut varier selon les implémentations, même au sein d'une même locale — ces variations sont prévues et autorisées par la spécification. Il se peut aussi que le résultat ne soit pas celui attendu. Par exemple, la chaîne de caractères peut utiliser des espaces insécables ou être entourée de caractères de contrôle bidirectionnels. Vous ne devez pas comparer les résultats de `format()` à des constantes codées en dur.
 
 ## Exemples
 
@@ -113,7 +113,7 @@ new Intl.DurationFormat("en", { style: "digital", fractionalDigits: 5 }).format(
 new Intl.DurationFormat("en", { style: "digital", fractionalDigits: 3 }).format(
   duration,
 );
-// "11:30:12.346"
+// "11:30:12.345"
 ```
 
 ## Spécifications

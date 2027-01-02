@@ -2,7 +2,7 @@
 title: <feSpotLight>
 slug: Web/SVG/Reference/Element/feSpotLight
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<feSpotLight>`** は [SVG](/ja/docs/Web/SVG) の要素で、スポットライト効果を作成するために使用できる光源を定義します。
@@ -13,6 +13,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("x")}}
 - {{SVGAttr("y")}}

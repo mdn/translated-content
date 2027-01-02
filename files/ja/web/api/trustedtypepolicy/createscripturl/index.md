@@ -35,7 +35,7 @@ createScriptURL(input, args)
 
 ## 例
 
-以下の例では、外部リソースへの URL を含む文字列が `createScriptURL()` の入力データとして使用されています。ポリシーは、この URL が許可されたものであることを確認してから、外部スクリプトの実行を引き起こす可能性のある注入先へ挿入できます。
+以下の例では、外部リソースへの URL を含む文字列が `createScriptURL()` の入力データとして使用されています。ポリシーは、この URL が許可されたものであることを確認してから、外部スクリプトの実行を引き起こす可能性のあるインジェクションシンクへ挿入できます。
 
 ```js
 const escaped = escapeURLPolicy.createScriptURL(

@@ -3,12 +3,12 @@ title: "Window: window プロパティ"
 short-title: window
 slug: Web/API/Window/window
 l10n:
-  sourceCommit: 364a4d02b10854ab7cef4ff4b0ec3616d4e1c8ab
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
-**`window`** は {{domxref("Window")}} オブジェクトのプロパティで、 window オブジェクト自身を指します。
+**`window`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、ウィンドウオブジェクト自身を指します。
 
 したがって、以下の式はすべて同じウィンドウオブジェクトを返します。
 

@@ -21,7 +21,7 @@ L'interface **`HTMLOutputElement`** fournit des propriétés et méthodes (en pl
 _Cette interface hérite aussi des propriétés de son parent, {{DOMxRef("HTMLElement")}}._
 
 - {{DOMxRef("HTMLOutputElement.defaultValue")}}
-  - : Une chaîne de caractères représentant la valeur par défaut de l'élément, initialement la chaîne vide.
+  - : Une chaîne de caractères représentant la valeur par défaut de l'élément, initialement la chaîne de caractères vide.
 - {{DOMxRef("HTMLOutputElement.form")}} {{ReadOnlyInline}}
   - : Un objet {{DOMxRef("HTMLFormElement")}} indiquant le formulaire associé au contrôle, reflétant l'attribut HTML [`form`](/fr/docs/Web/HTML/Reference/Elements/output#form) s'il est défini.
 - {{DOMxRef("HTMLOutputElement.htmlFor")}} {{ReadOnlyInline}}
@@ -33,7 +33,7 @@ _Cette interface hérite aussi des propriétés de son parent, {{DOMxRef("HTMLEl
 - {{DOMxRef("HTMLOutputElement.type")}} {{ReadOnlyInline}}
   - : La chaîne de caractères `"output"`.
 - {{DOMxRef("HTMLOutputElement.validationMessage")}} {{ReadOnlyInline}}
-  - : Une chaîne de caractères représentant un message localisé décrivant les contraintes de validation non satisfaites (le cas échéant). Chaîne vide si le contrôle n'est pas candidat à la validation de contraintes (`willValidate` est `false`), ou s'il satisfait ses contraintes.
+  - : Une chaîne de caractères représentant un message localisé décrivant les contraintes de validation non satisfaites (le cas échéant). chaîne de caractères vide si le contrôle n'est pas candidat à la validation de contraintes (`willValidate` est `false`), ou s'il satisfait ses contraintes.
 - {{DOMxRef("HTMLOutputElement.validity")}} {{ReadOnlyInline}}
   - : Un objet {{DOMxRef("ValidityState")}} représentant les états de validité de cet élément.
 - {{DOMxRef("HTMLOutputElement.value")}}
@@ -53,7 +53,7 @@ _Cette interface hérite aussi des méthodes de son parent, {{DOMxRef("HTMLEleme
     Lorsque le problème est signalé, l'agent utilisateur peut sélectionner l'élément et faire défiler le document ou effectuer une autre action pour attirer l'attention de l'utilisateur·ice. Les agents utilisateurs peuvent signaler plusieurs violations de contraintes si cet élément présente plusieurs problèmes à la fois. Si l'élément n'est pas affiché, l'agent utilisateur peut signaler l'erreur pour le script en cours d'exécution au lieu de notifier l'utilisateur·ice.
 
 - {{DOMxRef("HTMLOutputElement.setCustomValidity()")}}
-  - : Définit un message de validité personnalisé pour l'élément. Si ce message n'est pas une chaîne vide, l'élément présente une erreur de validité personnalisée et n'est pas valide.
+  - : Définit un message de validité personnalisé pour l'élément. Si ce message n'est pas une chaîne de caractères vide, l'élément présente une erreur de validité personnalisée et n'est pas valide.
 
 ## Modes
 
@@ -69,7 +69,7 @@ Réinitialiser le formulaire place l'élément en mode par défaut et définit l
 
 ### Mode valeur
 
-L'élément passe en mode valeur lorsque la propriété `value` est définie. La propriété `value` se comporte alors comme la propriété {{DOMxRef("Node.textContent","textContent")}}. Lorsque l'élément est en mode valeur, la valeur par défaut n'est accessible que via la propriété `defaultValue`.
+L'élément passe en mode valeur lorsque la propriété `value` est définie. La propriété `value` se comporte alors comme la propriété {{DOMxRef("Node.textContent","textContent")}}. Lorsque l'élément est en mode valeur, la valeur par défaut n'est accessible que par la propriété `defaultValue`.
 
 ## Spécifications
 

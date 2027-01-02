@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 53b1989260054e651bcf001bacee9b843b8ca9c8
 ---
 
-{{APIRef("CSS Typed OM")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`CSSTransformValue.keys()`** メソッドは、配列の各インデックスに対応するキーを格納した新しい _配列イテレーター_ オブジェクトを返します。
 

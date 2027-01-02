@@ -36,4 +36,4 @@ l10n:
 
 - {{domxref("Window.requestResize()")}}
 - CSS {{cssxref("frame-sizing")}} プロパティ
-- [CSS ボックスサイズ設定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール
+- [CSS ボックスサイズ指定](/ja/docs/Web/CSS/Guides/Box_sizing)モジュール

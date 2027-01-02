@@ -1,8 +1,9 @@
 ---
-title: :active-view-transition-type()
+title: "`:active-view-transition-type()` 擬似クラス"
+short-title: :active-view-transition-type()
 slug: Web/CSS/Reference/Selectors/:active-view-transition-type
 l10n:
-  sourceCommit: 8f7fa9e7aef0399c7a7f8e5a20476a0c2f287640
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`:active-view-transition-type()`** は [CSS](/ja/docs/Web/CSS) の関数形式の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、特定の 1 つ以上の型のビュー遷移が進行中（アクティブ）である場合に要素に一致し、ビュー遷移が完了すると一致しなくなります。
@@ -28,7 +29,7 @@ html:active-view-transition-type(forwards, backwards) {
 
 ## 解説
 
-[ビュー遷移型](/ja/docs/Web/API/View_Transition_API/Using_types)は、アクティブなビュー遷移に対して異なる**型**を指定するための仕組みを提供します。ビュー遷移の型は、以下の複数の方法で設定できます。
+[ビュー遷移型](/ja/docs/Web/API/View_Transition_API/Using_types)は、アクティブなビュー遷移に対して異なる**型**を指定するための仕組みを提供します。ビュー遷移型は、以下の複数の方法で設定できます。
 
 - 同一文書内 (SPA) のビュー遷移を行う場合は、{{domxref("Document.startViewTransition", "startViewTransition()")}} メソッドの [`types`](/ja/docs/Web/API/Document/startViewTransition#types) オプションで型を指定します。
 - 文書間でのビュー遷移については、{{cssxref("@view-transition")}} アットルールの [`types`](/ja/docs/Web/CSS/Reference/At-rules/@view-transition#types) 記述子で型を指定します。
@@ -81,48 +82,9 @@ html:active-view-transition-type(slide):active-view-transition-type(forwards) {
 </div>
 ```
 
-#### JavaScript
-
-このスクリプトでは、両方のボタンと本文の段落へ参照を作成し、2 つの異なるコンテンツを 2 つの定数に格納するために使用します。
-
-```js live-sample___basic_usage
-const backBtn = document.getElementById("backwards");
-const fwdBtn = document.getElementById("forwards");
-const content = document.querySelector("p");
-
-const first = "これが私の最初のコンテンツです。気に入っていただけますように！";
-const second = "これが私の 2 つ目のコンテンツです。最初より良いでしょうか？";
-```
-
-次に、前へボタンと次へボタンに `click` イベントリスナーを追加します。これらがクリックされると、`changeContent()` 関数が実行されます。
-
-```js live-sample___basic_usage
-backBtn.addEventListener("click", changeContent);
-fwdBtn.addEventListener("click", changeContent);
-```
-
-最後に、`changeContent()` 関数を定義します。まず、ビュー遷移の型値格納用の `type` 変数を宣言します。イベントの対象が「戻る」ボタンの場合は、`type` を `backwards` に設定します。そうでない場合は、`type` を `forwards` に設定します。その後、{{domxref("Document.startViewTransition", "startViewTransition()")}} メソッドを呼び出して、コンテンツを更新し、遷移を始めます。
-
-- `update` コールバックは、段落の `textContent` が `first` の文字列と等しいかどうかを調べます。等しい場合は、`second` の文字列に設定します。等しくない場合は、`first` の文字列に設定します。
-- `types` 配列には、1 つの要素が指定されます。それは、先ほど宣言した `type` の値です。
-
-```js live-sample___basic_usage
-function changeContent(e) {
-  const type = e.target === backBtn ? "backwards" : "forwards";
-  document.startViewTransition({
-    update() {
-      content.textContent === first
-        ? (content.textContent = second)
-        : (content.textContent = first);
-    },
-    types: [type],
-  });
-}
-```
-
 #### CSS
 
-スタイルでは、まず `:active-view-transition` 擬似クラスを使用して、一連のルールを作成します。これらのスタイルは、ビュー遷移がアクティブなときはいつでも、その型に問わず適用されます。`slide` という `view-transition-name` が指定されている `<p>` 要素を除き、トランジション時に他の要素が捕捉されてアニメーションされるのを防ぐため、{{cssxref("view-transition-name")}} を `none` として {{cssxref(":root")}} に適用します。
+スタイルでは、まず `:active-view-transition` 擬似クラスを使用して、一連のルールを作成します。これらのスタイルは、ビュー遷移がアクティブなときはいつでも、その型に関係なく適用されます。`slide` という `view-transition-name` が指定されている `<p>` 要素を除き、トランジション時に他の要素が捕捉されてアニメーションされるのを防ぐため、{{cssxref("view-transition-name")}} を `none` として {{cssxref(":root")}} に適用します。
 
 ```css hidden live-sample___basic_usage
 html,
@@ -214,11 +176,50 @@ html:active-view-transition-type(backwards) {
 }
 ```
 
+#### JavaScript
+
+このスクリプトでは、両方のボタンと本文の段落へ参照を作成し、2 つの異なるコンテンツを 2 つの定数に格納するために使用します。
+
+```js live-sample___basic_usage
+const backBtn = document.getElementById("backwards");
+const fwdBtn = document.getElementById("forwards");
+const content = document.querySelector("p");
+
+const first = "これが私の最初のコンテンツです。気に入っていただけますように！";
+const second = "これが私の 2 つ目のコンテンツです。最初より良いでしょうか？";
+```
+
+次に、前へボタンと次へボタンに `click` イベントリスナーを追加します。これらがクリックされると、`changeContent()` 関数が実行されます。
+
+```js live-sample___basic_usage
+backBtn.addEventListener("click", changeContent);
+fwdBtn.addEventListener("click", changeContent);
+```
+
+最後に、`changeContent()` 関数を定義します。まず、ビュー遷移の型値格納用の `type` 変数を宣言します。イベントの対象が「戻る」ボタンの場合は、`type` を `backwards` に設定します。そうでない場合は、`type` を `forwards` に設定します。その後、{{domxref("Document.startViewTransition", "startViewTransition()")}} メソッドを呼び出して、コンテンツを更新し、遷移を始めます。
+
+- `update` コールバックは、段落の `textContent` が `first` の文字列と等しいかどうかを調べます。等しい場合は、`second` の文字列に設定します。等しくない場合は、`first` の文字列に設定します。
+- `types` 配列には、1 つの要素が指定されます。それは、先ほど宣言した `type` の値です。
+
+```js live-sample___basic_usage
+function changeContent(e) {
+  const type = e.target === backBtn ? "backwards" : "forwards";
+  document.startViewTransition({
+    update() {
+      content.textContent === first
+        ? (content.textContent = second)
+        : (content.textContent = first);
+    },
+    types: [type],
+  });
+}
+```
+
 #### 結果
 
 この例は次のように表示されます。
 
-{{EmbedLiveSample("basic-usage", "100%", 200)}}
+{{EmbedLiveSample("basic_usage", "100%", 200)}}
 
 「戻る」ボタンと「進む」ボタンをクリックしてみてください。それぞれの場合で、コンテンツの更新やビュー遷移を開始するコードは同じですが、遷移に使用されるアニメーションが異なることに気づくでしょう。これは、押されたボタンに応じて異なる遷移型が設定されているためです。
 

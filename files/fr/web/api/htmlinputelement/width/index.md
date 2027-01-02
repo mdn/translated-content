@@ -12,7 +12,7 @@ La propriété **`width`** de l'interface {{DOMxRef("HTMLInputElement")}} défin
 
 La propriété `width` est valide uniquement pour le type [`image`](/fr/docs/Web/HTML/Reference/Elements/input/image). Elle définit la taille horizontale préférée du bouton image, en pixels. La valeur de la propriété correspond à la largeur du [contenu de la boîte](/fr/docs/Web/CSS/Reference/Values/box-edge#content-box) du bouton rendu. Les propriétés du modèle de boîte CSS impactant la taille du contrôle ont la priorité.
 
-Si aucune `width` n'est définie et qu'aucune propriété CSS de largeur n'impacte le contrôle, la `width` sera la largeur intrinsèque de l'image. Si l'image n'a pas été chargée, la valeur sera la largeur intrinsèque maximale du texte `alt`. La `width` sera `0` si la largeur n'est pas connue ; si aucune `width` n'est définie, aucune dimension CSS ne s'applique, aucune image n'est chargée, et soit la valeur de la {{DOMxRef("HTMLInputElement.alt", "alt")}} est une chaîne vide, soit aucun `src` n'est défini.
+Si aucune `width` n'est définie et qu'aucune propriété CSS de largeur n'impacte le contrôle, la `width` sera la largeur intrinsèque de l'image. Si l'image n'a pas été chargée, la valeur sera la largeur intrinsèque maximale du texte `alt`. La `width` sera `0` si la largeur n'est pas connue ; si aucune `width` n'est définie, aucune dimension CSS ne s'applique, aucune image n'est chargée, et soit la valeur de la {{DOMxRef("HTMLInputElement.alt", "alt")}} est une chaîne de caractères vide, soit aucun `src` n'est défini.
 
 ## Valeur
 

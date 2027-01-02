@@ -3,7 +3,7 @@ title: Object.prototype.__lookupSetter__()
 short-title: __lookupSetter__()
 slug: Web/JavaScript/Reference/Global_Objects/Object/__lookupSetter__
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 > [!NOTE]
@@ -96,7 +96,7 @@ console.log(findSetter(obj2, "foo")); // [Function: set foo]
 
 ## 関連情報
 
-- [`Object.prototype.__lookupSetter__` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-object)
+- [`Object.prototype.__lookupSetter__` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/object)
 - [`Object.prototype.__lookupGetter__()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/__lookupGetter__)
 - {{jsxref("Functions/set", "set")}}
 - {{jsxref("Object.getOwnPropertyDescriptor()")}}

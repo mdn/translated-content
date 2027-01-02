@@ -3,7 +3,7 @@ title: Reflect.setPrototypeOf()
 short-title: setPrototypeOf()
 slug: Web/JavaScript/Reference/Global_Objects/Reflect/setPrototypeOf
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Reflect.setPrototypeOf()`** は静的メソッドで、{{jsxref("Object.setPrototypeOf()")}} と同様ですが、論理値 ({{jsxref("Boolean")}}) を返す点が異なります。指定されたオブジェクトのプロトタイプ（すなわち内部の `[[Prototype]]` プロパティ）を設定します。
@@ -45,11 +45,11 @@ Reflect.setPrototypeOf(target, prototype)
 ### 例外
 
 - {{jsxref("TypeError")}}
-  - : `target` がオブジェクトではない場合、または `prototype` がオブジェクトでも [`null`](/ja/docs/Web/JavaScript/Reference/Operators/null) でもない場合。
+  - : `target` がオブジェクトでない場合、または `prototype` がオブジェクトでも [`null`](/ja/docs/Web/JavaScript/Reference/Operators/null) でもない場合に発生します。
 
 ## 解説
 
-`Reflect.setPrototypeOf()` は、オブジェクトのプロトタイプを設定する反射的な意味づけを提供します。ごく基本的なレベルでは、プロトタイプの設定は論理値を返します（[プロキシハンドラー](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/setPrototypeOf)の場合と同様です）。{{jsxref("Object.setPrototypeOf()")}} はほぼ同じ意味づけを提供しますが、結果が `false`（操作が失敗した）の場合、{{jsxref("TypeError")}} が発生します。一方、`Reflect.setPrototypeOf()` は結果を直接返します。
+`Reflect.setPrototypeOf()` は、オブジェクトのプロトタイプを設定するリフレクション機能を提供します。ごく基本的なレベルでは、プロトタイプの設定は論理値を返します（[プロキシーハンドラー](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/setPrototypeOf)の場合と同様です）。{{jsxref("Object.setPrototypeOf()")}} はほぼ同じ意味を提供しますが、結果が `false`（操作が失敗した）の場合、{{jsxref("TypeError")}} が発生します。一方、`Reflect.setPrototypeOf()` は結果を直接返します。
 
 `Reflect.setPrototypeOf()` は、`target` の `[[SetPrototypeOf]]` [オブジェクト内部メソッド](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy#object_internal_methods) を呼び出します。
 
@@ -82,7 +82,7 @@ Reflect.setPrototypeOf(target, proto); // false
 
 ## 関連情報
 
-- [`Reflect.setPrototypeOf` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-reflect)
+- [`Reflect.setPrototypeOf` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/reflect)
 - {{jsxref("Reflect")}}
 - {{jsxref("Object.setPrototypeOf()")}}
 - [`handler.setPrototypeOf()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/setPrototypeOf)

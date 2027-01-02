@@ -1,11 +1,15 @@
 ---
-title: Syntaxe de décomposition
+title: Syntaxe de décomposition (...)
 slug: Web/JavaScript/Reference/Operators/Spread_syntax
+l10n:
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
 
-La **syntaxe de décomposition** permet d'étendre un itérable (par exemple une expression de tableau ou une chaîne de caractères) en lieu et place de plusieurs arguments (pour les appels de fonctions) ou de plusieurs éléments (pour les littéraux de tableaux) ou de paires clés-valeurs (pour les littéraux d'objets).
+La syntaxe de **décomposition (`...`)** permet d'étendre un itérable (par exemple un tableau ou une chaîne de caractères) en lieu et place de plusieurs arguments (pour les appels de fonctions) ou de plusieurs éléments (pour les littéraux de tableaux). Dans un littéral d'objet, la syntaxe de décomposition énumère les propriétés d'un objet et ajoute les paires clé-valeur à l'objet en cours de création.
 
-{{InteractiveExample("JavaScript Demo: Expressions - Spread syntax")}}
+La syntaxe de décomposition ressemble exactement à la syntaxe de repos. D'une certaine manière, la syntaxe de décomposition est l'opposée de la syntaxe de repos. La syntaxe de décomposition «&nbsp;développe&nbsp;» un tableau en ses éléments, tandis que la syntaxe de repos collecte plusieurs éléments et les «&nbsp;condense&nbsp;» en un seul élément. Voir [paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters) et [propriété du reste](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring#les_propriétés_du_reste_et_les_éléments_du_reste).
+
+{{InteractiveExample("Démonstration JavaScript&nbsp;: Syntaxe de décomposition (...)")}}
 
 ```js interactive-example
 function sum(x, y, z) {
@@ -15,232 +19,337 @@ function sum(x, y, z) {
 const numbers = [1, 2, 3];
 
 console.log(sum(...numbers));
-// Expected output: 6
+// Résultat attendu : 6
 
 console.log(sum.apply(null, numbers));
-// Expected output: 6
+// Résultat attendu : 6
 ```
 
 ## Syntaxe
 
-Pour l'utilisation de la décomposition dans les appels de fonction :
-
-```js
-f(...objetIterable);
+```js-nolint
+myFunction(a, ...iterableObj, b)
+[1, ...iterableObj, '4', 'cinq', 6]
+{ ...obj, key: 'valeur' }
 ```
 
-Pour les littéraux de tableaux :
+### Paramètres
 
-```js
-[...objetIterable, 4, 5, 6];
+- `iterableObj`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus qui évalue un [itérable](/fr/docs/Web/JavaScript/Reference/Iteration_protocols#le_protocole_«_itérable_»).
+- `obj`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (affectation) ou plus dont les propriétés énumérables propres sont copiées dans le littéral d'objet.
+
+### Valeur de retour
+
+La syntaxe de décomposition n'a pas de valeur de retour propre. Dans un appel ou un littéral de tableau, chaque valeur de `iterableObj` devient un argument ou un élément de tableau séparé. Dans un littéral d'objet, la décomposition copie les clés de propriété et leurs valeurs depuis `obj`.
+
+## Description
+
+La syntaxe de décomposition peut être utilisée lorsque tous les éléments d'un objet ou d'un tableau doivent être inclus dans un nouveau tableau ou objet, ou doivent être appliqués un par un dans la liste des arguments d'un appel de fonction. Il existe trois endroits distincts qui acceptent la syntaxe de décomposition&nbsp;:
+
+- [Arguments de fonction](#la_décomposition_dans_les_appels_de_fonction) (`myFunction(a, ...iterableObj, b)`)
+- [Littéraux de tableau](#la_décomposition_dans_les_littéraux_de_tableau) (`[1, ...iterableObj, '4', 'cinq', 6]`)
+- [Littéraux d'objet](#la_décomposition_dans_les_littéraux_dobjet) (`{ ...obj, key: 'valeur' }`)
+
+Bien que la syntaxe semble identique, elle comporte des sémantiques légèrement différentes.
+
+Seules les valeurs [itérables](/fr/docs/Web/JavaScript/Reference/Iteration_protocols), comme {{JSxRef("Array")}} et {{JSxRef("String")}}, peuvent être décomposées dans les [initialisations de tableau](/fr/docs/Web/JavaScript/Reference/Operators/Array_initializer) et les listes d'arguments. De nombreux objets ne sont pas itérables, y compris tous les [objets simples](/fr/docs/Web/JavaScript/Reference/Global_Objects/Object) qui n'ont pas de méthode [`Symbol.iterator`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator)&nbsp;:
+
+```js example-bad
+const obj = { cle1: "valeur1" };
+const tableau = [...obj]; // TypeError: obj is not iterable
 ```
 
-Pour les littéraux objets (nouvelle fonctionnalité pour ECMAScript, actuellement en proposition de niveau 4, finalisée) :
+En revanche, la décomposition dans les [littéraux d'objet](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer) [énumère](/fr/docs/Web/JavaScript/Guide/Enumerability_and_ownership_of_properties#parcourir_les_propriétés_dun_objet) les propriétés propres de la valeur. Pour les tableaux typiques, tous les indices sont des propriétés propres énumérables, donc les tableaux peuvent être décomposés dans des objets.
 
 ```js
-let objClone = { ...obj };
+const tableau = [1, 2, 3];
+const obj = { ...tableau }; // { 0: 1, 1: 2, 2: 3 }
 ```
+
+Toutes les [primitives](/fr/docs/Web/JavaScript/Guide/Data_structures#les_valeurs_primitives) peuvent être décomposées dans des objets. Seules les chaînes de caractères ont des propriétés propres énumérables, et la décomposition de toute autre valeur ne crée pas de propriétés sur le nouvel objet.
+
+```js
+const obj = { ...true, ..."test", ...10 };
+// { '0': 't', '1': 'e', '2': 's', '3': 't' }
+```
+
+Lors de l'utilisation de la syntaxe de décomposition pour les appels de fonction, soyez conscient de la possibilité de dépasser la limite de longueur des arguments du moteur JavaScript. Voir {{JSxRef("Function.prototype.apply()")}} pour plus de détails.
 
 ## Exemples
 
-### Utiliser la décomposition dans les appels de fonction
+### La décomposition dans les appels de fonction
 
-#### Améliorer la fonction `apply()`
+#### Remplacer `apply()`
 
-Il arrive souvent qu'on veuille utiliser {{jsxref( "Function.prototype.apply")}} avec un tableau parmi les arguments de la fonction utilisée :
-
-```js
-function f(x, y, z) {}
-var args = [0, 1, 2];
-f.apply(null, args);
-```
-
-avec la décomposition, on peut désormais écrire :
+Il est courant d'utiliser {{JSxRef("Function.prototype.apply()")}} dans les cas où vous souhaitez utiliser les éléments d'un tableau comme arguments d'une fonction.
 
 ```js
-function f(x, y, z) {}
-var args = [0, 1, 2];
-f(...args);
+function maFonction(x, y, z) {}
+const args = [0, 1, 2];
+maFonction.apply(null, args);
 ```
 
-Tout argument passé à une fonction peut être décomposé grâce à cette syntaxe et cette syntaxe peut être utilisée pour plusieurs arguments.
+Avec la syntaxe de décomposition, ce qui précède peut être écrit comme suit&nbsp;:
 
 ```js
-function f(v, w, x, y, z) {}
-var args = [0, 1];
-f(-1, ...args, 2, ...[3]);
+function maFonction(x, y, z) {}
+const args = [0, 1, 2];
+maFonction(...args);
 ```
 
-#### Utiliser `apply()` avec l'opérateur `new`
-
-Avec ES5, il n'est pas possible d'utiliser `new` avec `apply` (selon ES5 `apply` effectue un appel `[[Call]]` et pas un appel `[[Construct]]`). Avec ES2015, la syntaxe de décomposition permet de le faire naturellement :
+Tout argument dans la liste des arguments peut utiliser la syntaxe de décomposition, et la syntaxe de décomposition peut être utilisée plusieurs fois.
 
 ```js
-var champsDate = lireChampsDate(maBaseDeDonnées);
-var d = new Date(...champsDate);
+function maFonction(v, w, x, y, z) {}
+const args = [0, 1];
+maFonction(-1, ...args, 2, ...[3]);
 ```
 
-Afin d'utiliser `new` avec un tableau de paramètres, sans utiliser la décomposition, il faudrait l'employer indirectement grâce à une application partielle :
+#### Appliquer pour l'opérateur `new`
+
+Lors de l'appel d'un constructeur avec {{JSxRef("new")}}, il n'est pas possible d'utiliser **directement** un tableau et `apply()`, car `apply()` _appelle_ la fonction cible au lieu de la _construire_, ce qui signifie, entre autres, que [`new.target`](/fr/docs/Web/JavaScript/Reference/Operators/new.target) est `undefined`. Cependant, un tableau peut être facilement utilisé avec `new` grâce à la syntaxe de décomposition&nbsp;:
 
 ```js
-function applyAndNew(constructor, args) {
-  function partial() {
-    return constructor.apply(this, args);
-  }
-  if (typeof constructor.prototype === "object") {
-    partial.prototype = Object.create(constructor.prototype);
-  }
-  return partial;
-}
-
-function monConstructeur() {
-  console.log("arguments.length: " + arguments.length);
-  console.log(arguments);
-  this.prop1 = "val1";
-  this.prop2 = "val2";
-}
-
-var mesArguments = ["bi", "bop", "bup", null];
-var monConstructeurAvecArguments = applyAndNew(monConstructor, mesArguments);
-
-console.log(new monConstructeurAvecArguments());
-// (log fourni par monConstructeur):           arguments.length: 4
-// (log fourni par monConstructeur):           ["bi", "bop", "bup", null]
-// (log fourni par "new monConstructeurAvecArguments"): {prop1: "val1", prop2: "val2"}
+const champsDate = [1970, 0, 1]; // 1 Jan 1970
+const d = new Date(...champsDate);
 ```
 
-### Utiliser la décomposition dans les littéraux de tableau
+### La décomposition dans les littéraux de tableau
 
-#### Améliorer les littéraux de tableau
+#### Un littéral de tableau plus puissant
 
-À l'heure actuelle, sans la décomposition, si on a un tableau et qu'on souhaite créer un nouveau tableau composé du premier, on ne peut pas utiliser un littéral de tableau et il faut utiliser des fonctions comme {{jsxref("Array.prototype.push", "push()")}}, {{jsxref("Array.prototype.splice", "splice()")}}, {{jsxref("Array.prototype.concat", "concat()")}}, etc. Avec la syntaxe de décomposition, cela devient plus succinct :
+Sans la syntaxe de décomposition, la syntaxe des littéraux de tableau n'est plus suffisante pour créer un nouveau tableau en utilisant un tableau existant comme partie de celui-ci. À la place, du code impératif doit être utilisé en combinant plusieurs méthodes, y compris {{JSxRef("Array/push", "push()")}}, {{JSxRef("Array/splice", "splice()")}}, {{JSxRef("Array/concat", "concat()")}}, etc. Avec la syntaxe de décomposition, cela devient beaucoup plus succinct&nbsp;:
 
 ```js
-var articulations = ["épaules", "genoux"];
-var corps = ["têtes", ...articulations, "bras", "pieds"];
-// ["têtes", "épaules", "genoux", "bras", "pieds"]
+const morceaux = ["shoulders", "knees"];
+const paroles = ["head", ...morceaux, "and", "toes"];
+//  ["head", "shoulders", "knees", "and", "toes"]
 ```
 
-Comme pour les fonctions, la syntaxe peut être utilisé plusieurs fois.
+Tout comme la décomposition pour les listes d'arguments, `...` peut être utilisé n'importe où dans le littéral de tableau, et peut être utilisé plusieurs fois.
 
 #### Copier un tableau
 
-```js
-var arr = [1, 2, 3];
-var arr2 = [...arr];
-arr2.push(4);
+Vous pouvez utiliser la syntaxe de décomposition pour créer une {{Glossary("shallow copy", "copie superficielle")}} d'un tableau. Chaque élément du tableau conserve son identité sans être copié.
 
-console.log(arr2); // [1, 2, 3, 4]
-console.log(arr); // [1, 2, 3] (inchangé)
+```js
+const tab = [1, 2, 3];
+const tab2 = [...tab]; // like tab.slice()
+
+tab2.push(4);
+// tab2 devient [1, 2, 3, 4]
+// tab reste inchangé
 ```
 
-> [!NOTE]
-> Lorsqu'on utilise la décomposition pour copier un tableau, celle-ci ne s'applique qu'au premier niveau de profondeur. Par conséquent, il peut ne pas convenir pour la copie des tableaux multidimensionnels (des tableaux imbriqués dans d'autres tableaux) comme le montre l'exemple suivant (il en va de même avec {{jsxref("Object.assign()")}} et la décomposition).
+La syntaxe de décomposition ne copie effectivement qu'un niveau d'un tableau. Par conséquent, elle peut ne pas convenir pour copier des tableaux multidimensionnels. Il en va de même avec {{JSxRef("Object.assign()")}} — aucune opération native en JavaScript ne fait de clonage profond. La méthode de l'API Web {{DOMxRef("Window.structuredClone", "structuredClone()")}} permet de copier en profondeur les valeurs de certains [types pris en charge](/fr/docs/Web/API/Web_Workers_API/Structured_clone_algorithm#types_pris_en_charge). Voir {{Glossary("shallow copy", "copie superficielle")}} pour plus de détails.
 
-```js
-var a = [[1], [2], [3]];
-var b = [...a]; // b vaut [[1], [2], [3]]
+```js example-bad
+const a = [[1], [2], [3]];
+const b = [...a];
 
-b.shift().shift(); // *a* vaut désormais [[], [2], [3]];
+b.shift().shift();
+// 1
+
+// Oh non ! Maintenant, le tableau 'a' est également affecté :
+console.log(a);
+// [[], [2], [3]]
 ```
 
 #### Une meilleure façon de concaténer des tableaux
 
-{{jsxref("Array.prototype.concat", "concat")}} est souvent utilisé afin de concaténer un tableau à la suite d'une autre. Avec ES5, on aurait le code suivant :
+{{JSxRef("Array.prototype.concat()")}} est souvent utilisé pour concaténer un tableau à la fin d'un tableau existant. Sans la syntaxe de décomposition, cela se fait ainsi&nbsp;:
 
 ```js
-var arr1 = [0, 1, 2];
-var arr2 = [3, 4, 5];
-// On ajoute les éléments de arr2 après ceux de arr1
-var nouveauTableau = arr1.concat(arr2);
+let tab1 = [0, 1, 2];
+const tab2 = [3, 4, 5];
+
+// Ajoute tous les éléments de tab2 à tab1
+tab1 = tab1.concat(tab2);
 ```
 
-Avec ES2015 et la décomposition, on peut écrire :
+Avec la syntaxe de décomposition, cela devient&nbsp;:
 
 ```js
-var arr1 = [0, 1, 2];
-var arr2 = [3, 4, 5];
-arr1 = [...arr1, ...arr2]; // arr1 vaut [0, 1, 2, 3, 4, 5]
+let tab1 = [0, 1, 2];
+const tab2 = [3, 4, 5];
+
+tab1 = [...tab1, ...tab2];
+// tab1 devient [0, 1, 2, 3, 4, 5]
 ```
 
-{{jsxref("Array.prototype.unshift", "unshift")}} est souvent utilisé afin d'insérer des valeurs d'un tableau au début d'un autre tableau. Avec ES5, on peut écrire :
+{{JSxRef("Array.prototype.unshift()")}} est souvent utilisé pour insérer un tableau de valeurs au début d'un tableau existant. Sans la syntaxe de décomposition, cela se fait ainsi&nbsp;:
 
 ```js
-var arr1 = [0, 1, 2];
-var arr2 = [3, 4, 5];
-// On ajoute tous les éléments
-// de arr2 au début de arr1
-Array.prototype.unshift.apply(arr1, arr2); // arr1 vaut [3, 4, 5, 0, 1, 2]
+const tab1 = [0, 1, 2];
+const tab2 = [3, 4, 5];
+
+//  Ajoute tous les éléments de tab2 au début de tab1
+Array.prototype.unshift.apply(tab1, tab2);
+console.log(tab1); // [3, 4, 5, 0, 1, 2]
 ```
 
-Avec ES2015 et la décomposition, on peut écrire :
+Avec la syntaxe de décomposition, cela devient&nbsp;:
 
 ```js
-var arr1 = [4, 5, 6];
-var arr2 = [1, 2, 3];
-arr1 = [...arr2, ...arr1];
-// arr1 vaut désormais [1, 2, 3, 4, 5, 6]
+let tab1 = [0, 1, 2];
+const tab2 = [3, 4, 5];
+
+tab1 = [...tab2, ...tab1];
+console.log(tab1); // [3, 4, 5, 0, 1, 2]
 ```
 
 > [!NOTE]
-> Il y a une différence avec `unshift()` : ici, on crée un nouveau tableau qui est affecté à `arr1`, le tableau original de `arr1` n'est pas modifié "sur place".
+> Contrairement à `unshift()`, cela crée un nouveau `tab1`, au lieu de modifier le tableau `tab1` original sur place.
 
-### Utiliser la décomposition avec les littéraux objet
+#### Ajouter conditionnellement des valeurs à un tableau
 
-[La proposition relative à la décomposition des propriétés (actuellement au stade de proposition de niveau 4)](https://github.com/tc39/proposal-object-rest-spread) vise à ajouter la décomposition des propriétés pour [les littéraux objets](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer). Cela permet de copier les propriétés énumérables directement rattachées à un objet source sur un nouvel objet.
-
-Le clonage superficiel (qui ne rattache pas le prototype) ou la fusion d'objets peut donc être obtenue avec une syntaxe plus concise que celle utilisant {{jsxref("Object.assign()")}}.
+Vous pouvez rendre un élément présent ou absent dans un littéral de tableau, en fonction d'une condition, en utilisant un [opérateur conditionnel](/fr/docs/Web/JavaScript/Reference/Operators/Conditional_operator).
 
 ```js
-var profil = { prenom: "Sarah", profilComplet: false };
-var profilMisAJour = { nom: "Dupont", profilComplet: true };
-
-var clone = { ...profil };
-// Object { prenom: 'Sarah', profilComplet: false }
-
-var fusion = { ...profil, ...profilMisAJour };
-// Object { prenom: 'Sarah', nom: 'Dupont', profilComplet: true };
+const estEte = false;
+const fruits = ["pomme", "banane", ...(estEte ? ["melon"] : [])];
+// ['pomme', 'banane']
 ```
 
-On notera que {{jsxref("Object.assign()")}} déclenche [les mutateurs](/fr/docs/Web/JavaScript/Reference/Functions/set), ce qui n'est pas le cas pour la syntaxe de décomposition.
-
-Il n'est pas possible de remplacer ou de recopier le comportement de la fonction {{jsxref("Object.assign()")}} :
+Lorsque la condition est `false`, nous étendons un tableau vide, de sorte que rien n'est ajouté au tableau final. Notez que c'est différent de ce qui suit&nbsp;:
 
 ```js
-var profil = { prenom: 'Sarah', profilComplet: false };
-var profilMisAJour = { nom: 'Dupont', profilComplet: true };
-
-const fusionner = ( ...objets) => {...objets};
-var nouveauProfil = fusionner(profil, profilMisAJour);
-// Object { 0: { prenom: 'Sarah', profilComplet: false }, 1: { nom: 'Dupont', profilComplet: true } }
-
-var autreNouveauProfil = fusion({}, obj1, obj2);
-// Object { 0: {}, 1: { prenom: 'Sarah', profilComplet: false }, 2: { nom: 'Dupont', profilComplet: true } }
+const fruits = ["pomme", "banane", estEte ? "melon" : undefined];
+// ['pomme', 'banane', undefined]
 ```
 
-Dans l'exemple précédent, la syntaxe de décomposition ne fonctionne pas comme on pourrait s'y attendre : il décompose les arguments en un tableau grâce au paramètre du reste.
+Dans ce cas, un élément `undefined` supplémentaire est ajouté lorsque `estEte` est `false`, et cet élément est parcouru par des méthodes telles que {{JSxRef("Array.prototype.map()")}}.
 
-### La décomposition ne s'applique qu'aux itérables
+### La décomposition dans les littéraux d'objet
 
-Pour rappel : la syntaxe de décomposition ne s'applique qu'[aux objets itérables](/fr/docs/Web/JavaScript/Reference/Iteration_protocols) :
+#### Copier et fusionner des objets
+
+Vous pouvez utiliser la syntaxe de décomposition pour fusionner plusieurs objets en un nouvel objet.
 
 ```js
-var obj = { clé1: "valeur1" };
-function maFonction(x) {
-  console.log(x); // undefined
-}
-maFonction(...obj);
-var args = [...obj];
-console.log(args, args.length); //[] 0
+const obj1 = { toto: "truc", x: 42 };
+const obj2 = { truc: "machin", y: 13 };
+
+const objFusionne = { ...obj1, ...obj2 };
+// { toto: "truc", x: 42, truc: "machin", y: 13 }
 ```
 
-### Utiliser la décomposition avec de nombreuses valeurs
+Une seule décomposition crée une copie superficielle de l'objet original (mais sans les propriétés non énumérables et sans copier le prototype), similaire à [copier un tableau](#copier_un_tableau).
 
-Lorsqu'on utilise la décomposition (comme dans les exemples précédents), il faut faire attention à ne pas dépasser le nombre maximal d'arguments du moteur JavaScript. En effet, la décomposition place toutes les valeurs sources dans la pile. Pour plus d'informations, consulter {{jsxref( "Function.prototype.apply")}}.
+```js
+const objClone = { ...obj1 };
+// { toto: "truc", x: 42 }
+```
 
-## Les paramètres du reste
+#### Surcharger des propriétés
 
-La syntaxe des paramètres du reste ressemble à la syntaxe de décomposition mais est utilisée afin de destructurer des tableaux et des objets. D'une certaine façon, la syntaxe du reste est l'opposée de la décomposition : la première collecte plusieurs éléments et les condense en un seul élément tandis que la seconde explose les éléments. Pour plus d'informations, voir la page sur [les paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters).
+Lorsque un objet est décomposé dans un autre objet, ou lorsque plusieurs objets sont décomposés dans un seul objet, et que des propriétés portant le même nom sont rencontrées, la propriété prend la dernière valeur assignée tout en restant à la position où elle a été initialement définie.
+
+```js
+const obj1 = { toto: "truc", x: 42 };
+const obj2 = { toto: "machin", y: 13 };
+
+const objFusionne = { x: 41, ...obj1, ...obj2, y: 9 }; // { x: 42, toto: "machin", y: 9 }
+```
+
+#### Ajouter conditionnellement des propriétés à un objet
+
+Vous pouvez rendre un élément présent ou absent dans un littéral d'objet, en fonction d'une condition, en utilisant un [opérateur conditionnel](/fr/docs/Web/JavaScript/Reference/Operators/Conditional_operator).
+
+```js
+const estEte = false;
+const fruits = {
+  pomme: 10,
+  banane: 5,
+  ...(estEte ? { melon: 30 } : {}),
+};
+// { pomme: 10, banane: 5 }
+```
+
+Le cas où la condition est `false` est un objet vide, de sorte que rien n'est étendu dans l'objet final. Notez que c'est différent du cas suivant&nbsp;:
+
+```js
+const fruits = {
+  pomme: 10,
+  banane: 5,
+  melon: estEte ? 30 : undefined,
+};
+// { pomme: 10, banane: 5, melon: undefined }
+```
+
+Dans ce cas, la propriété `melon` est toujours présente et est parcourue par des méthodes telles que {{JSxRef("Object.keys()")}}.
+
+Comme les primitives peuvent également être étendues dans des objets, et d'après l'observation que toutes les valeurs {{Glossary("falsy", "équivalentes à faux")}} n'ont pas de propriétés énumérables, vous pouvez simplement utiliser un opérateur [ET logique](/fr/docs/Web/JavaScript/Reference/Operators/Logical_AND)&nbsp;:
+
+```js
+const estEte = false;
+const fruits = {
+  pomme: 10,
+  banane: 5,
+  ...(estEte && { melon: 30 }),
+};
+```
+
+Dans ce cas, si `estEte` est une valeur équivalente à faux, aucune propriété n'est créée sur l'objet `fruits`.
+
+#### Comparer avec `Object.assign()`
+
+Notez que {{JSxRef("Object.assign()")}} peut être utilisé pour muter un objet, alors que la syntaxe de décomposition ne le peut pas.
+
+```js
+const obj1 = { toto: "truc", x: 42 };
+Object.assign(obj1, { x: 1337 });
+console.log(obj1); // { toto: "truc", x: 1337 }
+```
+
+De plus, {{JSxRef("Object.assign()")}} déclenche les accesseurs sur l'objet cible, alors que la syntaxe de décomposition ne le fait pas.
+
+```js
+const objetAffecte = Object.assign(
+  {
+    set toto(val) {
+      console.log(val);
+    },
+  },
+  { toto: 1 },
+);
+// Journalise "1" ; objectAssign.toto est toujours le mutateur d'origine
+
+const decompose = {
+  set toto(val) {
+    console.log(val);
+  },
+  ...{ toto: 1 },
+};
+// Rien n'est journalisé ; decompose.toto est 1
+```
+
+Vous ne pouvez pas réimplémenter naïvement la fonction {{JSxRef("Object.assign()")}} à l'aide d'une seule décomposition&nbsp;:
+
+```js
+const obj1 = { toto: "truc", x: 42 };
+const obj2 = { toto: "machin", y: 13 };
+const merge = (...objets) => ({ ...objets });
+
+const objFusionne1 = merge(obj1, obj2);
+// { 0: { toto: 'truc', x: 42 }, 1: { toto: 'machin', y: 13 } }
+
+const objFusionne2 = merge({}, obj1, obj2);
+// { 0: {}, 1: { toto: 'truc', x: 42 }, 2: { toto: 'machin', y: 13 } }
+```
+
+Dans l'exemple ci-dessus, la syntaxe de décomposition ne fonctionne pas comme on peut s'y attendre&nbsp;: elle décompose un _tableau_ d'arguments dans le littéral d'objet, en raison du paramètre de reste. Voici une implémentation de `merge` utilisant la syntaxe de décomposition, dont le comportement est similaire à {{JSxRef("Object.assign()")}}, sauf qu'elle ne déclenche pas les accesseurs et ne mutile aucun objet&nbsp;:
+
+```js
+const obj1 = { toto: "truc", x: 42 };
+const obj2 = { toto: "machin", y: 13 };
+const merge = (...objets) => objets.reduce((acc, cur) => ({ ...acc, ...cur }));
+
+const objFusionne = merge(obj1, obj2);
+// { toto: 'machin', x: 42, y: 13 }
+```
 
 ## Spécifications
 
@@ -253,5 +362,5 @@ La syntaxe des paramètres du reste ressemble à la syntaxe de décomposition ma
 ## Voir aussi
 
 - [Paramètres du reste](/fr/docs/Web/JavaScript/Reference/Functions/rest_parameters)
-- [Le billet de ES6 en détails sur la décomposition](https://tech.mozfr.org/post/2015/06/05/ES6-en-details-%3A-la-decomposition)
-- {{jsxref("Function.prototype.apply()")}}
+- [Propriétés du reste](/fr/docs/Web/JavaScript/Reference/Operators/Destructuring#les_propriétés_du_reste_et_les_éléments_du_reste)
+- La méthode {{JSxRef("Function.prototype.apply()")}}

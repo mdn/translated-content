@@ -1,9 +1,9 @@
 ---
-title: CSS `:current` 擬似クラス
+title: "`:current` 擬似クラス"
 short-title: :current
 slug: Web/CSS/Reference/Selectors/:current
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 {{SeeCompatTable}}
@@ -101,7 +101,7 @@ p {
   }
   @supports not selector(:current) {
     body::before {
-      content: "このブラウザーは :current 擬似要素に対応していません。";
+      content: "このブラウザーは :current 擬似クラスに対応していません。";
     }
   }
 }
@@ -130,19 +130,11 @@ p {
 
 この例は次のように表示されます。
 
-{{EmbedLiveSample("live-sample___custom-search-results", "100%", 300)}}
+{{EmbedLiveSample("custom-search-results", "100%", 300)}}
 
 ブラウザの「ページ内検索」機能を使って、例文中に複数回登場する "aliquam"、"amet"、"tortor" といった単語を探してみてください。検索結果の「前へ」と「次へ」を切り替えて、`:current` のスタイルを確認してみましょう。
 
 ### 現在表示中の WebVTT の字幕をスタイル設定
-
-#### CSS
-
-```css
-:current(p, span) {
-  background-color: yellow;
-}
-```
 
 #### HTML
 
@@ -157,6 +149,14 @@ p {
     src="subtitles.vtt"
     default />
 </video>
+```
+
+#### CSS
+
+```css
+:current(p, span) {
+  background-color: yellow;
+}
 ```
 
 #### WebVTT

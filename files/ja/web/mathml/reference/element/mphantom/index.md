@@ -1,45 +1,52 @@
 ---
 title: <mphantom>
 slug: Web/MathML/Reference/Element/mphantom
-original_slug: Web/MathML/Element/mphantom
+l10n:
+  sourceCommit: c263f06fa14ed56153e345006bb459c9df014b98
 ---
 
-{{MathMLRef}}
-
-MathML の `<mphantom>` 要素は、表示上は不可視だが一定の広がり（高さ、幅、ベースライン位置）を維持した要素です。
+**`<mphantom>`** は [MathML](/ja/docs/Web/MathML) の要素で、不可視でレンダリングされますが、高さ、幅、ベースライン位置などの寸法は維持されます。
 
 ## 属性
 
-- class, id, style
-  - : Provided for use with [stylesheets](/ja/docs/Web/CSS).
-- mathbackground
-  - : 背景色。`#rgb`, `#rrggbb` および [HTML color names](/ja/docs/Web/CSS/Reference/Values/color_value#color_keywords) を用いることができる。
+この要素は、[グローバル MathML 属性](/ja/docs/Web/MathML/Reference/Global_attributes)を受け入れます。
 
 ## 例
 
-Sample rendering: ![x+ z](mphantom.png)
-
-Rendering in your browser: <math><mrow><mi>x </mi><mo>+ </mo><mphantom><mi>y </mi><mo>+ </mo></mphantom><mi>z</mi></mrow></math>
-
 ```html
-<math>
+<math display="block">
   <mrow>
-    <mi> x </mi>
-    <mo> + </mo>
+    <mi>x</mi>
+    <mo>+</mo>
     <mphantom>
-      <mi> y </mi>
-      <mo> + </mo>
+      <mi>y</mi>
+      <mo>+</mo>
     </mphantom>
-    <mi> z </mi>
+    <mi>z</mi>
   </mrow>
 </math>
 ```
+
+{{EmbedLiveSample("Examples")}}
+
+## 技術的概要
+
+<table class="properties">
+  <tr>
+    <th scope="row">
+      <a href="/ja/docs/Web/Accessibility/ARIA/Reference/Roles">暗黙の ARIA ロール</a>
+    </th>
+    <td>
+      なし
+    </td>
+  </tr>
+</table>
 
 ## 仕様書
 
 {{Specifications}}
 
-## ブラウザーごとの互換性
+## ブラウザーの互換性
 
 {{Compat}}
 

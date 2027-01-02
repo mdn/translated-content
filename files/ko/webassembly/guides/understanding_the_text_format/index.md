@@ -37,7 +37,7 @@ WebAssembly에서 바이너리와 텍스트 사이에 기본적인 코드 교환
 
 ```rust
     0000000: 0061 736d              ; WASM_BINARY_MAGIC
-    0000004: 0d00 0000              ; WASM_BINARY_VERSION
+    0000004: 0100 0000              ; WASM_BINARY_VERSION
 ```
 
 ### Adding functionality to your module

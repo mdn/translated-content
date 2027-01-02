@@ -17,7 +17,7 @@ CSS を学ぶのは大変な作業かもしれません。
 - [CSS の基本](/ja/docs/Learn_web_development/Getting_started/Your_first_website/Styling_the_content)
   - : このガイドは全くの初心者を対象としています。 CSS を 1 行も書いたことがない？- そんなあなたのためのガイドです。
     この本では、この言語の基本的な概念を説明し、基本的なスタイルシートの書き方を解説しています。
-- [複数の背景画像の利用](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
+- [複数の背景画像の使用](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
   - : 背景はスタイル設定の基本です。 CSS では、各ボックスに複数の背景を設定することができます。このチュートリアルでは、背景がどのように作用し、どのように素敵な効果を得るかを説明します。
 - [背景画像の拡大縮小](/ja/docs/Web/CSS/Guides/Backgrounds_and_borders/Resizing_background_images)
   - : CSS では、要素の背景として使用する画像のサイズを変更することができます。

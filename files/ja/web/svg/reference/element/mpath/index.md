@@ -2,7 +2,7 @@
 title: <mpath>
 slug: Web/SVG/Reference/Element/mpath
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<mpath>`** は [SVG](/ja/docs/Web/SVG) における {{SVGElement("animateMotion")}} 要素のサブ要素で、モーションパスの定義として外部の {{SVGElement("path")}} 要素を参照する機能を提供します。
@@ -13,6 +13,14 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
+
+- {{SVGAttr("href")}}
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
 
 ## DOM インターフェイス
@@ -39,8 +47,8 @@ l10n:
     stroke="blue"
     stroke-width="2" />
 
-  <!-- Draw the outline of the motion path in blue, along
-          with three small circles at the start, middle and end. -->
+  <!-- モーションパスの輪郭を青色で描き、
+       始点、中点、終点に小さな円を3つ配置 -->
   <path
     id="path1"
     d="M100,250 C 100,50 400,50 400,250"
@@ -51,15 +59,15 @@ l10n:
   <circle cx="250" cy="100" r="17.64" fill="blue" />
   <circle cx="400" cy="250" r="17.64" fill="blue" />
 
-  <!-- Here is a triangle which will be moved about the motion path.
-       It is defined with an upright orientation with the base of
-       the triangle centered horizontally just above the origin. -->
+  <!-- モーションパスに沿って移動する三角形です。
+       原点のすぐ上で底辺が水平方向の中央に配置され、
+       上向きの向きに定義されています。 -->
   <path
     d="M-25,-12.5 L25,-12.5 L 0,-87.5 z"
     fill="yellow"
     stroke="red"
     stroke-width="7.06">
-    <!-- Define the motion path animation -->
+    <!-- モーションパスのアニメーションを定義 -->
     <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
       <mpath href="#path1" />
     </animateMotion>

@@ -3,7 +3,7 @@ title: En-tête X-Permitted-Cross-Domain-Policies
 short-title: X-Permitted-Cross-Domain-Policies
 slug: Web/HTTP/Reference/Headers/X-Permitted-Cross-Domain-Policies
 l10n:
-  sourceCommit: 13ef67a4ffbdb929415dfa1b3d65ab1aa9ebe5da
+  sourceCommit: a4ff34eef85ccb654c5c3af7974caba396e8adcf
 ---
 
 {{Glossary("response Header", "L'en-tête de réponse")}} HTTP **`X-Permitted-Cross-Domain-Policies`** définit une méta-politique qui contrôle si les ressources du site peuvent être accessibles inter-origines par un document s'exécutant dans un client web comme Adobe Acrobat ou Microsoft Silverlight.
@@ -89,4 +89,4 @@ Documenté dans la [spécification Adobe des fichiers de politique inter-origine
 - [Guides pratiques de mise en œuvre de la sécurité](/fr/docs/Web/Security/Practical_implementation_guides)
 - [L'observatoire HTTP](/fr/observatory/) outil de test d'en-têtes
 - [Configuration inter-origine <sup>(angl.)</sup>](https://www.adobe.com/devnet-docs/acrobatetk/tools/AppSec/xdomain.html) sur adobe.com
-- [`X-Permitted-Cross-Domain-Policies` <sup>(angl.)</sup>](https://owasp.github.io/www-project-secure-headers/response-headers/#x-permitted-cross-domain-policies) dans le projet OWASP Secure Headers
+- [`X-Permitted-Cross-Domain-Policies` <sup>(angl.)</sup>](https://secure-headers-project.owasp.org/response-headers/#x-permitted-cross-domain-policies) dans le projet OWASP Secure Headers

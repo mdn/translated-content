@@ -3,7 +3,7 @@ title: "Élément HTML `<header>` : l'élément d'en-tête"
 short-title: <header>
 slug: Web/HTML/Reference/Elements/header
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<header>`** représente du contenu introductif, généralement un groupe d'éléments d'introduction ou d'aides à la navigation. Il peut contenir des éléments de titre mais aussi un logo, un formulaire de recherche, le nom d'un·e auteur·ice et d'autres éléments.
@@ -51,6 +51,10 @@ header > time {
 }
 ```
 
+## Attributs
+
+Cet élément inclut uniquement les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
+
 ## Notes d'utilisation
 
 Lorsqu'il n'est pas imbriqué dans du [contenu de section](/fr/docs/Web/HTML/Guides/Content_categories#contenu_sectionnant), dans un élément HTML {{HTMLElement("main")}}, ou dans un élément ayant le même rôle ARIA implicite que ces éléments, l'élément `<header>` a le même sens que le repère global du site [`banner`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role). Il définit l'en‑tête global du site, qui comprend généralement un logo, le nom de l'organisation, une zone de recherche et éventuellement la navigation globale ou un slogan. Il se situe en règle générale en haut de la page.
@@ -59,17 +63,15 @@ Dans le cas contraire, lorsqu'il est imbriqué dans de tels éléments, il perd 
 
 ### Usage historique
 
-L'élément `<header>` existait à l'origine dès les débuts du HTML pour les en‑têtes. On le retrouve sur [le tout premier site web](https://info.cern.ch/). À un moment donné, les en‑têtes sont devenus les éléments [`<h1>` à `<h6>`](/fr/docs/Web/HTML/Reference/Elements/Heading_Elements), ce qui a permis à `<header>` de remplir un rôle différent.
-
-## Attributs
-
-Cet élément inclut uniquement les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
+L'élément `<header>` existait à l'origine dès les débuts du HTML pour les en‑têtes. On le retrouve sur [le tout premier site web <sup>(angl.)</sup>](https://info.cern.ch/). À un moment donné, les en‑têtes sont devenus les éléments [`<h1>` à `<h6>`](/fr/docs/Web/HTML/Reference/Elements/Heading_Elements), ce qui a permis à `<header>` de remplir un rôle différent.
 
 ## Accessibilité
 
 L'élément `<header>` définit un repère [`banner`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role) lorsque son contexte est l'élément {{HTMLElement("body")}}.
 
-Lorsqu'il est placé à l'intérieur d'un {{HTMLElement("article")}}, d'un {{HTMLElement("main")}}, d'un {{HTMLElement("section")}}, d'un {{HTMLElement("nav")}}, d'un {{HTMLElement("aside")}}, ou d'un élément ayant le même rôle ARIA implicite que ces éléments, l'élément `<header>` a plutôt le rôle [`generic`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role) et n'est plus considéré comme un repère. Dans ce cas, il ne peut pas être étiqueté avec [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) ni avec [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby).
+Lorsqu'il est placé à l'intérieur de l'élément {{HTMLElement("main")}}, d'un élément de section tel que {{HTMLElement("article")}}, {{HTMLElement("section")}}, {{HTMLElement("nav")}}, ou {{HTMLElement("aside")}}, ou d'un élément ayant le même rôle ARIA que le rôle ARIA implicite de ces éléments, l'élément `<header>` a le rôle [`sectionheader`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) à la place, et n'est plus considéré comme un repère. Dans ce cas, il peut être étiqueté avec [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) ou [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby).
+
+Les navigateurs et les technologies d'assistance peuvent ne pas exposer le rôle `sectionheader` d'un `<header>` qui n'a pas de nom accessible, qui n'est pas sélectionnable et qui n'a pas d'autres attributs ARIA universels.
 
 ## Exemples
 

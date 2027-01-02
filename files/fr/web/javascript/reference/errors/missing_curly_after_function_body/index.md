@@ -1,18 +1,21 @@
 ---
 title: "SyntaxError: missing } after function body"
 slug: Web/JavaScript/Reference/Errors/Missing_curly_after_function_body
+l10n:
+  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
 ---
+
+L'exception JavaScript «&nbsp;missing } after function body&nbsp;» se produit lorsqu'il y a une erreur de syntaxe lors de la création d'une fonction quelque part. Vérifiez que toutes les accolades et parenthèses fermantes sont dans le bon ordre.
 
 ## Message
 
-```
-SyntaxError: Expected '}' (Edge)
+```plain
 SyntaxError: missing } after function body (Firefox)
 ```
 
 ## Type d'erreur
 
-{{jsxref("SyntaxError")}}
+{{JSxRef("SyntaxError")}}.
 
 ## Quel est le problème ?
 
@@ -22,45 +25,49 @@ Il y a une erreur de syntaxe près d'une création de fonction. Dans ce cas, il 
 
 ### Oubli d'une accolade fermante
 
-La plupart du temps, il s'agit d'une accolade manquante dans le code de la fonction :
+Souvent, il y a une accolade manquante dans le code de votre fonction&nbsp;:
 
-```js example-bad
-var charge = function() {
-  if (soleil) {
+```js-nolint example-bad
+function charge() {
+  if (ensoleille) {
     utiliserPanneauSolaire();
   } else {
-    utiliserVelo();
-};
+    faireUnePromenadeAVelo();
+}
 ```
 
-La forme correcte est :
+La forme correcte est&nbsp;:
 
 ```js example-good
-var charge = function () {
-  if (soleil) {
+function charge() {
+  if (ensoleille) {
     utiliserPanneauSolaire();
   } else {
-    utiliserVelo();
+    faireUnePromenadeAVelo();
   }
-};
+}
 ```
 
-Une erreur de ce type peut être moins visible lorsqu'on utilise les fonctions qui sont appelées immédiatement, [les fermetures](/fr/docs/Web/JavaScript/Guide/Closures) ou d'autres formes qui utilisent de nombreuses parenthèses et/ou accolades comme par exemple :
+Cela peut être plus obscur lors de l'utilisation de {{Glossary("IIFE", "IIFEs")}} ou d'autres constructions qui utilisent beaucoup de parenthèses et d'accolades, par exemple.
 
-```js example-bad
-(function() { if (true) { return false; } );
+```js-nolint example-bad
+(function () {
+  if (Math.random() < 0.01) {
+    faireQuelqueChose();
+  }
+)();
 ```
 
-Généralement, mettre en forme et vérifier l'indentation permet de repérer ces erreurs.
+Souvent, indenter différemment ou vérifier l'indentation permet de repérer ces erreurs.
 
 ```js example-good
 (function () {
-  if (true) {
-    return false;
+  if (Math.random() < 0.01) {
+    faireQuelqueChose();
   }
-});
+})();
 ```
 
 ## Voir aussi
 
-- [Les fonctions](/fr/docs/Web/JavaScript/Guide/Functions)
+- Le guide [des fonctions](/fr/docs/Web/JavaScript/Guide/Functions)

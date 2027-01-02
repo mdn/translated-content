@@ -1,13 +1,14 @@
 ---
 title: "GamepadPose: angularAcceleration プロパティ"
+short-title: angularAcceleration
 slug: Web/API/GamepadPose/angularAcceleration
 l10n:
-  sourceCommit: b6984118ac9482e683a654edfefa4b426ca3c7ca
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-{{domxref("GamepadPose")}} インターフェイスの読み取り専用プロパティ **`angularAcceleration`** は、{{domxref("Gamepad")}} の角加速度ベクトル (メートル毎秒毎秒) を表す配列を返します。
+**`angularAcceleration`** は {{domxref("GamepadPose")}} インターフェイスの読み取り専用プロパティで、{{domxref("Gamepad")}} の角加速度ベクトル（メートル毎秒毎秒）を表す配列を返します。
 
 言い換えると、センサーの `x` 軸・`y` 軸・`z` 軸のまわりの回転の現在の加速度です。
 
@@ -30,4 +31,4 @@ TBD
 ## 関連情報
 
 - [WebVR API](/ja/docs/Web/API/WebVR_API)
-- [Gamepad API](/ja/docs/Web/API/Gamepad_API)
+- [ゲームパッド API](/ja/docs/Web/API/Gamepad_API)

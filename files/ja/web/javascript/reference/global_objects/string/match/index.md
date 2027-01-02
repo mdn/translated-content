@@ -3,7 +3,7 @@ title: String.prototype.match()
 short-title: match()
 slug: Web/JavaScript/Reference/Global_Objects/String/match
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`match()`** は {{jsxref("String")}} 値のメソッドで、この文字列の[正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)に対する照合結果を受け取ります。
@@ -47,7 +47,7 @@ match(regexp)
 
 - ある文字列が正規表現 {{jsxref("RegExp")}} に一致するかどうかを知る必要がある場合は、 {{jsxref("RegExp.prototype.test()")}} を使用してください。
 - 一番最初に一致したものだけが欲しい場合は、代わりに {{jsxref("RegExp.prototype.exec()")}} を使ったほうが良いかもしれません。
-- キャプチャグループを取得する場合でグローバルフラグを設定する場合は、 {{jsxref("RegExp.prototype.exec()")}} を使用してください。
+- キャプチャグループを取得したい場合やグローバルフラグが設定されている場合は、{{jsxref("RegExp.prototype.exec()")}} または {{jsxref("String.prototype.matchAll()")}} を使用してください。
 
 正規表現が渡されたときの `match()` の意味についての詳しい情報は、[`RegExp.prototype[Symbol.match]()`](/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match) を参照してください。
 
@@ -167,7 +167,7 @@ console.log("123".match("1\\.3")); // null
 
 ## 関連情報
 
-- [`String.prototype.match` のポリフィル (`core-js`) （`Symbol.match` 対応のような現代の動作の実装付き）](https://github.com/zloirock/core-js#ecmascript-string-and-regexp)
+- [`String.prototype.match` のポリフィル (`core-js`) （修正と `Symbol.match` 対応のような現代の動作の実装付き）](https://core-js.io/docs/features/ecmascript/string-regexp)
 - [正規表現](/ja/docs/Web/JavaScript/Guide/Regular_expressions)ガイド
 - {{jsxref("String.prototype.matchAll()")}}
 - {{jsxref("RegExp")}}

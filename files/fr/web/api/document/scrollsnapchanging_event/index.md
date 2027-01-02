@@ -3,22 +3,26 @@ title: "Document : évènement scrollsnapchanging"
 short-title: scrollsnapchanging
 slug: Web/API/Document/scrollsnapchanging_event
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 9a0e5c1cfa8d5079e22c410de757707706f1cc75
 ---
 
 {{APIRef}}{{SeeCompatTable}}
 
-L'évènement **`scrollsnapchanging`** de l'interface {{DOMxRef("Document")}} est déclenché sur le [conteneur de défilement](/fr/docs/Glossary/Scroll_container) lorsque le navigateur détermine qu'une nouvelle cible d'accrochage de défilement est en attente, c'est-à-dire qu'elle sera sélectionnée lorsque le geste de défilement en cours prendra fin.
+L'évènement **`scrollsnapchanging`** de l'interface {{DOMxRef("Document")}} est déclenché sur le [conteneur de défilement](/fr/docs/Glossary/Scroll_container) lorsque le navigateur détermine qu'une nouvelle cible d'accrochage de défilement est en attente, c'est-à-dire qu'elle est sélectionnée lorsque le geste de défilement en cours prend fin.
 
 Cet évènement fonctionne de la même manière que l'évènement [`scrollsnapchanging`](/fr/docs/Web/API/Element/scrollsnapchanging_event) de l'interface {{DOMxRef("Element")}}, à la différence que l'ensemble du document HTML doit être défini comme le conteneur d'accrochage de défilement (c'est-à-dire que {{CSSxRef("scroll-snap-type")}} est défini sur l'élément {{HTMLElement("html")}}).
 
 ## Syntaxe
 
-Utilisez le nom de l'évènement dans des méthodes comme {{DOMxRef("EventTarget.addEventListener", "addEventListener()")}}, ou définissez une propriété de gestionnaire d'évènements.
+Utilisez le nom de l'évènement dans {{DOMxRef("EventTarget/addEventListener", "addEventListener()")}}&nbsp;:
 
 ```js-nolint
 addEventListener("scrollsnapchanging", (event) => { })
+```
 
+De manière alternative, en l'assignant à la [propriété de gestionnaire d'évènements](/fr/docs/Web/API/Document_Object_Model/Events#utiliser_les_propriétés_onevent) de l'interface&nbsp;:
+
+```js-nolint
 onscrollsnapchanging = (event) => { }
 ```
 
@@ -56,7 +60,7 @@ html {
 }
 ```
 
-Le fragment de code JavaScript suivant provoquera le déclenchement de l'évènement `scrollsnapchanging` sur le document HTML lorsqu'un enfant de l'élément `<main>` devient une cible d'accrochage en attente. Dans la fonction de gestion, nous appliquons une classe `pending` à l'enfant référencé par la propriété {{DOMxRef("SnapEvent.snapTargetBlock", "snapTargetBlock")}}, ce qui peut permettre de le mettre en forme différemment lorsque l'évènement se déclenche.
+Le fragment de code JavaScript suivant provoque le déclenchement de l'évènement `scrollsnapchanging` sur le document HTML lorsqu'un enfant de l'élément `<main>` devient une cible d'accrochage en attente. Dans la fonction de gestion, nous appliquons une classe `pending` à l'enfant référencé par la propriété {{DOMxRef("SnapEvent.snapTargetBlock", "snapTargetBlock")}}, ce qui peut permettre de le mettre en forme différemment lorsque l'évènement se déclenche.
 
 ```js
 document.addEventListener("scrollsnapchanging", (event) => {
@@ -71,7 +75,7 @@ document.addEventListener("scrollsnapchanging", (event) => {
 });
 ```
 
-Au début de la fonction, nous sélectionnons tous les éléments qui avaient précédemment la classe `pending` et nous la supprimons, afin que seule la cible d'accrochage en attente la plus récente soit mise en forme.
+Au début de la fonction, nous sélectionnons tous les éléments qui ont la classe `pending` et nous la supprimons, afin que seule la cible d'accrochage en attente la plus récente soit mise en forme.
 
 ## Spécifications
 

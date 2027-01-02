@@ -1,19 +1,20 @@
 ---
-title: Notification.data
+title: "Notification: data プロパティ"
+short-title: data
 slug: Web/API/Notification/data
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: e4c0939929e1b3e1fa3fd3da82b827fca3ed4c79
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{securecontext_header}}
+{{APIRef("Web Notifications")}}{{securecontext_header}} {{AvailableInWorkers}}
 
-**`data`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、 {{domxref("Notification.Notification","Notification()")}} コンストラクターの `data` オプションで指定された通知の構造化されたデータのクローンを返します。
+**`data`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、{{domxref("Notification.Notification","Notification()")}} コンストラクターの `data` オプションで指定された通知の構造化されたデータのクローンを返します。
 
 通知のデータは、通知と関連付けたい任意のデータを使用することができます。
 
 ## 値
 
-構造化されたクローン。
+構造化クローン。
 
 ## 例
 
@@ -21,13 +22,16 @@ l10n:
 
 ```js
 const options = {
-  body: "Do you like my body?",
-  data: "I like peas.",
+  body: "コードの提出に対して、新しいレビューコメントが 3 件追加されました。",
+  data: {
+    url: "https://example.com/review/12345",
+    status: "open",
+  },
 };
 
-const n = new Notification("Test notification", options);
+const n = new Notification("レビューに関する新しいアクティビティ", options);
 
-console.log(n.data); // should return 'I like peas.'
+console.log(n.data); // データオブジェクトをログ出力
 ```
 
 ## 仕様書

@@ -6,7 +6,7 @@ l10n:
   sourceCommit: bb4d21e3c6e71db4e0ba983a450d6ed628e82670
 ---
 
-{{APIRef("Shadow DOM")}}
+{{APIRef("Picture-in-Picture API")}}
 
 **`pictureInPictureElement`** は {{domxref("ShadowRoot")}} インターフェイスの読み取り専用プロパティで、このシャドウツリー内で現在、ピクチャインピクチャモードで表示されている要素 ({{domxref("Element")}}) を返します。現在、ピクチャインピクチャモードが使用されていない場合は `null` を返します。
 

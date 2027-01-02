@@ -29,7 +29,7 @@ console.log(new Date(8.64e15 + 1).toString()); // "Invalid Date"
 Il existe différentes méthodes permettant d'interagir avec l'horodatage stocké dans la date&nbsp;:
 
 - Vous pouvez interagir directement avec la valeur de l'horodatage en utilisant les méthodes {{JSxRef("Date/getTime", "getTime()")}} et {{JSxRef("Date/setTime", "setTime()")}}.
-- Les méthodes {{JSxRef("Date/valueOf", "valueOf()")}} et [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive) (lorsqu'elles reçoivent `"number"`) — qui sont automatiquement appelées lors de la [contrainte de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#contrainte_de_nombre) — retournent l'horodatage, ce qui fait que les objets `Date` se comportent comme leur horodatage lorsqu'ils sont utilisés dans des contextes numériques.
+- Les méthodes {{JSxRef("Date/valueOf", "valueOf()")}} et [`[Symbol.toPrimitive]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/Symbol.toPrimitive) (lorsqu'elles reçoivent `"number"`) — qui sont automatiquement appelées lors de la [contrainte de nombre](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number#conversion_en_nombre) — retournent l'horodatage, ce qui fait que les objets `Date` se comportent comme leur horodatage lorsqu'ils sont utilisés dans des contextes numériques.
 - Toutes les méthodes statiques ({{JSxRef("Date.now()")}}, {{JSxRef("Date.parse()")}}, et {{JSxRef("Date.UTC()")}}) retournent des horodatages au lieu d'objets `Date`.
 - Le constructeur {{JSxRef("Date/Date", "Date()")}} peut être appelé avec un horodatage comme unique argument.
 

@@ -2,7 +2,7 @@
 title: Codes de statut de réponse HTTP
 slug: Web/HTTP/Reference/Status
 l10n:
-  sourceCommit: a4c63d2855b2f557e7d1ee821dee65011d569a41
+  sourceCommit: 77bc3cd58bad9a95a48ed5aff36c32f25448d590
 ---
 
 Les codes de statut de réponse HTTP indiquent si une requête [HTTP](/fr/docs/Web/HTTP) a été exécutée avec succès ou non. Les réponses sont regroupées en cinq classes&nbsp;:
@@ -124,7 +124,7 @@ Les codes de statut listés ci-dessous sont définis par la [RFC 9110 <sup>(angl
   - : Le serveur refuse de brasser du café avec une théière.
 - {{HTTPStatus(421, "421 Misdirected Request")}}
   - : La requête a été envoyée à un serveur incapable de produire une réponse. Ce code peut être envoyé par un serveur qui n'a pas été configuré pour produire des réponses sujettes à la combinaison de schémas et d'identités incluse dans l'URI de la requête.
-- {{HTTPStatus(422, "422 Unprocessable Content")}} ({{Glossary("WebDAV")}})
+- {{HTTPStatus(422, "422 Unprocessable Content")}}
   - : La requête a bien été constituée mais n'a pas pu être traitée à cause d'erreurs sémantiques.
 - {{HTTPStatus(423, "423 Locked")}} ({{Glossary("WebDAV")}})
   - : La ressource qui est en train d'être consultée est verrouillée.

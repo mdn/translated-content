@@ -6,11 +6,11 @@ l10n:
   sourceCommit: b50ed7ac1c2ca21b4b5cfb594474a17da3f2e6c2
 ---
 
-L'attribut **`max`** définit la valeur maximale acceptable et valide pour le champ de saisie contenant l'attribut. Si la [`valeur`](/fr/docs/Web/HTML/Reference/Elements/input#value) de l'élément est supérieure à cette valeur, l'élément échoue à [la validation des contraintes](/fr/docs/Web/HTML/Guides/Constraint_validation). Cette valeur doit être supérieure ou égale à la valeur de l'attribut [`min`](min). Si l'attribut `max` est présent mais n'est pas défini ou est invalide, aucune valeur `max` n'est appliquée. Si l'attribut `max` est valide et qu'une valeur non vide est supérieure au maximum autorisé par l'attribut `max`, la validation des contraintes empêchera la soumission du formulaire.
+L'attribut **`max`** définit la valeur maximale acceptable et valide pour le champ de saisie contenant l'attribut. Si la [`valeur`](/fr/docs/Web/HTML/Reference/Elements/input#value) de l'élément est supérieure à cette valeur, l'élément échoue à [la validation des contraintes](/fr/docs/Web/HTML/Guides/Constraint_validation). Cette valeur doit être supérieure ou égale à la valeur de l'attribut [`min`](min). Si l'attribut `max` est présent mais n'est pas défini ou est invalide, aucune valeur `max` n'est appliquée. Si l'attribut `max` est valide et qu'une valeur non vide est supérieure au maximum autorisé par l'attribut `max`, la validation des contraintes empêche l'envoi du formulaire.
 
-Valable pour les types de saisie numérique, y compris les types `{{HTMLElement("input/date", "date")}}`, `{{HTMLElement("input/month", "month")}}`, `{{HTMLElement("input/week", "week")}}`, `{{HTMLElement("input/time", "time")}}`, `{{HTMLElement("input/datetime-local", "datetime-local")}}`, `{{HTMLElement("input/number", "number")}}` et `{{HTMLElement("input/range", "range")}}`, ainsi que les deux éléments HTML {{HTMLElement("progress")}} et {{HTMLElement("meter")}}, l'attribut `max` est un nombre qui spécifie la valeur la plus positive qu'un contrôle de formulaire doit considérer comme valide.
+Valable pour les types de saisie numérique, y compris les types `{{HTMLElement("input/date", "date")}}`, `{{HTMLElement("input/month", "month")}}`, `{{HTMLElement("input/week", "week")}}`, `{{HTMLElement("input/time", "time")}}`, `{{HTMLElement("input/datetime-local", "datetime-local")}}`, `{{HTMLElement("input/number", "number")}}` et `{{HTMLElement("input/range", "range")}}`, ainsi que les deux éléments HTML {{HTMLElement("progress")}} et {{HTMLElement("meter")}}, l'attribut `max` est un nombre qui définit la valeur la plus positive qu'un contrôle de formulaire doit considérer comme valide.
 
-Si la valeur dépasse la valeur maximale autorisée, l'attribut JavaScript {{DOMxRef("ValidityState.rangeOverflow")}} sera vrai, et le contrôle sera assorti des pseudo-classes {{CSSxRef(":out-of-range")}} et {{CSSxRef(":invalid")}}.
+Si la valeur dépasse la valeur maximale autorisée, l'attribut JavaScript {{DOMxRef("ValidityState.rangeOverflow")}} est vrai, et le contrôle est assorti des pseudo-classes {{CSSxRef(":out-of-range")}} et {{CSSxRef(":invalid")}}.
 
 ### Syntaxe
 
@@ -69,7 +69,7 @@ Si la valeur dépasse la valeur maximale autorisée, l'attribut JavaScript {{DOM
 </table>
 
 > [!NOTE]
-> Lorsque les données saisies par l'utilisateur·ice ne respectent pas la valeur maximale fixée, la valeur est considérée comme invalide dans la validation des contraintes et correspondra aux pseudo-classes CSS {{CSSxRef(":invalid")}} et {{CSSxRef(":out-of-range")}}.
+> Lorsque les données saisies par l'utilisateur·ice ne respectent pas la valeur maximale fixée, la valeur est considérée comme invalide dans la validation des contraintes et correspond aux pseudo-classes CSS {{CSSxRef(":invalid")}} et {{CSSxRef(":out-of-range")}}.
 
 Voir la [validation côté client](/fr/docs/Web/HTML/Guides/Constraint_validation) et {{DOMxRef("ValidityState.rangeOverflow", "rangeOverflow")}} pour plus d'informations.
 

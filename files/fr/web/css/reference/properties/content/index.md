@@ -400,7 +400,7 @@ Lorsqu'un lecteur d'écran navigue vers un lien dans la liste, les navigateurs c
 
 Cet exemple remplace un élément régulier&nbsp;! Le contenu de l'élément est remplacé par un SVG utilisant le type {{CSSxRef("url_value", "&lt;url&gt;")}}.
 
-Les pseudo-éléments ne sont pas rendus sur les éléments remplacés. Comme cet élément est remplacé, tous les `::after` ou `::before` correspondants ne sont pas générés ou appliqués. Pour démontrer cela, nous incluons un bloc de déclaration `::after`, tentant d'ajouter l'`id` en tant que contenu généré. Ce pseudo-élément n'est pas généré, car l'élément est remplacé.
+Les pseudo-éléments ne sont pas rendus sur les éléments remplacés. Comme cet élément est remplacé, tous les `::after` ou `::before` correspondants ne sont pas générés ou appliqués. Pour démontrer cela, nous incluons un bloc de déclaration `::after`, tentant d'ajouter un `id` en tant que contenu généré. Ce pseudo-élément n'est pas généré, car l'élément est remplacé.
 
 #### HTML
 
@@ -415,7 +415,7 @@ Les pseudo-éléments ne sont pas rendus sur les éléments remplacés. Comme ce
   content: url("mdn.svg");
 }
 
-/* ne s'affichera pas si le remplacement d'élément est pris en charge */
+/* ne s'affiche pas si le remplacement d'élément est pris en charge */
 div::after {
   content: " (" attr(id) ")";
 }
@@ -429,7 +429,7 @@ Lorsqu'on génère du contenu sur des éléments réguliers (plutôt que juste s
 
 ### Remplacement d'élément avec `<gradient>`
 
-Cet exemple démontre comment le contenu d'un élément peut être remplacé par n'importe quel type d'`<image>`, dans ce cas, un dégradé CSS. Le contenu de l'élément est remplacé par un {{CSSxRef("gradient/linear-gradient", "linear-gradient()")}}. Nous fournissons un texte alternatif, car toutes les images doivent être décrites pour l'accessibilité.
+Cet exemple démontre comment le contenu d'un élément peut être remplacé par n'importe quel type `<image>`, dans ce cas, un dégradé CSS. Le contenu de l'élément est remplacé par un {{CSSxRef("gradient/linear-gradient", "linear-gradient()")}}. Nous fournissons un texte alternatif, car toutes les images doivent être décrites pour l'accessibilité.
 
 #### HTML
 
@@ -512,7 +512,7 @@ div {
 - Le type de donnée {{CSSxRef("gradient", "&lt;gradient&gt;")}}
 - La fonction {{CSSxRef("image/image-set", "image-set()")}}
 - Le type de donnée {{CSSxRef("url_value", "&lt;url&gt;")}}
-- L'entrée de glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
+- L'entrée du glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
 - Le module [de contenu généré par CSS](/fr/docs/Web/CSS/Guides/Generated_content)
 - Le module [des listes et compteurs CSS](/fr/docs/Web/CSS/Guides/Lists)
 - Panneaux d'accessibilité du navigateur&nbsp;: [Inspecteur d'accessibilité de Firefox <sup>(angl.)</sup>](https://firefox-source-docs.mozilla.org/devtools-user/accessibility_inspector/), [Panneau d'accessibilité de Chrome <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/accessibility/reference#pane), [Arbre d'accessibilité de Safari <sup>(angl.)</sup>](https://university.webflow.com/glossary/accessibility-tree#:~:text=To%20view%20a%20website%E2%80%99s%20accessibility%20tree%20in%20Safari)

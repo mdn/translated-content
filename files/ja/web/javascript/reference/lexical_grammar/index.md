@@ -2,7 +2,7 @@
 title: 字句文法
 slug: Web/JavaScript/Reference/Lexical_grammar
 l10n:
-  sourceCommit: 1474534461893381d54c502e655f334b5568e597
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
 
 このページでは、 JavaScript での字句文法を説明します。JavaScript のソーステキストは、単なる文字の列です。これをインタープリターに理解させるためには、文字列をより構造化された表現に解釈させる必要があります。構文解析の最初の手順は[字句解析](https://ja.wikipedia.org/wiki/字句解析)と呼ばれ、テキストを左から右へスキャンして、個々の原子的な入力要素の列に変換します。一部の入力要素、例えば[ホワイトスペース](#ホワイトスペース)や[コメント](#コメント)はインタープリターにとって重要ではないので、この手順の後で取り除かれます。それ以外の、例えば[識別子](#識別子)、[キーワード](#キーワード)、[リテラル](#リテラル)、区切り記号（主に[演算子](/ja/docs/Web/JavaScript/Reference/Operators)）は、その後の構文解析に使用します。[改行文字](#改行文字)や複数行のコメントも構文的には重要ではありませんが、不正なトークン列を有効にするために[自動セミコロン挿入](#自動セミコロン挿入)の処理のガイドとなります。
@@ -47,7 +47,7 @@ JavaScriptのソーステキストでは、 \<ZWNJ> と \<ZWJ> は[識別子](#�
 
 字句文法のコンテキスト以外では、ホワイトスペースと改行文字はしばしば同一視されます。例えば、{{jsxref("String.prototype.trim()")}} は文字列の最初と最後からすべてのホワイトスペースと改行文字を除去します。正規表現における `\s` [文字クラスエスケープ](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes)は、すべてのホワイトスペースと改行文字に一致します。
 
-以下の Unicode コードポイントのみが ECMAScript では改行文字として扱われ、他の改行文字はホワイトスペースとして扱われます (例えば、次の行、 NEL、 U+0085 はホワイトスペースと見なされます)。
+以下の Unicode コードポイントのみが ECMAScript では改行文字として扱われます。それ以外の改行文字はホワイトスペースとして扱われます（例えば、水平タブ、VT、U+000B）。
 
 | コードポイント | 名前               | 略語  | 説明                                                       | エスケープシーケンス |
 | -------------- | ------------------ | ----- | ---------------------------------------------------------- | -------------------- |
@@ -158,7 +158,7 @@ lbl: console.log(1); // ラベル
 JavaScript では、識別子は一般的に英数字、アンダースコア (`_`)、ドル記号 (`$`) で構成されます。識別子は数字で始めることはできません。しかし、JavaScript で使用できる識別子は {{Glossary("ASCII")}} だけではなく、ほとんどの Unicode コードポイントも使用可能です。
 
 - 先頭文字は、 [ID_Start](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5Cp%7BID_Start%7D) カテゴリーの文字に加えて `_` や `$` を使用することができます。
-- 先頭文字以降は、 [ID_Continue](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5Cp%7BID_Continue%7D) カテゴリーにある文字に加えて U+200C (ZWNJ) や U+200D (ZWJ) を使用することができます。
+- 先頭文字以降は、 [ID_Continue](https://util.unicode.org/UnicodeJsps/list-unicodeset.jsp?a=%5Cp%7BID_Continue%7D) カテゴリーにある文字を使用することができます。このカテゴリーには U+200C (ZWNJ) や U+200D (ZWJ) が含まれます。
 
 > [!NOTE]
 > もし何らかの理由で JavaScript のソースを自分で構文解析する必要がある場合、すべての識別子が `/[A-Za-z_$][\w$]*/` のパターンに従っている（つまり ASCII のみである）と仮定しないでください。 識別子の範囲は正規表現 `/[$_\p{ID_Start}][$\p{ID_Continue}]*/u` （Unicode エスケープシーケンスを除く）で記述することができます。
@@ -302,7 +302,7 @@ const els\u{65} = 1;
 ## リテラル
 
 > [!NOTE]
-> この節では、不可分なトークンであるリテラルについて説明します。[オブジェクトリテラル](/ja/docs/Web/JavaScript/Reference/Operators/Object_initializer)や[配列リテラル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/Array#配列リテラル記法)は、一連のトークンで構成される[式](/ja/docs/Web/JavaScript/Reference/Operators)です。
+> この節では、不可分なトークンであるリテラルについて説明します。[オブジェクトリテラル](/ja/docs/Web/JavaScript/Reference/Operators/Object_initializer)や[配列リテラル](/ja/docs/Web/JavaScript/Reference/Operators/Array_initializer)は、一連のトークンで構成される[式](/ja/docs/Web/JavaScript/Reference/Operators)です。
 
 ### Null リテラル
 
@@ -355,7 +355,7 @@ false
 
 #### 2 進数
 
-2 進数の構文は、先頭のゼロに続いて小文字または大文字のラテン文字 "B" を使用します (`0b` または `0B`)。`0o` の後に 0 または 1 以外の文字があると、一連のリテラルは終了します。
+2 進数の構文は、先頭のゼロに続いて小文字または大文字のラテン文字 "B" を使用します (`0b` または `0B`)。接頭辞の後の数字は `0` または `1` でなければなりません。
 
 ```js-nolint
 0b10000000000000000000000000000000 // 2147483648
@@ -365,7 +365,7 @@ false
 
 #### 8 進数
 
-8 進数の構文は、先頭のゼロに続いて小文字または大文字のラテン文字 "O" を使用します (`0o` または `0O`)。`0o` の後に範囲 (01234567) から外れた文字があると、一連のリテラルは終了します。
+8 進数の構文は、先頭のゼロに続いて小文字または大文字のラテン文字 "O" を使用します (`0o` または `0O`)。接頭辞の後の数字は `0`～`7` の範囲でなければなりません。
 
 ```js-nolint
 0O755 // 493
@@ -374,7 +374,7 @@ false
 
 #### 16 進数
 
-16 進数の構文は、先頭のゼロに続いて小文字または大文字のラテン文字 "X" を使用します (`0x` または `0X`)。`0x` の後に範囲 (0123456789ABCDEF) から外れた文字があると、一連のリテラルは終了します。
+16 進数の構文は、先頭のゼロに続いて小文字または大文字のラテン文字 "X" を使用します (`0x` または `0X`)。接頭辞の後の数字は `0`～`9`、`A`～`F`、`a`～`f` のいずれかでなければなりません。
 
 ```js-nolint
 0xFFFFFFFFFFFFF // 4503599627370495
@@ -393,7 +393,7 @@ false
 0b11101001010101010101n // 955733
 ```
 
-長整数リテラルは、古い 8 進数と混同しないよう、`0` で始めることはできません。
+10 進数の長整数リテラルは、古い 8 進数と混同しないよう、先頭にゼロを置くことはできません。
 
 ```js-nolint example-bad
 0755n; // SyntaxError: invalid BigInt syntax
@@ -602,7 +602,7 @@ for (
 ) {}
 ```
 
-また、セミコロンが[空文](/ja/docs/Web/JavaScript/Reference/Statements/Empty)として挿入されることもありません。例えば、下記のコードで ")" の後にセミコロンが挿入された場合、空の文がif文の本体となり、`const` 宣言が別個の文となるため、このコードは有効になります。しかし、自動的に挿入されたセミコロンは空文にはならないため、[宣言](/ja/docs/Web/JavaScript/Reference/Statements#文と宣言の違いについて)が `if` 文の本体となってしまい、無効になります。
+また、セミコロンが[空文](/ja/docs/Web/JavaScript/Reference/Statements/Empty)として挿入されることもありません。例えば、下記のコードで ")" の後にセミコロンが挿入された場合、空の文が if 文の本体となり、`const` 宣言が別個の文となるため、このコードは有効になります。しかし、自動的に挿入されたセミコロンは空文にはならないため、[宣言](/ja/docs/Web/JavaScript/Reference/Statements#文、宣言、式とは何か)が `if` 文の本体となってしまい、無効になります。
 
 ```js-nolint example-bad
 if (Math.random() > 0.5)

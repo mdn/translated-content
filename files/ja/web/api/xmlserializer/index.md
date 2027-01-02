@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 579788ba8fe61b6c7dddaec09dee7b33d6548a4d
 ---
 
-{{APIRef("XMLSerializer")}}
+{{APIRef("HTML DOM")}}
 
 `XMLSerializer` インターフェイスは {{domxref("XMLSerializer.serializeToString", "serializeToString()")}} メソッドを提供します。これにより、 {{Glossary("DOM")}} ツリーを表す XML 文字列を構築することができます。
 

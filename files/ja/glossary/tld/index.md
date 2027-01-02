@@ -1,35 +1,33 @@
 ---
 title: TLD (トップレベルドメイン)
 slug: Glossary/TLD
+l10n:
+  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---
 
-{{GlossarySidebar}}
+TLD（トップレベルドメイン）とは、インターネットの階層的な {{Glossary("DNS")}}（ドメインネームシステム）において最上位に位置する{{Glossary("domain", "ドメイン")}}です。TLD は{{Glossary("domain name", "ドメイン名")}}の最後の要素です。例えば、`developer.mozilla.org` の `org` が該当します。
 
-TLD (トップレベルドメイン)は、インターネットの階層的な {{Glossary("DNS")}} (ドメインネームシステム) で最も一般的な {{Glossary("domain")}} です。TLD は {{Glossary("domain name")}} の最後の要素です。例えば、`developer.mozilla.org` の "org" です。
+{{Glossary("ICANN")}} (Internet Corporation for Assigned Names and Numbers) は、各 TLD を管理する組織を指定します。管理組織の方針がどれほど厳格かによっては、TLD がウェブサイトの目的、所有者、または国籍を示す手がかりになることがあります。
 
-{{Glossary("ICANN")}} (Internet Corporation for Assigned Names and Numbers) designates organizations to manage each TLD. Depending on how strict an administrating organization might be, TLD often serves as a clue to the purpose, ownership, or nationality of a website.
+次のインターネットアドレスを例に考えてみましょう: `https://developer.mozilla.org`
+ここで、`org` は TLD、`mozilla.org` は第 2 レベルドメイン名、`developer` はサブドメイン名です。これらをすべて合わせたものが完全修飾ドメイン名です。さらに `https://` を付けると、完全な URL になります。
 
-Consider an example Internet address: `https://developer.mozilla.org`
-Here org is the TLD; mozilla.org is the second-level domain name; and developer is a subdomain name. All together, these constitute a fully-qualified domain name; the addition of https\:// makes this a complete URL.
+現在、{{Glossary("IANA")}} はトップレベルドメインを次の種類に分類しています。
 
-{{Glossary("IANA")}} today distinguishes the following groups of top-level domains:
+- 国別コードトップレベルドメイン (ccTLD)
+  - : 国や地域向けに設定された 2 文字のドメインです。例えば、米国の _.us_ です。
+- 国際化国別コードトップレベルドメイン (IDN ccTLD)
+  - : ラテン文字以外の文字体系（アラビア文字や漢字など）で表される ccTLD です。
+- 汎用トップレベルドメイン (gTLD)
+  - : 3 文字以上のトップレベルドメインです。
+- 非スポンサー型トップレベルドメイン
+  - : ICANN の手続きを通じて定められた、インターネットコミュニティ全体に適用されるポリシーに従って直接運用されるドメインです。例えば、"com" や "edu" です。
+- スポンサー型トップレベルドメイン (sTLD)
+  - : 民間組織が提案して後援するドメインです。これらの組織は、コミュニティのテーマに基づいて、申請者が TLD を利用する資格を満たすかどうかを判断します。
+- インフラストラクチャトップレベルドメイン
+  - : このグループは、{{Glossary("ARPA", "Address and Routing Parameter Area")}} (ARPA) という 1 つのドメインで構成されます。
 
-- country-code top-level domains (ccTLD)
-  - : Two-character domains established for countries or territories. Example: _.us_ for United States.
-- internationalized country code top-level domains (IDN ccTLD)
-  - : ccTLDs in non-Latin character sets (e.g., Arabic or Chinese).
-- generic top-level domains (gTLD)
-  - : Top-level domains with three or more characters.
-- unsponsored top-level domains
-  - : Domains that operate directly under policies established by ICANN processes for the global Internet community, for example "com" and "edu".
-- sponsored top-level domains (sTLD)
-  - : These domains are proposed and sponsored by private organizations that decide whether an applicant is eligible to use the TLD, based on community theme concepts.
-- infrastructure top-level domain
-  - : This group consists of one domain, the {{Glossary("ARPA", "Address and Routing Parameter Area")}} (ARPA).
+## 関連情報
 
-## Learn more
-
-### General knowledge
-
-- [トップレベルドメイン](https://ja.wikipedia.org/wiki/トップレベルドメイン) (Wikipedia)
-- [List of top-level domains](https://www.iana.org/domains/root/db)
+- [トップレベルドメイン](https://ja.wikipedia.org/wiki/トップレベルドメイン)（ウィキペディア）
+- [トップレベルドメインの一覧](https://www.iana.org/domains/root/db)<sup>(英語)</sup>

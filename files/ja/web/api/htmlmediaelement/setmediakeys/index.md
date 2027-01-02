@@ -3,7 +3,7 @@ title: "HTMLMediaElement: setMediaKeys() メソッド"
 short-title: setMediaKeys()
 slug: Web/API/HTMLMediaElement/setMediaKeys
 l10n:
-  sourceCommit: ba9a6bebd0e7bf1dd6b5c4eed156d8f1748ade0f
+  sourceCommit: e1e7e2ac2cb1e40293c32c24bc0667905e9a7a04
 ---
 
 {{APIRef("HTML DOM")}}{{SecureContext_Header}}
@@ -33,7 +33,7 @@ setMediaKeys(mediaKeys)
 
 - `InvalidStateError` {{domxref("DOMException")}}
   - : メディアキーが既に接続中であるか、または（例えば、具体的な実装が再生時刻に除去を許可していないために）前回使用したキーが現時点で除去されていない場合。
-- `QuotaExceededError` {{domxref("DOMException")}}
+- {{domxref("QuotaExceededError")}}
   - : 渡されたキーは他の要素で既に使用されているか、ブラウザーが他の理由でこの要素で使用することができません。
 - `NotSupportedError` {{domxref("DOMException")}}
   - : 現在メディアに関連付けられているメディアキーは、CDM とブラウザーが対応していないため、関連付けを解除することはできません。

@@ -3,7 +3,7 @@ title: Propriétés CSS
 short-title: Propriétés
 slug: Web/CSS/Reference/Properties
 l10n:
-  sourceCommit: 28f2781de2dbb8e81be94c87ff81fd0442cb4736
+  sourceCommit: eeebbb874aeb67641b37122adf7aac42c5b8f45a
 ---
 
 Une **_propriété_** [CSS](/fr/docs/Web/CSS) est un paramètre utilisé dans une [déclaration CSS](/fr/docs/Web/CSS/Guides/Syntax/Introduction#css_declarations) qui vous permet de mettre en forme certains aspects des éléments sélectionnés. Par exemple, la propriété {{CSSxRef("opacity")}} est utilisée pour définir l'opacité d'un élément sélectionné, ce qui vous permet de contrôler si le contenu derrière cet élément est visible&nbsp;:
@@ -80,9 +80,7 @@ Les propriétés standard définies par les spécifications CSS sont les suivant
 - {{CSSxRef("background-position-x")}}
 - {{CSSxRef("background-position-y")}}
 - {{CSSxRef("background-position")}}
-- {{CSSxRef("background-repeat")}} (version courte)
-- {{CSSxRef("background-repeat-x")}}
-- {{CSSxRef("background-repeat-y")}}
+- {{CSSxRef("background-repeat")}}
 - {{CSSxRef("background-size")}}
 - {{CSSxRef("background")}} (version courte)
 - {{CSSxRef("baseline-shift")}}
@@ -305,6 +303,7 @@ Les propriétés standard définies par les spécifications CSS sont les suivant
 - {{CSSxRef("height")}}
 - {{CSSxRef("hyphenate-character")}}
 - {{CSSxRef("hyphenate-limit-chars")}}
+- {{CSSxRef("hyphenate-limit-lines")}}
 - {{CSSxRef("hyphens")}}
 - {{CSSxRef("image-orientation")}}
 - {{CSSxRef("image-rendering")}}
@@ -591,6 +590,7 @@ Les propriétés standard définies par les spécifications CSS sont les suivant
 - {{CSSxRef("will-change")}}
 - {{CSSxRef("word-break")}}
 - {{CSSxRef("word-spacing")}}
+- {{CSSxRef("wrap-inside")}}
 - {{CSSxRef("writing-mode")}}
 - {{CSSxRef("x")}}
 - {{CSSxRef("y")}}
@@ -637,4 +637,4 @@ Les propriétés non standard préfixées par le navigateur comprennent&nbsp;:
 - [Pseudo-éléments](/fr/docs/Web/CSS/Reference/Selectors/Pseudo-elements)
 - [Extensions CSS de Mozilla (-moz-)](/fr/docs/Web/CSS/Reference/Mozilla_extensions)
 - [Extensions CSS de WebKit (-webkit-)](/fr/docs/Web/CSS/Reference/Webkit_extensions)
-- L'entrée de glossaire {{Glossary("Vendor prefix", "Préfixe vendeur")}}
+- L'entrée du glossaire {{Glossary("Vendor prefix", "préfixe fournisseur")}}

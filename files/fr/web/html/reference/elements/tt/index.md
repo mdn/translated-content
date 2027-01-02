@@ -3,7 +3,7 @@ title: "Élément HTML `<tt>` : l'élément de texte de téléscripteur"
 short-title: <tt>
 slug: Web/HTML/Reference/Elements/tt
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: 4b8ea679f2d55adbc1234f44583ca23a9729fbdc
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<tt>`** crée du texte en incise présenté avec la police monospace par défaut de {{Glossary("user agent", "l'agent utilisateur")}}. Cet élément a été conçu pour rendre du texte tel qu'il est affiché sur un dispositif à largeur fixe, comme un téléscripteur, un écran texte ou une imprimante ligne.
@@ -18,6 +18,15 @@ Cependant, cet élément est obsolète. Vous devez utiliser les éléments plus 
 ## Attributs
 
 Cet élément inclut uniquement les [attributs universels](/fr/docs/Web/HTML/Reference/Global_attributes).
+
+## Notes d'utilisation
+
+Par défaut, le contenu de l'élément `<tt>` est affiché avec la police à chasse fixe par défaut du navigateur. Comme vu dans l'exemple précédent, il est possible de surcharger cette police.
+
+> [!NOTE]
+> Les règles de style propres à l'utilisateur·ice sont prioritaires par rapport aux feuilles de style d'un site ou d'une application web.
+
+Bien que cet élément n'ait pas été officiellement déprécié en HTML 4.01, son utilisation a été déconseillée pour privilégier d'autres éléments HTML ou une mise en forme avec CSS. L'élément `<tt>` est désormais obsolète en HTML5.
 
 ## Exemples
 
@@ -40,15 +49,7 @@ Cet exemple utilise `<tt>` afin d'afficher le texte affiché et saisi dans un te
 
 ### Surcharger la police par défaut
 
-Il est possible de surcharger la police par défaut utilisée pour cet élément grâce à CSS&nbsp;:
-
-#### CSS
-
-```css
-tt {
-  font-family: "Lucida Console", "Menlo", "Monaco", "Courier", monospace;
-}
-```
+Il est possible de surcharger la police par défaut utilisée pour cet élément grâce à CSS.
 
 #### HTML
 
@@ -61,18 +62,17 @@ tt {
 </p>
 ```
 
+#### CSS
+
+```css
+tt {
+  font-family: "Lucida Console", "Menlo", "Monaco", "Courier", monospace;
+}
+```
+
 #### Résultat
 
 {{EmbedLiveSample("Surcharger la police par défaut", 650, 80)}}
-
-## Notes d'utilisation
-
-Par défaut, le contenu de l'élément `<tt>` est affiché avec la police à chasse fixe par défaut du navigateur. Comme vu dans l'exemple précédent, il est possible de surcharger cette police.
-
-> [!NOTE]
-> Les règles de style propres à l'utilisateur·ice sont prioritaires par rapport aux feuilles de style d'un site ou d'une application web.
-
-Bien que cet élément n'ait pas été officiellement déprécié en HTML 4.01, son utilisation a été déconseillée pour privilégier d'autres éléments HTML ou une mise en forme avec CSS. L'élément `<tt>` est désormais obsolète en HTML5.
 
 ## Résumé technique
 

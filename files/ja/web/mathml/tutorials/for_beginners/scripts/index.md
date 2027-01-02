@@ -3,7 +3,7 @@ title: MathML 添字要素
 short-title: 添字要素
 slug: Web/MathML/Tutorials/For_beginners/Scripts
 l10n:
-  sourceCommit: 8f65572261d1f15ade758f0bf1bc6e40cb87c716
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 {{PreviousMenuNext("Web/MathML/Tutorials/For_beginners/Fractions_and_roots", "Web/MathML/Tutorials/For_beginners/Tables", "Web/MathML/Tutorials/For_beginners")}}
@@ -48,7 +48,7 @@ l10n:
 
 上記の例をブラウザーで表示すると次のようになります。
 
-{{ EmbedLiveSample('Subtrees_of_msub_msup_msubsup', 700, 200, "", "") }}
+{{ EmbedLiveSample('subscripts_and_superscripts', 700, 200, "", "") }}
 
 次の点に気を付けてください。
 
@@ -109,9 +109,9 @@ p {
 
 ```js hidden
 document.getElementById("showSolution").addEventListener("click", () => {
-  const maths = Array.from(document.getElementsByTagName("math"));
+  const mathElems = Array.from(document.getElementsByTagName("math"));
   Array.from(document.getElementsByTagName("span")).forEach((span, index) => {
-    span.textContent = maths[index].firstElementChild.tagName;
+    span.textContent = mathElems[index].firstElementChild.tagName;
   });
 });
 ```

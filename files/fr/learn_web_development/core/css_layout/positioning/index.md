@@ -2,7 +2,7 @@
 title: Le positionnement
 slug: Learn_web_development/Core/CSS_layout/Positioning
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 43036a83fff41db9f84a7f2e3b4b75203abbbeb0
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/CSS_layout/Test_your_skills/Floats", "Learn_web_development/Core/CSS_layout/Test_your_skills/Position", "Learn_web_development/Core/CSS_layout")}}
@@ -590,7 +590,7 @@ p:nth-of-type(1) {
 
 ## Positionnement adhérent
 
-Il existe une autre valeur de position appelée `position: sticky`, qui est un peu plus récente que les autres. Il s'agit en fait d'un hybride entre la position relative et la position fixe. Elle permet à un élément positionné de se comporter comme s'il est positionné de manière relative jusqu'à ce qu'il atteigne un certain seuil de défilement (par exemple, à 10px du haut de la fenêtre d'affichage), après quoi il devient fixe.
+Un élément avec `position: sticky` commence dans sa position normale et défile avec le contenu environnant. Lorsqu'il atteint un seuil d'incise (par exemple, 10px depuis le haut de la zone d'affichage), il se colle à ce décalage pendant que vous continuez à faire défiler. L'élément ne peut se déplacer que dans son [bloc contenant](/fr/docs/Web/CSS/Guides/Display/Containing_block). Une fois qu'il atteint le bord opposé de ce bloc, il défile avec le bloc.
 
 ### Exemple simple
 
@@ -690,6 +690,11 @@ Une utilisation courante et pleine d'intérêt de `position: sticky` consiste à
   <dd>Dindon</dd>
   <dd>Drapeau</dd>
   <dd>Drone</dd>
+</dl>
+
+<p>Index poursuivi ci-dessous.</p>
+
+<dl>
   <dt>E</dt>
   <dd>Eau</dd>
   <dd>Éléphant</dd>
@@ -697,7 +702,7 @@ Une utilisation courante et pleine d'intérêt de `position: sticky` consiste à
 </dl>
 ```
 
-Le CSS peut ressembler à ce qui suit. Dans le flux normal, les éléments {{HTMLElement("dt")}} défilent avec le contenu. Quand on ajoute `position: sticky` à l'élément {{HTMLElement("dt")}} avec une valeur {{CSSxRef("top")}} de `0`, les titres se collent au sommet de la zone d'affichage au fur et à mesure qu'ils atteignent cette position. Chaque en-tête suivant remplace l'en-tête précédent au fur et à mesure que le contenu défile.
+Avec `position: sticky` et une valeur {{CSSxRef("top")}} de `0`, chaque {{HTMLElement("dt")}} se colle au sommet de la zone d'affichage au fur et à mesure qu'il l'atteint. Dans la première liste, chaque en-tête recouvre le précédent lorsqu'il atteint le sommet. Lorsque le bas du premier {{HTMLElement("dl")}} atteint le bas de l'en-tête `D`, l'en-tête défile. Le paragraphe entre les listes permet de voir `D` quitter la zone d'affichage avant que `E` ne s'y colle.
 
 ```css live-sample___sticky-scrolling-index
 dt {
@@ -714,8 +719,12 @@ dt {
 ```css hidden live-sample___sticky-scrolling-index
 body {
   width: 500px;
-  height: 880px;
   margin: 0 auto;
+  padding-bottom: 100vh;
+}
+
+p {
+  margin-block: 3em;
 }
 ```
 

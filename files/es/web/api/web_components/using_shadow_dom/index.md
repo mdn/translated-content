@@ -1,217 +1,408 @@
 ---
-title: Usando shadow DOM
+title: Usar shadow DOM
 slug: Web/API/Web_components/Using_shadow_DOM
+l10n:
+  sourceCommit: 8ed465762d06fa17f7cc6adb3e2be9b57df03e9b
 ---
 
 {{DefaultAPISidebar("Web Components")}}
 
-Un aspecto importante de los componentes Web es la encapsulación — ser capaz de mantener la estructura de marcado, estilo, y comportamiento oculto y separado de otro código en la página para que las diferentes partes no entre en conflicto, y el código pueda permanecer limpio y agradable. El API de DOM Shadow es un parte clave para esto, proporcionando una forma de enlazar un DOM oculto y separado a un elemento. Este artículo cubre los aspectos básicos para utilizar Shadow DOM.
+Un aspecto importante de los elementos personalizados es la encapsulación, ya que un elemento personalizado, por definición, es una pieza de funcionalidad reutilizable: puede integrarse en cualquier página web y se espera que funcione correctamente. Por eso es importante que el código que se ejecuta en la página no pueda romper por accidente un elemento personalizado al modificar su implementación interna. Shadow DOM permite adjuntar un árbol DOM a un elemento y mantener el interior de ese árbol oculto para el JavaScript y el CSS que se ejecutan en la página.
 
-> [!NOTE]
-> Shadow DOM es soportado por defecto en Firefox (63 en adelante), Chrome, Opera, y Safari. Edge también está trabajando en una implemetanción.
+Este artículo presenta los conceptos básicos para usar shadow DOM.
 
-## Vista de alto nivel
+## Visión general
 
-Este artículo asume que usted está familiarizado con el concepto de [DOM (Document Object Model)](/es/docs/conflicting/Web/API/Document_Object_Model_a0b90593de4c5cb214690e823be115a18d605d4bc7719ba296e212da2abe18ef) — una estructura en forma de arbol de nodos conectados que representan los diferentes elementos y cadenas de texto que aparecen en un documento de marcado (generalmente un documento HTML en el caso de documentos web). Como ejemplo, considere el siguiente fragmento HTML:
+Este artículo asume que ya conoces el concepto de [DOM (Document Object Model)](/es/docs/Web/API/Document_Object_Model), una estructura en forma de árbol de nodos conectados que representa los distintos elementos y cadenas de texto presentes en un documento de marcado (normalmente, un documento HTML en el caso de los documentos web). Como ejemplo, considera el siguiente fragmento de HTML:
 
 ```html
-<!doctype html>
-<html>
+<html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Simple DOM example</title>
+    <title>Ejemplo de DOM</title>
   </head>
   <body>
     <section>
-      <img
-        src="dinosaur.png"
-        alt="A red Tyrannosaurus Rex: A two legged dinosaur standing upright like a human, with small arms, and a large head with lots of sharp teeth." />
+      <img src="dinosaur.png" alt="Un Tyrannosaurus Rex rojo." />
       <p>
-        Here we will add a link to the
-        <a href="https://www.mozilla.org/">Mozilla homepage</a>
+        Aquí añadiremos un enlace a la
+        <a href="https://www.mozilla.org/">página de inicio de Mozilla</a>
       </p>
     </section>
   </body>
 </html>
 ```
 
-Este fragmento produce la siguientre estructura de DOM:
+Este fragmento genera la siguiente estructura DOM (sin contar los nodos de texto que solo contienen espacios en blanco):
 
-![](dom-screenshot.png)
-
-_Shadow_ DOM permite adjuntar arboles DOM ocultos a elementos en el arbol DOM regular — este arbol shadow DOM comienza con un elemento **shadow root,** debajo del cual se puede adjuntar cualquier elemento que desee, de la misma manera que el DOM normal.
-
-![](shadowdom.svg)
-
-Hay algunos conceptos de Shadow DOM que deben ser tomados en cuenta:
-
-- **Shadow host**: El nodo regular del DOM al que es atado el shadow DOM.
-- **Shadow tree**: El arbol DOM dentro del shadow DOM.
-- **Shadow boundary**: El punto en el que el shadow DOM termina y el DOM regular comienza.
-- **Shadow root**: El nodo raiz del arbol Shadow.
-
-Puede manipular los nodos del 'shadow DOM' de la misma manera que los nodos del arbol DOM regular. Por ejemplo, agregando hijos o estableciendo atributos, dando estilo a nodos individuales utilizando element.style.foo, o agregando estilo a todo el árbol de 'shadow DOM' dentro del elemento \<style>. La diferencia es que nada del código dentro de un 'shadow DOM' puede afectar a nada fuera de él, lo que permite una encapsulación práctica.
-
-Cabe destacar que el shadow DOM no es algo nuevo — los exploradores lo han usado por un largo tiempo para encapsular la estructura interna de un elemento. Piensa por ejemplo en un elemento {{htmlelement("video")}}, con los controles predeterminados del explorador a la vista. Todo lo que ves en el DOM es el elemento `<video>`, pero este contiene una serie de botones y otros controles dentro de su shadow DOM. Las especificaciones del shadow DOM fueron hechas para que seas capaz de manipular el shadow DOM de tus elementos personalizados.
-
-## Uso básico
-
-Puede adjuntar un 'shadow root' a cualquier elemento utilizando el método {{domxref ("Element.attachShadow ()")}}. Éste toma como parámetro un objeto que contiene una propiedad — modo — con dos posibles valores: 'open' o 'closed'.
-
-```js
-let shadow = elementRef.attachShadow({ mode: "open" });
-let shadow = elementRef.attachShadow({ mode: "closed" });
+```plain
+- HTML
+    - HEAD
+        - META charset="utf-8"
+        - TITLE
+            - #text: Ejemplo de DOM
+    - BODY
+        - SECTION
+            - IMG src="dinosaur.png" alt="Un Tyrannosaurus Rex rojo."
+            - P
+                - #text: Aquí añadiremos un enlace a la
+                - A href="https://www.mozilla.org/"
+                    - #text: página de inicio de Mozilla
 ```
 
-`open` siginifica que puede acceder al shadow DOM usando JavaScript en el contexto principal de la página. Por ejemplo, usando la propiedad {{domxref("Element.shadowRoot")}}:
+_Shadow_ DOM permite adjuntar árboles DOM ocultos a los elementos del árbol DOM normal; este árbol de shadow DOM empieza en una shadow root, debajo de la cual puedes adjuntar cualquier elemento, igual que en el DOM normal.
 
-```js
-let myShadowDom = myCustomElem.shadowRoot;
+![Versión SVG del diagrama que muestra la interacción entre el documento, la shadow root y el shadow host.](shadowdom.svg)
+
+Conviene conocer algunos términos de shadow DOM:
+
+- **Shadow host**: el nodo del DOM normal al que se adjunta el shadow DOM.
+- **Shadow tree**: el árbol DOM que hay dentro del shadow DOM.
+- **Shadow boundary**: el lugar donde termina el shadow DOM y empieza el DOM normal.
+- **Shadow root**: el nodo raíz del shadow tree.
+
+Puedes modificar los nodos del shadow DOM exactamente igual que los nodos que no pertenecen a un shadow DOM; por ejemplo, añadir hijos o establecer atributos, dar estilo a nodos individuales con element.style.foo o a todo el árbol del shadow DOM dentro de un elemento {{htmlelement("style")}}. La diferencia es que ningún código dentro de un shadow DOM puede afectar a nada que esté fuera de él, lo que permite una encapsulación muy práctica.
+
+Antes de que el shadow DOM estuviera disponible para los desarrolladores web, los navegadores ya lo empleaban para encapsular la estructura interna de un elemento. Piensa, por ejemplo, en un elemento {{htmlelement("video")}} con los controles predeterminados del navegador visibles. En el DOM solo ves el elemento `<video>`, pero este contiene una serie de botones y otros controles dentro de su shadow DOM. La especificación de shadow DOM te permite manipular el shadow DOM de tus propios elementos personalizados.
+
+### Herencia de atributos
+
+El idioma y la direccionalidad del texto, que se establecen mediante [`lang`](/es/docs/Web/HTML/Reference/Global_attributes/lang) y [`dir`](/es/docs/Web/HTML/Reference/Global_attributes/dir), suelen heredarse del nodo padre de un elemento. Cuando ese nodo padre es una shadow root, se heredan del shadow host.
+
+Asignar un elemento a un {{HTMLElement("slot")}} no cambia su nodo padre, de modo que el elemento asignado hereda de su padre, que está fuera del shadow tree, y no del slot. El slot y su contenido alternativo heredan dentro del shadow tree, como cualquier otro elemento que haya allí:
+
+```html
+<div dir="rtl" lang="ar">
+  <!-- shadow tree de my-element:
+    <div dir="ltr" lang="en"><slot></slot></div> -->
+  <my-element><span>Contenido asignado</span></my-element>
+</div>
 ```
 
-If you attach a shadow root to a custom element with `mode: closed` set, you won't be able to access the shadow DOM from the outside — `myCustomElem.shadowRoot` returns `null`. This is the case with built in elements that contain shadow DOMs, such as `<video>`.
+El `<span>` coincide con `:dir(rtl)` y `:lang(ar)`, heredados del `<div>` que contiene a `<my-element>`. El `<slot>` coincide con `:dir(ltr)` y `:lang(en)`, heredados de su padre en el shadow tree.
 
 > [!NOTE]
-> As [this blog post shows](https://blog.revillweb.com/open-vs-closed-shadow-dom-9f3d7427d1af), it is actually fairly easy to work around closed shadow DOMs, and the hassle to completely hide them is often more than it's worth.
+> CSS hereda la propiedad {{cssxref("direction")}} a través del árbol aplanado, así que un elemento asignado que no tiene atributo `dir` propio se _renderiza_ con la dirección vigente en el slot, aunque {{cssxref(":dir")}} indica la dirección heredada de su nodo padre.
 
-If you are attaching a shadow DOM to a custom element as part of its constructor (by far the most useful application of the shadow DOM), you would use something like this:
+## Crear un shadow DOM
 
-```js
-let shadow = this.attachShadow({ mode: "open" });
+### De forma imperativa con JavaScript
+
+La siguiente página contiene dos elementos: un elemento {{htmlelement("div")}} cuyo [`id`](/es/docs/Web/HTML/Reference/Global_attributes/id) es `"host"` y un elemento {{htmlelement("span")}} que contiene algo de texto:
+
+```html
+<div id="host"></div>
+<span>No estoy en el shadow DOM</span>
 ```
 
-When you've attached a shadow DOM to an element, manipulating it is a matter of just using the same DOM APIs as you use for the regular DOM manipulation:
+Vamos a usar el elemento `"host"` como shadow host. Llamamos a {{domxref("Element.attachShadow()", "attachShadow()")}} en el host para crear el shadow DOM y, a partir de ahí, podemos añadir nodos al shadow DOM tal como lo haríamos en el DOM normal. En este ejemplo añadimos un único elemento `<span>`:
 
 ```js
-var para = document.createElement("p");
-shadow.appendChild(para);
-// etc.
+const host = document.querySelector("#host");
+const shadow = host.attachShadow({ mode: "open" });
+const span = document.createElement("span");
+span.textContent = "Estoy en el shadow DOM";
+shadow.appendChild(span);
 ```
 
-## Working through a simple example
+El resultado es el siguiente:
 
-Now let's walk through a simple example to demonstrate the shadow DOM in action inside a custom element — [`<popup-info-box>`](https://github.com/mdn/web-components-examples/tree/master/popup-info-box-web-component) (see a [live example](https://mdn.github.io/web-components-examples/popup-info-box-web-component/) also). This takes an image icon and a text string, and embeds the icon into the page. When the icon is focused, it displays the text in a pop up information box to provide further in-context information. To begin with, in our JavaScript file we define a class called `PopUpInfo`, which extends `HTMLElement`:
+{{EmbedLiveSample("De forma imperativa con JavaScript")}}
+
+### De forma declarativa con HTML
+
+Crear un shadow DOM mediante la API de JavaScript puede ser una buena opción para las aplicaciones que se renderizan en el lado del cliente. En otras aplicaciones, una interfaz de usuario que se renderiza en el servidor puede ofrecer mejor rendimiento y, por tanto, una mejor experiencia de usuario. En esos casos, puedes usar el elemento {{htmlelement("template")}} para definir el shadow DOM de forma declarativa. La clave de este comportamiento es el atributo {{glossary("enumerated", "enumerado")}} `shadowrootmode`, que puede tener el valor `open` o `closed`, los mismos valores que la opción `mode` del método {{domxref("Element.attachShadow()", "attachShadow()")}}.
+
+```html
+<div id="host">
+  <template shadowrootmode="open">
+    <span>Estoy en el shadow DOM</span>
+  </template>
+</div>
+```
+
+{{EmbedGHLiveSample("dom-examples/shadow-dom/shadowrootmode/simple.html", "", "")}}
+
+> [!NOTE]
+> De forma predeterminada, el contenido de `<template>` no se muestra. En este caso, como se ha incluido `shadowrootmode="open"`, se renderiza la shadow root. En los navegadores compatibles, se muestra el contenido visible dentro de esa shadow root.
+
+Después de que el navegador analiza el HTML, reemplaza el elemento {{htmlelement("template")}} por su contenido envuelto en una [shadow root](/es/docs/Glossary/Shadow_tree) que se adjunta al elemento padre, el `<div id="host">` de nuestro ejemplo. El árbol DOM resultante tiene este aspecto (no hay ningún elemento `<template>` en el árbol DOM):
+
+```plain
+- DIV id="host"
+  - #shadow-root
+    - SPAN
+      - #text: Estoy en el shadow DOM
+```
+
+Ten en cuenta que, además de `shadowrootmode`, puedes usar atributos de `<template>` como `shadowrootclonable` y `shadowrootdelegatesfocus` para especificar otras propiedades de la shadow root generada.
+
+## Encapsulación desde JavaScript
+
+Hasta ahora puede que no parezca gran cosa. Pero veamos qué ocurre si el código que se ejecuta en la página intenta acceder a elementos del shadow DOM.
+
+Esta página es igual que la anterior, salvo que hemos añadido dos elementos {{htmlelement("button")}}.
+
+```html
+<div id="host"></div>
+<span>No estoy en el shadow DOM</span>
+<br />
+
+<button id="upper" type="button">Elementos span en mayúsculas</button>
+<button id="reload" type="button">Recargar</button>
+```
+
+Al hacer clic en el botón "Elementos span en mayúsculas" se buscan todos los elementos `<span>` de la página y se cambia su texto a mayúsculas.
+Al hacer clic en el botón "Recargar" simplemente se recarga la página, para que puedas volver a probar.
 
 ```js
-class PopUpInfo extends HTMLElement {
+const host = document.querySelector("#host");
+const shadow = host.attachShadow({ mode: "open" });
+const span = document.createElement("span");
+span.textContent = "Estoy en el shadow DOM";
+shadow.appendChild(span);
+
+const upper = document.querySelector("button#upper");
+upper.addEventListener("click", () => {
+  const spans = Array.from(document.querySelectorAll("span"));
+  for (const span of spans) {
+    span.textContent = span.textContent.toUpperCase();
+  }
+});
+
+const reload = document.querySelector("#reload");
+reload.addEventListener("click", () => document.location.reload());
+```
+
+Si haces clic en "Elementos span en mayúsculas", verás que {{domxref("Document.querySelectorAll()")}} no encuentra los elementos en nuestro shadow DOM: en la práctica están ocultos para el JavaScript de la página:
+
+{{EmbedLiveSample("Encapsulación desde JavaScript")}}
+
+## Element.shadowRoot y la opción "mode"
+
+En el ejemplo anterior pasamos el argumento `{ mode: "open" }` a `attachShadow()`. Con `mode` establecido en `"open"`, el JavaScript de la página puede acceder al interior de tu shadow DOM a través de la propiedad {{domxref("Element.shadowRoot", "shadowRoot")}} del shadow host.
+
+En este ejemplo, como antes, el HTML contiene el shadow host, un elemento `<span>` en el árbol DOM normal y dos botones:
+
+```html
+<div id="host"></div>
+<span>No estoy en el shadow DOM</span>
+<br />
+
+<button id="upper" type="button">
+  Elementos span del shadow DOM en mayúsculas
+</button>
+<button id="reload" type="button">Recargar</button>
+```
+
+Esta vez, el botón "Mayúsculas" usa `shadowRoot` para encontrar los elementos `<span>` del DOM:
+
+```js
+const host = document.querySelector("#host");
+const shadow = host.attachShadow({ mode: "open" });
+const span = document.createElement("span");
+span.textContent = "Estoy en el shadow DOM";
+shadow.appendChild(span);
+
+const upper = document.querySelector("button#upper");
+upper.addEventListener("click", () => {
+  const spans = Array.from(host.shadowRoot.querySelectorAll("span"));
+  for (const span of spans) {
+    span.textContent = span.textContent.toUpperCase();
+  }
+});
+
+const reload = document.querySelector("#reload");
+reload.addEventListener("click", () => document.location.reload());
+```
+
+Esta vez, el JavaScript que se ejecuta en la página puede acceder al interior del shadow DOM:
+
+{{EmbedLiveSample("Element.shadowRoot y la opción \"mode\"")}}
+
+El argumento `{mode: "open"}` ofrece a la página una forma de romper la encapsulación de tu shadow DOM. Si no quieres darle a la página esa posibilidad, pasa `{mode: "closed"}` en su lugar y entonces `shadowRoot` devuelve `null`.
+
+Sin embargo, no debes considerarlo un mecanismo de seguridad robusto, porque existen formas de eludirlo, por ejemplo mediante extensiones del navegador que se ejecutan en la página. Es más bien una señal de que la página no debería acceder al interior del árbol de tu shadow DOM.
+
+## Encapsulación desde CSS
+
+En esta versión de la página, el HTML es el mismo que en la original:
+
+```html
+<div id="host"></div>
+<span>No estoy en el shadow DOM</span>
+```
+
+En el JavaScript creamos el shadow DOM:
+
+```js
+const host = document.querySelector("#host");
+const shadow = host.attachShadow({ mode: "open" });
+const span = document.createElement("span");
+span.textContent = "Estoy en el shadow DOM";
+shadow.appendChild(span);
+```
+
+Esta vez, tendremos algo de CSS dirigido a los elementos `<span>` en la página:
+
+```css
+span {
+  color: blue;
+  border: 1px solid black;
+}
+```
+
+El CSS de la página no afecta a los nodos dentro del shadow DOM:
+
+{{EmbedLiveSample("Encapsulación desde CSS")}}
+
+## Aplicar estilos dentro del shadow DOM
+
+En esta sección, veremos dos formas distintas de aplicar estilos dentro de un árbol del shadow DOM:
+
+- [_Programática_](#hojas_de_estilo_construibles), construyendo un objeto {{domxref("CSSStyleSheet")}} y adjuntándolo a la shadow root.
+- [_Declarativa_](#añadir_elementos_style_en_declaraciones_de_template), añadiendo un elemento {{htmlelement("style")}} en la declaración de un elemento {{htmlelement("template")}}.
+
+En ambos casos, los estilos definidos en el árbol del shadow DOM quedan limitados a ese árbol, así que, igual que los estilos de la página no afectan a los elementos del shadow DOM, los estilos del shadow DOM no afectan a los elementos del resto de la página.
+
+### Hojas de estilo construibles
+
+Para dar estilo a los elementos de la página en el shadow DOM con hojas de estilo construibles, podemos:
+
+1. Crear un objeto {{domxref("CSSStyleSheet")}} vacío
+2. Establecer su contenido con {{domxref("CSSStyleSheet.replace()")}} o {{domxref("CSSStyleSheet.replaceSync()")}}
+3. Añadirlo a la shadow root asignándolo a {{domxref("ShadowRoot.adoptedStyleSheets")}}
+
+Las reglas definidas en la `CSSStyleSheet` se limitarán al árbol del shadow DOM, así como a cualquier otro árbol DOM al que la hayamos asignado.
+
+Aquí está de nuevo el HTML que contiene nuestro host y un `<span>`:
+
+```html
+<div id="host"></div>
+<span>No estoy en el shadow DOM</span>
+```
+
+Esta vez crearemos el shadow DOM y le asignaremos un objeto `CSSStyleSheet`:
+
+```js
+const sheet = new CSSStyleSheet();
+sheet.replaceSync("span { color: red; border: 2px dotted black;}");
+
+const host = document.querySelector("#host");
+
+const shadow = host.attachShadow({ mode: "open" });
+shadow.adoptedStyleSheets = [sheet];
+
+const span = document.createElement("span");
+span.textContent = "Estoy en el shadow DOM";
+shadow.appendChild(span);
+```
+
+Los estilos definidos en el árbol del shadow DOM no se aplican en el resto de la página:
+
+{{EmbedLiveSample("Hojas de estilo construibles")}}
+
+### Añadir elementos `<style>` en declaraciones de `<template>`
+
+Una alternativa a construir objetos `CSSStyleSheet` es incluir un elemento {{htmlelement("style")}} dentro del elemento {{htmlelement("template")}} que se usa para definir un componente web.
+
+En este caso, el HTML incluye la declaración de `<template>`:
+
+```html
+<template id="my-element">
+  <style>
+    span {
+      color: red;
+      border: 2px dotted black;
+    }
+  </style>
+  <span>Estoy en el shadow DOM</span>
+</template>
+
+<div id="host"></div>
+<span>No estoy en el shadow DOM</span>
+```
+
+En el JavaScript crearemos el shadow DOM y le añadiremos el contenido de `<template>`:
+
+```js
+const host = document.querySelector("#host");
+const shadow = host.attachShadow({ mode: "open" });
+const template = document.getElementById("my-element");
+
+shadow.appendChild(template.content);
+```
+
+De nuevo, los estilos definidos en `<template>` se aplican solo dentro del árbol del shadow DOM y no en el resto de la página:
+
+{{EmbedLiveSample("añadir_elementos_style_en_declaraciones_de_template")}}
+
+### Elegir entre las opciones programática y declarativa
+
+Cuál de estas opciones usar depende de tu aplicación y de tu preferencia personal.
+
+Crear una `CSSStyleSheet` y asignarla a la shadow root mediante `adoptedStyleSheets` te permite crear una única hoja de estilo y compartirla entre varios árboles DOM. Por ejemplo, una biblioteca de componentes podría crear una sola hoja de estilo y compartirla entre todos los elementos personalizados que pertenecen a esa biblioteca. El navegador analizará esa hoja de estilo una sola vez. Además, puedes hacer cambios dinámicos en la hoja de estilo y hacer que se propaguen a todos los componentes que la usan.
+
+El enfoque de adjuntar un elemento `<style>` es muy adecuado si quieres trabajar de forma declarativa, tienes pocos estilos y no necesitas compartir estilos entre distintos componentes.
+
+## Shadow DOM y elementos personalizados
+
+Sin la encapsulación que proporciona shadow DOM, los [elementos personalizados](/es/docs/Web/API/Web_components/Using_custom_elements) serían extremadamente frágiles. Sería demasiado fácil que una página rompiera por accidente el comportamiento o el diseño de un elemento personalizado al ejecutar algo de JavaScript o CSS de la página. Si desarrollaras un elemento personalizado, nunca sabrías si los selectores aplicables dentro de él entraban en conflicto con los que se aplicaban en una página que decidiera usarlo.
+
+Los elementos personalizados se implementan como una clase que extiende el {{domxref("HTMLElement")}} base o un elemento HTML integrado, como {{domxref("HTMLParagraphElement")}}. Normalmente, el propio elemento personalizado es un shadow host y crea varios elementos bajo esa shadow root para proporcionar la implementación interna del elemento.
+
+El siguiente ejemplo crea un elemento personalizado `<filled-circle>` que simplemente renderiza un círculo relleno de un color sólido.
+
+```js
+class FilledCircle extends HTMLElement {
   constructor() {
-    // Always call super first in constructor
     super();
+  }
+  connectedCallback() {
+    // Crear una shadow root
+    // El propio elemento personalizado es el shadow host
+    const shadow = this.attachShadow({ mode: "open" });
 
-    // write element functionality in here
+    // Crear la implementación interna
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const circle = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "circle",
+    );
+    circle.setAttribute("cx", "50");
+    circle.setAttribute("cy", "50");
+    circle.setAttribute("r", "50");
+    circle.setAttribute("fill", this.getAttribute("color"));
+    svg.appendChild(circle);
 
-    ...
+    shadow.appendChild(svg);
   }
 }
-```
 
-Inside the class definition we define the element's constructor, which defines all the functionality the element will have when an instance of it is instantiated.
-
-### Creating the shadow root
-
-We first attach a shadow root to the custom element:
-
-```js
-// Create a shadow root
-var shadow = this.attachShadow({ mode: "open" });
-```
-
-### Creating the shadow DOM structure
-
-Next, we use some DOM manipulation to create the element's internal shadow DOM structure:
-
-```js
-// Create spans
-var wrapper = document.createElement("span");
-wrapper.setAttribute("class", "wrapper");
-var icon = document.createElement("span");
-icon.setAttribute("class", "icon");
-icon.setAttribute("tabindex", 0);
-var info = document.createElement("span");
-info.setAttribute("class", "info");
-
-// Take attribute content and put it inside the info span
-var text = this.getAttribute("text");
-info.textContent = text;
-
-// Insert icon
-var imgUrl;
-if (this.hasAttribute("img")) {
-  imgUrl = this.getAttribute("img");
-} else {
-  imgUrl = "img/default.png";
-}
-var img = document.createElement("img");
-img.src = imgUrl;
-icon.appendChild(img);
-```
-
-### Styling the shadow DOM
-
-After that we create a {{htmlelement("style")}} element and populate it with some CSS to style it:
-
-```js
-// Create some CSS to apply to the shadow dom
-var style = document.createElement("style");
-
-style.textContent = `
-.wrapper {
-  position: relative;
-}
-
-.info {
-  font-size: 0.8rem;
-  width: 200px;
-  display: inline-block;
-  border: 1px solid black;
-  padding: 10px;
-  background: white;
-  border-radius: 10px;
-  opacity: 0;
-  transition: 0.6s all;
-  position: absolute;
-  bottom: 20px;
-  left: 10px;
-  z-index: 3;
-}
-
-img {
-  width: 1.2rem;
-}
-
-.icon:hover + .info, .icon:focus + .info {
-  opacity: 1;
-}`;
-```
-
-### Attaching the shadow DOM to the shadow root
-
-The final step is to attach all the created elements to the shadow root:
-
-```js
-// attach the created elements to the shadow dom
-shadow.appendChild(style);
-shadow.appendChild(wrapper);
-wrapper.appendChild(icon);
-wrapper.appendChild(info);
-```
-
-### Using our custom element
-
-Once the class is defined, using the element is as simple as defining it, and putting it on the page, as explained in [Using custom elements](/es/docs/Web/API/Web_components/Using_custom_elements):
-
-```js
-// Define the new element
-customElements.define("popup-info", PopUpInfo);
+customElements.define("filled-circle", FilledCircle);
 ```
 
 ```html
-<popup-info
-  img="img/alt.png"
-  text="Your card validation code (CVC) is an extra security feature — it is the last 3 or 4 numbers on the back of your card."></popup-info>
+<filled-circle color="blue"></filled-circle>
 ```
 
-## See also
+{{EmbedLiveSample("Shadow DOM y elementos personalizados", 100, 160)}}
 
-- [Using custom elements](/es/docs/Web/API/Web_components/Using_custom_elements)
-- [Using templates and slots](/es/docs/Web/API/Web_components/Using_templates_and_slots)
+Para ver más ejemplos que ilustran distintos aspectos de la implementación de elementos personalizados, consulta nuestra [guía sobre elementos personalizados](/es/docs/Web/API/Web_components/Using_custom_elements).
+
+## Véase también
+
+- [Usar elementos personalizados](/es/docs/Web/API/Web_components/Using_custom_elements)
+- [Usar plantillas y slots](/es/docs/Web/API/Web_components/Using_templates_and_slots)
+- {{domxref("Element.attachShadow()")}}
+- {{domxref("ShadowRoot.adoptedStyleSheets")}}
+- {{domxref("CSSStyleSheet.replace()")}}
+- {{domxref("CSSStyleSheet.replaceSync()")}}
+- {{HTMLelement("template")}}
+- Módulo [CSS scoping](/es/docs/Web/CSS/Guides/Scoping)
+- {{CSSXref(":host")}}
+- {{cssxref(":host()")}}
+- {{CSSXref(":host-context", ":host-context()")}}
+- {{CSSXref("::slotted", "::slotted()")}}
+- Módulo [CSS shadow parts](/es/docs/Web/CSS/Guides/Shadow_parts)
+- {{CSSXref("::part")}}

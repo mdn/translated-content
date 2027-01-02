@@ -2,7 +2,7 @@
 title: Collaboration et travail d'équipe
 slug: Learn_web_development/Getting_started/Soft_skills/Collaboration_and_teamwork
 l10n:
-  sourceCommit: da7287ff61b6ea4db7f9a5e07be11263b525b7d0
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Soft_skills/Research_and_learning", "Learn_web_development/Getting_started/Soft_skills/Workflows_and_processes", "Learn_web_development/Getting_started/Soft_skills")}}
@@ -63,7 +63,7 @@ Voici quelques idées pour s'impliquer dans des réseaux communautaires&nbsp;:
 - Découvrez le serveur Discord [Frontend Developers <sup>(angl.)</sup>](https://discord.me/frontenddevelopers).
 - Rejoignez le serveur Discord de MDN&nbsp;: [/discord](/discord).
 - Rejoignez un canal {{Glossary("IRC")}} orienté développeur·euse·s, comme [Libera.Chat <sup>(angl.)</sup>](https://web.libera.chat/).
-- Notre partenaire d'apprentissage, Scrimba, propose une [expérience communautaire et collaborative forte <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xyi?via=mdn) avec leur serveur Discord, pour aider leurs étudiant·e·s à acquérir de l'expérience en collaboration.
+- Notre partenaire d'apprentissage, Scrimba, propose une [expérience communautaire et collaborative forte <sup>(angl.)</sup>](https://scrimba.com/frontend-path-c0j/~0xyi?via=mdn) avec leur serveur Discord, pour aider leurs étudiant·e·s à acquérir de l'expérience en collaboration.
 - Trouvez des développeur·euse·s web sur les réseaux sociaux, voyez ce qu'ils·elles partagent et participez aux discussions.
 
 Si vous ne savez pas comment participer, commencez par lire les discussions existantes et observez comment les personnes expérimentées interagissent.

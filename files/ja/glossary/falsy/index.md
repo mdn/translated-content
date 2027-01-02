@@ -83,4 +83,4 @@ console.log(0 && "dog");
   - {{Glossary("Truthy", "真値")}}
   - {{Glossary("Type_coercion", "型変換")}}
   - {{Glossary("Boolean", "論理型")}}
-- [論理型への変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への型強制)
+- [論理値への強制変換](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)

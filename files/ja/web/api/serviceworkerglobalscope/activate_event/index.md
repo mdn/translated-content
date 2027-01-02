@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: activate イベント"
 short-title: activate
 slug: Web/API/ServiceWorkerGlobalScope/activate_event
 l10n:
-  sourceCommit: 2ef36a6d6f380e79c88bc3a80033e1d3c4629994
+  sourceCommit: 5019c0ab87d0e75a5505c0d12aac1e135e1877d7
 ---
 
 {{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("activate", (event) => {});
+```js-nolint
+addEventListener("activate", (event) => { })
+```
 
-onactivate = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onactivate = (event) => { }
 ```
 
 ## イベント型
@@ -27,10 +31,6 @@ onactivate = (event) => {};
 {{domxref("ExtendableEvent")}} です。 {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("ExtendableEvent")}}
-
-## イベントプロパティ
-
-_固有のプロパティは実装していませんが、親である {{domxref("Event")}} からプロパティを継承しています。_
 
 ## 例
 
@@ -41,20 +41,25 @@ self.addEventListener("activate", (event) => {
   const cacheAllowlist = ["v2"];
 
   event.waitUntil(
-    caches.forEach((cache, cacheName) => {
-      if (!cacheAllowlist.includes(cacheName)) {
-        return caches.delete(cacheName);
-      }
-    }),
+    caches.keys().then((cacheNames) =>
+      Promise.all(
+        cacheNames.map((cacheName) => {
+          if (!cacheAllowlist.includes(cacheName)) {
+            return caches.delete(cacheName);
+          }
+          return undefined;
+        }),
+      ),
+    ),
   );
 });
 ```
 
-次のように `onactivate` プロパティを使用してイベントハンドラーを設定することもできます。
+次のように `onactivate` プロパティを使用してイベントハンドラーを設定することもできます。ただし、既存の `onactivate` リスナーがある場合は置換されることに注意してください。
 
 ```js
 self.onactivate = (event) => {
-  // ...
+  // …
 };
 ```
 

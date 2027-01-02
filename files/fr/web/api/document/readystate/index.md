@@ -3,12 +3,12 @@ title: "Document : propriété readyState"
 short-title: readyState
 slug: Web/API/Document/readyState
 l10n:
-  sourceCommit: e32d6804e733d48e5a0917bc3ae45aee4798613d
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}
 
-La propriété **`readyState`** de l'interface {{DOMxRef("Document")}} décrit l'état de chargement du document.
+La propriété en lecture seule **`readyState`** de l'interface {{DOMxRef("Document")}} décrit l'état de chargement du document.
 Lorsque la valeur de cette propriété change, un évènement {{DOMxRef("Document/readystatechange_event", "readystatechange")}} est déclenché sur l'objet {{DOMxRef("document")}}.
 
 ## Valeur

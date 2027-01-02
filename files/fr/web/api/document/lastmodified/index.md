@@ -3,7 +3,7 @@ title: "Document : propriété lastModified"
 short-title: lastModified
 slug: Web/API/Document/lastModified
 l10n:
-  sourceCommit: 58ad1df59f2ffb9ecab4e27fe1bdf1eb5a55f89b
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("DOM")}}

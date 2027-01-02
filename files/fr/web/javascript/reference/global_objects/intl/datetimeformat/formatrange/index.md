@@ -3,7 +3,7 @@ title: "Intl.DateTimeFormat : méthode formatRange()"
 short-title: formatRange()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatRange
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
 ---
 
 La méthode **`formatRange()`** des instances de {{JSxRef("Intl.DateTimeFormat")}} formate un intervalle de dates de la façon la plus concise possible selon les locales et options fournies lors de l'instanciation de cet objet `Intl.DateTimeFormat`.
@@ -42,13 +42,13 @@ formatRange(startDate, endDate)
 - `startDate`
   - : Début de l'intervalle de dates. Peut être un objet {{JSxRef("Date")}} ou {{JSxRef("Temporal.PlainDateTime")}}. Il peut également s'agir d'un objet {{JSxRef("Temporal.PlainTime")}}, {{JSxRef("Temporal.PlainDate")}}, {{JSxRef("Temporal.PlainYearMonth")}} ou {{JSxRef("Temporal.PlainMonthDay")}} si l'objet `DateTimeFormat` a été configuré pour afficher au moins une partie pertinente de la date.
     > [!NOTE]
-    > Un objet {{JSxRef("Temporal.ZonedDateTime")}} provoquera toujours une exception `TypeError`&nbsp;; utilisez {{JSxRef("Temporal/ZonedDateTime/toLocaleString", "Temporal.ZonedDateTime.prototype.toLocaleString()")}} ou convertissez-le en objet {{JSxRef("Temporal.PlainDateTime")}} à la place.
+    > Un objet {{JSxRef("Temporal.ZonedDateTime")}} provoque toujours une exception `TypeError`&nbsp;; utilisez {{JSxRef("Temporal/ZonedDateTime/toLocaleString", "Temporal.ZonedDateTime.prototype.toLocaleString()")}} ou convertissez-le en objet {{JSxRef("Temporal.PlainDateTime")}} à la place.
 - `endDate`
   - : Fin de l'intervalle de dates. Doit être du même type que `startDate`.
 
 ### Valeur de retour
 
-Une chaîne de caractères représentant l'intervalle de dates donné, formatée selon la locale et les options de format de cet objet {{JSxRef("Intl.DateTimeFormat")}}. Si les dates de début et de fin sont équivalentes à la précision de la sortie, la sortie ne contiendra qu'une seule date.
+Une chaîne de caractères représentant l'intervalle de dates donné, formatée selon la locale et les options de format de cet objet {{JSxRef("Intl.DateTimeFormat")}}. Si les dates de début et de fin sont équivalentes à la précision de la sortie, la sortie ne contient qu'une seule date.
 
 ## Exemples
 
@@ -70,7 +70,7 @@ const fmt1 = new Intl.DateTimeFormat("en", {
 });
 console.log(fmt1.format(date1)); // '1/10/06, 10:00 AM'
 console.log(fmt1.formatRange(date1, date2)); // '1/10/06, 10:00 — 11:00 AM'
-console.log(fmt1.formatRange(date1, date3)); // '1/10/06, 10:00 AM — 1/20/07, 10:00 AM'
+console.log(fmt1.formatRange(date1, date3)); // '1/10/06, 10:00 AM — 1/20/06, 10:00 AM'
 
 const fmt2 = new Intl.DateTimeFormat("en", {
   year: "numeric",

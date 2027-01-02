@@ -3,7 +3,7 @@ title: Constructeur Temporal.ZonedDateTime()
 short-title: Temporal.ZonedDateTime()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime/ZonedDateTime
 l10n:
-  sourceCommit: 76c2e04d720aa8260ba7d75788ed96776aac35c6
+  sourceCommit: c44f591049bc129b356acb0a9ce281974c035113
 ---
 
 Le constructeur **`Temporal.ZonedDateTime()`** crée des objets {{JSxRef("Temporal.ZonedDateTime")}}.
@@ -18,7 +18,7 @@ new Temporal.ZonedDateTime(epochNanoseconds, timeZone, calendar)
 ```
 
 > [!NOTE]
-> Le constructeur `Temporal.ZonedDateTime()` ne peut être utilisé qu'avec {{JSxRef("new")}}. Tenter de l'appeler sans `new` génère une {{JSxRef("TypeError")}}.
+> Le constructeur `Temporal.ZonedDateTime()` ne peut être utilisé qu'avec {{JSxRef("new")}}. Tenter de l'appeler sans `new` lève une {{JSxRef("TypeError")}}.
 
 ### Paramètres
 

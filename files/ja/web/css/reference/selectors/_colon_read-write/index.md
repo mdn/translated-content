@@ -1,9 +1,9 @@
 ---
-title: CSS `:read-write` 擬似クラス
+title: "`:read-write` 擬似クラス"
 short-title: :read-write
 slug: Web/CSS/Reference/Selectors/:read-write
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:read-write`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)で、ユーザーが編集できる要素 (`input` や `textarea` など) を表します。
@@ -11,8 +11,7 @@ l10n:
 {{InteractiveExample("CSS デモ: :read-write", "tabbed-shorter")}}
 
 ```css interactive-example
-label,
-input[type="submit"] {
+label {
   display: block;
   margin-top: 1em;
 }
@@ -27,18 +26,14 @@ input[type="submit"] {
 ```html interactive-example
 <p>詳細を記入してください:</p>
 
-<form>
-  <label for="email">メールアドレス:</label>
-  <input id="email" name="email" type="email" value="test@example.com" />
+<label for="email">メールアドレス:</label>
+<input id="email" name="email" type="email" value="test@example.com" />
 
-  <label for="note">あなた自身についての一言メモ:</label>
-  <textarea id="note" name="note">恥ずかしがるな</textarea>
+<label for="note">短い自己紹介:</label>
+<textarea id="note" name="note">恥ずかしがらないで</textarea>
 
-  <label for="pic">あなたの写真:</label>
-  <input id="pic" name="pic" type="file" />
-
-  <input type="submit" value="Submit form" />
-</form>
+<label for="pic">写真:</label>
+<input id="pic" name="pic" type="file" />
 ```
 
 ## 構文
@@ -74,7 +69,6 @@ fieldset > div {
   justify-content: space-between;
 }
 
-button,
 label,
 textarea {
   display: block;
@@ -112,30 +106,27 @@ textarea:read-write {
 ```
 
 ```html
-<form>
-  <fieldset>
-    <legend>詳細を確認</legend>
-    <div>
-      <label for="address">住所:</label>
-      <textarea id="address" name="address" readonly>
+<fieldset>
+  <legend>詳細を確認</legend>
+  <div>
+    <label for="address">住所:</label>
+    <textarea id="address" name="address" readonly>
 123 Choco Mountain,
 Awesome Ridge,
 CA</textarea>
-    </div>
-    <div>
-      <label for="instructions">配達指示</label>
-      <textarea id="instructions" name="instructions"></textarea>
-    </div>
-  </fieldset>
-  <button type="submit">確認</button>
-</form>
+  </div>
+  <div>
+    <label for="instructions">配達指示</label>
+    <textarea id="instructions" name="instructions"></textarea>
+  </div>
+</fieldset>
 ```
 
 {{embedlivesample("confirming_form_details_using_read-only_controls", , "300")}}
 
 ### フォーム以外の読み書き用コントロールのスタイル付け
 
-このセレクターは {{htmlElement("input")}}/{{htmlElement("textarea")}} 要素に [`readonly`](/ja/docs/Web/HTML/Reference/Elements/input#readonly) が設定されているものだけを選択するのではありません。ユーザーが編集できる*あらゆる*要素、例えば {{htmlelement("p")}} 要素に [`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable) が設定されたものを選択します。
+このセレクターは {{htmlElement("input")}}/{{htmlElement("textarea")}} 要素だけを選択するのではありません。ユーザーが編集できるあらゆる要素、例えば {{htmlelement("p")}} 要素に [`contenteditable`](/ja/docs/Web/HTML/Reference/Global_attributes/contenteditable) が設定されたものを選択します。
 
 ```html
 <p contenteditable>この段落は編集可能です。読み書き可です。</p>

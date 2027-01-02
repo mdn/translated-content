@@ -1,15 +1,16 @@
 ---
-title: Notification.lang
+title: "Notification: lang プロパティ"
+short-title: lang
 slug: Web/API/Notification/lang
 l10n:
-  sourceCommit: 4b4638246aad5d39b9a2e5c572b179b4c39c0a84
+  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
 ---
 
-{{APIRef("Web Notifications")}}{{AvailableInWorkers}}{{securecontext_header}}
+{{APIRef("Web Notifications")}}{{securecontext_header}} {{AvailableInWorkers}}
 
-**`lang`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、 {{domxref("Notification.Notification","Notification()")}} コンストラクターの `lang` オプションで指定された通知の言語を示します。
+**`lang`** は {{domxref("Notification")}} インターフェイスの読み取り専用プロパティで、{{domxref("Notification.Notification","Notification()")}} コンストラクターの `lang` オプションで指定された通知の言語を示します。
 
-言語自体は文字列で{{RFC(5646, "言語識別タグ (BCP 47)")}} を表します。簡単なリファレンスとしては、 Sitepoint の [ISO 2 letter language codes](https://www.sitepoint.com/iso-2-letter-language-codes/) ページを見てください。
+言語は、{{glossary("BCP 47 language tag", "BCP 47 言語タグ")}}を表す文字列で指定します。
 
 ## 値
 
@@ -21,13 +22,13 @@ l10n:
 
 ```js
 const options = {
-  body: "Do you like my body?",
+  body: "コードの提出に対して、新しいレビューコメントが 3 件追加されました。",
   lang: "en-US",
 };
 
-const n = new Notification("Test notification", options);
+const n = new Notification("レビューに関する新しいアクティビティ", options);
 
-console.log(n.lang); // should return 'en-US'
+console.log(n.lang); // "en-US"
 ```
 
 ## 仕様書

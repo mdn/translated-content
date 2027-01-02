@@ -3,18 +3,18 @@ title: "Window: menubar プロパティ"
 short-title: menubar
 slug: Web/API/Window/menubar
 l10n:
-  sourceCommit: cc070123f72376faec06e36622c4fc723a75325f
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{ APIRef() }}
+{{APIRef("HTML DOM")}}
 
-`menubar` オブジェクトを返します。
+**`menubar`** は {{domxref("Window")}} インターフェイスの読み取り専用プロパティで、`menubar` オブジェクトを返します。
 
 これは `Window` プロパティのうちの論理値を持つ `visible` プロパティの 1 つであり、ウェブブラウザーのユーザーインターフェイスの特定の部分が可視であるかどうかを表すものでした。
 
 プライバシーと相互運用性の理由から、これで `visible` プロパティの値は、この `Window` がポップアップの場合は `false` となり、そうでない場合は `true` となるようになりました。
 
-## 構文
+## 値
 
 単一のプロパティを持つオブジェクトです。
 

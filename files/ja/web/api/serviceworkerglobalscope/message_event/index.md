@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: message イベント"
 short-title: message
 slug: Web/API/ServiceWorkerGlobalScope/message_event
 l10n:
-  sourceCommit: 2ef36a6d6f380e79c88bc3a80033e1d3c4629994
+  sourceCommit: 5019c0ab87d0e75a5505c0d12aac1e135e1877d7
 ---
 
 {{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -15,12 +15,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("message", (event) => {});
+```js-nolint
+addEventListener("message", (event) => { })
+```
 
-onmessage = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onmessage = (event) => { }
 ```
 
 ## イベント型
@@ -28,21 +32,6 @@ onmessage = (event) => {};
 {{domxref("ExtendableMessageEvent")}} です。 {{domxref("ExtendableEvent")}} を継承しています。
 
 {{InheritanceDiagram("ExtendableMessageEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("ExtendableEvent")}} からプロパティを継承しています_。
-
-- {{domxref("ExtendableMessageEvent.data")}} {{ReadOnlyInline}}
-  - : イベントのデータを返します。任意のデータ型にすることができます。`messageerror` イベントで配信された場合、プロパティは `null` になります。
-- {{domxref("ExtendableMessageEvent.origin")}} {{ReadOnlyInline}}
-  - : メッセージを送信した {{domxref("Client")}} のオリジンを返します。
-- {{domxref("ExtendableMessageEvent.lastEventId")}} {{ReadOnlyInline}}
-  - : [サーバー送信イベント](/ja/docs/Web/API/Server-sent_events/Using_server-sent_events)において、イベントソースの最後のイベント ID を表します。
-- {{domxref("ExtendableMessageEvent.source")}} {{ReadOnlyInline}}
-  - : メッセージを送信した {{domxref("Client")}} オブジェクトへの参照を返します。
-- {{domxref("ExtendableMessageEvent.ports")}} {{ReadOnlyInline}}
-  - : 関連するメッセージチャネルのポートを表す {{domxref("MessagePort")}} オブジェクトを含む配列を返します。
 
 ## 例
 
@@ -55,11 +44,11 @@ if (navigator.serviceWorker) {
 
   navigator.serviceWorker.addEventListener("message", (event) => {
     // event は MessageEvent オブジェクトです
-    console.log(`The service worker sent me a message: ${event.data}`);
+    console.log(`サービスワーカーからメッセージが送られました: ${event.data}`);
   });
 
   navigator.serviceWorker.ready.then((registration) => {
-    registration.active.postMessage("Hi service worker");
+    registration.active.postMessage("こんにちは、サービスワーカー");
   });
 }
 ```
@@ -70,21 +59,21 @@ if (navigator.serviceWorker) {
 // サービスワーカー内
 addEventListener("message", (event) => {
   // event は ExtendableMessageEvent オブジェクトです
-  console.log(`The client sent me a message: ${event.data}`);
+  console.log(`クライアントからメッセージが送られました: ${event.data}`);
 
-  event.source.postMessage("Hi client");
+  event.source.postMessage("こんにちは、クライアント");
 });
 ```
 
-また、スクリプトは `onmessage` を使用してメッセージを待ち受けすることもできます。
+また、スクリプトは `onmessage` を使用してメッセージを待ち受けすることもできます。ただし、既存の `onmessage` リスナーがある場合は置換されることに注意してください。
 
 ```js
 // service-worker.js
 self.onmessage = (event) => {
   // event は ExtendableMessageEvent オブジェクトです
-  console.log(`The client sent me a message: ${event.data}`);
+  console.log(`クライアントからメッセージが送られました: ${event.data}`);
 
-  event.source.postMessage("Hi client");
+  event.source.postMessage("こんにちは、クライアント");
 };
 ```
 

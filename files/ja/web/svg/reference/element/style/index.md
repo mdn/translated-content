@@ -2,7 +2,7 @@
 title: <style>
 slug: Web/SVG/Reference/Element/style
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<style>`** の [SVG](/ja/docs/Web/SVG) 要素は、スタイルシートを SVG コンテンツ内に直接埋め込むことができるようにします。
@@ -16,15 +16,22 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
+
 - {{SVGAttr("type")}}
   - : この属性は、メディア種別として使用するスタイルシート言語の種類を定義します。
-    値の型: [**`<media-type>`**](/ja/docs/Glossary/MIME_type); 既定値: `text/css`; アニメーション: **不可**
+    値の型: [**`<media-type>`**](/ja/docs/Glossary/MIME_type); デフォルト値: `text/css`; アニメーション: **不可**
 - {{SVGAttr("media")}}
   - : この属性は、スタイルが適用される{{cssxref('@media', 'メディア')}}を定義します。
-    値の型: [**`<media-query-list>`**](/ja/docs/Web/CSS/Reference/At-rules/@media#syntax); 既定値: `all`; アニメーション: **不可**
+    値の型: [**`<media-query-list>`**](/ja/docs/Web/CSS/Reference/At-rules/@media#syntax); デフォルト値: `all`; アニメーション: **不可**
 - {{SVGAttr("title")}}
   - : この属性は、[代替スタイルシート](/ja/docs/Web/HTML/Reference/Attributes/rel/alternate_stylesheet)を切り替えるために使用できるスタイルシートの表題です。
-    値の型: [**`<string>`**](/ja/docs/Web/CSS/Reference/Values/string); 既定値: _none_; アニメーション: **不可**
+    値の型: [**`<string>`**](/ja/docs/Web/CSS/Reference/Values/string); デフォルト値: なし; アニメーション: **不可**
 
 ## DOM インターフェイス
 

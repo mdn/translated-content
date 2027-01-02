@@ -2,7 +2,7 @@
 title: AbstractRange
 slug: Web/API/AbstractRange
 l10n:
-  sourceCommit: 9f7e7e9075e9f2b1937d2c8000f52a8ff76bff52
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
 {{APIRef("DOM")}}
@@ -18,11 +18,11 @@ l10n:
 
 - {{domxref("AbstractRange.collapsed", "collapsed")}} {{ReadOnlyInline}}
   - : 論理値で、範囲が折りたたまれている場合は `true` となります。折りたたまれた範囲とは、開始位置と末尾位置が同じで、 0 文字の長さの範囲です。
-- {{domxref("AbstractRange.endContainer", "endContainer")}} {{ReadOnlyInline}}
+- {{domxref("AbstractRange.endContainer", "endContainer")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : `endOffset` プロパティで指定された範囲の末尾がある場所の {{domxref("Node")}} オブジェクトです。
 - {{domxref("AbstractRange.endOffset", "endOffset")}} {{ReadOnlyInline}}
   - : 整数値で、ノードのコンテンツの先頭から、この範囲オブジェクトが表す範囲の末尾の文字までのオフセットを文字単位で示します。この値は `endContainer` ノードの長さより小さくなければなりません。
-- {{domxref("AbstractRange.startContainer", "startContainer")}} {{ReadOnlyInline}}
+- {{domxref("AbstractRange.startContainer", "startContainer")}} {{ReadOnlyInline}} {{deprecated_inline}} {{non-standard_inline}}
   - : `startOffset` プロパティで指定された範囲の先頭がある場所の {{domxref("Node")}} オブジェクトです。
 - {{domxref("AbstractRange.startOffset", "startOffset")}} {{ReadOnlyInline}}
   - : 整数値で、ノードのコンテンツの先頭から、この範囲オブジェクトが参照する内容の先頭の文字までのオフセットを文字単位で示します。この値は、`startContainer` で示されるノードの長さより小さくなければなりません。
@@ -35,7 +35,7 @@ _`AbstractRange` インターフェイスはメソッドを提供していませ
 
 ### Range 型
 
-{{domxref("Document", "文書")}}内のコンテンツの範囲は、すべて `AbstractRange` に基づくインターフェイスのインスタンスを使用して記述します。このようなインターフェイスは 2 つあります。
+文書 ({{domxref("Document")}}) 内のコンテンツの範囲は、すべて `AbstractRange` に基づくインターフェイスのインスタンスを使用して記述します。このようなインターフェイスは 2 つあります。
 
 - {{domxref("Range")}}
   - : `Range` インターフェイスは長い間存在していましたが、他にも範囲データを定義する必要性が生じたため、最近になって `AbstractRange` をベースに再定義されました。 `Range` は範囲の端点を変更するメソッドや、範囲を比較するメソッド、範囲間の交差を検出するメソッドなどを提供します。
@@ -62,7 +62,7 @@ document.body.appendChild(contents);
 
 ### 範囲と DOM の階層構造
 
-文書内の文字の範囲を定義する際に、 0 個以上のノード境界をまたぐことが可能で、 DOM の変化にできるだけ強い方法で定義するために、 {{Glossary("HTML")}} 内の最初の文字と最後の文字のオフセットを指定することはできません。それにはいくつか理由があります。
+文書内の文字の範囲を定義する際に、0 個以上のノード境界をまたぐことが可能で、 DOM の変化にできるだけ強い方法で定義するために、 {{Glossary("HTML")}} 内の最初の文字と最後の文字のオフセットを指定することはできません。それにはいくつか理由があります。
 
 最初に、ページが読み込まれた後、ブラウザーは HTML の観点で考えていません。読み込まれた後のページは DOM の {{domxref("Node")}} オブジェクトのツリーなので、範囲の先頭とあ末尾の位置をノードとノード内の位置で指定する必要があります。
 
@@ -120,7 +120,7 @@ range.setEnd(endNode, 2);
 const fragment = range.cloneContents();
 ```
 
-ここで興味深い問題が発生します。DOM階層の異なるレベルにある複数のノードからコンテンツをキャプチャし、そのうちの一部だけをキャプチャしているのです。結果はどのように見ていけばいいのでしょうか？
+ここで興味深い問題が発生します。DOM 階層の異なるレベルにある複数のノードからコンテンツをキャプチャし、そのうちの一部だけをキャプチャしているのです。結果はどのように見ていけばいいのでしょうか？
 
 幸いなことに、 DOM 仕様はこの課題に的確に対応しています。例えば、この例では {{domxref("Range.cloneContents", "cloneContents()")}} を範囲に呼び出して、指定した範囲のコンテンツを複製する DOM サブツリーを提供する新しい {{domxref("DocumentFragment")}} オブジェクトを作成しています。これを行うために、`cloneContents()` は示す範囲の構造を保持するために必要なすべてのノードを構築しますが、必要以上のノードは構築しません。
 

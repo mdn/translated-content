@@ -3,7 +3,7 @@ title: "ARIA : rôle mark"
 short-title: mark
 slug: Web/Accessibility/ARIA/Reference/Roles/mark_role
 l10n:
-  sourceCommit: a8b25483994fa47cf949b432ddf34a6bce2ddb2e
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `mark` désigne le contenu qui est marqué ou mis en évidence à des fins de référence ou de notation, en raison de la pertinence du contenu dans le contexte environnant.
@@ -17,6 +17,12 @@ Les exemples d'utilisation de `mark` sont exactement les mêmes que ceux de l'é
 N'utilisez pas `mark` pour un style purement décoratif tel que la mise en surbrillance de la syntaxe.
 
 L'élément `mark` ne doit pas se voir attribuer de nom accessible&nbsp;; les attributs [`aria-label`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) et [`aria-labelledby`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) sont interdits sur `mark`.
+
+## Bonnes pratiques
+
+### Privilégier le HTMLTML
+
+L'utilisation de l'élément {{HTMLElement("mark")}} communique automatiquement qu'une section a un rôle de `mark`. Si possible, préférez l'utiliser à la place.
 
 ## Exemples
 
@@ -41,12 +47,6 @@ Dans l'exemple suivant, nous avons une section de document qui a été commenté
 Le commentaire associé est structuré à l'aide d'une structure HTML enveloppée dans un {{HTMLElement("div")}} contenant [`role="comment"`](/fr/docs/Web/Accessibility/ARIA/Reference/Roles/comment_role).
 
 Pour associer le commentaire au texte commenté, nous devons envelopper le texte commenté avec un élément contenant l'attribut [`aria-details`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-details), dont la valeur doit être l'ID du commentaire.
-
-## Bonnes pratiques
-
-### Préférer HTML
-
-L'utilisation de l'élément {{HTMLElement("mark")}} communique automatiquement qu'une section a un rôle de `mark`. Si possible, préférez l'utiliser à la place.
 
 ## Spécifications
 

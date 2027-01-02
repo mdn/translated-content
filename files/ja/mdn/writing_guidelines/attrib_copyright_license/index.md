@@ -2,7 +2,7 @@
 title: 出典表示と著作権使用許諾
 slug: MDN/Writing_guidelines/Attrib_copyright_license
 l10n:
-  sourceCommit: c9c2a211595d962118504b599debbf39d6aaad3f
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 MDN Web Docs のコンテンツは無料で利用でき、様々なオープンソースライセンスのもとで利用することができます。
@@ -24,7 +24,7 @@ MDN Web Docs のコンテンツを再利用する場合は、 "Mozilla Contribut
 > 『[出典表示と著作権使用許諾](/ja/docs/MDN/Writing_guidelines/Attrib_copyright_license)』（Mozilla Contributors によって [CC-BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) のに基づきライセンスされています）
 
 また、適切な場合には、 "Mozilla Contributors" の部分を、ページのフッターにリンクされている、著者の一覧が掲載されている `contributors.txt` ファイルにリンクすることもできます。
-詳しい説明は[推奨される出典表示の方法](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution)を参照してください。
+詳しい説明は[推奨される出典表示の方法](https://wiki.creativecommons.org/Recommended_practices_for_attribution)を参照してください。
 
 ### サンプルコード
 

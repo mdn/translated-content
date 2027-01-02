@@ -1,13 +1,12 @@
 ---
-title: corner-block-start-shape
+title: "`corner-block-start-shape` プロパティ"
+short-title: corner-block-start-shape
 slug: Web/CSS/Reference/Properties/corner-block-start-shape
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
 ---
 
-{{SeeCompatTable}}
-
-**`corner-block-start-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのブロック先頭にあるの両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
+**`corner-block-start-shape`** は [CSS](/ja/docs/Web/CSS) のプロパティで、ボックスのブロック先頭辺にある両方の角の {{cssxref("border-radius")}} 領域における形状を指定します。
 
 全体的な角の形状の解説と複数の例については、{{cssxref("corner-shape")}} 一括指定プロパティページを参照してください。
 
@@ -43,7 +42,7 @@ corner-block-start-shape: unset;
 
 ### 値
 
-`corner-block-end-shape` プロパティは 1 つまたは 2 つの {{cssxref("&lt;corner-shape-value>")}} 値で指定します。
+`corner-block-start-shape` プロパティは 1 つまたは 2 つの {{cssxref("&lt;corner-shape-value>")}} 値で指定します。
 
 - **1 つの値**が使用された場合、**ブロック先頭**の両方の角の形状を指定します。
 - **2 つの値**が使用された場合、1 つ目は**ブロック先頭/インライン先頭**の角、2 つ目は**ブロック先頭/インライン末尾**の角の形状を指定します。
@@ -72,7 +71,7 @@ corner-block-start-shape: unset;
 
 #### CSS
 
-ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を `40px 60px` に、`corner-block-start-shape` を `scoop square` に適用しています。
+ボックスにいくつかの基本的なスタイルを設定していますが、簡略化のため省略します。また、{{cssxref("box-shadow")}} と、`border-radius` を `40px 60px` に、`corner-block-start-shape` を `scoop notch` に適用しています。
 
 ```css hidden live-sample___basic-usage
 body {

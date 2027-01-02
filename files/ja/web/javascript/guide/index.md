@@ -2,7 +2,7 @@
 title: JavaScript ガイド
 slug: Web/JavaScript/Guide
 l10n:
-  sourceCommit: 0b926fc3e79782401461d389fc9f17d522b39ed3
+  sourceCommit: c44f591049bc129b356acb0a9ce281974c035113
 ---
 
 この JavaScript ガイドでは、[JavaScript](/ja/docs/Web/JavaScript) の使い方を紹介し、この言語の概要を説明します。言語機能についてもっと知りたい場合は、[JavaScript リファレンス](/ja/docs/Web/JavaScript/Reference)を参照してください。
@@ -86,7 +86,11 @@ l10n:
 
 概要: [日付と時刻の表現](/ja/docs/Web/JavaScript/Guide/Representing_dates_times)
 
-- [`Date` オブジェクト](/ja/docs/Web/JavaScript/Guide/Representing_dates_times#date_オブジェクト)
+- [瞬間](/ja/docs/Web/JavaScript/Guide/Representing_dates_times#瞬間)
+- [タイムゾーン付き日時](/ja/docs/Web/JavaScript/Guide/Representing_dates_times#タイムゾーン付き日時)
+- [タイムゾーンに依存しない日時、日付、時刻](/ja/docs/Web/JavaScript/Guide/Representing_dates_times#タイムゾーンに依存しない日時日付時刻)
+- [タイムゾーンに依存しない年月と月日](/ja/docs/Web/JavaScript/Guide/Representing_dates_times#タイムゾーンに依存しない年月と月日)
+- [クックブック](/ja/docs/Web/JavaScript/Guide/Representing_dates_times/Cookbook)
 
 ## 正規表現
 
@@ -172,12 +176,17 @@ l10n:
 
 概要: [JavaScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules)
 
-- [エクスポート](/ja/docs/Web/JavaScript/Guide/Modules#モジュール機能のエクスポート)
-- [インポート](/ja/docs/Web/JavaScript/Guide/Modules#スクリプトへの機能のインポート)
-- [デフォルトエクスポート](/ja/docs/Web/JavaScript/Guide/Modules#デフォルトエクスポートと名前付きエクスポート)
-- [名前を変更する](/ja/docs/Web/JavaScript/Guide/Modules#インポートやエクスポートの名前を変更する)
-- [モジュールの集約](/ja/docs/Web/JavaScript/Guide/Modules#モジュールの集約)
+- [名前付きエクスポート](/ja/docs/Web/JavaScript/Guide/Modules#名前付きエクスポート)
+- [名前付きインポート](/ja/docs/Web/JavaScript/Guide/Modules#名前付きインポート)
+- [デフォルトエクスポートとインポート](/ja/docs/Web/JavaScript/Guide/Modules#デフォルトエクスポートとインポート)
+- [名前の衝突を避ける](/ja/docs/Web/JavaScript/Guide/Modules#名前の衝突を避ける)
+- [JSON モジュールのインポート](/ja/docs/Web/JavaScript/Guide/Modules#json_モジュールのインポート)
 - [動的なモジュールの読み込み](/ja/docs/Web/JavaScript/Guide/Modules#動的なモジュールの読み込み)
+- [最上位の await](/ja/docs/Web/JavaScript/Guide/Modules#最上位の_await)
+- [モジュールのメタデータ](/ja/docs/Web/JavaScript/Guide/Modules#モジュールのメタデータ)
+- [ウェブでのモジュールの使用](/ja/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web)
+- [モジュールグラフの理解](/ja/docs/Web/JavaScript/Guide/Modules/Module_graph)
+- [プラットフォームをまたぐモジュール](/ja/docs/Web/JavaScript/Guide/Modules/Modules_across_platforms)
 
 ## 高度なトピック
 
@@ -191,5 +200,6 @@ JavaScriptの基本機能をすべて学び終えたら、より専門的な機�
 - [クロージャ](/ja/docs/Web/JavaScript/Guide/Closures)
 - [メタプログラミング](/ja/docs/Web/JavaScript/Guide/Meta_programming)
 - [メモリー管理](/ja/docs/Web/JavaScript/Guide/Memory_management)
+- [エージェント間の通信と連携](/ja/docs/Web/JavaScript/Guide/Agent_communication_and_coordination)
 
 {{Next("Web/JavaScript/Guide/Introduction")}}

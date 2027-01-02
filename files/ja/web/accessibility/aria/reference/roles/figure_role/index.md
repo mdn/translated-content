@@ -1,131 +1,113 @@
 ---
 title: "ARIA: figure ロール"
+short-title: figure
 slug: Web/Accessibility/ARIA/Reference/Roles/figure_role
-original_slug: Web/Accessibility/ARIA/Roles/figure_role
+l10n:
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
-ARIA の図表 (`figure`) ロールは、適切な意味論がまだ存在しないページコンテンツ内の図表を識別するために使用できます。 図表は一般的に、正規のテキストの流れとは異なる方法で情報を伝える、1 つ以上の画像、コードスニペット、またはその他のコンテンツと見なされます。
+ARIA の `figure` ロールは、適切な意味を持つ要素が存在しないページコンテンツ内の図表を識別するために使用できます。図表は一般に、通常の文章の流れとは異なる方法で情報を伝える、1 つ以上の画像、コードスニペット、その他のコンテンツで構成されます。
+
+## 解説
+
+`figure` は、知覚可能なコンテンツのセクションで、通常はグラフィック文書、画像、コードスニペット、例示テキストを含みます。図表の各部分は、ユーザーがナビゲートできる場合があります。ひとまとまりの図表として扱うコンテンツ（画像、動画、音声、コードスニペット、その他のコンテンツを含む場合があります）は、`role="figure"` を使って図表として識別できます。
 
 ```html
 <div role="figure" aria-labelledby="caption">
-  <img src="image.png" alt="画像の完全な代替説明" />
+  <img src="image.png" alt="ここに画像の説明を記述します" />
   <p id="caption">図表 1: キャプション</p>
 </div>
 ```
 
-上記の例では、画像とキャプションという 2 つの別々のコンテンツ項目で構成される図表があります。 これは、`role="figure"` を使用してコンテンツを図表として識別する {{htmlelement("div")}} 要素で囲まれています。
+上記の例では、画像とキャプションという 2 つの別々のコンテンツ項目で図表を構成しています。これらを、`role="figure"` を使ってコンテンツを図表として識別する {{htmlelement("div")}} 要素で囲んでいます。
 
-図表の作成に ARIA を使用する代わりに、ネイティブで意味論的な HTML {{htmlelement("figure")}} 要素を {{htmlelement("figcaption")}} 要素と共に使用することを検討してください。 以下の[ベストプラクティス](#best_practices)をご覧ください。
-
-## 説明
-
-(画像、動画、音声、コードスニペット、または他のコンテンツを含む可能性がある) 図表としてまとめて消費されるべきコンテンツは、 `role="figure"` を使用して図表として識別できます。
-
-図表のコンテンツをどのように書くべきかについての鉄則はありません。 他のコンテンツと同様にアクセスできることを確認するべきです。 例えば、支援技術のユーザーによって知覚できることや、キーボードやマウスでナビゲートできることなどを確認します。
-
-さまざまな方法で、図表にキャプションやラベルを追加できます。 次のように、図表を説明するコンテンツを含む要素に ID を追加し、その ID を図表の適切な属性内で参照して、図表をラベルに関連付けることができます。
+HTML では、{{HTMLElement('figure')}} 要素と {{HTMLElement('figcaption')}} 要素を使ってください。`figcaption` は図表のアクセシブルネームになります。HTML を使わない場合や古い HTML を改修する場合は、図表のキャプションを参照する [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を図表に設定してください。目に見えるキャプションがない場合は、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使えます。
 
 ```html
 <div role="figure" aria-labelledby="figure-1">
-  ...
+  …
   <p id="figure-1">図表を説明するテキスト。</p>
 </div>
 ```
 
-- テキストが簡潔なラベルである場合は、`aria-labelledby` を使用してください。
-- テキストがより長い説明である場合は、`aria-describedby` を使用してください。
+- テキストが簡潔なラベルの場合は、`aria-labelledby` を使ってください。
+- テキストが長い説明の場合は、[`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) を使ってください。
+- 目に見える図表のキャプションがない場合は、[`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使ってください。
 
-ここでも、ARIA 無しで、HTML の {{htmlelement("figure")}} 要素と {{htmlelement("figcaption")}} 要素を使用して、意味論的に行うことができます。
+これらは ARIA を使わず、HTML の {{HTMLElement('figure')}} 要素と {{HTMLElement('figcaption')}} 要素を使って意味的にマークアップすることもできます。
 
 ```html
 <figure>
-  ...
-  <figcaption>図表を説明するテキスト。</figcaption>
+  <img src="image.png" alt="ここに画像の説明を記述します" />
+  <figcaption>図表 1: キャプション</figcaption>
 </figure>
 ```
 
-ラベルを画面に表示したくないが、支援技術のユーザーにわかりやすいラベルを提供したい場合は、図表コンテナーに `aria-label` 属性を使用できます。
-
-```html
-<div role="figure" aria-label="図表を説明するテキスト。">...</div>
-```
-
-`aria-label` は `<figure>` と一緒に使うことができます。
-
-```html
-<figure aria-label="図表を説明するテキスト。">...</figure>
-```
-
-一般的には、本文から図表を参照するべきですが、図表は参照元の要素と同じ場所に表示する必要はありません。
-
 > [!NOTE]
-> 可能な限り、適切な意味論の HTML 要素を使用して図表とそのキャプション ({{htmlelement("figure")}} と {{htmlelement("figcaption")}}) をマークアップするべきです。 詳しくは、[ベストプラクティス](#best_practices)を参照してください。
+> 可能であれば、適切な意味を持つ HTML 要素（{{HTMLElement("figure")}} と {{HTMLElement("figcaption")}}）を使って図表とキャプションをマークアップしてください。
 
 ### 関連する WAI-ARIA のロール、ステート、プロパティ
 
-- aria-describedby
-  - : キャプションとしての参照テキストを含む要素の id。
-- aria-labelledby
-  - : ラベルとしてのテキストを含む要素の id。
-- aria-label
-  - : ラベルになるようなテキストを含む要素がない場合は、図表 (`figure`) ロールを持つ要素や `<figure>` 要素の `aria-label` の値として直接ラベルを追加できます。
+- [`aria-describedby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby)
+  - : キャプションとして機能する参照テキストを含む要素の `id`。
+- [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby)
+  - : ラベルとして機能するテキストを含む要素の `id`。
+- [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label)
+  - : ラベルとして使えるテキストを含む要素がない場合、`figure` ロールを持つ要素または `<figure>` 要素の `aria-label` 値に、ラベルを直接指定できます。
 
-### キーボードインタラクション
+### キーボード操作
 
-ロールに固有のキーボードインタラクションはありません。
+このロールに固有のキーボード操作はありません。
 
 ### 必要な JavaScript 機能
 
-ロールに固有の JavaScript 要件はありません。 HTML の意味論を制御できない場合は、JavaScript でこれらのロールとプロパティを追加することで、HTML のアクセシビリティを向上させることができます。
-
-## 例
-
-次のように、ページの最初の例を拡張して、`aria-labelledby` でその ID を参照することにより、図表の説明的なラベルを提供する段落を特定することもできます。
-
-```
-<div role="figure" aria-labelledby="figure-1">
-  <img src="diagram.png"
-       alt="素晴らしい4つの層と相対的な優先順位を示すダイヤグラム —
-            音楽、猫、自然、そしてアイスクリーム">
-  <pre><code>
-    let awesome = ['音楽', '猫', '自然', 'アイスクリーム'];
-  </code></pre>
-  <p id="figure-1">図表 1: 素晴らしい4つの層。</p>
-</div>
-```
+このロール固有の JavaScript 要件はありません。HTML の意味付けを制御できない場合は、JavaScript でロールやプロパティを追加することで、HTML のアクセシビリティを向上させられます。
 
 ## ベストプラクティス
 
-必要な場合にのみ `role="figure"` を使用してください。 例えば、HTML を制御できないが、JavaScript を使用して事後に動的にアクセシビリティを向上させることができる場合などです。
+必要な場合に限り `role="figure"` を使ってください。たとえば、HTML を制御できないものの、JavaScript を使って後から動的にアクセシビリティを向上できる場合です。
 
-可能であれば、適切な意味論の HTML 要素を使用して、図表とそのキャプション ({{htmlelement("figure")}} と {{htmlelement("figcaption")}}) をマークアップするべきです。 例えば、上記の例は次のように書き直すべきです。
+可能であれば、適切な意味を持つ HTML 要素（{{htmlelement("figure")}} と {{htmlelement("figcaption")}}）を使って図表とキャプションをマークアップしてください。たとえば、上記の例は次のように書き直せます。
 
 ```html
 <figure>
   <img
     src="diagram.png"
-    alt="素晴らしい4つの層と相対的な優先順位を示すダイヤグラム —
-       音楽、猫、自然、そしてアイスクリーム" />
-  <pre><code>
+    alt="素晴らしい 4 つの層と相対的な優先順位を示す図 —
+         音楽、猫、自然、アイスクリーム" />
+  <pre>
+`
     let awesome = ['音楽', '猫', '自然', 'アイスクリーム'];
-  </code></pre>
-  <figcaption>図表 1: 素晴らしい4つの層。</figcaption>
+`</pre>
+  <figcaption>図表 1: 素晴らしい 4 つの層。</figcaption>
 </figure>
+```
+
+## 例
+
+ページの最初の例を拡張し、`aria-labelledby` で ID を参照することで、図表の説明的なラベルを提供する段落も特定できます。
+
+```html
+<div role="figure" aria-labelledby="figure-1">
+  <img
+    src="diagram.png"
+    alt="素晴らしい 4 つの層と相対的な優先順位を示す図 —
+        音楽、猫、自然、アイスクリーム" />
+  <pre>
+`
+        let awesome = ['音楽', '猫', '自然', 'アイスクリーム'];
+      `</pre>
+  <p id="figure-1">図表 1: 素晴らしい 4 つの層。</p>
+</div>
 ```
 
 ## 仕様書
 
 {{Specifications}}
 
-## スクリーンリーダーのサポート
-
-TBD
-
 ## 関連情報
 
-- [Accessibility Object Model](https://wicg.github.io/aom/spec/)
-- [ARIA in HTML](https://w3c.github.io/html-aria/)
-- [HTML \<figure> 要素](/ja/docs/Web/HTML/Reference/Elements/figure)
-- [HTML \<figcaption> 要素](/ja/docs/Web/HTML/Reference/Elements/figcaption)
-
-1. [**WAI-ARIA ロール**](/ja/docs/Web/Accessibility/ARIA/Reference/Roles){{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/ARIA/Roles")}}
+- [Accessibility Object Model](https://wicg.github.io/aom/spec/)<sup>(英語)</sup>
+- [ARIA in HTML](https://w3c.github.io/html-aria/)<sup>(英語)</sup>
+- [HTML の `<figure>` 要素](/ja/docs/Web/HTML/Reference/Elements/figure)
+- [HTML の `<figcaption>` 要素](/ja/docs/Web/HTML/Reference/Elements/figcaption)

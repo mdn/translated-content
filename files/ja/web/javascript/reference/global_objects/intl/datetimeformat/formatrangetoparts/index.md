@@ -3,7 +3,7 @@ title: Intl.DateTimeFormat.prototype.formatRangeToParts()
 short-title: formatRangeToParts()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatRangeToParts
 l10n:
-  sourceCommit: d6148909942b2cb6e43760db183c2b3815f4387a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`formatRangeToParts()`** は {{jsxref("Intl.DateTimeFormat")}} インスタンスのメソッドで、{{jsxref("Intl/DateTimeFormat/formatRange", "formatRange()")}} によって返される書式化文字列のそれぞれの部分を表すオブジェクトの配列を返します。これは、ロケール特定のトークンから独自の文字列を構築するのに便利です。
@@ -27,7 +27,7 @@ for (const part of parts) {
 // Object { type: "hour", value: "10", source: "startRange" }
 // Object { type: "literal", value: ":", source: "startRange" }
 // Object { type: "minute", value: "00", source: "startRange" }
-// Object { type: "literal", value: " – ", source: "shared" }
+// Object { type: "literal", value: " – ", source: "shared" }
 // Object { type: "hour", value: "11", source: "endRange" }
 // Object { type: "literal", value: ":", source: "endRange" }
 // Object { type: "minute", value: "00", source: "endRange" }

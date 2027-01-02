@@ -3,21 +3,27 @@ title: "HTMLInputElement: select イベント"
 short-title: select
 slug: Web/API/HTMLInputElement/select_event
 l10n:
-  sourceCommit: acfe8c9f1f4145f77653a2bc64a9744b001358dc
+  sourceCommit: 3869033353873623537ef2d810c1406a7299b49c
 ---
 
-{{APIRef}}
+{{APIRef("HTML DOM")}}
 
-**`select`** イベントは、いくらかのテキストが選択されたときに発生します。
+**`select`** は {{domxref("HTMLInputElement")}} インターフェイスのイベントで、選択範囲の拡張または方向がプログラムによって変更されたとき、またはユーザーがテキストを選択したときに発生します。
+
+何も選択されておらず、ユーザーがキャレットを移動した場合は、このイベントは発生しません。その場合は、{{domxref("HTMLInputElement/selectionchange_event", "selectionchange")}} イベントのみが発生します。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用します。
 
-```js
-addEventListener("select", (event) => {});
+```js-nolint
+addEventListener("select", (event) => { })
+```
 
-onselect = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#イベントハンドラープロパティの使用)に代入します。
+
+```js-nolint
+onselect = (event) => { }
 ```
 
 ## イベント型
@@ -40,7 +46,7 @@ function logSelection(event) {
     event.target.selectionStart,
     event.target.selectionEnd,
   );
-  log.textContent = `You selected: ${selection}`;
+  log.textContent = `選択中のテキスト: ${selection}`;
 }
 
 const input = document.querySelector("input");
@@ -49,9 +55,9 @@ input.addEventListener("select", logSelection);
 
 {{EmbedLiveSample("Selection_logger")}}
 
-### onselect による同等の処理
+### onselect イベントハンドラープロパティの使用
 
-イベントハンドラーを `onselect` プロパティで設定することもできます。
+`onselect` プロパティを使用してイベントハンドラーを設定することもできます。ただし、この場合は既存の `onselect` リスナー（ある場合）が置き換えられる点に注意してください。
 
 ```js
 input.onselect = logSelection;

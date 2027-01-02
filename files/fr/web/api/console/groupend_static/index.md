@@ -1,20 +1,19 @@
 ---
 title: "console : méthode statique groupEnd()"
+short-title: groupEnd()
 slug: Web/API/console/groupEnd_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.groupEnd()`** clôture le groupe courant dans la console. Voir [Utiliser les groupes dans la console](/fr/docs/Web/API/console#utiliser_des_groupes_dans_la_console) pour plus de détails et d'exemples.
-
-{{AvailableInWorkers}}
+La méthode statique **`console.groupEnd()`** clôture le groupe courant dans la console. Voir [Utiliser des groupes dans la console](/fr/docs/Web/API/console#utiliser_des_groupes_dans_la_console) dans la documentation de {{DOMxRef("console")}} pour plus de détails et d'exemples.
 
 ## Syntaxe
 
 ```js-nolint
-groupEnd()
+console.groupEnd()
 ```
 
 ### Paramètres
@@ -23,7 +22,7 @@ Aucun.
 
 ### Valeur de retour
 
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
+Aucune ({{JSxRef("undefined")}}).
 
 ## Spécifications
 
@@ -35,5 +34,8 @@ Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined
 
 ## Voir aussi
 
-- [`console.group()`](/fr/docs/Web/API/console/group_static)
-- [`console.groupCollapsed()`](/fr/docs/Web/API/console/groupCollapsed_static)
+- La méthode statique {{DOMxRef("console/group_static", "console.group()")}}
+- La méthode statique {{DOMxRef("console/groupCollapsed_static", "console.groupCollapsed()")}}
+- [La documentation de Microsoft Edge pour `console.groupEnd()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#groupend)
+- [La documentation de Node.js pour `console.groupEnd()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consolegroupend)
+- [La documentation de Google Chrome pour `console.groupEnd()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#groupend)

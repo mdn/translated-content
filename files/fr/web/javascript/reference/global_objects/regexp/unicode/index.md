@@ -3,7 +3,7 @@ title: "RegExp : propriété unicode"
 short-title: unicode
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/unicode
 l10n:
-  sourceCommit: 8f53af45fae665627a95ac50e177b15d0228b920
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 La propriété d'accesseur **`unicode`** des instance de {{JSxRef("RegExp")}} retourne que l'indicateur `u` est utilisée ou non avec cette expression rationnelle.
@@ -33,6 +33,8 @@ console.log(regex2.unicode);
 Il existe d'autres changements dans le comportement de l'analyse qui empêchent d'éventuelles erreurs de syntaxe (qui sont analogues au [mode strict](/fr/docs/Web/JavaScript/Reference/Strict_mode) pour la syntaxe des expressions rationnelles). Ces syntaxes sont toutes [obsolètes et conservées uniquement pour la compatibilité web](/fr/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features#regexp), et vous ne devez pas vous y fier.
 
 L'accesseur définit `unicode` sur `undefined`. Vous ne pouvez pas modifier cette propriété directement.
+
+Pour des raisons de compatibilité, `RegExp.prototype.unicode === undefined` même si `RegExp.prototype` n'est pas une instance de `RegExp`. (Vous devez vous attendre à ce que l'accesseur lève un `TypeError` si la valeur de `this` n'est pas une instance de `RegExp`.)
 
 ### Mode sensible à l'Unicode
 

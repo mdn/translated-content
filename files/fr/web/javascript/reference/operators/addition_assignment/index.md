@@ -2,7 +2,7 @@
 title: Addition et affectation (+=)
 slug: Web/JavaScript/Reference/Operators/Addition_assignment
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
 ---
 
 L'opérateur **d'addition et d'affectation (`+=`)** effectue une [addition](/fr/docs/Web/JavaScript/Reference/Operators/Addition) (qui peut être une addition numérique ou une concaténation de chaînes de caractères) sur les deux opérandes et assigne le résultat à l'opérande de gauche.
@@ -25,6 +25,17 @@ console.log((b += " le monde")); // Concaténation
 ```js-nolint
 x += y
 ```
+
+### Parameters
+
+- `x`
+  - : Une cible d'affectation valide, telle qu'un [identifiant](/fr/docs/Web/JavaScript/Reference/Lexical_grammar#identifiants) ou un [accès à une propriété](/fr/docs/Web/JavaScript/Reference/Operators/Property_accessors). Sa valeur actuelle est convertie en chaîne de caractères, en grand entier ou en nombre.
+- `y`
+  - : Une expression avec [précédence](/fr/docs/Web/JavaScript/Reference/Operators/Operator_precedence#tableau) 2 (assignment) ou plus. Sa valeur est convertie en chaîne de caractères, en grand entier ou en nombre.
+
+### Valeur de retour
+
+La chaîne de caractères, le grand entier ou le nombre produit par [`x + y`](/fr/docs/Web/JavaScript/Reference/Operators/Addition) en utilisant la valeur originale de `x`.
 
 ## Description
 

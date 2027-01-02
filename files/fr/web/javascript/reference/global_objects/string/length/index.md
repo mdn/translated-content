@@ -6,7 +6,7 @@ l10n:
   sourceCommit: b052ff8270b38fccd3996df52dbe800f9c39f374
 ---
 
-La propriété de données **`length`** des valeurs {{jsxref("String")}} contient la longueur de la chaîne de caractères en unités de code UTF-16.
+La propriété de données **`length`** des valeurs {{JSxRef("String")}} contient la longueur de la chaîne de caractères en unités de code UTF-16.
 
 {{InteractiveExample("Démonstration JavaScript&nbsp;: String: length", "shorter")}}
 

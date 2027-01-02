@@ -3,7 +3,7 @@ title: WeakSet() コンストラクター
 short-title: WeakSet()
 slug: Web/JavaScript/Reference/Global_Objects/WeakSet/WeakSet
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`WeakSet()`** コンストラクターは {{jsxref("WeakSet")}} オブジェクトを作成します。
@@ -21,7 +21,7 @@ new WeakSet(iterable)
 ### 引数
 
 - `iterable` {{optional_inline}}
-  - : [反復可能オブジェクト](/ja/docs/Web/JavaScript/Reference/Statements/for...of)が渡された場合、すべての要素が新しい `WeakSet` に追加されます。 null は undefined として扱われます。
+  - : [反復可能オブジェクト](/ja/docs/Web/JavaScript/Reference/Statements/for...of)が渡された場合、すべての要素が新しい `WeakSet` に追加されます。`null` は `undefined` として扱われます。
 
 ## 例
 
@@ -43,7 +43,8 @@ ws.has(foo); // false, foo は削除済み
 ws.has(bar); // true, bar は残っている
 ```
 
-`foo !== bar` であることに注意してください。これらは似たオブジェクトですが、_**まったく同じオブジェクト**ではありません_。したがって、両方のオブジェクトが set に追加されます。
+`foo !== bar` であることに注意してください。これらは似たオブジェクトですが、**まったく同じオブジェクト**ではありません。
+したがって、両方のオブジェクトが集合に追加されます。
 
 ## 仕様書
 
@@ -55,5 +56,5 @@ ws.has(bar); // true, bar は残っている
 
 ## 関連情報
 
-- [`WeakSet` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#weakset)
+- [`WeakSet` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/collections#h-weakset)
 - {{jsxref("WeakSet")}}

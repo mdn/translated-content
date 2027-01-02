@@ -2,7 +2,7 @@
 title: "Assertion de limite de tampon : \\A, \\z, \\Z"
 slug: Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion
 l10n:
-  sourceCommit: f8759faac983abbcd8276fd45ae881bb39efdf7a
+  sourceCommit: 288e644117c29285df2acf37a2ac97f57546a146
 ---
 
 {{SeeCompatTable}}

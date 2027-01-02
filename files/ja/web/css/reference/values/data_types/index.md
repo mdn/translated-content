@@ -215,6 +215,6 @@ CSS プロパティの中には、 {{cssxref("&lt;dimension&gt;")}} と {{cssxre
 
 ## 関連情報
 
-- [CSS 単位と値](/ja/docs/Web/CSS/Guides/Values_and_units)
+- [CSS 値と単位](/ja/docs/Web/CSS/Guides/Values_and_units)
 - [CSS 入門: 値と単位](/ja/docs/Learn_web_development/Core/Styling_basics/Values_and_units)
 - [CSS 関数記法](/ja/docs/Web/CSS/Reference/Values/Functions)

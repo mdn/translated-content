@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: notificationclose イベント"
 short-title: notificationclose
 slug: Web/API/ServiceWorkerGlobalScope/notificationclose_event
 l10n:
-  sourceCommit: 28848ba41c082db2a8c55e85c804bd06363afb57
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
 {{APIRef("Web Notifications")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -16,12 +16,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+イベント名は {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("notificationclose", (event) => {});
+```js-nolint
+addEventListener("notificationclose", (event) => { })
+```
 
-onnotificationclose = (event) => {};
+または、このインターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#using_onevent_properties)にイベントハンドラーを代入します。
+
+```js-nolint
+onnotificationclose = (event) => { }
 ```
 
 ## イベント型
@@ -30,19 +34,10 @@ onnotificationclose = (event) => {};
 
 {{InheritanceDiagram("NotificationEvent")}}
 
-## イベントプロパティ
-
-_祖先である {{domxref("ExtendableEvent")}} および {{domxref("Event")}} から継承したプロパティがあります_。
-
-- {{domxref("NotificationEvent.notification")}} {{ReadOnlyInline}}
-  - : クリックされイベントが発行された通知を表す {{domxref("Notification")}} オブジェクトを返します。
-- {{domxref("NotificationEvent.action")}} {{ReadOnlyInline}}
-  - : ユーザーがクリックした通知ボタンの文字列 ID を返します。この値は、ユーザーがアクションボタン以外のどこかで通知をクリックした場合、またはその通知にボタンがなかった場合、空文字列を返します。
-
 ## 例
 
 ```js
-// サービスワーカーの内部で
+// サービスワーカー内
 self.onnotificationclose = (event) => {
   console.log("On notification close: ", event.notification.tag);
 };

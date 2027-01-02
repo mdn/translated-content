@@ -3,7 +3,7 @@ title: Array.prototype.toLocaleString()
 short-title: toLocaleString()
 slug: Web/JavaScript/Reference/Global_Objects/Array/toLocaleString
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`toLocaleString()`** は {{jsxref("Array")}} インスタンスのメソッドで、配列の要素を表す文字列を返します。配列の要素は、それぞれの `toLocaleString` メソッドを使い、ロケール固有の文字列に変換されます（例えばカンマ "," など）。
@@ -15,7 +15,7 @@ const array = [1, "a", new Date("21 Dec 1997 14:12:00 UTC")];
 const localeString = array.toLocaleString("en", { timeZone: "UTC" });
 
 console.log(localeString);
-// 予想される結果: "1,a,12/21/1997, 2:12:00 PM",
+// 予想される結果: "1,a,12/21/1997, 2:12:00 PM"
 // "en" ロケールおよび UTC タイムゾーンを想定したもの。結果は異なることがある
 ```
 
@@ -47,7 +47,7 @@ toLocaleString(locales, options)
 
 要素が `undefined`、`null` の場合、文字列 `"null"` または `"undefined"` の代わりに空文字列に変換されます。
 
-[疎配列](/ja/docs/Web/JavaScript/Guide/Indexed_collections#祖配列)で使用する場合、`toLocaleString()` メソッドは空のスロットを `undefined` という値があるかのように反復処理します。
+[疎配列](/ja/docs/Web/JavaScript/Guide/Indexed_collections#疎配列)で使用する場合、`toLocaleString()` メソッドは空のスロットを `undefined` という値があるかのように反復処理します。
 
 `toLocaleString()` メソッドは[汎用的](/ja/docs/Web/JavaScript/Reference/Global_Objects/Array#汎用的な配列メソッド)です。このメソッドは `this` 値に `length` プロパティと整数キーのプロパティがあることだけを期待します。
 

@@ -27,7 +27,7 @@ CSS（階層式樣式表）被用來設定網頁的樣式及佈局。舉例來�
 這個單元包含以下的主題，會帶你瀏覽所有 CSS 的基本理論，並提供你一些測試技巧的機會：
 
 - [CSS 是什麼？](/zh-TW/docs/Learn_web_development/Core/Styling_basics/What_is_CSS)
-  - : **{{Glossary("CSS")}}** （階層式樣式表）讓你能夠建立好看的網頁，但是它骨子是是怎麼運作的？這個主題用一個簡單的語法範例來解釋 CSS 是什麼，並涵蓋有關這個語言的一些關鍵術語。
+  - : **{{Glossary("CSS")}}** （階層式樣式表）讓你能夠建立好看的網頁，但是它骨子是怎麼運作的？這個主題用一個簡單的語法範例來解釋 CSS 是什麼，並涵蓋有關這個語言的一些關鍵術語。
 - [開始使用 CSS](/zh-TW/docs/Learn_web_development/Core/Styling_basics/Getting_started)
   - : 這個主題中，我們將把 CSS 套用到一個簡單的 HTML 文件上，逐步學習有關這個語言的一些實用知識。
 - [CSS 的結構](/zh-TW/docs/Learn_web_development/Core/Styling_basics/Getting_started)
