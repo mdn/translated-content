@@ -7,7 +7,7 @@ l10n:
 
 {{JSRef}}
 
-**`Math.clz32()`** 정적 메서드는 숫자의 32비트 이진 표현에서 선행 0 비트의 갯수를 반환합니다.
+**`Math.clz32()`** 정적 메서드는 숫자의 32비트 이진 표현에서 선행 0 비트의 개수를 반환합니다.
 
 {{InteractiveExample("JavaScript Demo: Math.clz32()")}}
 
