@@ -2,7 +2,7 @@
 title: manifest.json
 slug: Mozilla/Add-ons/WebExtensions/manifest.json
 l10n:
-  sourceCommit: 673a473ab4b40c5f6787b2d3438370269fff31c7
+  sourceCommit: a7a29a52744438c207ab630908ce027b5d3c5de0
 ---
 
 > [!NOTE]
@@ -12,7 +12,7 @@ l10n:
 
 `manifest.json` を使うことで、拡張機能の名前やバージョンといった基本的なメタデータを指定したり、拡張機能の機能的な側面として、例えばバックグラウンドスクリプトやコンテンツスクリプト、ブラウザーアクションを指定することもできます。
 
-これは [JSON](/ja/docs/Glossary/JSON)形式のファイルですが、１つ例外があります: "`//`"-形式のコメントが許可されています。
+これは [JSON](/ja/docs/Glossary/JSON) 形式のファイルですが、１つ例外があります: "`//`"-形式のコメントが許可されています。
 
 ## manifest.json キーの一覧
 
@@ -28,6 +28,7 @@ l10n:
 - [commands](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/commands)
 - [content_scripts](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/content_scripts)
 - [content_security_policy](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/content_security_policy)
+- [dark_theme](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/dark_theme)
 - [declarative_net_request](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/declarative_net_request)
 - [default_locale](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/default_locale)
 - [description](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/description)
@@ -39,9 +40,9 @@ l10n:
 - [host_permissions](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions) (Manifest V3 以上)
 - [icons](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icons)
 - [incognito](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/incognito)
+- [message_serialization](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization) (Firefox では未対応)
 - [manifest_version](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/manifest_version)
 - [name](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name)
-- [offline_enabled](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json) (Firefox では未対応)
 - [omnibox](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/omnibox)
 - [optional_host_permissions](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions) (Manifest V3 以上)
 - [optional_permissions](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_permissions)
@@ -50,6 +51,7 @@ l10n:
 - [page_action](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/page_action) (Chrome では Manifest V2 のみ)
 - [permissions](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions)
 - [protocol_handlers](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/protocol_handlers) (Firefox のみ)
+- [sandbox](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/sandbox)
 - [short_name](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/short_name)
 - [sidebar_action](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/sidebar_action)
 - [storage](/ja/docs/Mozilla/Add-ons/WebExtensions/manifest.json/storage) (Firefox では未対応)
@@ -165,4 +167,4 @@ browser.runtime.getManifest().version;
 
 ## 関連情報
 
-{{WebExtAPIRef("permissions")}} JavaScript API
+- {{WebExtAPIRef("permissions")}} JavaScript API
