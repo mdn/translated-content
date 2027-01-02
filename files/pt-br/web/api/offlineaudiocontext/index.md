@@ -29,7 +29,7 @@ _Também herda propriedades da sua entidade paterna, {{domxref("BaseAudioContext
 _Também herda métodos da interface paterna, {{domxref("BaseAudioContext")}}._
 
 - {{domxref("OfflineAudioContext.resume()")}}
-  - : Programa uma suspensão da progressão do tempo no contexto de áudio no horário especificado e retorna uma promessa.
+  - : Retoma a renderização do contexto de áudio após uma suspensão e retorna uma promessa.
 - {{domxref("OfflineAudioContext.suspend()")}}
   - : Agende uma suspensão da progressão do tempo no contexto de áudio no horário especificado e retorna uma promessa.
 - {{domxref("OfflineAudioContext.startRendering()")}}
