@@ -4,11 +4,11 @@ slug: Web/HTTP/Reference/Headers/Accept-Language
 original_slug: Web/HTTP/Headers/Accept-Language
 ---
 
-O cabeçalho HTTP **`Accept-Language`** anuncia quais linguas o cliente é capaz de entender, e qual é a preferência do variante do Locale. (Por Linguas, queremos dizer linguas como Inglês e portugues) Usando [content negotiation](/pt-BR/docs/Web/HTTP/Guides/Content_negotiation), o servidor seleciona uma das propostas, usa ela e informa o cliente da sua escolha com o {{HTTPHeader("Content-Language")}} cabeçalho de responsta. Navegadores configuram valores adequados para este cabeçalhos de acordo com a língua configurada pelo usuario.
+O cabeçalho HTTP **`Accept-Language`** anuncia quais línguas o cliente é capaz de entender, e qual é a preferência da variante do Locale. (Por Línguas, queremos dizer línguas como Inglês e português) Usando [content negotiation](/pt-BR/docs/Web/HTTP/Guides/Content_negotiation), o servidor seleciona uma das propostas, usa ela e informa o cliente da sua escolha com o {{HTTPHeader("Content-Language")}} cabeçalho de resposta. Navegadores configuram valores adequados para estes cabeçalhos de acordo com a língua configurada pelo usuário.
 
 Este cabeçalho é uma dica a ser usada pelo servidor quando ele não possui outra forma de determinar a lingua do cliente, como uma URL específica, que é controlada por uma decisão explicita do usuário. É recomendado que o servidor nunca sobreescreva uma decisão explícita. O conteúdo de `Accept-Language` está comumente fora do controle do usuário (em uma viagem a outro país por exemplo); O usuário pode querer acessar a página em outra língua diferente da decidida pelo navegador.
 
-Se o servicor não encontrar uma língua correspondente, ele pode, teóricamente responder com o código de erro{{HTTPStatus("406")}} (Not Acceptable) . Mas, para uma melhor experiência de usuário, isso raramente é feito. Mais comumente, quando isso ocorre, o cabeçalho é ignorado.
+Se o servidor não encontrar uma língua correspondente, ele pode, teoricamente responder com o código de erro {{HTTPStatus("406")}} (Not Acceptable) . Mas, para uma melhor experiência de usuário, isso raramente é feito. Mais comumente, quando isso ocorre, o cabeçalho é ignorado.
 
 <table class="properties">
   <tbody>
