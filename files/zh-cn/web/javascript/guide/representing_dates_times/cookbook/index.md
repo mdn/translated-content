@@ -781,8 +781,7 @@ timeZones.forEach(({ name, tz }) => {
 ```html
 <form>
   <label>
-    输入未来日期：
-    <input type="date" name="future-date" />
+    输入未来日期：<input type="date" name="future-date" />
   </label>
   <button>提交</button>
 </form>
