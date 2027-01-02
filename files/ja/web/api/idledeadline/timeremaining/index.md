@@ -24,7 +24,7 @@ timeRemaining()
 
 ### 返値
 
-{{domxref("DOMHighResTimeStamp")}} を返します。これは、現在のアイドル時間に残っているとユーザーエージェントが推定するミリ秒数を表す浮動小数点値です。この値は理想的には約 5 マイクロ秒以内の精度でです。
+{{domxref("DOMHighResTimeStamp")}} を返します。これは、現在のアイドル時間に残っているとユーザーエージェントが推定するミリ秒数を表す浮動小数点値です。この値は理想的には約 5 マイクロ秒以内の精度です。
 
 {{domxref("IdleDeadline")}} オブジェクトの {{domxref("IdleDeadline.didTimeout", "didTimeout")}} プロパティが `true` の場合、このメソッドは 0 を返します。
 
