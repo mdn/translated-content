@@ -2,7 +2,7 @@
 title: debugger
 slug: Web/JavaScript/Reference/Statements/debugger
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
 ---
 
 **`debugger`** 文は、ブレークポイントの設定などの任意の利用可能なデバッグ機能を呼び出します。デバッグ機能が利用可能ではない場合、この文は効果がありません。
@@ -40,4 +40,4 @@ function potentiallyBuggyCode() {
 
 ## 関連情報
 
-- [The Firefox JavaScript Debugger¶](https://firefox-source-docs.mozilla.org/devtools-user/debugger/index.html) - Firefox source docs
+- [The Firefox JavaScript Debugger](https://firefox-source-docs.mozilla.org/devtools-user/debugger/index.html) - Firefox source docs

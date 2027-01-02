@@ -257,11 +257,11 @@ p {
 - [Apprendre&nbsp;: dimension des éléments en CSS](/fr/docs/Learn_web_development/Core/Styling_basics/Sizing)
 - [Le modèle de boîte](/fr/docs/Web/CSS/Guides/Box_model/Introduction)
 - Le module [de modèle de boîte CSS](/fr/docs/Web/CSS/Guides/Box_model)
-- L'entrée de glossaire [Modes de mise en page](/fr/docs/Glossary/Layout_mode)
+- L'entrée du glossaire [Modes de mise en page](/fr/docs/Glossary/Layout_mode)
 - [Modèles de formatage visuel](/fr/docs/Web/CSS/Guides/Display/Visual_formatting_model)
 - [Contexte de formatage de bloc](/fr/docs/Web/CSS/Guides/Display/Block_formatting_context)
 - [Contexte d'empilement](/fr/docs/Web/CSS/Guides/Positioned_layout/Stacking_context)
 - [Effondrement des marges](/fr/docs/Web/CSS/Guides/Box_model/Margin_collapsing)
 - Les valeurs [initiale](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_initiale), [calculée](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_calculée), [utilisée](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_utilisée) et [réelle](/fr/docs/Web/CSS/Guides/Cascade/Property_value_processing#valeur_réelle)
-- L'entrée de glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
-- L'entrée de glossaire {{Glossary("Intrinsic size", "Taille intrinsèque")}}
+- L'entrée du glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
+- L'entrée du glossaire {{Glossary("Intrinsic size", "Taille intrinsèque")}}

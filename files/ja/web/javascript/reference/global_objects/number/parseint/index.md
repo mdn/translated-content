@@ -3,7 +3,7 @@ title: Number.parseInt()
 short-title: parseInt()
 slug: Web/JavaScript/Reference/Global_Objects/Number/parseInt
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`Number.parseInt()`** は静的メソッドで、文字列の引数を解釈し、指定された基数の整数値を返します。
@@ -36,7 +36,7 @@ Number.parseInt(string, radix)
 ### 引数
 
 - `string`
-  - : 解釈する値で、[文字列に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列変換)。先頭の{{glossary("whitespace", "ホワイトスペース")}}は無視されます。
+  - : 解釈する値で、[文字列に強制変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/String#文字列への強制変換)。先頭の{{glossary("whitespace", "ホワイトスペース")}}は無視されます。
 - `radix` {{optional_inline}}
   - : `2` から `36` までの整数で、 `string` の*基数*（数学的記数法の底）を表します。
 
@@ -70,7 +70,7 @@ Number.parseInt === parseInt; // true
 
 ## 関連情報
 
-- [`Number.parseInt` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-number)
+- [`Number.parseInt` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/number)
 - [es-shims による `Number.parseInt` のポリフィル](https://www.npmjs.com/package/number.parseInt)
 - {{jsxref("Number")}}
 - {{jsxref("parseInt()")}}

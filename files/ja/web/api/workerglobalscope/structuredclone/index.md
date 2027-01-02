@@ -3,7 +3,7 @@ title: "WorkerGlobalScope: structuredClone() メソッド"
 short-title: structuredClone()
 slug: Web/API/WorkerGlobalScope/structuredClone
 l10n:
-  sourceCommit: 8b6cec0ceff01e7a9d6865cf5306788e15cce4b8
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("Web Workers API")}}{{AvailableInWorkers("worker")}}
@@ -57,6 +57,5 @@ structuredClone(value, options)
 
 ## 関連情報
 
-- [`structuredClone` のポリフィル](https://github.com/zloirock/core-js#structuredclone)は [`core-js`](https://github.com/zloirock/core-js) にあります
+- [`structuredClone` のポリフィル](https://core-js.io/docs/features/web-standards/structured-clone)は [`core-js`](https://core-js.io/) にあります
 - [構造化複製アルゴリズム](/ja/docs/Web/API/Web_Workers_API/Structured_clone_algorithm)
-- [構造化クローンのポリフィル](https://github.com/ungap/structured-clone)

@@ -3,7 +3,7 @@ title: "`rule-inset-cap` プロパティ"
 short-title: rule-inset-cap
 slug: Web/CSS/Reference/Properties/rule-inset-cap
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -429,7 +429,7 @@ colSize.addEventListener("input", () => {
 
 #### 結果
 
-{{EmbedLiveSample("Setting two value", "", "500")}}
+{{EmbedLiveSample("setting_two_values", "", "500")}}
 
 キャップ区間端点の先頭側と末尾側のインセット値を変更してみてください。
 
@@ -605,4 +605,5 @@ visibility.addEventListener("change", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

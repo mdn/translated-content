@@ -1,20 +1,23 @@
 ---
-title: CSS `:checked` 擬似クラス
+title: "`:checked` 擬似クラス"
 short-title: :checked
 slug: Web/CSS/Reference/Selectors/:checked
 l10n:
-  sourceCommit: bf90d24ddf56e3f60df25fcbc0d4e3e084004794
+  sourceCommit: bf3b0f3217d5d5a6957e9e17f863ece19d939d20
 ---
 
 **`:checked`** は [CSS](/ja/docs/Web/CSS) の[擬似クラス](/ja/docs/Web/CSS/Reference/Selectors/Pseudo-classes)セレクターで、**ラジオボタン** ([`<input type="radio">`](/ja/docs/Web/HTML/Reference/Elements/input/radio))、 **チェックボックス** ([`<input type="checkbox">`](/ja/docs/Web/HTML/Reference/Elements/input/checkbox))、 **オプションボタン** ({{HTMLElement("select")}} の中の {{HTMLElement("option")}}) 要素がチェックされていたり `on` の状態にあったりすることを表します。
 
-{{InteractiveExample("CSS デモ: :checked", "tabbed-shorter")}}
+{{InteractiveExample("CSS デモ: :checked", "tabbed-standard")}}
 
 ```css interactive-example
-label,
-input[type="submit"] {
+label {
   display: block;
-  margin-top: 1em;
+  margin-top: 0.5em;
+}
+
+fieldset {
+  margin-top: 0.5em;
 }
 
 input:checked {
@@ -24,24 +27,34 @@ input:checked {
 ```
 
 ```html-nolint interactive-example
-<form>
-  <p>どのように私たちを知りましたか？</p>
-  <label
-    ><input name="origin" type="radio" value="google" checked /> Google</label
-  >
-  <label><input name="origin" type="radio" value="facebook" /> Facebook</label>
-  <p>利用規約に同意してください。</p>
+<label for="name">名前（必須）:</label>
+<input id="name" name="name" type="text" required />
 
-  <label
-    ><input name="newsletter" type="checkbox" checked /> パーソナライズされたニュースレターを購読したいです。</label
-  >
+<label for="birth">生年月日:</label>
+<input id="birth" name="birth" type="date" />
 
-  <label
-    ><input name="privacy" type="checkbox" />プライバシーポリシーを読み、同意します。</label
-  >
+<label for="origin">どのようにして当社を知りましたか？（必須）</label>
+<select id="origin" name="origin" required>
+  <option value="">選択してください</option>
+  <option value="google">Google</option>
+  <option value="facebook">Facebook</option>
+  <option value="advertisement">広告</option>
+</select>
 
-  <input type="submit" value="送信フォーム" />
-</form>
+<fieldset>
+  <legend>希望する連絡方法:</legend>
+  <label>
+    <input name="contact" type="radio" value="email" checked /> メール
+  </label>
+  <label><input name="contact" type="radio" value="phone" /> 電話</label>
+</fieldset>
+
+<label>
+  <input name="newsletter" type="checkbox" checked /> パーソナライズされたニュースレターを購読したいです。
+</label>
+<label>
+  <input name="privacy" type="checkbox" required /> プライバシーポリシーを読み、同意します（必須）。
+</label>
 ```
 
 ユーザーは要素をチェック/選択することでこの状態にすることができ、要素のチェックや選択を外すとこの状態から外れます。

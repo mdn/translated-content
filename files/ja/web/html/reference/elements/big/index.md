@@ -3,7 +3,7 @@ title: "`<big>` 大きめのテキスト要素"
 short-title: <big>
 slug: Web/HTML/Reference/Elements/big
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
 ---
 
 **`<big>`** は [HTML](/ja/docs/Web/HTML) の非推奨の要素で、内包するテキストを周りの文字列よりも 1 段階大きいフォントの大きさで描画します（例えば `medium` が `large` になります）。大きさはブラウザーの最大フォントの大きさに制限されます。
@@ -40,14 +40,6 @@ l10n:
 
 この例では CSS の {{cssxref("font-size")}} プロパティを使用して、フォントの大きさを 1 レベル大きくしています。
 
-#### CSS
-
-```css
-.bigger {
-  font-size: larger;
-}
-```
-
 #### HTML
 
 ```html
@@ -55,6 +47,14 @@ l10n:
   This is the first sentence.
   <span class="bigger">This whole sentence is in bigger letters.</span>
 </p>
+```
+
+#### CSS
+
+```css
+.bigger {
+  font-size: larger;
+}
 ```
 
 #### 結果

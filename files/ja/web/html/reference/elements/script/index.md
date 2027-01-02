@@ -3,7 +3,7 @@ title: "`<script>` スクリプト要素"
 short-title: <script>
 slug: Web/HTML/Reference/Elements/script
 l10n:
-  sourceCommit: 44a5fa2aace490e0114349d9d683675b2f5cacce
+  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
 ---
 
 **`<script>`** は [HTML](/ja/docs/Web/HTML) の要素で、実行できるコードやデータを埋め込むために使用します。ふつうは JavaScript のコードの埋め込みや参照に使用されます。 `<script>` 要素は [WebGL](/ja/docs/Web/API/WebGL_API) の GLSL shader プログラミング言語、 [JSON](/ja/docs/Glossary/JSON) 等の他の言語にも使用することができます。
@@ -119,7 +119,7 @@ l10n:
         JavaScript の MIME タイプは [IANA media types specification に掲載されています](/ja/docs/Web/HTTP/Guides/MIME_types#textjavascript)。
     - [`importmap`](/ja/docs/Web/HTML/Reference/Elements/script/type/importmap)
       - : この値は、要素の本体にインポートマップが格納されていることを示します。
-        インポートマップ JSON オブジェクトで、開発者が [JavaScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules#インポートマップを使用したモジュールのインポート)をインポートする際に、ブラウザーがモジュール指定子を解決する方法を制御するために使用できます。
+        インポートマップは JSON オブジェクトで、開発者が [JavaScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#インポートマップを使用したモジュールのインポート)をインポートする際に、ブラウザーがモジュール指定子を解決する方法を制御するために使用できます。
     - `module`
       - : コードを JavaScript モジュールとして扱います。
         スクリプトコンテンツの処理は延期されます。
@@ -253,7 +253,7 @@ import { name as circleName } from "circle";
 import { name as squareName, draw } from "square";
 ```
 
-インポートマップでできることの例については、JavaScript モジュールガイドの[インポートマップを使用したモジュールのインポート](/ja/docs/Web/JavaScript/Guide/Modules#インポートマップを使用したモジュールのインポート)の項を参照してください。
+インポートマップでできることの例については、ウェブモジュールの使用ガイドの[インポートマップを使用したモジュールのインポート](/ja/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web#インポートマップを使用したモジュールのインポート)の項を参照してください。
 
 ### HTML へのデータの埋め込み
 
@@ -340,5 +340,5 @@ import { name as squareName, draw } from "square";
 ## 関連情報
 
 - {{domxref("document.currentScript")}}
-- [Flavio Copes' article on loading JavaScript efficiently and explaining the differences between `async` and `defer`](https://thevalleyofcode.com/javascript-async-defer/)
+- [Flavio Copes' article on loading JavaScript efficiently and explaining the differences between `async` and `defer`](https://thevalleyofcode.com/javascript-async-defer/)<sup>(英語)</sup>
 - [JavaScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules)ガイド

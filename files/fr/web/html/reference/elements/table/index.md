@@ -35,7 +35,7 @@ L'élément [HTML](/fr/docs/Web/HTML) **`<table>`** représente des données tab
     </tr>
     <tr>
       <th scope="row">Sarah</th>
-      <td>Frameworks JavaScript</td>
+      <td>Cadriciels JavaScript</td>
       <td>29</td>
     </tr>
     <tr>
@@ -164,7 +164,7 @@ Pour la mise en forme, on peut considérer que les éléments du tableau sont pl
 
 ![Couches d'éléments de tableau](table_element_layers.png)
 
-L'arrière-plan défini sur un élément d'une couche n'est visible que si les couches au-dessus ont un arrière-plan transparent. Une cellule manquante est rendue comme si une boîte de cellule de tableau anonyme occupait cet emplacement.
+L'arrière-plan défini sur un élément d'une couche n'est visible que si les couches au-dessus ont un arrière-plan transparent. Une cellule manquante est rendue comme si une boîte de cellule de tableau anonyme occupe cet emplacement.
 
 ## Accessibilité
 
@@ -188,7 +188,7 @@ L'attribut [`scope`](/fr/docs/Web/HTML/Reference/Elements/th#scope) sur les cell
 
 ### Tableaux complexes
 
-Les technologies d'assistance telles que les lecteurs d'écran peuvent avoir des difficultés à analyser les tableaux si complexes que les cellules d'en-tête ne peuvent pas être associées de manière strictement horizontale ou verticale. Cela est généralement indiqué par la présence des attributs [`colspan`](/fr/docs/Web/HTML/Reference/Elements/td#colspan) et [`rowspan`](/fr/docs/Web/HTML/Reference/Elements/td#rowspan).
+Les technologies d'assistance telles que les lecteurs d'écran peuvent avoir des difficultés à analyser les tableaux si complexes que les cellules d'en-tête ne peuvent pas être associées de manière strictement horizontale ou verticale. C'est généralement indiqué par la présence des attributs [`colspan`](/fr/docs/Web/HTML/Reference/Elements/td#colspan) et [`rowspan`](/fr/docs/Web/HTML/Reference/Elements/td#rowspan).
 
 Idéalement, envisagez d'autres façons de présenter le contenu du tableau, notamment en le divisant en une collection de tableaux plus petits et liés qui n'ont pas besoin d'utiliser les attributs [`colspan`](/fr/docs/Web/HTML/Reference/Elements/td#colspan) et [`rowspan`](/fr/docs/Web/HTML/Reference/Elements/td#rowspan). En plus d'aider les personnes utilisant des technologies d'assistance à comprendre le contenu du tableau, cela peut aussi bénéficier aux personnes ayant des troubles cognitifs qui peuvent avoir du mal à comprendre les associations décrites par la présentation du tableau.
 
@@ -447,7 +447,7 @@ td {
 
 {{EmbedLiveSample("Fusion de colonnes et de lignes", 650, 130)}}
 
-La section d'en-tête comporte désormais deux lignes, l'une avec les en-têtes (éléments {{HTMLElement("th")}}) «&nbsp;Nom&nbsp;», «&nbsp;ID&nbsp;», «&nbsp;Périodes d'adhésion&nbsp;» et «&nbsp;Solde&nbsp;», et un en-tête «&nbsp;Périodes d'adhésion&nbsp;» avec deux sous-en-têtes dans une seconde ligne&nbsp;: «&nbsp;Adhésion&nbsp;» et «&nbsp;Annulation&nbsp;». Cela est réalisé par&nbsp;:
+La section d'en-tête comporte désormais deux lignes, l'une avec les en-têtes (éléments {{HTMLElement("th")}}) «&nbsp;Nom&nbsp;», «&nbsp;ID&nbsp;», «&nbsp;Périodes d'adhésion&nbsp;» et «&nbsp;Solde&nbsp;», et un en-tête «&nbsp;Périodes d'adhésion&nbsp;» avec deux sous-en-têtes dans une seconde ligne&nbsp;: «&nbsp;Adhésion&nbsp;» et «&nbsp;Annulation&nbsp;». C'est réalisé par&nbsp;:
 
 - Les cellules d'en-tête «&nbsp;Nom&nbsp;», «&nbsp;ID&nbsp;» et «&nbsp;Solde&nbsp;» de la première ligne s'étendent sur les deux lignes d'en-tête du tableau grâce à l'attribut [`rowspan`](/fr/docs/Web/HTML/Reference/Elements/th#rowspan), ce qui les rend chacune hautes de deux lignes.
 - La cellule d'en-tête «&nbsp;Périodes d'adhésion&nbsp;» de la première ligne s'étend sur deux colonnes grâce à l'attribut [`colspan`](/fr/docs/Web/HTML/Reference/Elements/th#colspan), ce qui la rend large de deux colonnes.

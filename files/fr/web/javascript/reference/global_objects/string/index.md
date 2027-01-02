@@ -2,7 +2,7 @@
 title: String
 slug: Web/JavaScript/Reference/Global_Objects/String
 l10n:
-  sourceCommit: 1ddd95504b4507beeda0f08bd772eb167922b86a
+  sourceCommit: f2385bc25e8dc4c774d50bcf7f97e420d59c7a1a
 ---
 
 Un objet **`String`** est utilisé afin de représenter et de manipuler une séquence de caractères.
@@ -100,7 +100,7 @@ La méthode `localeCompare()` permet de comparer des chaînes de caractères de 
 
 Notez que JavaScript distingue entre les objets `String` et les valeurs {{Glossary("Primitive", "de chaîne de caractères primitive")}}. (Il en va de même pour {{JSxRef("Boolean")}} et {{JSxRef("Number")}}.)
 
-Les littéraux de chaînes de caractères (délimités par des quotes doubles ou simples) et les chaînes de caractères retournées par les appels à `String` dans un contexte non constructeur (c'est-à-dire appelés sans utiliser le mot-clé {{JSxRef("new")}}) sont des chaînes de caractères primitives. Dans les contextes où une méthode doit être invoquée sur une chaîne de caractères primitive ou qu'une recherche de propriété se produit, JavaScript enveloppe automatiquement la chaîne de caractères primitive et appelle la méthode ou effectue la recherche de propriété sur l'objet enveloppant à la place.
+Les littéraux de chaînes de caractères (délimités par des guillemets doubles ou simples) et les chaînes de caractères retournées par les appels à `String` dans un contexte non constructeur (c'est-à-dire appelés sans utiliser le mot-clé {{JSxRef("new")}}) sont des chaînes de caractères primitives. Dans les contextes où une méthode doit être invoquée sur une chaîne de caractères primitive ou qu'une recherche de propriété se produit, JavaScript enveloppe automatiquement la chaîne de caractères primitive et appelle la méthode ou effectue la recherche de propriété sur l'objet enveloppant à la place.
 
 ```js
 const strPrim = "toto"; // Un littéral est une chaîne de caractères primitive
@@ -117,7 +117,7 @@ console.log(typeof strObj); // "object"
 > [!WARNING]
 > Vous devez rarement utiliser `String` comme constructeur.
 
-Les chaînes de caractères primitives et les objets `String` donnent également des résultats différents lorsqu'ils sont utilisés avec {{JSxRef("Global_Objects/eval", "eval()")}}. Les primitives passées à `eval` sont traitées comme du code source&nbsp;; les objets `String` sont traités comme tous les autres objets, en renvoyant l'objet. Par exemple&nbsp;:
+Les chaînes de caractères primitives et les objets `String` donnent également des résultats différents lorsqu'ils sont utilisés avec {{JSxRef("Global_Objects/eval", "eval()")}}. Les primitives passées à `eval` sont traitées comme du code source&nbsp;; les objets `String` sont traités comme tous les autres objets, en retournant l'objet. Par exemple&nbsp;:
 
 ```js
 const s1 = "2 + 2"; // crée une chaîne de caractères primitive
@@ -140,7 +140,7 @@ De nombreuses opérations intégrées qui attendent des chaînes de caractères 
 
 - Les chaînes de caractères sont retournées telles quelles.
 - [`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined) se transforme en `"undefined"`.
-- [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) se transforme en `"null"`.
+- {{JSxRef("null")}} se transforme en `"null"`.
 - `true` se transforme en `"true"`&nbsp;; `false` se transforme en `"false"`.
 - Les nombres se transforment avec le même algorithme que [`toString(10)`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number/toString).
 - Les [grands entiers](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt) se transforment avec le même algorithme que [`toString(10)`](/fr/docs/Web/JavaScript/Reference/Global_Objects/BigInt/toString).
@@ -188,6 +188,16 @@ Vous devez faire attention au niveau des caractères sur lequel vous effectuez l
 [..."🇺🇳"]; // [ '🇺', '🇳' ]
 // se divise en deux lettres « indicateur de région » « U » et « N ».
 // Tous les emojis de drapeau sont formés en joignant deux lettres « indicateur de région »
+```
+
+### L'objet `String.prototype`
+
+Pour des raisons de compatibilité, `String.prototype` est un objet `String` qui enveloppe la valeur `""`. Il possède une propriété {{JSxRef("String/length", "length")}} de valeur `0`.
+
+```js
+console.log(String.prototype.valueOf()); // "" (doit lever une erreur)
+console.log(String(String.prototype)); // "" (attendu [object Object] pour les objets simples)
+console.log(String.prototype.length); // 0
 ```
 
 ## Constructeur
@@ -241,7 +251,7 @@ Ces propriétés sont des propriétés propres à chaque instance de `String`.
 - {{JSxRef("String.prototype.localeCompare()")}}
   - : Retourne un nombre indiquant si la chaîne de caractères de référence `compareString` précède, suit ou est équivalente à la chaîne de caractères donnée dans l'ordre de tri.
 - {{JSxRef("String.prototype.match()")}}
-  - : Permet de comparer l'expression régulière `regexp` à une chaîne de caractères.
+  - : Permet de comparer l'expression rationnelle `regexp` à une chaîne de caractères.
 - {{JSxRef("String.prototype.matchAll()")}}
   - : Retourne un itérateur contenant toutes les occurrences de `regexp`.
 - {{JSxRef("String.prototype.normalize()")}}
@@ -253,11 +263,11 @@ Ces propriétés sont des propriétés propres à chaque instance de `String`.
 - {{JSxRef("String.prototype.repeat()")}}
   - : Retourne une chaîne de caractères composée des éléments de l'objet répétés `count` fois.
 - {{JSxRef("String.prototype.replace()")}}
-  - : Utilisé pour remplacer les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression régulière, et `replaceWith` peut être une chaîne de caractères ou une fonction.
+  - : Utilisé pour remplacer les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression rationnelle, et `replaceWith` peut être une chaîne de caractères ou une fonction.
 - {{JSxRef("String.prototype.replaceAll()")}}
-  - : Utilisé pour remplacer toutes les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression régulière, et `replaceWith` peut être une chaîne de caractères ou une fonction.
+  - : Utilisé pour remplacer toutes les occurrences de `searchFor` en utilisant `replaceWith`. `searchFor` peut être une chaîne de caractères ou une expression rationnelle, et `replaceWith` peut être une chaîne de caractères ou une fonction.
 - {{JSxRef("String.prototype.search()")}}
-  - : Recherche une correspondance entre une expression régulière `regexp` et la chaîne de caractères appelante.
+  - : Recherche une correspondance entre une expression rationnelle `regexp` et la chaîne de caractères appelante.
 - {{JSxRef("String.prototype.slice()")}}
   - : Extrait une section d'une chaîne de caractères et retourne une nouvelle chaîne de caractères.
 - {{JSxRef("String.prototype.split()")}}
@@ -295,7 +305,7 @@ Ces propriétés sont des propriétés propres à chaque instance de `String`.
 - {{JSxRef("String.prototype.valueOf()")}}
   - : Retourne la valeur primitive de l'objet défini. Remplace la méthode {{JSxRef("Object.prototype.valueOf()")}}.
 - [`String.prototype[Symbol.iterator]()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator)
-  - : Retourne un nouvel objet itérateur qui parcourt les points de code d'une valeur de chaîne de caractères, en renvoyant chaque point de code sous forme de valeur de chaîne de caractères.
+  - : Retourne un nouvel objet itérateur qui parcourt les points de code d'une valeur de chaîne de caractères, en retournant chaque point de code sous forme de valeur de chaîne de caractères.
 
 ## Méthodes de conversion HTML
 
@@ -347,7 +357,7 @@ La seule échappement qu'elles effectuent est de remplacer `"` dans la valeur de
 
 ### Conversion en chaîne de caractères
 
-La fonction `String()` est un moyen plus fiable de convertir des valeurs en chaînes de caractères que d'appeler la méthode `toString()` sur la valeur, car la première fonctionne lorsqu'elle est utilisée sur [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null) et {{JSxRef("undefined")}}. Par exemple&nbsp;:
+La fonction `String()` est un moyen plus fiable de convertir des valeurs en chaînes de caractères que d'appeler la méthode `toString()` sur la valeur, car la première fonctionne lorsqu'elle est utilisée sur {{JSxRef("null")}} et {{JSxRef("undefined")}}. Par exemple&nbsp;:
 
 ```js
 // Vous ne pouvez pas accéder aux propriétés de null ou undefined

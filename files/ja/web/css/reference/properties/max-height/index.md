@@ -1,11 +1,14 @@
 ---
-title: max-height
+title: "`max-height` プロパティ"
+short-title: max-height
 slug: Web/CSS/Reference/Properties/max-height
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`max-height`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の最大高を設定します。これは {{Cssxref("height")}} プロパティの[使用値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#使用値)が、 `max-height` に指定した値を上回ることを防ぎます。
+
+`max-height` は {{cssxref("height")}} を上書きしますが、{{cssxref("min-height")}} は `max-height` を上書きします。
 
 {{InteractiveExample("CSS デモ: max-height")}}
 
@@ -43,8 +46,6 @@ max-height: 10px;
   color: white;
 }
 ```
-
-`max-height` は {{cssxref("height")}} を上書きしますが、 {{cssxref("min-height")}} は `max-height` を上書きします。
 
 ## 構文
 

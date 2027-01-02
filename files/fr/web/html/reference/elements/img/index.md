@@ -3,7 +3,7 @@ title: "Élément HTML `<img>` : l'élément d'image embarquée"
 short-title: <img>
 slug: Web/HTML/Reference/Elements/img
 l10n:
-  sourceCommit: 74a39db9d03ec63426b0740dc0bd3cb85e5461a4
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
 L'élément [HTML](/fr/docs/Web/HTML) **`<img>`** permet d'intégrer une image dans un document.
@@ -69,6 +69,9 @@ Cet élément inclut [les attributs universels](/fr/docs/Web/HTML/Reference/Glob
 
     > [!NOTE]
     > Indiquer plusieurs URL signifie que plusieurs sources d'attribution peuvent être enregistrées pour la même fonctionnalité. On peut par exemple avoir plusieurs campagnes dont on souhaite mesurer les performances, par différents rapports sur différentes données.
+
+- `controls` {{Experimental_Inline}}
+  - : Un attribut booléen qui active les composants de contrôle définis par l'agent utilisateur sur l'image (par exemple, un bouton pour la visualiser en plein écran). Les évènements d'interaction utilisateur sont supprimés lors de l'interaction avec les contrôles de l'agent utilisateur. Les formes de contrôle fournies sont définies par l'implémentation. Par exemple, les agents utilisateurs prenant en charge cette fonctionnalité peuvent fournir des interfaces utilisateur intégrées pour interagir avec des images spatiales et panoramiques.
 
 - [`crossorigin`](/fr/docs/Web/HTML/Reference/Attributes/crossorigin)
   - : Indique que la récupération de l'image doit être effectuée avec une requête CORS. Les données provenant d'une [image chargée avec une requête CORS](/fr/docs/Web/HTML/How_to/CORS_enabled_image) peuvent être réutilisées dans un élément [`<canvas>`](/fr/docs/Web/HTML/Reference/Elements/canvas) sans que celui-ci soit considéré comme [corrompu (<i lang="en">tainted</i>)](/fr/docs/Web/HTML/How_to/CORS_enabled_image#canevas_corrompu_et_sécurité).

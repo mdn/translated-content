@@ -3,7 +3,7 @@ title: Web API の紹介
 short-title: 紹介
 slug: Learn_web_development/Extensions/Client-side_APIs/Introduction
 l10n:
-  sourceCommit: ca26363fcc6fc861103d40ac0205e5c5b79eb2fa
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{NextMenu("Learn_web_development/Extensions/Client-side_APIs/Video_and_audio_APIs", "Learn_web_development/Extensions/Client-side_APIs")}}
@@ -91,7 +91,7 @@ _画像提供: [超タコ足コンセント](https://www.flickr.com/photos/easy-
 - [Twilio API](https://www.twilio.com/) は、自分のアプリに音声や動画の通話機能を作成したり、SMS/MMS を送信したりなどするためのフレームワークを提供します。
 - [Disqus API](https://disqus.com/api/docs/) は、自分のサイトに統合できるコメントプラットフォームを提供します。
 - [Mastodon API](https://docs.joinmastodon.org/api/) を使用すると、Mastodon ソーシャルネットワークの機能をプログラムで操作できます。
-- [IFTTT API](https://ifttt.com/developers) は、 1 つのプラットフォームで複数の API を統合できます。
+- [IFTTT API](https://ifttt.ai/developers) は、 1 つのプラットフォームで複数の API を統合できます。
 
 ## API はどのように動作するのか
 

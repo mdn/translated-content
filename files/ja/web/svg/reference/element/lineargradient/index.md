@@ -2,7 +2,7 @@
 title: <linearGradient>
 slug: Web/SVG/Reference/Element/linearGradient
 l10n:
-  sourceCommit: 6aeb1ae589087f90e99bdeffd57c258ebfc81b29
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<linearGradient>`** は [SVG](/ja/docs/Web/SVG) の要素で、制作者が他の SVG 要素に適用する線形グラデーションを定義することができます。
@@ -13,12 +13,19 @@ l10n:
 
 ## 属性
 
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
+
 - {{SVGAttr("gradientUnits")}}
   - : この属性は、 `x1`, `x2`, `y1`, `y2` の各属性の座標系を定義します。
     _値の型_: `userSpaceOnUse` | `objectBoundingBox`; _デフォルト値_: `objectBoundingBox`; _アニメーション_: **可**
 - {{SVGAttr("gradientTransform")}}
   - : この属性は、追加の[座標変換](/ja/docs/Web/SVG/Reference/Attribute/transform)をグラデーション座標系へ提供します。
-    _値の型_: [**\<transform-list>**](/ja/docs/Web/SVG/Guides/Content_type#transform-list); _デフォルト値_: _等価変換_; _アニメーション_: **可**
+    _値の型_: [**\<transform-list>**](/ja/docs/Web/SVG/Guides/Content_type#transform-list); _デフォルト値_: _恒等変換_; _アニメーション_: **可**
 - {{SVGAttr("href")}}
   - : この属性は、テンプレートとして使用する別の `<linearGradient>` 要素への参照を定義します。
     _値の型_: [**\<URL>**](/ja/docs/Web/SVG/Guides/Content_type#url); _デフォルト値_: none; _アニメーション_: **可**
@@ -33,7 +40,7 @@ l10n:
     _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length); _デフォルト値_: `100%`; _アニメーション_: **可**
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
   - : テンプレートとして使用する別の `<linearGradient>` 要素への [\<IRI>](/ja/docs/Web/SVG/Guides/Content_type#iri) 参照です。
-    _値の型_: [**\<IRI>**](/ja/docs/Web/SVG/Guides/Content_type#iri); _デフォルト値_: none; _アニメーション_: **可**
+    _値の型_: [**\<IRI>**](/ja/docs/Web/SVG/Guides/Content_type#iri); _デフォルト値_: なし; _アニメーション_: **可**
 - {{SVGAttr("y1")}}
   - : この属性は、線形グラデーションが描画されるベクトルグラデーションの開始点の y 座標を定義します。
     _値の型_: [**\<length>**](/ja/docs/Web/SVG/Guides/Content_type#length); _デフォルト値_: `0%`; _アニメーション_: **可**
@@ -69,12 +76,12 @@ svg {
     </linearGradient>
   </defs>
 
-  <!-- using my linear gradient -->
+  <!-- 線形グラデーションを使用 -->
   <circle cx="5" cy="5" r="4" fill="url('#myGradient')" />
 </svg>
 ```
 
-{{EmbedLiveSample('Basic linear gradient', 150, '100%')}}
+{{EmbedLiveSample('基本的な線形グラデーション', 150, '100%')}}
 
 ### 角度付き反復グラデーション
 
@@ -111,7 +118,7 @@ svg {
 </svg>
 ```
 
-{{EmbedLiveSample('Repeating angled gradient', 500, '100%')}}
+{{EmbedLiveSample('角度付き反復グラデーション', 500, '100%')}}
 
 ## 仕様書
 

@@ -30,7 +30,7 @@ browser.sidebarAction.setTitle(
     - `title`
       - : `string` ou `null`. Le nouveau titre de la barre latérale.
 
-        si le `titre` est une chaîne vide, le titre utilisé sera le nom de l'extension, mais {{WebExtAPIRef("sidebarAction.getTitle")}} fournira toujours la chaîne vide.
+        si le `titre` est une chaîne de caractères vide, le titre utilisé sera le nom de l'extension, mais {{WebExtAPIRef("sidebarAction.getTitle")}} fournira toujours la chaîne de caractères vide.
 
         Si le `titre` est `null`, alors un titre précédemment défini sera supprimé, de sorte que :
         - Si `tabId` est spécifié, et que l'onglet a un jeu de titres spécifiques aux onglets, alors l'onglet héritera du titre de la fenêtre à laquelle il appartient.

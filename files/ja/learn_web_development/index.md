@@ -2,23 +2,29 @@
 title: ウェブ開発の学習
 slug: Learn_web_development
 l10n:
-  sourceCommit: 99d723c4f77d7f537292a07dd7b5e5c13cb610da
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
-
-## 新人フロントエンド開発者のための基本的なスキルセット
 
 MDN の**ウェブ開発の学習**（または**学習**）へようこそ。このリソースでは、成功するフロントエンド開発者になるために必要なスキルと実践を教える、構造化されたチュートリアルセットを示しており、課題やさらに推奨されるリソースも提供しています。
 
 ## ウェブ開発の学習について
 
-- [MDN カリキュラム](/en-US/curriculum/)（英語）で定義されている、キャリアの成功と業界での活躍に必要な、すべてのフロントエンド開発者に必要な基本的なスキルと知識が学べます。
+- [MDN カリキュラム](/en-US/curriculum/)<sup>(英語)</sup>で定義されている、キャリアの成功と業界での活躍に必要な、すべてのフロントエンド開発者に必要な基本的なスキルと知識が学べます。
 
 - MDN コミュニティによって作成され、より幅広いウェブコミュニティの学生、教育者、開発者からの観察により改良されました。
 
 - あなたを（「初心者」から「エキスパート」ではなく）「初心者」から「慣れ親しむ」ところまで導き、より高度なリソース（[MDN の他の部分](/ja/)など）を使用するのに十分な知識を提供します。
 
 > [!NOTE]
-> 最終更新: 2024 年 12 月（[変更履歴を見る](/ja/docs/Learn_web_development/Changelog)）。
+> 最終更新: 2025 年 8 月（[変更履歴を見る](/ja/docs/Learn_web_development/Changelog)）。
+
+> [!CALLOUT]
+>
+> ### パートナーの動画コースをお試しください
+>
+> 記事を補完する対話型の動画コースに興味がありますか？Scrimba の [Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn)<sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup> でも、MDN カリキュラムに含まれるトピックを学ぶことができます。
+>
+> <mdn-scrim-inline url="https://scrimba.com/s06icdv" scrimtitle="Scrimba + MDN"></scrim-inline>
 
 ## どこから始めるか
 
@@ -29,7 +35,7 @@ MDN の**ウェブ開発の学習**（または**学習**）へようこそ。�
 - 基本を終えた方
   - : [発展モジュール](/ja/docs/Learn_web_development/Extensions)は、知識を広げ、専門分野を開発し始めるには有益な追加スキルを扱っています。コアモジュールを完了したら、こちらに進んでください。
 - 学校で働いている方
-  - : 私たちのモジュールを指導のガイドとして使い、さらにアイディアをお探しの方は[教育者ページ](/ja/docs/Learn_web_development/Educators)を参照するか、または Scrimba の [The Frontend Developer Career Path](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup> に生徒を登録してください。
+  - : 私たちのモジュールを指導のガイドとして使い、さらにアイディアをお探しの方は[教育者ページ](/ja/docs/Learn_web_development/Educators)を参照してください。
 
 ## 確認テスト
 
@@ -62,8 +68,8 @@ MDN の**ウェブ開発の学習**（または**学習**）へようこそ。�
 
 ## 関連情報
 
-- [The Frontend Developer Career Path](https://v2.scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
-  - : [Scrimba](https://scrimba.com?via=mdn) （英語）のフロントエンド開発者キャリアパスでは、楽しく対話しながら学べるレッスンや課題、知識豊富な講師、対応しているコミュニティを通じて、有能なフロントエンドウェブ開発者になるために必要なすべてを学ぶことができます。ゼロから最初のフロントエンドの仕事に就くまで、このコースの多くの部分は、無料版として単独で利用できます。
+- [The Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn) <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
+  - : [Scrimba の](https://scrimba.com?via=mdn) _Frontend Developer Path_ は、楽しく対話しながら学べるレッスンや課題、知識豊富な講師、支援的なコミュニティを通じて、有能なフロントエンドウェブ開発者になるために必要なすべてを教えてくれます。ゼロから最初のフロントエンドの仕事に就くまでを支援します。コースの多くの要素は、スタンドアロンの無料版として利用できます。
 - [Codecademy](https://www.codecademy.com/)（英語）
   - : 一からプログラミング言語を学ぶための優れたインタラクティブなサイトです。
 - [freeCodeCamp.org](https://www.freecodecamp.org/)（英語）

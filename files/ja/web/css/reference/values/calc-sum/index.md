@@ -1,11 +1,12 @@
 ---
-title: <calc-sum>
+title: "`<calc-sum>` データ型"
+short-title: <calc-sum>
 slug: Web/CSS/Reference/Values/calc-sum
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: bc838d9946a95b501a9ce3e522929eebcce7a3e5
 ---
 
-**`<calc-sum>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、任意の [CSS 数学関数](/ja/docs/Web/CSS/Reference/Values/Functions#数学関数)を用いて計算を行う式を表します。この式は、2つの値の間の加算と減算の基本的な算術処理を実行します。
+**`<calc-sum>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、任意の [CSS 数学関数](/ja/docs/Web/CSS/Reference/Values/Functions#数学関数)を用いて計算を行う式を表します。この式は、2 つの値の間の加算と減算の基本的な算術処理を実行します。
 
 ## 構文
 
@@ -17,10 +18,6 @@ l10n:
 - `-`
   - : 右の数値を左から減算します。
 
-### 公式定義
-
-{{CSSSyntax}}
-
 ## 解説
 
 この式のオペランドは、任意の {{cssxref("&lt;length&gt;")}} 構文の値にすることができます。 {{cssxref("&lt;length&gt;")}}, {{cssxref("&lt;frequency&gt;")}}, {{cssxref("angle")}}, {{cssxref("&lt;time&gt;")}}, {{cssxref("&lt;percentage&gt;")}}, {{cssxref("&lt;number&gt;")}}, {{cssxref("&lt;integer&gt;")}} のいずれかを使用することができます。
@@ -29,7 +26,11 @@ l10n:
 
 [CSS 変数](/ja/docs/Web/CSS/Guides/Cascading_variables) を `calc-sum` 式に含めることもできます。以下のコード `calc(10px + var(--variable))` は有効な式です。
 
-`+` および `-` 演算子は、**{{Glossary("whitespace", "ホワイトスペース")}}で囲む必要があります**。例えば、 `calc(50% -8px)` はパーセント値に負の長さが続くものとして解釈され、不正な式となります。同様に、 `calc(8px + -50%)` は長さの後に加算演算子と負のパーセント値が続くものとして処理されます。
+`+` および `-` 演算子は、**{{Glossary("whitespace", "ホワイトスペース")}}で囲む必要があります**。例えば、`calc(50% -8px)` は「パーセント値に負の長さが続くもの」として解釈され、無効な式となります。一方、`calc(50% - 8px)` は「パーセント値に減算演算子と長さが続くもの」となります。同様に、`calc(8px + -50%)` は長さの後に加算演算子と負のパーセント値が続くものとして処理されます。
+
+## 形式文法
+
+{{CSSSyntax}}
 
 ## 仕様書
 

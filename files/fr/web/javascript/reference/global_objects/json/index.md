@@ -13,16 +13,16 @@ Contrairement à la plupart des objets globaux, `JSON` n'est pas un constructeur
 
 ## Différences entres JavaScript et JSON
 
-JSON est une syntaxe pour sérialiser des objets, tableaux, nombres, chaînes de caractères, booléens et [`null`](/fr/docs/Web/JavaScript/Reference/Operators/null). Elle est basée sur la syntaxe de JavaScript mais en est distincte&nbsp;: la plupart du JavaScript n'est _pas_ du JSON. Par exemple&nbsp;:
+JSON est une syntaxe pour sérialiser des objets, tableaux, nombres, chaînes de caractères, booléens et {{JSxRef("null")}}. Elle est basée sur la syntaxe de JavaScript mais en est distincte&nbsp;: la plupart du JavaScript n'est _pas_ du JSON. Par exemple&nbsp;:
 
 - Objets et tableaux
   - : Les noms de propriété doivent être des chaînes de caractères entre guillemets doubles&nbsp;; les [virgules finales](/fr/docs/Web/JavaScript/Reference/Trailing_commas) sont interdites.
 - Nombres
   - : Les zéros initiaux sont interdits. Un point décimal doit être suivi d'au moins un chiffre. `NaN` et `Infinity` ne sont pas pris en charge.
 
-Tout texte JSON est une expression JavaScript valide, mais uniquement après la révision [JSON superset <sup>(angl.)</sup>](https://github.com/tc39/proposal-json-superset). Avant la révision, U+2028 LINE SEPARATOR et U+2029 PARAGRAPH SEPARATOR sont autorisés dans les littéraux de chaînes et les clés de propriété en JSON&nbsp;; mais le même usage dans les littéraux de chaînes JavaScript provoque une {{JSxRef("SyntaxError")}}.
+Tout texte JSON est une expression JavaScript valide, mais uniquement après la révision [JSON superset <sup>(angl.)</sup>](https://github.com/tc39/proposal-json-superset). Avant la révision, U+2028 LINE SEPARATOR et U+2029 PARAGRAPH SEPARATOR sont autorisés dans les littéraux de chaînes de caractères et les clés de propriété en JSON&nbsp;; mais le même usage dans les littéraux de chaînes de caractères JavaScript provoque une {{JSxRef("SyntaxError")}}.
 
-Les autres différences incluent l'autorisation uniquement des chaînes entre guillemets doubles et l'absence de prise en charge de {{JSxRef("undefined")}} ou des commentaires. Pour celles et ceux qui souhaitent utiliser un format de configuration plus convivial basé sur JSON, il existe [JSON5 <sup>(angl.)</sup>](https://json5.org/), utilisé par le compilateur Babel, et le plus couramment utilisé est [YAML](https://fr.wikipedia.org/wiki/YAML).
+Les autres différences incluent l'autorisation uniquement des chaînes de caractères entre guillemets doubles et l'absence de prise en charge de {{JSxRef("undefined")}} ou des commentaires. Pour celles et ceux qui souhaitent utiliser un format de configuration plus convivial basé sur JSON, il existe [JSON5 <sup>(angl.)</sup>](https://json5.org/), utilisé par le compilateur Babel, et le plus couramment utilisé est [YAML](https://fr.wikipedia.org/wiki/YAML).
 
 Le même texte peut également représenter des valeurs différentes dans les littéraux d'objet JavaScript et dans JSON. Pour plus d'informations, voir [Syntaxe des littéraux d'objet et JSON](/fr/docs/Web/JavaScript/Reference/Operators/Object_initializer#notation_littérale_et_json).
 
@@ -83,7 +83,7 @@ DIGIT = %x30-39            ; 0-9
       ; DIGIT équivalent à la règle DIGIT dans [RFC5234]
 ```
 
-Des {{Glossary("whitespace", "espaces blancs")}} insignifiants peuvent être présents n'importe où sauf dans un `JSONNumber` (les nombres ne doivent pas contenir d'espaces blancs) ou dans une `JSONString` (où ils sont interprétés comme le caractère correspondant dans la chaîne de caractères, ou provoqueraient une erreur). Les caractères tabulation (U+0009), retour chariot (U+000D), saut de ligne (U+000A) et espace (U+0020) sont les seuls caractères blancs valides.
+Des {{Glossary("whitespace", "espaces blancs")}} insignifiants peuvent être présents n'importe où sauf dans un `JSONNumber` (les nombres ne doivent pas contenir d'espaces blancs) ou dans une `JSONString` (où ils sont interprétés comme le caractère correspondant dans la chaîne de caractères, ou provoque une erreur). Les caractères tabulation (U+0009), retour chariot (U+000D), saut de ligne (U+000A) et espace (U+0020) sont les seuls caractères blancs valides.
 
 ## Propriétés statiques
 
@@ -97,7 +97,7 @@ Des {{Glossary("whitespace", "espaces blancs")}} insignifiants peuvent être pr�
 - {{JSxRef("JSON.parse()")}}
   - : Analyse une portion de texte en tant que JSON, en transformant éventuellement la valeur produite et ses propriétés, puis retourne la valeur.
 - {{JSxRef("JSON.rawJSON()")}}
-  - : Crée un objet «&nbsp;raw JSON&nbsp;» contenant une portion de texte JSON. Lorsqu'il est sérialisé en JSON, l'objet raw JSON est traité comme s'il était déjà une portion de JSON. Ce texte doit être un JSON valide.
+  - : Crée un objet «&nbsp;raw JSON&nbsp;» contenant une portion de texte JSON. Lorsqu'il est sérialisé en JSON, l'objet raw JSON est traité comme s'il est déjà une portion de JSON. Ce texte doit être un JSON valide.
 - {{JSxRef("JSON.stringify()")}}
   - : Retourne une chaîne de caractères JSON correspondant à la valeur définie, en incluant éventuellement seulement certaines propriétés ou en remplaçant les valeurs des propriétés d'une manière définie par l'utilisateur·ice.
 
@@ -124,7 +124,7 @@ Des {{Glossary("whitespace", "espaces blancs")}} insignifiants peuvent être pr�
 }
 ```
 
-Vous pouvez utiliser la méthode {{JSxRef("JSON.parse()")}} pour convertir la chaîne JSON ci-dessus en un objet JavaScript&nbsp;:
+Vous pouvez utiliser la méthode {{JSxRef("JSON.parse()")}} pour convertir la chaîne de caractères JSON ci-dessus en un objet JavaScript&nbsp;:
 
 ```js
 const jsonText = `{
@@ -149,13 +149,13 @@ console.log(JSON.parse(jsonText));
 
 ### Sérialisation des nombres sans perte
 
-JSON peut contenir des littéraux numériques de précision arbitraire. Cependant, il n'est pas possible de représenter tous les nombres JSON exactement en JavaScript, car JavaScript utilise une représentation en virgule flottante qui a une précision fixe. Par exemple, `12345678901234567890 === 12345678901234567000` en JavaScript car ils ont la même représentation en virgule flottante. Cela signifie qu'il n'existe aucun nombre JavaScript qui corresponde précisément au nombre JSON `12345678901234567890`.
+JSON peut contenir des littéraux numériques de précision arbitraire. Cependant, il n'est pas possible de représenter tous les nombres JSON exactement en JavaScript, car JavaScript utilise une représentation en virgule flottante qui a une précision fixe. Par exemple, `12345678901234567890 === 12345678901234567000` en JavaScript, car ils ont la même représentation en virgule flottante. Cela signifie qu'il n'existe aucun nombre JavaScript qui corresponde précisément au nombre JSON `12345678901234567890`.
 
-Supposons que vous ayez une représentation exacte d'un certain nombre (soit via {{JSxRef("BigInt")}} ou une bibliothèque personnalisée)&nbsp;:
+Supposons que vous ayez une représentation exacte d'un certain nombre (soit avec {{JSxRef("BigInt")}} ou une bibliothèque personnalisée)&nbsp;:
 
 ```js
 const data = {
-  // Utiliser un BigInt ici pour stocker la valeur exacte,
+  // Utiliser un grand entier ici pour stocker la valeur exacte,
   // mais cela peut également être une bibliothèque de nombres à haute précision personnalisée,
   // si le nombre n'est pas un entier.
   gross_gdp: 12345678901234567890n,
@@ -164,8 +164,8 @@ const data = {
 
 Vous souhaitez le sérialiser, puis l'analyser pour obtenir exactement le même nombre. Cela pose plusieurs difficultés&nbsp;:
 
-- Du côté de la sérialisation, pour obtenir un nombre dans JSON, vous devez passer un nombre à `JSON.stringify`, soit via la fonction `replacer`, soit via la méthode `toJSON`. Mais, dans les deux cas, vous avez déjà perdu de la précision lors de la conversion du nombre. Si vous passez une chaîne de caractères à `JSON.stringify`, elle sera sérialisée en tant que chaîne de caractères, et non en tant que nombre.
-- Du côté de l'analyse, tous les nombres ne peuvent pas être représentés exactement. Par exemple, `JSON.parse("12345678901234567890")` renvoie `12345678901234568000` car le nombre est arrondi au nombre représentable le plus proche. Même si vous utilisez une fonction `reviver`, le nombre sera déjà arrondi avant que la fonction `reviver` ne soit appelée.
+- Du côté de la sérialisation, pour obtenir un nombre dans JSON, vous devez passer un nombre à `JSON.stringify`, soit avec la fonction `replacer`, soit avec la méthode `toJSON`. Mais, dans les deux cas, vous avez déjà perdu de la précision lors de la conversion du nombre. Si vous passez une chaîne de caractères à `JSON.stringify`, elle est sérialisée en tant que chaîne de caractères, et non en tant que nombre.
+- Du côté de l'analyse, tous les nombres ne peuvent pas être représentés exactement. Par exemple, `JSON.parse("12345678901234567890")` retourne `12345678901234568000`, car le nombre est arrondi au nombre représentable le plus proche. Même si vous utilisez une fonction `reviver`, le nombre est déjà arrondi avant que la fonction `reviver` ne soit appelée.
 
 Il existe généralement deux façons de garantir que les nombres sont convertis sans perte en JSON et réanalysés&nbsp;: l'une implique un nombre JSON, l'autre une chaîne de caractères JSON. JSON est un format de communication. Si vous utilisez JSON, vous communiquez donc probablement avec un autre système (requête HTTP, stockage dans une base de données, etc.). La meilleure solution à choisir dépend du système destinataire.
 
@@ -191,11 +191,11 @@ const str2 = JSON.stringify(data, (key, value) => {
 });
 ```
 
-Dans les deux cas, le texte JSON ressemblera à `{"gross_gdp":"12345678901234567890"}`, où la valeur est une chaîne de caractères et non un nombre. Ensuite, du côté du destinataire, vous pouvez analyser le JSON et traiter la chaîne de caractères.
+Dans les deux cas, le texte JSON ressemble à `{"gross_gdp":"12345678901234567890"}`, où la valeur est une chaîne de caractères et non un nombre. Ensuite, du côté du destinataire, vous pouvez analyser le JSON et traiter la chaîne de caractères.
 
 #### Utiliser des nombres JSON
 
-Si le destinataire de ce message prend en charge nativement les nombres à haute précision (tels que les entiers Python), il est évidemment préférable de transmettre les nombres sous forme de nombres JSON, car ils peuvent être directement analysés en tant que type à haute précision au lieu d'analyser une chaîne de caractères à partir de JSON, puis d'analyser un nombre à partir de la chaîne de caractères. En JavaScript, vous pouvez sérialiser des types de données arbitraires en nombres JSON sans produire d'abord une valeur numérique (ce qui entraînerait une perte de précision) en utilisant {{JSxRef("JSON.rawJSON()")}} pour définir précisément ce que doit être le texte source JSON.
+Si le destinataire de ce message prend en charge nativement les nombres à haute précision (tels que les entiers Python), il est évidemment préférable de transmettre les nombres sous forme de nombres JSON, car ils peuvent être directement analysés en tant que type à haute précision au lieu d'analyser une chaîne de caractères à partir de JSON, puis d'analyser un nombre à partir de la chaîne de caractères. En JavaScript, vous pouvez sérialiser des types de données arbitraires en nombres JSON sans produire d'abord une valeur numérique (ce qui entraîne une perte de précision) en utilisant {{JSxRef("JSON.rawJSON()")}} pour définir précisément ce que doit être le texte source JSON.
 
 ```js
 // Utiliser la méthode toJSON()
@@ -213,7 +213,7 @@ const str2 = JSON.stringify(data, (key, value) => {
 });
 ```
 
-Le texte transmis à `JSON.rawJSON` est traité comme s'il s'agissait déjà d'un élément JSON, il ne sera donc pas sérialisé à nouveau sous forme de chaîne de caractères. Par conséquent, le texte JSON ressemblera à `{"gross_gdp":12345678901234567890}`, où la valeur est un nombre. Ce JSON peut ensuite être analysé par le destinataire sans traitement supplémentaire, à condition que le système destinataire n'ait pas les mêmes limitations de précision que JavaScript.
+Le texte transmis à `JSON.rawJSON` est traité comme s'il s'agit déjà d'un élément JSON, il n'est donc pas sérialisé à nouveau sous forme de chaîne de caractères. Par conséquent, le texte JSON ressemble à `{"gross_gdp":12345678901234567890}`, où la valeur est un nombre. Ce JSON peut ensuite être analysé par le destinataire sans traitement supplémentaire, à condition que le système destinataire n'ait pas les mêmes limitations de précision que JavaScript.
 
 Lorsque vous analysez du JSON contenant des nombres de haute précision dans JavaScript, soyez particulièrement vigilant, car lorsque `JSON.parse()` invoque la fonction `reviver`, la valeur que vous recevez est déjà analysée (et a perdu de sa précision). Vous pouvez utiliser le paramètre `context.source` de la fonction `reviver` de {{JSxRef("JSON.parse()")}} `reviver` pour réanalyser le nombre vous-même.
 

@@ -3,7 +3,7 @@ title: HTML によるコンテンツの構造化
 short-title: HTML
 slug: Learn_web_development/Core/Structuring_content
 l10n:
-  sourceCommit: 25a3f6c781777a135143b0edd4b5e1f85857b802
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{NextMenu("Learn_web_development/Core/Structuring_content/Basic_HTML_syntax", "Learn_web_development/Core")}}
@@ -71,7 +71,7 @@ HTML は、あらゆるウェブサイトのコンテンツと構造を定義す
 - [HTML へのベクターグラフィックの追加](/ja/docs/Learn_web_development/Core/Structuring_content/Including_vector_graphics_in_HTML)
   - : ベクターグラフィックは多くの状況でとても有益なものです。ファイルサイズが小さく、拡大縮小が容易であるため、拡大してもピクセル化しません。この記事では、ウェブページにベクターグラフィックを記載する方法を示します。
 - [object から iframe まで — その他の埋め込み技術](/ja/docs/Learn_web_development/Core/Structuring_content/General_embedding_technologies)
-  - : 開発者はよく、ウェブページに画像、動画、音声などといったメディアを埋め込むことを考えます。この点では、少し横道にそれて、様々な種類のコンテンツをウェブページに埋め込むことができる要素、{{htmlelement("iframe")}}、{{htmlelement("embed")}}、{{htmlelement("object")}} を見てみたいと思います。 `<iframe>` は他のウェブページを埋め込むためのもので、他の 2 つの要素は PDF ファイルのような外部リソースを埋め込むことができます。
+  - : 開発者はよく、ウェブページに画像、動画、音声などといったメディアを埋め込むことを考えます。この点では、少し横道にそれて、様々な種類のコンテンツをウェブページに埋め込むことができる要素、{{htmlelement("iframe")}}、{{htmlelement("embed")}}、{{htmlelement("object")}} を見てみたいと思います。これらの要素を使用すると、他のウェブページや PDF ファイルなどの外部リソースを埋め込むことができます。
 
 ## 関連情報
 
@@ -79,7 +79,7 @@ HTML は、あらゆるウェブサイトのコンテンツと構造を定義す
   - : [Scrimba](https://scrimba.com?via=mdn) の _Learn HTML and CSS_ コースでは、知識豊富な講師陣による楽しい対話形式のレッスンと課題を通じて、 5 つの素晴らしいプロジェクトを構築し展開しながら、HTML と CSS を学んでいきます。
 - [Learn HTML](https://www.codecademy.com/learn/learn-html), Codecademy
   - : HTML の基本を学ぶのに役立つ他のリソースです。
-- [The basics of semantic HTML](https://v2.scrimba.com/the-frontend-developer-career-path-c0j/~0xid?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
+- [The basics of semantic HTML](https://scrimba.com/frontend-path-c0j/~0xid?via=mdn), Scrimba <sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>
   - : この対話型のレッスンでは、HTML は有益な記述を提供しており、その意味論的な側面がなぜ重要なのかという具体的な説明に重点を置いています。
 
 {{NextMenu("Learn_web_development/Core/Structuring_content/Basic_HTML_syntax", "Learn_web_development/Core")}}

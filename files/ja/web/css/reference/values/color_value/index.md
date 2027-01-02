@@ -1,5 +1,5 @@
 ---
-title: CSS `<color>` データ型
+title: "`<color>` データ型"
 short-title: <color>
 slug: Web/CSS/Reference/Values/color_value
 l10n:
@@ -10,7 +10,7 @@ l10n:
 `<color>` は[アルファチャネル](https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AB%E3%83%95%E3%82%A1%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB)の*透過値*を含むことがあり、この色を背景とどれだけ[混合](https://drafts.csswg.org/compositing-1/#simplealphacompositing)するかを示すこともできます。
 
 > [!NOTE]
-> `<color>` の色は詳細に定義されていますが、出力機器によって（時には著しく）違って見えるかもしれません。出力機器の大半は色補正がされておらず、ブラウザーによっては出力機器の[色プロファイル](https://ja.wikipedia.org/wiki/ICC%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB)に対応していないからです。
+> `<color>` の色は詳細に定義されていますが、出力機器によって（時には著しく）違って見えるかもしれません。多くの機器は色補正されておらず、ブラウザーによっては出力機器の[色プロファイル](https://ja.wikipedia.org/wiki/ICC%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB)に対応していないからです。
 
 ## 構文
 
@@ -125,14 +125,14 @@ background-color: hsl(0deg 100% 50%);
 
 色の補間は[グラデーション](/ja/docs/Web/CSS/Reference/Values/gradient)、[トランジション](/ja/docs/Web/CSS/Guides/Transitions/Using)、[アニメーション](/ja/docs/Web/CSS/Guides/Animations/Using)で発生します。
 
-`<color>` 値を補完する場合、まずは色が指定された色空間へ変換され、その[計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値)のそれぞれの成分が直線状に補間され、補間の速度はトランジションやアニメーションでは[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)で定められます。
+`<color>` 値を補間する場合、まずは色が指定された色空間へ変換され、その[計算値](/ja/docs/Web/CSS/Guides/Cascade/Property_value_processing#計算値)のそれぞれの成分が直線状に補間され、補間の速度はトランジションやアニメーションでは[イージング関数](/ja/docs/Web/CSS/Reference/Values/easing-function)で定められます。
 補間色空間の既定値は Oklab ですが、一部の色関連の関数記法では {{CSSXref("&lt;color-interpolation-method&gt;")}} で上書きできます。
 
 ### 成分が欠落した補間
 
 #### 同じ色空間での色の補間
 
-補間色空間内に正確に収まる色を補間するときは、一方の色から欠落している部品は、他の色から持っ ている同じ成分の値に置き換えられます。
+補間色空間内に正確に収まる色を補間するときは、一方の色で欠落している成分は、他方の色が持つ同じ成分の値に置き換えられます。
 例えば、 次の 2 つの表現は等価です。
 
 ```css
@@ -145,7 +145,7 @@ color-mix(in oklch, oklch(60% 0.2 10), oklch(60% 0.2 30))
 
 #### 異なる色空間からの色の補間: 類似成分
 
-補間される色が補間色空間にない場合は、以下の表に記述されているように、同じカテゴリーの**類似成分**に基づいて、その欠落した成分が変換後の色に変換されます。
+補間対象の色が補間色空間と異なる色空間で表されている場合、その色の欠落成分は、以下の表に示すように、同じカテゴリーの**類似成分**に基づいて変換後の色へ引き継がれます。
 
 | カテゴリー | 類似成分 |
 | ---------- | -------- |
@@ -193,7 +193,7 @@ color(display-p3 0.7 0.5 none)
    oklch(63.612% 0.1522 78.748)
    ```
 
-4. 欠落している部品は、他の変換された色の同じ部品で置き換えます。
+4. 欠落している成分は、他方の変換後の色にある同じ成分で置き換えます。
 
    ```css
    oklch(83.915% 0.0902 78.748)

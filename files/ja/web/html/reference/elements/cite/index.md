@@ -3,7 +3,7 @@ title: "`<cite>` 引用元要素"
 short-title: <cite>
 slug: Web/HTML/Reference/Elements/cite
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
 ---
 
 **`<cite>`** は [HTML](/ja/docs/Web/HTML) の要素で、創作物のタイトルをマークアップするために使用します。この参照は、引用メタデータに関する利用場面に合わせた慣習に応じて省略形が用いられることがあります。
@@ -83,7 +83,7 @@ cite {
 
 ### 結果
 
-{{EmbedLiveSample("Example", 640, 80)}}
+{{EmbedLiveSample("examples", 640, 80)}}
 
 ## 技術的概要
 

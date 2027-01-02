@@ -8,9 +8,9 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`formTarget`** de l'interface {{DOMxRef("HTMLButtonElement")}} correspond à l'onglet, la fenêtre ou l'iframe où la réponse du {{HTMLElement("form")}} soumis doit s'afficher. Elle reflète la valeur de l'attribut [`formtarget`](/fr/docs/Web/HTML/Reference/Elements/button#formtarget) de l'élément HTML {{HTMLElement("button")}}.
+La propriété **`formTarget`** de l'interface {{DOMxRef("HTMLButtonElement")}} correspond à l'onglet, la fenêtre ou l'iframe où la réponse du {{HTMLElement("form")}} envoyé doit s'afficher. Elle reflète la valeur de l'attribut [`formtarget`](/fr/docs/Web/HTML/Reference/Elements/button#formtarget) de l'élément HTML {{HTMLElement("button")}}.
 
-La valeur remplace la propriété {{DOMxRef("HTMLFormElement.target", "target")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est soumis via le bouton. Cette propriété peut être lue ou définie. Si elle n'est pas définie, la valeur est la chaîne vide (`""`).
+La valeur remplace la propriété {{DOMxRef("HTMLFormElement.target", "target")}} de l'interface {{DOMxRef("HTMLFormElement")}} si le formulaire est envoyé par le bouton. Cette propriété peut être lue ou définie. Si elle n'est pas définie, la valeur est la chaîne de caractères vide (`""`).
 
 ## Valeur
 

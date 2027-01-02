@@ -2,10 +2,10 @@
 title: 正規表現構文早見表
 slug: Web/JavaScript/Guide/Regular_expressions/Cheatsheet
 l10n:
-  sourceCommit: e166afc6dccac8ac4810a443c069cdb876cc4b5c
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
-このページでは、`RegExp` ガイドの記事の内容を集約して、`RegExp` 構文のすべての機能を網羅した全体的な早見表を提供します。特定のトピックに関する詳細な情報が必要な場合は、対応する見出しのリンクを辿って完全な記事にアクセスするか、[ガイド](/ja/docs/Web/JavaScript/Guide/Regular_expressions)に移動してください。
+この早見表は、`RegExp` ガイドで扱う構文を集約したものです。特定のトピックに関する詳細な情報が必要な場合は、対応する見出しの下にあるリンクを辿るか、[ガイド](/ja/docs/Web/JavaScript/Guide/Regular_expressions)に移動してください。
 
 ## 文字クラス
 
@@ -68,7 +68,7 @@ l10n:
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Wildcard"><strong>ワイルドカード:</strong></a>
           改行文字 (<code>\n</code>、<code>\r</code>、<code>\u2028</code>、<code>\u2029</code>) を除くあらゆる 1 文字と一致します。
-          例えば、<code>/.y/</code> は "my" と "ay" に一致ますが、"yes make my day" の "yes" には一致しません。
+          例えば、<code>/.y/</code> は "my" と "ay" に一致しますが、"yes make my day" の "yes" には一致しません。
           <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/dotAll"><code>dotAll</code></a> フラグ (s) が有効な場合は、改行文字にも一致します。
           文字クラス内では <code>.</code> はその特別な意味を失い、文字通りの "." と一致します。
         </p>
@@ -79,7 +79,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>数字文字クラスエスケープ:</strong></a>
-          あらゆる（アラビア）数字に一致します。<code>[0-9]</code> に相当します。例えば <code>/\d/</code> や <code>/[0-9]/</code> は "B2 is the suite number" の "2" に一致します。
+          あらゆる ASCII 数字に一致します。<code>[0-9]</code> に相当します。例えば <code>/\d/</code> や <code>/[0-9]/</code> は "B2 is the suite number" の "2" に一致します。
         </p>
       </td>
     </tr>
@@ -88,7 +88,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>非数字文字クラスエスケープ:</strong></a>
-          あらゆる（アラビア）数字以外の文字に一致します。<code>[^0-9]</code> に相当します。例えば <code>/\D/</code> や <code>/[^0-9]/</code> は "B2 is the suite number" の "B" に一致します。
+          あらゆる ASCII 数字以外の文字に一致します。<code>[^0-9]</code> に相当します。例えば <code>/\D/</code> や <code>/[^0-9]/</code> は "B2 is the suite number" の "B" に一致します。
         </p>
       </td>
     </tr>
@@ -97,7 +97,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>英数文字クラスエスケープ:</strong></a>
-          アンダースコアを含むあらゆる半角英数字（基本ラテンアルファベット）に一致します。 <code>[A-Za-z0-9_]</code> に相当します。例えば <code>/\w/</code> は、"apple" の "a"、"$5.28" の "5"、"3D" の "3"、"Émanuel" の "m" に一致します。
+          あらゆる ASCII 英字、数字、アンダースコアに一致します。Unicode 対応モードで大文字小文字を区別しない照合を行う場合、Unicode の大文字・小文字変換でこれらの英字のいずれかに対応する文字も含まれます。<code>[A-Za-z0-9_]</code> に相当します。例えば <code>/\w/</code> は、"apple" の "a"、"$5.28" の "5"、"3D" の "3"、"Émanuel" の "m" に一致します。
         </p>
       </td>
     </tr>
@@ -106,7 +106,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>非英数文字クラスエスケープ:</strong></a>
-          基本ラテンアルファベットの文字以外に一致します。 <code>[^A-Za-z0-9_]</code> と同等です。例えば <code>/\W/</code> や <code>/[^A-Za-z0-9_]/</code> は、"50%" の "%" や "Émanuel" の "É" に一致します。
+          <code>\w</code> が一致しない文字に一致します。<code>[^A-Za-z0-9_]</code> に相当します。例えば <code>/\W/</code> や <code>/[^A-Za-z0-9_]/</code> は、"50%" の "%" や "Émanuel" の "É" に一致します。
         </p>
       </td>
     </tr>
@@ -172,8 +172,8 @@ l10n:
           <a href="https://ja.wikipedia.org/wiki/
 キャレット記法"
             >キャレット記法</a
-          >を使用した制御文字に一致します。 "X" には A–Z または a-z の文字が入ります（コードポイント<code>U+0001</code><em>–</em><code>U+001A</code> に対応します）。例えば
-          <code>/\cM\J/</code> は "\r\n" の "\r" に一致します。
+          >を使用した制御文字に一致します。"X" には A–Z または a–z の英字が入ります（コードポイント <code>U+0001</code><em>–</em><code>U+001A</code> に対応します）。例えば
+          <code>/\cM\cJ/</code> は "\r\n" に一致します。
         </p>
       </td>
     </tr>
@@ -182,23 +182,26 @@ l10n:
         <code>\x<em>hh</em></code>
       </td>
       <td>
-        <code><em>hh</em></code> （2 桁の 16 進数）コードからなる文字に一致します。
+        <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>16 進エスケープ:</strong></a>
+        <code><em>hh</em></code>（2 桁の 16 進数）のコードを持つ文字に一致します。
       </td>
     </tr>
     <tr>
       <td>
-        <code>\u<em>hhhh</em></code>
+        <code>\u<em>HHHH</em></code>
       </td>
       <td>
-        <code><em>hhhh</em></code> （4 桁の 16 進数）の値からなる UTF-16 コードユニットに一致します。
+        <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode エスケープ:</strong></a>
+        値が <code><em>HHHH</em></code>（4 桁の 16 進数）である UTF-16 コードユニットに一致します。
       </td>
     </tr>
     <tr>
       <td>
-        <code>\u<em>{hhhh}</em></code> または <code><em>\u{hhhhh}</em></code>
+        <code>\u{<em>H…H</em>}</code>
       </td>
       <td>
-        （<code>u</code> フラグがセットされた時のみ） <code>U+<em>hhhh</em></code> または <code>U+<em>hhhhh</em></code> (16 進数) Unicode 値からなる文字に一致します。
+        <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode コードポイントエスケープ:</strong></a>
+        Unicode 値 <code>U+<em>H…H</em></code> の文字に一致します（16 進数 1 桁以上で、値は <code>0x10FFFF</code> 以下）。<a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
       </td>
     </tr>
     <tr>
@@ -209,7 +212,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape"><strong>Unicode 文字クラスエスケープ:</strong></a>
-          Unicode 文字プロパティに基づいた文字に一致します。例えば、絵文字、日本語のカタカナ、中国語や日本語の漢字などです。
+          絵文字かどうか、カタカナかどうかなど、Unicode 文字プロパティに基づいて文字に一致します。<code>v</code> フラグを指定すると、<code>\p</code> は Unicode 文字列プロパティを使って有限長の文字列にも一致できます。<a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
         </p>
       </td>
     </tr>
@@ -256,7 +259,7 @@ l10n:
 
 ## アサーション
 
-[アサーション](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)には、行や単語の先頭と末尾を示す境目、他にも何らかの形で一致が可能であることを示すパターン（先読み、後読み、条件式など）が含まれます。
+[アサーション](/ja/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)には、入力、行、単語の始まりと終わりを示す境界や、周囲のテキストを調べる先読み・後読みアサーションがあります。
 
 ### 境界型のアサーション
 
@@ -295,12 +298,41 @@ l10n:
       </td>
     </tr>
     <tr>
+      <td><code>\A</code></td>
+      <td>
+        <p>
+          <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>バッファー境界開始アサーション:</strong></a>
+          <code>m</code> フラグの有無にかかわらず、文字列全体の先頭に一致します。
+          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><code>\z</code></td>
+      <td>
+        <p>
+          <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>バッファー境界終了アサーション:</strong></a>
+          <code>m</code> フラグの有無にかかわらず、文字列全体の末尾に一致します。
+          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td><code>\Z</code></td>
+      <td>
+        <p>
+          <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>末尾の改行を許容するバッファー境界終了アサーション:</strong></a>
+          文字列全体の末尾に一致します。また、末尾に<a href="/ja/docs/Web/JavaScript/Reference/Lexical_grammar#改行文字">改行文字</a>または <code>\r\n</code> の並びがある場合は、その直前にも一致します。
+          <a href="/ja/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode_対応モード">Unicode 対応モード</a>でのみ有効です。
+        </p>
+      </td>
+    </tr>
+    <tr>
       <td><code>\b</code></td>
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>単語境界アサーション:</strong></a>
-          単語の境界に一致します。これは、単語構成文字と後に続く非単語構成文字の間、または非単語構成文字と後に続く単語構成文字の間、または文字列の先頭・末尾です。単語の区切りは一致する「文字」ではありません。アンカーのように、単語の区切りは一致した部分に含まれません。言い換えると、一致した単語の区切りの長さは
-          0 です。
+          単語境界に一致します。これは、単語構成文字と非単語構成文字の間や、入力の先頭にある単語構成文字の前など、単語構成文字の前後に別の単語構成文字がない位置です。
         </p>
         <p>例:</p>
         <ul>
@@ -329,7 +361,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>非単語境界アサーション:</strong></a>
-          単語以外の境界に一致します。これは、前の文字と次の文字が同じ種類である位置のことです。どちらも単語でなければならないか、または、 2 つの文字の間や 2 つの空白の間など、どちらも非単語でなければなりません。文字列の先頭と末尾は、非単語とみなされます。一致した単語の境界と同じように、一致した非単語の境界も一致に含まれません。例えば、 <code>/onBon/</code> は "at noon" の "on" に、 <code>/ye\B/</code> は "possibly yesterday" の "ye" に一致します。
+          単語の区切り以外に一致します。これは、前の文字と次の文字が同じ種類である位置のことです。2 つの文字の間や 2 つの空白の間など、どちらも単語構成文字か、あるいはどちらも非単語構成文字でなければなりません。文字列の先頭と末尾は、非単語構成文字とみなされます。一致した単語の区切りと同じように、一致した非単語の区切りも一致に含まれません。例えば、 <code>/\Bon/</code> は "at noon" の "on" に、 <code>/ye\B/</code> は "possibly yesterday" の "ye" に一致します。
         </p>
       </td>
     </tr>
@@ -363,7 +395,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion"><strong>否定先読みアサーション:</strong></a>
-          "x" の後に "y" が続いていない場合のみ "x" に一致します。例えば、 <code>/\d+(?!\.)/</code> は数字の後に小数点が続かない場合のみ一致します。<code>/\d+(?!\.)/.exec('3.141')</code>は "141" には一致しますが、 "3" には一致しません。
+          "x" の後に "y" が続いていない場合のみ "x" に一致します。例えば、<code>/\d+(?!\.)/</code> は、小数点が後に続かない一連の数字に一致します。<code>/\d+(?!\.)/.exec("3.141")</code> は "141" に一致しますが、"3" には一致しません。
         </p>
       </td>
     </tr>
@@ -381,7 +413,7 @@ l10n:
       <td>
         <p>
           <a href="/ja/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion"><strong>否定後読みアサーション:</strong></a>
-          "x" の前に "y" がない場合のみ "x" に一致します。例えば、 <code>/(?&#x3C;!-)\d+/</code> は、数字の前にマイナス記号がない場合のみ、数字に一致します。 <code>/(?&#x3C;!-)\d+/.exec('3')</code> は "3" に一致します。 <code>/(?&#x3C;!-)\d+/.exec('-3')</code> では数字の前にマイナス記号があるため、一致するものは見つかりません。
+          "x" の前に "y" がない場合のみ "x" に一致します。例えば、<code>/(?&#x3C;!-)\d+/</code> は、マイナス記号が前にない一連の数字に一致します。<code>/(?&#x3C;!-)\d+/.exec("3")</code> は "3" に一致します。<code>/(?&#x3C;!-)\d+/.exec("-3")</code> は、唯一の数字の前にマイナス記号があるため、一致しません。
         </p>
       </td>
     </tr>
@@ -408,7 +440,7 @@ l10n:
           <code><em>x</em></code> に一致し、一致した内容を記憶します。例えば <code>/(foo)/</code> は "foo bar" の "foo" に一致し、記憶します。
         </p>
         <p>
-          正規表現は複数のキャプチャグループを持つことができます。結果、一般的にキャプチャグループ内の左括弧と同じ順にある、配列の要素のキャプチャグループに一致しています。たいていの場合、これはキャプチャグループ自身の順番です。これはキャプチャグループがネストしている場合に重要です。一致は結果の要素の添字 (<code>[1], …, [n]</code>) や、あらかじめ定義されている <code>RegExp</code> オブジェクトのプロパティ (<code>$1, …, $9</code>) を使ってアクセスできます。
+          正規表現は複数のキャプチャグループを持つことがあります。キャプチャグループに一致した内容は通常、配列として返されます。配列の要素は、キャプチャグループ内の左括弧と同じ順序で並びます。これはキャプチャグループがネストしている場合に重要です。一致した内容には、結果の要素の添字 (<code>[1], …, [n]</code>) や、あらかじめ定義されている <code>RegExp</code> オブジェクトのプロパティ (<code>$1, …, $9</code>) を使ってアクセスできます。
         </p>
         <p>
           キャプチャグループはパフォーマンス上の損失があります。一致した部分文字列を使わない場合はキャプチャしない括弧（後述）を使ったほうがいいでしょう。

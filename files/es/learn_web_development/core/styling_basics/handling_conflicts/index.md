@@ -2,10 +2,8 @@
 title: Solucionar conflictos
 slug: Learn_web_development/Core/Styling_basics/Handling_conflicts
 l10n:
-  sourceCommit: f99d00a1c3697e26a679925954e26564e7e79b98
+  sourceCommit: 8530cf97b809705c3524e733afcb69124b305b2e
 ---
-
-{{LearnSidebar}}
 
 {{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Test_your_skills/Box_model", "Learn_web_development/Core/Styling_basics/Test_your_skills/Cascade", "Learn_web_development/Core/Styling_basics")}}
 
@@ -204,19 +202,11 @@ CSS proporciona cinco valores de propiedad universales especiales para controlar
 - {{cssxref("unset")}}
   - : Restablece la propiedad a su valor natural, lo que significa que si la propiedad se hereda de forma natural, actúa como `inherit`; en caso contrario, actúa como `initial`.
 
-> [!NOTE]
-> Consulta [Tipos de origen](/es/docs/Web/CSS/Guides/Cascade/Introduction#origin_types) para obtener más información sobre cada uno de ellos y cómo funcionan.
+### Jugar con los valores de control de la herencia
 
-### Jugar con las propiedades de control de la herencia
+En esta sección, jugarás con los valores universales de las propiedades para entender mejor sus efectos. Jugar con el código es realmente la mejor forma de entender a fondo el HTML y el CSS.
 
-Podemos ver una lista de enlaces y explorar cómo funcionan los valores universales. El ejemplo en vivo de abajo te permite jugar con el CSS y ver qué sucede cuando haces cambios. Jugar con el código es realmente la mejor forma de entender mejor el HTML y el CSS.
-
-Por ejemplo:
-
-1. El segundo elemento de la lista tiene aplicada la clase `my-class-1`. Esto establece el color del elemento `<a>` anidado dentro de él en `inherit`. Si eliminas la regla, ¿cómo cambia el color del enlace?
-2. ¿Entiendes por qué el tercer y el cuarto enlace tienen el color que tienen? El tercer enlace está establecido en `initial`, lo que significa que usa el valor inicial de la propiedad (en este caso, negro) y no el valor predeterminado del navegador para los enlaces, que es azul. El cuarto está establecido en `unset`, lo que significa que el texto del enlace usa el color del elemento padre, verde.
-3. ¿Cuál de los enlaces cambiará de color si defines un nuevo color para el elemento `<a>`, por ejemplo, `a { color: red; }`?
-4. Después de leer la siguiente sección sobre cómo restablecer todas las propiedades, vuelve aquí y cambia la propiedad `color` por `all`. Fíjate en cómo el segundo enlace queda en una nueva línea y tiene una viñeta. ¿Qué propiedades crees que se heredaron?
+El siguiente HTML define una lista de enlaces:
 
 ```html live-sample___keywords
 <ul>
@@ -227,8 +217,12 @@ Por ejemplo:
 </ul>
 ```
 
+Le aplicamos el siguiente CSS; fíjate en que el segundo, el tercer y el cuarto enlace tienen distintos valores universales como valor de su propiedad {{cssxref("color")}}:
+
 ```css live-sample___keywords
 body {
+  font-family: sans-serif;
+  font-size: 1.3rem;
   color: green;
 }
 
@@ -245,7 +239,38 @@ body {
 }
 ```
 
+El ejemplo se ve así:
+
 {{EmbedLiveSample("keywords")}}
+
+Haz clic en el botón "Play" para abrir el ejemplo en MDN Playground y luego sigue estos pasos:
+
+1. El segundo elemento de la lista tiene aplicada la clase `my-class-1`. Como resultado, el `color` del segundo elemento `<a>` se establece en `inherit`, así que hereda el color `green` de su elemento padre `<li>` (la propiedad `color` se hereda por defecto). Si eliminas la regla `.my-class-1 a`, ¿cómo cambia el color del enlace?
+
+   Deberías ver que el segundo elemento `<a>` cambia a `blue`: ya no hereda el color `green` y, en su lugar, adopta su color predeterminado `blue`, establecido por la hoja de estilos del propio navegador.
+
+   Vuelve a poner la regla `.my-class-1 a` antes de continuar.
+
+2. ¿Entiendes por qué el tercer y el cuarto enlace tienen el color que tienen? Lee las explicaciones anteriores de los valores `initial` y `unset` y piénsalo antes de leer las explicaciones siguientes.
+
+   El `color` del tercer elemento `<a>` está establecido en `initial`, lo que significa que usa el valor inicial de la propiedad (en este caso, negro) y no el valor predeterminado del navegador para los enlaces, que es azul.
+
+   El `color` del cuarto elemento `<a>` está establecido en `unset`, lo que anula cualquier valor de `color` aplicado al elemento `<a>` en la hoja de estilos del navegador o en otro lugar. Como `color` se hereda, `unset` hace que el elemento `<a>` adopte el `color` de su elemento padre `<li>`: `green`.
+
+3. ¿Cuál de los enlaces cambiará de color si defines un nuevo `color` para todos los elementos `<a>`, por ejemplo `a { color: hotpink; }`? Piensa cuál podría ser la respuesta y luego añade la regla al final del CSS.
+
+   En realidad es una pregunta un poco tramposa: el único elemento `<a>` que adopta el nuevo color es el primero. Los demás no adoptan el nuevo color establecido más adelante en la hoja de estilos, porque los selectores de las reglas que les aplican valores de `color` antes en la hoja de estilos (`.my-class-1 a`, etc.) tienen una [especificidad](#especificidad) mayor que el selector `a`.
+
+4. La propiedad {{cssxref("all")}} te permite establecer un valor universal como valor de casi todas las propiedades de un elemento. Aprenderás un poco más sobre ella en la siguiente sección, pero por ahora, prueba a cambiar los nombres de la segunda, la tercera y la cuarta propiedad `color` por `all`. Por ejemplo, cambia `color: inherit` por `all: inherit`.
+
+   Esto hace que todas las propiedades de esos elementos `<a>` se establezcan en `inherit`, `initial` y `unset`, respectivamente. Fíjate en cómo el segundo enlace queda en una nueva línea y tiene una viñeta. ¿Qué valores de propiedad crees que ha heredado para que ocurra esto?
+
+   Para darte algunas pistas, ha heredado:
+
+   - Un valor de {{cssxref("display")}} de `list-item`, que hace que quede en una nueva línea y genere una viñeta.
+   - Un valor de {{cssxref("text-decoration")}} de `none`, que elimina su subrayado.
+   - Un valor de {{cssxref("list-style-type")}} de `disc`, que le da a su viñeta la forma de un círculo relleno.
+   - Un valor de {{cssxref("color")}} de `green`, igual que al principio.
 
 ### Restablecer todos los valores de propiedad
 

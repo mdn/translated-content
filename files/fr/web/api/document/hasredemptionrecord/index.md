@@ -3,7 +3,7 @@ title: "Document : méthode hasRedemptionRecord()"
 short-title: hasRedemptionRecord()
 slug: Web/API/Document/hasRedemptionRecord
 l10n:
-  sourceCommit: ee03b8deb5423c80e1cb8f6930a6f52e3f49e678
+  sourceCommit: 2eb88572e8e972bb87a446f17a4a9a23de0108b5
 ---
 
 {{APIRef("Storage Access API")}}{{SeeCompatTable}}
@@ -23,7 +23,7 @@ hasRedemptionRecord(issuer)
 
 ### Valeur de retour
 
-Une promesse ({{JSxRef("Promise")}}) qui se résout avec une valeur booléenne indiquant si le navigateur possède un enregistrement de récupération stocké provenant du serveur émetteur spécifié.
+Une promesse ({{JSxRef("Promise")}}) qui se résout avec une valeur booléenne indiquant si le navigateur possède un enregistrement de récupération stocké provenant du serveur émetteur défini.
 
 ### Exceptions
 
@@ -31,7 +31,7 @@ Une promesse ({{JSxRef("Promise")}}) qui se résout avec une valeur booléenne i
   - : Levée si le {{DOMxRef("Document")}} actuel n'est pas encore actif.
 - `NotAllowedError` {{DOMxRef("DOMException")}}
   - : Levée si le {{DOMxRef("Document")}} actuel n'est pas chargé dans un {{Glossary("Secure_Context", "contexte sécurisé")}}.
-- `TypeError` {{DOMxRef("DOMException")}}
+- {{JSxRef("TypeError")}}
   - : Levée si `issuer` n'est pas une URL valide.
 
 ## Exemples

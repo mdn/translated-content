@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 83f4e64da466670c3700110da364546253eae127
 ---
 
-Firefox 11 est sorti le 13 mars 2012. Cet article fournit des informations sur les nouvelles fonctionnalités et les principaux bugs corrigés dans cette version, ainsi que des liens vers une documentation plus détaillée pour les développeur·euse·s web et d'extensions.
+Firefox 11 est sorti le 13 mars 2012. Cet article fournit des informations sur les nouvelles fonctionnalités et les principaux bogues corrigés dans cette version, ainsi que des liens vers une documentation plus détaillée pour les développeur·euse·s web et d'extensions.
 
 ## Changements pour les développeur·euse·s web
 
@@ -22,13 +22,13 @@ Firefox 11 est sorti le 13 mars 2012. Cet article fournit des informations sur l
 - La nouvelle méthode {{DOMxRef("Navigator.vibrate", "navigator.mozVibrate()")}} permet de faire vibrer l'appareil lorsque c'est pris en charge&nbsp;; c'est implémenté sous le nom `mozVibrate()` sur Gecko.
 - `navigator.mozApps` retourne un objet `Apps` que vous pouvez utiliser pour installer et gérer des [applications web ouvertes](/fr/docs/Web/Progressive_web_apps).
 - Les évènements `MozBeforePaint` ne sont plus émis. Les consommatrices et consommateurs de {{DOMxRef("window.requestAnimationFrame", "mozRequestAnimationFrame()")}} doivent désormais passer une fonction de rappel à la place.
-- La prise en charge de l'annulation des requêtes d'animation frame a été ajoutée&nbsp;; {{DOMxRef("window.requestAnimationFrame", "window.mozRequestAnimationFrame()")}} retourne désormais un identifiant de requête, que vous pouvez passer à {{DOMxRef("window.cancelAnimationFrame", "window.mozCancelAnimationFrame()")}} pour annuler la requête.
+- La prise en charge de l'annulation des requêtes d'animation d'images a été ajoutée&nbsp;; {{DOMxRef("window.requestAnimationFrame", "window.mozRequestAnimationFrame()")}} retourne désormais un identifiant de requête, que vous pouvez passer à {{DOMxRef("window.cancelAnimationFrame", "window.mozCancelAnimationFrame()")}} pour annuler la requête.
 - Plusieurs constructeurs {{DOMxRef("Event")}} (`Event`, évènements HTML, `UIEvent` et `MouseEvent`) introduits dans les spécifications DOM4 sont désormais pris en charge.
 - [L'API Battery](/fr/docs/Web/API/Battery_Status_API) est désormais activée par défaut.
 - La prise en charge des propriétés {{DOMxRef("HTMLMediaElement.defaultMuted", "defaultMuted")}}, {{DOMxRef("HTMLMediaElement.loop", "loop")}} et {{DOMxRef("HTMLMediaElement.muted", "muted")}} sur {{DOMxRef("HTMLMediaElement")}} a été ajoutée.
 - Appeler {{DOMxRef("Document.exitFullscreen")}} restaure désormais l'élément précédemment en plein écran si un autre élément était en mode plein écran lorsque la méthode {{DOMxRef("Element.requestFullScreen")}} de l'élément courant a été appelée.
 - La méthode {{DOMxRef("window.requestAnimationFrame", "window.mozRequestAnimationFrame()")}} ne prend plus en charge la forme sans argument. Cette forme était peu utilisée et il est peu probable qu'elle fasse partie du standard.
-- Un SVG utilisé comme image peut désormais être dessiné dans un canvas sans [polluer le canvas](/fr/docs/Web/HTML/How_to/CORS_enabled_image#security_and_tainted_canvases).
+- Un SVG utilisé comme image peut désormais être dessiné dans un canvas sans [polluer le canvas](/fr/docs/Web/HTML/How_to/CORS_enabled_image#canevas_corrompu_et_sécurité).
 - La propriété non standard `countryCode` de l'interface `GeoPositionAddress` a été supprimée&nbsp;; voir `nsIDOMGeoPositionAddress`.
 - [Les évènements envoyés par le serveur](/fr/docs/Web/API/Server-sent_events) prennent désormais en charge [CORS](/fr/docs/Web/HTTP/Guides/CORS).
 - Auparavant, lorsque l'utilisateur·ice suivait un lien, les valeurs définies sur l'objet {{DOMxRef("Window.navigator")}} étaient conservées par la nouvelle page. Désormais, un nouvel objet `navigator` est créé pour la nouvelle page. Cela rend Firefox conforme au comportement des autres navigateurs.

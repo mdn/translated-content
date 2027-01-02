@@ -58,5 +58,5 @@ textTrackElem.oncuechange = (event) => {
 
 ## Voir aussi
 
-- L'entrée de glossaire {{Glossary("WebVTT")}}
+- L'entrée du glossaire {{Glossary("WebVTT")}}
 - Le même évènement sur {{DOMxRef("TextTrack")}}&nbsp;: {{DOMxRef("TextTrack.cuechange_event", "cuechange")}}

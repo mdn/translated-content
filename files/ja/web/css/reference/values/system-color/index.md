@@ -1,12 +1,12 @@
 ---
-title: CSS `<system-color>` データ型
+title: "`<system-color>` データ型"
 short-title: <system-color>
 slug: Web/CSS/Reference/Values/system-color
 l10n:
-  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
+  sourceCommit: 4d49c28381a2b736e205215b75388945e44a028c
 ---
 
-**`<system-color>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、ウェブページの様々な部分に通常使用する既定の色を反映します。
+**`<system-color>`** は [CSS](/ja/docs/Web/CSS) の[データ型](/ja/docs/Web/CSS/Reference/Values/Data_types)で、ウェブページの様々な部分に通常使用するデフォルトの色を反映します。
 
 しかし、ユーザーエージェントは強制色モードと呼ばれるアクセシビリティ機能を提供することができ、このモードでは色はユーザーとユーザーエージェントが定義したパレットに制限され、特定のプロパティで作者が選択した色を上書きします。強制色モードでは、 `<system-color>` は選択された色を公開するので、ページの残りの部分はそれらと統合することができます。強制色モードの例としては、 [Windows の高コントラストモード](https://blogs.windows.com/msedgedev/2020/09/17/styling-for-windows-high-contrast-with-new-standards-for-forced-colors/)があります。
 
@@ -128,6 +128,9 @@ l10n:
     </tr>
   </tbody>
 </table>
+
+> [!NOTE]
+> {{glossary("fingerprinting", "フィンガープリンティング")}}のリスクを減らすため、一部のブラウザーでは、これらが特定の限られた状況で使われる場合を除き、`AccentColor` と `AccentColorText` に固定値が返されます。詳細は[ブラウザーの互換性](#browser_compatibility)を参照してください。
 
 ### 非推奨のシステム色キーワード
 

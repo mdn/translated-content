@@ -3,26 +3,30 @@ title: "Element: beforescriptexecute イベント"
 short-title: beforescriptexecute
 slug: Web/API/Element/beforescriptexecute_event
 l10n:
-  sourceCommit: bbf7f25f9cf95fb154e2740a9fdc9c02818981bf
+  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
 ---
 
-{{APIRef}}{{Non-standard_header}}
+{{APIRef("DOM")}}{{Non-standard_header}}
 
 > [!WARNING]
 > このイベントは仕様の初期バージョンでの提案でした。頼りにしないでください。
 
-**`beforescriptexecute`** イベントは、スクリプトが実行しようとされているときに発生します。このイベントをキャンセルすると、スクリプトの実行が阻止されます。
+**`beforescriptexecute`** イベントは、スクリプトが実行されようとしているときに発生します。このイベントをキャンセルすると、スクリプトの実行が阻止されます。
 
 これは Gecko (Firefox) 固有のイベントです。
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("NameOfTheEvent", (event) => {});
+```js-nolint
+addEventListener("beforescriptexecute", (event) => { })
+```
 
-onNameOfTheEvent = (event) => {};
+または、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入します。
+
+```js-nolint
+onbeforescriptexecute = (event) => { }
 ```
 
 ## イベント型

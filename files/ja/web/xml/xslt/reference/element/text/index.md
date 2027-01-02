@@ -2,12 +2,12 @@
 title: <xsl:text>
 slug: Web/XML/XSLT/Reference/Element/text
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:text>` 要素はリテラルテキストを出力ツリーに書き込みます。 `#PCDATA`、リテラルテキスト、およびエンティティ参照を含むことがあります。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:text disable-output-escaping="yes" | "no">

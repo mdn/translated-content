@@ -5,7 +5,7 @@ l10n:
   sourceCommit: e811fc31b67e145c5882e8e3f128d1938c627a51
 ---
 
-{{securecontext_header}}{{APIRef("Cookie Store")}}{{SeeCompatTable}}
+{{securecontext_header}}{{APIRef("Cookie Store API")}}{{SeeCompatTable}}
 
 [「Cookie Store API」](/ja/docs/Web/API/Cookie_Store_API)の **`CookieStoreManager`** インターフェイスは、サービスワーカーが Cookie 変更イベントを購読できるようにします。変更イベントを受け取るには、特定のサービスワーカーの登録で {{domxref("CookieStoreManager.subscribe()","subscribe()")}} を呼びます。
 

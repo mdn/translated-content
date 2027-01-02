@@ -50,20 +50,20 @@ Avec React, nous écrivons des gestionnaires d'évènements directement sur les 
 ```
 
 > [!NOTE]
-> Cela peut sembler contre-intuitif au regard des bonnes pratiques qui déconseillent l'utilisation de gestionnaires d'évènements en ligne sur le HTML, mais n'oubliez pas que JSX fait partie du code JavaScript.
+> Cela peut sembler contre-intuitif au regard des bonnes pratiques qui déconseillent l'utilisation de gestionnaires d'évènements en incise sur le HTML, mais n'oubliez pas que JSX fait partie du code JavaScript.
 
-Dans l'exemple ci-dessus, nous ajoutons un attribut `onClick` à l'élément `<bouton>`. La valeur de cet attribut est une fonction qui déclenche une simple alerte.
+Dans l'exemple ci-dessus, nous ajoutons un attribut `onClick` à l'élément `<button>`. La valeur de cet attribut est une fonction qui déclenche une simple alerte.
 
 L'attribut `onClick` a une signification particulière ici&nbsp;: il indique à React d'exécuter une fonction donnée lorsque la personne clique sur le bouton. Il y a quelques autres choses à noter&nbsp;:
 
-- L'écriture de `onClick` en [<i lang="en">camel case</i>](https://fr.wikipedia.org/wiki/Camel_case) est importante&nbsp;: JSX ne reconnaîtra pas `onclick` (ce mot-clé est déjà utilisé en JavaScript pour représenter le gestionnaire d'évènement standard [`onclick`](/fr/docs/Web/API/Element/click_event)).
+- L'écriture de `onClick` en [<i lang="en">camel case</i>](https://fr.wikipedia.org/wiki/Camel_case) est importante&nbsp;: JSX ne reconnaît pas `onclick` (ce mot-clé est déjà utilisé en JavaScript pour représenter le gestionnaire d'évènement standard [`onclick`](/fr/docs/Web/API/Element/click_event)).
 - En JSX, tous les gestionnaires d'évènements suivent ce format&nbsp;: `on`, suivi du nom de l'évènement.
 
 Appliquons cela à notre application en commençant par le composant `Form.js`.
 
-### Gérer la soumission du formulaire
+### Gérer l'envoi du formulaire
 
-Au début de la fonction du composant `Form()`, créez une fonction nommée `handleSubmit()`. Cette fonction doit [empêcher le comportement par défaut de l'évènement `submit`](/fr/docs/Learn_web_development/Core/Scripting/Events#éviter_le_comportement_par_défaut) puis déclencher une alerte avec un message de votre choix. Vous devriez obtenir une fonction comme celle-ci&nbsp;:
+Au début de la fonction du composant `Form()`, créez une fonction nommée `handleSubmit()`. Cette fonction doit [empêcher le comportement par défaut de l'évènement `submit`](/fr/docs/Learn_web_development/Core/Scripting/Events#éviter_le_comportement_par_défaut) puis déclencher une alerte avec un message de votre choix. Vous devez obtenir une fonction comme celle-ci&nbsp;:
 
 ```jsx
 function handleSubmit(e) {
@@ -78,15 +78,15 @@ Pour que cette fonction soit utilisée, ajoutez un attribut `onSubmit` à l'él�
 <form onSubmit={handleSubmit}>
 ```
 
-Maintenant, si vous revenez à votre navigateur et cliquez sur le bouton «&nbsp;Ajouter&nbsp;», votre navigateur vous montrera une boîte de dialogue d'alerte avec les mots «&nbsp;Coucou le monde&nbsp;» ou ce que vous avez choisi d'y écrire.
+Maintenant, si vous revenez à votre navigateur et cliquez sur le bouton «&nbsp;Ajouter&nbsp;», votre navigateur vous montre une boîte de dialogue d'alerte avec les mots «&nbsp;Coucou le monde&nbsp;» ou ce que vous avez choisi d'y écrire.
 
 ## Fonctions de rappel passées en <i lang="en">props</i>
 
-Dans les applications React, l'interactivité est rarement confinée à un seul composant&nbsp;: les évènements qui se produisent dans un composant affecteront d'autres parties de l'application. Lorsque nous commençons à pouvoir créer de nouvelles tâches, ce qui se produit dans le composant `<Form />` aura un impact sur la liste rendue dans `<App />`.
+Dans les applications React, l'interactivité est rarement confinée à un seul composant&nbsp;: les évènements qui se produisent dans un composant affectent d'autres parties de l'application. Lorsque nous commençons à pouvoir créer de nouvelles tâches, ce qui se produit dans le composant `<Form />` a un impact sur la liste rendue dans `<App />`.
 
-Nous voulons que la fonction `handleSubmit()` serve à créer une nouvelle tâche, nous avons donc besoin d'un moyen de passer des informations de `<Form />` à `<App />`. Nous ne pouvons pas transmettre des données de l'enfant au parent de la même manière que nous transmettons des données du parent à l'enfant via les <i lang="en">props</i> standard. Au lieu de cela, nous pouvons écrire une fonction dans `<App />` qui attendra des données de notre formulaire comme entrée, puis passer cette fonction à `<Form />` comme une <i lang="en">prop</i>. Cette fonction passée en tant que <i lang="en">prop</i> est appelée <i lang="en">prop callback</i> (qu'on peut traduire comme «&nbsp;fonction de rappel passée en prop&nbsp;»). Une fois que nous avons notre <i lang="en">prop callback</i>, nous pouvons l'appeler dans `<Form />` pour envoyer les bonnes données à `<App />`.
+Nous voulons que la fonction `handleSubmit()` serve à créer une nouvelle tâche, nous avons donc besoin d'un moyen de passer des informations de `<Form />` à `<App />`. Nous ne pouvons pas transmettre des données de l'enfant au parent de la même manière que nous transmettons des données du parent à l'enfant par les <i lang="en">props</i> standard. Au lieu de cela, nous pouvons écrire une fonction dans `<App />` qui attend des données de notre formulaire comme entrée, puis passer cette fonction à `<Form />` comme une <i lang="en">prop</i>. Cette fonction passée en tant que <i lang="en">prop</i> est appelée <i lang="en">prop callback</i> (qu'on peut traduire comme «&nbsp;fonction de rappel passée en prop&nbsp;»). Une fois que nous avons notre <i lang="en">prop callback</i>, nous pouvons l'appeler dans `<Form />` pour envoyer les bonnes données à `<App />`.
 
-### Gestion de la soumission du formulaire via des fonctions de rappel
+### Gestion de l'envoi du formulaire avec des fonctions de rappel
 
 En haut de la fonction `App()` pour le composant éponyme, créez une fonction nommée `addTask()` prenant un seul paramètre `name`&nbsp;:
 
@@ -96,7 +96,7 @@ function addTask(name) {
 }
 ```
 
-Ensuite, nous allons passer `addTask()` dans `<Form />` comme une <i lang="en">prop</i>. La <i lang="en">prop</i> peut prendre le nom que vous voulez, toutefois, mieux vaut que celui-ci soit clair et compréhensible (cela pourra vous aider plus tard). Un nom `addTask` fait l'affaire, car il correspond au nom de la fonction et à son effet. Mettez alors à jour l'appel du composant `<Form />` comme suit&nbsp;:
+Ensuite, nous allons passer `addTask()` dans `<Form />` comme une <i lang="en">prop</i>. La <i lang="en">prop</i> peut prendre le nom que vous voulez, toutefois, mieux vaut que celui-ci soit clair et compréhensible (cela peut vous aider plus tard). Un nom `addTask` fait l'affaire, car il correspond au nom de la fonction et à son effet. Mettez alors à jour l'appel du composant `<Form />` comme suit&nbsp;:
 
 ```jsx
 <Form addTask={addTask} />
@@ -111,16 +111,16 @@ function handleSubmit(e) {
 }
 ```
 
-Cliquer sur le bouton «&nbsp;Ajouter&nbsp;» dans votre navigateur prouvera que la fonction de rappel `addTask()` fonctionne, mais ce serait bien si nous pouvions faire en sorte que l'alerte nous montre ce que nous tapons dans notre champ de saisie&nbsp;! C'est ce que nous allons faire maintenant.
+Cliquer sur le bouton «&nbsp;Ajouter&nbsp;» dans votre navigateur prouve que la fonction de rappel `addTask()` fonctionne, mais c'est bien si nous pouvons faire en sorte que l'alerte nous montre ce que nous tapons dans notre champ de saisie&nbsp;! C'est ce que nous allons faire maintenant.
 
 > [!NOTE]
-> Nous avons décidé d'utiliser `addTask` comme nom pour notre <i lang="en">prop callback</i> afin de comprendre son rôle rapidement. Une autre convention commune que vous pouvez rencontrer dans le code React consiste à préfixer les noms des <i lang="en">prop</i> qui sont des fonctions avec `on`, suivi du nom de l'évènement qui les déclenchera. Par exemple, nous aurions pu donner à notre formulaire une <i lang="en">prop</i> `onSubmit` avec la valeur de `addTask`.
+> Nous avons décidé d'utiliser `addTask` comme nom pour notre <i lang="en">prop callback</i> afin de comprendre son rôle rapidement. Une autre convention commune que vous pouvez rencontrer dans le code React consiste à préfixer les noms des <i lang="en">prop</i> qui sont des fonctions avec `on`, suivi du nom de l'évènement qui les déclenchent. Par exemple, nous aurions pu donner à notre formulaire une <i lang="en">prop</i> `onSubmit` avec la valeur de `addTask`.
 
 ## L'état et le <i lang="en">hook</i> `useState'
 
 Jusqu'à présent, nous avons utilisé des <i lang="en">props</i> pour transmettre des données à travers nos composants et cela nous a été bien utile. Maintenant que nous devons gérer des saisies et des mises à jour de données, nous avons besoin de quelque chose en plus.
 
-D'une part, les props proviennent du parent d'un composant. Notre `<Form />` n'héritera pas d'un nouveau nom pour notre tâche. Notre élément `<input />` vit directement à l'intérieur de `<Form />`, donc `<Form/>` sera directement responsable de la création de ce nouveau nom. Nous ne pouvons pas demander à `<Form />` de créer spontanément ses propres <i lang="en">props</i>, mais nous pouvons lui demander de suivre certaines de ses propres données pour nous. Les données de ce type, qu'un composant possède lui-même, forment son **état** (<i lang="en">state</i> en anglais). L'état est un autre outil puissant de React&nbsp;: les composants sont _propriétaires_ de leur état, mais peuvent aussi _mettre à jour_ celui-ci ultérieurement. Alors qu'il n'est pas possible de mettre à jour les <i lang="en">props</i> qu'un composant reçoit, mais seulement de les lire.
+D'une part, les props proviennent du parent d'un composant. Notre `<Form />` n'hérite pas d'un nouveau nom pour notre tâche. Notre élément `<input />` vit directement à l'intérieur de `<Form />`, donc `<Form/>` est directement responsable de la création de ce nouveau nom. Nous ne pouvons pas demander à `<Form />` de créer spontanément ses propres <i lang="en">props</i>, mais nous pouvons lui demander de suivre certaines de ses propres données pour nous. Les données de ce type, qu'un composant possède lui-même, forment son **état** (<i lang="en">state</i> en anglais). L'état est un autre outil puissant de React&nbsp;: les composants sont _propriétaires_ de leur état, mais peuvent aussi _mettre à jour_ celui-ci ultérieurement. Alors qu'il n'est pas possible de mettre à jour les <i lang="en">props</i> qu'un composant reçoit, mais seulement de les lire.
 
 React fournit une variété de fonctions spéciales qui nous permettent de fournir de nouvelles capacités aux composants, comme cet état. Ces fonctions sont appelées **<i lang="en">hooks</i>**. Le <i lang="en">hook</i> `useState`, comme son nom l'indique, est précisément celui dont nous avons besoin pour donner un état à notre composant.
 
@@ -150,7 +150,7 @@ Que se passe-t-il dans cette ligne de code&nbsp;?
 
 ### Lecture de l'état
 
-Vous pouvez voir l'état `name` en action tout de suite. Ajoutez un attribut `value` dans le champ du formulaire, et utilisez `name` pour sa valeur. Votre navigateur affichera alors «&nbsp;Utiliser les hooks&nbsp;» à l'intérieur du champ.
+Vous pouvez voir l'état `name` en action tout de suite. Ajoutez un attribut `value` dans le champ du formulaire, et utilisez `name` pour sa valeur. Votre navigateur affiche alors «&nbsp;Utiliser les hooks&nbsp;» à l'intérieur du champ.
 
 ```jsx
 <input
@@ -163,7 +163,7 @@ Vous pouvez voir l'état `name` en action tout de suite. Ajoutez un attribut `va
 />
 ```
 
-Changez «&nbsp;Utiliser les hooks&nbsp;» en une chaîne vide une fois que vous avez terminé. C'est ce que nous voulons pour notre état initial.
+Changez «&nbsp;Utiliser les hooks&nbsp;» en une chaîne de caractères vide une fois que vous avez terminé. C'est ce que nous voulons pour notre état initial.
 
 ```jsx
 const [name, setName] = useState("");
@@ -191,7 +191,7 @@ function handleChange(e) {
 />;
 ```
 
-Actuellement, la valeur du champ ne changera pas lors de la saisie, mais votre navigateur affichera «&nbsp;Saisie en cours !&nbsp;» dans la console JavaScript. Cela nous permet de vérifier que notre gestionnaire d'évènements est bien attaché au champ. Afin de changer la valeur du champ, nous devons utiliser notre fonction `handleChange()` pour mettre à jour notre état `name`.
+Actuellement, la valeur du champ ne change pas lors de la saisie, mais votre navigateur affiche «&nbsp;Saisie en cours !&nbsp;» dans la console JavaScript. Cela nous permet de vérifier que notre gestionnaire d'évènements est bien attaché au champ. Afin de changer la valeur du champ, nous devons utiliser notre fonction `handleChange()` pour mettre à jour notre état `name`.
 
 Pour lire le contenu du champ, au fur et à mesure de la saisie, on peut utiliser la propriété `value` du champ. Nous pouvons le faire dans `handleChange()` en lisant `e.target.value`. `e.target` représente l'élément qui a déclenché l'évènement `change`, ce qui correspond ici à notre champ. `e.target.value` correspond donc au texte que le champ contient.
 
@@ -213,9 +213,9 @@ function handleChange(e) {
 }
 ```
 
-Maintenant, nous devons modifier notre fonction `handleSubmit()` pour qu'elle appelle `props.addTask` en utilisant le nom comme argument. Vous rappelez vous de notre <i lang="en">prop callback</i> ? Il nous servira à renvoyer la tâche vers le composant `<App />`, afin que nous puissions l'ajouter à notre liste de tâches par la suite.
+Maintenant, nous devons modifier notre fonction `handleSubmit()` pour qu'elle appelle `props.addTask` en utilisant le nom comme argument. Vous rappelez vous de notre <i lang="en">prop callback</i>&nbsp;? Il nous sert à retourner la tâche vers le composant `<App />`, afin que nous puissions l'ajouter à notre liste de tâches par la suite.
 
-Une bonne pratique consiste à effacer l'entrée après que le formulaire a été envoyé. Nous appellerons donc `setName()` de nouveau avec une chaîne vide pour le faire&nbsp;:
+Une bonne pratique consiste à effacer l'entrée après que le formulaire a été envoyé. Nous appellons donc `setName()` de nouveau avec une chaîne de caractères vide pour le faire&nbsp;:
 
 ```jsx
 function handleSubmit(e) {
@@ -225,9 +225,9 @@ function handleSubmit(e) {
 }
 ```
 
-Enfin, vous pouvez taper quelque chose dans le champ de saisie de votre navigateur et cliquer sur «&nbsp;Ajouter&nbsp;». Ce que vous avez tapé apparaîtra dans une boîte de dialogue d'alerte.
+Enfin, vous pouvez taper quelque chose dans le champ de saisie de votre navigateur et cliquer sur «&nbsp;Ajouter&nbsp;». Ce que vous avez tapé apparaît dans une boîte de dialogue d'alerte.
 
-À cet instant, votre fichier `Form.js` devrait ressembler à ceci&nbsp;:
+À cet instant, votre fichier `Form.js` doit ressembler à ceci&nbsp;:
 
 ```jsx
 import React, { useState } from "react";
@@ -271,11 +271,11 @@ export default Form;
 ```
 
 > [!NOTE]
-> Vous remarquerez que vous pouvez soumettre des tâches vides en appuyant simplement sur le bouton Ajouter sans saisir de nom de tâche. Pouvez-vous penser à un moyen d'empêcher l'ajout de tâches vides&nbsp;? En guise d'indice, vous devez probablement ajouter une sorte de vérification dans la fonction `handleSubmit()`.
+> Vous remarquez que vous pouvez envoyer des tâches vides en appuyant simplement sur le bouton Ajouter sans saisir de nom de tâche. Pouvez-vous penser à un moyen d'empêcher l'ajout de tâches vides&nbsp;? En guise d'indice, vous devez probablement ajouter une sorte de vérification dans la fonction `handleSubmit()`.
 
 ## Assembler le tout&nbsp;: ajouter une tâche
 
-Maintenant que nous avons vu comment utiliser des évènements, des <i lang="en">callback props</i>, et des <i lang="en">hooks</i>, nous pouvons implémenter la fonctionnalité de notre application qui permettra d'ajouter une nouvelle tâche depuis le navigateur.
+Maintenant que nous avons vu comment utiliser des évènements, des <i lang="en">callback props</i>, et des <i lang="en">hooks</i>, nous pouvons implémenter la fonctionnalité de notre application qui permet d'ajouter une nouvelle tâche depuis le navigateur.
 
 ### Les tâches comme état
 
@@ -285,13 +285,13 @@ Importez `useState` dans `App.js`, pour pouvoir stocker nos tâches dans l'état
 import React, { useState } from "react";
 ```
 
-Nous voulons passer `props.tasks` dans le <i lang="en">hook</i> `useState()`&nbsp;: cela préservera son état initial. Ajoutez ce qui suit en haut de la définition de votre fonction `App()`&nbsp;:
+Nous voulons passer `props.tasks` dans le <i lang="en">hook</i> `useState()`&nbsp;: cela préserve son état initial. Ajoutez ce qui suit en haut de la définition de votre fonction `App()`&nbsp;:
 
 ```jsx
 const [tasks, setTasks] = useState(props.tasks);
 ```
 
-Maintenant, nous pouvons modifier `taskList` pour qu'il utilise `tasks` et non `props.tasks`. La déclaration de constante pour `taskList` devrait maintenant ressembler à ceci&nbsp;:
+Maintenant, nous pouvons modifier `taskList` pour qu'il utilise `tasks` et non `props.tasks`. La déclaration de constante pour `taskList` doit maintenant ressembler à ceci&nbsp;:
 
 ```jsx
 const taskList = tasks.map((task) => (
@@ -306,13 +306,13 @@ const taskList = tasks.map((task) => (
 
 ### Ajout d'une tâche
 
-Nous avons maintenant un <i lang="en">hook</i> `setTasks` que nous pouvons utiliser dans notre fonction `addTask()` pour mettre à jour notre liste de tâches. Il y a cependant un problème&nbsp;: nous ne pouvons pas simplement passer l'argument `name` de `addTask()` dans `setTasks`, parce que `tasks` est un tableau d'objets alors que `name` est une chaîne de caractères. Si on essayait de faire ça, le tableau serait remplacé par la chaîne de caractères.
+Nous avons maintenant un <i lang="en">hook</i> `setTasks` que nous pouvons utiliser dans notre fonction `addTask()` pour mettre à jour notre liste de tâches. Il y a cependant un problème&nbsp;: nous ne pouvons pas simplement passer l'argument `name` de `addTask()` dans `setTasks`, parce que `tasks` est un tableau d'objets alors que `name` est une chaîne de caractères. Si on essaye de faire ça, le tableau est remplacé par la chaîne de caractères.
 
 Tout d'abord, nous devons mettre `name` dans un objet qui a la même structure que nos tâches existantes. Dans la fonction `addTask()`, nous allons créer un objet `newTask` à ajouter au tableau.
 
 Nous devons ensuite créer un nouveau tableau auquel nous ajoutons cette nouvelle tâche, puis mettre à jour l'état des données de la tâche en fonction de ce nouvel état. Pour ce faire, nous pouvons utiliser la syntaxe de décomposition pour [copier le tableau existant](//fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax#copier_un_tableau), et ajouter notre objet à la fin. Nous passons ensuite ce tableau dans `setTasks()` pour mettre à jour l'état.
 
-En assemblant tout cela, votre fonction `addTask()` devrait ressembler à ceci&nbsp;:
+En assemblant tout cela, votre fonction `addTask()` doit ressembler à ceci&nbsp;:
 
 ```jsx
 function addTask(name) {
@@ -321,11 +321,11 @@ function addTask(name) {
 }
 ```
 
-Vous pouvez maintenant utiliser le navigateur pour ajouter une tâche à nos données&nbsp;! Tapez n'importe quoi dans le formulaire et cliquez sur «&nbsp;Ajouter&nbsp;» (ou appuyez sur la touche <kbd>Enter</kbd>) et vous verrez votre nouvelle tâche apparaître à l'écran&nbsp;!
+Vous pouvez maintenant utiliser le navigateur pour ajouter une tâche à nos données&nbsp;! Tapez n'importe quoi dans le formulaire et cliquez sur «&nbsp;Ajouter&nbsp;» (ou appuyez sur la touche <kbd>Enter</kbd>) et vous voyez votre nouvelle tâche apparaître à l'écran&nbsp;!
 
-**Toutefois, nous avons un autre problème**. Notre fonction `addTask()` donne le même `id` à chaque tâche. Ceci dégrade l'accessibilité et empêche React de distinguer les tâches futures avec la <i lang="en">prop</i> `key`. En fait, React affichera un avertissement dans la console des outils de développement du navigateur&nbsp;: «&nbsp;Attention&nbsp;: il y a deux enfants qui ont la même clé&nbsp;» (<i lang="en">"Warning: Encountered two children with the same key…"</i>).
+**Toutefois, nous avons un autre problème**. Notre fonction `addTask()` donne le même `id` à chaque tâche. Ceci dégrade l'accessibilité et empêche React de distinguer les tâches futures avec la <i lang="en">prop</i> `key`. En fait, React affiche un avertissement dans la console des outils de développement du navigateur&nbsp;: «&nbsp;Attention&nbsp;: il y a deux enfants qui ont la même clé&nbsp;» (<i lang="en">"Warning: Encountered two children with the same key…"</i>).
 
-Nous devons résoudre ce problème. La création d'identifiants uniques est un problème difficile, pour lequel la communauté JavaScript a écrit des bibliothèques utiles. Nous utiliserons [nanoid](https://github.com/ai/nanoid) parce qu'elle est minuscule et qu'elle fonctionne.
+Nous devons résoudre ce problème. La création d'identifiants uniques est un problème difficile, pour lequel la communauté JavaScript a écrit des bibliothèques utiles. Nous utilisons [nanoid](https://github.com/ai/nanoid) parce qu'elle est minuscule et qu'elle fonctionne.
 
 Assurez-vous d'être dans le répertoire racine de votre application, puis exécutez la commande suivante dans le terminal&nbsp;:
 
@@ -365,7 +365,7 @@ Ajoutez ceci dans votre définition de `App()`, avant l'instruction `return`&nbs
 const headingText = `${taskList.length} tâches restantes`;
 ```
 
-C'est presque correct, mais si notre liste ne contient qu'une seule tâche, l'intitulé utilisera toujours le mot «&nbsp;tâches&nbsp;». Nous pouvons également en faire une variable. Mettez à jour le code que vous venez d'ajouter comme suit:
+C'est presque correct, mais si notre liste ne contient qu'une seule tâche, l'intitulé utilise toujours le mot «&nbsp;tâches&nbsp;». Nous pouvons également en faire une variable. Mettez à jour le code que vous venez d'ajouter comme suit:
 
 ```jsx
 const tasksWords =
@@ -387,7 +387,7 @@ Vous avez peut-être remarqué que, lorsque vous cliquez sur une case à cocher,
 
 Avant de corriger le problème, observons ce qui se passe.
 
-Commençons par écrire une fonction `toggleTaskCompleted()` dans notre composant `App()`. Cette fonction aura un paramètre `id`, mais nous n'allons pas l'utiliser immédiatement. Pour l'instant, nous allons enregistrer la première tâche du tableau dans la console et nous allons inspecter ce qui se passe lorsque nous la cochons ou la décochons dans notre navigateur&nbsp;:
+Commençons par écrire une fonction `toggleTaskCompleted()` dans notre composant `App()`. Cette fonction a un paramètre `id`, mais nous n'allons pas l'utiliser immédiatement. Pour l'instant, nous allons enregistrer la première tâche du tableau dans la console et nous allons inspecter ce qui se passe lorsque nous la cochons ou la décochons dans notre navigateur&nbsp;:
 
 Ajoutez ceci juste au-dessus de la déclaration de la constante `taskList`&nbsp;:
 
@@ -411,7 +411,7 @@ const taskList = tasks.map((task) => (
 ));
 ```
 
-Ensuite, allez dans votre composant `Todo.js` et ajoutez un gestionnaire `onChange` à votre élément `<input />` qui utilise une fonction anonyme pour appeler `props.toggleTaskCompleted()` avec un paramètre de `props.id`. L'élément `<input />` devrait désormais ressembler à&nbsp;:
+Ensuite, allez dans votre composant `Todo.js` et ajoutez un gestionnaire `onChange` à votre élément `<input />` qui utilise une fonction anonyme pour appeler `props.toggleTaskCompleted()` avec un paramètre de `props.id`. L'élément `<input />` doit désormais ressembler à&nbsp;:
 
 ```jsx
 <input
@@ -422,7 +422,7 @@ Ensuite, allez dans votre composant `Todo.js` et ajoutez un gestionnaire `onChan
 />
 ```
 
-Enregistrez tout, puis revenez à votre navigateur. Remarquez que notre première tâche (Manger) est cochée. Ouvrez votre console JavaScript, puis cliquez sur la case à cocher à côté de Manger. La case est décochée, comme prévu. Votre console JavaScript affichera alors quelque chose comme ceci&nbsp;:
+Enregistrez tout, puis revenez à votre navigateur. Remarquez que notre première tâche (Manger) est cochée. Ouvrez votre console JavaScript, puis cliquez sur la case à cocher à côté de Manger. La case est décochée, comme prévu. Votre console JavaScript affiche alors quelque chose comme ceci&nbsp;:
 
 ```text
 Object { id: "task-0", name: "Eat", completed: true }
@@ -434,7 +434,7 @@ La case est décochée dans le navigateur, mais notre console nous indique que l
 
 Revoyons notre fonction `toggleTaskCompleted()` dans `App.js`. Nous voulons qu'elle change la propriété `completed` uniquement pour la tâche qui a été activée, et qu'elle laisse toutes les autres inchangées. Pour ce faire, nous allons utiliser `map()` sur la liste des tâches et changer seulement celle qui a été complétée.
 
-Mettez à jour votre fonction `toggleTaskCompleted()` comme suit&,ns^::
+Mettez à jour votre fonction `toggleTaskCompleted()` comme suit&nbsp;:
 
 ```jsx
 function toggleTaskCompleted(id) {
@@ -452,17 +452,17 @@ function toggleTaskCompleted(id) {
 }
 ```
 
-Ici, nous définissons une constante `updatedTasks` qui correspond au tableau `tasks` original. Si la propriété `id` de la tâche correspond à l'identifiant fourni à la fonction via le paramètre `id`, nous utilisons [la syntaxe de décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) pour créer un nouvel objet, et basculer la propriété `completed` de cet objet avant de le retourner. Si elle ne correspond pas, nous retournons l'objet original.
+Ici, nous définissons une constante `updatedTasks` qui correspond au tableau `tasks` original. Si la propriété `id` de la tâche correspond à l'identifiant fourni à la fonction par le paramètre `id`, nous utilisons [la syntaxe de décomposition](/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax) pour créer un nouvel objet, et basculer la propriété `completed` de cet objet avant de le retourner. Si elle ne correspond pas, nous retournons l'objet original.
 
 Ensuite, nous appelons `setTasks()` avec ce nouveau tableau afin de mettre à jour notre état.
 
 ## Suppression d'une tâche
 
-La suppression d'une tâche suivra un schéma similaire à celui du changement d'état&nbsp;: nous devons définir une fonction pour mettre à jour notre état, puis passer cette fonction dans `<Todo />` en tant que prop et l'appeler quand le bon évènement se produit.
+La suppression d'une tâche suit un schéma similaire à celui du changement d'état&nbsp;: nous devons définir une fonction pour mettre à jour notre état, puis passer cette fonction dans `<Todo />` en tant que prop et l'appeler quand le bon évènement se produit.
 
 ### La fonction de rappel `deleteTask()`
 
-Ici, nous allons commencer par écrire une fonction `deleteTask()` dans votre composant `App`. Comme `toggleTaskCompleted()`, cette fonction prendra un paramètre `id`. Pour commencer, nous allons uniquement afficher cet identifiant dans la console. Ajoutez ce qui suit sous `toggleTaskCompleted()`&nbsp;:
+Ici, nous allons commencer par écrire une fonction `deleteTask()` dans votre composant `App`. Comme `toggleTaskCompleted()`, cette fonction prend un paramètre `id`. Pour commencer, nous allons uniquement afficher cet identifiant dans la console. Ajoutez ce qui suit sous `toggleTaskCompleted()`&nbsp;:
 
 ```jsx
 function deleteTask(id) {
@@ -498,7 +498,7 @@ Mettez à jour le bouton "Supprimer" dans `Todo.js`, comme ceci&nbsp;:
 </button>
 ```
 
-Maintenant, lorsque vous cliquez sur l'un des boutons «&nbsp;Supprimer&nbsp;» de l'application, la console de votre navigateur devrait enregistrer l'identifiant de la tâche concernée.
+Maintenant, lorsque vous cliquez sur l'un des boutons «&nbsp;Supprimer&nbsp;» de l'application, la console de votre navigateur doit enregistrer l'identifiant de la tâche concernée.
 
 ## Suppression des tâches de l'état et de l'interface utilisateur
 
@@ -515,10 +515,10 @@ function deleteTask(id) {
 }
 ```
 
-Essayez à nouveau votre application. Vous devriez maintenant pouvoir supprimer une tâche de votre application&nbsp;!
+Essayez à nouveau votre application. Vous devez maintenant pouvoir supprimer une tâche de votre application&nbsp;!
 
 ## Résumé
 
-Cet article était dense. Nous avons vu comment React gère les évènements et les états. Nous avons implémenté une fonctionnalité permettant d'ajouter et de supprimer des tâches, et de marquer des tâches comme étant terminées. Nous en avons presque terminé. Dans le prochain article, nous implémenterons une fonctionnalité pour modifier les tâches existantes, filtrer la liste des tâches entre toutes les tâches, les tâches terminées et les tâches incomplètes. Nous en profiterons pour aborder le rendu conditionnel de l'interface utilisateur.
+Cet article est dense. Nous avons vu comment React gère les évènements et les états. Nous avons implémenté une fonctionnalité permettant d'ajouter et de supprimer des tâches, et de marquer des tâches comme étant terminées. Nous en avons presque terminé. Dans le prochain article, nous implémentons une fonctionnalité pour modifier les tâches existantes, filtrer la liste des tâches entre toutes les tâches, les tâches terminées et les tâches incomplètes. Nous en profitons pour aborder le rendu conditionnel de l'interface utilisateur.
 
 {{PreviousMenuNext("Learn_web_development/Core/Frameworks_libraries/React_components","Learn_web_development/Core/Frameworks_libraries/React_interactivity_filtering_conditional_rendering", "Learn_web_development/Core/Frameworks_libraries")}}

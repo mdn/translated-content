@@ -3,7 +3,7 @@ title: "StorageManager: estimate() メソッド"
 short-title: estimate()
 slug: Web/API/StorageManager/estimate
 l10n:
-  sourceCommit: 9f7e7e9075e9f2b1937d2c8000f52a8ff76bff52
+  sourceCommit: d6469df1479efda0ce4bb908094c4d14e5dc526a
 ---
 
 {{securecontext_header}}{{APIRef("Storage")}} {{AvailableInWorkers}}
@@ -36,6 +36,9 @@ estimate()
 > [!NOTE]
 > これらは正確な数値ではありません。圧縮、重複排除セキュリティ上の理由による難読化などが行われるため、正確な値にはなりません。
 
+> [!NOTE]
+> Firefox では、`quota` は単一のオリジンの制限ではなく、同じ{{Glossary("site", "サイト")}}のすべてのオリジンで共有される制限であり、グループ制限と呼ばれます。{{domxref("StorageManager.persist()")}} によって永続的ストレージを許可されたオリジンはグループ制限の対象外になるため、その場合の `quota` はグローバルなストレージ制限になります。これらの制限の計算方法については、[ストレージのクォータと削除基準](/ja/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria#firefox)を参照してください。
+
 `quota` はオリジンごとに異なることに気づくかもしれません。この違いは次のような要因に基づきます。
 
 - ユーザーが訪れる頻度
@@ -44,7 +47,7 @@ estimate()
 
 ### 例外
 
-- `TypeError`
+- {{jsxref("TypeError")}}
   - : ローカルストレージのシェルフの取得に失敗した場合に発生します。例えば、現在のオリジンが不透明なオリジンである場合や、ユーザーがストレージを無効にしている場合などです。
 
 ## 例

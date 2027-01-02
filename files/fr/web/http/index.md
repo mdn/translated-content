@@ -59,21 +59,21 @@ Nous vous conseillons de commencer par les guides fondamentaux avant d'explorer 
   - : HTTP définit un ensemble d'en-têtes de message, à commencer par [`Accept`](/fr/docs/Web/HTTP/Reference/Headers/Accept), qui permet à un navigateur d'annoncer le format, la langue ou l'encodage préféré.
     Ce guide explique comment cette annonce fonctionne, comment le serveur réagit et comment il choisit la réponse la plus adaptée à une requête.
 - [Gestion des connexions dans HTTP/1.x](/fr/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x)
-  - : HTTP/1.1 est la première version à prendre en charge les connexions persistantes et le pipelining.
+  - : HTTP/1.1 est la première version à prendre en charge les connexions persistantes et la file d'attente des requêtes.
     Ce guide explique ces deux concepts, avec leurs avantages et inconvénients.
 - [Mécanisme de mise à niveau du protocole](/fr/docs/Web/HTTP/Guides/Protocol_upgrade_mechanism)
   - : HTTP/1.1 propose un mécanisme pour mettre à niveau une connexion déjà établie vers un autre protocole à l'aide de l'en-tête {{HTTPHeader("Upgrade")}}.
     Un client peut ainsi passer de HTTP/1.1 à HTTP/2, ou d'une connexion HTTP(S) à un [WebSocket](/fr/docs/Web/API/WebSocket) (`ws` / `wss`).
 - [Serveurs mandataires et tunnels](/fr/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling)
-  - : Un serveur mandataire (proxy) peut se trouver sur l'ordinateur de l'utilisateur·ice ou n'importe où entre l'ordinateur et le serveur de destination sur Internet.
-    Ce guide présente les bases des proxys et introduit quelques options de configuration.
+  - : Un serveur mandataire peut se trouver sur l'ordinateur de l'utilisateur·ice ou n'importe où entre l'ordinateur et le serveur de destination sur Internet.
+    Ce guide présente les bases des mandataires et introduit quelques options de configuration.
 - [Indications client HTTP](/fr/docs/Web/HTTP/Guides/Client_hints)
   - : Les indications client (<i lang="en">Client Hints</i> en anglais) sont un ensemble d'en-têtes de réponse qu'un serveur peut utiliser pour demander de façon proactive des informations au client sur l'appareil, le réseau, l'utilisateur·ice et les préférences propres à l'agent utilisateur.
     Le serveur détermine alors quelles ressources envoyer, selon les informations que le client choisit de fournir.
 - [Journalisation des erreurs réseau](/fr/docs/Web/HTTP/Guides/Network_Error_Logging) {{Experimental_Inline}}
-  - : La journalisation des erreurs réseau (<i lang="en">Network Error Logging</i> en anglais) est un mécanisme configurable via l'en-tête de réponse `NEL`.
+  - : La journalisation des erreurs réseau (<i lang="en">Network Error Logging</i> en anglais) est un mécanisme configurable par l'en-tête de réponse `NEL`.
     Cet en-tête expérimental permet aux sites et applications de recevoir des rapports sur les échecs (ou les succès) de récupération réseau depuis les navigateurs compatibles.
-- [Détection du navigateur via l'agent utilisateur](/fr/docs/Web/HTTP/Guides/Browser_detection_using_the_user_agent)
+- [Détection du navigateur par l'agent utilisateur](/fr/docs/Web/HTTP/Guides/Browser_detection_using_the_user_agent)
   - : Il est très rarement pertinent d'utiliser la détection de l'agent utilisateur pour identifier un navigateur, mais certains cas limites l'exigent.
     Ce guide explique comment procéder aussi correctement que possible lorsque cela s'avère nécessaire, en insistant sur les précautions à prendre avant d'adopter cette approche.
 
@@ -109,11 +109,11 @@ Outils utiles pour comprendre et déboguer HTTP.
 - [Les outils de développement de Firefox](https://firefox-source-docs.mozilla.org/devtools-user/index.html)
   - : [Moniteur réseau](https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/index.html)
 - [Mozilla Observatory](/fr/observatory)
-  - : Un projet conçu pour aider les développeuses et développeurs, les administratrices et administrateurs système ainsi que les professionnels de la sécurité à configurer leur site de manière sûre et sécurisée.
+  - : Un projet conçu pour aider les développeur·euse·s, les administrateur·ice·s système ainsi que les professionnels de la sécurité à configurer leur site de manière sûre et sécurisée.
 - [RedBot](https://redbot.org/)
   - : Des outils pour vérifier vos en-têtes liés à la gestion du cache.
 - [nghttp2 <sup>(angl.)</sup>](https://github.com/nghttp2/nghttp2)
-  - : Implémentation en C d'un client, serveur et proxy HTTP/2, avec des outils de test de charge, de mesure de performance, ainsi qu'un encodeur et décodeur HPACK.
+  - : Implémentation en C d'un client, serveur et mandataire HTTP/2, avec des outils de test de charge, de mesure de performance, ainsi qu'un encodeur et décodeur HPACK.
 - [curl <sup>(angl.)</sup>](https://github.com/curl/curl)
   - : Outil en ligne de commande pour transférer des données selon la syntaxe d'une URL.
     Prend en charge HTTP, HTTPS, WS, WSS, ainsi que de nombreux autres protocoles.

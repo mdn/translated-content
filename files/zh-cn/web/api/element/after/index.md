@@ -1,28 +1,36 @@
 ---
-title: Element.after()
+title: Element：after() 方法
+short-title: after()
 slug: Web/API/Element/after
+l10n:
+  sourceCommit: 83abbf83add0cd101b13f747bf52da0ff4b51bf8
 ---
 
 {{APIRef("DOM")}}
 
-**`Element.after()`** 方法会在其父节点的子节点列表中插入一些 {{domxref("Node")}} 或 {{jsxref("String")}} 对象。插入位置为该节点之后。{{jsxref("String")}} 对象会被以 {{domxref("Text")}} 的形式插入。
+{{domxref("Element")}} 接口的 **`after()`** 方法会在 `Element` 父节点的子节点列表中插入一组 {{domxref("Node")}} 对象或字符串。插入位置为该节点之后。字符串会以 {{domxref("Text")}} 节点的形式插入。如果 {{domxref("Node.parentNode", "parentNode")}} 为 `null`，则无事发生。
 
 ## 语法
 
 ```js-nolint
-after(node1)
-after(node1, node2)
-after(node1, node2, /* … ,*/ nodeN)
+after(param1)
+after(param1, param2)
+after(param1, param2, /* …, */ paramN)
 ```
 
 ### 参数
 
-- `node1`, …, `nodeN`
-  - : 一组准备插入的 {{domxref("Node")}} 或字符串。
+- `param1`、…、`paramN`
+  - : 一组准备插入的 {{domxref("Node")}} 对象或字符串。
+
+### 返回值
+
+无（{{jsxref("undefined")}}）。
 
 ### 异常
 
-- {{domxref("HierarchyRequestError")}}: 在某些不正确的层级结构进行了插入操作。
+- `HierarchyRequestError` {{DOMxRef("DOMException")}}
+  - : 当无法将节点插入到层次结构中的指定位置时抛出此异常。
 
 ## 示例
 
@@ -43,28 +51,28 @@ console.log(container.outerHTML);
 ### 插入文本
 
 ```js
-let container = document.createElement("div");
-let p = document.createElement("p");
+const container = document.createElement("div");
+const p = document.createElement("p");
 container.appendChild(p);
 
-p.after("Text");
+p.after("文本");
 
 console.log(container.outerHTML);
-// "<div><p></p>Text</div>"
+// "<div><p></p>文本</div>"
 ```
 
 ### 同时插入元素和文本
 
 ```js
-let container = document.createElement("div");
-let p = document.createElement("p");
+const container = document.createElement("div");
+const p = document.createElement("p");
 container.appendChild(p);
-let span = document.createElement("span");
+const span = document.createElement("span");
 
-p.after(span, "Text");
+p.after(span, "文本");
 
 console.log(container.outerHTML);
-// "<div><p></p><span></span>Text</div>"
+// "<div><p></p><span></span>文本</div>"
 ```
 
 ## 规范
@@ -79,6 +87,8 @@ console.log(container.outerHTML);
 
 - {{domxref("Element.before()")}}
 - {{domxref("Element.append()")}}
-- {{domxref("Node.appendChild()")}}
 - {{domxref("Element.insertAdjacentElement()")}}
+- {{domxref("CharacterData.after()")}}
+- {{domxref("DocumentType.after()")}}
+- {{domxref("Node.appendChild()")}}
 - {{domxref("NodeList")}}

@@ -210,7 +210,7 @@ Vous pouvez ajouter une favicon à votre page en&nbsp;:
    ```
 
 > [!NOTE]
-> Dans cet exemple, le chemin vers le fichier de la favicon commence par `/`, ce qui signifie «&nbsp;chercher le fichier dans le répertoire racine de votre site&nbsp;». Cela peut se trouver à un endroit différent dans le code source, selon le système que vous utilisez pour créer votre site&nbsp;: les cadriciels web réservent généralement un dossier spécial pour les fichiers à la racine du site, comme `static` ou `public`.
+> Dans cet exemple, le chemin vers le fichier de la favicon commence par `/`, ce qui signifie «&nbsp;chercher le fichier dans le répertoire racine de votre site&nbsp;». Cela peut se trouver à un endroit différent dans le code source, selon le système que vous utilisez pour créer votre site&nbsp;: les cadriciels (<i lang="en">fameworks</i> en anglais) web réservent généralement un dossier spécial pour les fichiers à la racine du site, comme `static` ou `public`.
 >
 > Ne vous inquiétez pas trop des subtilités des chemins de fichiers pour l'instant&nbsp;; vous en apprendrez plus à ce sujet plus tard (consultez [Introduction rapide aux URL et aux chemins](/fr/docs/Learn_web_development/Core/Structuring_content/Creating_links#une_brève_présentation_des_url_et_des_chemins) si vous êtes curieux·se).
 >

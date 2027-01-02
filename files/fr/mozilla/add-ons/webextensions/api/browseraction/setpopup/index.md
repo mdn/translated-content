@@ -3,7 +3,7 @@ title: browserAction.setPopup()
 slug: Mozilla/Add-ons/WebExtensions/API/browserAction/setPopup
 ---
 
-Définit le document HTML qui sera ouvert en tant que popup lorsque l'utilisateur clique sur l'icône de l'action du navigateur. Les onglets sans popup spécifique hériteront de la popup globale, qui par défaut est la [`default_popup`](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) spécifiée dans le manifest.
+Définit le document HTML qui est ouvert en tant que fenêtre intrusive (<i lang="en">popup</i> en anglais) lorsque l'utilisateur clique sur l'icône de l'action du navigateur. Les onglets sans fenêtre intrusive spécifique hériteront de la fenêtre intrusive globale, qui par défaut est la [`default_popup`](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) définie dans le manifest.
 
 ## Syntaxe
 
@@ -16,34 +16,34 @@ browser.browserAction.setPopup(
 ### Paramètres
 
 - `details`
-  - : `object`.
-    - `tabId`{{optional_inline}}
+  - : `object`
+    - `tabId` {{Optional_Inline}}
       - : `integer`. Définit la fenêtre contextuelle uniquement pour un onglet spécifique. La fenêtre contextuelle est réinitialisée lorsque l'utilisateur navigue dans cet onglet vers une nouvelle page.
-    - `windowId`{{optional_inline}}
-      - : `integer`. Définit le popup uniquement pour la fenêtre spécifiée.
+    - `windowId` {{Optional_Inline}}
+      - : `integer`. Définit la fenêtre intrusive uniquement pour la fenêtre définie.
     - `popup`
-      - : `string` ou `null`. Le fichier HTML à afficher dans un popup, spécifié comme URL.
+      - : `string` ou `null`. Le fichier HTML à afficher dans une fenêtre intrusive, défini comme URL.
 
         Ceci peut pointer vers un fichier empaqueté dans l'extension (par exemple, créé à l'aide de {{WebExtAPIRef("extension.getURL")}}), ou un document distant (par exemple `https://example.org/`).
 
-        Si une chaîne vide (`""`) est passée ici, le popup est désactivé, et l'extension recevra les événements {{WebExtAPIRef("browserAction.onClicked")}}.
+        Si une chaîne de caractères vide (`""`) est passée ici, la fenêtre intrusive est désactivée, et l'extension recevra les évènements {{WebExtAPIRef("browserAction.onClicked")}}.
 
         Si le `popup` est `null`:
 
-        Si `tabId` est spécifié, supprime la fenêtre popup spécifique à l'onglet afin que l'onglet hérite de la fenêtre popup globale..
+        Si `tabId` est défini, supprime la fenêtre intrusive spécifique à l'onglet afin que l'onglet hérite de la fenêtre intrusive globale.
 
-        Si `windowId` est spécifié, supprime le popup spécifique à la fenêtre afin que la fenêtre hérite du popup global.
+        Si `windowId` est défini, supprime la fenêtre intrusive spécifique à la fenêtre afin que la fenêtre hérite de la fenêtre intrusive globale.
 
-        Sinon, la fenêtre contextuelle globale revient à la valeur par défaut.
+        Sinon, la fenêtre intrusive globale revient à la valeur par défaut.
 
 <!---->
 
-- Si `windowId` et `tabId` sont tous les deux fournis, la fonction échoue et le popup n'est pas défini.
-- Si `windowId` et `tabId` sont tous les deux omis, la fenêtre contextuelle globale est définie.
+- Si `windowId` et `tabId` sont tous les deux fournis, la fonction échoue et la fenêtre intrusive n'est pas définie.
+- Si `windowId` et `tabId` sont tous les deux omis, la fenêtre intrusive globale est définie.
 
 ## Exemples
 
-Ce code ajoute une paire d'éléments de menu contextuel que vous pouvez utiliser pour basculer entre deux fenêtres contextuelles. Notez que vous aurez besoin de la [permission](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) "contextMenus" définie dans le manifest de l'extension pour créer des éléments du menu contextuel.
+Ce code ajoute une paire d'éléments de menu contextuel que vous pouvez utiliser pour basculer entre deux fenêtres contextuelles. Notez que vous avez besoin de la [permission](/fr/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) "contextMenus" définie dans le manifest de l'extension pour créer des éléments du menu contextuel.
 
 ```js
 function onCreated() {

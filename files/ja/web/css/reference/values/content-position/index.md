@@ -1,11 +1,12 @@
 ---
-title: <content-position>
+title: "`<content-position>` データ型"
+short-title: <content-position>
 slug: Web/CSS/Reference/Values/content-position
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-The **`<content-position>`** は{{glossary("enumerated", "列挙型")}}の値型で、{{cssxref("justify-content")}} および {{cssxref("align-content")}} プロパティ、それに {{cssxref("place-content")}} 一括指定で使用され、ボックスのコンテンツをそれ自身の中に配置するために使用されます。
+**`<content-position>`** は{{glossary("enumerated", "列挙型")}}の値型で、{{cssxref("justify-content")}} および {{cssxref("align-content")}} プロパティと {{cssxref("place-content")}} 一括指定プロパティで使用され、ボックスのコンテンツをボックス内に配置します。
 
 ## 構文
 
@@ -15,21 +16,21 @@ The **`<content-position>`** は{{glossary("enumerated", "列挙型")}}の値型
 
 ## 値
 
-`<content-distribution>` 列挙型の値型は以下のキーワードのいずれかを使用して指定します。
+`<content-position>` 列挙型の値型は、以下のキーワードのいずれかで指定します。
 
 - `center`
   - : {{glossary("alignment subject", "配置対象物")}}を{{glossary("alignment container", "配置コンテナー")}}内で中央揃えします。
 - `start`
-  - : 配置対象物を配置コンテナーの先頭の端に寄せて配置します。
+  - : 配置対象物を配置コンテナーの先頭端にぴったりと揃えます。
 - `end`
-  - : 配置対象物を配置コンテナーの末尾の端に寄せて配置します。
+  - : 配置対象物を配置コンテナーの末尾端にぴったりと揃えます。
 - `flex-start`
   - : フレックスレイアウトでは、配置対象物を、フレックスコンテナーの主軸の先頭側 (main-start) または交差軸の先頭側 (cross-start) の適切な方に対応する配置コンテナーの端に寄せて配置します。フレックスレイアウト以外のレイアウトモードでは、`start` と同一です。
 - `flex-end`
   - : フレックスレイアウトでは、配置対象物を、フレックスコンテナーの主軸の末尾側 (main-end) または交差軸の末尾側 (cross-end) の適切な方に対応する配置コンテナーの端に寄せて配置します。フレックスレイアウト以外のレイアウトモードでは、`end` と同一です。
 
 > [!NOTE]
-> `left` および `right` キーワードは、`<content-position>` から除外されています。これらは `justify-*` プロパティ ({{cssxref("justify-content")}}, {{cssxref("justify-self")}}, {{cssxref("justify-items")}}) の有効な位置の配置値であるものの、`align-*` プロパティ ({{cssxref("align-content")}}, {{cssxref("align-self")}}, {{cssxref("align-items")}}) では使用が許可されていないためです。代わりに、これらは `justify-*` プロパティの文法に明示的に含まれています。
+> `left` および `right` キーワードは、`<content-position>` から除外されています。これらは `justify-*` プロパティ ({{cssxref("justify-content")}}, {{cssxref("justify-self")}}, {{cssxref("justify-items")}}) では有効な位置の配置値ですが、`align-*` プロパティ ({{cssxref("align-content")}}, {{cssxref("align-self")}}, {{cssxref("align-items")}}) では使用できないためです。代わりに、これらは `justify-*` プロパティの文法に明示的に含まれています。
 
 ## 仕様書
 

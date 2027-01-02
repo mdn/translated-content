@@ -3,7 +3,7 @@ title: Symbol.toStringTag
 short-title: toStringTag
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 160cbdef0fae0bd8361757d46bf916fdfbc9fd97
 ---
 
 **`Symbol.toStringTag`** は静的データプロパティで、[ウェルノウンシンボル](/ja/docs/Web/JavaScript/Reference/Global_Objects/Symbol#ウェルノウンシンボル)の `Symbol.toStringTag` を表します。{{jsxref("Object.prototype.toString()")}} は `this` に対して、このオブジェクトの型を表す文字列を持つプロパティを、このシンボルで探します。
@@ -45,7 +45,7 @@ Object.prototype.toString.call(null); // "[object Null]"
 
 ### 組み込み toStringTag シンボル
 
-ほとんどの組み込みオブジェクトは、独自の `[Symbol.toStringTag]` プロパティを提供 しています。ほとんどの組み込みオブジェクト `[Symbol.toStringTag]` プロパティは書き込み不可、列挙不可、構成可能です。例外は {{jsxref("Iterator")}} で、互換性の理由から書き込み可能です。
+ほとんどの組み込みオブジェクトは、独自の `[Symbol.toStringTag]` プロパティを提供しています。ほとんどの組み込みオブジェクトの `[Symbol.toStringTag]` プロパティは書き込み不可、列挙不可、構成可能です。例外は {{jsxref("Iterator")}} で、互換性の理由から getter-setter ペアです。
 
 {{jsxref("Promise")}} のようなコンストラクターオブジェクトでは、コンストラクターのすべてのインスタンスが `[Symbol.toStringTag]` を継承し、文字列化できるように、プロパティは `Constructor.prototype` にインストールされます。{{jsxref("Math")}} や {{jsxref("JSON")}} のようなコンストラクター以外のオブジェクトの場合、プロパティは静的プロパティとしてインストールされ、名前空間オブジェクト自体が文字列化できるようになります。コンストラクターが独自の `toString` メソッドを提供することもあります（例えば、{{jsxref("Intl.Locale")}}）。この場合、 `[Symbol.toStringTag]` プロパティは、明示的に `Object.prototype.toString` を呼び出した場合にのみ使用されます。
 
@@ -98,5 +98,5 @@ test[Symbol.toStringTag]; // "HTMLButtonElement"
 
 ## 関連情報
 
-- [`Symbol.toStringTag` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-symbol)
+- [`Symbol.toStringTag` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/symbol)
 - {{jsxref("Object.prototype.toString()")}}

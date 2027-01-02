@@ -2,7 +2,7 @@
 title: ウェブでのモジュールの使用
 slug: Web/JavaScript/Guide/Modules/Modules_on_the_web
 l10n:
-  sourceCommit: 696a0436bb4dd20eb4d30ac3f1d4fc5140d1eee9
+  sourceCommit: 3702ec507a67c8b50368a86719809ad06890ae92
 ---
 
 このページでは、JavaScript モジュールがウェブプラットフォームにどのように統合されているかを説明します。ここで扱う機能はコア言語ではなく HTML 仕様などのウェブ仕様で定義されており、通常はウェブページにのみ関係します。他の環境向けにモジュールを記述する場合は、代わりに [JavaScript モジュール](/ja/docs/Web/JavaScript/Guide/Modules)と[プラットフォームをまたぐモジュール](/ja/docs/Web/JavaScript/Guide/Modules/Modules_across_platforms)のガイドを参照してください。
@@ -183,7 +183,7 @@ if (HTMLScriptElement.supports?.("importmap")) {
 }
 ```
 
-ここでは値に相対 URL を使用しています。これは文書のベース URL を基準に解決されるため、`https://example.com/welcome/shapes/square.js` と記述した場合と同じです。この `<script>` 要素が `https://example.com/welcome/` のページに含まれている場合は、値は代わりに `https://example.com/welcome/shapes/square.js` と同じになります。
+ここでは値に相対 URL を使用しています。これは文書のベース URL を基準に解決されるため、`https://example.com/shapes/square.js` と記述した場合と同じです。この `<script>` 要素が `https://example.com/welcome/` のページに含まれている場合は、値は代わりに `https://example.com/welcome/shapes/square.js` と同じになります。
 
 指定子の解決処理が次のような指定子に遭遇すると、
 
@@ -248,7 +248,7 @@ import { name as squareNameFour } from "shapes/";
 
 #### 文字列照合と接頭辞照合の併用
 
-Node.js では、[`main`](https://docs.npmjs.com/cli/configuring-npm/package-json#main)<sup>(英語)</sup> ファイルを読み込むパッケージ自体をインポートするか、（`package.json` に [`exports`](https://docs.npmjs.com/cli/configuring-npm/package-json#exports)<sup>(英語)</sup> フィールドがない場合は）パッケージ内のファイルをインポートできます。
+Node.js では、[`main`](https://docs.npmjs.com/cli/configuring-npm/package-json/#main)<sup>(英語)</sup> ファイルを読み込むパッケージ自体をインポートするか、（`package.json` に [`exports`](https://docs.npmjs.com/cli/configuring-npm/package-json/#exports)<sup>(英語)</sup> フィールドがない場合は）パッケージ内のファイルをインポートできます。
 
 ```js
 import _ from "lodash";

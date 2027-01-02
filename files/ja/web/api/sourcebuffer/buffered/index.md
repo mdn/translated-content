@@ -1,11 +1,12 @@
 ---
-title: SourceBuffer.buffered
+title: "SourceBuffer: buffered プロパティ"
+short-title: buffered
 slug: Web/API/SourceBuffer/buffered
 l10n:
-  sourceCommit: e0e09b1df51489867f2e74c18586d168ba5e00d1
+  sourceCommit: 1573959d78591b4079500af13019f901faaaca02
 ---
 
-{{APIRef("Media Source Extensions")}}
+{{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
 **`buffered`** は {{domxref("SourceBuffer")}} インターフェイスの読み取り専用プロパティで、`SourceBuffer` に現在バッファーされている時間範囲を正規化された {{domxref("TimeRanges")}} オブジェクトとして返します。
 

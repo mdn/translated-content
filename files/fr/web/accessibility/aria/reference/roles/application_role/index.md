@@ -3,7 +3,7 @@ title: "ARIA : rôle application"
 short-title: application
 slug: Web/Accessibility/ARIA/Reference/Roles/application_role
 l10n:
-  sourceCommit: a8b25483994fa47cf949b432ddf34a6bce2ddb2e
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Le rôle `application` indique aux technologies d'assistance qu'un élément _et tous ses enfants_ doivent être traités comme une application de bureau, et qu'aucune technique d'interprétation HTML traditionnelle ne doit être utilisée. Ce rôle ne doit être utilisé que pour définir des applications web très dynamiques et proches d'une application de bureau. La plupart des applications web mobiles et de bureau _ne sont pas_ considérées comme des applications dans ce contexte.
@@ -16,7 +16,7 @@ En définissant le rôle `application`, cela indique que cet élément `div` et 
 
 ## Description
 
-Le rôle `application` [de structure de document](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#1._rôles_dans_la_structure_des_documents), indique aux technologies d'assistance que cette partie du contenu web contient des éléments qui ne se conforment à aucun autre élément HTML connu ni à aucun composant WAI-ARIA. Toute interprétation spéciale des structures HTML et des widgets doit être suspendue, et le contrôle doit être entièrement remis au navigateur et à l'application web pour gérer l'interaction par la souris, le clavier ou le toucher.
+Le rôle `application` [de structure de document](/fr/docs/Web/Accessibility/ARIA/Reference/Roles#1._rôles_dans_la_structure_des_documents), indique aux technologies d'assistance que cette partie du contenu web contient des éléments qui ne se conforment à aucun autre élément HTML connu ni à aucun composant WAI-ARIA. Toute interprétation spéciale des structures HTML et des composants doit être suspendue, et le contrôle doit être entièrement remis au navigateur et à l'application web pour gérer l'interaction par la souris, le clavier ou le toucher.
 
 Dans ce mode, l'auteur·ice du site est entièrement responsable de la gestion de toutes les saisies clavier, de la gestion de la sélection et des autres interactions, et ne peut pas supposer que les technologies d'assistance effectuent un traitement de leur côté.
 
@@ -71,6 +71,16 @@ Les touches <kbd>Tab</kbd>, <kbd>Espace</kbd> et <kbd>Entrée</kbd>, ainsi que <
 > [!NOTE]
 > Le rôle `application` n'a pas de composant HTML associé et est donc totalement libre. L'auteur·ice de l'application doit assumer l'entière responsabilité d'éviter que les utilisateur·ice·s restent bloqués dans un piège de sélection à l'intérieur d'un élément dont ils ne peuvent pas sortir. Tous les aspects de l'interaction, y compris le retour au contenu web normal dans d'autres parties de la page, doivent être gérés. À utiliser avec discernement et prudence, et pensez à tester&nbsp;!
 
+## Ordre de précédence
+
+Appliquer le rôle `application` fait que cet élément et tous ses descendants sont traités comme du contenu applicatif, et non comme du contenu web. Tout mécanisme de lecture que les technologies d'assistance peuvent avoir pour le contenu web ne s'applique pas.
+
+## Problèmes d'accessibilité
+
+Une utilisation incorrecte du rôle `application` peut retirer involontairement l'accès à certaines informations d'une page web, soyez donc très attentif à son usage. Réfléchissez bien à si vous en avez réellement besoin et si vous ne pouvez pas simplement utiliser un ensemble d'autres composants connus pour accomplir la même tâche.
+
+Si utilisé, le rôle application doit être ajouté au conteneur commun le plus bas possible, et non sur l'élément `<body>`, par exemple. Assurez-vous également de tester ce que vous avez écrit avec des technologies d'assistance, pour vérifier que cela fonctionne comme prévu.
+
 ## Exemples
 
 Quelques applications web notables qui utilisent ou ont utilisé correctement le rôle application sont&nbsp;:
@@ -79,19 +89,9 @@ Quelques applications web notables qui utilisent ou ont utilisé correctement le
 - Les éditeurs web WYSIWYG CKEditor et TinyMCE, comme celui utilisé sur le Mozilla Developer Network
 - Certaines parties de Gmail
 
-## Problèmes d'accessibilité
-
-Une utilisation incorrecte du rôle `application` peut retirer involontairement l'accès à certaines informations d'une page web, soyez donc très attentif à son usage. Réfléchissez bien à si vous en avez réellement besoin et si vous ne pouvez pas simplement utiliser un ensemble d'autres widgets connus pour accomplir la même tâche.
-
-Si utilisé, le rôle application doit être ajouté au conteneur commun le plus bas possible, et non sur l'élément `<body>`, par exemple. Assurez-vous également de tester ce que vous avez écrit avec des technologies d'assistance, pour vérifier que cela fonctionne comme prévu.
-
 ## Spécifications
 
 {{Specifications}}
-
-## Ordre de priorité
-
-Appliquer le rôle `application` fait que cet élément et tous ses descendants sont traités comme du contenu applicatif, et non comme du contenu web. Tout mécanisme de lecture que les technologies d'assistance pourraient avoir pour le contenu web ne s'applique pas.
 
 ## Voir aussi
 

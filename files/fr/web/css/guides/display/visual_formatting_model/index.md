@@ -258,6 +258,6 @@ Une boîte de bloc est une boîte de niveau bloc qui est également un conteneur
 - [Modèle de boîte](/fr/docs/Web/CSS/Guides/Box_model/Introduction)
 - [Modes de disposition](/fr/docs/Glossary/Layout_mode)
 - [Effondrement des marges](/fr/docs/Web/CSS/Guides/Box_model/Margin_collapsing)
-- L'entrée de glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
+- L'entrée du glossaire {{Glossary("Replaced elements", "Éléments remplacés")}}
 - L'interface {{DOMxRef("VisualViewport")}}
-- L'entrée de glossaire {{Glossary("Scroll container", "Conteneur de défilement")}}
+- L'entrée du glossaire {{Glossary("Scroll container", "Conteneur de défilement")}}

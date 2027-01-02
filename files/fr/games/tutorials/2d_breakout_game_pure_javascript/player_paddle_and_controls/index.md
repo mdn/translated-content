@@ -113,7 +113,7 @@ La raquette est maintenant positionnée exactement là où nous le voulons. Main
 ## Ajouter la physique
 
 > [!NOTE]
-> Nous allons plus vite ici que dans le reste du tutoriel, car cette partie est exactement ce qu'un cadriciel comme [Phaser](/fr/docs/Games/Tutorials/2D_breakout_game_Phaser/Player_paddle_and_controls) fait pour nous. En général, vous n'implémentez pas la physique et vous avez juste besoin d'enregistrer la raquette comme un élément de collision.
+> Nous allons plus vite ici que dans le reste du tutoriel, car cette partie est exactement ce qu'un cadriciel (<i lang="en">famework</i> en anglais) comme [Phaser](/fr/docs/Games/Tutorials/2D_breakout_game_Phaser/Player_paddle_and_controls) fait pour nous. En général, vous n'implémentez pas la physique et vous avez juste besoin d'enregistrer la raquette comme un élément de collision.
 
 Contrairement aux murs, la raquette est un rectangle fini, donc elle peut être touchée par les quatre bords (ou même sur le coin) et — dans très rare cas, si la balle est assez rapide — peut même être traversée. Au lieu de vérifier le chevauchement après avoir déplacé la balle, nous allons implémenter la _détection continue des collisions_, qui calcule le premier instant où elle entre en contact avec la surface entre les images, afin de ne jamais perdre d'information sur quelle surface est touchée en premier.
 

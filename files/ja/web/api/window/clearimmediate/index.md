@@ -3,7 +3,7 @@ title: "Window: clearImmediate() メソッド"
 short-title: clearImmediate()
 slug: Web/API/Window/clearImmediate
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 {{APIRef("HTML DOM")}} {{non-standard_header}}
@@ -48,5 +48,5 @@ document.getElementById("button").addEventListener(() => {
 
 ## 関連情報
 
-- [Polyfill of `clearImmediate` in `core-js`](https://github.com/zloirock/core-js#setimmediate)
+- [`clearImmediate` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/set-immediate)
 - {{DOMxRef("Window.setImmediate()")}}

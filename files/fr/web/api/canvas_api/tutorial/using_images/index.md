@@ -10,7 +10,7 @@ Jusqu'à présent, nous avons créé nos propres [formes](/fr/docs/Web/API/Canva
 L'importation d'images dans un canevas se déroule en deux étapes :
 
 1. L'obtention d'une référence à un objet [`HTMLImageElement`](/fr/docs/Web/API/HTMLImageElement) ou à un autre élément canvas en tant que source. Il est également possible d'utiliser des images en fournissant une URL.
-2. Le dessin de l'image à l'aide de la fonction `drawImage()` .
+2. Le dessin de l'image à l'aide de la fonction `drawImage()`.
 
 Voyons comment faire.
 
@@ -41,7 +41,7 @@ Nous pouvons obtenir une référence aux images sur la même page que le canevas
 
 ### Utilisation d'images d'un autre domaine
 
-En utilisant l'attribut [`crossorigin`](/fr/docs/Web/HTML/Reference/Elements/img#crossorigin) d'un élément [`<img>`](/fr/docs/Web/HTML/Reference/Elements/img) (reflété par la propriété [`HTMLImageElement.crossOrigin`](/fr/docs/Web/API/HTMLImageElement/crossOrigin)), vous pouvez demander la permission de charger une image d'un autre domaine pour l'utiliser dans votre appel à `drawImage()`. Si le domaine d'hébergement permet un accès interdomaine à l'image, l'image peut être utilisée dans votre canevas sans l'altérer; sinon utiliser l'image va [corrompre le canevas](/fr/docs/Web/HTML/How_to/CORS_enabled_image#what_is_a_.22tainted.22_canvas.3f).
+En utilisant l'attribut [`crossorigin`](/fr/docs/Web/HTML/Reference/Elements/img#crossorigin) d'un élément [`<img>`](/fr/docs/Web/HTML/Reference/Elements/img) (reflété par la propriété [`HTMLImageElement.crossOrigin`](/fr/docs/Web/API/HTMLImageElement/crossOrigin)), vous pouvez demander la permission de charger une image d'un autre domaine pour l'utiliser dans votre appel à `drawImage()`. Si le domaine d'hébergement permet un accès interdomaine à l'image, l'image peut être utilisée dans votre canevas sans l'altérer; sinon utiliser l'image va [corrompre le canevas](/fr/docs/Web/HTML/How_to/CORS_enabled_image#canevas_corrompu_et_sécurité).
 
 ### Utilisation d'autres éléments canvas
 
@@ -76,7 +76,7 @@ img.src = "myImage.png"; // définit le chemin de la source
 
 Si vous n'utilisez qu'une image externe, cela peut être une bonne approche, mais une fois que vous avez besoin de gérer plus d'une image, vous devrez recourir à quelque chose de plus astucieux. Nous ne verrons pas les stratégies de préchargement dans ce tutoriel, toutefois, gardez à l'esprit l'éventuelle nécessité de ces techniques.
 
-### Intégration d'une image via une URL de données
+### Intégration d'une image avec une URL de données
 
 Un autre moyen possible d'inclure des images consiste à utiliser les [URL de données (`data: url`)](/fr/docs/Web/URI/Reference/Schemes/data). Les URL de données vous permettent de définir complètement une image en tant que chaîne de caractères codée en Base64 directement dans votre code.
 
@@ -244,7 +244,7 @@ function draw() {
 }
 ```
 
-Nous avons pris une approche différente pour charger les images cette fois. Au lieu de les charger en créant de nouveaux objets [`HTMLImageElement`](/fr/docs/Web/API/HTMLImageElement), nous les avons incluses comme balises [`<img>`](/fr/docs/Web/HTML/Reference/Elements/img) directement dans notre source HTML et avons récupéré les images depuis ceux-ci. Les images sont masquées via la propriété CSS [`display`](/fr/docs/Web/CSS/Reference/Properties/display) qui vaut `none`.
+Nous avons pris une approche différente pour charger les images cette fois. Au lieu de les charger en créant de nouveaux objets [`HTMLImageElement`](/fr/docs/Web/API/HTMLImageElement), nous les avons incluses comme balises [`<img>`](/fr/docs/Web/HTML/Reference/Elements/img) directement dans notre source HTML et avons récupéré les images depuis ceux-ci. Les images sont masquées par la propriété CSS [`display`](/fr/docs/Web/CSS/Reference/Properties/display) qui vaut `none`.
 
 {{EmbedLiveSample("Exemple_encadrer_une_image", 160, 160, "canvas_drawimage2.jpg")}}
 

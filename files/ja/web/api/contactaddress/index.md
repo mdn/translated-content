@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 164d2b6e6c9ce32fcb8ad19436fe44766cb5c3eb
 ---
 
-{{securecontext_header}}{{APIRef("")}}{{SeeCompatTable}}
+{{securecontext_header}}{{APIRef("Contact Picker API")}}{{SeeCompatTable}}
 
 **`ContactAddress`** は{{domxref('contact_picker_api','連絡先ピッカー API','','true')}} のインターフェイスで、物理的な住所を表します。 このインターフェイスのインスタンスは、 {{domxref("ContactsManager.getProperties()")}} が返すオブジェクトの `address` プロパティから取得されます。
 

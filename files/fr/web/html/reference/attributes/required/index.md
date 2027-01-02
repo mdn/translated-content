@@ -27,7 +27,7 @@ Comme un champ en lecture seule ne peut pas être modifié, `required` n'a aucun
 
 ### Utilisabilité
 
-Lorsque vous incluez l'attribut `required`, fournissez une indication visible près du contrôle informant l'utilisateur·ice que {{HTMLElement("input")}}, {{HTMLElement("select")}} ou {{HTMLElement("textarea")}} est requis. De plus, ciblez les contrôles de formulaire requis avec la pseudo-classe {{CSSxRef(":required")}}, en les stylisant de manière à indiquer qu'ils sont requis. Cela améliore l'utilisabilité pour les utilisateur·ice·s voyants. La technologie d'assistance doit informer l'utilisateur·ice que le contrôle de formulaire est obligatoire en fonction de l'attribut required, mais ajouter `aria-required="true"` ne nuit pas, au cas où la combinaison navigateur / lecteur d'écran ne prend pas encore en charge `required`.
+Lorsque vous incluez l'attribut `required`, fournissez une indication visible près du contrôle informant l'utilisateur·ice que {{HTMLElement("input")}}, {{HTMLElement("select")}} ou {{HTMLElement("textarea")}} est requis. De plus, ciblez les contrôles de formulaire requis avec la pseudo-classe {{CSSxRef(":required")}}, en les mettant en forme de manière à indiquer qu'ils sont requis. Cela améliore l'utilisabilité pour les utilisateur·ice·s voyants. La technologie d'assistance doit informer l'utilisateur·ice que le contrôle de formulaire est obligatoire en fonction de l'attribut required, mais ajouter `aria-required="true"` ne nuit pas, au cas où la combinaison navigateur / lecteur d'écran ne prend pas encore en charge `required`.
 
 ### Validation des contraintes
 

@@ -3,10 +3,10 @@ title: "ServiceWorkerContainer: message イベント"
 short-title: message
 slug: Web/API/ServiceWorkerContainer/message_event
 l10n:
-  sourceCommit: 89c435da452257b944b403cc9e45036fcb22590e
+  sourceCommit: 5019c0ab87d0e75a5505c0d12aac1e135e1877d7
 ---
 
-{{APIRef("Service Workers API")}}{{SecureContext_Header}}
+{{APIRef("Service Workers API")}}{{SecureContext_Header}}{{AvailableInWorkers}}
 
 **`message`** イベントは、サービスワーカーからメッセージを受信するために、サービスワーカーによって制御されるページで使用します。
 
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("message", (event) => {});
+```js-nolint
+addEventListener("message", (event) => { })
+```
 
-onmessage = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#using_onevent_properties)に代入することもできます。
+
+```js-nolint
+onmessage = (event) => { }
 ```
 
 ## イベント型
@@ -27,21 +31,6 @@ onmessage = (event) => {};
 {{domxref("MessageEvent")}} です。 {{domxref("Event")}} を継承しています。
 
 {{InheritanceDiagram("MessageEvent")}}
-
-## イベントプロパティ
-
-_このインターフェイスは親である {{domxref("Event")}} からプロパティを継承しています。_
-
-- {{domxref("MessageEvent.data")}} {{ReadOnlyInline}}
-  - : メッセージ送信元によって送信されたデータです。
-- {{domxref("MessageEvent.origin")}} {{ReadOnlyInline}}
-  - : 文字列で、メッセージ送信元のオリジンを表します。
-- {{domxref("MessageEvent.lastEventId")}} {{ReadOnlyInline}}
-  - : 文字列で、このイベントの一意の ID を表します。
-- {{domxref("MessageEvent.source")}} {{ReadOnlyInline}}
-  - : `MessageEventSource` （{{glossary("WindowProxy")}}、{{domxref("MessagePort")}}、{{domxref("ServiceWorker")}} の何れかのオブジェクト）で、メッセージの送信元を表します。
-- {{domxref("MessageEvent.ports")}} {{ReadOnlyInline}}
-  - : {{domxref("MessagePort")}} オブジェクトの配列で、メッセージが送信されるチャンネルに関連するポートを表します（チャンネルメッセージングや、共有ワーカーにメッセージを送信する場合など、適切な場合）。
 
 ## 例
 
@@ -71,7 +60,7 @@ navigator.serviceWorker.addEventListener("message", (message) => {
 });
 ```
 
-あるいは、クライアントは `onmessage` イベントハンドラーでメッセージを受信することもできます。
+また、クライアントは `onmessage` イベントハンドラーでメッセージを受信することもできます。ただし、既存の `onmessage` リスナーがある場合は、それらが置換されることに注意してください。
 
 ```js
 // main.js

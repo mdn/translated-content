@@ -2,7 +2,7 @@
 title: parseFloat()
 slug: Web/JavaScript/Reference/Global_Objects/parseFloat
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 0c3c464abb1422b0534a5e3f5e81e9bbae13544c
 ---
 
 La fonction **`parseFloat()`** analyse un argument de type chaîne de caractères et retourne un nombre flottant.
@@ -53,7 +53,7 @@ La fonction `parseFloat` convertit son premier argument en chaîne de caractère
 - `parseFloat()` choisit la plus longue sous-chaîne de caractères commençant au début qui génère un littéral de nombre valide. S'il rencontre un caractère invalide, il retourne le nombre représenté jusqu'à ce point, en ignorant le caractère invalide et tous les caractères qui le suivent.
 - Si le premier caractère de l'argument ne peut pas commencer un littéral de nombre légal selon la syntaxe ci-dessus, `parseFloat` retourne {{JSxRef("NaN")}}.
 
-D'un point de vue syntaxique, `parseFloat()` analyse un sous-ensemble de la syntaxe que la fonction [`Number()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number/Number) accepte. En particulier, `parseFloat()` ne prend pas en charge les littéraux non décimaux avec les préfixes `0x`, `0b` ou `0o`, mais prend en charge tout le reste. Cependant, `parseFloat()` est plus tolérant que `Number()`, car il ignore les caractères invalides en fin de chaîne de caractères, ce qui fait que `Number()` retourne `NaN`.
+D'un point de vue syntaxique, `parseFloat()` analyse un sous-ensemble de la syntaxe que la fonction [`Number()`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Number/Number) accepte. En particulier, `parseFloat()` ne prend pas en charge les littéraux non décimaux avec les préfixes `0x`, `0b` ou `0o` et retourne `NaN` pour les chaînes de caractères vides ou ne contenant que des espaces, ce que `Number()` convertit en `0`, mais prend en charge tout le reste. Cependant, `parseFloat()` est plus tolérant que `Number()`, car il ignore les caractères invalides en fin de chaîne de caractères, ce qui fait que `Number()` retourne `NaN`.
 
 Similaire aux littéraux numériques et à `Number()`, le nombre retourné par `parseFloat()` peut ne pas être exactement égal au nombre représenté par la chaîne de caractères, en raison de la plage et de l'imprécision des nombres à virgule flottante. Pour les nombres en dehors de la plage `-1.7976931348623158e+308` — `1.7976931348623158e+308` (voir {{JSxRef("Number.MAX_VALUE")}}), `-Infinity` ou `Infinity` est retourné.
 

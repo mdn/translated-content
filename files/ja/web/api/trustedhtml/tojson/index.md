@@ -3,12 +3,14 @@ title: "TrustedHTML: toJSON() メソッド"
 short-title: toJSON()
 slug: Web/API/TrustedHTML/toJSON
 l10n:
-  sourceCommit: c7d5004cd6c5d5b1318f626425fcb06cb2c6a509
+  sourceCommit: 15d531b54c7f0d96ac80ef00b494fd40743d59ce
 ---
 
 {{APIRef("Trusted Types API")}}{{AvailableInWorkers}}
 
-**`toJSON()`** は {{domxref("TrustedHTML")}} インターフェイスのメソッドで、格納されているデータの JSON 表現を返します。
+**`toJSON()`** は {{domxref("TrustedHTML")}} インターフェイスのメソッドで、`TrustedHTML` オブジェクトを表す文字列を返します。これは {{domxref("TrustedHTML.toString()")}} が返す文字列と同じです。
+
+このメソッドは、[JSON](/ja/docs/Glossary/JSON) のシリアライズ中に `TrustedHTML` オブジェクトに遭遇すると、{{jsxref("JSON.stringify()")}} によって自動的に呼び出されます。シリアライズされた値は、{{jsxref("JSON.parse()")}} の復元関数の中で {{domxref("TrustedTypePolicy.createHTML()")}} メソッドを使用して元に戻せます。このとき、ポリシーの変換が再度実行されます。
 
 ## 構文
 
@@ -22,11 +24,13 @@ toJSON()
 
 ### 返値
 
-文字列で、格納されているデータの JSON 表現が入ります。
+文字列です。
 
 ## 例
 
-定数 `escaped` は、信頼型ポリシー escapeHTMLPolicy によって作成されたオブジェクトです。 `toString()` メソッドは、文書に安全に挿入できる文字列を返します。
+### toJSON() を直接呼び出す
+
+この例では、`TrustedHTML` オブジェクトを作成します。`toJSON()` を直接呼び出すと、格納されている文字列の値が返されます。
 
 ```js
 const escapeHTMLPolicy = trustedTypes.createPolicy("myEscapePolicy", {
@@ -34,7 +38,24 @@ const escapeHTMLPolicy = trustedTypes.createPolicy("myEscapePolicy", {
 });
 
 const escaped = escapeHTMLPolicy.createHTML("<img src=x onerror=alert(1)>");
-console.log(escaped.toJSON());
+
+const json = escaped.toJSON();
+console.log(json); // escaped.toString() と同じ値
+console.log(typeof json); // "string"
+```
+
+### JSON 文字列へのシリアライズ
+
+前の例の `TrustedHTML` オブジェクトは、{{jsxref("JSON.stringify()")}} を使用してシリアライズされます。{{jsxref("JSON.stringify()")}} は `toJSON()` メソッドを自動的に呼び出します。
+
+```js
+console.log(JSON.stringify(escaped));
+```
+
+次の JSON 文字列がログ出力されます。前後の二重引用符も、この JSON 文字列の内容に含まれます。
+
+```json
+"&lt;img src=x onerror=alert(1)>"
 ```
 
 ## 仕様書

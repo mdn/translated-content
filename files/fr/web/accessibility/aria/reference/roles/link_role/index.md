@@ -3,7 +3,7 @@ title: "ARIA : rôle link"
 short-title: link
 slug: Web/Accessibility/ARIA/Reference/Roles/link_role
 l10n:
-  sourceCommit: b5437b737639d6952d18b95ebd1045ed73e4bfa7
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 Un rôle ARIA `link` fournit une référence interactive à une ressource. La ressource cible peut être externe ou locale, c'est-à-dire à l'intérieur ou à l'extérieur de la page ou de l'application active.
@@ -22,7 +22,20 @@ Utilisez l'attribut [`tabindex`](/fr/docs/Web/HTML/Reference/Global_attributes/t
 > [!WARNING]
 > Appliquer le rôle `link` à un élément n'amène pas les navigateurs à améliorer l'élément avec l'apparence ou les comportements standards des liens, comme le soulignement, les anneaux de ciblage, la navigation vers la cible du lien, ou les actions du menu contextuel. C'est à la responsabilité du·de la développeur·euse.
 
-## Exemple
+## Bonnes pratiques
+
+Les différents rôles sont utilisés pour définir des modèles interactifs communs. Semblable aux rôles document-structure, certains de ces rôles, y compris le rôle `link`, dupliquent la sémantique des éléments HTML natifs qui sont bien pris en charge et ne doivent pas être utilisés.
+
+Évitez d'utiliser `link`, que nous avons inclus par souci d'exhaustivité. L'équivalent sémantique {{HTMLElement("a")}} a une interactivité accessible qui est disponible et pris en charge.
+
+### Privilégier le HTML
+
+Utilisez de préférence l'élément {{HTMLElement("a")}}.
+
+> [!NOTE]
+> Il n'est pas nécessaire d'inclure `role="link"` sur un lien HTML, car l'élément `<a>`, a ce rôle par défaut.
+
+## Exemples
 
 Pour recréer un lien accessible en utilisant le rôle `link` sur un élément qui n'est pas un {{HTMLElement("a")}}, vous devez vous assurer que le lien reçoit la mise au point dans le bon ordre d'onglet, que l'élément ressemble à un lien, et que le «&nbsp;lien&nbsp;» se comporte comme un lien.
 
@@ -76,19 +89,6 @@ function navigateLink(e) {
 Si l'élément avec `role="link"` reçoit un évènement du clavier <kbd>ENTREZ</kbd>, cela exécute le lien, en allant à la page liée ou en déplaçant la vue vers la zone cible de la page.
 
 Facultativement, <kbd>SHIFT</kbd> + <kbd>F10</kbd> ouvre un menu contextuel pour le lien.
-
-## Bonnes pratiques
-
-Les différents rôles sont utilisés pour définir des modèles interactifs communs. Semblable aux rôles document-structure, certains de ces rôles, y compris le rôle `link`, dupliquent la sémantique des éléments HTML natifs qui sont bien pris en charge et ne doivent pas être utilisés.
-
-Évitez d'utiliser `link`, que nous avons inclus par souci d'exhaustivité. L'équivalent sémantique {{HTMLElement("a")}} a une interactivité accessible qui est disponible et pris en charge.
-
-### Utilisez le HTML
-
-Utilisez de préférence l'élément {{HTMLElement("a")}}.
-
-> [!NOTE]
-> Il n'est pas nécessaire d'inclure `role="link"` sur un lien HTML, car l'élément `<a>`, a ce rôle par défaut.
 
 ## Spécifications
 

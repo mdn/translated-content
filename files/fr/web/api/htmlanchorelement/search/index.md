@@ -6,18 +6,18 @@ l10n:
   sourceCommit: 1eabc08d295e60d7d8eab6bce858d2fb0833be2b
 ---
 
-{{ApiRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}
 
-La propriété **`search`** de l'interface {{domxref("HTMLAnchorElement")}} est une chaîne de recherche, aussi appelée _chaîne de requête_ (<i lang="en">query string</i> en anglais), qui est une chaîne contenant `"?"` suivie des paramètres du `href` de l'élément `<a>`.
-Si l'URL ne possède pas de chaîne de requête, cette propriété contient une chaîne vide (`""`).
+La propriété **`search`** de l'interface {{DOMxRef("HTMLAnchorElement")}} est une chaîne de caractères de recherche, aussi appelée _chaîne de caractères de requête_ (<i lang="en">query string</i> en anglais), qui est une chaîne de caractères contenant `"?"` suivie des paramètres du `href` de l'élément `<a>`.
+Si l'URL ne possède pas de chaîne de caractères de requête, cette propriété contient une chaîne de caractères vide (`""`).
 
-Cette propriété peut être définie pour modifier la chaîne de requête de l'URL. Lors de l'affectation, un préfixe `"?"` unique est ajouté à la valeur fournie, si ce n'est pas déjà le cas. Lui attribuer `""` supprime la chaîne de requête.
+Cette propriété peut être définie pour modifier la chaîne de caractères de requête de l'URL. Lors de l'affectation, un préfixe `"?"` unique est ajouté à la valeur fournie, si ce n'est pas déjà le cas. Lui attribuer `""` supprime la chaîne de caractères de requête.
 
 La requête est {{Glossary("Percent-encoding", "encodée en pourcentage")}} lors de l'écriture, mais n'est pas décodée lors de la lecture.
 
-Les navigateurs modernes proposent [`URLSearchParams`](/fr/docs/Web/API/URLSearchParams/get#exemples) et [`URL.searchParams`](/fr/docs/Web/API/URL/searchParams#getexemples) pour faciliter l'extraction des paramètres de la chaîne de requête.
+Les navigateurs modernes proposent [`URLSearchParams`](/fr/docs/Web/API/URLSearchParams/get#exemples) et [`URL.searchParams`](/fr/docs/Web/API/URL/searchParams#getexemples) pour faciliter l'extraction des paramètres de la chaîne de caractères de requête.
 
-Voir {{domxref("URL.search")}} pour plus d'informations.
+Voir {{DOMxRef("URL.search")}} pour plus d'informations.
 
 ## Valeur
 
@@ -25,7 +25,7 @@ Une chaîne de caractères.
 
 ## Exemples
 
-### Récupérer la chaîne de recherche depuis un lien d'ancre
+### Récupérer la chaîne de caractères de recherche depuis un lien d'ancre
 
 ```js
 // Un élément <a id="myAnchor" href="/fr/docs/HTMLAnchorElement?q=123"> est présent dans le document
@@ -52,4 +52,4 @@ let q = parseInt(params.get("q"), 10); // retourne le nombre 123
 
 ## Voir aussi
 
-- L'interface {{domxref("HTMLAnchorElement")}} à laquelle cette propriété appartient.
+- L'interface {{DOMxRef("HTMLAnchorElement")}} à laquelle cette propriété appartient.

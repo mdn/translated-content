@@ -31,7 +31,7 @@ page: unset;
 ### Valeurs
 
 - `auto`
-  - : La valeur par défaut. Utilise la valeur de l'ancêtre le plus proche avec une valeur différente de `auto`. Si aucun ancêtre n'a de valeur de page nommée définie, la valeur utilisée pour `auto` est la chaîne vide.
+  - : La valeur par défaut. Utilise la valeur de l'ancêtre le plus proche avec une valeur différente de `auto`. Si aucun ancêtre n'a de valeur de page nommée définie, la valeur utilisée pour `auto` est la chaîne de caractères vide.
 - {{CSSxRef("custom-ident")}}
   - : Un nom sensible à la casse défini dans une règle {{CSSxRef("@page")}}.
 
@@ -48,7 +48,7 @@ page: unset;
 ### Exemple de page nommée
 
 Dans cet exemple, il y a deux parties dans ce HTML&nbsp;; les contrôles d'impression et le contenu à imprimer.
-Les contrôles d'impression permettent à l'utilisateur·ice de sélectionner comment les `section` dans un `article` seront imprimées.
+Les contrôles d'impression permettent à l'utilisateur·ice de sélectionner comment les `section` dans un `article` sont imprimées.
 
 ```html live-sample___page-property
 <!-- options d'impression dans une collection de champs -->
@@ -261,9 +261,9 @@ boutonImprimer.addEventListener("click", () => {
 });
 ```
 
-Ce qui est imprimé et ce qui est affiché dans la boîte de dialogue d'aperçu avant impression changera en fonction du bouton radio de style d'impression sélectionné&nbsp;:
+Ce qui est imprimé et ce qui est affiché dans la boîte de dialogue d'aperçu avant impression change en fonction du bouton radio de style d'impression sélectionné&nbsp;:
 
-{{EmbedLiveSample("page-property", "100%", 540, , , , , "allow-modals")}}
+{{EmbedLiveSample("page-property", "100%", 540,,,,, "allow-modals")}}
 
 ## Spécifications
 

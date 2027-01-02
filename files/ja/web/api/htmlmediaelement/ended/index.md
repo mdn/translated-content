@@ -3,12 +3,12 @@ title: "HTMLMediaElement: ended プロパティ"
 short-title: ended
 slug: Web/API/HTMLMediaElement/ended
 l10n:
-  sourceCommit: ce85e3fb7865330e4ac2a6dad25db5cf5d27ea74
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLMediaElement.ended`** は、メディア要素が再生を終了したかどうかを示します。
+**`ended`** は {{domxref("HTMLMediaElement")}} インターフェイスの読み取り専用プロパティで、メディア要素が再生を終了したかどうかを示します。
 
 ## 値
 

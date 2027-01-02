@@ -1,11 +1,14 @@
 ---
-title: outline-style
+title: "`outline-style` プロパティ"
+short-title: outline-style
 slug: Web/CSS/Reference/Properties/outline-style
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`outline-style`** は [CSS](/ja/docs/Web/CSS) のプロパティで、要素の輪郭線のスタイルを設定します。輪郭線とは要素の周りに描かれる線のことで、{{cssxref("border")}} よりも外側です。
+
+輪郭線の見た目を定義する場合は、たいてい一括指定プロパティの {{cssxref("outline")}} を使用したほうが便利です。
 
 {{InteractiveExample("CSS デモ: outline-style")}}
 
@@ -46,8 +49,6 @@ outline-style: inset;
 }
 ```
 
-たいていの場合、輪郭線の見た目を定義するときは一括指定プロパティ {{cssxref("outline")}} を使ったほうが便利です。
-
 ## 構文
 
 ```css
@@ -71,14 +72,14 @@ outline-style: revert-layer;
 outline-style: unset;
 ```
 
-`outline-style` プロパティは、以下に挙げた値のうちの一つで指定します。
-
 ### 値
+
+このプロパティは、次の値のいずれかを指定します。
 
 - `auto`
   - : ユーザーエージェントに輪郭線の描画を任せます。
 - `none`
-  - : 輪郭線を描きません。{{cssxref("outline-width")}} は `0` です。
+  - : 輪郭線を描きません。
 - `dotted`
   - : 点線の輪郭線です。
 - `dashed`

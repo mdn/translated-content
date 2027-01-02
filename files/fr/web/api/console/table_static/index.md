@@ -1,24 +1,41 @@
 ---
 title: "console : méthode statique table()"
+short-title: table()
 slug: Web/API/console/table_static
 l10n:
-  sourceCommit: 022399901bdc60df947ee15e11a49be029e290d0
+  sourceCommit: bcc977bc3e79a87edd64cd9ef977b515f63daa2c
 ---
 
-{{APIRef("Console API")}}
+{{APIRef("Console API")}}{{AvailableInWorkers}}
 
-La méthode **`console.table()`** permet d'afficher des données tabulaires sous la forme d'un tableau.
+La méthode statique **`console.table()`** affiche des données tabulaires sous forme de tableau.
 
-Cette fonction prend un argument obligatoire, `data`, qui doit être un tableau ([`Array`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array)) ou un objet, et un argument facultatif `columns`.
+## Syntaxe
 
-La fonction affiche `data` sous la forme d'un tableau. Chaque élément du tableau fourni (ou chaque propriété énumérable dans le cas d'un objet) sera affiché comme une ligne dans le tableau dans la console.
+```js-nolint
+console.table(data)
+console.table(data, columns)
+```
 
-La première colonne dans le tableau sera intitulée `(index)`. Si `data` est un tableau ([`Array`](/fr/docs/Web/JavaScript/Reference/Global_Objects/Array)), alors les valeurs de cette colonne seront les indices du tableau JavaScript. Si `data` est un objet, ce seront les noms des propriétés qui seront affichés dans cette colonne `(index)`.
+### Paramètres
 
-> [!NOTE]
-> Dans Firefox, `console.table()` limite l'affichage aux 1000 premières lignes.
+- `data`
+  - : La donnée à afficher. Cela doit être soit un tableau, soit un objet. Chaque élément du tableau, ou propriété de l'objet, est représenté par une ligne dans le tableau. La première colonne du tableau est intitulée `(index)` et ses valeurs sont les indices du tableau ou les noms des propriétés.
 
-{{AvailableInWorkers}}
+    Si les éléments du tableau, ou les propriétés de l'objet, sont eux-mêmes des tableaux ou des objets, alors leurs éléments ou propriétés sont énumérés dans la ligne, un par colonne.
+
+    Notez que dans Firefox, `console.table()` est limité à l'affichage de 1000 lignes, y compris la ligne d'en-tête.
+
+- `columns` {{Optional_Inline}}
+  - : Un tableau qui peut être utilisé pour restreindre les colonnes affichées dans le tableau. Il contient des indices, si chaque entrée de `data` est un tableau, ou des noms de propriétés, si chaque entrée de `data` est un objet. Le tableau résultant inclut alors uniquement les colonnes pour les éléments correspondant aux indices ou noms donnés.
+
+### Valeur de retour
+
+Aucune ({{JSxRef("undefined")}}).
+
+## Exemples
+
+<!-- cSpell:ignore prenom nomFamille pere mere tyrone janet cruz -->
 
 ### Collections de données primitives
 
@@ -56,7 +73,7 @@ console.table(moi);
 
 ### Collections de données composites
 
-Si les éléments d'un tableau ou les propriétés d'un objet sont eux-mêmes des tableaux ou des objets, alors ces éléments ou propriétés sont énumérés dans chaque ligne, avec un élément par colonne&nbsp;:
+Si les éléments d'un tableau ou les propriétés d'un objet sont eux-mêmes des tableaux ou des objets, alors ces éléments ou propriétés sont énumérés dans chaque rangée, avec un élément par colonne&nbsp;:
 
 ```js
 // un tableau de tableaux
@@ -90,7 +107,7 @@ const maria = new Personne("Maria", "Cruz");
 console.table([tyrone, janet, maria]);
 ```
 
-Notez que si le tableau contient des objets, alors les colonnes seront nommées avec les noms des propriétés.
+Notez que si le tableau contient des objets, alors les colonnes sont nommées avec les noms des propriétés.
 
 | (index) | prenom   | nomFamille |
 | ------- | -------- | ---------- |
@@ -141,28 +158,6 @@ console.table([tyrone, janet, maria], ["prenom"]);
 | 1       | 'Janet'  |
 | 2       | 'Maria'  |
 
-### Trier les colonnes
-
-Vous pouvez trier les colonnes en cliquant sur l'intitulé de la colonne.
-
-## Syntaxe
-
-```js-nolint
-table(data)
-table(data, columns)
-```
-
-### Paramètres
-
-- `data`
-  - : Les données à afficher. Doit être un tableau ou un objet.
-- `columns`
-  - : Un tableau contenant les noms des colonnes à inclure dans la sortie.
-
-### Valeur de retour
-
-Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined)).
-
 ## Spécifications
 
 {{Specifications}}
@@ -170,3 +165,9 @@ Aucune ([`undefined`](/fr/docs/Web/JavaScript/Reference/Global_Objects/undefined
 ## Compatibilité des navigateurs
 
 {{Compat}}
+
+## Voir aussi
+
+- [La documentation de Microsoft Edge pour `console.table()` <sup>(angl.)</sup>](https://learn.microsoft.com/en-us/microsoft-edge/devtools/console/api#table)
+- [La documentation de Node.js pour `console.table()` <sup>(angl.)</sup>](https://nodejs.org/docs/latest/api/console.html#consoletabletabulardata-properties)
+- [La documentation de Google Chrome pour `console.table()` <sup>(angl.)</sup>](https://developer.chrome.com/docs/devtools/console/api/#table)

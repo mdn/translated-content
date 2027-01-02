@@ -1,12 +1,12 @@
 ---
-title: CSS `shape()` 関数
+title: "`shape()` 関数"
 short-title: shape()
 slug: Web/CSS/Reference/Values/basic-shape/shape
 l10n:
-  sourceCommit: a8b7faffbd3fdeae5c0be97793d963d8a31cd1cf
+  sourceCommit: d78544a841b0e266a6efc169c044573f5e0b4e7d
 ---
 
-**`shape()`** は [CSS の関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、{{cssxref("clip-path")}} および {{cssxref("offset-path")}} プロパティの図形を定義するために使用されます。これは、図形のパスを定義する一連のシェイプコマンドと起点を組み合わせたものです。`shape()` 関数は、{{cssxref("basic-shape")}} データ型のメンバーです。
+**`shape()`** は [CSS の関数](/ja/docs/Web/CSS/Reference/Values/Functions)で、{{cssxref("border-shape")}}、{{cssxref("clip-path")}}、{{cssxref("offset-path")}} プロパティの図形を定義するために使用されます。これは、図形のパスを定義する一連のシェイプコマンドと起点を組み合わせたものです。`shape()` 関数は、{{cssxref("basic-shape")}} データ型のメンバーです。
 
 ## 構文
 
@@ -454,6 +454,7 @@ body {
 
 ## 関連情報
 
+- {{cssxref("border-shape")}}
 - {{cssxref("clip-path")}}
 - {{cssxref("offset-path")}}
 - [CSS シェイプ](/ja/docs/Web/CSS/Guides/Shapes)モジュール

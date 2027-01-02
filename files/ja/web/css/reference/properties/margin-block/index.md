@@ -33,9 +33,9 @@ writing-mode: vertical-lr;
 ```html interactive-example
 <section id="default-example">
   <div id="container">
-    <div class="row">One</div>
-    <div class="row transition-all" id="example-element">Two</div>
-    <div class="row">Three</div>
+    <div class="row">一つ</div>
+    <div class="row transition-all" id="example-element">二つ</div>
+    <div class="row">三つ</div>
   </div>
 </section>
 ```
@@ -78,7 +78,7 @@ writing-mode: vertical-lr;
 /* <length> 値 */
 margin-block: 10px 20px; /* 絶対的な長さ */
 margin-block: 1em 2em; /* テキストの大きさに対する相対値 */
-margin-block: 5% 2%; /* 直近のブロックコンテナーの大きさに対する相対値 */
+margin-block: 5% 2%; /* 直近のブロックコンテナーの幅に対する相対値 */
 margin-block: 10px; /* 先頭と末尾の両方を設定 */
 margin-block: anchor-size(inline);
 margin-block: calc(anchor-size(width) / 4) 1em;

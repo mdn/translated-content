@@ -3,7 +3,7 @@ title: "Temporal.PlainMonthDay : méthode toJSON()"
 short-title: toJSON()
 slug: Web/JavaScript/Reference/Global_Objects/Temporal/PlainMonthDay/toJSON
 l10n:
-  sourceCommit: 13d5331637ae88b41af236e4b3d1b6c901d08f69
+  sourceCommit: 2f3bc982aa82fe341afb61f09f8fa1599d319c6c
 ---
 
 La méthode **`toJSON()`** des instances de {{JSxRef("Temporal.PlainMonthDay")}} retourne une chaîne de caractères représentant ce mois-jour dans le même [format RFC 9557](/fr/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainMonthDay#format_rfc_9557) que l'appel de {{JSxRef("Temporal/PlainMonthDay/toString", "toString()")}}. Elle est destinée à être appelée implicitement par {{JSxRef("JSON.stringify()")}}.
@@ -24,7 +24,7 @@ Une chaîne de caractères représentant le mois et le jour donnés au format [R
 
 ## Description
 
-La méthode `toJSON()` est appelée automatiquement par {{JSxRef("JSON.stringify()")}} lorsqu'un objet `Temporal.PlainMonthDay` est sérialisé. Elle permet de sérialiser utilement les objets `Temporal.PlainMonthDay` dans du JSON, qui peut ensuite être désérialisé en utilisant la fonction {{JSxRef("Temporal/PlainMonthDay/from", "Temporal.PlainMonthDay.from()")}} dans le réactivateur de {{JSxRef("JSON.parse()")}}.
+La méthode est automatiquement appelée par {{JSxRef("JSON.stringify()")}} lorsqu'un objet `Temporal.PlainMonthDay` est rencontré lors de la sérialisation {{Glossary("JSON")}}. La valeur sérialisée peut ensuite être désérialisée en utilisant la fonction {{JSxRef("Temporal/PlainMonthDay/from", "Temporal.PlainMonthDay.from()")}} dans le réactivateur de {{JSxRef("JSON.parse()")}}.
 
 ## Exemples
 

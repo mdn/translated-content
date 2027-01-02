@@ -2,10 +2,10 @@
 title: Rust から WebAssembly にコンパイル
 slug: WebAssembly/Guides/Rust_to_Wasm
 l10n:
-  sourceCommit: 6d2000984203c51f1aad49107ebcebe14d3c1238
+  sourceCommit: d50a52075711e21da27bce5ee24f6334b56cf0f3
 ---
 
-Rust のコードがあれば、それを [WebAssembly](/ja/docs/WebAssembly) (Wasm) にコンパイルすることができます。このチュートリアルでは、Rust プロジェクトを WebAssembly にコンパイルし、既存のウェブアプリケーションで使用する方法を示します。
+このチュートリアルでは、Rust プロジェクトを WebAssembly にコンパイルし、既存のウェブアプリケーションで使用する方法を説明します。
 
 ## Rust と WebAssembly の用途
 
@@ -24,14 +24,14 @@ Rust と WebAssembly には、主に 2 つの用途があります。
 
 ### Rust のインストール
 
-[Install Rust](https://www.rust-lang.org/tools/install) ページに行って指示に従い、Rust をインストールしてください。これによって "rustup" と呼ばれる複数のバージョンの Rust を管理できるようにするツールがインストールされます。既定の設定では、通常の Rust 開発で使いたいであろう最新の安定版 Rust リリースをインストールします。rustup は Rust コンパイラーの `rustc` や Rust のパッケージマネージャーの `cargo` や Rust の標準ライブラリーの `rust-std` やいくつかの助けになるドキュメント — `rust-docs` をインストールします。
+[Install Rust](https://rust-lang.org/tools/install/) ページに移動して指示に従い、Rust をインストールしてください。これにより、複数のバージョンの Rust を管理できる "rustup" と呼ばれるツールがインストールされます。既定では、一般的な Rust 開発に使用できる最新の安定版 Rust リリースがインストールされます。rustup は、Rust コンパイラーの `rustc`、Rust のパッケージマネージャーの `cargo`、Rust の標準ライブラリーの `rust-std`、役立つドキュメント `rust-docs` をインストールします。
 
 > [!NOTE]
 > インストール後のメモで、cargo の `bin` ディレクトリーをシステムの `PATH` に追加する必要があるという点に注意してください。これは自動的に追加されるはずですが、有効にするためにターミナルを再起動する必要があります。
 
 ### wasm-pack
 
-パッケージをビルドするには、`wasm-pack` という追加のツールが必要です。これは `npm` 向けに正しくパッケージングをすることだけでなく、WebAssembly にコードをコンパイルするのにも役立ちます。ダウンロードしてインストールするには、ターミナルに次のコマンドを入力します。
+パッケージをビルドするには、追加のツールである `wasm-pack` が必要です。これはコードを WebAssembly にコンパイルし、ブラウザーで使用するための適切なパッケージを生成します。ダウンロードしてインストールするには、ターミナルに次のコマンドを入力します。
 
 ```bash
 cargo install wasm-pack
@@ -39,13 +39,13 @@ cargo install wasm-pack
 
 ## WebAssembly パッケージのビルド
 
-セットアップは以上です。 Rust で新しいパッケージを作りましょう。個人的なプロジェクトを置いておく場所へ移動して以下を実行してください。
+セットアップは以上です。Rust で新しいパッケージを作りましょう。個人的なプロジェクトを置いておく場所へ移動して以下を実行してください。
 
 ```bash
 cargo new --lib hello-wasm
 ```
 
-これにより新たなライブラリーが出発に必要なものすべてと一緒に `hello-wasm` という名前のサブディレクトリーに作成されます。
+これにより、新たなライブラリーが開始に必要なものすべてと一緒に `hello-wasm` という名前のサブディレクトリーに作成されます。
 
 ```plain
 ├── Cargo.toml
@@ -53,7 +53,7 @@ cargo new --lib hello-wasm
     └── lib.rs
 ```
 
-まず `Cargo.toml` があります。これはビルドを設定するためのファイルです。これは、Bundler の `Gemfile` や npm の `package.json` とよく似た動作をします。
+`Cargo.toml` はビルドを設定します。これは、Bundler の `Gemfile` や npm の `package.json` とよく似た動作をします。
 
 Cargo はいくつかの Rust コードを `src/lib.rs` に生成してくれています。
 
@@ -92,7 +92,7 @@ pub fn greet(name: &str) {
 }
 ```
 
-これが Rust プロジェクトの中身です。三つの主要な部分があります。順番に説明しましょう。ここでは高水準な説明を行い、細部は省略します。Rust についてもっと学びたいのであれば、無料のオンラインブック [The Rust Programming Language](https://doc.rust-lang.org/book/) (訳注: [和訳](https://doc.rust-jp.rs/book/second-edition/)もあります) を確認してください。
+これが Rust プロジェクトの中身です。3 つの主要な部分があります。ここでは高水準な説明を行い、細部は省略します。Rust についてもっと学びたい場合は、無料のオンラインブック [The Rust Programming Language](https://doc.rust-lang.org/book/) を参照してください。
 
 #### `wasm-bindgen` を使用して Rust と JavaScript を協調させる
 
@@ -110,7 +110,7 @@ use wasm_bindgen::prelude::*;
 
 次の節に移動する前に、もう少し `wasm-bindgen` について話しておいたほうがいいでしょう。
 
-`wasm-pack` は 別のツールの `wasm-bindgen` を利用して、JavaScript と Rust の型を繋いでいます。`wasm-bindgen` によって JavaScript が文字列に関する Rust API を呼び出すことや Rust の関数が JavaScript の例外をキャッチすることができるようになります。
+`wasm-pack` は `wasm-bindgen` を使用して、JavaScript と Rust の型を関連付けます。これにより、JavaScript が文字列を使用して Rust API を呼び出したり、Rust の関数が JavaScript の例外をキャッチしたりできます。
 
 パッケージ内で `wasm-bindgen` の機能を使うことになるでしょう。実際、次の節で利用します。
 
@@ -127,9 +127,7 @@ extern "C" {
 
 `#[ ]` の内側は「属性」と呼ばれ、次に来る文を何らかの形で修飾します。この場合、その文は外部で定義された関数を呼び出したいことを Rust に伝える `extern` です。属性は「wasm-bindgen はこれらの関数を見つける方法を知っている」ということを意味しています。
 
-3 行目は関数の Rust で書かれたシグニチャです。「`alert` 関数は `s` という名前の引数を一つ取る」ということを意味しています。
-
-お察しの通り、これは [JavaScript によって提供される `alert` 関数](/ja/docs/Web/API/Window/alert)です。次の節でこの関数を呼び出します。
+3 行目は関数の Rust で書かれたシグニチャです。「`alert` 関数は `s` という名前の引数を 1 つ取る」ということを意味しています。お察しの通り、これは [JavaScript によって提供される `alert` 関数](/ja/docs/Web/API/Window/alert)です。次の節でこの関数を呼び出します。
 
 JavaScript 関数を呼び出したい時はいつでも、このファイルに追加すれば、`wasm-bindgen` があらゆるセットアップの世話をしてくれます。まだすべてに対応している訳ではありませんが、作業をしています。何か見つからないものがあれば[バグを報告](https://github.com/rustwasm/wasm-bindgen/issues/new)してください。
 
@@ -150,13 +148,13 @@ pub fn greet(name: &str) {
 
 `format!` マクロはこの場合フォーマット文字列とそこに挿入する変数の二つの引数を取ります。フォーマット文字列は `"Hello, {}!"` の部分です。それは変数が補完される `{}` を含みます。渡している変数は関数の引数 `name` なので、`greet("Steve")` と呼び出すと `"Hello, Steve!"` が見られるはずです。
 
-これは alert() に渡されるので、この関数を呼び出すと "Hello, Steve!" と書かれたアラートボックスが現れるでしょう。
+これは `alert()` に渡されるので、この関数を呼び出すと "Hello, Steve!" と書かれたアラートボックスが現れるでしょう。
 
 ライブラリーを書いたので、それをビルドしましょう。
 
 ### コードを WebAssembly にコンパイルする
 
-コードを正しくコンパイルするには、はじめに `Cargo.toml` で設定する必要があります。`Cargo.toml` を開き、以下のように中身を変更してください。
+コードを正しくコンパイルするには、はじめに `Cargo.toml` で設定する必要があります。`Cargo.toml` を開き、以下のように内容を変更してください。
 
 ```toml
 [package]
@@ -199,7 +197,7 @@ wasm-pack build --target web
 4. `Cargo.toml` を読み、等価な `package.json` を生成する。
 5. (もし存在するなら) `README.md` をパッケージにコピーする。
 
-最終的な結果は？ npm パッケージが `pkg` ディレクトリーに生成されます。
+結果は、`pkg` ディレクトリー内のパッケージです。
 
 ## パッケージのウェブでの利用
 
@@ -245,9 +243,9 @@ wasm-pack build --target web
 </html>
 ```
 
-このファイルのスクリプトは、js グルーコードをインポートし、Wasm モジュールを初期化し、rust で書いた `greet` 関数を呼び出します。
+このファイルのスクリプトは、JavaScript グルーコードをインポートし、Wasm モジュールを初期化し、Rust で書いた `greet` 関数を呼び出します。
 
-プロジェクトのルートディレクトリーに、ローカルのウェブサーバーを用意します（例: `python3 -m http.server`）。やり方がよくわからない場合は、[シンプルなローカル HTTP サーバーの実行](/ja/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server#シンプルなローカル_http_サーバーの実行)を参考にしてください。
+プロジェクトのルートディレクトリーをローカルウェブサーバーで提供します（例: `python3 -m http.server`）。やり方がよくわからない場合は、[ローカル HTTP サーバーの実行](/ja/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server#running_a_local_http_server)を参照してください。
 
 > [!NOTE]
 > 必ず `application/wasm` という MIME 型に対応している最新のウェブサーバーを使用してください。古いウェブサーバーでは、まだ対応していないかもしれません。
@@ -258,16 +256,16 @@ wasm-pack build --target web
 
 npm パッケージを構築しているため、 Node.js および npm をインストールしておく必要があります。
 
-Node.js および npm を取得するには、[Get npm!](https://docs.npmjs.com/getting-started/) ページに移動し、指示に従ってください。このチュートリアルは、node 20 を対象としています。
-Node のバージョンを切り替えるには、[nvm](https://github.com/nvm-sh/nvm) を使用することができます。
+Node.js および npm を取得するには、[Get npm!](https://docs.npmjs.com/getting-started/) ページに移動し、指示に従ってください。このチュートリアルは Node.js 20 を対象としています。
+Node.js のバージョンを切り替えるには、[nvm](https://github.com/nvm-sh/nvm) を使用できます。
 
-npm で WebAssembly モジュールを使用するには、いくつかの変更を行う必要があります。まず、ターゲットとして bundler オプションを指定して Rust を再コンパイルすることから始めましょう。
+npm で WebAssembly モジュールを使用するには、いくつかの変更を行う必要があります。まず、ターゲットとして `bundler` オプションを指定して Rust を再コンパイルしましょう。
 
 ```bash
 wasm-pack build --target bundler
 ```
 
-これで、Rust で記述され、WebAssembly にコンパイルされた npm パッケージができました。これは JavaScript から使用でき、ユーザーが Rust をインストールしている必要はありません。含まれているコードは、Rust ソースではなく WebAssembly コードです。
+これで、Rust で記述され、WebAssembly にコンパイルされた npm パッケージができました。これは JavaScript から使用でき、ユーザーが Rust をインストールしている必要はありません。
 
 ### パッケージのウェブでの利用
 
@@ -275,7 +273,7 @@ wasm-pack build --target bundler
 
 試してみるために、`hello-wasm` ディレクトリー内に `site` という新しいディレクトリーを作成しましょう。
 まだ npm レジストリーにパッケージを公開していないので、`npm i /path/to/package` を使用してローカルバージョンからインストールすることができます。
-[`npm link`](https://docs.npmjs.com/cli/v10/commands/npm-link/) を使用することもできますが、このデモではローカルパスからインストールする方が便利です。
+[`npm link`](https://docs.npmjs.com/cli/commands/npm-link/) を使用することもできますが、このデモではローカルパスからインストールする方が便利です。
 
 ```bash
 mkdir site && cd site
@@ -288,7 +286,7 @@ npm i ../pkg
 npm i -D webpack@5 webpack-cli@5 webpack-dev-server@5 copy-webpack-plugin@12
 ```
 
-次に、Webpack を設定する必要があります。`webpack.config.js` を作成し、そこに次のことを記入してください。
+次に、webpack を設定します。`webpack.config.js` を作成し、次の内容を記入してください。
 
 ```js
 const CopyPlugin = require("copy-webpack-plugin");
@@ -342,7 +340,7 @@ wasm.greet("WebAssembly with npm");
 
 これにより、`node_modules` フォルダーからモジュールがインポートされ、`greet` 関数が呼び出され、`"WebAssembly with npm"` が文字列として渡されます。ここでは特別なことは何も行われていないにもかかわらず、Rust コードが呼び出されていることにご注目ください。JavaScript コードからは、これは通常のモジュールにすぎません。
 
-最後に、JavaScript を読み込むための HTML ファイルを追加する必要があります。`index.html` ファイルを作成し、次の内容を追加してください。
+最後に、JavaScript を読み込むための HTML ファイルを追加します。`index.html` ファイルを作成し、次の内容を追加してください。
 
 ```html
 <!doctype html>
@@ -393,14 +391,14 @@ hello-wasm-0.1.0.tgz
 [INFO]: 🎒  packed up your package!
 ```
 
-npm に公開するには、[npm アカウント](https://www.npmjs.com/)が必要であり、 [`npm login`](https://docs.npmjs.com/cli/v11/commands/npm-login/) を使用してマシンを認証する必要があります。準備ができたら、内部で `npm publish` を呼び出す `wasm-pack` を使用して公開することができます。
+npm に公開するには、[npm アカウント](https://www.npmjs.com/)が必要であり、[`npm login`](https://docs.npmjs.com/cli/commands/npm-login/) を使用してマシンを認証する必要があります。準備ができたら、内部で `npm publish` を呼び出す `wasm-pack` を使用して公開できます。
 
 ```bash
 wasm-pack publish
 ```
 
-## おわりに
+## 関連情報
 
-ここでチュートリアルは終わりです。あなたの役に立ったと思われることを望みます。
-
-この世界では、エキサイティングな作業がたくさん行われています。さらに改善にご協力いただける方は、[Rust および WebAssembly ワーキンググループ](https://github.com/rustwasm/team/blob/master/README.md#get-involved)（英語）をご覧ください。
+- [rust-lang.org](https://rust-lang.org/)
+- [wasm-bindgen](https://github.com/wasm-bindgen/wasm-bindgen)
+- [wasm-pack](https://github.com/wasm-bindgen/wasm-pack)

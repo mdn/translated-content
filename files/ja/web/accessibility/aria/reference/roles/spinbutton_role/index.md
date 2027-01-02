@@ -1,9 +1,9 @@
 ---
 title: "ARIA: spinbutton ロール"
+short-title: spinbutton
 slug: Web/Accessibility/ARIA/Reference/Roles/spinbutton_role
-original_slug: Web/Accessibility/ARIA/Roles/spinbutton_role
 l10n:
-  sourceCommit: f6e12d0cba939a2f203119f4514b56b5faff17e1
+  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
 ---
 
 `spinbutton` ロールは、ユーザーに離散的な選択肢の中から値を選択することを期待する範囲選択の型を定義します。
@@ -14,12 +14,12 @@ l10n:
 
 スピンボタンは取り得る値の範囲を表します。スピンボタンの値は現在の値を表します。
 
-スピンボタンは多くの場合、現在の値を表示するテキストフィールド、増加ボタン、減少ボタンの 3 つの部品を保有しています。増加と減少の機能は矢印キーでキーボードアクセスするため、通常テキストフィールドだけがフォーカス可能な部品です。通常、テキストフィールドではユーザーが値を直接編集することもできます。
+スピンボタンは多くの場合、現在の値を表示するテキストフィールド、増加ボタン、減少ボタンの 3 つの部品で構成されます。増加と減少の機能は矢印キーでキーボード操作できるため、通常テキストフィールドだけがフォーカス可能な部品です。通常、テキストフィールドではユーザーが値を直接編集できます。
 
 [`tabindex`](/ja/docs/Web/HTML/Reference/Global_attributes/tabindex) 属性を含めてスピンボタンのフォーカスを有効にすることに加えて、キーボードとポインター端末に対応しなければなりません。キーボードユーザーのために、矢印キーのような方向キーに対応する必要があります。ポインティングデバイスのために、増加ボタンと減少ボタンがクリックされたときに値を変更することに対応していなければなりません。下記の[キーボード操作](#キーボード操作)を参照してください。
 
 > [!NOTE]
-> `spinbutton` ロールを使用するよりも、 [`<input type="number">`](/ja/docs/Web/HTML/Reference/Elements/input/number) 要素や、その他の日付や時刻の入力要素など、 `role="spinbutton"` の意味を暗黙に含むものを使用することを推奨します。ユーザーエージェントはこれらの入力要素に対して、既定された増加、減少、範囲制限機能を提供するスタイル化されたウィジェットを提供します。意味づけのない要素を使用する場合、ネイティブの意味づけ要素のすべての機能を ARIA 属性、JavaScript、CSS で再作成する必要があります。
+> `spinbutton` ロールを使用するよりも、[`<input type="number">`](/ja/docs/Web/HTML/Reference/Elements/input/number) 要素や、その他の日付や時刻の入力要素など、暗黙的に `role="spinbutton"` の意味を持つ要素を使用することを推奨します。ユーザーエージェントはこれらの入力要素に、既定の増加、減少、範囲制限機能を提供するスタイル付きウィジェットを提供します。意味を持たない要素を使用する場合、ネイティブで意味を持つ要素のすべての機能を、ARIA 属性、JavaScript、CSS を使用して再作成する必要があります。
 
 ### ARIA range ウィジェットのオプション
 
@@ -31,7 +31,7 @@ ARIA は、プログレスバー、メーター、スライダー、スピンボ
 
 `slider` ロールは HTML の `input` の `range` 型の [`<input type="range">`](/ja/docs/Web/HTML/Reference/Elements/input/range) に似ており、読み書き可能な範囲入力です。スライダーによって、ユーザーはあらかじめ定義された最小値と最大値の間の値を選択することができます。ユーザーは、水平または垂直のスライダーに沿ってスライダーのつまみを移動することで値を選択します。
 
-これら 3 つの範囲はすべて同じ ARIA の状態とプロパティを持ちますが、 `spinbutton` ロールは唯一の読み書き可能な範囲です。それはユーザーが操作することで値が変わる唯一のものです。そのため、フォーカスを受け取ることができなければなりません。さらに、キーボード操作、マウスクリック、タッチ操作に対応していなければなりません。
+`spinbutton` ロールも読み書き可能です。このロールは離散値の範囲を提供し、ユーザー操作によって値を選択します。スライダーと同様に、スピンボタンウィジェットはフォーカスを受け取り、キーボード操作、ポインター操作、タッチ操作に対応しなければなりません。
 
 > [!WARNING]
 > スピンボタンの値を変更するために、タッチベースの支援技術は、キーイベントを合成することによって値を増減するためのユーザージェスチャーに応答する必要があります。
@@ -45,11 +45,11 @@ ARIA は、プログレスバー、メーター、スライダー、スピンボ
 
 [`aria-valuenow`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuenow) 属性の値は最小値と最大値の間でなければなりません。この属性は `meter` では必須であり、`progressbar` ではオプションです。
 
-`spinbutton` では、 [`<input type="number">`](/ja/docs/Web/HTML/Reference/Elements/input/number) のような意味づけ HTML 要素を使用していない限り、値が更新された場合、 `aria-valuenow` の値もプログラムで更新する必要があります。
+`spinbutton` では、[`<input type="number">`](/ja/docs/Web/HTML/Reference/Elements/input/number) のような意味を持つ HTML 要素を使用していない限り、値が更新された場合、`aria-valuenow` の値もプログラムで更新する必要があります。
 
 オプションの [`aria-valuetext`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-valuetext) 属性は、 `aria-valuenow` の数値がスピンボタンの意図する値を反映していない場合に記載します。オプションの最小値、最大値、現在の値は数値でなければなりません。これらの数値が表す値が数値でない場合、 `aria-valuetext` 属性に数値を定義する文字列を設定sるう必要があります。例えば、 T シャツのサイズのスピンボタンを使用する場合、 `aria-valuenow` 属性が増加するにつれて、 `XX-Small` から `XX-Large` にシフトする必要があります。
 
-`aria-valuetext` の値は、値や `aria-valuenow` が更新されたときに更新しなければなりません。 ARIA 属性は意味づけ HTML 要素に対応しています。 `<input>` に相当する HTML 属性はありませんが、任意の {{htmlelement('input')}} 型に `aria-valuetext` を含めることができます。 `aria-valuetext` がスピンボタンにとって重要な機能である場合、代わりに {{HTMLElement('select')}} と {{HTMLElement('option')}} 要素を使用することを考慮してください。
+`aria-valuetext` の値は、値や `aria-valuenow` が更新されたときに更新しなければなりません。ARIA 属性は意味を持つ HTML 要素に対応しています。`<input>` に相当する HTML 属性はありませんが、任意の {{HTMLElement("input")}} 型に `aria-valuetext` を含めることができます。`aria-valuetext` がスピンボタンにとって重要な機能である場合は、代わりに {{HTMLElement("select")}} 要素と {{HTMLElement("option")}} 要素の使用を検討してください。
 
 アクセシブル名は**必須**です。スピンボタンの役割が HTML の {{HTMLElement('input')}} 要素に適用されている場合、アクセシブル名は関連する {{HTMLElement('label')}} から決まります。それ以外の場合は、表示するラベルが存在する場合は [`aria-labelledby`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) を、表示するラベルが存在しない場合は [`aria-label`](/ja/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) を使用してください。
 
@@ -83,8 +83,8 @@ ARIA は、プログレスバー、メーター、スライダー、スピンボ
 下記の例では、ユーザーが月を選択できるように `spinbutton` ロールが定義されています。
 
 ```html
-<p id="day">Enter the day of the month</p>
-<button type="button" tabindex="-1" aria-label="previous day">˱</button>
+<p id="day">月の日付を入力してください</p>
+<button type="button" tabindex="-1" aria-label="前の日">˱</button>
 <div
   role="spinbutton"
   tabindex="0"
@@ -95,17 +95,17 @@ ARIA は、プログレスバー、メーター、スライダー、スピンボ
   aria-labelledby="day">
   1
 </div>
-<button type="button" tabindex="-1" aria-label="next day">˲</button>
+<button type="button" tabindex="-1" aria-label="次の日">˲</button>
 ```
 
 この例では、ボタンを既定のタブ順から除去するために、負の `tabindex` を記載しています。また、通常は対話しない {{HTMLElement('div')}} に `tabindex` を追加して、 `spinbutton` 自体をタブ順に追加しています。この例ではスピンボタンにフォーカスがあるときとマウスユーザーがボタンをクリックしたときのキーボード操作を処理する JavaScript が必要です。
 
-### 意味づけした HTML
+### 意味を持つ HTML
 
-これも意味づけ HTML を使用することができ、 CSS や JavaScript の必要性を除去し、余計なボタンの増加や減少の機能を含めて提供することができます。下記のコードスニペットは前回の例から `spinbutton` ロールを取り除き、意味づけ HTML を使用した例を示しています。
+意味を持つ HTML を使用すると、CSS や JavaScript が不要になり、余計なボタンを増減させる機能も含める必要がなくなります。下記のコードスニペットは前の例から `spinbutton` ロールを削除し、意味を持つ HTML を使用した例を示しています。
 
 ```html
-<label for="day">Enter the day of the month</label>
+<label for="day">月の日付を入力してください</label>
 <input
   type="number"
   value="1"
@@ -115,7 +115,7 @@ ARIA は、プログレスバー、メーター、スライダー、スピンボ
   id="day" />
 ```
 
-{{EmbedLiveSample("With_semantic_HTML", 50, 50)}}
+{{EmbedLiveSample("意味を持つ_HTML", 50, 50)}}
 
 この場合、必要な JavaScript は入力値が変更されたときに `aria-valuetext` を更新することだけですが、この場合は実にオプション機能です。
 
@@ -134,11 +134,11 @@ ARIA は、プログレスバー、メーター、スライダー、スピンボ
 
 ## ベストプラクティス
 
-HTML の `<input type="number">` は暗黙的に `spinbutton` の `role` を持っています。 HTML の `<input type="date">` は 3 つの入れ子になったスピンボタンがあります。意味づけ HTML フォーム要素を意図する形で使用する場合は、 `aria-valuemax` 属性と `aria-valuemin` 属性を使用しないでください。代わりに `min` と `max` を使用してください。それ以外の場合、グローバルな `aria-*` 属性と他の `aria-*` 属性は `spinbutton` ロールに適用できます。
+HTML の `<input type="number">` には暗黙的に `spinbutton` の `role` が含まれます。HTML の `<input type="date">` には、月、日、年のそれぞれに 1 つずつ、3つの入れ子になったスピンボタンがあります。意味を持つ HTML フォーム要素を目的通りに使用する場合は、`aria-valuemax` 属性や `aria-valuemin` 属性を使用しないでください。代わりに `min` 属性と `max` 属性を使用してください。それ以外のグローバル `aria-*` 属性やスピンボタンロールに適用可能なその他の `aria-*` 属性は使用できます。
 
-### 意味づけ HTML の推奨
+### 意味を持つ HTML を推奨
 
-`spinbutton` の役割ではなく、ネイティブの {{HTMLElement("input")}} 要素である `number` 型の [`<input type="number">`](/ja/docs/Web/HTML/Reference/Elements/input/number) を使用することをお勧めします。
+`spinbutton` ロールの代わりに、ネイティブの {{HTMLElement("input")}} 要素の `number` 型である [`<input type="number">`](/ja/docs/Web/HTML/Reference/Elements/input/number) を使用することを推奨します。
 
 ## 仕様書
 
@@ -158,11 +158,3 @@ HTML の `<input type="number">` は暗黙的に `spinbutton` の `role` を持�
 - 動作例:
   - [Date picker spin button example](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/datepicker-spinbuttons/)
   - [Toolbar example: font-size picker](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/examples/toolbar/)
-
-<section id="Quick_links">
-
-1. [**WAI-ARIA ロール**](/ja/docs/Web/Accessibility/ARIA/Reference/Roles)
-
-   {{ListSubpagesForSidebar("/ja/docs/Web/Accessibility/ARIA/Roles", 1)}}
-
-</section>

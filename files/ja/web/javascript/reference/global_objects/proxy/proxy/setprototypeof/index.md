@@ -53,7 +53,7 @@ new Proxy(target, {
 
 ### 返値
 
-`setPrototypeOf()` メソッドは、プロトタイプが正常に変更されたかどうかを示す {{jsxref("Boolean")}} を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理型への変換)。
+`setPrototypeOf()` メソッドは、プロトタイプが正常に変更されたかどうかを示す {{jsxref("Boolean")}} を返す必要があります。それ以外の値は[論理値に変換されます](/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean#論理値への強制変換)。
 
 多くの操作（{{jsxref("Object.setPrototypeOf()")}} を含む）では、内部メソッド `[[SetPrototypeOf]]` が `false` を返した場合、{{jsxref("TypeError")}} が発生します。
 

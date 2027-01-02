@@ -1,11 +1,12 @@
 ---
-title: <content-distribution>
+title: "`<content-distribution>` データ型"
+short-title: <content-distribution>
 slug: Web/CSS/Reference/Values/content-distribution
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: c88e03530319b73272fd4f9a9f6ebe878f026004
 ---
 
-The **`<content-distribution>`** は{{glossary("enumerated", "列挙型")}}の値型で、{{cssxref("justify-content")}} および {{cssxref("align-content")}} プロパティ、それに {{cssxref("place-content")}} 一括指定で使用され、コンテナーの{{glossary("alignment subject", "配置対象物")}}の間の余白を分配するために使用されます。
+**`<content-distribution>`** は{{glossary("enumerated", "列挙型")}}の値型で、{{cssxref("justify-content")}} および {{cssxref("align-content")}} プロパティと {{cssxref("place-content")}} 一括指定プロパティで使用され、コンテナー内の{{glossary("alignment subject", "配置対象物")}}の間の余白を分配します。
 
 ## 構文
 
@@ -24,10 +25,10 @@ The **`<content-distribution>`** は{{glossary("enumerated", "列挙型")}}の�
   - : アイテムはコンテナー内で均等に配置され、両端に半分の大きさの空間が確保されます。隣接する 2 つのアイテム同士の間隔は均一で、最初のアイテムの前と最後のアイテムの後の間隔は、それ以外の間隔の半分の大きさになります。`space-around` のデフォルトの代替配置は `safe center` です。コンテナーに子要素が 1 つしかない場合、アイテムは中央に配置されます。
 
 - `space-evenly`
-  - : アイテムはコンテナー内で均等に配置され、両端には同じサイズの空間が確保されます。 隣接する 2 つのアイテム間、最初のアイテムの 前、最後のアイテムの後の間隔はすべて同じです。 `space-evenly` のデフォルトの代替配置は `safe center` です。 コンテナーに子要素が 1 つしかない場合、アイテムは中央に配置されます。
+  - : アイテムはコンテナー内で均等に配置され、両端には同じサイズの空間が確保されます。隣接する 2 つのアイテム間、最初のアイテムの前、最後のアイテムの後の間隔はすべて同じです。`space-evenly` のデフォルトの代替配置は `safe center` です。コンテナーに子要素が 1 つしかない場合、アイテムは中央に配置されます。
 
 - `stretch`
-  - : アイテムの合計サイズがコンテナーのサイズより小さい場合、伸長できるアイテムは {{cssxref("max-height")}}、{{cssxref("max-width")}}、または同等の機能によって課された制約を遵守しつつ、等間隔（比例ではなく）にサイズが拡大され、アイテムの合計サイズがコンテナーを正確に埋めるように調整されます。`stretch` のデフォルトの代替配置は、フレックスボックスでは `flex-start`、それ以外のレイアウトモードでは `start` です。アイテムが 1 つだけで、そのアイテムが伸長可能な場合、コンテナーを埋めるまで伸長されます。
+  - : アイテムの合計サイズがコンテナーのサイズより小さい場合、伸長できるアイテムは {{cssxref("max-height")}}、{{cssxref("max-width")}}、または同等の機能による制約を守りながら、サイズが等しく（比例ではなく）増加します。これにより、アイテムの合計サイズがコンテナーをちょうど満たします。`stretch` のデフォルトの代替配置は、フレックスボックスでは `flex-start`、それ以外のレイアウトモードでは `start` です。アイテムが 1 つだけで、そのアイテムが伸長可能な場合、コンテナーを満たすまで伸長されます。
 
 ## 仕様書
 
@@ -36,7 +37,7 @@ The **`<content-distribution>`** は{{glossary("enumerated", "列挙型")}}の�
 ## 関連情報
 
 - このデータ型を使用するプロパティ: {{cssxref("align-content")}}, {{cssxref("justify-content")}}, {{cssxref("place-content")}}
-- その他のボックス配置データ型: {{cssxref("baseline-position")}}, {{cssxref("content-position")}}, {{cssxref("overflow-position")}}, and {{cssxref("self-position")}}
+- その他のボックス配置データ型: {{cssxref("baseline-position")}}, {{cssxref("content-position")}}, {{cssxref("overflow-position")}}, {{cssxref("self-position")}}
 - [CSS ボックス配置](/ja/docs/Web/CSS/Guides/Box_alignment)モジュール
 - [CSS フレックスボックスレイアウト](/ja/docs/Web/CSS/Guides/Flexible_box_layout)モジュール
 - [CSS グリッドレイアウト](/ja/docs/Web/CSS/Guides/Grid_layout)モジュール

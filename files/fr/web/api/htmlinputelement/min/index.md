@@ -8,11 +8,11 @@ l10n:
 
 {{APIRef("HTML DOM")}}
 
-La propriété **`min`** de l'interface {{DOMxRef("HTMLInputElement")}} reflète l'attribut [`min`](/fr/docs/Web/HTML/Reference/Elements/input#min) de l'élément HTML {{HTMLElement("input")}}, qui définit généralement la valeur minimale valide pour un champ de saisie numérique ou de date-heure. Si l'attribut n'est pas explicitement défini, la propriété `min` est une chaîne vide.
+La propriété **`min`** de l'interface {{DOMxRef("HTMLInputElement")}} reflète l'attribut [`min`](/fr/docs/Web/HTML/Reference/Elements/input#min) de l'élément HTML {{HTMLElement("input")}}, qui définit généralement la valeur minimale valide pour un champ de saisie numérique ou de date-heure. Si l'attribut n'est pas explicitement défini, la propriété `min` est une chaîne de caractères vide.
 
 ## Valeur
 
-Une chaîne de caractères représentant la valeur `min` de l'élément ou une chaîne vide si aucun `min` n'est explicitement défini.
+Une chaîne de caractères représentant la valeur `min` de l'élément ou une chaîne de caractères vide si aucun `min` n'est explicitement défini.
 
 ## Exemple
 

@@ -2,7 +2,6 @@
 title: "ARIA : rôle presentation"
 short-title: presentation
 slug: Web/Accessibility/ARIA/Reference/Roles/presentation_role
-original_slug: Web/Accessibility/ARIA/Roles/presentation_role
 l10n:
   sourceCommit: a8b25483994fa47cf949b432ddf34a6bce2ddb2e
 ---

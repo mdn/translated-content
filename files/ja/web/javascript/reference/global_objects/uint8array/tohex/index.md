@@ -3,7 +3,7 @@ title: Uint8Array.prototype.toHex()
 short-title: toHex()
 slug: Web/JavaScript/Reference/Global_Objects/Uint8Array/toHex
 l10n:
-  sourceCommit: ac71221e1987611d58450dbee82642c83285c5a0
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
 **`toHex()`** は {{jsxref("Uint8Array")}} インスタンスのメソッドで、この `Uint8Array` オブジェクトのデータに基づいて 16 進エンコードされた文字列を返します。
@@ -53,7 +53,7 @@ for (let i = 0; i < data.length; i += 3) {
 
 ## 関連情報
 
-- [`Uint8Array.prototype.toHex` のポリフィル (`core-js`)](https://github.com/zloirock/core-js#uint8array-to--from-base64-and-hex)
+- [`Uint8Array.prototype.toHex` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/typed-arrays)
 - [es-shims による `Uint8Array.prototype.toHex` のポリフィル](https://www.npmjs.com/package/es-arraybuffer-base64)
 - {{jsxref("Uint8Array")}}
 - {{jsxref("Uint8Array.fromHex()")}}

@@ -3,7 +3,7 @@ title: "HTML: コンテンツの作成"
 short-title: コンテンツの作成
 slug: Learn_web_development/Getting_started/Your_first_website/Creating_the_content
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like", "Learn_web_development/Getting_started/Your_first_website/Styling_the_content", "Learn_web_development/Getting_started/Your_first_website")}}
@@ -138,7 +138,7 @@ alt テキストは、その画像が何を伝えているのかを読者が十�
 この節では、文字列をマークアップするために使用する基本的な HTML 要素をいくつか見ていきます。
 
 > [!NOTE]
-> Scrimba の [The basics of semantic HTML](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xid?via=mdn)<sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>は、HTML について有益な説明を提供する対話的ななレッスンであり、特にその意味的な側面がなぜ重要なのかに重点を置いています。
+> Scrimba の [The basics of semantic HTML](https://scrimba.com/frontend-path-c0j/~0xid?via=mdn)<sup>[_MDN 学習パートナー_](/ja/docs/MDN/Writing_guidelines/Learning_content#パートナーリンクと埋め込み)</sup>は、HTML について有益な説明を提供する対話的なレッスンであり、特にその意味的な側面がなぜ重要なのかに重点を置いています。
 
 ### 見出し
 

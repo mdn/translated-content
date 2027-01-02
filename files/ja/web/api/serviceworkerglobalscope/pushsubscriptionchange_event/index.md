@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: pushsubscriptionchange イベント"
 short-title: pushsubscriptionchange
 slug: Web/API/ServiceWorkerGlobalScope/pushsubscriptionchange_event
 l10n:
-  sourceCommit: 4f35a8237ee0842beb9cfef3354e05464ad7ce1a
+  sourceCommit: 5019c0ab87d0e75a5505c0d12aac1e135e1877d7
 ---
 
 {{APIRef("Push API")}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -16,12 +16,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} 等のメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("pushsubscriptionchange", (event) => {});
+```js-nolint
+addEventListener("pushsubscriptionchange", (event) => { })
+```
 
-onpushsubscriptionchange = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onpushsubscriptionchange = (event) => { }
 ```
 
 ## イベント型
@@ -42,40 +46,36 @@ onpushsubscriptionchange = (event) => {};
 この例は、サービスワーカーのコンテキストで実行するものであり、 `pushsubscriptionchange` イベントを待ち受けて、無効になった場合に再加入します。
 
 ```js
-self.addEventListener(
-  "pushsubscriptionchange",
-  (event) => {
-    const conv = (val) =>
-      self.btoa(String.fromCharCode.apply(null, new Uint8Array(val)));
-    const getPayload = (subscription) => ({
-      endpoint: subscription.endpoint,
-      publicKey: conv(subscription.getKey("p256dh")),
-      authToken: conv(subscription.getKey("auth")),
-    });
+self.addEventListener("pushsubscriptionchange", (event) => {
+  const conv = (val) =>
+    self.btoa(String.fromCharCode.apply(null, new Uint8Array(val)));
+  const getPayload = (subscription) => ({
+    endpoint: subscription.endpoint,
+    publicKey: conv(subscription.getKey("p256dh")),
+    authToken: conv(subscription.getKey("auth")),
+  });
 
-    const subscription = self.registration.pushManager
-      .subscribe(event.oldSubscription.options)
-      .then((subscription) =>
-        fetch("register", {
-          method: "post",
-          headers: {
-            "Content-type": "application/json",
-          },
-          body: JSON.stringify({
-            old: getPayload(event.oldSubscription),
-            new: getPayload(subscription),
-          }),
+  const subscription = self.registration.pushManager
+    .subscribe(event.oldSubscription.options)
+    .then((subscription) =>
+      fetch("register", {
+        method: "post",
+        headers: {
+          "Content-type": "application/json",
+        },
+        body: JSON.stringify({
+          old: getPayload(event.oldSubscription),
+          new: getPayload(subscription),
         }),
-      );
-    event.waitUntil(subscription);
-  },
-  false,
-);
+      }),
+    );
+  event.waitUntil(subscription);
+});
 ```
 
 加入の有効期限が切れたことを示す `pushsubscriptionchange` イベントが到着すると、プッシュマネージャーの {{domxref("PushManager.subscribe", "subscribe()")}} メソッドを呼び出して再加入します。返されたプロミスが解決されると、新しい加入を受け取ります。これは、 {{domxref("WorkerGlobalScope/fetch", "fetch()")}} 呼び出しを使用してアプリサーバーに配信され、 {{Glossary("JSON")}} 形式で加入の {{domxref("PushSubscription.endpoint", "endpoint")}} の返信をアプリサーバーに送信します。
 
-`onpushsubscriptionchange` イベントハンドラープロパティを使用してイベントハンドラーを設定することもできます。
+`onpushsubscriptionchange` イベントハンドラープロパティを使用してイベントハンドラーを設定することもできます。ただし、既存の `onpushsubscriptionchange` リスナーがある場合は置換されることに注意してください。
 
 ```js
 self.onpushsubscriptionchange = (event) => {

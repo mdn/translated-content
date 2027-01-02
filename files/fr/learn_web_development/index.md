@@ -3,7 +3,7 @@ title: Apprendre le développement web
 short-title: Apprendre
 slug: Learn_web_development
 l10n:
-  sourceCommit: 57bc2729e3963907c0b54158ae1a31318a2ebbd1
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 Bienvenue sur MDN **Apprendre le développement web** (aussi appelé **Apprendre**). Cette ressource propose un ensemble structuré de tutoriels pour enseigner les compétences et pratiques essentielles afin de devenir un·e développeur·euse front-end accompli·e, ainsi que des défis et des ressources complémentaires recommandées.
@@ -21,7 +21,7 @@ Bienvenue sur MDN **Apprendre le développement web** (aussi appelé **Apprendre
 >
 > ### Essayez les cours vidéo de notre partenaire
 >
-> Vous souhaitez suivre un cours vidéo interactif pour compléter nos articles ? Le [Parcours professionnel d'un développeur front-end <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) de Scrimba<sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> enseigne également les sujets contenus dans le Programme MDN.
+> Vous souhaitez suivre un cours vidéo interactif pour compléter nos articles ? Le [Parcours d'un·e développeur·euse front-end <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) de Scrimba<sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup> enseigne également les sujets contenus dans le Programme MDN.
 >
 > <mdn-scrim-inline url="https://scrimba.com/s06icdv" scrimtitle="Scrimba + MDN"></mdn-scrim-inline>
 
@@ -34,7 +34,7 @@ Bienvenue sur MDN **Apprendre le développement web** (aussi appelé **Apprendre
 - Au-delà des bases&nbsp;?
   - : Nos [modules d'extension](/fr/docs/Learn_web_development/Extensions) couvrent des compétences supplémentaires utiles à acquérir au fur et à mesure que vous élargissez vos connaissances et développez des spécialisations. Passez à ceux-ci après avoir terminé nos modules de base.
 - Vous travaillez dans un établissement scolaire&nbsp;?
-  - : Utilisez nos modules pour guider votre enseignement, consultez notre [page Enseignant·e·s](/fr/docs/Learn_web_development/Educators) pour plus d'idées, ou inscrivez vos étudiant·e·s au [Frontend Developer Career Path de Scrimba <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn)<sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>.
+  - : Utilisez nos modules pour guider votre enseignement, consultez notre [page Enseignant·e·s](/fr/docs/Learn_web_development/Educators) pour plus d'idées, ou inscrivez vos étudiant·e·s au [Parcours professionnel d'un·e développeur·euse Front-end de Scrimba <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn)<sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>.
 
 ## Testez vos compétences
 
@@ -67,8 +67,8 @@ Si vous souhaitez contribuer à l'amélioration du contenu, consultez [comment v
 
 ## Voir aussi
 
-- [Le parcours professionnel d'un développeur front-end <sup>(angl.)</sup>](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>
-  - : [Scrimba <sup>(angl.)</sup>](https://scrimba.com?via=mdn) Le _Parcours professionnel d'un développeur front-end_ enseigne tout ce qu'il faut savoir pour devenir un·e développeur·euse front-end compétent·e, avec des leçons interactives ludiques, des défis, des enseignant·e·s expérimenté·e·s et une communauté bienveillante. Passez de zéro à votre premier emploi front-end&nbsp;! De nombreux modules du cours sont disponibles gratuitement en version autonome.
+- [Le parcours d'un·e développeur·euse front-end <sup>(angl.)</sup>](https://scrimba.com/frontend-path-c0j?via=mdn) <sup>[_Partenaire d'apprentissage MDN_](/fr/docs/MDN/Writing_guidelines/Learning_content#liens_partenaires_et_intégrations)</sup>
+  - : [Scrimba <sup>(angl.)</sup>](https://scrimba.com?via=mdn) Le _Parcours d'un développeur front-end_ enseigne tout ce qu'il faut savoir pour devenir un·e développeur·euse front-end compétent·e, avec des leçons interactives ludiques, des défis, des enseignant·e·s expérimenté·e·s et une communauté bienveillante. Passez de zéro à votre premier emploi front-end&nbsp;! De nombreux modules du cours sont disponibles gratuitement en version autonome.
 - [Codecademy <sup>(angl.)</sup>](https://www.codecademy.com/)
   - : Un excellent site interactif pour apprendre les langages de programmation depuis le début.
 - [freeCodeCamp.org <sup>(angl.)</sup>](https://www.freecodecamp.org/)

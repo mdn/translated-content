@@ -3,17 +3,18 @@ title: "DOMTokenList: values() メソッド"
 short-title: values()
 slug: Web/API/DOMTokenList/values
 l10n:
-  sourceCommit: 41a8b9c9832359d445d136b6d7a8a28737badc6b
+  sourceCommit: c6a4f163003ff1a236ebd22d6d0dda79bbad0e3f
 ---
 
 {{APIRef("DOM")}}
 
-**`values()`** は {{domxref("DOMTokenList")}} インターフェイスのメソッドで、開発者がこの `DOMTokenList` に含まれるすべての値を処理することができる{{jsxref("Iteration_protocols","イテレーター","",1)}}を返します。それぞれの値は文字列です。
+**`values()`** は {{domxref("DOMTokenList")}} インターフェイスのメソッドで、開発者がこの `DOMTokenList` に含まれるすべての値を処理することができる{{jsxref("Iteration_protocols","イテレーター","",1)}}を返します。
+それぞれの値は文字列です。
 
 ## 構文
 
 ```js-nolint
-tokenList.values()
+values()
 ```
 
 ## 引数
@@ -26,7 +27,8 @@ tokenList.values()
 
 ## 例
 
-次の例では、 {{htmlelement("span")}} 要素に設定されたクラスのリストを {{domxref("Element.classList")}} を使用して `DOMTokenList` として受け取ります。 `values()` を使用して値を含むイテレーターを取得してから、 [for...of](/ja/docs/Web/JavaScript/Reference/Statements/for...of) ループを使用してそれぞれを反復処理し、それを `<span>` の {{domxref("Node.textContent")}} に書き込みます。
+次の例では、 {{htmlelement("span")}} 要素に設定されたクラスのリストを {{domxref("Element.classList")}} を使用して `DOMTokenList` として受け取ります。
+`values()` を使用して値を含むイテレーターを取得してから、 [for...of](/ja/docs/Web/JavaScript/Reference/Statements/for...of) ループを使用してそれぞれを反復処理し、それを `<span>` の {{domxref("Node.textContent")}} に書き込みます。
 
 最初に HTML です。
 
@@ -57,3 +59,7 @@ for (const value of iterator) {
 ## ブラウザーの互換性
 
 {{Compat}}
+
+## 関連情報
+
+- [`DOMTokenList.prototype.values` のポリフィル (`core-js`)](https://core-js.io/docs/features/web-standards/iterable-dom-collections)<sup>(英語)</sup>

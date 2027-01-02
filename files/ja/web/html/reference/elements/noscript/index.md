@@ -3,7 +3,7 @@ title: "`<noscript>` スクリプト無し要素"
 short-title: <noscript>
 slug: Web/HTML/Reference/Elements/noscript
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 4b8ea679f2d55adbc1234f44583ca23a9729fbdc
 ---
 
 **`<noscript>`** は [HTML](/ja/docs/Web/HTML) の要素で、ブラウザーがこのページ上のスクリプトの種類に対応していない場合や、スクリプトの実行が無効にされている場合に表示する HTML の部分を定義します。
@@ -11,6 +11,13 @@ l10n:
 ## 属性
 
 この要素には[グローバル属性](/ja/docs/Web/HTML/Reference/Global_attributes)のみがあります。
+
+## 使用上のメモ
+
+`<noscript>` 要素は、スクリプトが有効かどうかに応じて、その子要素の表示方法を変更します。
+
+- スクリプトが無効になっている場合、`<noscript>` 要素は、その子要素を [HTML コンテンツ](/ja/docs/Web/API/HTMLElement)として表します。
+- スクリプトが有効になっている場合、`<noscript>` 要素は、その子要素を[テキスト](/ja/docs/Web/API/Text)として表します。
 
 ## 例
 
@@ -31,13 +38,6 @@ l10n:
 [外部リンク](https://www.mozilla.org/)
 
 ロック！！
-
-## 使用上のメモ
-
-`<noscript>` 要素は、スクリプトが有効かどうかに応じて、その子要素の表示方法を変更します。
-
-- スクリプトが無効になっている場合、`<noscript>` 要素は、その子要素を [HTML コンテンツ](/ja/docs/Web/API/HTMLElement)として表します。
-- スクリプトが有効になっている場合、`<noscript>` 要素は、その子要素を[テキスト](/ja/docs/Web/API/Text)として表します。
 
 ## 技術的概要
 

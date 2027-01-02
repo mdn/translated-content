@@ -3,7 +3,7 @@ title: "ServiceWorkerGlobalScope: backgroundfetchfail イベント"
 short-title: backgroundfetchfail
 slug: Web/API/ServiceWorkerGlobalScope/backgroundfetchfail_event
 l10n:
-  sourceCommit: c77a11ee1509542c16b0348afc4fcb3ffe588e1c
+  sourceCommit: 60898650ee472d10cc15cb91c982fede0d0c5e34
 ---
 
 {{APIRef("Background Fetch API")}}{{SeeCompatTable}}{{SecureContext_Header}}{{AvailableInWorkers("service")}}
@@ -14,12 +14,16 @@ l10n:
 
 ## 構文
 
-このイベント名を {{domxref("EventTarget.addEventListener", "addEventListener()")}} などのメソッドで使用するか、イベントハンドラープロパティを設定するかしてください。
+このイベント名を {{domxref("EventTarget/addEventListener", "addEventListener()")}} で使用してください。
 
-```js
-addEventListener("backgroundfetchfail", (event) => {});
+```js-nolint
+addEventListener("backgroundfetchfail", (event) => { })
+```
 
-onbackgroundfetchfail = (event) => {};
+また、インターフェイスの[イベントハンドラープロパティ](/ja/docs/Web/API/Document_Object_Model/Events#onevent_プロパティの使用)に代入することもできます。
+
+```js-nolint
+onbackgroundfetchfail = (event) => { }
 ```
 
 ## イベント型
@@ -27,13 +31,6 @@ onbackgroundfetchfail = (event) => {};
 {{domxref("BackgroundFetchUpdateUIEvent")}} です。
 
 {{InheritanceDiagram("BackgroundFetchUpdateUIEvent")}}
-
-## イベントプロパティ
-
-_親である {{domxref("BackgroundFetchEvent")}} から継承したプロパティがあります。_
-
-- {{domxref("BackgroundFetchUpdateUIEvent.updateUI()")}}
-  - : ブラウザーがフェッチ操作の進捗状況を表示するために表示する要素の UI を更新します。
 
 ## 解説
 
@@ -51,7 +48,7 @@ _親である {{domxref("BackgroundFetchEvent")}} から継承したプロパテ
 
 ```js
 addEventListener("backgroundfetchfail", (event) => {
-  event.updateUI({ title: "Could not complete download" });
+  event.updateUI({ title: "ダウンロードを完了できませんでした" });
 });
 ```
 

@@ -147,7 +147,7 @@ Las cadenas en JavaScript son secuencias de [caracteres Unicode](/es/docs/Web/Ja
 
 Si deseas representar un solo caracter, simplemente usa una cadena que consta de ese único caracter.
 
-Para encontrar la longitud de una cadena (en unidades de código), accede a su propiedad {{jsxref("String.length", "lenght")}}:
+Para encontrar la longitud de una cadena (en unidades de código), accede a su propiedad {{jsxref("String.length", "length")}}:
 
 ```js
 "hello".length; // 5

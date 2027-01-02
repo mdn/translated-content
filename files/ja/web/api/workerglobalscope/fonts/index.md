@@ -3,12 +3,12 @@ title: "WorkerGlobalScope: fonts プロパティ"
 short-title: fonts
 slug: Web/API/WorkerGlobalScope/fonts
 l10n:
-  sourceCommit: cc070123f72376faec06e36622c4fc723a75325f
+  sourceCommit: ae380dd2b211ab497e064d4074ff81e71cb91a00
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("CSS Font Loading API")}}{{AvailableInWorkers("worker")}}
 
-**`fonts`** は {{domxref("WorkerGlobalScope")}} インターフェイスのプロパティで、このワーカーの {{domxref("FontFaceSet")}} インターフェイスを返します。
+**`fonts`** は {{domxref("WorkerGlobalScope")}} インターフェイスの読み取り専用プロパティで、このワーカーの {{domxref("FontFaceSet")}} インターフェイスを返します。
 
 このプロパティは [CSS フォント読み込み API](/ja/docs/Web/API/CSS_Font_Loading_API) の一部です。
 

@@ -126,4 +126,4 @@ Le résultat ressemble à ceci&nbsp;:
 - La règle {{CSSxRef("@font-palette-values")}}
 - La fonction {{CSSxRef("color_value/color-mix", "color-mix()")}}
 - Le guide [des valeurs de couleur CSS](/fr/docs/Web/CSS/Guides/Colors/Color_values)
-- L'entrée de glossaire {{Glossary("Color space", "Espace colorimétrique")}}
+- L'entrée du glossaire {{Glossary("Color space", "Espace colorimétrique")}}

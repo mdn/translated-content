@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 04b91d4a12bec8c3adad0de48a030f6b6c4e4d1e
 ---
 
-{{APIRef("Visual Viewport")}}
+{{APIRef("CSSOM view API")}}
 
 **`offsetTop`** は {{domxref("VisualViewport")}} インターフェイスの読み取り専用プロパティで、視覚的ビューポートの上端の、レイアウトビューポートの上端からのオフセットを CSS ピクセル単位で返します。現在の文書が完全にアクティブでない場合は `0` が返されます。
 

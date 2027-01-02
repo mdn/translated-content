@@ -2,9 +2,8 @@
 title: Tomando decisiones en tu código — condicionales
 short-title: Condicionales
 slug: Learn_web_development/Core/Scripting/Conditionals
-original_slug: Learn/JavaScript/Building_blocks/conditionals
 l10n:
-  sourceCommit: 9d3d642daf9df9ece138fa39972edc5f7d6dcd6b
+  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Silly_story_generator", "Learn_web_development/Core/Scripting/Test_your_skills/Conditionals", "Learn_web_development/Core/Scripting")}}
@@ -103,10 +102,48 @@ if (shoppingDone === true) {
 }
 ```
 
-Este código, tal como está, siempre da como resultado que la variable `shoppingDone` devuelva `false`, lo que significa una decepción para nuestra pobre criatura. Dependería de nosotros proporcionar un mecanismo para que la variable `shoppingDone` se establezca en `true` si las compras se hicieron.
+Este código, tal como está, siempre da como resultado que la variable `shoppingDone` devuelva `false`, lo que significa una decepción para nuestra pobre criatura. Depende de nosotros proporcionar un mecanismo para que la madre o el padre establezca `shoppingDone` en `true` si la criatura hizo las compras.
 
-> [!NOTE]
-> Puedes ver una [versión más completa de este ejemplo en GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/allowance-updater.html) (también puedes verla [funcionando en vivo](https://mdn.github.io/learning-area/javascript/building-blocks/allowance-updater.html).)
+Por ejemplo:
+
+```html hidden live-sample___allowance-updater
+<label for="shopping-check">¿Ya se hicieron las compras? </label>
+<input type="checkbox" id="shopping-check" />
+
+<p></p>
+```
+
+```js hidden live-sample___allowance-updater
+const checkBox = document.querySelector("input");
+const para = document.querySelector("p");
+let shoppingDone = false;
+
+checkBox.addEventListener("change", () => {
+  if (shoppingDone === false) {
+    shoppingDone = true;
+  } else {
+    shoppingDone = false;
+  }
+  updateAllowance();
+});
+
+function updateAllowance() {
+  let childAllowance;
+  if (shoppingDone === true) {
+    childAllowance = 10;
+  } else {
+    childAllowance = 5;
+  }
+
+  para.textContent = `La criatura ganó $${childAllowance} esta semana.`;
+}
+
+updateAllowance();
+```
+
+{{embedlivesample("allowance-updater", "100%", "100")}}
+
+Para ver el código fuente completo del ejemplo anterior, haz clic en el botón Play para abrirlo en MDN Playground.
 
 ### else if
 
@@ -160,9 +197,6 @@ function setWeather() {
 2. En el JavaScript, guardamos una referencia tanto al elemento {{htmlelement("select")}} como al {{htmlelement("p")}}, y agregamos un detector de eventos al elemento `<select>` para que, cuando su valor cambie, se ejecute la función `setWeather()`.
 3. Cuando esta función se ejecuta, primero asignamos a una variable llamada `choice` el valor actualmente seleccionado en el elemento `<select>`. Luego usamos una sentencia condicional para mostrar distintos textos dentro del párrafo dependiendo del valor de `choice`. Fíjate cómo todas las condiciones se prueban en bloques `else if () { }`, excepto la primera, que se prueba en un bloque `if () { }`.
 4. La última opción, dentro del bloque `else { }`, es básicamente una opción de "último recurso" — el código dentro de ella se ejecutará si ninguna de las condiciones es `true`. En este caso, sirve para vaciar el texto del párrafo si no hay nada seleccionado, por ejemplo, si el usuario decide volver a seleccionar la opción de relleno "--Elige una opción--" mostrada al principio.
-
-> [!NOTE]
-> También puedes [encontrar este ejemplo en GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/simple-else-if.html) (y [verlo funcionando en vivo](https://mdn.github.io/learning-area/javascript/building-blocks/simple-else-if.html) ahí también.)
 
 ### Una nota sobre los operadores de comparación
 
@@ -367,9 +401,6 @@ function setWeather() {
 
 {{ EmbedLiveSample('Un_ejemplo_de_switch', '100%', 100, "", "") }}
 
-> [!NOTE]
-> También puedes [encontrar este ejemplo en GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/simple-switch.html) (y [verlo funcionando en vivo](https://mdn.github.io/learning-area/javascript/building-blocks/simple-switch.html) ahí también.)
-
 ## Operador ternario
 
 Hay una última pieza de sintaxis que queremos presentarte antes de ponerte a jugar con algunos ejemplos. El [operador ternario o condicional](/es/docs/Web/JavaScript/Reference/Operators/Conditional_operator) es una pequeña pieza de sintaxis que prueba una condición y devuelve un valor/expresión si es `true`, y otro si es `false` — puede ser útil en algunas situaciones, y ocupa mucho menos código que un bloque `if...else` si tienes dos opciones entre las que se elige mediante una condición `true`/`false`. El pseudocódigo se ve así:
@@ -424,9 +455,6 @@ select.addEventListener("change", () =>
 Aquí tenemos un elemento {{htmlelement('select')}} para elegir un tema (negro o blanco), más un sencillo {{htmlelement("Heading_Elements", "h1")}} para mostrar el título de un sitio web. También tenemos una función llamada `update()`, que recibe dos colores como parámetros (entradas). El color de fondo del sitio se establece con el primer color proporcionado, y el color del texto con el segundo.
 
 Finalmente, también tenemos un detector de eventos [onchange](/es/docs/Web/API/HTMLElement/change_event) que sirve para ejecutar una función que contiene un operador ternario. Comienza con una condición de prueba — `select.value === 'black'`. Si devuelve `true`, ejecutamos la función `update()` con parámetros de negro y blanco, lo que significa que terminamos con un color de fondo negro y un color de texto blanco. Si devuelve `false`, ejecutamos la función `update()` con parámetros de blanco y negro, lo que significa que los colores del sitio se invierten.
-
-> [!NOTE]
-> También puedes [encontrar este ejemplo en GitHub](https://github.com/mdn/learning-area/blob/main/javascript/building-blocks/simple-ternary.html) (y [verlo funcionando en vivo](https://mdn.github.io/learning-area/javascript/building-blocks/simple-ternary.html) ahí también.)
 
 ## Implementación de un calendario básico
 

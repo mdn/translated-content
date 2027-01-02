@@ -92,8 +92,8 @@ Cette fonctionnalité est destinée à être observée par les robots d'explorat
 
 - L'en-tête HTTP {{HTTPHeader("X-Robots-Tag")}}
 - [Guide de configuration robots.txt](/fr/docs/Web/Security/Practical_implementation_guides/Robots_txt)
-- L'entrée de glossaire {{Glossary("robots.txt")}}
-- L'entrée de glossaire {{Glossary("Search engine", "moteur de recherche")}}
+- L'entrée du glossaire {{Glossary("robots.txt")}}
+- L'entrée du glossaire {{Glossary("Search engine", "moteur de recherche")}}
 - {{RFC("9309", "Robots Exclusion Protocol")}}
 - [MetaExtensions du wiki WHATWG <sup>(angl.)</sup>](https://wiki.whatwg.org/wiki/MetaExtensions)
 - [Utiliser la balise meta robots <sup>(angl.)</sup>](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag#robotsmeta) sur developers.google.com

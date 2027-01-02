@@ -1,15 +1,16 @@
 ---
-title: WorkerNavigator.serial
+title: "WorkerNavigator: serial プロパティ"
+short-title: serial
 slug: Web/API/WorkerNavigator/serial
 l10n:
-  sourceCommit: f7dae62645a2c735ed6f6ed63f664bf279fdfc4b
+  sourceCommit: 6fe7a18b80e55d9d25dcc16dfb010eec09460bb8
 ---
 
-{{APIRef("Web Workers API")}}{{SeeCompatTable}}
+{{APIRef("Web Serial API")}}{{SecureContext_Header}}{{AvailableInWorkers("dedicated")}}
 
-**`serial`** は {{domxref("WorkerNavigator")}} インターフェイスの読み取り専用プロパティで、 {{domxref("Serial")}} オブジェクトを返します。これは{{domxref("Web Serial API", "ウェブシリアル API", "", 1)}} へのエントリーポイントを表してます。
+**`serial`** は {{domxref("WorkerNavigator")}} インターフェイスの読み取り専用プロパティで、{{domxref("Serial")}} オブジェクトを返します。このオブジェクトは、[ウェブシリアル API](/ja/docs/Web/API/Web_Serial_API) のワーカー向けエントリーポイントを表します。
 
-取得する際には、常に同じ {{domxref("Serial")}} オブジェクトのインスタンスが返されることになります。
+常に同じ {{domxref("Serial")}} オブジェクトのインスタンスが返されます。
 
 ## 値
 
@@ -17,11 +18,13 @@ l10n:
 
 ## 例
 
-以下の例では、`getPorts()` メソッドを使用して、使用できるポートのリストを初期化しています。
+### 利用可能なポートを一覧表示する
+
+次の例では、`getPorts()` メソッドを使用して利用可能なポートの一覧を初期化します。
 
 ```js
 navigator.serial.getPorts().then((ports) => {
-  // Initialize the list of available ports.
+  // 利用可能なポートの一覧を初期化
 });
 ```
 
@@ -35,5 +38,5 @@ navigator.serial.getPorts().then((ports) => {
 
 ## 関連情報
 
-- [Read from and write to a serial port](https://web.dev/serial/)
-- [Getting started with the web serial API](https://codelabs.developers.google.com/codelabs/web-serial#0)
+- [シリアルポートに対して読み取り / 書き込みを行う](https://developer.chrome.com/docs/capabilities/serial)
+- [Web Serial API のスタートガイド](https://codelabs.developers.google.com/codelabs/web-serial#0)

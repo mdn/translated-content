@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 0444ab41bb372e63b3345f50e5b1e4e6a96c21d5
 ---
 
-{{securecontext_header}}{{APIRef("File System Access API")}}
+{{securecontext_header}}{{APIRef("File System API")}}
 
 {{domxref("FileSystemDirectoryHandle")}} インターフェイスの **`getFileHandle()`** メソッドは、メソッドが呼ばれたディレクトリー内の指定した名前のファイルを表す {{domxref('FileSystemFileHandle')}} を返します。
 

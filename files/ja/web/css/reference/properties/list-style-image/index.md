@@ -1,8 +1,9 @@
 ---
-title: list-style-image
+title: "`list-style-image` プロパティ"
+short-title: list-style-image
 slug: Web/CSS/Reference/Properties/list-style-image
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 880c2c4b113c6fe127ca3ae3603a56ef7a2eb9a6
 ---
 
 **`list-style-image`** は [CSS](/ja/docs/Web/CSS) のプロパティで、リストアイテムのマーカーとして使われる画像を設定します。
@@ -95,10 +96,12 @@ list-style-image: unset;
 
 ### 値
 
+このプロパティは、以下の一覧から選んだ値を 1 つ指定します。
+
 - {{cssxref("image")}}
-  - : マーカーとして使う画像の場所です。
+  - : マーカーとして使う有効な画像です。
 - `none`
-  - : 画像をマーカーとして使用しないことを指定します。この値が設定された場合、代わりに {{ Cssxref("list-style-type") }} で定義されたマーカーが使われます。これは、 {{cssxref("list-style")}} の既定値です。
+  - : 画像をマーカーとして使用しないことを指定します。この値が設定された場合、代わりに {{ Cssxref("list-style-type") }} で定義されたマーカーが使われます。これは、{{cssxref("list-style")}} のデフォルト値です。
 
 ## 公式定義
 
@@ -112,7 +115,7 @@ list-style-image: unset;
 
 ### url 値の使用
 
-この例ではマーカーとして星印を使用しており、これは {{cssxref("url_value", "&lt;url&gt;")}} 画像関数を使用して入れたものです。
+この例では、{{cssxref("url_value", "&lt;url&gt;")}} 値を使用して星印をマーカーに指定しています。
 
 #### HTML
 
@@ -137,7 +140,7 @@ ul {
 
 ### グラデーションの使用
 
-この例では [CSS グラデーション](/ja/docs/Web/CSS/Guides/Images/Using_gradients)をマーカーとして使用しており、 {{cssxref("gradient/linear-gradient", "linear-gradient()")}} 画像関数を用いて作成しています。
+この例では [CSS グラデーション](/ja/docs/Web/CSS/Guides/Images/Using_gradients)をマーカーとして使用しており、{{cssxref("gradient/linear-gradient", "linear-gradient()")}} 関数で作成しています。
 
 #### HTML
 

@@ -3,36 +3,16 @@ title: "HTMLImageElement: referrerPolicy プロパティ"
 short-title: referrerPolicy
 slug: Web/API/HTMLImageElement/referrerPolicy
 l10n:
-  sourceCommit: a3d9f61a8990ba7b53bda9748d1f26a9e9810b18
+  sourceCommit: 7b9f3c730d1909846f80c70d84ac265d93d82af2
 ---
 
 {{APIRef("HTML DOM")}}
 
-**`HTMLImageElement.referrerPolicy`** プロパティは、
-HTML の {{HTMLElement("img")}} 要素の [`referrerpolicy`](/ja/docs/Web/HTML/Reference/Elements/img#referrerpolicy) 属性を反映し、リソースの取得時に送信されるリファラーを定義します。
+**`referrerPolicy`** は {{domxref("HTMLImageElement")}} インターフェイスのプロパティで、リソースの取得時に送信するリファラーを定義します。`<img>` 要素の [`referrerpolicy`](/ja/docs/Web/HTML/Reference/Elements/img#referrerpolicy) コンテンツ属性を反映します。
 
 ## 値
 
-文字列で、以下の何れかです。
-
-- `no-referrer`
-  - : {{HTTPHeader("Referer")}} ヘッダーは完全に省略されます。リクエストと共に送信されるリファラー情報はありません。
-- `no-referrer-when-downgrade`
-  - : プロトコルのセキュリティレベルが変わらない場合（例: HTTP→HTTP、HTTPS→HTTPS）にはリファラーとして URL を送信し、セキュリティレベルの低い宛先（例: HTTPS→HTTP）には送信しません。
-- `origin`
-  - : どのような場合でも、この文書のオリジンだけをリファラーとして送信します。
-    文書 `https://example.com/page.html` はリファラーとして `https://example.com/` を送ります。
-- `origin-when-cross-origin`
-  - : 同一オリジンリクエストを行う場合は完全な URL を送信し、それ以外の場合は文書のオリジンのみを送信します。
-- `same-origin`
-  - : リファラーは[同一サイトオリジン](/ja/docs/Web/Security/Defenses/Same-origin_policy)には送信されますが、オリジン間リクエストではリファラー情報が送信されません。
-- `strict-origin`
-  - : プロトコルのセキュリティレベルが変わらない場合（例: HTTPS→HTTPS）だけ、文書のオリジンをリファラーとして送信し、セキュリティレベルの低い宛先（例: HTTPS→HTTP）には送信しないようにします。
-- `strict-origin-when-cross-origin` (default)
-  - : これは、ポリシーが指定されていない場合のユーザーエージェントの既定の動作です。同一オリジンリクエストを行う場合は完全な URL を送信し、プロトコルのセキュリティレベルが変わらない場合はオリジンのみを送信し（例: HTTPS→HTTPS）、セキュリティレベルの低い宛先にはヘッダーを送信しません（例: HTTPS→HTTP）。
-- `unsafe-url`
-  - : 同一オリジンまたはオリジン間リクエストを実行するときに、完全な URL を送信します。このポリシーは、 TLS で保護されたリソースから安全でないオリジンへのオリジンとパスを漏洩します。
-    この設定の影響を慎重に検討してください。
+文字列で、値は `no-referrer`、`no-referrer-when-downgrade`、`origin`、`origin-when-cross-origin`、`same-origin`、`strict-origin`、`strict-origin-when-cross-origin`、`unsafe-url` のいずれかです。それぞれの意味については、HTML の [`<img>`](/ja/docs/Web/HTML/Reference/Elements/img#referrerpolicy) リファレンスを参照してください。
 
 ## 例
 
@@ -55,6 +35,6 @@ div.appendChild(img); // オリジンをリファラーとして画像を取得�
 
 ## 関連情報
 
-- {{domxref("HTMLAnchorElement.referrerPolicy")}},
-  {{domxref("HTMLAreaElement.referrerPolicy")}},
-  {{domxref("HTMLIFrameElement.referrerPolicy")}}
+- {{domxref("HTMLAnchorElement.referrerPolicy")}}
+- {{domxref("HTMLAreaElement.referrerPolicy")}}
+- {{domxref("HTMLIFrameElement.referrerPolicy")}}

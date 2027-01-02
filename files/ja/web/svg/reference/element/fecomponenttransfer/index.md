@@ -2,12 +2,12 @@
 title: <feComponentTransfer>
 slug: Web/SVG/Reference/Element/feComponentTransfer
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-**`<feComponentTransfer>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、それぞれのピクセルについて、色成分ごとにデータの再マッピングを行います。これにより、明るさの調整、コントラストの調整、カラーバランス、閾値処理などの操作をすることができるす。
+**`<feComponentTransfer>`** は [SVG](/ja/docs/Web/SVG) のフィルタープリミティブで、各ピクセルのデータを色成分ごとに再マッピングします。これにより、明るさやコントラストの調整、カラーバランスの変更、閾値処理などができます。
 
-計算は、事前乗算されていない色値に対して行われます。それぞれのチャンネル（R、G、B、A）を、子要素 {{SVGElement("feFuncR")}}、{{SVGElement("feFuncB")}}、{{SVGElement("feFuncG")}}、{{SVGElement("feFuncA")}} が返す結果に変更することで、色が変更されます。複数の同じ要素が指定された場合は、最後に指定されたものが使用されます。また、いずれかのチャンネルを変更するための要素が指定されていない場合は、そのチャンネルに対して恒等変換が指定された場合と同じ効果になります。
+計算は前乗算されていない色値に対して行われます。各チャンネル（R、G、B、A）の値を、子要素 {{SVGElement("feFuncR")}}、{{SVGElement("feFuncB")}}、{{SVGElement("feFuncG")}}、{{SVGElement("feFuncA")}} が返す結果に置き換えることで、色を変更します。同じ種類の子要素が複数指定されている場合は、最後に指定されたものが使用されます。チャンネルを変更する子要素が指定されていない場合、そのチャンネルには恒等変換が指定されたのと同じ効果があります。
 
 他のフィルタープリミティブと同様に、デフォルトで `linearRGB` {{glossary("color space", "色空間")}}の色成分を処理します。{{svgattr("color-interpolation-filters")}} を使用することで、代わりに `sRGB` を使用することもできます。
 
@@ -16,6 +16,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#コア属性)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#イベント属性)
+
+### 特有の属性
 
 - {{SVGAttr("in")}}
 - [フィルタープリミティブ属性](/ja/docs/Web/SVG/Reference/Attribute#フィルタープリミティブ属性（プレゼンテーション属性）): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
@@ -83,17 +90,17 @@ l10n:
     </filter>
   </defs>
   <g font-weight="bold">
-    <text x="0" y="20">Default</text>
+    <text x="0" y="20">デフォルト</text>
     <rect x="0" y="30" width="100%" height="20"></rect>
-    <text x="0" y="70">Identity</text>
+    <text x="0" y="70">恒等変換</text>
     <rect x="0" y="80" width="100%" height="20" filter="url(#identity)"></rect>
-    <text x="0" y="120">Table lookup</text>
+    <text x="0" y="120">テーブル参照</text>
     <rect x="0" y="130" width="100%" height="20" filter="url(#table)"></rect>
-    <text x="0" y="170">Discrete table lookup</text>
+    <text x="0" y="170">離散テーブル参照</text>
     <rect x="0" y="180" width="100%" height="20" filter="url(#discrete)"></rect>
-    <text x="0" y="220">Linear function</text>
+    <text x="0" y="220">線形関数</text>
     <rect x="0" y="230" width="100%" height="20" filter="url(#linear)"></rect>
-    <text x="0" y="270">Gamma function</text>
+    <text x="0" y="270">ガンマ関数</text>
     <rect x="0" y="280" width="100%" height="20" filter="url(#gamma)"></rect>
   </g>
 </svg>

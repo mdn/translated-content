@@ -1,11 +1,14 @@
 ---
-title: shape-margin
+title: "`shape-margin` プロパティ"
+short-title: shape-margin
 slug: Web/CSS/Reference/Properties/shape-margin
 l10n:
-  sourceCommit: 33094d735e90b4dcae5733331b79c51fee997410
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`shape-margin`** は [CSS](/ja/docs/Web/CSS) のプロパティで、{{cssxref("shape-outside")}} を使用して作成された CSS シェイプのマージンを設定します。
+
+マージンを設定すると、シェイプ（**浮動要素**）の縁と周囲のコンテンツとの間隔を調整できます。
 
 {{InteractiveExample("CSS デモ: shape-margin")}}
 
@@ -50,8 +53,6 @@ shape-margin: 5%;
   shape-outside: circle(50%);
 }
 ```
-
-マージンで、シェイプ (**浮動要素**) の縁と周囲のコンテンツとの間隔を調整することができます。
 
 ## 構文
 

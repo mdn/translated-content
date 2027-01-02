@@ -6,7 +6,7 @@ l10n:
   sourceCommit: 7cac5cc51350b7688903656bb36d79152f82d01f
 ---
 
-{{APIRef("fetchLater API")}}{{SeeCompatTable}}
+{{APIRef("Fetch API")}}{{SeeCompatTable}}
 
 **`fetchLater()`** は {{domxref("Window")}} インターフェイスのメソッドで、遅延取得を作成します。
 

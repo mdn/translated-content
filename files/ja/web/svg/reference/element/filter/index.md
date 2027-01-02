@@ -2,7 +2,7 @@
 title: <filter>
 slug: Web/SVG/Reference/Element/filter
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 **`<filter>`** は [SVG](/ja/docs/Web/SVG) の要素で、原子フィルタープリミティブをグループ化してカスタムフィルター効果を定義します。これ自身はレンダリングされず、 SVG 要素の {{SVGAttr("filter")}} 属性や SVG/HTML 要素の {{Glossary("CSS")}} の {{cssxref("filter")}} プロパティで使用する必要があります。
@@ -12,6 +12,13 @@ l10n:
 {{svginfo}}
 
 ## 属性
+
+### グローバル属性
+
+- [コア属性](/ja/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [イベント属性](/ja/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### 特有の属性
 
 - {{SVGAttr("x")}}
 - {{SVGAttr("y")}}
@@ -48,7 +55,7 @@ l10n:
 
 #### 結果
 
-{{EmbedLiveSample("Example",235,150)}}
+{{EmbedLiveSample("adding_a_blur_effect",235,150)}}
 
 ## 仕様書
 

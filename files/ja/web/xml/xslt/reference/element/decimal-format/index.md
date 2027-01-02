@@ -2,12 +2,12 @@
 title: <xsl:decimal-format>
 slug: Web/XML/XSLT/Reference/Element/decimal-format
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:decimal-format>` 要素は、`format-number( )` 関数を使用して数字を文字列に変換する際に使用される文字と記号を定義します。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:decimal-format

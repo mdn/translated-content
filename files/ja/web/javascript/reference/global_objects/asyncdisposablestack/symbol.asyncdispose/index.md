@@ -3,10 +3,10 @@ title: AsyncDisposableStack.prototype[Symbol.asyncDispose]()
 short-title: "[Symbol.asyncDispose]()"
 slug: Web/JavaScript/Reference/Global_Objects/AsyncDisposableStack/Symbol.asyncDispose
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
 ---
 
-{{jsxref("AsyncDisposableStack")}} インスタンスの **`[Symbol.asyncDispose]()`** メソッドは、非同期破棄プロトコルを実装し、{{jsxref("Statements/await_using", "await using")}} とともに使用されたときにオブジェクトを破棄できるようにします。これは、{{jsxref("AsyncDisposableStack/disposeAsync", "disposeAsync()")}} メソッドのエイリアスです。
+**`[Symbol.asyncDispose]()`** は {{jsxref("AsyncDisposableStack")}} インスタンスのメソッドで、非同期破棄プロトコルを実装し、{{jsxref("Statements/await_using", "await using")}} とともに使用されたときにオブジェクトを破棄できるようにします。これは、{{jsxref("AsyncDisposableStack/disposeAsync", "disposeAsync()")}} メソッドのエイリアスです。
 
 ## 構文
 
@@ -26,7 +26,7 @@ asyncDisposableStack[Symbol.asyncDispose]()
 
 ### `await using` によるスタックの宣言
 
-`Symbol.asyncDispose` メソッドは、 `await using` 宣言内で自動的に呼び出されることを意図しています。
+`Symbol.asyncDispose` メソッドは、`await using` 宣言内で自動的に呼び出されることを意図しています。
 
 ```js
 async function doSomething() {
@@ -48,6 +48,7 @@ async function doSomething() {
 
 ## 関連情報
 
+- [`AsyncDisposableStack.prototype[Symbol.asyncDispose]` のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/explicit-resource-management)
 - [JavaScript のリソース管理](/ja/docs/Web/JavaScript/Guide/Resource_management)
 - {{jsxref("AsyncDisposableStack")}}
 - {{jsxref("AsyncDisposableStack.prototype.disposeAsync()")}}

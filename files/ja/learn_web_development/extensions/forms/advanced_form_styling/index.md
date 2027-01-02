@@ -419,7 +419,7 @@ button {
 }
 ```
 
-ファイルピッカーで選択されたファイルを一覧表示するページに、コントロールの下部に JavaScript を追加しました。これは [`<input type="file">`](/ja/docs/Web/HTML/Reference/Elements/input/file#examples) リファレンスページにある例の簡略版です。
+ファイルピッカーで選択されたファイルを一覧表示するページに、コントロールの下部に JavaScript を追加しました。これは [`<input type="file">`](/ja/docs/Web/HTML/Reference/Elements/input/file#例) リファレンスページにある例の簡略版です。
 
 ```js live-sample___ugly-styling
 const fileInput = document.querySelector("#file");

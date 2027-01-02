@@ -5,7 +5,7 @@ l10n:
   sourceCommit: d76defab4ca13261e9de81ae1df125345f847b0a
 ---
 
-{{securecontext_header}}{{APIRef("Cookie Store")}}{{SeeCompatTable}}
+{{securecontext_header}}{{APIRef("Cookie Store API")}}{{SeeCompatTable}}
 
 {{domxref("CookieStoreManager")}} インターフェイスの **`getSubscriptions()`** メソッドは、この {{domxref("ServiceWorkerRegistration")}} のすべての Cookie 変更購読のリストを返します。
 

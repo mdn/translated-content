@@ -3,7 +3,7 @@ title: "`row-rule-inset-junction-end` プロパティ"
 short-title: row-rule-inset-junction-end
 slug: Web/CSS/Reference/Properties/row-rule-inset-junction-end
 l10n:
-  sourceCommit: a8ef801e2065b729d1a227f2dbd44e46d2dd5c1b
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
@@ -588,4 +588,5 @@ inset.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}} 一括指定
+- [罫線のインセットの定義](/ja/docs/Web/CSS/Guides/Gaps/Rule_insets)ガイド
 - [CSS 隙間](/ja/docs/Web/CSS/Guides/Gaps)モジュール

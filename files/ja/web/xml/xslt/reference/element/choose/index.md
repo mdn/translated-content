@@ -2,12 +2,12 @@
 title: <xsl:choose>
 slug: Web/XML/XSLT/Reference/Element/choose
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `<xsl:choose>` 要素はいくつかの選択肢の中から選択肢を定義します。 手続き型言語の switch 文のように振る舞います。
 
-### 構文
+## 構文
 
 ```xml
 <xsl:choose>

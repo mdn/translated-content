@@ -1,96 +1,101 @@
 ---
 title: "TypeError: Reduce of empty array with no initial value"
 slug: Web/JavaScript/Reference/Errors/Reduce_of_empty_array_with_no_initial_value
+l10n:
+  sourceCommit: f336c5b6795a562c64fe859aa9ee2becf223ad8a
 ---
+
+L'exception JavaScript «&nbsp;reduce of empty array with no initial value&nbsp;» se produit lorsqu'une fonction de réduction est utilisée.
 
 ## Message
 
-```
-TypeError: reduce of empty array with no initial value
+```plain
+TypeError: Reduce of empty array with no initial value (basé sur le moteur V8 & Firefox & Safari)
 ```
 
 ## Type d'erreur
 
-{{jsxref("TypeError")}}
+{{JSxRef("TypeError")}}.
 
 ## Quel est le problème ?
 
-En JavaScript, il existe plusieurs fonctions qui permettent de réduire un tableau :
+En JavaScript, il existe plusieurs fonctions de réduction&nbsp;:
 
-- {{jsxref("Array.prototype.reduce()")}}, {{jsxref("Array.prototype.reduceRight()")}} ainsi que
-- {{jsxref("TypedArray.prototype.reduce()")}}, {{jsxref("TypedArray.prototype.reduceRight()")}}).
+- {{JSxRef("Array.prototype.reduce()")}}, {{JSxRef("Array.prototype.reduceRight()")}} et
+- {{JSxRef("TypedArray.prototype.reduce()")}}, {{JSxRef("TypedArray.prototype.reduceRight()")}}.
 
-Ces fonctions utilisent un argument optionnel `valeurInitiale` (qui sera utilisée comme premier argument pour le premier appel du `callback`). Toutefois, si aucune valeur initiale explicite est fournie, la méthode utilisera le premier élément de l'objet {{jsxref("Array")}} / {{jsxref("TypedArray")}} comme valeur initiale. Cette exception est déclenchée lorsqu'on souhaite réduire un tableau vide car aucune valeur initiale n'a été fournie.
+Ces fonctions prennent éventuellement une `initialValue` (qui est utilisée comme premier argument du premier appel du `callback`). Cependant, si aucune valeur initiale n'est fournie, le premier élément du tableau ({{JSxRef("Array")}}) ou du tableau typé ({{JSxRef("TypedArray")}}) est utilisé comme valeur initiale. Cette erreur se produit lorsqu'un tableau vide est fourni, car aucune valeur initiale ne peut être retournée dans ce cas.
 
 ## Exemples
 
-### Exemples invalides
+### Cas invalides
 
-Ce problème se produit lorsqu'on combine une méthode de filtrage ({{jsxref("Array.prototype.filter()")}}, {{jsxref("TypedArray.prototype.filter()")}}) qui retire tous les éléments du tableau. Si on applique ensuite une réduction, il n'y aura pas de valeur initiale.
+Ce problème apparaît fréquemment lorsqu'il est combiné avec un filtre ({{JSxRef("Array.prototype.filter()")}}, {{JSxRef("TypedArray.prototype.filter()")}}) qui supprime tous les éléments de la liste. Il ne reste donc aucun élément à utiliser comme valeur initiale.
 
 ```js example-bad
-var ints = [0, -1, -2, -3, -4, -5];
-ints
-  .filter((x) => x > 0) // cet appel retire tous les éléments
-  .reduce((x, y) => x + y); // aucun ne peut alors être utilisé comme valeur initiale
+const entiers = [0, -1, -2, -3, -4, -5];
+entiers
+  .filter((x) => x > 0) // supprime tous les éléments
+  .reduce((x, y) => x + y); // pas d'éléments restants à utiliser comme valeur initiale.
 ```
 
-Cela peut également se produire si on utilise un sélecteur avec une coquille ou que la liste contient un nombre d'élément inattendu:
+De même, le même problème peut se produire s'il y a une faute de frappe dans un sélecteur, ou un nombre inattendu d'éléments dans une liste&nbsp;:
 
 ```js example-bad
-var names = document.getElementsByClassName("names");
-var name_list = Array.prototype.reduce.call(
-  names,
-  (acc, name) => acc + ", " + name,
+const noms = document.getElementsByClassName("noms");
+const listeNoms = Array.prototype.reduce.call(
+  noms,
+  (acc, nom) => `${acc}, ${nom}`,
 );
 ```
 
-### Exemples valides
+### Cas valides
 
-On peut résoudre ces problèmes de deux façons.
+Ces problèmes peuvent être résolus de deux manières différentes.
 
-On peut fournir une valeur initiale qui soit l'élément neutre de la réduction (par exemple 0 si on additionne, 1 si on multiplie ou la chaîne vide si on concatène du texte).
+Une façon consiste à fournir réellement une `initialValue` comme élément neutre de l'opérateur, par exemple 0 pour l'addition, 1 pour une multiplication, ou une chaîne de caractères vide pour une concaténation.
 
 ```js example-good
-var ints = [0, -1, -2, -3, -4, -5];
-ints
-  .filter((x) => x > 0) // removes all elements
-  .reduce((x, y) => x + y, 0); // the initial value is the neutral element of the addition
+const entiers = [0, -1, -2, -3, -4, -5];
+entiers
+  .filter((x) => x > 0) // supprime tous les éléments
+  .reduce((x, y) => x + y, 0); // la valeur initiale est l'élément neutre de l'addition
 ```
 
-On peut également gérer le cas où le tableau est vide, avant d'appeler `reduce` ou dans le _callback_ après avoir ajouté une valeur initiale.
+Une autre façon consiste à gérer le cas vide, soit avant d'appeler `reduce`, soit dans la fonction de rappel après avoir ajouté une valeur initiale factice inattendue.
 
 ```js example-good
-var names = document.getElementsByClassName("names");
+const noms = document.getElementsByClassName("noms");
 
-var nameList1 = "";
-if (names1.length >= 1)
-  nameList1 = Array.prototype.reduce.call(
-    names,
-    (acc, name) => acc + ", " + name,
+let listeNoms1 = "";
+if (noms.length >= 1) {
+  listeNoms1 = Array.prototype.reduce.call(
+    noms,
+    (acc, nom) => `${acc}, ${nom}`,
   );
-// nameList1 == "" lorsque names est vide
+}
+// listeNoms1 === "" lorsque noms est vide.
 
-var nameList2 = Array.prototype.reduce.call(
-  names,
-  (acc, name) => {
-    if (acc == "")
-      // la valeur initiale
-      return name;
-    return acc + ", " + name;
+const listeNoms2 = Array.prototype.reduce.call(
+  noms,
+  (acc, nom) => {
+    if (acc === "")
+      // valeur initiale
+      return nom;
+    return `${acc}, ${nom}`;
   },
   "",
 );
-// nameList2 == "" lorsque names est vide
+// listeNoms2 === "" lorsque noms est vide.
 ```
 
 ## Voir aussi
 
-- {{jsxref("Array.prototype.reduce()")}}
-- {{jsxref("Array.prototype.reduceRight()")}}
-- {{jsxref("TypedArray.prototype.reduce()")}}
-- {{jsxref("TypedArray.prototype.reduceRight()")}}
-- {{jsxref("Array")}}
-- {{jsxref("TypedArray")}}
-- {{jsxref("Array.prototype.filter()")}}
-- {{jsxref("TypedArray.prototype.filter()")}}
+- La méthode {{JSxRef("Array.prototype.reduce()")}}
+- La méthode {{JSxRef("Array.prototype.reduceRight()")}}
+- La méthode {{JSxRef("TypedArray.prototype.reduce()")}}
+- La méthode {{JSxRef("TypedArray.prototype.reduceRight()")}}
+- L'objet natif {{JSxRef("Array")}}
+- L'objet natif {{JSxRef("TypedArray")}}
+- La méthode {{JSxRef("Array.prototype.filter()")}}
+- La méthode {{JSxRef("TypedArray.prototype.filter()")}}

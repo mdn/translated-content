@@ -3,7 +3,7 @@ title: JSON.stringify()
 short-title: stringify()
 slug: Web/JavaScript/Reference/Global_Objects/JSON/stringify
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 **`JSON.stringify()`** メソッドは、ある JavaScript のオブジェクトや値を JSON 文字列に変換します。置き換え関数を指定して値を置き換えたり、置き換え配列を指定して指定されたプロパティのみを含むようにしたりすることもできます。
@@ -23,7 +23,7 @@ console.log(JSON.stringify({ x: [10, undefined, function () {}, Symbol("")] }));
 // 予想される結果: '{"x":[10,null,null,null]}'
 
 console.log(JSON.stringify(new Date(2006, 0, 2, 15, 4, 5)));
-// 予想される結果: '"2006-01-02T15:04:05.000Z"'
+// 予想される結果 (UTC): '"2006-01-02T15:04:05.000Z"'
 ```
 
 ## 構文
@@ -385,6 +385,6 @@ JSON.stringify("\uD800"); // '"\\ud800"'
 
 ## 関連情報
 
-- [現在の `JSON.stringify` の挙動 (シンボルおよび well-formed unicode) のポリフィル (`core-js`)](https://github.com/zloirock/core-js#ecmascript-json)
+- [現在の `JSON.stringify` の挙動（シンボル、整形式 Unicode、生の JSON）のポリフィル (`core-js`)](https://core-js.io/docs/features/ecmascript/json)
 - {{jsxref("JSON.parse()")}}
 - {{jsxref("JSON.rawJSON()")}}

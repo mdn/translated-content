@@ -3,10 +3,8 @@ title: En-tête Dictionary-ID
 short-title: Dictionary-ID
 slug: Web/HTTP/Reference/Headers/Dictionary-ID
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
-
-{{SeeCompatTable}}
 
 {{Glossary("request header", "L'en-tête de requête")}} HTTP **`Dictionary-ID`** fait référence à un dictionnaire qui peut être utilisé dans le {{Glossary("Compression Dictionary Transport", "transport de dictionnaire de compression")}} pour compresser la réponse du serveur.
 

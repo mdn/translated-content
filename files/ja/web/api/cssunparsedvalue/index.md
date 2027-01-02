@@ -5,7 +5,7 @@ l10n:
   sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
 ---
 
-{{APIRef("CSS Typed OM")}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
 **`CSSUnparsedValue`** は [CSS 型付きオブジェクトモデル](/ja/docs/Web/API/CSS_Object_Model)のインターフェイスで、[カスタムプロパティ](/ja/docs/Web/CSS/Guides/Cascading_variables)を参照するプロパティ値を表します。これは、文字列の断片と変数の参照のリストから成ります。
 

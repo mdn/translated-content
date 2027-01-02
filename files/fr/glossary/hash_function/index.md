@@ -1,7 +1,6 @@
 ---
 title: Fonction de hachage cryptographique
 slug: Glossary/Hash_function
-original_slug: Glossary/Cryptographic_hash_function
 l10n:
   sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
 ---

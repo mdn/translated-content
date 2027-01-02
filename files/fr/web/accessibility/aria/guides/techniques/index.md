@@ -1,7 +1,6 @@
 ---
 title: "Utiliser ARIA : rôles, états et propriétés"
 slug: Web/Accessibility/ARIA/Guides/Techniques
-original_slug: Web/Accessibility/ARIA/ARIA_Techniques
 l10n:
   sourceCommit: f65f7f6e4fda2cb1bd0e7db17777e2cb20be7d27
 ---
@@ -139,8 +138,8 @@ Les techniques ci-dessous décrivent chaque rôle composé ainsi que leurs rôle
 
 ### Attributs de glisser-déposer
 
-- [`aria-dropeffect`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-dropeffect) {{deprecated_inline}}
-- [`aria-grabbed`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-grabbed) {{deprecated_inline}}
+- [`aria-dropeffect`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-dropeffect) {{Deprecated_Inline}}
+- [`aria-grabbed`](/fr/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-grabbed) {{Deprecated_Inline}}
 
 ### Attributs de relation
 

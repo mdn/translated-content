@@ -2,7 +2,7 @@
 title: インデックス付きコレクション
 slug: Web/JavaScript/Guide/Indexed_collections
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: 52efe757952fde32b197b8ae9395f8f2a3bc7a9f
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Regular_expressions", "Web/JavaScript/Guide/Keyed_collections")}}
@@ -29,7 +29,7 @@ const arr3 = [element0, element1, /* …, */ elementN];
 
 `element0, element1, …, elementN` は配列要素になる値のリストです。これらの値が指定されると、この配列の要素はそれらの値に初期化されます。配列の `length` プロパティは引数の数に設定されます。
 
-角括弧による構文は「配列リテラル」または「配列初期化子」と呼ばれます。この構文はその他の形式による配列作成よりも短いため、一般的に好まれる方法です。詳細については、[配列リテラル](/ja/docs/Web/JavaScript/Guide/Grammar_and_types#array_literals)をご覧ください。
+角括弧による構文は「配列リテラル」または「配列初期化子」と呼ばれます。この構文はその他の形式による配列作成よりも短いため、一般的に好まれる方法です。詳細については、[配列初期化子](/ja/docs/Web/JavaScript/Reference/Operators/Array_initializer)をご覧ください。
 
 長さがゼロではないが項目のない配列を作成するには、以下の方法が使用できます。
 

@@ -1,11 +1,14 @@
 ---
-title: text-underline-offset
+title: "`text-underline-offset` プロパティ"
+short-title: text-underline-offset
 slug: Web/CSS/Reference/Properties/text-underline-offset
 l10n:
-  sourceCommit: 2d78abb3e793352e24e976ce0e68c08d817bd7f3
+  sourceCommit: 3fb9ea0187429234b47cb0385a9515a69757fe63
 ---
 
 **`text-underline-offset`** は [CSS](/ja/docs/Web/CSS) のプロパティで、 ({{cssxref("text-decoration")}} を使用して適用された) 下線のテキスト装飾線の本来の位置からのオフセット距離を設定します。
+
+`text-underline-offset` は {{cssxref('text-decoration')}} 一括指定の一部ではありません。1 つの要素に複数の `text-decoration` による線があっても、このプロパティが影響するのは下線だけであり、`overline` や `line-through` など他の装飾線には**影響しません**。
 
 {{InteractiveExample("CSS デモ: text-underline-offset")}}
 
@@ -35,8 +38,6 @@ p {
 }
 ```
 
-`text-underline-offset` は {{cssxref('text-decoration')}} の一括指定の一部ではありません。一つの要素が複数の `text-decoration` による線を持つため、 `text-underline-offset` は下線のみに影響し、 `overline` や `line-through` などの他の装飾線には影響**しません**。
-
 ## 構文
 
 ```css
@@ -58,9 +59,9 @@ text-underline-offset: revert-layer;
 text-underline-offset: unset;
 ```
 
-`text-underline-offset` プロパティは、以下のリストのうち一つの値で指定します。
-
 ### 値
+
+このプロパティは、以下の値のいずれか 1 つで指定します。
 
 - `auto`
   - : ブラウザーが下線の適切なオフセットを選択します。
